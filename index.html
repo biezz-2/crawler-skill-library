@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Perpustakaan skill hasil crawler Maringai: katalog, pencarian, detail alur kerja, dan salin SKILL.md siap pakai.">
+<title>Crawler Skill Library — Maringai</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#katalog">Lewati ke katalog</a>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <p class="kicker">Arsip kerja &middot; Hasil crawler &middot; Siap dipakai ulang</p>
+    <p class="masthead-meta" id="generatedAt">Katalog dimuat dari data/catalog.json</p>
+  </div>
+
+  <div class="masthead-main">
+    <div class="masthead-title">
+      <h1>Crawler<br>Skill <em>Library</em></h1>
+      <p class="lede">Setiap entri adalah satu skill yang sudah ditelusuri sumbernya, diringkas alurnya, dan ditulis ulang sebagai <code>SKILL.md</code> yang bisa langsung disalin ke agen berikutnya.</p>
+    </div>
+
+    <section class="stats" aria-label="Statistik katalog">
+      <div class="stat stat-total">
+        <span class="stat-number" id="statTotal">–</span>
+        <span class="stat-label">Total entri</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="statVerified">–</span>
+        <span class="stat-label">Terverifikasi</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="statLocal">0</span>
+        <span class="stat-label">Entri lokal</span>
+      </div>
+      <ul class="stat-categories" id="statCategories" aria-label="Jumlah entri per kategori"></ul>
+    </section>
+  </div>
+</header>
+
+<main id="katalog">
+  <!-- ===================== TAMPILAN DAFTAR ===================== -->
+  <section id="listView" aria-label="Daftar skill">
+    <div class="toolbar" role="search">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="search-label">Cari skill</span>
+          <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Judul, deskripsi, atau tag…  ( tekan / atau Ctrl+K )">
+        </label>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-primary" id="addEntryBtn">+ Tambah entri</button>
+          <button type="button" class="btn" id="exportBtn">Export JSON</button>
+          <label class="btn btn-file" for="importInput">Import JSON</label>
+          <input id="importInput" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip-group" id="categoryChips" role="group" aria-label="Filter kategori"></div>
+        <div class="select-group">
+          <label>Tag
+            <select id="tagSelect"><option value="">Semua tag</option></select>
+          </label>
+          <label>Verifikasi
+            <select id="verificationSelect">
+              <option value="">Semua status</option>
+              <option value="verified">Terverifikasi</option>
+              <option value="partial">Sebagian</option>
+              <option value="unreachable">Tidak terjangkau</option>
+              <option value="local">Lokal (belum diverifikasi)</option>
+            </select>
+          </label>
+          <label>Urutkan
+            <select id="sortSelect">
+              <option value="verified">Terverifikasi dulu</option>
+              <option value="title">Judul A–Z</option>
+              <option value="category">Kategori</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost" id="resetFilterBtn">Atur ulang</button>
+        </div>
+      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+
+    <div id="stateBox" class="state-box" hidden></div>
+
+    <div class="grid" id="cardGrid"></div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <p class="empty-mark" aria-hidden="true">∅</p>
+      <h2>Tidak ada entri yang cocok</h2>
+      <p>Coba longgarkan kata kunci, atau atur ulang filter kategori, tag, dan verifikasi.</p>
+      <button type="button" class="btn" id="emptyResetBtn">Atur ulang filter</button>
+    </div>
+  </section>
+
+  <!-- ===================== TAMPILAN DETAIL ===================== -->
+  <section id="detailView" aria-label="Detail skill" hidden></section>
+</main>
+
+<footer class="colophon">
+  <p><strong>Crawler Skill Library</strong> milik Maringai. Katalog dibaca dari <code>data/catalog.json</code>; entri lokal tersimpan hanya di peramban ini (<code>localStorage</code>).</p>
+  <p class="colophon-note">Jalankan lokal: <code>python3 -m http.server</code> dari folder repo, lalu buka <code>http://localhost:8000</code>.</p>
+</footer>
+
+<!-- ===================== FORM TAMBAH ENTRI ===================== -->
+<div class="modal-backdrop" id="formBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="modal-head">
+      <h2 id="formTitle">Tambah entri hasil crawler</h2>
+      <button type="button" class="icon-btn" id="formCloseBtn" aria-label="Tutup formulir">✕</button>
+    </div>
+    <form id="entryForm" novalidate>
+      <label>Judul *
+        <input name="title" required maxlength="140" placeholder="mis. Ekstraksi tabel dari PDF">
+      </label>
+      <label>URL sumber *
+        <input name="source_url" required type="url" placeholder="https://…">
+      </label>
+      <div class="form-two">
+        <label>Kategori *
+          <select name="category" required>
+            <option value="video">Video</option>
+            <option value="motion-3d">Motion &amp; 3D</option>
+            <option value="web-ui">Web &amp; UI</option>
+            <option value="histori">Histori</option>
+            <option value="referensi">Referensi</option>
+          </select>
+        </label>
+        <label>Lisensi
+          <input name="license" maxlength="60" placeholder="mis. MIT, CC BY 4.0, tidak diketahui">
+        </label>
+      </div>
+      <label>Deskripsi
+        <textarea name="description_id" rows="4" maxlength="1200"
+                  placeholder="Apa yang dilakukan skill ini, untuk siapa, dan hasil akhirnya."></textarea>
+      </label>
+      <label>Tag (pisahkan dengan koma)
+        <input name="tags" placeholder="pdf, tabel, ekstraksi">
+      </label>
+      <label>Contoh penggunaan
+        <textarea name="example_use" rows="2" maxlength="600"
+                  placeholder="mis. Ubah laporan PDF bulanan menjadi CSV."></textarea>
+      </label>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="formCancelBtn">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan ke katalog lokal</button>
+      </div>
+      <p class="form-note">Entri tersimpan di <code>localStorage</code> peramban ini dengan badge “lokal”. Gunakan Export JSON untuk memindahkannya ke berkas.</p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

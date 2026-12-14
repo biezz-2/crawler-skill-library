@@ -1,0 +1,2604 @@
+{
+  "generated_at": "2026-12-15T00:49:54+07:00",
+  "source_note": "43 tautan unik dari daftar user (user menyebut 40; selisih karena beberapa baris berisi 2-3 tautan) + 1 referensi Astra Gallery + 17 entri histori workspace.",
+  "entries": [
+    {
+      "slug": "remotion",
+      "title": "Remotion",
+      "category": "video",
+      "source_url": "https://t.co/4BjOo8c63q",
+      "resolved_url": "https://github.com/remotion-dev/remotion",
+      "http_status": 200,
+      "description_id": "Framework membuat video secara terprogram dengan React, di mana komposisi, animasi, dan timing ditulis sebagai komponen. Cocok untuk video data-driven, template berulang, dan render otomatis dari parameter. [VERIFIED] Judul repo menyatakan pembuatan video terprogram dengan React.",
+      "tags": [
+        "react",
+        "render",
+        "programmatic-video",
+        "template"
+      ],
+      "license": "Remotion License (dua tingkat: gratis untuk individu/perusahaan kecil, lisensi perusahaan untuk organisasi for-profit ukuran tertentu) [VERIFIED dari LICENSE.md repo]",
+      "verification": "verified",
+      "flow": [
+        "Scaffold proyek Remotion (mis. npx create-video) dan tentukan resolusi, fps, durasi komposisi",
+        "Tulis komponen React per scene; gunakan frame saat ini untuk animasi deterministik",
+        "Masukkan data lewat props/inputProps agar satu template menghasilkan banyak varian",
+        "Pratinjau di Remotion Studio, periksa timing per frame dan safe-area teks",
+        "Render lokal/CI dengan perintah render Remotion ke MP4/WebM",
+        "QA hasil: durasi, fps, audio sync, dan frame contoh di awal/tengah/akhir"
+      ],
+      "inputs": [
+        "Node.js dan proyek React",
+        "Script/storyboard, aset gambar/audio/font",
+        "Data variabel (judul, angka, nama) bila template",
+        "Lisensi perusahaan bila termasuk kategori wajib"
+      ],
+      "outputs": [
+        "File video MP4/WebM hasil render",
+        "Komposisi React yang bisa dipakai ulang",
+        "Still frame untuk thumbnail/QA"
+      ],
+      "example_use": "Membuat 50 varian video promo 1080x1920 dari satu template React, hanya mengganti judul, harga, dan gambar produk lewat props.",
+      "pitfalls": [
+        "Menganggap bebas untuk semua perusahaan; cek ambang lisensi perusahaan Remotion",
+        "Animasi berbasis waktu nyata (Date.now/setTimeout) membuat render tidak deterministik",
+        "Font/aset eksternal belum termuat saat frame pertama dirender",
+        "Render resolusi penuh tanpa uji satu komposisi pendek dulu"
+      ],
+      "skill_path": "skills/remotion/SKILL.md",
+      "example_path": "skills/remotion/example.svg"
+    },
+    {
+      "slug": "remotion-for-codex",
+      "title": "Remotion for Codex",
+      "category": "video",
+      "source_url": "https://t.co/IwK6mLvZE7",
+      "resolved_url": "https://github.com/openai/plugins/tree/main/plugins/remotion",
+      "http_status": 200,
+      "description_id": "Plugin Codex berisi 12 skill Remotion: best-practices, captions, create, docs, interactivity, maps, markup, multimedia, render, saas, studio, dan upgrade [VERIFIED dari daftar folder skills]. Paket ini memandu agen dari pembuatan komposisi sampai render, bukan mesin render tersendiri. README plugin menyebutnya paket internal tanpa dokumentasi.",
+      "tags": [
+        "codex",
+        "plugin",
+        "remotion",
+        "skills",
+        "captions"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Pasang/aktifkan plugin remotion dari repo openai/plugins di Codex",
+        "Pilih skill sesuai tahap: remotion-create untuk proyek baru, remotion-markup untuk komposisi",
+        "Minta agen menulis scene React dengan durasi/fps eksplisit",
+        "Gunakan remotion-captions bila perlu caption, remotion-studio untuk pratinjau",
+        "Render lewat remotion-render dan simpan log perintahnya",
+        "Verifikasi file keluaran dan catat versi Remotion yang dipakai"
+      ],
+      "inputs": [
+        "Codex dengan plugin aktif",
+        "Brief video, aset, dan data template",
+        "Node.js untuk menjalankan proyek Remotion"
+      ],
+      "outputs": [
+        "Proyek Remotion yang dibuat/diedit agen",
+        "Video hasil render",
+        "Caption bila skill captions dipakai"
+      ],
+      "example_use": "Meminta Codex membuat video explainer vertikal 30 detik, lalu memakai skill captions dan render dalam satu alur.",
+      "pitfalls": [
+        "Repo openai/plugins tidak punya field lisensi di GitHub API; jangan klaim MIT",
+        "README minim, jadi perilaku skill harus dibaca dari folder skills masing-masing",
+        "Skill tidak menggantikan lisensi Remotion itu sendiri",
+        "Hasil agen tetap perlu QA visual per frame"
+      ],
+      "skill_path": "skills/remotion-for-codex/SKILL.md",
+      "example_path": "skills/remotion-for-codex/example.svg"
+    },
+    {
+      "slug": "hyperframes",
+      "title": "HyperFrames",
+      "category": "video",
+      "source_url": "https://t.co/XznZzJMVoK",
+      "resolved_url": "https://github.com/openai/plugins/tree/main/plugins/hyperframes",
+      "http_status": 200,
+      "description_id": "Plugin Codex untuk HyperFrames, framework render video dengan HTML sebagai sumber kebenaran [VERIFIED dari README plugin]. Berisi lima skill: authoring komposisi HTML/CSS/GSAP, CLI, registry komponen, GSAP, dan pipeline website-to-video. Mendukung caption dan visual reaktif audio menurut README tersebut.",
+      "tags": [
+        "html",
+        "gsap",
+        "codex",
+        "render",
+        "captions"
+      ],
+      "license": "Apache-2.0 untuk repo upstream heygen-com/hyperframes [VERIFIED via GitHub API]; folder plugin di openai/plugins tanpa field lisensi",
+      "verification": "verified",
+      "flow": [
+        "Siapkan Node.js >=22 dan FFmpeg di PATH [VERIFIED syarat README]",
+        "Inisialisasi proyek dengan npx hyperframes init",
+        "Tulis komposisi HTML/CSS dan animasi GSAP (tween/timeline/easing)",
+        "Tambahkan blok registry dengan hyperframes add bila perlu overlay/transisi",
+        "Lint dan pratinjau: hyperframes lint lalu preview",
+        "Render: hyperframes render, lalu cek caption/audio-reactive pada hasil"
+      ],
+      "inputs": [
+        "Node.js >=22, FFmpeg",
+        "HTML/CSS/GSAP, aset, audio",
+        "URL situs bila memakai website-to-hyperframes"
+      ],
+      "outputs": [
+        "Video MP4 hasil render HTML",
+        "Komposisi HTML yang bisa diedit",
+        "Transkrip/TTS bila perintah CLI terkait dipakai"
+      ],
+      "example_use": "Mengubah landing page produk menjadi video promo: tangkap URL, susun scene HTML/GSAP, render MP4.",
+      "pitfalls": [
+        "FFmpeg tidak di PATH membuat render gagal meski pratinjau jalan",
+        "Animasi GSAP non-deterministik/acak menyulitkan render ulang identik",
+        "Bedakan lisensi upstream Apache-2.0 dengan folder plugin tanpa lisensi eksplisit",
+        "Caption perlu dicek timing-nya, bukan hanya keberadaannya"
+      ],
+      "skill_path": "skills/hyperframes/SKILL.md",
+      "example_path": "skills/hyperframes/example.svg"
+    },
+    {
+      "slug": "sora-sample-app",
+      "title": "Sora Sample App",
+      "category": "video",
+      "source_url": "https://t.co/4jNVmqHeTT",
+      "resolved_url": "https://github.com/openai/openai-sora-sample-app",
+      "http_status": 200,
+      "description_id": "Aplikasi contoh resmi untuk mulai memakai Video API dengan Sora [VERIFIED dari deskripsi repo]. Berguna sebagai titik awal integrasi generate/modifikasi klip, bukan produk jadi. Akses API, kuota, dan biaya mengikuti akun OpenAI pengguna.",
+      "tags": [
+        "sora",
+        "video-api",
+        "openai",
+        "sample-app"
+      ],
+      "license": "MIT [VERIFIED via GitHub API]",
+      "verification": "verified",
+      "flow": [
+        "Clone repo openai/openai-sora-sample-app dan baca README versi saat ini",
+        "Siapkan kunci API OpenAI di environment, jangan commit ke repo",
+        "Jalankan aplikasi contoh sesuai instruksi README",
+        "Uji satu prompt klip pendek, catat parameter dan status job",
+        "Unduh hasil, periksa durasi/resolusi/kesesuaian prompt",
+        "Adaptasi alur job/polling/unduh ke aplikasi sendiri dengan penanganan error"
+      ],
+      "inputs": [
+        "Akun dan kunci API OpenAI dengan akses Video API",
+        "Prompt teks dan/atau aset referensi sesuai fitur API",
+        "Runtime sesuai README repo"
+      ],
+      "outputs": [
+        "Klip video hasil generate/modifikasi",
+        "Contoh kode integrasi Video API"
+      ],
+      "example_use": "Membuat prototipe internal: form prompt, kirim job Sora, tampilkan status, lalu unduh MP4 hasil.",
+      "pitfalls": [
+        "Menganggap contoh ini menjamin akses/kuota Sora di akun Anda",
+        "Menyimpan kunci API di kode frontend",
+        "Tidak menangani job gagal/timeout dan biaya per generate",
+        "Kebijakan konten API tetap berlaku meski kode contoh berlisensi MIT"
+      ],
+      "skill_path": "skills/sora-sample-app/SKILL.md",
+      "example_path": "skills/sora-sample-app/example.svg"
+    },
+    {
+      "slug": "ffmpeg",
+      "title": "FFmpeg",
+      "category": "video",
+      "source_url": "https://t.co/D9ikkqi8bc",
+      "resolved_url": "https://github.com/FFmpeg/FFmpeg",
+      "http_status": 200,
+      "description_id": "Pustaka dan CLI pemrosesan multimedia untuk encoding, transcoding, penggabungan, pemotongan, filter, dan muxing audio/video. Repo GitHub adalah mirror dari git.ffmpeg.org [VERIFIED]. Ini fondasi hampir semua pipeline video, termasuk render dan QA file.",
+      "tags": [
+        "encoding",
+        "transcoding",
+        "cli",
+        "muxing",
+        "filter"
+      ],
+      "license": "LGPL v2.1+ untuk sebagian besar; bagian opsional GPL v2+ bila --enable-gpl [VERIFIED dari LICENSE.md repo]",
+      "verification": "verified",
+      "flow": [
+        "Cek versi dan codec: ffmpeg -version dan ffmpeg -encoders",
+        "Probe input: ffprobe untuk durasi, stream, fps, sample rate",
+        "Susun perintah eksplisit (input, filter, codec, bitrate/CRF, output)",
+        "Uji pada klip pendek atau -t 5 sebelum proses penuh",
+        "Jalankan proses, simpan log stderr",
+        "Verifikasi output dengan ffprobe dan putar contoh frame/audio"
+      ],
+      "inputs": [
+        "File video/audio/gambar sumber",
+        "Target format, resolusi, codec, bitrate",
+        "Build FFmpeg yang sesuai lisensi kebutuhan"
+      ],
+      "outputs": [
+        "Video/audio hasil transcode atau gabungan",
+        "Thumbnail/frame ekstrak",
+        "Log proses untuk audit"
+      ],
+      "example_use": "Menggabungkan intro, isi, dan outro lalu encode H.264/AAC 1080x1920 untuk unggahan vertikal.",
+      "pitfalls": [
+        "Build dengan --enable-gpl mengubah kewajiban lisensi distribusi",
+        "Stream copy (-c copy) gagal bila codec/container tidak cocok",
+        "Filter urutan salah mengubah aspect ratio atau audio sync",
+        "Menimpa file sumber tanpa -n/backup"
+      ],
+      "skill_path": "skills/ffmpeg/SKILL.md",
+      "example_path": "skills/ffmpeg/example.svg"
+    },
+    {
+      "slug": "whisper",
+      "title": "Whisper",
+      "category": "video",
+      "source_url": "https://t.co/DzZlL487k3",
+      "resolved_url": "https://github.com/openai/whisper",
+      "http_status": 200,
+      "description_id": "Model pengenalan suara OpenAI untuk transkripsi audio, dilatih dengan supervisi skala besar [VERIFIED dari deskripsi repo]. Dipakai membuat transkrip dan bahan subtitle; timing per kata bergantung mode/implementasi yang dipakai. Kualitas dipengaruhi bahasa, noise, dan ukuran model.",
+      "tags": [
+        "asr",
+        "transkripsi",
+        "subtitle",
+        "speech-to-text"
+      ],
+      "license": "MIT [VERIFIED via GitHub API]",
+      "verification": "verified",
+      "flow": [
+        "Siapkan audio bersih (mono, sample rate sesuai kebutuhan) dengan FFmpeg bila perlu",
+        "Pilih ukuran model sesuai akurasi vs kecepatan dan bahasa target",
+        "Jalankan transkripsi, simpan JSON/SRT/VTT",
+        "Periksa kata kunci, nama, dan angka terhadap audio asli",
+        "Rapikan segmentasi caption: panjang baris dan durasi tampil",
+        "Mux/bakar subtitle dengan FFmpeg atau impor ke editor"
+      ],
+      "inputs": [
+        "File audio/video dengan suara jelas",
+        "Pilihan model dan bahasa",
+        "GPU/CPU yang memadai untuk ukuran model"
+      ],
+      "outputs": [
+        "Transkrip teks",
+        "File subtitle SRT/VTT/JSON bertiming"
+      ],
+      "example_use": "Membuat subtitle Indonesia untuk video explainer 70 detik, lalu mengoreksi istilah teknis sebelum render final.",
+      "pitfalls": [
+        "Menganggap timing segmen sama dengan timing per kata",
+        "Nama merek/istilah sering salah dengar; wajib dengar ulang",
+        "Model besar lambat di CPU; benchmark dulu",
+        "Audio musik keras menurunkan akurasi"
+      ],
+      "skill_path": "skills/whisper/SKILL.md",
+      "example_path": "skills/whisper/example.svg"
+    },
+    {
+      "slug": "speech-skill",
+      "title": "$speech skill",
+      "category": "video",
+      "source_url": "https://t.co/4YxbZDNazM",
+      "resolved_url": "https://github.com/openai/skills/tree/main/skills/.curated/speech",
+      "http_status": 200,
+      "description_id": "Skill Codex untuk text-to-speech/voiceover lewat OpenAI Audio API dengan CLI terbundel scripts/text_to_speech.py [VERIFIED dari SKILL.md]. Mendukung klip tunggal dan batch, suara bawaan, dan arahan gaya penyampaian. Pembuatan suara kustom di luar cakupan menurut deskripsi skill.",
+      "tags": [
+        "tts",
+        "voiceover",
+        "codex",
+        "openai-audio"
+      ],
+      "license": "Apache-2.0 [VERIFIED dari LICENSE.txt di folder skill]",
+      "verification": "verified",
+      "flow": [
+        "Tentukan tunggal vs batch; batch memakai JSONL sementara satu job per baris",
+        "Kumpulkan teks persis, suara, gaya, format, dan batasan",
+        "Susun instruksi penyampaian ringkas tanpa mengubah teks yang diucapkan",
+        "Jalankan CLI terbundel scripts/text_to_speech.py dengan OPENAI_API_KEY",
+        "Dengarkan hasil: kejelasan, tempo, pelafalan, kepatuhan gaya",
+        "Iterasi satu perubahan terarah (suara/tempo/instruksi) lalu finalkan"
+      ],
+      "inputs": [
+        "OPENAI_API_KEY untuk panggilan live",
+        "Naskah persis yang akan diucapkan",
+        "Pilihan suara bawaan dan arahan gaya"
+      ],
+      "outputs": [
+        "File audio voiceover tunggal/batch",
+        "JSONL job batch sementara (dihapus setelah jalan)"
+      ],
+      "example_use": "Menghasilkan voiceover 15 baris narasi video, satu file per baris, untuk diselaraskan dengan timing scene.",
+      "pitfalls": [
+        "Mengubah naskah saat menambah instruksi gaya",
+        "Kunci API bocor ke log/repo",
+        "Mengira bisa kloning suara kustom; di luar cakupan skill",
+        "Tidak mendengar hasil sebelum render video penuh"
+      ],
+      "skill_path": "skills/speech-skill/SKILL.md",
+      "example_path": "skills/speech-skill/example.svg"
+    },
+    {
+      "slug": "openai-fm",
+      "title": "openai.fm",
+      "category": "video",
+      "source_url": "https://t.co/RSAVdahVrx",
+      "resolved_url": "https://openai.fm/",
+      "http_status": 429,
+      "description_id": "Demo web OpenAI Speech API untuk mencoba suara dan gaya penyampaian narasi [LIKELY dari repo pendamping yang menyebut openai.fm demo Speech API]. Saat dicek, halaman mengembalikan 429 Vercel Security Checkpoint sehingga isi langsung tidak terverifikasi. Gunakan repo pendamping untuk memahami implementasinya.",
+      "tags": [
+        "tts",
+        "demo",
+        "voice",
+        "speech-api"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka https://openai.fm/ di browser biasa (checkpoint anti-bot mungkin muncul)",
+        "Pilih suara bawaan yang tersedia",
+        "Tulis teks contoh pendek dan arahan gaya (nada, tempo, emosi)",
+        "Generate dan dengarkan; bandingkan 2-3 suara dengan teks sama",
+        "Catat kombinasi suara+gaya terbaik untuk produksi",
+        "Reproduksi lewat API/skill speech, bukan mengandalkan demo web"
+      ],
+      "inputs": [
+        "Browser dan akses internet",
+        "Teks contoh dan arahan gaya",
+        "Akun/kunci API bila lanjut ke produksi"
+      ],
+      "outputs": [
+        "Audio contoh untuk perbandingan suara",
+        "Catatan suara dan gaya terpilih"
+      ],
+      "example_use": "Memilih suara narator video: uji kalimat pembuka yang sama pada beberapa suara sebelum rekam batch.",
+      "pitfalls": [
+        "Status 429 checkpoint bukan bukti situs mati; coba browser interaktif",
+        "Demo web bukan jaminan ketersediaan/kuota API produksi",
+        "Jangan masukkan naskah rahasia ke demo publik",
+        "Lisensi situs demo belum terverifikasi"
+      ],
+      "skill_path": "skills/openai-fm/SKILL.md",
+      "example_path": "skills/openai-fm/example.svg"
+    },
+    {
+      "slug": "openai-fm-repo",
+      "title": "Repositori Pendamping openai.fm",
+      "category": "video",
+      "source_url": "https://t.co/jKTEaoZoKk",
+      "resolved_url": "https://github.com/openai/openai-fm",
+      "http_status": 200,
+      "description_id": "Kode sumber openai.fm, demo OpenAI Speech API [VERIFIED dari deskripsi repo]. Berguna mempelajari UI pemilihan suara/gaya dan integrasi API-nya untuk diadaptasi. Homepage repo menunjuk ke openai.fm.",
+      "tags": [
+        "openai",
+        "speech-api",
+        "demo",
+        "source-code"
+      ],
+      "license": "MIT [VERIFIED via GitHub API]",
+      "verification": "verified",
+      "flow": [
+        "Clone openai/openai-fm dan baca README/setup versi saat ini",
+        "Siapkan kunci API di environment server, bukan di klien",
+        "Jalankan dev server sesuai instruksi repo",
+        "Telusuri alur pilih suara, instruksi gaya, dan panggilan Speech API",
+        "Adaptasi komponen yang perlu, ganti branding/konten sendiri",
+        "Uji generate, error API, dan batas panjang teks"
+      ],
+      "inputs": [
+        "Node/runtime sesuai README repo",
+        "Kunci API OpenAI",
+        "Teks dan pilihan suara untuk uji"
+      ],
+      "outputs": [
+        "Aplikasi demo TTS yang bisa dijalankan/diubah",
+        "Referensi integrasi Speech API"
+      ],
+      "example_use": "Membangun halaman internal tim untuk audition suara narator sebelum produksi video.",
+      "pitfalls": [
+        "Lisensi MIT kode tidak menghapus biaya/ketentuan API OpenAI",
+        "Kunci API terekspos bila dipindah ke frontend",
+        "Demo bukan produk produksi; tambah auth/rate-limit sendiri",
+        "Versi model/suara di repo bisa berubah; cek saat clone"
+      ],
+      "skill_path": "skills/openai-fm-repo/SKILL.md",
+      "example_path": "skills/openai-fm-repo/example.svg"
+    },
+    {
+      "slug": "fern-style-kit",
+      "title": "Fern Style Kit",
+      "category": "video",
+      "source_url": "https://t.co/Q4KOppgpsF",
+      "resolved_url": "https://fernstyle.pages.dev/",
+      "http_status": 200,
+      "description_id": "Kit gratis gaya dokumenter Fern dari Caesar: pipeline membuat scene dokumenter dengan Claude dan video AI [VERIFIED dari meta description halaman]. Halaman menyebut siluet merah tanpa wajah, figur patung, peta kertas, narator sekitar 148 wpm, 10 video dipelajari, dan 5 tipe kartu. Unduhan terkunci di balik tautan pos asal dan JavaScript.",
+      "tags": [
+        "documentary",
+        "claude",
+        "ai-video",
+        "style-kit"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka halaman kit dan ikuti gerbang unduhan (tempel tautan pos asal)",
+        "Unduh ZIP skill Fern Style dan baca isinya sebelum menjalankan apa pun",
+        "Siapkan riset topik, naskah narator dengan target tempo sekitar 148 wpm",
+        "Buat storyboard per tipe kartu/scene: siluet, patung, peta, dsb.",
+        "Generate visual AI per scene, jaga konsistensi palet dan figur",
+        "Susun edit, narasi, caption; QA fakta dan ritme potongan"
+      ],
+      "inputs": [
+        "Tautan pos asal untuk membuka unduhan",
+        "Topik, riset, dan naskah dokumenter",
+        "Claude dan alat video AI pilihan"
+      ],
+      "outputs": [
+        "ZIP kit/skill gaya Fern",
+        "Video dokumenter penjelasan visual"
+      ],
+      "example_use": "Membuat video penjelasan sejarah 8 menit dengan peta kertas, siluet merah, dan narasi terukur.",
+      "pitfalls": [
+        "Meniru gaya kanal lain tanpa memeriksa hak atas aset/merek Fern",
+        "Kit terkunci gerbang sosial; isi ZIP belum terverifikasi di sini",
+        "Fakta dokumenter tetap wajib diverifikasi sumber primer",
+        "Konsistensi figur AI antar-scene mudah pecah"
+      ],
+      "skill_path": "skills/fern-style-kit/SKILL.md",
+      "example_path": "skills/fern-style-kit/example.svg"
+    },
+    {
+      "slug": "linus-scales-video-workflow",
+      "title": "Linus Scales Video Workflow",
+      "category": "video",
+      "source_url": "https://t.co/OEbFk83CKl",
+      "resolved_url": "https://linusscales.com/",
+      "http_status": 200,
+      "description_id": "Situs kit gratis Linus Scales: kit iklan AI, prompt Claude, dan sistem traffic berbayar menurut meta description [VERIFIED]. Deskripsi awal menyebut paket file dan perintah /linusscales-video, tetapi isi paket tidak terlihat dari halaman depan. Unduhan memakai gerbang tempel tautan pos X.",
+      "tags": [
+        "ai-ads",
+        "claude",
+        "kit",
+        "ugc"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka linusscales.com dan tempel tautan pos X asal untuk membuka kit",
+        "Unduh paket, inventaris file/perintah sebelum menjalankan",
+        "Baca instruksi /linusscales-video bila ada di paket [GUESS dari deskripsi awal]",
+        "Siapkan produk, angle iklan, dan aset merek",
+        "Jalankan workflow per tahap: hook, script, visual, voiceover, edit",
+        "Uji satu varian, ukur hasil, baru buat varian berikutnya"
+      ],
+      "inputs": [
+        "Tautan pos X asal",
+        "Produk, target audiens, aset merek",
+        "Claude dan alat video AI sesuai paket"
+      ],
+      "outputs": [
+        "Paket kit/prompt yang diunduh",
+        "Video iklan AI siap uji"
+      ],
+      "example_use": "Membuat tiga varian hook iklan UGC untuk satu produk lalu menguji mana yang paling ditonton.",
+      "pitfalls": [
+        "Isi paket dan perintah belum terverifikasi dari halaman depan",
+        "Klaim traffic/penjualan kit gratis bukan bukti hasil",
+        "Periksa file unduhan sebelum menjalankan skrip apa pun",
+        "Hak pakai ulang prompt/template belum jelas"
+      ],
+      "skill_path": "skills/linus-scales-video-workflow/SKILL.md",
+      "example_path": "skills/linus-scales-video-workflow/example.svg"
+    },
+    {
+      "slug": "maxxkit-16-modul",
+      "title": "MaxxKit 16 Modul",
+      "category": "video",
+      "source_url": "https://t.co/PnHRubrfsJ",
+      "resolved_url": "https://maxxkit.maxxkit.workers.dev/",
+      "http_status": 200,
+      "description_id": "Halaman unduhan file gratis MAXXMALIST yang menyebut seluruh pengetahuan UGC AI dikemas dalam file gratis [VERIFIED dari teks halaman]. Deskripsi awal menyebut panduan 16 modul plus paket skill, tetapi rincian modul tidak tampil sebelum gerbang dibuka. Akses memakai tempel tautan pos dan follow.",
+      "tags": [
+        "ugc",
+        "ai-video",
+        "guide",
+        "kit"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka halaman MaxxKit dan ikuti gerbang tautan pos/follow",
+        "Unduh file, catat daftar modul yang benar-benar ada",
+        "Pelajari modul berurutan; tandai alat dan biaya tiap tahap",
+        "Pilih satu produk dan buat script UGC pertama",
+        "Generate klip, edit caption/hook, ekspor vertikal",
+        "Evaluasi retensi dan buat iterasi hook berikutnya"
+      ],
+      "inputs": [
+        "Tautan pos asal",
+        "Produk dan contoh UGC referensi",
+        "Alat video AI sesuai panduan"
+      ],
+      "outputs": [
+        "File panduan/paket skill",
+        "Video UGC AI vertikal"
+      ],
+      "example_use": "Mengikuti modul untuk membuat video UGC produk skincare 30 detik dari script sampai ekspor.",
+      "pitfalls": [
+        "Jumlah 16 modul berasal dari deskripsi awal, belum terverifikasi di halaman",
+        "Gerbang sosial dan JavaScript menghalangi audit isi",
+        "Biaya alat AI di dalam panduan bisa berubah",
+        "Jangan klaim lisensi/hak redistribusi file"
+      ],
+      "skill_path": "skills/maxxkit-16-modul/SKILL.md",
+      "example_path": "skills/maxxkit-16-modul/example.svg"
+    },
+    {
+      "slug": "demon-ugc-kit",
+      "title": "Demon UGC Kit",
+      "category": "video",
+      "source_url": "https://t.co/AeEvwRB8Ph",
+      "resolved_url": "https://demonugckit.netlify.app/",
+      "http_status": 200,
+      "description_id": "Kit UGC AI gratis untuk membuat iklan produk sekitar 24 detik dengan Google Flow dan Veo 3.1 memakai anggaran kredit gratis [VERIFIED dari meta description]. Halaman menyebut prompt, langkah, dan panduan PDF, serta bisa dari ponsel atau PC. Kredit akun sendiri wajib dicek sebelum generate.",
+      "tags": [
+        "ugc",
+        "veo",
+        "google-flow",
+        "free-kit"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka halaman kit, tempel tautan pos asal dan ikuti gerbang follow",
+        "Ambil prompt/langkah/PDF yang disediakan",
+        "Cek kredit gratis Google Flow/Veo di akun sendiri",
+        "Siapkan foto produk dan script UGC sekitar 24 detik",
+        "Generate klip kreator AI berbicara ke kamera menunjukkan produk",
+        "Edit caption/hook, ekspor vertikal, QA klaim produk"
+      ],
+      "inputs": [
+        "Akun Google Flow dengan kredit",
+        "Foto/nama produk dan script pendek",
+        "Tautan pos asal untuk gerbang"
+      ],
+      "outputs": [
+        "Prompt dan panduan PDF kit",
+        "Video iklan UGC AI sekitar 24 detik"
+      ],
+      "example_use": "Membuat iklan UGC 24 detik: kreator AI memegang produk, menyebut masalah, lalu menunjukkan hasil.",
+      "pitfalls": [
+        "Kredit gratis berubah; halaman sendiri menyuruh cek akun",
+        "Karakter AI wajib diberi label sesuai aturan platform/iklan",
+        "Klaim produk dalam script harus benar dan bisa dibuktikan",
+        "Isi PDF/prompt lengkap belum terverifikasi sebelum gerbang"
+      ],
+      "skill_path": "skills/demon-ugc-kit/SKILL.md",
+      "example_path": "skills/demon-ugc-kit/example.svg"
+    },
+    {
+      "slug": "simone-canc-ai-influencer-workflow",
+      "title": "Simone Canc AI Influencer Workflow",
+      "category": "video",
+      "source_url": "https://t.co/D6u4odrR3v",
+      "resolved_url": "https://simonecanc.com/",
+      "http_status": 200,
+      "description_id": "Situs SimoneCanc berisi prompt, alat, dan workflow di balik video AI Simone Canciello [VERIFIED dari meta description]. Alurnya: tempel tautan tweet, lalu unduh resource berupa Claude skill atau file .md menurut teks halaman. Cocok mempelajari workflow per video, termasuk karakter influencer AI.",
+      "tags": [
+        "ai-influencer",
+        "workflow",
+        "claude-skill",
+        "prompt"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Salin tautan pos X Simone Canc yang ingin dipelajari",
+        "Tempel di simonecanc.com dan ikuti gerbang follow bila diminta",
+        "Unduh Claude skill/.md resource untuk pos itu",
+        "Baca workflow: karakter, prompt visual, gerak, dan edit",
+        "Adaptasi ke karakter/produk sendiri, jangan tiru identitas orang nyata",
+        "Generate, edit, beri label AI, lalu QA konsistensi karakter"
+      ],
+      "inputs": [
+        "Tautan pos X sumber",
+        "Konsep karakter influencer AI sendiri",
+        "Claude dan alat gambar/video AI"
+      ],
+      "outputs": [
+        "File skill/.md workflow per pos",
+        "Video karakter influencer AI"
+      ],
+      "example_use": "Mengambil workflow video workout AI lalu menerapkannya ke karakter fiktif merek sendiri.",
+      "pitfalls": [
+        "Workflow per pos; satu unduhan bukan seluruh sistem",
+        "Meniru wajah/identitas influencer nyata menimbulkan risiko hak publisitas",
+        "Lisensi resource belum terverifikasi",
+        "Konsistensi wajah/pakaian antar-klip perlu referensi karakter"
+      ],
+      "skill_path": "skills/simone-canc-ai-influencer-workflow/SKILL.md",
+      "example_path": "skills/simone-canc-ai-influencer-workflow/example.svg"
+    },
+    {
+      "slug": "antigravity-nano-banana-3",
+      "title": "Antigravity & Nano Banana 3 (@LunarResearcher)",
+      "category": "video",
+      "source_url": "https://x.com/LunarResearcher/status/2132467008906141969",
+      "resolved_url": "https://x.com/LunarResearcher/status/2132467008906141969",
+      "http_status": 200,
+      "description_id": "Utas X Lunar tentang memakai Antigravity dan Nano Banana 3 sebagai studio game, pabrik konten, dan kru film, dengan klaim 16 repo open-source dan total bintang besar [VERIFIED sebatas meta description pos]. Daftar lengkap repo terpotong di pratinjau, jadi perlu dibuka langsung. Nama model/fitur dalam utas belum diverifikasi ke sumber primer.",
+      "tags": [
+        "antigravity",
+        "nano-banana",
+        "open-source",
+        "content-factory"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka utas langsung di X dan baca seluruh rangkaian posnya",
+        "Ekstrak daftar 16 repo beserta tautan GitHub masing-masing",
+        "Verifikasi tiap repo: lisensi, aktivitas, dan relevansi film/konten",
+        "Pilih 1-2 repo untuk uji kecil, jangan pasang semuanya sekaligus",
+        "Bangun pipeline uji: aset, scene, render/edit, QA",
+        "Catat repo yang benar-benar dipakai dan lisensinya"
+      ],
+      "inputs": [
+        "Akses membuka utas X secara penuh",
+        "Daftar repo dari utas",
+        "Mesin uji terpisah untuk repo baru"
+      ],
+      "outputs": [
+        "Daftar 16 repo terverifikasi satu per satu",
+        "Pipeline konten/film hasil uji"
+      ],
+      "example_use": "Mengkurasi repo dari utas menjadi shortlist alat produksi film AI, lalu menguji satu repo render dulu.",
+      "pitfalls": [
+        "Daftar repo terpotong; jangan mengarang 16 nama repo",
+        "Klaim bintang/model di utas bukan verifikasi primer",
+        "Tiap repo punya lisensi sendiri; tidak ada lisensi payung utas",
+        "Waspada repo tiruan/typosquatting dari tautan utas"
+      ],
+      "skill_path": "skills/antigravity-nano-banana-3/SKILL.md",
+      "example_path": "skills/antigravity-nano-banana-3/example.svg"
+    },
+    {
+      "slug": "gpt-astra-motion-studio-course",
+      "title": "GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course) (@slash1sol)",
+      "category": "motion-3d",
+      "source_url": "https://x.com/slash1sol/status/2132187700958572639",
+      "resolved_url": "https://x.com/slash1sol/status/2132187700958572639",
+      "http_status": 200,
+      "description_id": "Artikel X tentang merangkai agen AI menjadi studio motion design, judulnya terverifikasi dari meta halaman [VERIFIED]. Isi lengkap artikel tidak terbaca lewat fetch publik tanpa login, jadi rincian kurikulumnya belum terverifikasi [LIKELY]. Gunakan sebagai referensi alur orkestrasi agen, bukan sebagai spesifikasi tool.",
+      "tags": [
+        "motion-design",
+        "agen-ai",
+        "artikel-x",
+        "studio",
+        "orkestrasi"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka artikel X dan catat pembagian peran agen yang disebut penulis (jangan asumsikan dari judul)",
+        "Petakan peran ke pipeline lokal: brief, storyboard, aset, animasi, render, QA",
+        "Tetapkan kontrak antar-agen: format brief, aset, timing, dan kriteria lolos tiap tahap",
+        "Jalankan satu video pendek sebagai uji pipeline sebelum produksi penuh",
+        "Review frame dan timing terhadap brief, perbaiki tahap yang gagal, lalu kunci template"
+      ],
+      "inputs": [
+        "Artikel X (perlu akses baca)",
+        "Brief video: durasi, rasio, gaya, naskah",
+        "Aset/model berlisensi dan tool render lokal"
+      ],
+      "outputs": [
+        "Peta peran agen",
+        "Template pipeline motion",
+        "Video uji + catatan QA"
+      ],
+      "example_use": "Menyusun pipeline agen untuk spot produk 10 detik: satu agen menulis beat sheet, satu membuat aset, satu menganimasikan, satu QA frame.",
+      "pitfalls": [
+        "Isi artikel belum terverifikasi dari fetch publik; jangan kutip langkah yang tidak dibaca",
+        "Klaim kemampuan model GPT-6.3 Astra di artikel adalah klaim penulis, bukan verifikasi independen",
+        "Jangan belanjakan kredit render/voice sebelum pipeline uji lolos"
+      ],
+      "skill_path": "skills/gpt-astra-motion-studio-course/SKILL.md",
+      "example_path": "skills/gpt-astra-motion-studio-course/example.svg"
+    },
+    {
+      "slug": "recreate-animation-page-astra",
+      "title": "How to recreate ANY ANIMATION PAGE with GPT 6.3 ASTRA (FREE prompts) (@BrunoF566)",
+      "category": "motion-3d",
+      "source_url": "https://x.com/BrunoF566/status/2132221526166683784",
+      "resolved_url": "https://x.com/BrunoF566/status/2132221526166683784",
+      "http_status": 200,
+      "description_id": "Artikel X tentang merekreasi halaman animasi dengan prompt, judul meta terverifikasi [VERIFIED]. Deskripsi tugas menyebut konsistensi karakter/adegan, tetapi judul resmi menekankan halaman animasi, jadi cakupan persisnya belum terverifikasi [LIKELY]. Perlakukan prompt di dalamnya sebagai bahan uji, bukan jaminan hasil 1:1.",
+      "tags": [
+        "recreate",
+        "animasi-web",
+        "prompt",
+        "artikel-x",
+        "konsistensi"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Baca artikel dan salin prompt yang benar-benar tertulis, tandai yang tidak terbaca",
+        "Capture sumber asli: screenshot, video gerak, timing, easing, dan state interaksi",
+        "Buat character/scene sheet bila ada karakter: pose, palet, proporsi, latar tetap",
+        "Generate/rekreasi per adegan memakai referensi yang sama, bukan prompt bebas tiap adegan",
+        "Bandingkan frame-by-frame dengan sumber, catat deviasi, iterasi hanya bagian yang menyimpang"
+      ],
+      "inputs": [
+        "Artikel X + prompt di dalamnya",
+        "Capture halaman/video sumber",
+        "Referensi karakter/adegan"
+      ],
+      "outputs": [
+        "Rekreasi halaman/adegan animasi",
+        "Laporan deviasi vs sumber",
+        "Prompt terkunci untuk iterasi"
+      ],
+      "example_use": "Merekreasi landing page animasi: capture hero dan transisi scroll, lalu bangun ulang dan bandingkan timing-nya.",
+      "pitfalls": [
+        "Judul meta berbeda nuansa dari deskripsi tugas; verifikasi isi sebelum menjanjikan konsistensi karakter",
+        "Prompt gratis tidak menjamin lisensi aset hasil rekreasi",
+        "Still yang mirip belum membuktikan gerak/timing sama"
+      ],
+      "skill_path": "skills/recreate-animation-page-astra/SKILL.md",
+      "example_path": "skills/recreate-animation-page-astra/example.svg"
+    },
+    {
+      "slug": "lottiefiles-motion-design-skill",
+      "title": "motion-design-skill (LottieFiles)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/ZmHcs4xY2P",
+      "resolved_url": "https://github.com/LottieFiles/motion-design-skill",
+      "http_status": 200,
+      "description_id": "Skill agen AI berisi prinsip motion design universal: timing, easing, koreografi, dan prinsip Disney yang diadaptasi untuk UI [VERIFIED]. Sifatnya philosophy-first dan agnostik implementasi, bekerja dengan CSS, GSAP, Lottie, spring, dan sejenisnya. Untuk file render MP4/GIF/dotLottie, README mengarahkan ke Creator MCP terpisah.",
+      "tags": [
+        "skill-agen",
+        "timing",
+        "easing",
+        "koreografi",
+        "lottie",
+        "ui-animation"
+      ],
+      "license": "MIT",
+      "verification": "verified",
+      "flow": [
+        "Pasang skill: npx skills add LottieFiles/motion-design-skill",
+        "Tentukan personality archetype dan emosi yang ingin disampaikan sebelum menulis kode",
+        "Pilih durasi/easing dari tabel timing-easing skill sesuai jenis interaksi",
+        "Susun koreografi multi-elemen: urutan masuk, stagger, dan hierarki perhatian",
+        "Terapkan di stack pilihan (CSS/GSAP/Motion/Lottie), lalu jalankan quality checklist skill",
+        "Bila butuh file MP4/GIF/WebM/dotLottie, sambungkan Creator MCP sesuai README"
+      ],
+      "inputs": [
+        "Komponen UI/adegan yang dianimasikan",
+        "Personality brand dan konteks platform",
+        "Stack animasi target"
+      ],
+      "outputs": [
+        "Keputusan timing/easing/koreografi",
+        "Kode animasi di stack target",
+        "Hasil review quality checklist"
+      ],
+      "example_use": "Entrance dashboard: hero chart dulu, lalu kartu statistik, lalu sidebar, dengan stagger dan easing yang konsisten.",
+      "pitfalls": [
+        "Skill ini mengajarkan keputusan gerak, bukan renderer; jangan harap file video tanpa Creator MCP/tool lain",
+        "Jangan campur banyak archetype dalam satu permukaan UI",
+        "Perhatikan aksesibilitas gerak (prefers-reduced-motion) sesuai referensi context-adaptation"
+      ],
+      "skill_path": "skills/lottiefiles-motion-design-skill/SKILL.md",
+      "example_path": "skills/lottiefiles-motion-design-skill/example.svg"
+    },
+    {
+      "slug": "gsap",
+      "title": "GSAP (GreenSock Animation Platform)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/ZkLVBC8As5",
+      "resolved_url": "https://github.com/greensock/GSAP",
+      "http_status": 200,
+      "description_id": "Pustaka animasi JavaScript framework-agnostic untuk CSS, SVG, canvas, React, Vue, WebGL, dan objek JS apa pun [VERIFIED]. README menyatakan 100% gratis termasuk semua plugin dan penggunaan komersial sejak dukungan Webflow. Kekuatan utamanya sequencing timeline dan plugin seperti ScrollTrigger, Flip, MotionPath, SplitText.",
+      "tags": [
+        "javascript",
+        "timeline",
+        "scrolltrigger",
+        "svg",
+        "web-animation"
+      ],
+      "license": "Standard 'no charge' license (https://gsap.com/standard-license)",
+      "verification": "verified",
+      "flow": [
+        "Pasang: npm install gsap (atau CDN jsDelivr gsap@3.15/dist/gsap.min.js)",
+        "Import core dan plugin yang dipakai saja, lalu gsap.registerPlugin(...)",
+        "Bangun timeline gsap.timeline() dengan label posisi agar urutan mudah diubah",
+        "Animasi properti transform/opacity; gunakan ScrollTrigger untuk animasi berbasis scroll",
+        "Gunakan gsap.matchMedia() untuk varian responsif dan reduced-motion",
+        "QA di browser: cek jank, urutan timeline, dan state akhir tiap tween"
+      ],
+      "inputs": [
+        "Halaman/komponen web atau adegan HTML untuk video",
+        "Aset SVG/DOM/canvas",
+        "Spesifikasi timing dan urutan"
+      ],
+      "outputs": [
+        "Animasi web/timeline HTML",
+        "Kode GSAP siap produksi"
+      ],
+      "example_use": "Video HTML produk: timeline GSAP menggerakkan headline, kartu, dan CTA berurutan lalu direkam frame-by-frame.",
+      "pitfalls": [
+        "Lisensinya bukan MIT; package.json menyebut Standard 'no charge' license, baca syaratnya untuk redistribusi",
+        "Plugin harus diregistrasi sebelum dipakai, kalau tidak animasi scroll/flip diam-diam tidak jalan",
+        "Animasi properti layout (width/top) lebih mahal daripada transform"
+      ],
+      "skill_path": "skills/gsap/SKILL.md",
+      "example_path": "skills/gsap/example.svg"
+    },
+    {
+      "slug": "motion-motiondivision",
+      "title": "Motion (motiondivision)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/rRI93jd1Eq",
+      "resolved_url": "https://github.com/motiondivision/motion",
+      "http_status": 200,
+      "description_id": "Pustaka animasi modern untuk React, JavaScript, dan Vue, penerus Framer Motion dengan import motion/react [VERIFIED]. Menyediakan spring physics, gestur, layout transition, efek scroll-linked, dan timeline dengan hybrid engine JS + API native browser. Paket Vue terpisah bernama motion-v.",
+      "tags": [
+        "react",
+        "spring",
+        "gestur",
+        "layout-animation",
+        "javascript",
+        "vue"
+      ],
+      "license": "MIT",
+      "verification": "verified",
+      "flow": [
+        "Pasang: npm install motion (React/JS) atau npm install motion-v (Vue)",
+        "React: import { motion } from 'motion/react', animasikan lewat prop animate/whileHover/whileTap",
+        "Atur transisi spring (stiffness/damping) atau tween sesuai rasa gerak yang diinginkan",
+        "Gunakan layout prop / AnimatePresence untuk transisi layout dan exit",
+        "JS vanilla: import { animate } from 'motion' lalu animate('#box', { x: 100 })",
+        "QA gestur dan exit animation di perangkat nyata, bukan hanya desktop"
+      ],
+      "inputs": [
+        "Komponen React/Vue atau elemen DOM",
+        "State interaksi (hover, tap, drag, mount/unmount)"
+      ],
+      "outputs": [
+        "Komponen animasi spring/gestur",
+        "Transisi layout dan exit"
+      ],
+      "example_use": "Kartu produk React yang membesar halus saat hover dan berpindah layout tanpa lompatan posisi.",
+      "pitfalls": [
+        "Import lama framer-motion sudah diganti motion/react; jangan campur dua paket",
+        "Fitur Motion+ berbayar; inti pustaka MIT, contoh/sumber Motion+ tidak otomatis bebas",
+        "Spring tanpa damping cukup bisa terasa memantul berlebihan untuk UI serius"
+      ],
+      "skill_path": "skills/motion-motiondivision/SKILL.md",
+      "example_path": "skills/motion-motiondivision/example.svg"
+    },
+    {
+      "slug": "figma-motion-plugin",
+      "title": "Figma Motion (plugin Figma di openai/plugins)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/T059mQDvqN",
+      "resolved_url": "https://github.com/openai/plugins/tree/main/plugins/figma",
+      "http_status": 200,
+      "description_id": "Tautan mengarah ke plugin Figma resmi di repo openai/plugins, bukan produk mandiri bernama Figma Motion [VERIFIED]. Di dalamnya ada skill figma-implement-motion yang menerjemahkan animasi Figma menjadi kode produksi (motion.dev/CSS keyframes) dan figma-use-motion untuk mengedit keyframe di dalam Figma. Penggunaannya tunduk pada Figma Developer Terms dan status beta.",
+      "tags": [
+        "figma",
+        "design-to-code",
+        "keyframe",
+        "mcp",
+        "motion"
+      ],
+      "license": "LicenseRef-Figma-Developer-Terms",
+      "verification": "verified",
+      "flow": [
+        "Siapkan Figma MCP server terhubung dan URL Figma berisi node-id",
+        "Parse fileKey dan nodeId dari URL https://figma.com/design/:fileKey/:fileName?node-id=1-2",
+        "Panggil get_design_context untuk struktur, aset, dan marker data-node-id",
+        "Panggil get_motion_context (recursive:true bila perlu, maks 500 node) untuk keyframe/easing/timing",
+        "Gabungkan motion ke elemen ber-data-node-id yang cocok; bungkus motion.{tag} bila elemen masih plain",
+        "Untuk edit di dalam Figma, pakai figma-use + figma-use-motion lewat use_figma; berhenti bila error flag metronome"
+      ],
+      "inputs": [
+        "URL Figma dengan node-id",
+        "Figma MCP terhubung",
+        "Codebase target (React/CSS/framework lain)"
+      ],
+      "outputs": [
+        "Kode animasi produksi (motion.dev/CSS)",
+        "Atau keyframe teredit di file Figma"
+      ],
+      "example_use": "Komponen hero di Figma sudah beranimasi; agen mengambil motion context lalu memasangnya ke komponen React yang sama.",
+      "pitfalls": [
+        "Lisensi bukan open source bebas: Figma Developer Terms, beta, bisa diubah/dihentikan",
+        "API motion di Figma digerbangi feature flag metronome; error 'not a supported API' berarti berhenti, bukan retry",
+        "get_design_context saja tidak memuat nilai animasi; sumber kebenaran motion adalah get_motion_context"
+      ],
+      "skill_path": "skills/figma-motion-plugin/SKILL.md",
+      "example_path": "skills/figma-motion-plugin/example.svg"
+    },
+    {
+      "slug": "imagegen-skill",
+      "title": "$imagegen skill (openai/skills)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/ATvUjnleJ2",
+      "resolved_url": "https://github.com/openai/skills/tree/main/skills/.system/imagegen",
+      "http_status": 200,
+      "description_id": "Skill sistem Codex untuk membuat/mengedit gambar raster: foto, ilustrasi, tekstur, sprite, mockup, dan cutout transparan [VERIFIED]. Mode utama memakai tool image_gen bawaan tanpa OPENAI_API_KEY; mode CLI scripts/image_gen.py hanya bila pengguna eksplisit memintanya dan butuh kunci API. Bukan untuk aset vektor/SVG yang lebih tepat dibuat dengan kode.",
+      "tags": [
+        "image-generation",
+        "sprite",
+        "tekstur",
+        "aset-visual",
+        "codex-skill"
+      ],
+      "license": "Apache-2.0",
+      "verification": "verified",
+      "flow": [
+        "Tentukan intent: generate baru atau edit gambar yang ada",
+        "Tentukan strategi: satu aset, banyak varian (satu panggilan per aset), atau batch CLI eksplisit",
+        "Susun prompt spesifik: subjek, gaya, komposisi, latar, batasan yang tidak boleh berubah",
+        "Generate dengan tool bawaan; edit gambar lokal muat dulu agar terlihat di konteks",
+        "Pindahkan hasil terpilih dari $CODEX_HOME/generated_images ke workspace proyek",
+        "Simpan versi sibling (hero-v2.png) alih-alih menimpa aset lama tanpa izin"
+      ],
+      "inputs": [
+        "Prompt visual atau gambar referensi",
+        "Tujuan aset dan ukuran/rasio",
+        "Lokasi simpan di proyek"
+      ],
+      "outputs": [
+        "File gambar raster (PNG dsb.)",
+        "Varian aset visual"
+      ],
+      "example_use": "Membuat tekstur kertas dan sprite ikon untuk adegan motion, lalu menyimpannya sebagai aset proyek.",
+      "pitfalls": [
+        "Jangan beralih ke CLI fallback otomatis; CLI butuh OPENAI_API_KEY dan permintaan eksplisit",
+        "Jangan pakai untuk memperluas sistem ikon/logo vektor yang sudah ada",
+        "Aset proyek jangan tertinggal hanya di folder generated_images bawaan"
+      ],
+      "skill_path": "skills/imagegen-skill/SKILL.md",
+      "example_path": "skills/imagegen-skill/example.svg"
+    },
+    {
+      "slug": "hatch-pet-skill",
+      "title": "$hatch-pet skill (openai/skills)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/cDdBUV5L40",
+      "resolved_url": "https://github.com/openai/skills/tree/main/skills/.curated/hatch-pet",
+      "http_status": 200,
+      "description_id": "Skill untuk membuat, memperbaiki, memvalidasi, dan mengemas pet animasi kompatibel Codex berupa atlas spritesheet 8x9 dengan sel tak terpakai transparan [VERIFIED]. Generasi visual didelegasikan ke $imagegen, sedangkan geometri atlas, validasi, contact sheet QA, dan packaging pet.json dikerjakan skrip deterministik bawaan. Masukan bisa konsep, isyarat brand, atau gambar referensi.",
+      "tags": [
+        "spritesheet",
+        "karakter",
+        "pet",
+        "atlas-8x9",
+        "codex-skill"
+      ],
+      "license": "Apache-2.0",
+      "verification": "verified",
+      "flow": [
+        "Tentukan nama, deskripsi, dan referensi karakter; bila brand saja, jalankan discovery dari sumber resmi dulu",
+        "Muat skill $imagegen dari ${CODEX_HOME:-$HOME/.codex}/skills/.system/imagegen/SKILL.md",
+        "Generate base pet sebagai referensi kanonis untuk semua baris animasi",
+        "Generate strip per state animasi dengan prompt ringkas spesifik-state, satu worker per job visual",
+        "Ekstrak frame, validasi baris, susun atlas 8x9 dengan skrip deterministik skill",
+        "Buat contact sheet + motion preview untuk QA visual, lalu kemas pet.json"
+      ],
+      "inputs": [
+        "Konsep/brand/referensi karakter",
+        "Nama dan deskripsi pet (opsional, bisa diinfer)",
+        "Skill $imagegen terpasang"
+      ],
+      "outputs": [
+        "Atlas spritesheet 8x9 transparan",
+        "pet.json",
+        "Contact sheet dan preview gerak QA"
+      ],
+      "example_use": "Maskot perusahaan diubah menjadi pet animasi Codex dengan baris idle, running, dan state lain dalam satu atlas.",
+      "pitfalls": [
+        "Jangan panggil Image API/CLI langsung; semua generasi lewat $imagegen",
+        "Hindari menyalin logo/teks terbaca dari brand ke sprite",
+        "Jangan buka semua PNG hasil generate di konteks induk; cukup contact sheet final untuk QA"
+      ],
+      "skill_path": "skills/hatch-pet-skill/SKILL.md",
+      "example_path": "skills/hatch-pet-skill/example.svg"
+    },
+    {
+      "slug": "shap-e",
+      "title": "Shap-E (OpenAI)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/RKGRZGtn7D",
+      "resolved_url": "https://github.com/openai/shap-e",
+      "http_status": 200,
+      "description_id": "Kode dan model resmi Shap-E untuk menghasilkan fungsi implisit 3D bersyarat teks atau gambar [VERIFIED]. Repo menyediakan notebook contoh text-to-3D, image-to-3D, dan encode model yang sudah ada. Push terakhir tercatat 2024-06-22 di GitHub API, jadi anggap proyek riset yang tidak aktif dikembangkan [VERIFIED].",
+      "tags": [
+        "text-to-3d",
+        "image-to-3d",
+        "model-3d",
+        "riset",
+        "python"
+      ],
+      "license": "MIT",
+      "verification": "verified",
+      "flow": [
+        "Clone repo dan pasang: pip install -e .",
+        "Text-to-3D: jalankan shap_e/examples/sample_text_to_3d.ipynb dengan prompt objek",
+        "Image-to-3D: pakai sample_image_to_3d.ipynb, hapus latar gambar masukan dulu",
+        "Encode model/trimesh yang ada: encode_model.ipynb, butuh Blender >= 3.3.1 dan env BLENDER_PATH",
+        "Render multiview hasil untuk QA bentuk dari beberapa sudut",
+        "Ekspor/pakai mesh hasil sebagai aset awal, bukan aset hero final tanpa poles"
+      ],
+      "inputs": [
+        "Prompt teks objek atau gambar satu view tanpa latar",
+        "Python + GPU untuk sampling model",
+        "Blender >=3.3.1 untuk jalur encode"
+      ],
+      "outputs": [
+        "Model 3D implisit/mesh hasil sampling",
+        "Render multiview untuk QA"
+      ],
+      "example_use": "Prototipe cepat objek 3D dari prompt 'kursi berbentuk alpukat' untuk eksplorasi bentuk sebelum modeling serius.",
+      "pitfalls": [
+        "Hasil model generatif bisa kasar; untuk hero asset tetap utamakan model berlisensi nyata",
+        "Repo tidak aktif sejak 2024; cek kompatibilitas dependensi Python/CUDA saat ini",
+        "Gambar masukan berlatar ramai menurunkan kualitas image-to-3D"
+      ],
+      "skill_path": "skills/shap-e/SKILL.md",
+      "example_path": "skills/shap-e/example.svg"
+    },
+    {
+      "slug": "game-studio-plugin",
+      "title": "Game Studio (plugin openai/plugins)",
+      "category": "motion-3d",
+      "source_url": "https://t.co/H0lY8fzBlJ",
+      "resolved_url": "https://github.com/openai/plugins/tree/main/plugins/game-studio",
+      "http_status": 200,
+      "description_id": "Plugin payung untuk merancang, memprototipe, dan merilis game browser 2D/3D dengan skill spesialis dan referensi starter [VERIFIED]. Jalur 2D defaultnya Phaser; jalur 3D memakai Three.js vanilla untuk TS/Vite polos atau React Three Fiber untuk React, aset GLB/glTF 2.0, dan referensi integrasi fisika Rapier. Lisensi MIT tercantum di plugin.json, walau repo induk tidak punya lisensi repo-level di GitHub API.",
+      "tags": [
+        "game-browser",
+        "threejs",
+        "react-three-fiber",
+        "rapier",
+        "phaser",
+        "gltf"
+      ],
+      "license": "MIT (plugin.json)",
+      "verification": "verified",
+      "flow": [
+        "Klasifikasi dulu: 2D Phaser, 3D Three.js polos, 3D React Three Fiber, atau pipeline aset",
+        "Kunci fantasi game, verb pemain, core loop, dan durasi sesi target",
+        "Route ke skill spesialis: three-webgl-game, react-three-fiber-game, phaser-2d-game, sprite-pipeline, atau web-3d-asset-pipeline",
+        "Bangun HUD DOM di atas canvas; untuk 3D pakai HUD low-chrome agar playfield dominan",
+        "Aset 3D dikirim sebagai GLB/glTF 2.0; fisika mengikuti referensi rapier-integration-starter",
+        "Tutup dengan playtest browser (game-playtest) sebelum menyebut siap produksi"
+      ],
+      "inputs": [
+        "Konsep game dan platform target",
+        "Pilihan stack 2D/3D dan framework",
+        "Aset sprite/model GLB"
+      ],
+      "outputs": [
+        "Prototipe game browser",
+        "Rencana stack + pipeline aset",
+        "Hasil playtest QA"
+      ],
+      "example_use": "Adegan interaktif 3D React: React Three Fiber untuk scene, Rapier untuk fisika, HUD DOM untuk skor dan menu.",
+      "pitfalls": [
+        "Jangan mulai dari 3D bila kebutuhan sebenarnya 2D; plugin ini default Phaser untuk 2D",
+        "Babylon/PlayCanvas hanya jalur perbandingan, bukan default kode plugin",
+        "Lisensi MIT hanya terverifikasi di plugin.json; repo openai/plugins tanpa lisensi repo-level"
+      ],
+      "skill_path": "skills/game-studio-plugin/SKILL.md",
+      "example_path": "skills/game-studio-plugin/example.svg"
+    },
+    {
+      "slug": "three-js",
+      "title": "three.js",
+      "category": "web-ui",
+      "source_url": "https://t.co/qh760nmO4I",
+      "resolved_url": "https://github.com/mrdoob/three.js",
+      "http_status": 200,
+      "description_id": "Pustaka JavaScript untuk grafis 3D di browser, terverifikasi dari repo mrdoob/three.js berdeskripsi JavaScript 3D Library. Cocok untuk adegan interaktif dengan kamera, cahaya, material, dan model yang dirender real-time. Lisensi MIT terverifikasi via GitHub API.",
+      "tags": [
+        "3d",
+        "webgl",
+        "javascript",
+        "rendering"
+      ],
+      "license": "MIT",
+      "verification": "verified",
+      "flow": [
+        "Pasang three di proyek web dan buat canvas/renderer WebGL",
+        "Bangun Scene, PerspectiveCamera, dan lampu sesuai komposisi",
+        "Tambahkan mesh/model (mis. GLTF) serta material dan tekstur",
+        "Atur kontrol orbit/scroll dan loop requestAnimationFrame",
+        "Tangani resize, devicePixelRatio, dan fallback bila WebGL gagal",
+        "Ukur FPS dan ukuran aset, lalu optimalkan geometri/tekstur"
+      ],
+      "inputs": [
+        "Model 3D/tekstur",
+        "Parameter kamera dan cahaya",
+        "Ukuran canvas"
+      ],
+      "outputs": [
+        "Adegan 3D interaktif di browser",
+        "Screenshot/frame render"
+      ],
+      "example_use": "Hero produk 3D yang bisa diputar pengguna sebelum membeli.",
+      "pitfalls": [
+        "Model besar membuat loading lambat dan FPS turun di GPU lemah",
+        "Lupa dispose geometri/material saat komponen unmount menimbulkan kebocoran memori",
+        "Aset model pihak ketiga tetap butuh lisensi sendiri, MIT hanya untuk pustakanya"
+      ],
+      "skill_path": "skills/three-js/SKILL.md",
+      "example_path": "skills/three-js/example.svg"
+    },
+    {
+      "slug": "react-bits",
+      "title": "React Bits",
+      "category": "web-ui",
+      "source_url": "https://t.co/T8gSbCJKej",
+      "resolved_url": "https://reactbits.dev/",
+      "http_status": 200,
+      "description_id": "Katalog komponen React beranimasi yang menurut meta situsnya gratis dan open source, mencakup teks animasi, latar, kartu interaktif, dan mikro-interaksi. Pengguna dapat melihat demo langsung lalu menyalin sumber komponen. Lisensi spesifik belum terverifikasi via GitHub API pada pengecekan ini.",
+      "tags": [
+        "react",
+        "komponen",
+        "animasi",
+        "ui"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Buka reactbits.dev dan pilih kategori teks/latar/kartu",
+        "Lihat demo langsung dan variasinya sebelum menyalin",
+        "Salin sumber komponen ke proyek React",
+        "Pasang dependensi yang disebut halaman komponen",
+        "Sesuaikan props, warna, dan durasi dengan design token proyek",
+        "Uji reduced-motion dan performa di halaman nyata"
+      ],
+      "inputs": [
+        "Proyek React",
+        "Pilihan komponen",
+        "Design token"
+      ],
+      "outputs": [
+        "Komponen React beranimasi siap adaptasi"
+      ],
+      "example_use": "Judul hero dengan efek teks animasi dan kartu fitur interaktif.",
+      "pitfalls": [
+        "Menyalin banyak efek sekaligus membuat halaman terasa ramai dan berat",
+        "Periksa lisensi komponen sebelum pemakaian komersial karena belum terverifikasi di sini",
+        "Animasi teks dapat mengganggu keterbacaan dan aksesibilitas"
+      ],
+      "skill_path": "skills/react-bits/SKILL.md",
+      "example_path": "skills/react-bits/example.svg"
+    },
+    {
+      "slug": "animate-ui",
+      "title": "Animate UI",
+      "category": "web-ui",
+      "source_url": "https://t.co/FLhytypIRa",
+      "resolved_url": "https://animate-ui.com/",
+      "http_status": 200,
+      "description_id": "Primitif animasi untuk React yang menurut meta situsnya menjadi pengganti drop-in bagi Radix UI, Base UI, dan React Aria, dibangun dengan Motion. Idenya mengganti import agar komponen shadcn/ui yang sudah ada ikut beranimasi. Lisensi belum terverifikasi via GitHub API.",
+      "tags": [
+        "react",
+        "motion",
+        "radix",
+        "shadcn",
+        "primitif"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Pastikan proyek memakai shadcn/ui dengan Radix/Base UI/React Aria",
+        "Pilih primitif Animate UI yang setara komponen saat ini",
+        "Ganti import ke versi Animate UI sesuai dokumentasi situs",
+        "Pasang dependensi Motion bila diminta",
+        "Uji transisi buka/tutup, fokus, dan keyboard",
+        "Sesuaikan durasi/easing agar konsisten antar komponen"
+      ],
+      "inputs": [
+        "Komponen shadcn/ui yang ada",
+        "Pilihan primitif"
+      ],
+      "outputs": [
+        "Komponen UI dengan transisi animasi"
+      ],
+      "example_use": "Dialog dan dropdown shadcn yang membuka dengan transisi halus tanpa menulis ulang logika.",
+      "pitfalls": [
+        "Versi primitif yang tidak cocok dengan versi Radix/Base UI dapat merusak perilaku",
+        "Animasi keluar sering bentrok dengan unmount",
+        "Jangan mengorbankan aksesibilitas demi transisi"
+      ],
+      "skill_path": "skills/animate-ui/SKILL.md",
+      "example_path": "skills/animate-ui/example.svg"
+    },
+    {
+      "slug": "magic-ui",
+      "title": "Magic UI",
+      "category": "web-ui",
+      "source_url": "https://t.co/znsbNVMGuI",
+      "resolved_url": "https://magicui.design/",
+      "http_status": 200,
+      "description_id": "Situs magicui.design terjangkau HTTP 200, tetapi judul/meta tidak terbaca pada fetch teks ini sehingga detail katalog tidak diklaim dari meta. Dari konteks tautan, ini pustaka komponen UI beranimasi untuk web modern, umumnya dipakai bersama React/Tailwind/shadcn. Lisensi belum terverifikasi via GitHub API karena rate limit saat pengecekan repo terkait.",
+      "tags": [
+        "react",
+        "komponen",
+        "animasi",
+        "landing-page"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka magicui.design dan verifikasi katalog komponen terkini",
+        "Pilih satu komponen untuk satu seksi, bukan menumpuk efek",
+        "Ikuti perintah instalasi resmi di halaman komponen tersebut",
+        "Pastikan proyek sudah punya Tailwind dan fondasi shadcn bila diminta",
+        "Sesuaikan warna/durasi dengan identitas merek",
+        "Audit performa dan keterbacaan sebelum rilis"
+      ],
+      "inputs": [
+        "Proyek React/Tailwind",
+        "Pilihan komponen"
+      ],
+      "outputs": [
+        "Seksi landing page beranimasi"
+      ],
+      "example_use": "Marquee logo dan tombol CTA beranimasi di landing page produk.",
+      "pitfalls": [
+        "Meta situs tidak terbaca pada fetch ini, jadi jangan kutip jumlah komponen/lisensi tanpa cek ulang",
+        "Efek beam/shimmer berlebihan membuat desain terlihat generik",
+        "Komponen salin-tempel tidak ter-update otomatis"
+      ],
+      "skill_path": "skills/magic-ui/SKILL.md",
+      "example_path": "skills/magic-ui/example.svg"
+    },
+    {
+      "slug": "cult-ui",
+      "title": "Cult UI",
+      "category": "web-ui",
+      "source_url": "https://t.co/JaZvCteo97",
+      "resolved_url": "https://www.cult-ui.com/",
+      "http_status": 200,
+      "description_id": "Menurut meta situsnya, Cult UI menyediakan komponen shadcn UI open-source, blok beranimasi, dan template penuh yang bisa disalin ke proyek TypeScript/Next.js. Cocok untuk mempercepat seksi halaman yang dinamis dengan gaya modern. Lisensi spesifik belum terverifikasi via GitHub API.",
+      "tags": [
+        "shadcn",
+        "nextjs",
+        "typescript",
+        "blok",
+        "template"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Buka cult-ui.com dan pilih komponen/blok/template",
+        "Periksa pratinjau dan kebutuhan TypeScript/Next.js",
+        "Salin kode ke proyek dan pasang dependensinya",
+        "Ganti konten contoh dengan data nyata",
+        "Selaraskan token warna/radius dengan shadcn proyek",
+        "Uji responsif dan keadaan kosong/loading"
+      ],
+      "inputs": [
+        "Proyek Next.js/TypeScript",
+        "Konten seksi"
+      ],
+      "outputs": [
+        "Blok UI beranimasi siap adaptasi"
+      ],
+      "example_use": "Seksi fitur Next.js dengan blok beranimasi dari katalog Cult UI.",
+      "pitfalls": [
+        "Template penuh dapat membawa gaya yang bertabrakan dengan design system sendiri",
+        "Periksa lisensi tiap blok/template sebelum komersial",
+        "Kode salinan menjadi tanggung jawab pemeliharaan tim"
+      ],
+      "skill_path": "skills/cult-ui/SKILL.md",
+      "example_path": "skills/cult-ui/example.svg"
+    },
+    {
+      "slug": "21st-dev",
+      "title": "21st Dev",
+      "category": "web-ui",
+      "source_url": "https://t.co/Kq3Ew7Jo6e",
+      "resolved_url": "https://21st.dev/",
+      "http_status": 200,
+      "description_id": "Menurut meta situsnya, 21st adalah katalog besar komponen React dan Tailwind CSS, template, serta tema shadcn karya design engineer. Pengguna dapat melihat pratinjau langsung dan memasang dengan satu perintah, termasuk untuk agen AI. Lisensi tiap komponen belum terverifikasi dan dapat berbeda per kreator.",
+      "tags": [
+        "react",
+        "tailwind",
+        "shadcn",
+        "katalog",
+        "template"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Cari komponen berdasarkan kebutuhan seksi di 21st.dev",
+        "Lihat pratinjau langsung dan nama kreatornya",
+        "Periksa lisensi/ketentuan komponen sebelum memasang",
+        "Jalankan perintah instalasi yang disediakan halaman komponen",
+        "Adaptasi props dan token ke design system proyek",
+        "Catat sumber komponen untuk atribusi/pemeliharaan"
+      ],
+      "inputs": [
+        "Kebutuhan seksi UI",
+        "Proyek React/Tailwind"
+      ],
+      "outputs": [
+        "Komponen terpasang dari katalog"
+      ],
+      "example_use": "Mencari komponen pricing React siap pasang untuk halaman SaaS.",
+      "pitfalls": [
+        "Lisensi dan kualitas bervariasi per kreator",
+        "Komponen populer dapat membuat banyak situs terlihat sama",
+        "Perintah instalasi dari katalog harus dibaca sebelum dijalankan"
+      ],
+      "skill_path": "skills/21st-dev/SKILL.md",
+      "example_path": "skills/21st-dev/example.svg"
+    },
+    {
+      "slug": "shadcn-ui",
+      "title": "shadcn/ui",
+      "category": "web-ui",
+      "source_url": "https://t.co/kPMhVqhan0",
+      "resolved_url": "https://ui.shadcn.com/",
+      "http_status": 200,
+      "description_id": "Menurut meta situsnya, shadcn/ui adalah fondasi design system berupa komponen yang dapat dikomposisi dan aksesibel dengan default yang dipikirkan matang. Kode komponen menjadi milik proyek sehingga dapat diubah dan diperluas, bukan kotak hitam. Lisensi belum terverifikasi via GitHub API pada pengecekan ini.",
+      "tags": [
+        "react",
+        "design-system",
+        "komponen",
+        "aksesibilitas"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Siapkan proyek React dengan Tailwind sesuai panduan ui.shadcn.com",
+        "Inisialisasi konfigurasi shadcn/ui di proyek",
+        "Tambahkan hanya komponen yang dibutuhkan",
+        "Ubah token warna/radius/font menjadi identitas merek",
+        "Bangun pola halaman dari komponen dasar yang konsisten",
+        "Uji aksesibilitas keyboard, fokus, dan kontras"
+      ],
+      "inputs": [
+        "Proyek React/Tailwind",
+        "Design token"
+      ],
+      "outputs": [
+        "Pustaka komponen milik proyek"
+      ],
+      "example_use": "Fondasi dashboard dengan dialog, tabel, dan form yang konsisten.",
+      "pitfalls": [
+        "Menambah semua komponen sekaligus membengkakkan repo",
+        "Default shadcn tanpa kustomisasi terlihat generik",
+        "Pembaruan komponen salinan harus dilakukan manual"
+      ],
+      "skill_path": "skills/shadcn-ui/SKILL.md",
+      "example_path": "skills/shadcn-ui/example.svg"
+    },
+    {
+      "slug": "3d-website-dev-recordmee",
+      "title": "3D Website Dev (recordmee)",
+      "category": "web-ui",
+      "source_url": "https://t.co/WLDFYPwc43",
+      "resolved_url": "https://design.recordmee.com/",
+      "http_status": 200,
+      "description_id": "Tautan mengarah ke design.recordmee.com lalu ter-redirect ke recordmee.com, yang meta-nya menyebut inspirasi desain dan sumber daya dari video kreator. Situs menawarkan prompt AI dan skill untuk membuat ulang desain dengan menjaga kepemilikan serta atribusi kreator. Halaman spesifik 3D tidak tertahan pada redirect, jadi entri ini partial.",
+      "tags": [
+        "inspirasi",
+        "3d",
+        "prompt",
+        "atribusi"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka design.recordmee.com dan catat redirect ke recordmee.com",
+        "Cari video/referensi desain 3D yang relevan",
+        "Baca prompt/skill dan ketentuan atribusi kreatornya",
+        "Tulis ulang konsep dengan aset dan merek sendiri",
+        "Bangun prototipe 3D (mis. three.js) dari referensi gerak/kamera",
+        "Bandingkan hasil dengan referensi tanpa menyalin aset kreator"
+      ],
+      "inputs": [
+        "Referensi desain 3D",
+        "Aset merek sendiri"
+      ],
+      "outputs": [
+        "Prototipe situs 3D terinspirasi referensi"
+      ],
+      "example_use": "Mengambil inspirasi gerak kamera situs 3D untuk hero portofolio sendiri.",
+      "pitfalls": [
+        "Redirect ke root membuat halaman spesifik tidak terverifikasi",
+        "Jangan menyalin aset/desain kreator tanpa hak dan atribusi",
+        "Prompt siap pakai dapat menghasilkan tiruan yang terlalu dekat"
+      ],
+      "skill_path": "skills/3d-website-dev-recordmee/SKILL.md",
+      "example_path": "skills/3d-website-dev-recordmee/example.svg"
+    },
+    {
+      "slug": "premium-3d-website-recordmee",
+      "title": "Premium 3D Website (recordmee)",
+      "category": "web-ui",
+      "source_url": "https://t.co/aRPiM1ou6x",
+      "resolved_url": "https://3d.site.recordmee.com/",
+      "http_status": 200,
+      "description_id": "Tautan mengarah ke 3d.site.recordmee.com lalu ter-redirect ke recordmee.com, platform inspirasi desain berbasis video kreator dengan prompt AI dan skill pembuatan ulang. Karena halaman premium 3D spesifik tidak tertahan, fitur premium tidak diklaim di sini. Lisensi dan harga belum terverifikasi.",
+      "tags": [
+        "inspirasi",
+        "3d",
+        "premium",
+        "prompt"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka 3d.site.recordmee.com dan catat redirect ke recordmee.com",
+        "Verifikasi manual apakah ada halaman/template premium 3D",
+        "Baca ketentuan harga, lisensi, dan atribusi sebelum membeli",
+        "Pilih referensi gerak/kamera, lalu buat aset sendiri",
+        "Implementasikan dengan three.js dan ukur FPS",
+        "Audit kemiripan dan hak pakai sebelum publikasi"
+      ],
+      "inputs": [
+        "Referensi 3D premium",
+        "Anggaran bila berbayar"
+      ],
+      "outputs": [
+        "Konsep situs 3D interaktif lanjutan"
+      ],
+      "example_use": "Menilai referensi situs 3D premium untuk landing page produk flagship.",
+      "pitfalls": [
+        "Klaim premium/harga tidak terverifikasi karena redirect ke root",
+        "Membeli tanpa membaca lisensi dapat membatasi pemakaian komersial",
+        "Efek 3D berat dapat merusak konversi di mobile"
+      ],
+      "skill_path": "skills/premium-3d-website-recordmee/SKILL.md",
+      "example_path": "skills/premium-3d-website-recordmee/example.svg"
+    },
+    {
+      "slug": "enterprise-skills-lounchpad",
+      "title": "Enterprise Skills (lounchpad)",
+      "category": "web-ui",
+      "source_url": "https://t.co/kTW4iGtova",
+      "resolved_url": "https://skill.lounchpad.com/",
+      "http_status": 200,
+      "description_id": "Tautan skill.lounchpad.com ter-redirect ke lounchpad.com yang menyebut alat desain gratis dengan prompt satu klik atau DESIGN.md. Meta situs mengklaim ratusan design system, prompt siap pakai, dan Claude Skills; angka tersebut klaim situs, belum diaudit. Lisensi paket skill belum terverifikasi.",
+      "tags": [
+        "skill",
+        "prompt",
+        "design-md",
+        "claude"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka skill.lounchpad.com dan catat redirect ke lounchpad.com",
+        "Pilih design system/prompt yang sesuai merek",
+        "Unduh atau salin DESIGN.md/prompt satu klik",
+        "Tinjau isi skill sebelum dipasang ke agen",
+        "Terapkan pada satu halaman uji dan bandingkan hasilnya",
+        "Simpan versi yang dipakai beserta sumbernya"
+      ],
+      "inputs": [
+        "Arah merek",
+        "Agen koding"
+      ],
+      "outputs": [
+        "Prompt/DESIGN.md/skill desain"
+      ],
+      "example_use": "Mengambil DESIGN.md awal untuk menyelaraskan UI hasil agen koding.",
+      "pitfalls": [
+        "Angka katalog adalah klaim meta situs, bukan hasil audit",
+        "Skill pihak ketiga harus dibaca sebelum dijalankan agen",
+        "Design system siap pakai dapat mengaburkan identitas merek"
+      ],
+      "skill_path": "skills/enterprise-skills-lounchpad/SKILL.md",
+      "example_path": "skills/enterprise-skills-lounchpad/example.svg"
+    },
+    {
+      "slug": "taste-skill-leonxlnx",
+      "title": "Taste Skill (Leonxlnx)",
+      "category": "web-ui",
+      "source_url": "https://t.co/L7otmx0DHM",
+      "resolved_url": "https://github.com/Leonxlnx",
+      "http_status": 200,
+      "description_id": "Tautan hanya mengarah ke profil GitHub Leonxlnx (Leon Lin), yang meta-nya menyebut banyak repositori, bukan repo taste skill spesifik. Karena itu isi, cara instalasi, dan lisensi skill estetika tersebut belum terverifikasi dari tautan ini. Entri dipertahankan sebagai penunjuk profil untuk penelusuran lanjutan.",
+      "tags": [
+        "skill",
+        "estetika",
+        "github",
+        "profil"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "partial",
+      "flow": [
+        "Buka profil github.com/Leonxlnx",
+        "Cari repositori taste/design skill yang dimaksud",
+        "Verifikasi README, lisensi, dan tanggal commit repo tersebut",
+        "Baca isi SKILL.md sebelum memasang ke agen",
+        "Uji pada satu tugas UI dan nilai perubahan selera desainnya",
+        "Catat repo dan commit yang dipakai"
+      ],
+      "inputs": [
+        "Profil GitHub",
+        "Tugas UI uji"
+      ],
+      "outputs": [
+        "Skill estetika terverifikasi atau penolakan beralasan"
+      ],
+      "example_use": "Menelusuri skill selera desain dari profil kreator sebelum dipakai agen.",
+      "pitfalls": [
+        "Tautan profil bukan bukti repo/skill tertentu",
+        "Jangan memasang skill tanpa membaca instruksinya",
+        "Selera desain subjektif; ukur dengan contoh sebelum/sesudah"
+      ],
+      "skill_path": "skills/taste-skill-leonxlnx/SKILL.md",
+      "example_path": "skills/taste-skill-leonxlnx/example.svg"
+    },
+    {
+      "slug": "thinkui",
+      "title": "ThinkUI",
+      "category": "web-ui",
+      "source_url": "https://t.co/qHzFOuktnB",
+      "resolved_url": "https://thinkui.xyz/",
+      "http_status": 200,
+      "description_id": "Menurut meta situsnya, ThinkUI adalah server MCP yang memberi agen koding referensi antarmuka nyata berupa layar, alur, komponen siap pakai, font, dan ikon beranimasi. Tujuannya agar struktur dan tampilan hasil agen lebih rapi berbasis referensi. Lisensi dan harga belum terverifikasi.",
+      "tags": [
+        "mcp",
+        "referensi-ui",
+        "agen",
+        "komponen"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Buka thinkui.xyz dan baca cara koneksi MCP-nya",
+        "Hubungkan server MCP ThinkUI ke agen koding yang didukung",
+        "Minta agen mencari referensi layar/alur sebelum menulis UI",
+        "Pilih referensi yang sesuai produk, bukan meniru merek lain",
+        "Implementasikan dengan design token proyek",
+        "Bandingkan hasil dengan referensi dan perbaiki jarak/tipografi"
+      ],
+      "inputs": [
+        "Agen koding mendukung MCP",
+        "Kebutuhan layar"
+      ],
+      "outputs": [
+        "UI berbasis referensi nyata"
+      ],
+      "example_use": "Agen mencari referensi alur onboarding sebelum membangun layar pendaftaran.",
+      "pitfalls": [
+        "Referensi nyata dapat menggoda peniruan identitas produk lain",
+        "Koneksi MCP pihak ketiga perlu tinjauan keamanan dan biaya",
+        "Kualitas hasil tetap bergantung prompt dan token proyek"
+      ],
+      "skill_path": "skills/thinkui/SKILL.md",
+      "example_path": "skills/thinkui/example.svg"
+    },
+    {
+      "slug": "uizze",
+      "title": "Uizze",
+      "category": "web-ui",
+      "source_url": "https://t.co/DsoyRd1iJU",
+      "resolved_url": "https://uizze.com/",
+      "http_status": 200,
+      "description_id": "Menurut meta situsnya, Uizze memberi agen seperti Claude Code, Codex, dan Cursor referensi aplikasi nyata, font, dan ikon agar UI terlihat dirancang, bukan generik. Ini alat peningkatan selera visual untuk agen koding. Lisensi, harga, dan cara koneksi detail belum terverifikasi di sini.",
+      "tags": [
+        "agen",
+        "referensi-ui",
+        "font",
+        "ikon"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Buka uizze.com dan verifikasi dukungan agen yang dipakai",
+        "Hubungkan Uizze sesuai petunjuk situs",
+        "Minta agen mengambil referensi aplikasi/font/ikon yang relevan",
+        "Saring referensi agar sesuai merek dan lisensi aset",
+        "Bangun UI lalu bandingkan dengan referensi",
+        "Iterasi tipografi, jarak, dan ikon sampai tidak generik"
+      ],
+      "inputs": [
+        "Agen koding",
+        "Arah merek"
+      ],
+      "outputs": [
+        "UI agen dengan referensi visual nyata"
+      ],
+      "example_use": "Memperbaiki dashboard hasil Codex yang terlihat generik dengan referensi aplikasi nyata.",
+      "pitfalls": [
+        "Font/ikon referensi tetap tunduk lisensi masing-masing",
+        "Jangan meniru identitas aplikasi referensi",
+        "Detail koneksi/harga harus diverifikasi di situs"
+      ],
+      "skill_path": "skills/uizze/SKILL.md",
+      "example_path": "skills/uizze/example.svg"
+    },
+    {
+      "slug": "outclass",
+      "title": "Outclass",
+      "category": "web-ui",
+      "source_url": "https://t.co/3Dkp59XIzf",
+      "resolved_url": "https://outclass.design/",
+      "http_status": 200,
+      "description_id": "Menurut meta situsnya, Outclass adalah perancang aplikasi AI untuk aplikasi mobile dan Figma: deskripsikan aplikasi, lalu setiap layar mobile dirancang dan dapat diedit serta disalin ke Figma sebagai layer nyata. Cocok untuk eksplorasi cepat alur mobile. Lisensi/harga belum terverifikasi.",
+      "tags": [
+        "ai",
+        "mobile",
+        "figma",
+        "desain-aplikasi"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Buka outclass.design dan tulis deskripsi aplikasi serta alur utama",
+        "Hasilkan rancangan layar mobile",
+        "Tinjau konsistensi navigasi dan keadaan kosong/error",
+        "Salin ke Figma sebagai layer yang dapat diedit",
+        "Rapikan komponen, token, dan tipografi di Figma",
+        "Uji prototipe dengan pengguna sebelum implementasi"
+      ],
+      "inputs": [
+        "Deskripsi aplikasi",
+        "Daftar layar/alur"
+      ],
+      "outputs": [
+        "Rancangan layar mobile di Figma"
+      ],
+      "example_use": "Membuat draf seluruh layar aplikasi pemesanan untuk dirapikan di Figma.",
+      "pitfalls": [
+        "Hasil AI dapat melewatkan keadaan error dan aksesibilitas",
+        "Layer Figma hasil salinan perlu dirapikan menjadi komponen",
+        "Periksa hak pakai hasil desain pada ketentuan layanan"
+      ],
+      "skill_path": "skills/outclass/SKILL.md",
+      "example_path": "skills/outclass/example.svg"
+    },
+    {
+      "slug": "impeccable",
+      "title": "Impeccable",
+      "category": "web-ui",
+      "source_url": "https://t.co/fNRmUGcUXZ",
+      "resolved_url": "https://impeccable.style/",
+      "http_status": 200,
+      "description_id": "Menurut meta situsnya, Impeccable adalah standar mutu untuk hasil yang dibangun dengan agen AI: di dalam agen ia menghilangkan slop, memperbaiki yang ada, membuat yang baru, dan memeriksanya. Posisinya sebagai lapisan kritik/perbaikan kualitas tampilan web. Lisensi dan cara instalasi detail belum terverifikasi.",
+      "tags": [
+        "agen",
+        "kualitas-ui",
+        "kritik-desain",
+        "anti-slop"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Buka impeccable.style dan baca cara pemasangan ke agen",
+        "Pasang pada satu proyek uji terlebih dahulu",
+        "Minta agen mengaudit UI yang ada terhadap standar Impeccable",
+        "Terapkan perbaikan bertahap dan tinjau diff visual",
+        "Minta pemeriksaan ulang setelah perbaikan",
+        "Simpan temuan yang berulang sebagai aturan proyek"
+      ],
+      "inputs": [
+        "UI hasil agen",
+        "Agen koding"
+      ],
+      "outputs": [
+        "UI yang diaudit dan diperbaiki"
+      ],
+      "example_use": "Menghilangkan tampilan generik hasil agen pada landing page sebelum rilis.",
+      "pitfalls": [
+        "Standar mutu subjektif; tetap perlu penilaian manusia",
+        "Perbaikan otomatis dapat mengubah identitas merek",
+        "Baca instruksi skill sebelum memberi akses agen"
+      ],
+      "skill_path": "skills/impeccable/SKILL.md",
+      "example_path": "skills/impeccable/example.svg"
+    },
+    {
+      "slug": "codex-cli",
+      "title": "Codex CLI",
+      "category": "web-ui",
+      "source_url": "https://t.co/ZmY8159qaM",
+      "resolved_url": "https://github.com/openai/codex",
+      "http_status": 200,
+      "description_id": "Repo openai/codex terverifikasi via GitHub API sebagai agen koding ringan yang berjalan di terminal. Fetch halaman GitHub gagal pada pengecekan ini, tetapi API publik mengonfirmasi repo dan lisensi Apache-2.0. Ini infrastruktur agen, bukan pustaka UI.",
+      "tags": [
+        "agent-infra",
+        "cli",
+        "agen-koding",
+        "terminal"
+      ],
+      "license": "Apache-2.0",
+      "verification": "partial",
+      "flow": [
+        "Buka repo openai/codex dan baca README instalasi terkini",
+        "Pasang Codex CLI sesuai platform",
+        "Masuk/autentikasi sesuai petunjuk resmi",
+        "Jalankan di repo uji dengan batas izin yang jelas",
+        "Beri tugas kecil, tinjau diff, lalu naikkan cakupan",
+        "Catat versi dan konfigurasi yang dipakai"
+      ],
+      "inputs": [
+        "Terminal",
+        "Repo kode",
+        "Akun/akses yang disyaratkan"
+      ],
+      "outputs": [
+        "Perubahan kode oleh agen terminal"
+      ],
+      "example_use": "Meminta agen terminal memperbaiki bug UI dan menunjukkan diff untuk ditinjau.",
+      "pitfalls": [
+        "Halaman GitHub tidak ter-fetch di sini; verifikasi perintah instalasi di README",
+        "Agen terminal dapat mengubah banyak file; gunakan git dan tinjau diff",
+        "Biaya/kuota model terpisah dari lisensi Apache-2.0 kode CLI"
+      ],
+      "skill_path": "skills/codex-cli/SKILL.md",
+      "example_path": "skills/codex-cli/example.svg"
+    },
+    {
+      "slug": "codex-plugins",
+      "title": "Codex Plugins",
+      "category": "web-ui",
+      "source_url": "https://t.co/F1lx5TqPxE",
+      "resolved_url": "https://github.com/openai/plugins",
+      "http_status": 200,
+      "description_id": "Repo openai/plugins terverifikasi berjudul OpenAI Plugins. GitHub API tidak mendeteksi lisensi pada repo ini, sehingga lisensinya belum terverifikasi. Ini infrastruktur plugin agen, bukan komponen UI.",
+      "tags": [
+        "agent-infra",
+        "plugin",
+        "codex"
+      ],
+      "license": "Belum terverifikasi",
+      "verification": "verified",
+      "flow": [
+        "Inventarisasi plugin di repo openai/plugins",
+        "Baca README plugin yang relevan",
+        "Periksa izin dan dependensi plugin",
+        "Pasang pada lingkungan uji Codex",
+        "Uji satu alur kerja",
+        "Dokumentasikan commit plugin"
+      ],
+      "inputs": [
+        "Codex",
+        "Kebutuhan plugin"
+      ],
+      "outputs": [
+        "Plugin Codex terpasang dan teruji"
+      ],
+      "example_use": "Menambah plugin Codex setelah meninjau izinnya.",
+      "pitfalls": [
+        "Tidak ada lisensi terdeteksi via API",
+        "Plugin dapat meminta akses luas",
+        "Isi repo dapat berubah; catat commit"
+      ],
+      "skill_path": "skills/codex-plugins/SKILL.md",
+      "example_path": "skills/codex-plugins/example.svg"
+    },
+    {
+      "slug": "apps-sdk-examples",
+      "title": "Apps SDK Examples",
+      "category": "web-ui",
+      "source_url": "https://t.co/Ie7797H7sh",
+      "resolved_url": "https://github.com/openai/openai-apps-sdk-examples",
+      "http_status": 403,
+      "description_id": "Repo contoh Apps SDK terverifikasi via GitHub API sebagai example apps for the Apps SDK, dengan lisensi MIT. Fetch halaman memberi 403, jadi detail contoh tidak diklaim. Ini infrastruktur contoh SDK aplikasi agen.",
+      "tags": [
+        "agent-infra",
+        "sdk",
+        "contoh",
+        "aplikasi"
+      ],
+      "license": "MIT",
+      "verification": "partial",
+      "flow": [
+        "Daftar contoh di repo tersebut",
+        "Pilih contoh terdekat dengan kebutuhan",
+        "Baca README dan syarat akun/kunci API",
+        "Jalankan contoh apa adanya",
+        "Ubah satu fitur lalu uji lagi",
+        "Catat lisensi MIT dan atribusi"
+      ],
+      "inputs": [
+        "Akses SDK bila disyaratkan",
+        "Lingkungan pengembangan"
+      ],
+      "outputs": [
+        "Contoh Apps SDK berjalan"
+      ],
+      "example_use": "Memulai aplikasi Apps SDK dari contoh resmi terdekat.",
+      "pitfalls": [
+        "Halaman repo 403 saat fetch",
+        "API berbayar terpisah dari lisensi MIT",
+        "Jangan salin kredensial contoh ke produksi"
+      ],
+      "skill_path": "skills/apps-sdk-examples/SKILL.md",
+      "example_path": "skills/apps-sdk-examples/example.svg"
+    },
+    {
+      "category": "referensi",
+      "description_id": "Galeri tidak resmi berisi 528 contoh video dari X (Motion 269, Games 165, Ads 47, Other 42, Web 5; data per 2026-12-13) dengan search, chip filter kategori/tag + toggle with-prompt, sort views/tanggal/likes, grid kartu preview video, dan modal detail berisi penulis, metadata, serta prompt yang bisa disalin bila penulis membagikannya (hanya 35 dari 528 item). Dipakai Maringai hanya sebagai referensi pola UI galeri prompt/skill, bukan untuk disalin desain atau kontennya. Klaim model GPT-6.3 Astra tidak terverifikasi dalam analisis ini.",
+      "example_use": "Saat merancang halaman galeri crawler-skill-library: ambil pola search-first di hero, chip kategori/tag dengan hitungan, badge kelengkapan di kartu, dan detail dua panel dengan kotak salin berlabel provenance, lalu beri status verifikasi + lisensi per entri dan URL state penuh yang tidak dimiliki referensi.",
+      "flow": [
+        "Fetch halaman dan catat bukti: status HTTP, judul, teks terlihat, serta struktur HTML/CSS/JS dan file data yang dimuat runtime.",
+        "Ukur isi dari data ter-fetch (jumlah item, kategori, tag, kelengkapan prompt) sebagai agregat, tanpa menyalin prompt/video individual.",
+        "Bedah pola: header, hero + statistik + search, chip facet berhitungan, grid kartu, modal detail dua panel, copy prompt berprovenance, deep-link, dan strategi preview lazy.",
+        "Pisahkan kelebihan pola yang layak diadopsi dari kekurangan yang harus dihindari (lisensi/status verifikasi per item, URL state, sort bias views, judul kartu).",
+        "Terapkan pola terpilih dengan identitas visual orisinal Maringai (token warna, tipografi, radius, bahasa sendiri) dan uji berdampingan agar tidak terbaca sebagai salinan."
+      ],
+      "http_status": 200,
+      "inputs": [
+        "URL galeri referensi",
+        "Tujuan adopsi pola (bukan salin desain)"
+      ],
+      "license": "Belum terverifikasi",
+      "outputs": [
+        "Catatan pola UI yang diadopsi/ditolak",
+        "Token desain orisinal sendiri"
+      ],
+      "pitfalls": [
+        "jangan salin 1:1",
+        "Jangan salin identitas visualnya: gradien lavendel-biru, mosaik thumbnail miring, logo/terminal Codex, paket font, dan teks Inggrisnya.",
+        "Jangan salin kontennya: video dan prompt milik penulis X masing-masing, lisensi belum terverifikasi.",
+        "Jangan jadikan klaim model GPT-6.3 Astra atau angka views/likes sebagai fakta; situsnya sendiri menyatakan unofficial dan klaim itu tidak terverifikasi di sini.",
+        "Hindari janji copy-prompt bila kelengkapan rendah (referensi hanya 35/528); tampilkan status kelengkapan/verifikasi per entri.",
+        "Hindari sort default berbasis popularitas dan filter tanpa URL state; katalog skill butuh relevansi, verifikasi, dan tautan yang bisa dibagikan."
+      ],
+      "resolved_url": "https://gpt6-3-library.vercel.app/",
+      "slug": "astra-gallery",
+      "source_url": "https://gpt6-3-library.vercel.app/",
+      "tags": [
+        "galeri",
+        "referensi-ui",
+        "prompt-library"
+      ],
+      "title": "GPT-6.3 Astra Library (referensi)",
+      "verification": "verified",
+      "skill_path": "skills/astra-gallery/SKILL.md",
+      "example_path": "skills/astra-gallery/example.svg"
+    },
+    {
+      "slug": "hist-skill-motion-design-studio",
+      "title": "Skill Motion Design Studio",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Skill custom untuk mengarahkan spot produk: satu objek terlacak, beat sheet, prototipe shot tersulit, lalu render deterministik sebagai fungsi waktu. Isi folder 3 file, 16.621 byte, dengan metode sumber lengkap di references/source.md.",
+      "tags": [
+        "motion",
+        "video",
+        "skill",
+        "produk"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/custom-skills/motion_design_studio",
+      "flow": [
+        "Baca references/source.md",
+        "Tulis premis dan objek terlacak",
+        "Blok beat sebelum polish",
+        "Prototipe shot tersulit",
+        "Render dan decode-check ekspor"
+      ],
+      "inputs": [
+        "Brief produk",
+        "Aset/logo bila ada"
+      ],
+      "outputs": [
+        "SKILL.md 2.259 byte",
+        "references/source.md",
+        "skill.yaml",
+        "Total 3 file / 16.621 byte"
+      ],
+      "example_use": "Pakai sebagai pengarah spot produk, dipasangkan dengan D3 Motion Pro dan Video Code Studio.",
+      "pitfalls": [
+        "Skill mengarahkan proses; renderer aktual bergantung alat yang tersedia di mesin tujuan."
+      ],
+      "existing_skill": "~/workspace/custom-skills/motion_design_studio/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-skill-motion-design-studio/SKILL.md",
+      "example_path": "skills/hist-skill-motion-design-studio/example.svg"
+    },
+    {
+      "slug": "hist-skill-d3motion-pro",
+      "title": "Skill D3 Motion Pro",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Skill custom untuk UI dan motion graphics berbasis fisika spring, token desain, dan helper JavaScript deterministik. Isi folder 8 file, 40.640 byte, termasuk scripts/d3motion-core.js.",
+      "tags": [
+        "motion",
+        "ui",
+        "spring",
+        "skill"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/custom-skills/d3motion_pro",
+      "flow": [
+        "Pilih mode UI interaktif atau motion deterministik",
+        "Baca referensi token/interaksi atau motion-engine/ui-patterns",
+        "Inline d3motion-core.js untuk HTML mandiri",
+        "Cek frame awal, tengah, dan hold akhir"
+      ],
+      "inputs": [
+        "Brief UI/video"
+      ],
+      "outputs": [
+        "SKILL.md 2.574 byte",
+        "4 referensi + source-SKILL.md",
+        "scripts/d3motion-core.js",
+        "Total 8 file / 40.640 byte"
+      ],
+      "example_use": "Pakai untuk micro-interaction dan animasi produk 60/120 fps tanpa kurva linear generik.",
+      "pitfalls": [
+        "Spring harus dipilih per elemen; verifikasi frame tetap wajib."
+      ],
+      "existing_skill": "~/workspace/custom-skills/d3motion_pro/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-skill-d3motion-pro/SKILL.md",
+      "example_path": "skills/hist-skill-d3motion-pro/example.svg"
+    },
+    {
+      "slug": "hist-skill-video-code-studio",
+      "title": "Skill Video Code Studio",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Skill custom untuk routing katalog 662 skill video, bedah video referensi menjadi spec remake, dan produksi film code-only sampai ekspor terverifikasi. Isi folder 23 file, 852.758 byte, termasuk katalog JSON dan dua script Python.",
+      "tags": [
+        "video",
+        "katalog",
+        "reverse-video",
+        "skill"
+      ],
+      "license": "Lihat LICENSE/NOTICE di folder skill",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/custom-skills/video_code_studio",
+      "flow": [
+        "Query katalog dengan query_skills.py",
+        "Atau probe referensi dengan reverse_video_probe.py dan inspeksi storyboard",
+        "Kunci kontrak delivery",
+        "Storyboard beat, cek 8-12 keyframe, render, ffprobe"
+      ],
+      "inputs": [
+        "Topik video atau file referensi"
+      ],
+      "outputs": [
+        "SKILL.md 2.203 byte",
+        "14 referensi kategori + source-SKILL.md",
+        "resources/skills_catalog.json",
+        "scripts/query_skills.py dan reverse_video_probe.py",
+        "LICENSE dan NOTICE",
+        "Total 23 file / 852.758 byte"
+      ],
+      "example_use": "Pakai untuk memilih skill video yang aman dan membuat spec remake dari referensi.",
+      "pitfalls": [
+        "Entri katalog berating CAUTION tidak boleh auto-run; LICENSE/NOTICE harus tetap menyertai skill."
+      ],
+      "existing_skill": "~/workspace/custom-skills/video_code_studio/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-skill-video-code-studio/SKILL.md",
+      "example_path": "skills/hist-skill-video-code-studio/example.svg"
+    },
+    {
+      "slug": "hist-skill-operator-briefing",
+      "title": "Skill Operator Briefing",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Skill custom hasil ekstraksi artikel Astra: briefing konteks asli, slot aturan persisten, suara operator langsung, label kebenaran, dan gerbang persetujuan. Isi folder 4 file, 13.348 byte; paket zip yang sama ada di your_files.",
+      "tags": [
+        "prompt",
+        "operator",
+        "briefing",
+        "skill"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/custom-skills/operator_briefing",
+      "flow": [
+        "Nyatakan konteks, audiens, dan garis finish",
+        "Taruh aturan di slot persisten",
+        "Jawab hasil dulu lalu bukti",
+        "Tandai klaim verified/likely/guess"
+      ],
+      "inputs": [
+        "Konteks pengguna dan tugas"
+      ],
+      "outputs": [
+        "SKILL.md 5.802 byte",
+        "references/prompt-templates.md",
+        "references/source-notes.md",
+        "Total 4 file / 13.348 byte",
+        "Paket: ~/workspace/your_files/operator-skills-dari-artikel-astra.zip 15.574 byte (isi 3 skill)"
+      ],
+      "example_use": "Pakai untuk menyusun briefing/prompt berdiri yang jujur soal bukti.",
+      "pitfalls": [
+        "Klaim model/benchmark dari artikel sumber belum terverifikasi; baca source-notes.md sebelum mengutipnya. Persona uncensored artikel sengaja tidak diambil."
+      ],
+      "existing_skill": "~/workspace/custom-skills/operator_briefing/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-skill-operator-briefing/SKILL.md",
+      "example_path": "skills/hist-skill-operator-briefing/example.svg"
+    },
+    {
+      "slug": "hist-skill-mission-lead",
+      "title": "Skill Mission Lead",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Skill custom untuk menjalankan pekerjaan besar sebagai misi: definisi selesai, rencana dengan cek per langkah, eksekusi, verifikasi, dan laporan status. Isi folder 2 file, 3.621 byte.",
+      "tags": [
+        "misi",
+        "perencanaan",
+        "verifikasi",
+        "skill"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/custom-skills/mission_lead",
+      "flow": [
+        "Definisikan done dan bukti pembuktinya",
+        "Pecah langkah berurutan dengan cek masing-masing",
+        "Eksekusi dalam cakupan yang disetujui",
+        "Verifikasi terhadap kriteria done",
+        "Lapor status done/untested/needs input"
+      ],
+      "inputs": [
+        "Tujuan pekerjaan besar"
+      ],
+      "outputs": [
+        "SKILL.md 3.383 byte",
+        "skill.yaml",
+        "Total 2 file / 3.621 byte"
+      ],
+      "example_use": "Pakai untuk pekerjaan multi-langkah yang butuh artefak final terverifikasi.",
+      "pitfalls": [
+        "Persetujuan tetap wajib sebelum hapus data, belanja, kirim pesan, terbit, atau push production."
+      ],
+      "existing_skill": "~/workspace/custom-skills/mission_lead/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-skill-mission-lead/SKILL.md",
+      "example_path": "skills/hist-skill-mission-lead/example.svg"
+    },
+    {
+      "slug": "hist-skill-prompt-tuner",
+      "title": "Skill Prompt Tuner",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Skill custom untuk menyesuaikan prompt berdiri ke satu orang dan pekerjaannya lewat empat pertanyaan, lalu membuktikannya dengan tiga tes. Isi folder 3 file, 5.355 byte, plus referensi rescue-prompts.",
+      "tags": [
+        "prompt",
+        "personalisasi",
+        "tes",
+        "skill"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/custom-skills/prompt_tuner",
+      "flow": [
+        "Tanya peran, pekerjaan, tiga tugas tersering, dan kegagalan jawaban",
+        "Tulis ulang bersih di bawah sekitar 3.000 karakter",
+        "Tempatkan di slot yang tepat",
+        "Uji dengan tiga tes dari pekerjaan nyata dan skor hasilnya"
+      ],
+      "inputs": [
+        "Jawaban 4 pertanyaan",
+        "Prompt saat ini"
+      ],
+      "outputs": [
+        "SKILL.md 3.360 byte",
+        "references/rescue-prompts.md",
+        "Total 3 file / 5.355 byte"
+      ],
+      "example_use": "Pakai untuk membuat prompt personal yang terbukti, bukan sekadar terasa bagus.",
+      "pitfalls": [
+        "Placeholder tidak boleh diisi karangan; prompt harus diuji ulang saat model berubah."
+      ],
+      "existing_skill": "~/workspace/custom-skills/prompt_tuner/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-skill-prompt-tuner/SKILL.md",
+      "example_path": "skills/hist-skill-prompt-tuner/example.svg"
+    },
+    {
+      "slug": "hist-skill-trading-bot-observers",
+      "title": "Skill Trading Bot Observers",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Skill custom hasil ekstraksi video X: lima agen observer read-only (decision auditor, missed signal hunter, fill analyst, drift monitor, failure investigator) sebelum bot trading pertama ada. Isi folder 2 file, 20.129 byte; salinan dan zip ada di your_files.",
+      "tags": [
+        "trading",
+        "observer",
+        "audit",
+        "skill"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/custom-skills/trading_bot_observers",
+      "flow": [
+        "Mulai mode PREPARE sebelum bot ada",
+        "Bangun event store append-only dan dashboard lokal",
+        "Rekonstruksi keputusan dari fakta saat itu",
+        "Usulkan perubahan sebagai eksperimen yang butuh persetujuan"
+      ],
+      "inputs": [
+        "Market, venue, timeframe, ide strategi, sumber data"
+      ],
+      "outputs": [
+        "SKILL.md 19.811 byte",
+        "skill.yaml",
+        "Total 2 file / 20.129 byte",
+        "Salinan: ~/workspace/your_files/trading-bot-observers-skill/ (2 file) dan .zip 8.3K"
+      ],
+      "example_use": "Pakai untuk menyiapkan observasi bot tanpa memberi agen kemampuan trading.",
+      "pitfalls": [
+        "Observer tidak pernah trading, tidak meminta seed/secret, dan strategi tetap milik pengguna. Skill ini belum berarti bot-nya sudah dibangun."
+      ],
+      "existing_skill": "~/workspace/custom-skills/trading_bot_observers/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-skill-trading-bot-observers/SKILL.md",
+      "example_path": "skills/hist-skill-trading-bot-observers/example.svg"
+    },
+    {
+      "slug": "hist-motion-design-studio-proof",
+      "title": "Motion Design Studio: proof render 540p",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Bukti render skill Motion Design Studio asli berjalan lokal: proof.mp4 960x540 30fps 10,000 detik, 2.154.725 byte, plus 5 frame PNG dan contact sheet. Render wide dan vertikal 60fps untuk brand Maringai belum dibuat karena input brand belum lengkap.",
+      "tags": [
+        "motion",
+        "proof",
+        "render"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "proof",
+      "local_path": "~/workspace/motion-design-studio",
+      "flow": [
+        "Pasang skill ke ~/.claude/skills dengan venv lokal",
+        "Pasang libegl1 agar skia-python bisa diimpor",
+        "Render proof 540p/30fps",
+        "Ekstrak frame dan contact sheet untuk QA"
+      ],
+      "inputs": [
+        "Brand, logo SVG, warna aksen, produk, harga (belum lengkap)"
+      ],
+      "outputs": [
+        "proof.mp4 2.154.725 byte, 960x540, 30fps, 10,000 dtk",
+        "frames/ 5 PNG (41K-246K)",
+        "contact-sheet.png 458.085 byte",
+        "INPUT-YANG-DIBUTUHKAN.md 1.4K",
+        "brand-template.json 336 byte (contoh bawaan, bukan brand Maringai)",
+        "Total 9 file / 3,2M"
+      ],
+      "example_use": "Pakai proof ini sebagai bukti pipeline jalan sebelum mengisi input brand untuk wide+tall 60fps.",
+      "pitfalls": [
+        "INPUT-YANG-DIBUTUHKAN.md masih menyebut proof menunggu libEGL, padahal proof.mp4 sudah ada; dokumen itu basi di bagian tersebut.",
+        "brand-template.json berisi contoh bawaan skill, bukan data brand Maringai."
+      ],
+      "existing_skill": "~/workspace/custom-skills/motion_design_studio/SKILL.md",
+      "thumbnail_candidate": "~/workspace/motion-design-studio/contact-sheet.png",
+      "skill_path": "skills/hist-motion-design-studio-proof/SKILL.md",
+      "example_path": "skills/hist-motion-design-studio-proof/example.svg"
+    },
+    {
+      "slug": "hist-wahadesk-spot-v1-v2",
+      "title": "Spot promo WahaDesk v1 dan v2",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Dua versi spot WahaDesk 10 detik 1920x1080 60fps hasil implementasi langsung skill motion dengan Python/Pillow/FFmpeg dan suara sintetis. V1 836.453 byte, v2 gabungan tiga skill 5.287.007 byte dengan kamera follow-zoom, spring, dan musik bed 120 BPM; nama di UI adalah contoh generik.",
+      "tags": [
+        "wahadesk",
+        "motion",
+        "promo",
+        "video"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/your_files/motion-design-test",
+      "flow": [
+        "Tulis beat sheet bubble chat menjadi jendela aplikasi",
+        "Render v1 dengan render.py, cek frame kunci dari file final",
+        "Gabungkan tiga skill untuk v2: spring D3, katalog/probe Video Code Studio",
+        "Render v2 dengan render_v2.py, probe reverse v1 di probe_v1/"
+      ],
+      "inputs": [
+        "Klaim fitur WahaDesk"
+      ],
+      "outputs": [
+        "wahadesk_10s.mp4 836.453 byte, 1920x1080, 60fps, 10,000 dtk",
+        "wahadesk_10s_v2.mp4 5.287.007 byte, 1920x1080, 60fps, 10,000 dtk",
+        "render.py dan render_v2.py",
+        "README.md beat sheet dan hasil verifikasi",
+        "stills/ dan stills_v2/ frame QA",
+        "Folder total 94 file / 32M (termasuk referensi dan desain v3)"
+      ],
+      "example_use": "Render ulang dengan render.py/render_v2.py; pakai README sebagai beat sheet acuan.",
+      "pitfalls": [
+        "V2 dinilai Maringai masih terasa AI slop, sehingga arah desain diganti di v3.",
+        "Rasa timing/suara di telinga manusia belum terverifikasi agent."
+      ],
+      "existing_skill": "~/workspace/custom-skills/motion_design_studio/SKILL.md",
+      "thumbnail_candidate": "~/workspace/your_files/motion-design-test/stills/contact3.png",
+      "skill_path": "skills/hist-wahadesk-spot-v1-v2/SKILL.md",
+      "example_path": "skills/hist-wahadesk-spot-v1-v2/example.svg"
+    },
+    {
+      "slug": "hist-wahadesk-spot-v3-desain",
+      "title": "Spot WahaDesk v3: desain dan render visual",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Desain v3 bergaya kertas terang, headline grotesk besar, satu kartu produk hijau berubah menjadi bukti kirim lalu logo, lengkap dengan storyboard, naskah VO sekitar 30 kata, dan arahan intonasi. Render visual 15 detik sudah ada di production/, tetapi file respons VO masih 0 byte sehingga belum ada voice over terkunci. Desain v3 kemudian diproduksi menjadi video final 15 detik.",
+      "tags": [
+        "wahadesk",
+        "desain",
+        "storyboard",
+        "voice-over"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/your_files/motion-design-test/design_v3",
+      "flow": [
+        "Bedah grammar video referensi tanpa menyalin brand-nya",
+        "Tulis DESAIN_V3.md: konsep, beat, VO, SFX, palet",
+        "Buat storyboard_v3.png",
+        "Render visual production/wahadesk_v3_visual.mp4",
+        "VO per kalimat via Gemini TTS (belum berhasil terkunci)"
+      ],
+      "inputs": [
+        "Persetujuan desain",
+        "VO Gemini"
+      ],
+      "outputs": [
+        "DESAIN_V3.md 7.3K",
+        "storyboard_v3.png 571.207 byte",
+        "production/wahadesk_v3_visual.mp4 5.265.235 byte, 1920x1080, 60fps, 15,000 dtk",
+        "production/stills/ 10 PNG termasuk contact.png 485.127 byte",
+        "vo/resp_a.json, resp_b.json, resp_c.json masing-masing 0 byte",
+        "wahadesk_15s_v3.mp4 final (5694562 byte, 1920x1080@60fps, 15,000 dtk) di ~/workspace/your_files/motion-design-test/"
+      ],
+      "example_use": "Pakai DESAIN_V3.md sebagai kontrak produksi; selesaikan VO lalu kunci ke timeline.",
+      "pitfalls": [
+        "DESAIN_V3.md menyatakan belum ada render v3, tetapi production/wahadesk_v3_visual.mp4 sudah ada; dokumen belum diperbarui.",
+        "Dua percobaan sampel VO tercatat kena HTTP 524 upstream; jangan klaim VO selesai.",
+        "VO final memakai suara bawaan Muse karena rute TTS 9Router timeout malam itu; prompt arah Gemini tersimpan di DESAIN_V3.md untuk render ulang."
+      ],
+      "existing_skill": "~/workspace/custom-skills/motion_design_studio/SKILL.md",
+      "thumbnail_candidate": "~/workspace/your_files/motion-design-test/design_v3/storyboard_v3.png",
+      "skill_path": "skills/hist-wahadesk-spot-v3-desain/SKILL.md",
+      "example_path": "skills/hist-wahadesk-spot-v3-desain/example.svg"
+    },
+    {
+      "slug": "hist-blender-3d-engineering-audit",
+      "title": "Audit dan rencana skill 3D Engineering Video",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Audit skill video explainer 3D vertikal 1080x1920/30fps 60-75 detik, cek lingkungan, dan opsi rencana produksi lokal tanpa kredit Higgsfield. Tiga dokumen utama: AUDIT_SKILL.md, ENV_CHECK.md, PLAN_OPTIONS.md, di folder total 164M termasuk job kulkas dan skill sumber.",
+      "tags": [
+        "blender",
+        "audit",
+        "rencana",
+        "video-3d"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/blender-3d-engineering-video",
+      "flow": [
+        "Ekstrak dan audit zip skill tanpa menjalankan kodenya",
+        "Cek OmniGate, Higgsfield, dan mesin render yang tersedia",
+        "Susun opsi topik dan jalur render lokal Eevee",
+        "Tetapkan gerbang persetujuan sebelum kredit apa pun"
+      ],
+      "inputs": [
+        "Zip skill 3d-engineering-video"
+      ],
+      "outputs": [
+        "AUDIT_SKILL.md 13.356 byte",
+        "ENV_CHECK.md 8.688 byte",
+        "PLAN_OPTIONS.md 19.622 byte",
+        "3d-engineering-video/SKILL.md sumber"
+      ],
+      "example_use": "Pakai sebagai acuan sebelum membuat video explainer 3D berikutnya dengan jalur lokal.",
+      "pitfalls": [
+        "Jalur asli skill butuh Higgsfield berbayar; adaptasi lokal Eevee menyimpang dari jalur teruji Cycles."
+      ],
+      "existing_skill": null,
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-blender-3d-engineering-audit/SKILL.md",
+      "example_path": "skills/hist-blender-3d-engineering-audit/example.svg"
+    },
+    {
+      "slug": "hist-kulkas-video",
+      "title": "Video kulkas: memindahkan panas",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Video explainer vertikal Bahasa Indonesia 70,267 detik: kulkas tidak membuat dingin, ia memindahkan panas, dengan model Kenney CC0, narasi Gemini Kore, dan caption kata-per-kata. Final dan master bersih ada di final/, lengkap dengan skrip 15 baris, fact-check, dan production record.",
+      "tags": [
+        "blender",
+        "kulkas",
+        "explainer",
+        "video-3d"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/blender-3d-engineering-video/jobs/kulkas",
+      "flow": [
+        "Tulis dan fact-check skrip 15 baris",
+        "Narasi Gemini TTS, kunci timing kata dengan faster-whisper lokal (words.json)",
+        "Staging model Kenney CC0, stills v2 disetujui sebelum render penuh",
+        "Render 2.108 frame Eevee di biezz-pc, QA scan frame",
+        "Bakar caption, encode final dan master bersih"
+      ],
+      "inputs": [
+        "Topik",
+        "Model berlisensi CC0"
+      ],
+      "outputs": [
+        "final/kulkas_final.mp4 36.612.530 byte, 1080x1920, 30fps, 70,267 dtk",
+        "final/kulkas_master_bersih.mp4 33.502.154 byte, tanpa caption/suara",
+        "PRODUCTION_RECORD.md 5.4K",
+        "script.txt 15 baris",
+        "words.json, FACT_CHECK.md, assets/ATTRIBUTION_PRODUKSI.md",
+        "final/verify_frames/contact.png 527.556 byte"
+      ],
+      "example_use": "Pakai master bersih untuk tambah musik/SFX sendiri; pakai production record sebagai template job berikutnya.",
+      "pitfalls": [
+        "Komponen siklus refrigerasi adalah diagram berlabel, bukan model 3D.",
+        "Tanpa musik/SFX; pelafalan refrigeran/karet perlu didengar Maringai sebelum publikasi.",
+        "Video besar: jangan salin ke repo, cukup catat path ini."
+      ],
+      "existing_skill": null,
+      "thumbnail_candidate": "~/workspace/blender-3d-engineering-video/jobs/kulkas/final/verify_frames/contact.png",
+      "skill_path": "skills/hist-kulkas-video/SKILL.md",
+      "example_path": "skills/hist-kulkas-video/example.svg"
+    },
+    {
+      "slug": "hist-sam-ai-ugc-test",
+      "title": "Tes Sam AI UGC Kit",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Tes playbook AI UGC: satu karakter fiktif konsisten menjadi character sheet 6 sudut, dua starting image, klip Question dan Answer, lalu edit Ask/Show/Return vertikal. Final 1080x1920 30fps 9,967 detik, 6.201.720 byte; bahan mentah dan edit.sh ada di folder root sam-ai-ugc-test.",
+      "tags": [
+        "ugc",
+        "ai-presenter",
+        "video-vertikal"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "proof",
+      "local_path": "~/workspace/your_files/sam-ai-ugc-test",
+      "flow": [
+        "Buat potret Creator dan Sheet 6 sudut",
+        "Buat Start1/Start2 dua pose di meja",
+        "Generate klip Question dan Answer",
+        "Edit Ask/Show/Return dengan overlay dan caption via FFmpeg",
+        "Transkripsi lokal untuk cek naskah"
+      ],
+      "inputs": [
+        "Kit Sam AI UGC (PDF)"
+      ],
+      "outputs": [
+        "ai-ugc-test.mp4 6.201.720 byte, 1080x1920, 30fps, 9,967 dtk",
+        "Creator.webp, Sheet.webp, Start1.webp, Start2.webp",
+        "Question.mp4 dan Answer.mp4",
+        "README.md 2.106 byte",
+        "Bahan kerja: ~/workspace/sam-ai-ugc-test/ 28 file / 407M termasuk kit.txt dan qa-*.jpg"
+      ],
+      "example_use": "Pakai urutan Creator-Sheet-Start-Question/Answer untuk topik UGC berikutnya.",
+      "pitfalls": [
+        "Kit asli memakai Google Flow dan CapCut; tes ini memakai generator Muse dan FFmpeg.",
+        "Kesamaan suara antar klip belum terverifikasi telinga; karakter fiktif wajib dilabeli presenter AI bila diposting.",
+        "Sheet terpotong di lutut dan ada garis panel."
+      ],
+      "existing_skill": null,
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-sam-ai-ugc-test/SKILL.md",
+      "example_path": "skills/hist-sam-ai-ugc-test/example.svg"
+    },
+    {
+      "slug": "hist-vandanar-recreate",
+      "title": "Rekreasi situs vandanar.design",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Rekreasi studi situs portofolio dengan 20 riset paralel di research/01-20 dan situs statis 6 halaman di site/ (index, sofiya, pomu, known-source, hacknyu, playground). Folder 29 file / 408K, zip 143K di root workspace.",
+      "tags": [
+        "web",
+        "rekreasi",
+        "portofolio"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/vandanar-recreate",
+      "flow": [
+        "Capture dan riset situs asli per aspek",
+        "Bangun site/ HTML/CSS/JS statis",
+        "Verifikasi visual terhadap aslinya",
+        "Kemasi zip"
+      ],
+      "inputs": [
+        "Situs referensi"
+      ],
+      "outputs": [
+        "site/ 6 HTML + styles.css + main.js",
+        "research/ 20 dokumen",
+        "README.md 1.850 byte",
+        "~/workspace/vandanar-recreate.zip 143K"
+      ],
+      "example_use": "Jalankan python3 -m http.server -d site 8000 untuk studi layout dan animasi.",
+      "pitfalls": [
+        "Untuk studi saja; jangan terbitkan sebagai situs pemilik aslinya.",
+        "README menyebut font, imagery, dan spacing piksel masih aproksimasi; sebagian aset dirujuk dari URL asli.",
+        "Ada data kontak publik situs asli di research/09-footer-contact.md dan site/; jangan salin ke katalog."
+      ],
+      "existing_skill": null,
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-vandanar-recreate/SKILL.md",
+      "example_path": "skills/hist-vandanar-recreate/example.svg"
+    },
+    {
+      "slug": "hist-prompt-maringai-v1",
+      "title": "Prompt Maringai v1 hasil Prompt Tuner",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Prompt berdiri personal 2.898 karakter hasil skill prompt_tuner dari empat jawaban yang dikonfirmasi Maringai, plus README alasan tiap bagian dan tiga tes pembuktian. Folder 2 file, zip 3.8K di your_files.",
+      "tags": [
+        "prompt",
+        "personal",
+        "maringai"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/your_files/prompt-tuner-maringai",
+      "flow": [
+        "Konfirmasi draf 4 jawaban",
+        "Tulis prompt di bawah 3.000 karakter",
+        "Susun 3 tes dari pekerjaan nyata (audit OmniGate, video 1:1, kapasitas Junior Draft)"
+      ],
+      "inputs": [
+        "4 jawaban Maringai"
+      ],
+      "outputs": [
+        "prompt-maringai-v1.txt",
+        "README.md 3.769 byte",
+        "~/workspace/your_files/prompt-tuner-maringai.zip 3.8K"
+      ],
+      "example_use": "Tempel ke slot aturan berdiri permukaan tujuan, lalu jalankan tiga tesnya di sesi baru.",
+      "pitfalls": [
+        "Belum test-scored saat dicatat; skor tiga tes menentukan revisi berikutnya."
+      ],
+      "existing_skill": "~/workspace/custom-skills/prompt_tuner/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-prompt-maringai-v1/SKILL.md",
+      "example_path": "skills/hist-prompt-maringai-v1/example.svg"
+    },
+    {
+      "slug": "hist-video-skill-extract-trading",
+      "title": "Ekstraksi skill dari video trading observers",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Bahan ekstraksi video X berdurasi sekitar 117,7 detik menjadi skill trading_bot_observers: source.mp4, frame per detik, sheet resolusi penuh, dan audio16k.wav untuk membuktikan audio hanya musik tanpa narasi. Folder 141 file di luar venv, 493M termasuk venv.",
+      "tags": [
+        "ekstraksi-video",
+        "frame",
+        "skill"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "selesai",
+      "local_path": "~/workspace/video-skill-extract",
+      "flow": [
+        "Unduh video sumber dan metadata",
+        "Ekstrak frame 1 fps dan sheet resolusi penuh",
+        "Baca 40 bagian bertanda dari frame",
+        "Cek audio16k.wav: musik, tanpa narasi",
+        "Tulis skill terstruktur tanpa em dash"
+      ],
+      "inputs": [
+        "URL video X"
+      ],
+      "outputs": [
+        "source.mp4 48M (milik pihak ketiga, jangan salin ke repo)",
+        "frames1s/ frame per detik",
+        "full/ dan sheets/",
+        "audio16k.wav 3.6M",
+        "source.info.json 12K"
+      ],
+      "example_use": "Pakai pola ekstraksi frame-resolusi-penuh ini untuk mengubah video prompt lain menjadi skill.",
+      "pitfalls": [
+        "Video sumber milik pihak ketiga; hanya skill hasil ekstraksi yang masuk library.",
+        "Folder venv di dalamnya adalah sampah lingkungan, bukan aset."
+      ],
+      "existing_skill": "~/workspace/custom-skills/trading_bot_observers/SKILL.md",
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-video-skill-extract-trading/SKILL.md",
+      "example_path": "skills/hist-video-skill-extract-trading/example.svg"
+    },
+    {
+      "slug": "hist-blender-mmg-recreate",
+      "title": "Rekreasi Blender MMG cyberpunk Lambo",
+      "category": "histori",
+      "source_url": null,
+      "resolved_url": null,
+      "http_status": null,
+      "description_id": "Analisis frame-by-frame dan rekreasi Blender 5 scene video MMG: 407 file / 34M berisi analisis, script patch/render, dan ratusan preview/contact sheet sampai v32. Render final 1080p60 tercatat selesai di biezz-pc, tetapi file finalnya tidak ada di workspace VM ini.",
+      "tags": [
+        "blender",
+        "mmg",
+        "rekreasi",
+        "render"
+      ],
+      "license": "Milik Maringai / lihat sumber",
+      "verification": "verified",
+      "status": "parsial",
+      "local_path": "~/workspace/blender-mmg-recreate",
+      "flow": [
+        "Analisis frame-by-frame video referensi 5 scene",
+        "Bangun scene Blender, iterasi preview per versi",
+        "Render final per segmen di biezz-pc",
+        "Encode dan QA stills"
+      ],
+      "inputs": [
+        "Video referensi MMG",
+        "File .blend di biezz-pc"
+      ],
+      "outputs": [
+        "ANALISIS_FRAME_BY_FRAME.md 5.070 byte",
+        "FINAL_RENDER_PROGRESS.md 1.366 byte",
+        "build/patch/render script Python",
+        "Preview dan contact sheet JPG sampai v32",
+        "Final tercatat di biezz-pc: MMG_final_1080p60.mp4 60.601.700 byte, 1920x1080, 60fps, 49,967 dtk (tidak di VM ini)"
+      ],
+      "example_use": "Pakai analisis dan script sebagai acuan iterasi scene; ambil final dari biezz-pc bila dibutuhkan.",
+      "pitfalls": [
+        "Final MP4 tidak terverifikasi di VM ini, hanya tercatat di FINAL_RENDER_PROGRESS.md.",
+        "Sinkronisasi lirik perlu penilaian telinga Maringai; jangan klaim cocok dari still saja."
+      ],
+      "existing_skill": null,
+      "thumbnail_candidate": null,
+      "skill_path": "skills/hist-blender-mmg-recreate/SKILL.md",
+      "example_path": "skills/hist-blender-mmg-recreate/example.svg"
+    }
+  ]
+}
