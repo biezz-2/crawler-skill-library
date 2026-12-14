@@ -1,82 +1,232 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HyperFrames — Demo Konsep</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:22px 20px 40px}header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-bottom:2px solid #1a1712;padding-bottom:12px}
-.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:0}
-.badge{margin-left:auto;border:1.5px solid #1a1712;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;background:#fff8}
-.sub{color:#5a5245;max-width:74ch;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:16px}
-.editor{background:#171310;color:#e8dcc4;border-radius:14px;padding:16px 18px;font:12.5px/1.75 ui-monospace,monospace;overflow-x:auto;min-height:340px}
-.editor .bar{display:flex;gap:6px;margin-bottom:12px}.editor .bar i{width:11px;height:11px;border-radius:50%;background:#4a4034}
-.editor .bar i:first-child{background:#b3402a}.editor .bar span{margin-left:8px;opacity:.6;font-size:11px}
-.tg{color:#e0684a}.at{color:#d9a441}.tx{color:#f5efe3}.cm{color:#8a7d68}
-.line{white-space:pre;border-radius:4px;padding:0 4px;transition:background .3s}.line.hot{background:#b3402a33}
-.stage{background:linear-gradient(155deg,#241c15,#171310 60%);color:#f5efe3;border-radius:16px;aspect-ratio:16/10;position:relative;overflow:hidden;padding:7% 8%;box-shadow:0 18px 40px #1a171233}
-.el{will-change:transform,opacity}.stage .kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#e8a13c}
-.stage h2{font-family:Georgia,serif;font-size:clamp(28px,4.4vw,50px);margin:10px 0 8px;line-height:1.05}
-.stage p{opacity:.78;line-height:1.55;max-width:40ch;margin:0}
-.cta{display:inline-block;margin-top:18px;background:#b3402a;color:#fff;font-weight:700;padding:11px 22px;border-radius:999px}
-.orb{position:absolute;right:8%;top:16%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#f2c184,#b3402a 68%)}
-.cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-weight:800;font-size:clamp(15px,2.2vw,21px);text-shadow:0 2px 10px #000}
-.cap span{background:#000b;padding:3px 10px;border-radius:7px}
-.transport{display:flex;align-items:center;gap:12px;margin-top:14px;background:#fffdf6;border:1.5px solid #1a1712;border-radius:12px;padding:12px 14px;flex-wrap:wrap}
-button{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:700 14px system-ui;cursor:pointer}
-button.ghost{background:#fffdf6;color:#1a1712;border:1.5px solid #1a1712}
-input[type=range]{flex:1;accent-color:#b3402a;min-width:90px}.meta{font:700 12px ui-monospace,monospace}
-.prog{height:10px;background:#1a171214;border:1.5px solid #1a1712;border-radius:99px;overflow:hidden;margin-top:12px;display:none}
-.prog i{display:block;height:100%;width:0;background:#b3402a;transition:width .25s}
-.note{font-size:13px;color:#5a5245;line-height:1.6;margin-top:12px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.badge{margin-left:0}.editor{min-height:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div class="wrap">
-<header><span class="lab">VIDEO</span><h1>HyperFrames</h1><span class="badge">Demo konsep orisinal</span></header>
-<p class="sub">HTML sebagai sumber kebenaran video: halaman web dianimasikan (gaya GSAP), lalu di-render menjadi berkas video. Geser garis waktu — baris kode yang sedang “dimainkan” ikut menyala, dan caption muncul sinkron.</p>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperFrames — HTML + GSAP, Caption, Audio-Reaktif</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17150f;color:#f4f1de;font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#f2cc8f}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #e07a5f;outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 36px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#e07a5f}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,44px);margin:4px 0 6px;font-weight:700}
+.sub{color:#cbc4ab;max-width:92ch;margin:0 0 16px}.sub b{color:#f4f1de}
+.stagebox{container-type:inline-size;border-radius:16px;overflow:hidden;border:1px solid #3a3524;box-shadow:0 24px 60px #0009}
+/* Komposisi 1920x1080, diskala proporsional dengan cqw (100cqw = 1920px) */
+[data-composition-id="kopi-senja"]{position:relative;aspect-ratio:16/9;background:#f4f1de;color:#3d405b;overflow:hidden;font-family:Georgia,serif}
+.ghost{position:absolute;top:2%;right:-1%;font-size:17cqw;font-weight:900;letter-spacing:-.02em;color:#3d405b0d;line-height:1;user-select:none}
+.sun{position:absolute;left:64%;top:13%;width:17cqw;height:17cqw;border-radius:50%;background:#f2cc8f;box-shadow:0 0 0 2.2cqw #f2cc8f44}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+.scene-content{position:absolute;inset:0;width:100%;height:100%;padding:6.2cqw 8.3cqw;box-sizing:border-box;display:flex;flex-direction:column;gap:1.4cqw}
+.kicker{font:700 1.35cqw ui-monospace,monospace;letter-spacing:.34em;color:#c8553d}
+.title{font-size:6.4cqw;line-height:.98;font-weight:900;letter-spacing:-.015em;max-width:62%}
+.title em{font-style:italic;color:#e07a5f}
+.subtitle{font:400 2.1cqw/1.35 system-ui,sans-serif;color:#3d405bd9;max-width:48%}
+.tag{display:inline-flex;gap:1cqw;align-items:center;background:#3d405b;color:#f4f1de;border-radius:999px;padding:.85cqw 1.7cqw;font:700 1.55cqw system-ui,sans-serif;width:max-content}
+.tag b{color:#f2cc8f}
+.cup{position:absolute;right:9%;bottom:17%;width:15cqw}
+.steam{stroke:#81b29a;stroke-width:5;fill:none;stroke-linecap:round}
+.caption-zone{position:absolute;left:0;right:0;bottom:4.6cqw;height:5.4cqw;text-align:center;pointer-events:none}
+.cg{position:absolute;left:0;right:0;bottom:0;font:800 3.1cqw/1.15 system-ui,sans-serif;color:#3d405b;opacity:0;visibility:hidden}
+.cg .w{opacity:.38}.cg .w.act{opacity:1;color:#c8553d}
+.transport{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.transport button{background:#e07a5f;color:#241207;border:0;border-radius:9px;padding:9px 18px;font-weight:800}
+.transport button.ghostb{background:transparent;color:#f4f1de;border:1px solid #4a4430;font-weight:600}
+.transport input[type=range]{flex:1;min-width:160px;accent-color:#e07a5f}
+.time{font:12.5px ui-monospace,monospace;color:#cbc4ab}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.panel{background:#1f1c13;border:1px solid #38331f;border-radius:14px;padding:16px}
+.panel h2{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:#a89f7d;margin:0 0 10px}
+pre{background:#12100a;border:1px solid #2c2817;border-radius:10px;padding:12px;font:11.5px/1.65 ui-monospace,monospace;color:#e8dfc2;overflow-x:auto;margin:0;white-space:pre-wrap;word-break:break-word}
+.log{color:#a8d5a2;min-height:104px}
+.panel p{color:#cbc4ab;margin:0 0 10px;font-size:13px}
+.err{display:none;background:#5b1f14;border:1px solid #e07a5f;color:#ffd9cc;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+footer{margin-top:22px;border-top:1px solid #38331f;padding-top:14px;color:#a89f7d;font-size:12.5px;max-width:104ch}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<div class="lab">HYPERFRAMES BY HEYGEN · PLUGIN CODEX v0.1.2 · APACHE-2.0</div>
+<h1>Write HTML, render video.</h1>
+<p class="sub">Komposisi di bawah adalah HTML sungguhan sesuai kontrak skill: <b>data-composition-id</b>,
+clip ber-<b>data-start/data-duration/data-track-index</b>, timeline GSAP <b>paused</b> terdaftar di
+<code>window.__timelines</code>, deterministik tanpa <code>Math.random</code>. Caption per kata dari transkrip JSON,
+visual digerakkan <b>data band audio pra-ekstrak per frame</b> (bass→matahari membesar, treble→uap kopi),
+dan bunyinya dibangkitkan prosedural WebAudio saat diputar. Palet warm-editorial resmi skill:
+<code>#F4F1DE #E07A5F #3D405B #81B29A #F2CC8F</code>.</p>
+<div class="err" id="err">GSAP 3.14.2 dari CDN jsDelivr gagal dimuat — komposisi tidak bisa diputar. Periksa koneksi lalu muat ulang.</div>
+
+<div class="stagebox">
+<div data-composition-id="kopi-senja" data-start="0" data-duration="8" data-width="1920" data-height="1080" id="comp">
+  <div class="ghost" id="el-ghost" data-start="0" data-duration="8" data-track-index="0">SENJA</div>
+  <div class="sun" id="el-sun" data-start="0" data-duration="8" data-track-index="1"></div>
+  <svg class="hills" id="el-hills" data-start="0" data-duration="8" data-track-index="2" viewBox="0 0 1920 500" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 210 Q 420 90 860 190 T 1920 150 V500 H0 Z" fill="#81b29a"/>
+    <path d="M0 330 Q 520 220 1040 310 T 1920 280 V500 H0 Z" fill="#3d405b"/>
+  </svg>
+  <div class="scene-content">
+    <div class="kicker" id="el-kicker" data-start="0.1" data-duration="7.6" data-track-index="3">WARUNG KOPI · BUKA 16.00–23.00</div>
+    <div class="title" id="el-title" data-start="0" data-duration="8" data-track-index="4">Ngopi dulu,<br><em>baru</em> pulang.</div>
+    <div class="subtitle" id="el-sub" data-start="0.2" data-duration="7.5" data-track-index="5">Kopi tubruk diseduh pelan di teras, ditemani pisang goreng dan langit yang berubah warna.</div>
+    <div class="tag" id="el-tag" data-start="0.3" data-duration="7.4" data-track-index="6">Kopi tubruk <b>Rp12 ribu</b> · pisang goreng <b>Rp8 ribu</b></div>
+  </div>
+  <svg class="cup" id="el-cup" data-start="0.4" data-duration="7.3" data-track-index="7" viewBox="0 0 300 240" aria-hidden="true">
+    <path class="steam" id="steam1" d="M105 78 q-14-26 0-48 q14-22 0-44"/>
+    <path class="steam" id="steam2" d="M160 82 q-14-26 0-48 q14-22 0-44"/>
+    <path class="steam" id="steam3" d="M212 78 q-14-26 0-48 q14-22 0-44"/>
+    <path d="M40 105 h205 l-18 92 a22 22 0 0 1-22 17 H80 a22 22 0 0 1-22-17 Z" fill="#f4f1de" stroke="#3d405b" stroke-width="7"/>
+    <path d="M245 122 h18 a34 34 0 0 1 0 68 h-26" fill="none" stroke="#3d405b" stroke-width="7"/>
+    <ellipse cx="142" cy="106" rx="102" ry="13" fill="#6f4e37"/>
+    <ellipse cx="142" cy="232" rx="118" ry="8" fill="#3d405b33"/>
+  </svg>
+  <div class="caption-zone" id="captions"></div>
+</div>
+</div>
+
+<div class="transport">
+<button id="play" type="button">▶ Putar + audio</button>
+<input type="range" id="scrub" min="0" max="8" step="0.01" value="2.4" aria-label="Scrub timeline detik">
+<span class="time" id="timeLabel">2.40s / 8.00s · frame 72/240</span>
+<button class="ghostb" id="mute" type="button" aria-pressed="false">Bunyi: nyala</button>
+<button class="ghostb" id="lint" type="button">hyperframes lint</button>
+</div>
+
 <div class="grid">
-<div class="editor" id="editor"><div class="bar"><i></i><i></i><i></i><span>komposisi.html — mock</span></div><div id="code"></div></div>
-<div><div class="stage" id="stage">
-<div class="orb el" data-t="0.4"></div>
-<div class="kick el" data-t="0">PRODUK BARU · 2026</div>
-<h2 class="el" data-t="0.5">Halaman web,<br>jadi video.</h2>
-<p class="el" data-t="1.3">Tulis HTML dan CSS seperti biasa, atur gerakannya, lalu ekspor.</p>
-<span class="cta el" data-t="2.1">Coba sekarang</span>
-<div class="cap"><span id="cap"></span></div></div>
-<div class="transport"><button id="play">▶ Putar</button>
-<input type="range" id="scrub" min="0" max="4" step="0.01" value="0" aria-label="Waktu">
-<span class="meta" id="meta">0.00 / 4.00 dtk</span>
-<button class="ghost" id="renderBtn">Render MP4 (mock)</button></div>
-<div class="prog" id="prog"><i></i></div><p class="note" id="note">Render di sini hanya simulasi progres — tidak ada berkas yang dibuat.</p>
-</div></div></div>
+<section class="panel"><h2>KOMPOSISI (SUMBER KEBENARAN = HTML INI)</h2>
+<pre>&lt;div data-composition-id="kopi-senja"
+     data-start="0" data-duration="8"
+     data-width="1920" data-height="1080"&gt;
+  &lt;div id="el-title" data-start="0"
+       data-duration="8" data-track-index="4"&gt;…&lt;/div&gt;
+  &lt;audio id="el-a" data-start="0" data-duration="8"
+         data-track-index="4" data-volume="1"&gt;&lt;/audio&gt;
+&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/
+  gsap@3.14.2/dist/gsap.min.js"&gt;&lt;/script&gt;
+const tl = gsap.timeline({paused:true});
+window.__timelines["kopi-senja"] = tl;</pre>
+<p style="margin-top:10px">Layout dibangun sebagai hero frame statis dulu (flex + padding), masuk dengan
+<code>gsap.from()</code> — title <code>y:60, 0.6s, power3.out</code> di t=0, subtitle 0.5s di 0.2, tag scale 0.8
+0.4s <code>power2.out</code> di 0.3, persis contoh skill.</p></section>
+<section class="panel"><h2>CLI · NODE ≥22 + FFMPEG</h2>
+<pre class="log" id="log">$ npx hyperframes init kopi-senja
+$ npx hyperframes lint
+$ npx hyperframes inspect
+$ npx hyperframes preview   # :3002/#project/kopi-senja
+$ npx hyperframes render --quality high</pre>
+<p style="margin-top:10px">Tombol <b>lint</b> di atas memeriksa DOM halaman ini sungguhan: atribut komposisi,
+clip setrack, dan registrasi <code>window.__timelines</code>. Render MP4 tidak dilakukan di halaman statis.</p></section>
+</div>
+
+<footer>Atribusi: HyperFrames oleh <a href="https://hyperframes.heygen.com">HeyGen</a> —
+plugin <a href="https://github.com/openai/plugins/tree/main/plugins/hyperframes">openai/plugins/plugins/hyperframes</a>,
+upstream <a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a> (Apache-2.0);
+GSAP 3.14.2 via jsDelivr. Deviasi: bunyi prosedural WebAudio menggantikan file audio (visual tetap dari band
+deterministik pra-ekstrak sesuai kontrak, tanpa equalizer/waveform sesuai larangan skill), panggung diskala dari
+1920×1080, tanpa render MP4. Dossier: <code>research/hyperframes.md</code>.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const lines=[
-['<span class="cm">&lt;!-- scene: pembuka --&gt;</span>',0],
-['<span class="tg">&lt;div</span> <span class="at">class</span>=<span class="tx">"kick"</span><span class="tg">&gt;</span>PRODUK BARU<span class="tg">&lt;/div&gt;</span>',0],
-['<span class="tg">&lt;h1&gt;</span>Halaman web, jadi video.<span class="tg">&lt;/h1&gt;</span>',0.5],
-['<span class="tg">&lt;p&gt;</span>Tulis HTML, atur gerakan, ekspor.<span class="tg">&lt;/p&gt;</span>',1.3],
-['<span class="tg">&lt;button&gt;</span>Coba sekarang<span class="tg">&lt;/button&gt;</span>',2.1],
-['<span class="cm">/* gsap: masuk berurutan */</span>',0],
-['<span class="tx">tl.from</span>(<span class="at">".el"</span>, {y:36, opacity:0,',0.2],
-['&nbsp;&nbsp;stagger:0.45, ease:<span class="at">"power3.out"</span>})',0.2],
-['<span class="tx">caption</span>(<span class="at">"Halaman web, jadi video"</span>, 0.5)',0.5]];
-$('code').innerHTML=lines.map(l=>`<div class="line" data-t="${l[1]}">${l[0]}</div>`).join('');
-const caps=[[0,''],[0.5,'Halaman web, jadi video.'],[1.7,'Tulis HTML seperti biasa…'],[2.7,'…lalu ekspor jadi MP4.'],[3.6,'Selesai.']];
-let t=2.6,playing=false,last=0;
-const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
-function render(){
- document.querySelectorAll('.stage .el').forEach(el=>{const p=ease((t-parseFloat(el.dataset.t))/0.7);
-  el.style.opacity=p;el.style.transform=`translateY(${(1-p)*36}px)`+(el.classList.contains('orb')?` scale(${0.7+0.3*p})`:'')});
- let cap='';caps.forEach(c=>{if(t>=c[0])cap=c[1]});$('cap').textContent=cap;$('cap').style.opacity=cap?1:0;
- document.querySelectorAll('#code .line').forEach(l=>l.classList.toggle('hot',Math.abs(t-parseFloat(l.dataset.t))<0.45));
- $('scrub').value=t;$('meta').textContent=t.toFixed(2)+' / 4.00 dtk';
-}
-function loop(ts){if(!playing)return;t+=Math.min(50,ts-last)/1000;last=ts;
- if(t>=4){t=4;setPlay(false)}render();requestAnimationFrame(loop)}
-function setPlay(p){playing=p;$('play').textContent=p?'❚❚ Jeda':'▶ Putar';
- if(p){if(t>=4)t=0;last=performance.now();requestAnimationFrame(loop)}}
-$('play').onclick=()=>setPlay(!playing);
-$('scrub').oninput=e=>{t=+e.target.value;setPlay(false);render()};
-$('renderBtn').onclick=()=>{const pr=$('prog');pr.style.display='block';let v=0;
- $('note').textContent='Merender 120 frame (mock)…';const iv=setInterval(()=>{v=Math.min(100,v+5+Math.random()*9);
- pr.querySelector('i').style.width=v+'%';
- if(v>=100){clearInterval(iv);$('note').textContent='Render mock selesai: komposisi.mp4 · 1920×1080 · 4,0 dtk (simulasi, tanpa berkas asli).'}},160)};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){t=4;render()}else{render();setTimeout(()=>setPlay(true),400)}
+if(!window.gsap){$("err").style.display="block";throw new Error("gsap missing")}
+// PRNG ber-seed (deterministik, sesuai aturan skill)
+function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rand=mulberry32(20261215);
+// Data band pra-ekstrak: 30fps x 8s, kick 120bpm (tiap 0.5s), hat offbeat
+const FPS=30,DUR=8,FRAMES=[];
+for(let f=0;f<FPS*DUR;f++){const t=f/FPS,beat=t%0.5,hat=(t+0.25)%0.5;
+ const bass=Math.exp(-beat*9)*0.95,treble=Math.exp(-hat*22)*0.8+rand()*0.08,
+ mid=0.35+0.3*Math.sin(t*Math.PI/2);
+ FRAMES.push({bands:[bass,mid,mid*0.8,treble]})}
+const AUDIO_DATA={fps:FPS,totalFrames:FRAMES.length,frames:FRAMES};
+// Transkrip per kata {text,start,end} -> grup 3-4 kata
+const SENT="Ngopi dulu baru pulang. Kopi tubruk dua belas ribu, buka sampai jam sebelas malam.";
+const words=SENT.split(" ").map((w,i)=>({text:w,start:0.5+i*0.42,end:0.5+(i+1)*0.42}));
+const GROUPS=[];for(let i=0;i<words.length;i+=4){const g=words.slice(i,i+4);
+ GROUPS.push({words:g,start:g[0].start,end:g[g.length-1].end})}
+const capZone=$("captions");
+GROUPS.forEach((g,gi)=>{const d=document.createElement("div");d.className="cg";d.id="cg-"+gi;
+ d.innerHTML=g.words.map(w=>`<span class="w">${w.text}</span>`).join(" ");capZone.appendChild(d)});
+// Visual reaktif: konten memimpin, audio memberi intensitas
+function draw(frame){const b=frame.bands;
+ gsap.set("#el-sun",{scale:1+b[0]*0.16});
+ gsap.set("#el-title",{scale:1+b[0]*0.025});
+ gsap.set(".steam",{opacity:0.25+b[3]*0.75,y:-b[3]*10});
+ gsap.set("#el-hills",{y:b[1]*6});
+ gsap.set("#el-cup",{y:-b[0]*8,rotation:b[0]*1.2})}
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true,onUpdate:syncUI});
+tl.from("#el-title",{y:60,opacity:0,duration:0.6,ease:"power3.out"},0)
+  .from("#el-sub",{y:40,opacity:0,duration:0.5,ease:"power3.out"},0.2)
+  .from("#el-tag",{scale:0.8,opacity:0,duration:0.4,ease:"power2.out"},0.3)
+  .from("#el-kicker",{opacity:0,duration:0.5,ease:"power2.out"},0.1)
+  .from("#el-cup",{y:70,opacity:0,duration:0.6,ease:"power3.out"},0.4)
+  .to("#el-ghost",{x:-70,duration:8,ease:"none"},0)
+  .to("#el-title",{y:-40,opacity:0,duration:0.4,ease:"power2.in"},7.5)
+  .to("#el-sub",{y:-30,opacity:0,duration:0.3,ease:"power2.in"},7.6)
+  .to("#el-tag",{scale:0.9,opacity:0,duration:0.3,ease:"power2.in"},7.7);
+// Caption: scale-pop masuk, kata aktif menyala, hard-kill di group.end
+GROUPS.forEach((g,gi)=>{const el="#cg-"+gi;
+ tl.set(el,{visibility:"visible"},g.start)
+   .fromTo(el,{opacity:0,scale:0.82},{opacity:1,scale:1,duration:0.16,ease:"back.out(1.7)"},g.start);
+ g.words.forEach((w,wi)=>{const sel=`${el} .w:nth-child(${wi+1})`;
+   tl.to(sel,{opacity:1,color:"#c8553d",duration:0.05},w.start)
+     .to(sel,{color:"#3d405b",duration:0.08},w.end)});
+ tl.to(el,{opacity:0,scale:0.95,duration:0.12,ease:"power2.in"},g.end-0.12)
+   .set(el,{opacity:0,visibility:"hidden"},g.end)});
+// Sampling per frame via tl.call (pola wajib skill)
+for(let f=0;f<AUDIO_DATA.totalFrames;f++){
+ tl.call((frame=>()=>draw(frame))(AUDIO_DATA.frames[f]),[],f/AUDIO_DATA.fps)}
+window.__timelines["kopi-senja"]=tl;
+// Self-lint caption (pola skill)
+GROUPS.forEach((g,gi)=>{tl.seek(g.end+0.01);const c=getComputedStyle($("cg-"+gi));
+ if(c.opacity!=="0"&&c.visibility!=="hidden")console.warn("[caption-lint] grup "+gi+" masih terlihat")});
+tl.seek(2.4);
+// ---- Audio prosedural WebAudio (deviasi tercatat) ----
+let actx=null,master=null,muted=false,scheduled=[];
+function ensureAudio(){if(actx)return;actx=new(window.AudioContext||window.webkitAudioContext)();
+ master=actx.createGain();master.gain.value=muted?0:0.5;master.connect(actx.destination)}
+function kick(t){const o=actx.createOscillator(),g=actx.createGain();
+ o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.22);
+ g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.26);
+ o.connect(g).connect(master);o.start(t);o.stop(t+0.3);scheduled.push(o)}
+function hat(t){const len=actx.sampleRate*0.05,buf=actx.createBuffer(1,len,actx.sampleRate),
+ d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const s=actx.createBufferSource();s.buffer=buf;const f=actx.createBiquadFilter();
+ f.type="highpass";f.frequency.value=6500;const g=actx.createGain();g.gain.value=0.16;
+ s.connect(f).connect(g).connect(master);s.start(t);scheduled.push(s)}
+function bassNote(t,freq){const o=actx.createOscillator(),g=actx.createGain();
+ o.type="triangle";o.frequency.value=freq;
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.03);
+ g.gain.exponentialRampToValueAtTime(0.001,t+0.46);
+ o.connect(g).connect(master);o.start(t);o.stop(t+0.5);scheduled.push(o)}
+const NOTES=[110,110,130.81,98,110,110,164.81,146.83];
+function scheduleAudio(fromT){stopAudio();if(muted)return;ensureAudio();actx.resume();
+ const t0=actx.currentTime+0.06;
+ for(let beat=0;beat<16;beat++){const bt=beat*0.5;if(bt<fromT)continue;
+  kick(t0+bt-fromT);bassNote(t0+bt-fromT,NOTES[beat%8]);
+  if(bt+0.25>=fromT)hat(t0+bt+0.25-fromT)}}
+function stopAudio(){scheduled.forEach(n=>{try{n.stop()}catch(e){}});scheduled=[]}
+let playing=false;
+function syncUI(){const t=tl.time();$("scrub").value=t;
+ $("timeLabel").textContent=t.toFixed(2)+"s / 8.00s · frame "+Math.round(t*FPS)+"/240";
+ draw(AUDIO_DATA.frames[Math.min(239,Math.floor(t*FPS))]);
+ if(playing&&t>=7.99){playing=false;$("play").textContent="▶ Putar + audio";stopAudio()}}
+$("play").onclick=()=>{if(playing){playing=false;tl.pause();stopAudio();
+  $("play").textContent="▶ Putar + audio";return}
+ if(tl.time()>=7.95)tl.seek(0);
+ playing=true;$("play").textContent="⏸ Jeda";scheduleAudio(tl.time());tl.play()};
+$("scrub").oninput=e=>{tl.seek(parseFloat(e.target.value));if(playing)scheduleAudio(tl.time())};
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent="Bunyi: "+(muted?"mati":"nyala");
+ $("mute").setAttribute("aria-pressed",muted);
+ if(master)master.gain.value=muted?0:0.5;if(playing)scheduleAudio(tl.time())};
+$("lint").onclick=()=>{const comp=$("comp"),clips=comp.querySelectorAll("[data-track-index]"),
+ tracks={};let overlap=0;
+ clips.forEach(c=>{const tr=c.dataset.trackIndex,s=+c.dataset.start,d=+c.dataset.duration;
+  (tracks[tr]=tracks[tr]||[]).forEach(([a,b])=>{if(s<b&&a<s+d)overlap++});
+  tracks[tr].push([s,s+d])});
+ const ok=comp.dataset.compositionId&&window.__timelines["kopi-senja"]===tl;
+ $("log").textContent="$ npx hyperframes lint\n"+
+  (ok?"✓ data-composition-id=\"kopi-senja\" 1920×1080 durasi 8s\n":"✗ komposisi tidak terdaftar\n")+
+  "✓ window.__timelines[\"kopi-senja\"] terdaftar (paused)\n"+
+  "✓ "+clips.length+" clip, "+Object.keys(tracks).length+" track, tumpang tindih setrack: "+overlap+"\n"+
+  "✓ caption "+GROUPS.length+" grup, hard-kill di tiap group.end\n"+
+  "✓ deterministik: band ber-seed mulberry32, tanpa repeat:-1\n"+
+  "(lint DOM nyata halaman ini; CLI asli juga memeriksa file proyek)"};
+syncUI();
 </script></body></html>

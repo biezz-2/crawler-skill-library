@@ -1,71 +1,96 @@
 ---
 name: shadcn-ui
-description: Menurut meta situsnya, shadcn/ui adalah fondasi design system berupa komponen yang dapat dikomposisi dan aksesibel dengan default yang dipikirkan matang.
+description: Fondasi design system React+Tailwind — komponen aksesibel disalin CLI ke proyek (bukan paket), token oklch + radius 0.625rem persis docs, primitif Radix/Base UI, MIT.
 ---
 
 # shadcn/ui
 
 ## Kapan dipakai
 
-Saat memulai design system React yang kodenya ingin dimiliki dan diubah sendiri.
+Memulai design system React yang kodenya dimiliki dan diubah sendiri:
+dialog, tabs, switch, form, toast konsisten + aksesibel, ditimpa identitas
+merek lewat token, bukan edit class satu-satu. [VERIFIED ui.shadcn.com,
+2026-12-15]
 
-## Input
+## Prasyarat
 
-- Proyek React/Tailwind
-- Design token
+React + Tailwind CSS v4. Inisialisasi sekali, lalu tambah seperlunya:
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest add button dialog tabs switch sonner
+# pnpm: pnpm dlx shadcn@latest add dialog
+```
+
+`init` menulis `components.json`, helper `cn`, token tema ke CSS global.
+`add` menyalin source komponen + dependensi ke proyek.
+
+## Token persis docs theming (neutral default)
+
+- Pasangan semantik surface/`-foreground`: background, card, popover,
+  primary, secondary, muted, accent, destructive, border, input, ring,
+  chart-1..5, sidebar*. Dark = override token sama di `.dark`.
+- Light: `--background: oklch(1 0 0)`, `--foreground: oklch(0.145 0 0)`,
+  `--primary: oklch(0.205 0 0)`, `--primary-foreground: oklch(0.985 0 0)`,
+  `--muted: oklch(0.97 0 0)`, `--muted-foreground: oklch(0.556 0 0)`,
+  `--destructive: oklch(0.577 0.245 27.325)`,
+  `--border/--input: oklch(0.922 0 0)`, `--ring: oklch(0.708 0 0)`.
+- Dark: background `oklch(0.145 0 0)`, primary `oklch(0.922 0 0)`,
+  border `oklch(1 0 0 / 10%)`, input `oklch(1 0 0 / 15%)`.
+- `--radius: 0.625rem`; turunan sm *0.6, md *0.8, lg =radius, xl *1.4,
+  2xl *1.8, 3xl *2.2, 4xl *2.6.
+- Base colors: Neutral, Stone, Zinc, Mauve, Olive, Mist, Taupe; preset
+  visual di shadcn/create.
+- Typeset: `--typeset-size` (preset docs 15px), `--typeset-leading:
+  1.75`, `--typeset-flow: 1.25em`; Geist/Geist Mono.
+
+## Komposisi resmi
+
+- Dialog: `Dialog > DialogTrigger + DialogContent > DialogHeader
+  (DialogTitle + DialogDescription) + DialogFooter`;
+  `showCloseButton={false}` menyembunyikan tombol tutup.
+- Tabs/Switch/Sonner: keyboard/fokus/ARIA dari Radix/Base UI — jangan
+  bangun ulang dengan div klik.
+- Ukuran pola [LIKELY]: Button h-9 px-4 rounded-md text-sm font-medium
+  (sm h-8, lg h-10), Input h-9, TabsList h-9 bg-muted rounded-lg
+  p-[3px], Switch w-8 h-[1.15rem] thumb size-4.
 
 ## Workflow
 
-Instalasi/akses: `npx shadcn@latest init lalu add komponen (verifikasi di ui.shadcn.com)`
-
-1. Siapkan proyek React dengan Tailwind sesuai panduan ui.shadcn.com.
-2. Inisialisasi konfigurasi shadcn/ui di proyek.
-3. Tambahkan hanya komponen yang dibutuhkan.
-4. Ubah token warna/radius/font menjadi identitas merek.
-5. Bangun pola halaman dari komponen dasar yang konsisten.
-6. Uji aksesibilitas keyboard, fokus, dan kontras.
-
-Catatan pelaksanaan:
-
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+1. `init`; tentukan baseColor + radius + font sebagai identitas.
+2. `add` hanya yang dipakai; hindari `--all` tanpa alasan.
+3. Branding lewat token; edit source hanya untuk perilaku baru.
+4. Registry pihak ketiga (Cult UI/Magic UI/21st) = kode pihak ketiga:
+   audit + lisensi sendiri.
+5. Uji a11y: ring fokus, label, kontras muted-foreground, Esc dialog,
+   panah tabs.
 
 ## Output
 
-- Pustaka komponen milik proyek
-
-Contoh penggunaan: Fondasi dashboard dengan dialog, tabel, dan form yang konsisten.
+Pustaka komponen milik proyek + tema konsisten light/dark.
 
 ## QA/verifikasi
 
-- Cek konfigurasi dan alias path benar.
-- Uji fokus, label form, dan kontras.
-- Pastikan token merek diterapkan, bukan default mentah.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- Token merek diterapkan, bukan default generik mentah.
+- Dark: tidak ada permukaan bocor/border hilang.
+- Keyboard-only penuh untuk dialog/tabs/switch/menu.
 
 ## Jebakan umum
 
-- Menambah semua komponen sekaligus membengkakkan repo.
-- Default shadcn tanpa kustomisasi terlihat generik.
-- Pembaruan komponen salinan harus dilakukan manual.
+- Default tanpa kustomisasi terlihat generik.
+- Kode salinan tidak ter-update otomatis; catat tanggal ambil.
+- Paket npm lama `shadcn-ui` usang; yang benar `shadcn`.
+- `--no-css-variables` pilihan saat install; beralih = install ulang.
 
 ## Sumber + lisensi
 
-- Sumber awal: https://t.co/kPMhVqhan0
-- URL ter-resolve: https://ui.shadcn.com/
-- Status HTTP saat dicek: 200
-- Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
-- Tingkat verifikasi: verified.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
+- https://ui.shadcn.com/ · /docs/theming · /docs/components/dialog
+  [VERIFIED 2026-12-15].
+- github.com/shadcn-ui/ui — **MIT** [LIKELY kuat; simpan notice MIT].
+- Dossier: `research/shadcn-ui.md`.
 
 ## Checklist rilis
 
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- [ ] Token/radius/font merek light & dark.
+- [ ] Hanya komponen terpakai; a11y lolos.
+- [ ] Versi CLI + tanggal ambil tercatat.

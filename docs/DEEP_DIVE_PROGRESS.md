@@ -16,23 +16,23 @@ Koordinator: integrasi catalog/UI/validator/screenshot/push/Pages per gelombang.
 |---|---|---|---|
 | G0 | protokol, skema dossier, alokasi | selesai | - |
 | G1/G2 | 16 partial + X | selesai: 5 deviasi tercatat, 11 partial terhalang | lihat commit gelombang |
-| G3 | motion + video | menunggu | - |
-| G4 | web-ui | menunggu | - |
+| G3 | motion + video | selesai (deviasi tercatat) | lihat commit |
+| G4 | web-ui | selesai sebagian: impeccable+codex-plugins menyusul G5 | lihat commit |
 | G5 | histori + Astra | menunggu | - |
 | G6 | entri baru temuan | menunggu | - |
 
 ## Entri
 | Slug | Kategori | Verifikasi awal | Fidelitas deep dive | Commit |
 |---|---|---|---|---|
-| remotion | video | verified | belum deep dive | - |
-| remotion-for-codex | video | verified | belum deep dive | - |
-| hyperframes | video | verified | belum deep dive | - |
-| sora-sample-app | video | verified | belum deep dive | - |
-| ffmpeg | video | verified | belum deep dive | - |
-| whisper | video | verified | belum deep dive | - |
-| speech-skill | video | verified | belum deep dive | - |
+| remotion | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| remotion-for-codex | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| hyperframes | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| sora-sample-app | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| ffmpeg | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| whisper | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| speech-skill | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | openai-fm | video | partial | 1:1 dengan deviasi tercatat | G1 |
-| openai-fm-repo | video | verified | belum deep dive | - |
+| openai-fm-repo | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | fern-style-kit | video | partial | partial terhalang | G1 |
 | linus-scales-video-workflow | video | partial | partial terhalang | G1 |
 | maxxkit-16-modul | video | partial | partial terhalang | G1 |
@@ -41,28 +41,28 @@ Koordinator: integrasi catalog/UI/validator/screenshot/push/Pages per gelombang.
 | antigravity-nano-banana-3 | video | partial | partial terhalang | G1 |
 | gpt-astra-motion-studio-course | motion-3d | partial | partial terhalang | G1 |
 | recreate-animation-page-astra | motion-3d | partial | partial terhalang | G1 |
-| lottiefiles-motion-design-skill | motion-3d | verified | belum deep dive | - |
-| gsap | motion-3d | verified | belum deep dive | - |
-| motion-motiondivision | motion-3d | verified | belum deep dive | - |
-| figma-motion-plugin | motion-3d | verified | belum deep dive | - |
-| imagegen-skill | motion-3d | verified | belum deep dive | - |
-| hatch-pet-skill | motion-3d | verified | belum deep dive | - |
-| shap-e | motion-3d | verified | belum deep dive | - |
-| game-studio-plugin | motion-3d | verified | belum deep dive | - |
-| three-js | web-ui | verified | belum deep dive | - |
-| react-bits | web-ui | verified | belum deep dive | - |
-| animate-ui | web-ui | verified | belum deep dive | - |
+| lottiefiles-motion-design-skill | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| gsap | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| motion-motiondivision | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| figma-motion-plugin | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| imagegen-skill | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| hatch-pet-skill | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| shap-e | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| game-studio-plugin | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| three-js | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| react-bits | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| animate-ui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | magic-ui | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
-| cult-ui | web-ui | verified | belum deep dive | - |
-| 21st-dev | web-ui | verified | belum deep dive | - |
-| shadcn-ui | web-ui | verified | belum deep dive | - |
+| cult-ui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| 21st-dev | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| shadcn-ui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | 3d-website-dev-recordmee | web-ui | partial | partial terhalang | G1 |
 | premium-3d-website-recordmee | web-ui | partial | partial terhalang | G1 |
 | enterprise-skills-lounchpad | web-ui | partial | partial terhalang | G1 |
 | taste-skill-leonxlnx | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
-| thinkui | web-ui | verified | belum deep dive | - |
-| uizze | web-ui | verified | belum deep dive | - |
-| outclass | web-ui | verified | belum deep dive | - |
+| thinkui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
+| uizze | web-ui | verified | partial terhalang | G3/G4 |
+| outclass | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | impeccable | web-ui | verified | belum deep dive | - |
 | codex-cli | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
 | codex-plugins | web-ui | verified | belum deep dive | - |

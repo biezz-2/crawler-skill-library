@@ -1,71 +1,73 @@
 ---
 name: outclass
-description: Menurut meta situsnya, Outclass adalah perancang aplikasi AI untuk aplikasi mobile dan Figma: deskripsikan aplikasi, lalu setiap layar mobile dirancang dan dapat diedit serta disalin ke Figma sebagai layer nyata.
+description: Perancang aplikasi AI berbasis web — satu kalimat jadi alur layar lengkap dalam satu design system, refine di editor visual/chat, salin ke Figma sebagai layer nyata yang bisa diedit.
 ---
 
 # Outclass
 
 ## Kapan dipakai
 
-Saat butuh draf cepat banyak layar mobile yang lanjut diedit di Figma.
+Draf cepat alur layar utuh (bukan satu layar) yang lanjut dirapikan di Figma:
+eksplorasi konsep, pitch, titik awal implementasi. Mobile-first, juga mobile
+website, web app, website.
 
-## Input
+## Bahan (terverifikasi 2026-12-15 dari outclass.design + /legal/ai)
 
-- Deskripsi aplikasi
-- Daftar layar/alur
+- Model Anthropic Claude menulis desain sebagai HTML; editor visual,
+  theming, ekspor, responsif, pencocokan stok/animasi tanpa AI.
+- 3 cara mulai: kalimat, screenshot (kembali bisa diedit), rekaman layar.
+- Editor: klik pilih, klik ganda edit teks, seret, inspector
+  spacing/warna/tipografi, edit chat; tiap perubahan versi bisa di-undo.
+- 5 ekspor tanpa kredit: Figma (Auto Layout, teks asli, layer bernama, ikon
+  vektor), HTML+CSS, PNG, ZIP, share link.
+- Kredit: trial 3 hari (metode pembayaran wajib, Razorpay) = 5 kredit
+  (15+ layar) + ekspor Figma tak terbatas; Pro $9/bln = 100 kredit/bln
+  (300+ layar), kedaluwarsa akhir bulan, tidak rollover. Hanya generasi AI
+  memakai kredit; gagal/dihentikan kembali otomatis.
+- Stok Unsplash/Pexels, logo set ikon publik, font berlisensi sendiri.
+- Klaim: alur lengkap sekitar semenit. Cek ulang harga sebelum trial.
 
-## Workflow
+## Workflow (4 langkah resmi)
 
-Instalasi/akses: `Gunakan alur web di outclass.design lalu salin ke Figma`
-
-1. Buka outclass.design dan tulis deskripsi aplikasi serta alur utama.
-2. Hasilkan rancangan layar mobile.
-3. Tinjau konsistensi navigasi dan keadaan kosong/error.
-4. Salin ke Figma sebagai layer yang dapat diedit.
-5. Rapikan komponen, token, dan tipografi di Figma.
-6. Uji prototipe dengan pengguna sebelum implementasi.
-
-Catatan pelaksanaan:
-
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+1. **Describe** — satu kalimat menyebut alur. Contoh resmi: bioskop — yang
+   tayang malam ini, halaman film, memilih kursi → 3 layar.
+2. **Generate** — alur lengkap satu design system, konten realistis; cek
+   konsistensi antar-layar.
+3. **Refine** — chat untuk besar, editor untuk detail; tambahkan state
+   kosong/error/loading + aksesibilitas yang sering hilang.
+4. **Export** — Figma/HTML/PNG/ZIP/link; di Figma rapikan jadi komponen+token.
 
 ## Output
 
-- Rancangan layar mobile di Figma
-
-Contoh penggunaan: Membuat draf seluruh layar aplikasi pemesanan untuk dirapikan di Figma.
+Alur layar bisa diedit, bukan gambar datar; proyek tetap milik pengguna
+walau batal langganan.
 
 ## QA/verifikasi
 
-- Periksa setiap layar, bukan hanya layar utama.
-- Cek konsistensi komponen setelah masuk Figma.
-- Validasi alur dengan prototipe klik.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- Semua layar: navigasi konsisten, state kosong/error ada.
+- Teks/angka generate diganti data nyata (konten contoh, bukan fakta).
+- Lisensi stok/logo/font aman komersial; aksesibilitas ditinjau.
+- Layer Figma jadi komponen; trial dibatalkan sebelum hari ke-3 bila tak lanjut.
 
 ## Jebakan umum
 
-- Hasil AI dapat melewatkan keadaan error dan aksesibilitas.
-- Layer Figma hasil salinan perlu dirapikan menjadi komponen.
-- Periksa hak pakai hasil desain pada ketentuan layanan.
+- Hasil AI bisa mirip punya orang lain; karya AI murni mungkin tak terlindungi.
+- Rekreasi screenshot orang lain tidak memberi hak atasnya.
+- Membakar kredit untuk edit kecil yang gratis di editor visual.
+- Kredit kedaluwarsa; layer mentah diserahkan tanpa komponen/token.
 
 ## Sumber + lisensi
 
-- Sumber awal: https://t.co/3Dkp59XIzf
-- URL ter-resolve: https://outclass.design/
-- Status HTTP saat dicek: 200
-- Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
-- Tingkat verifikasi: verified.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
+- https://outclass.design/ · https://outclass.design/legal/ai (dibuka 2026-12-15)
+- Dossier: `research/outclass.md`
+- Pengguna memiliki prompt/unggahan/desain hasil generate sejauh hukum
+  mengizinkan, boleh komersial tanpa kredit; software/templat/pustaka/
+  animasi/merek milik Outclass, templat+animasi dilisensikan untuk desain
+  pengguna. Konten tidak dipakai melatih model.
+- Teks ditulis ulang; angka/alur persis sumber.
 
 ## Checklist rilis
 
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- [ ] Alur + state ditinjau, konten contoh diganti.
+- [ ] Lisensi stok/logo/font bersih, komponen Figma rapi.
+- [ ] Status trial/kredit jelas.

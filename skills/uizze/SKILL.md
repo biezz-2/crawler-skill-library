@@ -1,71 +1,82 @@
 ---
 name: uizze
-description: Menurut meta situsnya, Uizze memberi agen seperti Claude Code, Codex, dan Cursor referensi aplikasi nyata, font, dan ikon agar UI terlihat dirancang, bukan generik.
+description: Skill desain gratis plus MCP berbayar yang memberi agen koding referensi layar aplikasi nyata, material berlisensi, dan alur inspect-reference-build-review agar UI tidak generik.
 ---
 
 # Uizze
 
 ## Kapan dipakai
 
-Saat output agen terasa generik dan butuh referensi visual sebelum iterasi.
+Saat UI hasil agen terasa generik dan butuh selera visual berbasis bukti:
+skill gratisnya mengatur cara agen memutuskan, MCP berbayarnya memasok layar
+nyata dan material. Cakupan web + iOS, bukan Android/desktop.
 
-## Input
+## Bahan (terverifikasi 2026-12-15 dari uizze.com/docs + github.com/uizze/uizze)
 
-- Agen koding
-- Arah merek
+- 5 skill gratis tanpa akun/MCP: `uizze-ui`, `ui-design` (layout sampai
+  state), `anti-ui-slop` (arah untuk draf generik + cek hasil),
+  `image-to-ui` (screenshot → 1:1 lalu render-bandingkan), `ui-radar`
+  (layar/alur untuk satu pertanyaan desain).
+- Instal: `npx skills@latest add uizze/uizze` (opsi `--skill`, `-a claude-code
+  -a cursor -y`, `-g`). `ui-taste`/`ios-design` dari `https://uizze.sh`.
+- MCP `https://uizze.com/mcp` berbayar; browsing referensi web gratis tanpa
+  akun. Auth Bearer token dashboard atau MCP OAuth; token hanya di
+  konfigurasi lokal/env, tidak di repo/URL/screenshot/log.
+- `find_ui_references`: sampai 3 layar terekam nyata per halaman +
+  screenshot + teks/layout; tanpa kecocokan persis, terdekat dilabeli apa adanya.
+- `find_ui_materials`: font, ikon, animasi terikat event, Web Pack untuk
+  peran hilang; cakupan lisensi terverifikasi + tanda terima bertanda tangan,
+  dependensi eksternal ditandai eksternal.
+- Pack: web UI baru tanpa fondasi boleh diusulkan sampai 3 Pack, tunggu
+  pilihan; terpilih jadi `DESIGN.md`; file lama tidak diganti diam-diam.
+- Harga/ukuran katalog: meta situs 9 USD; rincian paket + klaim 800.000+
+  layar hanya dari pihak ketiga saat riset — verifikasi di uizze.com.
 
-## Workflow
+## Workflow (6 langkah resmi docs)
 
-Instalasi/akses: `Ikuti petunjuk koneksi agen di uizze.com`
+1. **Connect** — setup prompt dari dashboard atau OAuth browser.
+2. **Inspect** — komponen target, gaya bersama, perilaku, layar tetangga;
+   pertahankan yang baik; identifikasi tugas utama sebelum keputusan visual.
+3. **Reference** — bukti untuk satu keputusan konkret; satu hasil kuat
+   cukup; referensi adalah bukti, bukan templat; nyatakan yang diubahnya.
+4. **Materials** — hanya peran hilang; jangan tambah aturan desain kedua.
+5. **Build** — spesifik produk; kebutuhan produk, sistem ada, aksesibilitas,
+   perilaku platform, maksud pengguna tetap otoritatif.
+6. **Review** — inspeksi render lokal: kerusakan, regresi, privasi,
+   aksesibilitas, komposisi penghalang tugas. Perbaiki, ulangi.
 
-1. Buka uizze.com dan verifikasi dukungan agen yang dipakai.
-2. Hubungkan Uizze sesuai petunjuk situs.
-3. Minta agen mengambil referensi aplikasi/font/ikon yang relevan.
-4. Saring referensi agar sesuai merek dan lisensi aset.
-5. Bangun UI lalu bandingkan dengan referensi.
-6. Iterasi tipografi, jarak, dan ikon sampai tidak generik.
-
-Catatan pelaksanaan:
-
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+Contoh prompt resmi: "Use Uizze to find pricing page examples, then tell me
+what ours is missing."
 
 ## Output
 
-- UI agen dengan referensi visual nyata
-
-Contoh penggunaan: Memperbaiki dashboard hasil Codex yang terlihat generik dengan referensi aplikasi nyata.
+UI spesifik produk dengan keputusan berreferensi; `DESIGN.md` dari Pack
+terpilih bila proyek tanpa fondasi.
 
 ## QA/verifikasi
 
-- Cek lisensi font/ikon yang akhirnya dipakai.
-- Bandingkan sebelum/sesudah pada layar sama.
-- Uji kontras dan keterbacaan.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- State loading/kosong/error/sukses lengkap; render dicek desktop+mobile.
+- Lisensi font/ikon/material tercatat beserta notice.
+- Tidak ada struktur generik berulang, konten palsu, kontrol inert.
+- Token tidak bocor.
 
 ## Jebakan umum
 
-- Font/ikon referensi tetap tunduk lisensi masing-masing.
-- Jangan meniru identitas aplikasi referensi.
-- Detail koneksi/harga harus diverifikasi di situs.
+- Referensi diperlakukan templat salin piksel.
+- `DESIGN.md`/sistem ada tertimpa diam-diam.
+- Mengutip harga/katalog pihak ketiga sebagai fakta.
+- Melewatkan Review karena kode terlihat benar.
 
 ## Sumber + lisensi
 
-- Sumber awal: https://t.co/DsoyRd1iJU
-- URL ter-resolve: https://uizze.com/
-- Status HTTP saat dicek: 200
-- Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
-- Tingkat verifikasi: verified.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
+- https://uizze.com/ · https://uizze.com/docs · https://github.com/uizze/uizze (dibuka 2026-12-15; landing JS terbaca sebagian)
+- Dossier: `research/uizze.md`
+- Repo: kode/teks Uizze MIT; playbook Apache-2.0 + notice (`LICENSING.md`);
+  konten layanan mengikuti ketentuan Uizze.
+- Teks ditulis ulang; nama skill/tool/langkah persis sumber.
 
 ## Checklist rilis
 
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- [ ] Enam langkah + Review berbasis render.
+- [ ] Lisensi material tercatat, state lengkap, dua ukuran layar.
+- [ ] Token aman, DESIGN.md tidak tertimpa diam-diam.

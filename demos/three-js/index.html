@@ -1,154 +1,119 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>three.js — Demo konsep orisinal</title>
+<title>three.js — Studio material PBR (demo deep dive)</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0}
-body{background:#0b0f1a;color:#e8ecf6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px clamp(16px,4vw,44px);border-bottom:1px solid #22304f;background:#0d1322}
-.kicker{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#7ea6ff}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,3.4vw,36px);margin:0;font-weight:600}
-.badge{font:600 11px/1 ui-monospace,monospace;padding:6px 10px;border:1px solid #35508c;border-radius:999px;color:#bcd2ff;background:#12203f}
-.note{margin-left:auto;font-size:12.5px;color:#93a4c4;max-width:340px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;padding:18px clamp(16px,4vw,44px) 26px;max-width:1240px;margin:0 auto}
-.stage{position:relative;border:1px solid #22304f;border-radius:16px;overflow:hidden;background:radial-gradient(700px 420px at 50% 38%,#16264a 0%,#0b0f1a 68%)}
-canvas{display:block;width:100%;height:min(62vh,560px);min-height:380px;cursor:grab;touch-action:none}
-canvas:active{cursor:grabbing}
-.hud{position:absolute;left:14px;top:12px;font:12px/1.7 ui-monospace,Menlo,monospace;color:#a9bde0;pointer-events:none;text-shadow:0 1px 6px #000}
-.hud b{color:#fff;font-weight:600}
-.hint{position:absolute;right:14px;bottom:12px;font-size:12px;color:#8fa3c8;background:rgba(10,16,30,.72);padding:6px 10px;border-radius:999px;border:1px solid #22304f;pointer-events:none}
-.panel{display:flex;flex-direction:column;gap:14px}
-.card{border:1px solid #22304f;border-radius:16px;padding:16px;background:#0d1322}
-.card h2{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#7ea6ff;font-family:ui-monospace,monospace}
-label{display:block;font-size:13px;color:#c4d2ee;margin:0 0 6px}
-input[type=range]{width:100%;accent-color:#1d4ed8}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-button{font:600 13px system-ui,sans-serif;padding:9px 13px;border-radius:10px;border:1px solid #35508c;background:#12203f;color:#dbe7ff;cursor:pointer;transition:background .2s,transform .15s}
-button:hover{background:#1a2f5c}button:active{transform:scale(.97)}
-button[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
-.code{font:12px/1.65 ui-monospace,Menlo,monospace;color:#9fd0a8;white-space:pre-wrap;word-break:break-word;margin:0}
-.code .c{color:#6b7fa3}
-p.small{font-size:13px;line-height:1.6;color:#a9bde0;margin:0}
-@media(max-width:900px){main{grid-template-columns:1fr}.note{margin-left:0}canvas{height:52vh}}
-@media(max-width:430px){canvas{min-height:320px}.hint{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<header>
-  <div><div class="kicker">WEB &amp; UI</div><h1>three.js</h1></div>
-  <span class="badge">Demo konsep orisinal</span>
-  <p class="note">Simulasi gaya three.js <b>tanpa library</b>: proyeksi 3D ditulis manual di canvas 2D. Library aslinya (MIT) memakai WebGL.</p>
-</header>
+*{box-sizing:border-box}body{margin:0;background:#101216;color:#eceef2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid #262a33}
+.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#8fb4ff}h1{font-size:clamp(22px,3vw,32px);margin:2px 0 0;letter-spacing:-.02em}
+.note{margin-left:auto;max-width:380px;font-size:12.5px;line-height:1.55;color:#9aa3b2}.note a{color:#8fb4ff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,44px) 28px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.stage{position:relative;border:1px solid #262a33;border-radius:14px;overflow:hidden;background:#171a20;min-height:420px}
+canvas{display:block;width:100%;height:min(64vh,580px);min-height:420px;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.hud{position:absolute;left:12px;top:10px;font:12px/1.75 ui-monospace,monospace;color:#c6cede;text-shadow:0 1px 8px #000;pointer-events:none}
+.hud b{color:#fff}.hint{position:absolute;right:12px;bottom:12px;font-size:12px;color:#d7dde8;background:rgba(10,12,16,.78);border:1px solid #333947;padding:6px 10px;border-radius:999px}
+#fallback{position:absolute;inset:auto 12px 12px 12px;display:none;background:#3a1414;border:1px solid #7a2d2d;color:#ffd7d7;padding:10px 12px;border-radius:10px;font-size:13px}
+.card{border:1px solid #262a33;border-radius:14px;padding:16px;background:#15181f;margin-bottom:14px}
+.card h2{margin:0 0 12px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#8fb4ff}
+label{display:flex;justify-content:space-between;font-size:13px;color:#c6cede;margin:10px 0 4px}label output{font-family:ui-monospace,monospace;color:#fff}
+input[type=range]{width:100%;accent-color:#3b82f6}
+button{font:600 13px system-ui;padding:8px 12px;border-radius:9px;border:1px solid #3a4356;background:#1c212c;color:#e6ebf5;cursor:pointer;margin:8px 6px 0 0}
+button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff}button:focus-visible,input:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font:12px/1.5 ui-monospace,monospace;color:#aeb8c8}td{padding:3px 0;vertical-align:top}td:first-child{color:#7f8a9e;padding-right:10px;white-space:nowrap}
+code{font:12px ui-monospace,monospace;background:#0c0e12;border:1px solid #262a33;border-radius:8px;padding:9px 11px;display:block;overflow:auto;color:#cfe3ff}
+footer{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 30px;font-size:12.5px;color:#8b95a7;line-height:1.6}footer a{color:#8fb4ff}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<header><div><div class="kicker">WEB-UI · DEEP DIVE</div><h1>three.js — studio material PBR</h1></div>
+<p class="note">Scene WebGL asli dari CDN three@0.187.0 (import map, versi dipin sama untuk core + addons). Seret untuk orbit, scroll untuk zoom. Bukan model low-poly: bola kaca transmisi + cincin logam di atas pedestal, diukur di tabel kanan.</p></header>
 <main>
-  <section class="stage" aria-label="Adegan 3D">
-    <canvas id="cv"></canvas>
-    <div class="hud" id="hud"></div>
-    <div class="hint">Seret untuk orbit kamera · roda mouse untuk zoom</div>
-  </section>
-  <aside class="panel">
-    <div class="card"><h2>Kontrol adegan</h2>
-      <label for="speed">Kecepatan putar <span id="speedVal">1.0×</span></label>
-      <input id="speed" type="range" min="0" max="3" step="0.1" value="1">
-      <div class="row" style="margin-top:12px">
-        <button id="wire" aria-pressed="false">Wireframe</button>
-        <button id="shape" aria-pressed="false">Ganti: Kubus</button>
-        <button id="pause" aria-pressed="false">Jeda</button>
-      </div>
-    </div>
-    <div class="card"><h2>Padanan konsep</h2>
-<pre class="code"><span class="c">// di three.js asli:</span>
-scene.add(mesh)
-camera.position.z = 5
-renderer.render(scene, camera)
-<span class="c">// di demo ini: matriks rotasi +
-// proyeksi perspektif manual</span></pre>
-    </div>
-    <div class="card"><h2>Untuk apa</h2>
-      <p class="small">Hero produk 3D yang bisa diputar pengunjung, visualisasi data spasial, dan adegan interaktif real-time di browser — dengan kamera, cahaya, dan material.</p>
-    </div>
-  </aside>
-</main>
-<script>
-(function(){
-"use strict";
-var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),hud=document.getElementById('hud');
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var W=0,H=0,DPR=1;
-function resize(){DPR=Math.min(devicePixelRatio||1,2);var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+<section class="stage" aria-label="Canvas WebGL three.js">
+<canvas id="c"></canvas>
+<div class="hud" id="hud">memuat three.js…</div>
+<div class="hint">OrbitControls · damping 0.05 · jarak 3–10</div>
+<div id="fallback">three.js gagal dimuat dari CDN jsDelivr. Periksa koneksi, lalu muat ulang. Di proyek nyata pasang lokal: <b>npm install three</b>.</div>
+</section>
+<aside>
+<div class="card"><h2>Kontrol material</h2>
+<label for="rough">Roughness cincin <output id="roughV">0.18</output></label>
+<input id="rough" type="range" min="0" max="1" step="0.01" value="0.18">
+<label for="expo">Exposure ACES <output id="expoV">1.05</output></label>
+<input id="expo" type="range" min="0.4" max="1.8" step="0.01" value="1.05">
+<label for="ior">IOR kaca <output id="iorV">1.50</output></label>
+<input id="ior" type="range" min="1" max="2.33" step="0.01" value="1.5">
+<button id="spin" aria-pressed="false">Putar otomatis</button>
+<button id="reset">Reset kamera</button>
+</div>
+<div class="card"><h2>Parameter terukur</h2><table>
+<tr><td>kamera</td><td>PerspectiveCamera fov 40, near 0.1, far 100, pos (4.2, 2.4, 6.0)</td></tr>
+<tr><td>renderer</td><td>WebGLRenderer antialias, DPR min(devicePixelRatio, 2), ACESFilmic, outputColorSpace SRGB</td></tr>
+<tr><td>lingkungan</td><td>RoomEnvironment via PMREMGenerator (addon resmi)</td></tr>
+<tr><td>cahaya</td><td>DirectionalLight 0xffffff, intensitas 3, pos (4,6,3), shadow map 2048², PCFSoft</td></tr>
+<tr><td>kaca</td><td>MeshPhysicalMaterial transmission 1, thickness 1.2, roughness 0.05, ior 1.5</td></tr>
+<tr><td>cincin</td><td>TorusGeometry(1.15, 0.32, 64, 180), metalness 1, roughness 0.18</td></tr>
+<tr><td>tanah</td><td>ShadowMaterial opacity 0.25 di y = −1.35</td></tr>
+</table></div>
+<div class="card"><h2>Pasang di proyek</h2>
+<code>npm install three
+npm install --save-dev vite
+npx vite</code>
+<p style="font-size:12.5px;color:#9aa3b2;line-height:1.55">Tanpa bundler: import map seperti halaman ini. Addon diimpor dari <span style="font-family:ui-monospace,monospace">three/addons/…</span> (alias resmi examples/jsm).</p></div>
+</aside></main>
+<footer>Atribusi: three.js oleh mrdoob &amp; kontributor, lisensi MIT — <a href="https://github.com/mrdoob/three.js">github.com/mrdoob/three.js</a> · <a href="https://threejs.org/">threejs.org</a>. Scene, material, dan teks halaman ini ditulis untuk demo; pustakanya yang asli.</footer>
+<script>setTimeout(()=>{if(!window.__threeReady)document.getElementById('fallback').style.display='block'},6000);</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const canvas=document.getElementById('c'),hud=document.getElementById('hud');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x171a20);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.set(4.2,2.4,6.0);
+const controls=new OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=0.05;
+controls.minDistance=3;controls.maxDistance=10;controls.maxPolarAngle=1.45;
+controls.autoRotateSpeed=1.2;controls.target.set(0,0.1,0);
+const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(4,6,3);
+key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;
+key.shadow.bias=-0.0002;scene.add(key);
+const rim=new THREE.PointLight(0x6ea8ff,18,20);rim.position.set(-4,2,-3);scene.add(rim);
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:1.2,roughness:0.05,ior:1.5,clearcoat:0.4,clearcoatRoughness:0.1});
+const glass=new THREE.Mesh(new THREE.SphereGeometry(0.82,64,48),glassMat);glass.position.y=0.15;scene.add(glass);
+const ringMat=new THREE.MeshStandardMaterial({color:0xd8dde6,metalness:1,roughness:0.18});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,0.32,64,180),ringMat);
+ring.rotation.x=Math.PI/2.6;ring.castShadow=true;scene.add(ring);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(0.34,5),
+ new THREE.MeshStandardMaterial({color:0x2563eb,metalness:0.1,roughness:0.25,emissive:0x0b2a66,emissiveIntensity:0.6}));
+core.position.y=0.15;scene.add(core);
+const pedestal=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.65,0.22,96),
+ new THREE.MeshStandardMaterial({color:0x232833,metalness:0.4,roughness:0.45}));
+pedestal.position.y=-1.24;pedestal.receiveShadow=true;pedestal.castShadow=true;scene.add(pedestal);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:0.25}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-1.35;ground.receiveShadow=true;scene.add(ground);
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
-
-/* --- geometri --- */
-function torus(R,r,nu,nv){var v=[],f=[],i,j;
-  for(i=0;i<nu;i++)for(j=0;j<nv;j++){var u=i/nu*Math.PI*2,w=j/nv*Math.PI*2;
-    v.push([(R+r*Math.cos(w))*Math.cos(u),(R+r*Math.cos(w))*Math.sin(u),r*Math.sin(w)]);}
-  for(i=0;i<nu;i++)for(j=0;j<nv;j++){var a=i*nv+j,b=((i+1)%nu)*nv+j,c=((i+1)%nu)*nv+(j+1)%nv,d=i*nv+(j+1)%nv;f.push([a,b,c,d]);}
-  return{v:v,f:f};}
-function cube(s){var h=s/2,v=[[-h,-h,-h],[h,-h,-h],[h,h,-h],[-h,h,-h],[-h,-h,h],[h,-h,h],[h,h,h],[-h,h,h]];
-  return{v:v,f:[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]]};}
-var meshes={torus:torus(1.35,.52,36,18),kubus:cube(1.9)};
-var mode='torus',wire=false,paused=reduced,speed=reduced?0:1;
-var yaw=.6,pitch=-.45,dist=5.4,t=0,frames=0,fps=0,lastFps=performance.now();
-
-function rot(p){var cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
-  var x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];
-  var y2=y*cx-z*sx,z2=y*sx+z*cx;return[x,y2,z2];}
-function proj(p){var s=Math.min(W,H)*.62/(dist+p[2]);return[W/2+p[0]*s,H/2-p[1]*s,s];}
-function normal(a,b,c){var u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
-  var n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-  var l=Math.hypot(n[0],n[1],n[2])||1;return[n[0]/l,n[1]/l,n[2]/l];}
-
-function drawAxes(){
-  var axes=[[[1.9,0,0],'X','#f87171'],[[0,1.9,0],'Y','#4ade80'],[[0,0,1.9],'Z','#60a5fa']];
-  var o=proj(rot([0,0,0]));ctx.lineWidth=1.4;ctx.font='11px ui-monospace,monospace';
-  axes.forEach(function(a){var p=proj(rot(a[0]));ctx.strokeStyle=a[2];ctx.globalAlpha=.75;
-    ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();
-    ctx.fillStyle=a[2];ctx.fillText(a[1],p[0]+5,p[1]-4);});
-  ctx.globalAlpha=1;
-}
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  /* grid lantai */
-  ctx.strokeStyle='rgba(90,120,190,.16)';ctx.lineWidth=1;
-  for(var g=-3;g<=3;g++){var a=proj(rot([g,-1.9,-3])),b=proj(rot([g,-1.9,3])),c=proj(rot([-3,-1.9,g])),d=proj(rot([3,-1.9,g]));
-    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();}
-  drawAxes();
-  var m=meshes[mode],rv=m.v.map(rot),light=normal([0,0,0],[-.5,.8,1],[0,0,0]);
-  light=[-.42,.66,.62];
-  var faces=m.f.map(function(f){var z=0;f.forEach(function(i){z+=rv[i][2];});
-    return{f:f,z:z/f.length,n:normal(rv[f[0]],rv[f[1]],rv[f[2]])};});
-  faces.sort(function(a,b){return b.z-a.z;});
-  faces.forEach(function(fc){
-    var lum=Math.max(0,fc.n[0]*light[0]+fc.n[1]*light[1]+fc.n[2]*light[2]);
-    var pts=fc.f.map(function(i){return proj(rv[i]);});
-    ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();
-    if(wire){ctx.strokeStyle='rgba(126,166,255,.55)';ctx.lineWidth=1;ctx.stroke();}
-    else{var rC=Math.round(29+70*lum),gC=Math.round(78+110*lum),bC=Math.round(216+30*lum);
-      ctx.fillStyle='rgb('+rC+','+gC+','+bC+')';ctx.fill();
-      ctx.strokeStyle='rgba(10,18,38,.35)';ctx.lineWidth=.6;ctx.stroke();}
-  });
-  hud.innerHTML='objek <b>'+mode+'</b> · mode <b>'+(wire?'wireframe':'shaded')+'</b><br>yaw <b>'+(yaw*57.3%360).toFixed(0)+'°</b> pitch <b>'+(pitch*57.3).toFixed(0)+'°</b> jarak <b>'+dist.toFixed(1)+'</b><br><b>'+fps+'</b> fps · '+meshes[mode].f.length+' muka';
-}
-var last=performance.now();
-function loop(now){var dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!paused){yaw+=dt*.55*speed;pitch+=Math.sin(t+=dt)*dt*.06*speed;}
-  draw();frames++;
-  if(now-lastFps>500){fps=Math.round(frames*1000/(now-lastFps));frames=0;lastFps=now;}
-  requestAnimationFrame(loop);}
-requestAnimationFrame(loop);
-
-/* --- interaksi --- */
-var drag=null;
-cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);});
-cv.addEventListener('pointermove',function(e){if(!drag)return;
-  yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-drag.y)*.008));
-  drag={x:e.clientX,y:e.clientY};});
-cv.addEventListener('pointerup',function(){drag=null;});
-cv.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(3.2,Math.min(9,dist+e.deltaY*.01));},{passive:false});
-var sp=document.getElementById('speed');
-sp.addEventListener('input',function(){speed=+sp.value;document.getElementById('speedVal').textContent=speed.toFixed(1)+'×';});
-function toggle(id,fn){var b=document.getElementById(id);b.addEventListener('click',function(){
-  var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on,b);});}
-toggle('wire',function(on){wire=on;});
-toggle('shape',function(on,b){mode=on?'kubus':'torus';b.textContent='Ganti: '+(on?'Torus':'Kubus');});
-toggle('pause',function(on,b){paused=on;b.textContent=on?'Putar':'Jeda';});
-if(reduced){var p=document.getElementById('pause');p.setAttribute('aria-pressed','true');p.textContent='Putar';}
-})();
+const bind=(id,fn)=>{const el=document.getElementById(id),out=document.getElementById(id+'V');
+ el.addEventListener('input',()=>{out.textContent=(+el.value).toFixed(2);fn(+el.value)});};
+bind('rough',v=>ringMat.roughness=v);bind('expo',v=>renderer.toneMappingExposure=v);bind('ior',v=>glassMat.ior=v);
+const spin=document.getElementById('spin');
+spin.onclick=()=>{controls.autoRotate=!controls.autoRotate;spin.setAttribute('aria-pressed',controls.autoRotate)};
+document.getElementById('reset').onclick=()=>{camera.position.set(4.2,2.4,6.0);controls.target.set(0,0.1,0)};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let frames=0,fpsT=performance.now(),fps=0;
+renderer.setAnimationLoop(t=>{
+ if(!reduced){ring.rotation.z=t/6000;core.rotation.y=t/2500;core.position.y=0.15+Math.sin(t/900)*0.05;}
+ controls.update();renderer.render(scene,camera);window.__threeReady=true;
+ frames++;if(t-fpsT>500){fps=Math.round(frames*1000/(t-fpsT));frames=0;fpsT=t;
+  const p=camera.position;
+  hud.innerHTML='three r<b>'+THREE.REVISION+'</b> · <b>'+fps+'</b> fps<br>kamera ('+p.x.toFixed(2)+', '+p.y.toFixed(2)+', '+p.z.toFixed(2)+') · jarak '+p.distanceTo(controls.target).toFixed(2);}
+});
 </script></body></html>

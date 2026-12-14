@@ -1,62 +1,132 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Timeline & Easing Playground — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
-.badge.part{border-color:#b45309;color:#b45309}
-.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
-main{max-width:1180px;margin:auto;padding:16px 28px 44px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
-button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
-button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-input[type=range]{accent-color:var(--acc);width:100%}
-label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
-code,pre{font-family:ui-monospace,Menlo,monospace}
-.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
-@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.stage{position:relative;background:#171226;border-radius:14px;height:300px;overflow:hidden}
-.track{position:absolute;left:6%;right:6%;top:110px;height:3px;background:#3b2a63}
-#ball{position:absolute;top:82px;left:6%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#c4b5fd,#6d28d9)}
-#box{position:absolute;bottom:44px;left:6%;background:#f59e0b;color:#1a1712;font:800 20px system-ui;padding:16px 22px;border-radius:12px}
-#label{position:absolute;right:22px;top:20px;color:#c4b5fd;font:600 14px ui-monospace,monospace}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{background:#efe6d2;color:var(--ink);border:1.5px solid var(--line)}.btns button.on{background:var(--acc);color:#fff}
-canvas{width:100%;height:auto;background:#fffaf0;border:1px solid var(--line);border-radius:12px}
-.code{background:#171226;color:#e9e2ff;border-radius:12px;padding:16px;overflow:auto;font-size:13px;line-height:1.6}</style></head><body>
-<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Timeline & Easing Playground</h1><p class="sub">GSAP menggerakkan apa pun lewat timeline berurutan. Ini simulasi konsepnya (tanpa pustaka aslinya): geser scrubber, ganti easing, lihat kurvanya.</p></header>
-<main><div class="panel"><div class="stage" id="stage"><div class="track"></div><div id="ball"></div><div id="box">GSAP</div><div id="label">timeline.play()</div></div>
-<label>Scrub timeline — <span id="tp">0.00</span> / 3.00 dtk</label><input type="range" id="scrub" min="0" max="3000" value="0">
-<div class="grid"><div><label>Easing segmen bola</label><div class="btns" id="ez"></div>
-<p class="note" id="desc"></p><button id="play">▶ Putar</button> <button class="ghost" id="restart">↺ Ulangi</button></div>
-<div><canvas id="curve" width="420" height="240"></canvas><p class="note">Kurva easing: sumbu x waktu, y progres. Overshoot di atas 1 = elemen melewati target lalu kembali.</p></div></div>
-<pre class="code" id="code"></pre></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const curveEl=document.getElementById('curve');
-const E={power2:{f:t=>1-Math.pow(1-t,3),d:'power2.out — halus dan aman, pilihan default kebanyakan UI.'},
-back:{f:t=>{const s=1.9;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)},d:'back.out — melewati target sedikit, terasa playful untuk pop-in.'},
-elastic:{f:t=>t===0||t===1?t:Math.pow(2,-10*t)*Math.sin((t*10-.75)*(2*Math.PI/3))+1,d:'elastic.out — pegas berosilasi; pakai hemat, mudah terasa berlebihan.'},
-bounce:{f:t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375},d:'bounce.out — jatuh memantul seperti benda fisik.'}};
-let cur='power2',playing=false,last=0;
-Object.keys(E).forEach(k=>{let b=document.createElement('button');b.textContent=k;if(k===cur)b.className='on';
-b.onclick=()=>{cur=k;[...ez.children].forEach(c=>c.classList.toggle('on',c===b));render(+scrub.value);curve()};ez.appendChild(b)});
-function render(ms){tp.textContent=(ms/1000).toFixed(2);
-const p1=Math.min(1,ms/1600),e=E[cur].f(p1);
-ball.style.left='calc(6% + '+(e*78)+'% )';ball.style.transform='rotate('+(e*540)+'deg)';
-const p2=Math.min(1,Math.max(0,(ms-900)/1100)),e2=1-Math.pow(1-p2,3);
-box.style.transform='translateX('+(e2*340)+'px) rotate('+(e2*8)+'deg) scale('+(0.6+e2*0.4)+')';box.style.opacity=.25+e2*.75;
-label.textContent=ms<900?'bola: '+cur+'.out':ms<2000?'kotak menyusul (overlap -0.7)':'selesai — tl.eventCallback';
-desc.textContent=E[cur].d;
-code.textContent='const tl = gsap.timeline();\ntl.to("#ball", {x: "78vw", rotation: 540, duration: 1.6, ease: "'+cur+'.out"})\n  .to("#box",  {x: 340, scale: 1, duration: 1.1, ease: "power2.out"}, "-=0.7");'}
-function curve(){const c=curveEl.getContext('2d');c.clearRect(0,0,420,240);
-c.strokeStyle='#d8cdb4';c.beginPath();c.moveTo(40,200);c.lineTo(400,200);c.moveTo(40,200);c.lineTo(40,20);c.stroke();
-c.setLineDash([4,4]);c.beginPath();c.moveTo(40,60);c.lineTo(400,60);c.stroke();c.setLineDash([]);
-c.fillStyle='#6b6252';c.font='11px monospace';c.fillText('progres 1.0',44,54);c.fillText('waktu →',350,220);
-c.strokeStyle='#6d28d9';c.lineWidth=3;c.beginPath();
-for(let i=0;i<=100;i++){let t=i/100,v=E[cur].f(t);let px=40+t*360,py=200-v*140;i?c.lineTo(px,py):c.moveTo(px,py)}c.stroke()}
-scrub.oninput=()=>{playing=false;play.textContent='▶ Putar';render(+scrub.value)};
-play.onclick=()=>{playing=!playing;play.textContent=playing?'⏸ Jeda':'▶ Putar';last=performance.now()};
-restart.onclick=()=>{scrub.value=0;render(0);playing=true;play.textContent='⏸ Jeda';last=performance.now()};
-(function loop(now){if(playing&&!RM){let v=+scrub.value+(now-last);if(v>=3000){v=3000;playing=false;play.textContent='▶ Putar'}scrub.value=v;render(v)}last=now;requestAnimationFrame(loop)})(performance.now());
-render(0);curve();</script></body></html>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSAP 3.15.1 Asli — Timeline, Ease Race, MotionPath, ScrollTrigger</title>
+<style>
+:root{--bg:#101210;--panel:#191c19;--line:#2c312c;--ink:#eef2e6;--mut:#a7b09b;--green:#88ce02;--amber:#e8a33d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:30px 24px 60px}
+.kicker{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--green)}
+h1{font-size:clamp(34px,6vw,64px);line-height:.98;margin:10px 0;letter-spacing:-.02em}
+h1 .huruf{display:inline-block}
+.sub{color:var(--mut);line-height:1.6;max-width:760px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--green)}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:24px}
+.kartu-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+@media(max-width:720px){.kartu-row{grid-template-columns:1fr}}
+.kartu{border:1px solid var(--line);border-radius:14px;padding:18px;background:#141714}
+.kartu b{font-size:19px}.kartu p{color:var(--mut);font-size:14px;line-height:1.55;margin:6px 0 0}
+.kartu .tag{font:700 11px ui-monospace,Menlo,monospace;color:var(--green);letter-spacing:.1em}
+.cta{display:inline-block;background:var(--green);color:#101210;font-weight:800;border:0;border-radius:12px;padding:14px 24px;font-size:15px;cursor:pointer}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.btn{font:700 14px system-ui;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer}
+.btn:hover{border-color:var(--green)}button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+input[type=range]{accent-color:var(--green);flex:1;min-width:180px}
+.readout{font:600 13px ui-monospace,Menlo,monospace;color:var(--mut)}
+h2{font-size:28px;margin:44px 0 6px;letter-spacing:-.01em}
+.note{color:var(--mut);line-height:1.6;max-width:780px}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.lane span{font:600 13px ui-monospace,Menlo,monospace}
+.track{position:relative;height:26px;background:#141714;border:1px solid var(--line);border-radius:8px}
+.runner{position:absolute;top:3px;left:3px;width:52px;height:18px;border-radius:5px;background:var(--green)}
+.runner.alt{background:var(--amber)}
+svg.rute{width:100%;height:auto;background:#141714;border:1px solid var(--line);border-radius:14px}
+.scrollbox{height:170vh;position:relative}
+.pin{position:sticky;top:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.sbar{height:16px;border-radius:6px;background:var(--green);transform-origin:left;margin:10px 0}
+.sbar.b2{background:var(--amber)}.sbar.b3{background:#5aa7d6}
+.fallback{display:none;border:1.5px dashed var(--amber);border-radius:12px;padding:16px;color:var(--amber);margin-top:18px;line-height:1.6}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:13px;line-height:1.6}
+footer a{color:var(--green)}
+</style></head><body><div class="wrap">
+<p class="kicker">GSAP 3.15.1 · GREENSOCK · CDN JSDELIVR</p>
+<h1 id="headline">Animasi tanpa tebakan.</h1>
+<p class="sub">Mesinnya GSAP asli, bukan tiruan: core + ScrollTrigger + MotionPathPlugin dari <code>cdn.jsdelivr.net/npm/gsap@3.15.1</code>. Default tween GSAP adalah <code>duration:0.5</code> dan <code>ease:"power1.out"</code> — di bawah ini semuanya dinyatakan eksplisit agar bisa diaudit.</p>
+<div class="fallback" id="fallback">CDN GSAP tidak terjangkau (offline/headless tanpa jaringan). Konten tetap terbaca dalam keadaan akhir; sambungkan jaringan lalu muat ulang untuk melihat timeline, ease race, MotionPath, dan ScrollTrigger berjalan.</div>
+
+<section class="stage" aria-label="Timeline utama">
+<div class="kartu-row">
+<article class="kartu"><span class="tag">TIMELINE</span><br><b>Label + posisi</b><p><code>"-=0.35"</code> dan <code>"&lt;0.15"</code> menumpuk tween tanpa menghitung delay manual.</p></article>
+<article class="kartu"><span class="tag">STAGGER</span><br><b>0.09 detik</b><p>Tiga kartu masuk berurutan dari satu tween, bukan tiga timer terpisah.</p></article>
+<article class="kartu"><span class="tag">SCRUB</span><br><b>progress()</b><p>Geser slider: timeline yang sama diputar maju-mundur persis per frame.</p></article>
+</div>
+<button class="cta" id="ctaBtn" type="button">Mulai sekarang</button>
+<div class="controls">
+<button class="btn" id="playBtn" type="button">Putar ulang</button>
+<button class="btn" id="revBtn" type="button">Balik (reverse)</button>
+<button class="btn" id="slowBtn" type="button">timeScale 0.35×</button>
+<input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub timeline">
+<span class="readout" id="tlRead">progress 0.00</span>
+</div></section>
+
+<h2>Balapan ease — durasi sama, kurva beda</h2>
+<p class="note">Sepuluh ease bawaan GSAP, semuanya <code>duration:1</code> detik menempuh jarak yang sama. Perhatikan <code>back.out(1.7)</code> melewati garis akhir lalu kembali, <code>elastic.out(1,0.3)</code> berosilasi, dan <code>none</code> berjalan linear — persis perilaku library-nya.</p>
+<div id="lanes"></div>
+<div class="controls"><button class="btn" id="raceBtn" type="button">Balapan lagi</button></div>
+
+<h2>MotionPath — mengikuti rute SVG</h2>
+<p class="note">Titik kurir mengikuti path dengan <code>align</code> + <code>autoRotate</code>; slider meng-scrub tween-nya, tombol memutarnya 2.4 detik <code>power1.inOut</code>.</p>
+<svg class="rute" viewBox="0 0 900 300" role="img" aria-label="Rute kurir dari gudang ke pelanggan">
+<path id="rutePath" d="M60,240 C220,60 340,270 480,140 S760,40 840,110" fill="none" stroke="#2c312c" stroke-width="3" stroke-dasharray="7 7"/>
+<circle cx="60" cy="240" r="7" fill="#88ce02"/><circle cx="840" cy="110" r="7" fill="#e8a33d"/>
+<text x="44" y="272" fill="#a7b09b" font-size="15">Gudang Cikarang</text>
+<text x="726" y="86" fill="#a7b09b" font-size="15">Pelanggan Bekasi</text>
+<g id="kurir"><rect x="-17" y="-12" width="34" height="24" rx="6" fill="#88ce02"/><path d="M17,0 L27,-6 L27,6 Z" fill="#e8a33d"/></g>
+</svg>
+<div class="controls"><button class="btn" id="routeBtn" type="button">Kirim paket</button>
+<input type="range" id="routeScrub" min="0" max="1000" value="0" aria-label="Scrub rute">
+<span class="readout" id="routeRead">0%</span></div>
+
+<h2>ScrollTrigger — scroll untuk menggerakkan</h2>
+<p class="note">Panel lengket di bawah terikat scroll (<code>scrub:1</code>, <code>start:"top 70%"</code>). Angka dan batang bergerak sebanding posisi scroll, bukan timer.</p>
+<div class="scrollbox"><div class="pin">
+<p class="readout" id="scrollRead">scroll progress 0%</p>
+<div class="sbar" id="sb1"></div><div class="sbar b2" id="sb2"></div><div class="sbar b3" id="sb3"></div>
+<p class="note" style="margin:12px 0 0">Terus scroll — ketiga batang mencapai penuh tepat saat panel selesai melewati viewport.</p>
+</div></div>
+
+<footer>Atribusi: GSAP oleh <a href="https://github.com/greensock/GSAP">GreenSock</a>, gratis termasuk semua plugin berkat Webflow, lisensi Standard “no charge” (<a href="https://gsap.com/standard-license">gsap.com/standard-license</a>). Library dimuat dari CDN, tidak disalin ke repo. Deviasi tercatat di <code>research/gsap.md</code>.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js"></script>
+<script>
+const EASES=["none","power1.out","power2.out","power3.out","power4.out","back.out(1.7)","elastic.out(1,0.3)","bounce.out","expo.out","sine.inOut"];
+const lanes=document.getElementById("lanes");
+EASES.forEach((e,i)=>{const d=document.createElement("div");d.className="lane";
+ d.innerHTML=`<span>${e}</span><div class="track"><div class="runner${i%2?" alt":""}" data-ease="${e}"></div></div>`;lanes.appendChild(d);});
+if(!window.gsap){document.getElementById("fallback").style.display="block";}
+else{
+ gsap.registerPlugin(ScrollTrigger,MotionPathPlugin);
+ const h=document.getElementById("headline");
+ h.innerHTML=h.textContent.split("").map(c=>c===" "?" ":`<span class="huruf">${c}</span>`).join("");
+ const scrub=document.getElementById("scrub"),tlRead=document.getElementById("tlRead");
+ const tl=gsap.timeline({defaults:{ease:"power3.out"},paused:true,
+  onUpdate:()=>{scrub.value=Math.round(tl.progress()*1000);tlRead.textContent="progress "+tl.progress().toFixed(2)+" · "+tl.time().toFixed(2)+"s / "+tl.duration().toFixed(2)+"s";}});
+ tl.addLabel("masuk")
+   .from(".huruf",{y:46,opacity:0,duration:0.7,stagger:0.028})
+   .from(".kartu",{y:28,opacity:0,duration:0.6,stagger:0.09},"-=0.35")
+   .from("#ctaBtn",{scale:0.88,opacity:0,duration:0.45,ease:"back.out(1.7)"},"<0.15");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)tl.progress(1);else tl.play();
+ document.getElementById("playBtn").onclick=()=>tl.timeScale(1).restart();
+ document.getElementById("revBtn").onclick=()=>tl.reverse();
+ let slow=false;document.getElementById("slowBtn").onclick=e=>{slow=!slow;tl.timeScale(slow?0.35:1);e.target.textContent=slow?"timeScale 1×":"timeScale 0.35×";if(!tl.isActive())tl.play();};
+ scrub.addEventListener("input",()=>{tl.pause();tl.progress(scrub.value/1000);});
+ function race(){document.querySelectorAll(".runner").forEach(r=>{
+   const track=r.parentElement,dist=track.clientWidth-r.clientWidth-6;
+   gsap.fromTo(r,{x:0},{x:dist,duration:1,ease:r.dataset.ease});});}
+ document.getElementById("raceBtn").onclick=race;
+ if(!reduced)setTimeout(race,900);
+ const routeScrub=document.getElementById("routeScrub"),routeRead=document.getElementById("routeRead");
+ const route=gsap.to("#kurir",{duration:2.4,ease:"power1.inOut",paused:true,
+  motionPath:{path:"#rutePath",align:"#rutePath",alignOrigin:[0.5,0.5],autoRotate:true},
+  onUpdate:()=>{routeScrub.value=Math.round(route.progress()*1000);routeRead.textContent=Math.round(route.progress()*100)+"%";}});
+ document.getElementById("routeBtn").onclick=()=>route.restart();
+ routeScrub.addEventListener("input",()=>{route.pause();route.progress(routeScrub.value/1000);});
+ gsap.timeline({scrollTrigger:{trigger:".scrollbox",start:"top 70%",end:"bottom 60%",scrub:1,
+   onUpdate:self=>document.getElementById("scrollRead").textContent="scroll progress "+Math.round(self.progress*100)+"%"}})
+  .fromTo("#sb1",{scaleX:0},{scaleX:1,ease:"none"},0)
+  .fromTo("#sb2",{scaleX:0},{scaleX:0.72,ease:"none"},0)
+  .fromTo("#sb3",{scaleX:0},{scaleX:0.45,ease:"none"},0);
+}
+</script></body></html>

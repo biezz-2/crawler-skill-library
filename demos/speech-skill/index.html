@@ -1,73 +1,156 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>$speech skill — Demo Konsep</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:22px 20px 40px}header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-bottom:2px solid #1a1712;padding-bottom:12px}
-.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:0}
-.badge{margin-left:auto;border:1.5px solid #1a1712;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;background:#fff8}
-.sub{color:#5a5245;max-width:74ch;line-height:1.55}
-.voices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.voice{text-align:left;background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:18px;cursor:pointer;font:inherit;transition:all .25s}
+<title>$speech — Builder Voice + Instructions</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px 20px 44px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}
+h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0}
+.sub{color:#5a5245;max-width:78ch;line-height:1.55}
+h2{font-size:12px;letter-spacing:.15em;font-family:ui-monospace,monospace;color:#b3402a;margin:22px 0 10px}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}
+.voice{background:#fffdf6;border:2px solid #1a1712;border-radius:12px;padding:12px;cursor:pointer;font:inherit;text-align:left;transition:transform .18s}
 .voice:hover{transform:translateY(-3px)}.voice.on{background:#1a1712;color:#f5efe3}
-.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;color:#fff;margin-bottom:12px}
-.voice b{font-size:18px;display:block}.voice span{font-size:12.5px;opacity:.75;line-height:1.5;display:block;margin-top:4px}
-.voice .use{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;color:#b3402a;margin-top:10px}
-.stage{background:#171310;color:#f5efe3;border-radius:16px;padding:24px;margin-top:16px;box-shadow:0 18px 40px #1a171233}
-.line{font-family:Georgia,serif;font-size:clamp(20px,3vw,30px);line-height:1.4;max-width:34ch}
-.line em{color:#e8a13c}
-canvas{display:block;width:100%;height:110px;margin-top:16px}
-.controls{display:grid;grid-template-columns:auto 1fr 1fr;gap:22px;align-items:center;margin-top:16px;background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px 20px}
-.play{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:12px 24px;font:700 15px system-ui;cursor:pointer;white-space:nowrap}
-.ctl label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px}
-.ctl label output{font-family:ui-monospace,monospace;color:#b3402a}
-.ctl input{width:100%;accent-color:#b3402a}
-.cmd{margin-top:14px;background:#171310;color:#f0c9a8;border-radius:12px;padding:15px 18px;font:12.5px/1.75 ui-monospace,monospace;overflow-x:auto;white-space:pre}
-.note{font-size:13px;color:#5a5245;line-height:1.6;margin-top:12px}
-@media(max-width:900px){.voices{grid-template-columns:1fr 1fr}.badge{margin-left:0}.controls{grid-template-columns:1fr}}
-@media(max-width:430px){.voices{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.voice b{font:700 15px ui-monospace,monospace;display:block}
+.voice span{font-size:11px;opacity:.75;line-height:1.4;display:block;margin-top:3px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{padding:9px 15px;border:1.5px solid #1a1712;border-radius:999px;background:#fffdf6;cursor:pointer;font:700 13px system-ui}
+.presets button.on{background:#b3402a;color:#fff;border-color:#b3402a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px}
+.card label{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;margin-bottom:6px}
+.card label output{font-family:ui-monospace,monospace;color:#b3402a}
+textarea,input[type=text],select{width:100%;padding:10px;border:1.5px solid #1a1712;border-radius:9px;background:#fff;font:14px/1.55 system-ui}
+textarea{resize:vertical}
+.field{margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+input[type=range]{width:100%;accent-color:#b3402a}
+.warn{background:#f7ddd2;border-radius:9px;padding:11px 13px;font-size:13.5px;line-height:1.55;margin-top:14px;display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tabs button{padding:9px 15px;border:1.5px solid #1a1712;border-radius:999px;background:#fffdf6;cursor:pointer;font:700 12.5px ui-monospace,monospace}
+.tabs button.on{background:#1a1712;color:#f5efe3}
+.cmdbox{margin-top:12px;background:#171310;border-radius:14px;padding:16px 18px}
+.bar{display:flex;justify-content:space-between;align-items:center;color:#f5efe3;font:700 11px ui-monospace,monospace;letter-spacing:.13em;gap:10px;flex-wrap:wrap}
+.copy{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 13px system-ui;cursor:pointer}
+pre{color:#f0c9a8;font:12.5px/1.7 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin:12px 0 4px;max-height:360px;overflow:auto}
+.foot{margin-top:22px;font-size:12.5px;color:#5a5245;line-height:1.6;border-top:1.5px solid #1a1712;padding-top:12px}
+a{color:#b3402a}
+@media(max-width:760px){.grid,.row{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<header><span class="lab">VIDEO</span><h1>$speech skill</h1><span class="badge">Demo konsep orisinal</span></header>
-<p class="sub">Skill text-to-speech untuk voiceover: pilih karakter suara, atur kecepatan dan nada, lalu “putar” untuk melihat gelombang suaranya bergerak. Default <b>senyap visual</b> — tidak ada audio asli, nama karakter di sini karangan kami.</p>
+<div class="lab">DEEP DIVE · OPENAI/SKILLS · APACHE-2.0 · TANPA PANGGILAN API</div>
+<h1>$speech — builder voice + instructions</h1>
+<p class="sub">Susun persis seperti skill resminya: teks verbatim tidak diubah, arahan gaya jadi spec berlabel
+4–8 baris. Keluarannya perintah CLI terbundel + payload <i>--dry-run</i> yang bentuknya terverifikasi
+dijalankan. Demo tidak memutar suara OpenAI dan tidak butuh kunci.</p>
+
+<h2>1 · SUARA BAWAAN (13) — CEDAR DEFAULT, MARIN LEBIH CERAH</h2>
 <div class="voices" id="voices"></div>
-<div class="stage"><div class="line" id="line"></div><canvas id="cv" width="1040" height="110"></canvas></div>
-<div class="controls"><button class="play" id="play">▶ Putar pratinjau</button>
-<div class="ctl"><label>Kecepatan <output id="oSpeed">1.00×</output></label>
-<input type="range" id="speed" min="0.6" max="1.6" step="0.05" value="1"></div>
-<div class="ctl"><label>Nada (pitch) <output id="oPitch">0 st</output></label>
-<input type="range" id="pitch" min="-6" max="6" step="1" value="0"></div></div>
-<div class="cmd" id="cmd"></div>
-<p class="note">Dalam skill aslinya, perintah serupa dijalankan lewat CLI terbundel untuk menghasilkan berkas suara — satu klip atau batch, misalnya 15 baris narasi menjadi 15 berkas. Suara kustom di luar cakupannya.</p>
+
+<h2>2 · PRESET KASUS (POLA REFERENCES RESMI, TEKS ORISINAL)</h2>
+<div class="presets" id="presets"></div>
+
+<div class="grid" style="margin-top:14px">
+ <div class="card"><label>Teks yang diucapkan (verbatim) <output id="count"></output></label>
+  <textarea id="input" rows="5"></textarea>
+  <div style="font-size:12px;opacity:.7;margin-top:6px">Batas API 4096 karakter/request. Tanda baca = jeda alami.
+  Akronim: tulis hint pelafalan, mis. “A-I”.</div>
+  <div class="row">
+   <div><label>Model</label><select id="model">
+    <option selected>gpt-4o-mini-tts-2025-12-15</option><option>gpt-4o-mini-tts</option>
+    <option>tts-1</option><option>tts-1-hd</option></select></div>
+   <div><label>Format</label><select id="format">
+    <option selected>mp3</option><option>opus</option><option>aac</option>
+    <option>flac</option><option>wav</option><option>pcm</option></select></div>
+   <div><label>Speed <output id="oSpeed">1.00</output></label>
+    <input type="range" id="speed" min="0.25" max="4" step="0.05" value="1"></div>
+  </div>
+  <div class="warn" id="warn"></div>
+ </div>
+ <div class="card"><label>Instructions — spec berlabel (urutan resmi)</label><div id="fields"></div>
+  <div style="font-size:12px;opacity:.7">Kosongkan baris yang tak relevan. Jangan instruksi bertabrakan
+  (“cepat tapi lambat”). Iterasi: ubah satu hal, ulangi invarian.</div></div>
 </div>
-<script>
+
+<div class="tabs" id="tabs"></div>
+<div class="cmdbox"><div class="bar"><span id="outTitle"></span>
+<button class="copy" id="copyBtn">Salin</button></div><pre id="out"></pre></div>
+
+<p class="foot">Atribusi: OpenAI —
+<a href="https://github.com/openai/skills/tree/main/skills/.curated/speech">github.com/openai/skills · speech</a>.
+Live butuh <span style="font-family:ui-monospace,monospace">OPENAI_API_KEY</span> (env lokal, jangan tempel di chat)
+dan berbayar; beri disclosure suara AI ke pendengar akhir.
+Dossier: <span style="font-family:ui-monospace,monospace">research/speech-skill.md</span>.</p>
+</div><script>
 const $=id=>document.getElementById(id);
-const V=[
-['Narator','Hangat dan tenang, untuk explainer.','EXPLAINER','#b3402a',1.0,0],
-['Penyiar','Tegas dan jernih, untuk berita.','BERITA','#5b83c4',1.08,-2],
-['Sahabat','Ringan dan akrab, untuk iklan santai.','IKLAN','#4f9d7a',1.15,3],
-['Pencerita','Dalam dan lambat, untuk dokumenter.','DOKUMENTER','#7a4f8c',0.85,-4]];
-let sel=0,playing=false,t0=0,raf=null;
-const LINE='“Hari ini kita membuat <em>video pendek</em> yang jelas, ringkas, dan enak ditonton.”';
-$('line').innerHTML=LINE;
-V.forEach((v,i)=>{const b=document.createElement('button');b.className='voice'+(i?'':' on');
- b.innerHTML=`<span class="avatar" style="background:${v[3]}">${v[0][0]}</span><b>${v[0]}</b><span>${v[1]}</span><span class="use">${v[2]}</span>`;
- b.onclick=()=>{sel=i;document.querySelectorAll('.voice').forEach((e,j)=>e.classList.toggle('on',j===i));
-  $('speed').value=v[4];$('pitch').value=v[5];sync()};$('voices').appendChild(b)});
-function sync(){$('oSpeed').textContent=(+$('speed').value).toFixed(2)+'×';
- $('oPitch').textContent=($('pitch').value>0?'+':'')+$('pitch').value+' st';
- $('cmd').textContent=`$ python scripts/text_to_speech.py \\\n  --voice ${V[sel][0].toLowerCase()} --speed ${(+$('speed').value).toFixed(2)} \\\n  --text "Hari ini kita membuat video pendek…" \\\n  --out narasi-01.mp3   # contoh mock`;draw(0)}
-const cv=$('cv'),ctx=cv.getContext('2d');
-function draw(phase){ctx.clearRect(0,0,1040,110);const n=88,pitch=+$('pitch').value,speed=+$('speed').value;
- for(let i=0;i<n;i++){const x=i*(1040/n);
-  const env=Math.sin(i/n*Math.PI);
-  const amp=env*(0.45+0.55*Math.abs(Math.sin(i*(0.55+pitch*0.045)+phase*speed*6)));
-  const h=8+amp*92;const active=playing&&i/n<((phase*speed)%1);
-  ctx.fillStyle=active?'#e0684a':V[sel][3]+'cc';
-  ctx.beginPath();ctx.roundRect(x+2,(110-h)/2,7,h,3.5);ctx.fill()}}
-function loop(now){if(!playing)return;draw((now-t0)/1000);raf=requestAnimationFrame(loop)}
-$('play').onclick=()=>{playing=!playing;
- $('play').textContent=playing?'❚❚ Berhenti':'▶ Putar pratinjau';
- if(playing){t0=performance.now();raf=requestAnimationFrame(loop)}
- else{cancelAnimationFrame(raf);draw(0)}};
-$('speed').oninput=sync;$('pitch').oninput=sync;sync();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>$('play').click(),500);
+const VOICES=["alloy","ash","ballad","cedar","coral","echo","fable","marin","nova","onyx","sage","shimmer","verse"];
+const NOTE={cedar:"default skill",marin:"lebih cerah"};
+let voice="cedar",tab="cli";
+const FIELDS=["Voice Affect","Tone","Pacing","Emotion","Pronunciation","Pauses","Emphasis","Delivery"];
+const PRESETS={
+ narasi:{nama:"Narasi explainer",voice:"cedar",
+  input:"Kulkasmu tidak membuat dingin. Ia cuma memindahkan panas dari dalam ke luar.",
+  f:{"Voice Affect":"Hangat dan tenang.","Tone":"Ramah, percaya diri, seperti guru yang sabar.",
+     "Pacing":"Stabil, sedang; beri napas di titik.","Emphasis":"Tekankan “memindahkan panas”.",
+     "Pronunciation":"Ucapkan “refrigeran” jelas bila muncul."}},
+ ivr:{nama:"IVR / telepon",voice:"marin",
+  input:"Terima kasih sudah menelepon. Untuk penjualan, tekan satu. Untuk dukungan, tekan dua.",
+  f:{"Tone":"Jelas dan netral.","Pacing":"Lambat, beri jeda antar pilihan.",
+     "Pronunciation":"Angka diucapkan satu-satu, tegas."}},
+ akses:{nama:"Aksesibilitas",voice:"sage",
+  input:"Bab tiga. Cara kerja kompresor. Kompresor adalah jantung sistem pendingin.",
+  f:{"Voice Affect":"Jernih, tidak dramatis.","Tone":"Netral dan membantu.",
+     "Pacing":"Lambat dan merata.","Pauses":"Jeda lebih panjang sesudah judul bab."}},
+ demo:{nama:"Voiceover produk",voice:"coral",
+  input:"Kenalin WahaDesk. WhatsApp desktop yang ringan, cepat, dan hemat memori.",
+  f:{"Voice Affect":"Ceria, energik.","Tone":"Antusias tanpa berteriak.",
+     "Pacing":"Brisk tapi jelas.","Emphasis":"Tekankan “ringan” dan “cepat”."}}
+};
+let preset="narasi";
+function applyPreset(k){preset=k;const p=PRESETS[k];voice=p.voice;$("input").value=p.input;
+ FIELDS.forEach(f=>$("f-"+f).value=p.f[f]||"");render()}
+function instructions(){return FIELDS.map(f=>{const v=$("f-"+f).value.trim();
+ return v?`${f}: ${v}`:""}).filter(Boolean).join("\n")}
+function outputs(){
+ const input=$("input").value,ins=instructions(),model=$("model").value,
+  format=$("format").value,speed=+$("speed").value,legacy=model.startsWith("tts-");
+ const payload={input,model,voice,response_format:format,speed};
+ if(ins&&!legacy)payload.instructions=ins;
+ const cli=`python scripts/text_to_speech.py speak \\\n  --input ${JSON.stringify(input)} \\\n  --voice ${voice} --model ${model} \\\n  --response-format ${format} --speed ${speed.toFixed(2)}`+
+  (ins&&!legacy?` \\\n  --instructions ${JSON.stringify(ins)}`:"")+
+  ` \\\n  --out output/speech/narasi.${format==="pcm"?"pcm":format}\n\n# uji tanpa API/kunci: tambahkan --dry-run`;
+ const dry=JSON.stringify(payload,null,2)+`\nWould write narasi.${format}`;
+ const batch=[JSON.stringify({input,voice,response_format:format,out:`baris-01.${format}`,
+   ...(ins&&!legacy?{instructions:ins}:{})}),
+  JSON.stringify({input:"Baris kedua narasi di sini.",voice,response_format:format,out:`baris-02.${format}`})].join("\n")+
+  `\n\n# simpan sebagai tmp/speech/jobs.jsonl lalu:\npython scripts/text_to_speech.py speak-batch \\\n  --input tmp/speech/jobs.jsonl --out-dir output/speech --rpm 50\n# hapus JSONL sesudahnya`;
+ return{cli,dry,batch};
+}
+function render(){
+ $("voices").innerHTML=VOICES.map(v=>`<button class="voice ${v===voice?'on':''}" data-v="${v}">
+  <b>${v}</b><span>${NOTE[v]||"suara bawaan"}</span></button>`).join("");
+ document.querySelectorAll(".voice").forEach(b=>b.onclick=()=>{voice=b.dataset.v;render()});
+ $("presets").innerHTML=Object.entries(PRESETS).map(([k,p])=>
+  `<button data-k="${k}" class="${k===preset?'on':''}">${p.nama}</button>`).join("");
+ document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>applyPreset(b.dataset.k));
+ const n=$("input").value.length;
+ $("count").textContent=`${n} / 4096`; $("count").style.color=n>4096?"#b3402a":"";
+ $("oSpeed").textContent=(+$("speed").value).toFixed(2);
+ const legacy=$("model").value.startsWith("tts-"),w=$("warn");
+ if(legacy&&instructions()){w.style.display="block";
+  w.innerHTML=`<b>${$("model").value} mengabaikan instructions.</b> CLI resmi memperingatkan lalu membuangnya — spec berlabelmu tidak akan berpengaruh. Pakai gpt-4o-mini-tts untuk arahan gaya.`}
+ else if(n>4096){w.style.display="block";
+  w.innerHTML="<b>Melebihi 4096 karakter.</b> Pecah jadi beberapa request / job batch JSONL."}
+ else if($("format").value==="pcm"){w.style.display="block";
+  w.innerHTML="<b>pcm = raw 24 kHz 16-bit little-endian, tanpa header.</b> Untuk putar cepat, wav lebih praktis."}
+ else w.style.display="none";
+ const names={cli:"PERINTAH CLI TERBUNDEL",dry:"PAYLOAD --dry-run (TERVERIFIKASI BENTUKNYA)",batch:"BATCH JSONL + speak-batch (RPM CAP 50)"};
+ $("tabs").innerHTML=Object.keys(names).map(k=>`<button data-k="${k}" class="${k===tab?'on':''}">${k.toUpperCase()}</button>`).join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;render()});
+ $("outTitle").textContent=names[tab];$("out").textContent=outputs()[tab];
+}
+$("fields").innerHTML=FIELDS.map(f=>`<div class="field"><label>${f}</label>
+ <input type="text" id="f-${f}" placeholder="—"></div>`).join("");
+["input","model","format","speed",...FIELDS.map(f=>"f-"+f)].forEach(id=>
+ $(id).addEventListener("input",render));
+$("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(outputs()[tab]);
+ $("copyBtn").textContent="Tersalin ✓";setTimeout(()=>$("copyBtn").textContent="Salin",1500)};
+applyPreset("narasi");
 </script></body></html>

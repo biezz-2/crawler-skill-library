@@ -1,67 +1,120 @@
 ---
 name: imagegen-skill
-description: Pembuatan/edit gambar raster aset visual. Skill sistem Codex untuk membuat/mengedit gambar raster: foto, ilustrasi, tekstur, sprite, mockup, dan cutout transparan [VERIFIED].
+description: Buat/edit gambar raster (foto, ilustrasi, tekstur, sprite, mockup, cutout transparan) dengan skill sistem Codex $imagegen — mode built-in image_gen default tanpa API key, CLI scripts/image_gen.py hanya atas permintaan eksplisit [VERIFIED].
 ---
 
 # $imagegen skill (openai/skills)
 
-## Kapan dipakai
+Deep dive 2026-12-15: `research/imagegen-skill.md`. Demo workflow:
+`demos/imagegen-skill/index.html`.
 
-- Membuat tekstur kertas dan sprite ikon untuk adegan motion, lalu menyimpannya sebagai aset proyek.
-- Tag terkait: image-generation, sprite, tekstur, aset-visual, codex-skill.
-- Bila kebutuhan di luar cakupan di bawah, berhenti dan pilih tool/skill lain yang lebih tepat.
+## Kapan dipakai / tidak
 
-## Input
+- Pakai: gambar baru (concept art, product shot, cover, hero), gambar baru
+  dengan referensi gaya/komposisi, edit gambar (inpainting, ganti latar,
+  hapus objek, komposit, latar transparan), banyak aset/varian.
+- Jangan: memperluas sistem ikon/logo vektor yang ada, bentuk sederhana/
+  diagram yang lebih tepat SVG/HTML/canvas, edit kecil aset yang sudah ada
+  format native-nya, output deterministik code-native.
 
-- Prompt visual atau gambar referensi
-- Tujuan aset dan ukuran/rasio
-- Lokasi simpan di proyek
-- Contoh konkret: Prompt spesifik + lokasi simpan proyek.
+## Dua mode (tepat dua)
+
+- **Built-in `image_gen` (default, diutamakan)** — tanpa `OPENAI_API_KEY`.
+- **CLI fallback `scripts/image_gen.py` (eksplisit saja)** — subcommand
+  `generate`/`edit`/`generate-batch`, butuh `OPENAI_API_KEY` + jaringan.
+  Jangan beralih otomatis; bila built-in gagal, beri tahu CLI ada dan lanjut
+  hanya bila pengguna eksplisit memintanya. Jangan modifikasi skripnya,
+  jangan buat runner SDK sekali pakai.
+
+Kebijakan simpan built-in: hasil di `$CODEX_HOME/generated_images/...`;
+tujuan disebut pengguna → pindah ke sana; aset proyek → pindah ke workspace
+sebelum selesai (jangan tinggalkan hanya di folder default); preview saja →
+boleh tinggal. Jangan timpa aset lama tanpa izin — versi sibling
+(`hero-v2.png`).
 
 ## Workflow
 
-1. Tentukan intent: generate baru atau edit gambar yang ada.
-2. Tentukan strategi: satu aset, banyak varian (satu panggilan per aset), atau batch CLI eksplisit.
-3. Susun prompt spesifik: subjek, gaya, komposisi, latar, batasan yang tidak boleh berubah.
-4. Generate dengan tool bawaan; edit gambar lokal muat dulu agar terlihat di konteks.
-5. Pindahkan hasil terpilih dari $CODEX_HOME/generated_images ke workspace proyek.
-6. Simpan versi sibling (hero-v2.png) alih-alih menimpa aset lama tanpa izin.
+1. Tentukan mode (built-in default), intent (`generate` vs `edit` —
+   referensi gaya saja = generate), preview vs aset proyek, strategi (satu
+   aset vs banyak varian = **satu panggilan per aset**; `generate-batch`
+   hanya CLI eksplisit).
+2. Kumpulkan input: prompt, teks verbatim, constraints/avoid, gambar input
+   berlabel peran (reference / edit target / insert-style-compositing).
+   Edit gambar lokal di jalur built-in: muat dulu dengan `view_image`.
+3. Augmentasi sesuai spesifisitas: prompt spesifik → normalisasi saja;
+   generik → tambah komposisi/polish/layout/kekonkretan secukupnya.
+   Dilarang menambah karakter/objek, brand/slogan/palet, penempatan sisi
+   yang tidak tersirat.
+4. Generate; inspeksi subjek/gaya/komposisi/teks/invarian; iterasi **satu
+   perubahan terarah**, invarian diulang tiap putaran.
+5. Simpan sesuai kebijakan di atas; batch: persist hanya final terpilih.
+6. Laporkan path final + prompt final + mode yang dipakai.
 
-Artefak kunci yang harus ada sebelum lanjut: PNG terpilih di workspace, bukan hanya generated_images.
-Catat keputusan (timing, stack, aset, lisensi) di file proyek agar iterasi berikutnya tidak menebak ulang.
+## Taksonomi use-case (slug persis)
 
-## Contoh prompt aset
+Generate: `photorealistic-natural`, `product-mockup`, `ui-mockup`,
+`infographic-diagram`, `logo-brand`, `illustration-story`,
+`stylized-concept`, `historical-scene`.
+Edit: `text-localization`, `identity-preserve`, `precise-object-edit`,
+`lighting-weather`, `background-extraction`, `style-transfer`,
+`compositing`, `sketch-to-render`.
+
+## Skema prompt berlabel
 
 ```text
-Tekstur kertas krem, serat halus, cahaya rata, tanpa teks,
-tileable, cocok sebagai latar adegan motion 1920x1080.
+Use case: <slug taksonomi>
+Asset type: <tempat aset dipakai>
+Primary request: <permintaan utama>
+Input images: <Image 1: peran; ...> (opsional)
+Scene/backdrop: <lingkungan>
+Subject: <subjek utama>
+Style/medium: <foto/ilustrasi/3D/...>
+Composition/framing: <wide/close/top-down; penempatan>
+Lighting/mood: <cahaya + mood>
+Color palette: <palet>
+Materials/textures: <permukaan>
+Text (verbatim): "<teks persis>"
+Constraints: <wajib dipertahankan/dihindari>
+Avoid: <negatif>
 ```
 
-- Untuk edit: sebutkan invarian yang tidak boleh berubah (wajah, logo, komposisi).
-- CLI `scripts/image_gen.py` (generate/edit/generate-batch) hanya atas permintaan eksplisit.
+Urutan pikir: scene → subject → detail → constraints. Teks dalam gambar:
+kutip verbatim + tipografi/penempatan; kata sulit dieja huruf-per-huruf.
+Edit: `change only X; keep Y unchanged`.
 
-## Output
+## Parameter CLI fallback (bukan argumen built-in)
 
-- File gambar raster (PNG dsb.)
-- Varian aset visual
+Model default `gpt-image-1.5` (keluarga `gpt-image-*`); ukuran
+`1024x1024`/`1536x1024`/`1024x1536`/`auto`; `--quality`
+low/medium/high/auto; `--background` transparent/opaque/auto (transparan
+butuh png/webp); `--output-format` png/jpeg/webp; edit `--input-fidelity`
+low/high + `--mask` (PNG), maks 16 gambar input berurutan bermakna,
+input/mask < 50MB; batch JSONL `--concurrency` default 5; `--dry-run`
+tanpa API/jaringan/kunci; rerun gagal bila berkas ada kecuali `--force`;
+intermediate `tmp/imagegen/`, final `output/imagegen/`. Dependensi: paket
+`openai` (uv diutamakan), `pillow` opsional untuk downscale. Jangan minta
+pengguna menempel kunci penuh di chat; minta set lokal lalu konfirmasi.
 
 ## QA / verifikasi
 
-- Bandingkan hasil dengan sumber/brief asli, bukan dengan ingatan atau still tunggal.
-- Periksa gerak dan timing pada kecepatan penuh; catat frame/detik yang menyimpang.
-- Pastikan file output benar-benar ada di path proyek dan bisa dibuka/dijalankan ulang.
-- Tandai klaim yang belum terbukti sebagai [LIKELY] atau [GUESS], bukan [VERIFIED].
+- Periksa subjek, gaya, komposisi, ketepatan teks verbatim, invarian/avoid.
+- Pastikan aset proyek benar-benar ada di path workspace dan dirujuk kode.
+- Tandai klaim belum terbukti [LIKELY]/[GUESS], bukan [VERIFIED].
 
 ## Jebakan umum
 
-- Jangan beralih ke CLI fallback otomatis; CLI butuh OPENAI_API_KEY dan permintaan eksplisit
-- Jangan pakai untuk memperluas sistem ikon/logo vektor yang sudah ada
-- Aset proyek jangan tertinggal hanya di folder generated_images bawaan
+- Beralih ke CLI diam-diam; menganggap parameter CLI (`quality`,
+  `input_fidelity`, mask, `background`) sebagai argumen built-in.
+- `Scene/backdrop` prompt ≠ parameter CLI `background` (transparansi).
+- Menjanjikan edit path-filesystem arbitrer lewat built-in (muat dulu
+  gambarnya ke konteks).
+- Aset proyek tertinggal di `generated_images`; menimpa aset lama.
 
 ## Sumber + lisensi
 
 - Sumber tugas: https://t.co/ATvUjnleJ2
-- URL ter-resolve: https://github.com/openai/skills/tree/main/skills/.system/imagegen (HTTP 200) [VERIFIED]
-- Lisensi: Apache-2.0
-- Status verifikasi entri ini: verified.
-- Ringkasan ditulis ulang dengan kata sendiri; jangan salin teks sumber secara verbatim ke produksi.
+- URL ter-resolve:
+  https://github.com/openai/skills/tree/main/skills/.system/imagegen
+  (HTTP 200) [VERIFIED]; SKILL.md + references dibaca 2026-12-15 (clone
+  dangkal HEAD `49f948f`).
+- Lisensi: Apache-2.0. Atribusi OpenAI; ringkasan kata sendiri.

@@ -1,0 +1,78 @@
+# Deep Dive — GSAP (GreenSock Animation Platform)
+
+Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat** — library
+asli dipakai via CDN persis versi repo; adegan demo orisinal (bukan replika gsap.com),
+belum dibandingkan screenshot sumber.
+
+## Sumber yang benar-benar dibuka [VERIFIED]
+
+- https://github.com/greensock/GSAP — clone dangkal ke `/tmp/dd-gsap`, HEAD `5e6c35f`
+  (2026-11-03). Dibaca: `README.md`, `package.json`, daftar `dist/*.min.js`.
+- CDN dicek HTTP 200 pada 2026-12-15: `cdn.jsdelivr.net/npm/gsap@3.15.1/dist/
+  {gsap,ScrollTrigger,MotionPathPlugin,Flip}.min.js` [VERIFIED].
+- Parameter ease default diverifikasi lewat pencarian docs/skill resmi GreenSock
+  (duration default 0.5s, ease default `power1.out`) [VERIFIED via hasil pencarian
+  tessl gsap-core dari greensock/gsap-skills].
+
+## Bahan persis
+
+| Bahan | Versi | Peran | Bukti |
+|---|---|---|---|
+| gsap core | 3.15.1 | Tween/timeline/ease/stagger | package.json `version` |
+| ScrollTrigger | 3.15.1 (dist) | Animasi terikat scroll | dist/ScrollTrigger.min.js ada |
+| MotionPathPlugin | 3.15.1 (dist) | Gerak mengikuti path SVG | dist/MotionPathPlugin.min.js ada |
+| Flip, Draggable, SplitText, MorphSVG, DrawSVG, ScrambleText, TextPlugin, Observer, Physics2D, CustomEase/Bounce/Wiggle, EasePack, ScrollSmoother/To, Inertia, Pixi, Easel, CSSRule, GSDevTools, MotionPathHelper | 3.15.1 (dist) | Plugin resmi, semua gratis | daftar dist [VERIFIED] |
+| Instalasi CDN resmi | `gsap@3.15/dist/gsap.min.js` | Jalur yang direkomendasikan README | README bagian CDN |
+| NPM | `npm install gsap`, ESM `esm/index.js`, UMD `dist/` | Build produksi | package.json exports |
+
+README: 100% gratis termasuk semua plugin dan penggunaan komersial sejak dukungan
+Webflow; framework-agnostic; nol dependensi; plugin wajib `gsap.registerPlugin(...)`.
+
+## Parameter terukur
+
+- Tween: `duration` default 0.5 detik, `ease` default `power1.out` [VERIFIED].
+- Keluarga ease bawaan: `power1`–`power4` (quad→quint, makin curam), `back`
+  (overshoot, default `back.out(1.7)`), `elastic` (default `elastic.out(1,0.3)`),
+  `bounce`, `circ`, `expo`, `sine`, `none` (linear); tiap keluarga punya
+  `.in`/`.out`/`.inOut` [VERIFIED].
+- Timeline: label + position parameter (`"-=0.3"`, `"<"`, label), `defaults`,
+  scrub via `progress()`, `timeScale()`, `seek()`, `reverse()` [VERIFIED API inti].
+- Stagger: angka detik antar target atau objek `{each, from, grid, axis}` [VERIFIED].
+- ScrollTrigger: `trigger`, `start`/`end` (mis. `"top 80%"`), `scrub`, `pin`,
+  `toggleActions` [LIKELY — API standar, tidak dibuka halaman docs-nya kali ini].
+- MotionPath: `motionPath:{path, align, alignOrigin, autoRotate, start, end}`
+  [LIKELY — API standar].
+- `gsap.matchMedia()` untuk responsif + `prefers-reduced-motion` [VERIFIED README].
+- Warna/font gsap.com tidak diekstrak dari repo; hijau `#88CE02` adalah warna merek
+  GreenSock yang dikenal publik [LIKELY], dipakai sebagai aksen demo, bukan klaim
+  token resmi.
+
+## Lisensi
+
+Standard "no charge" license (https://gsap.com/standard-license), bukan MIT
+[VERIFIED package.json + README]. Demo memuat library dari CDN jsDelivr (tidak
+menyalin berkas ke repo), dengan atribusi GreenSock/Webflow.
+
+## Yang tidak terverifikasi
+
+- Halaman docs gsap.com per plugin tidak dibuka satu-satu; detail ScrollTrigger/
+  MotionPath ditandai [LIKELY] di atas.
+- Ukuran bundle dan klaim "12 juta situs"/"20x jQuery" adalah klaim README, tidak
+  diukur ulang [GUESS bila dijadikan fakta performa].
+
+## Deviasi dari 1:1 + alasan
+
+1. Adegan (headline, kartu harga, rute SVG, panel scroll) orisinal berbahasa Indonesia;
+   yang 1:1 adalah mesinnya: GSAP 3.15.1 asli + plugin asli dari CDN.
+2. SplitText tidak dipakai untuk memecah headline (manual per huruf) agar demo tetap
+   jalan bila satu plugin gagal dimuat; dicatat sebagai deviasi kecil.
+3. Bila CDN tidak terjangkau headless/offline, demo menampilkan pesan fallback dan
+   konten tetap terbaca (keadaan akhir), bukan halaman kosong.
+
+## Fidelitas
+
+1:1 dengan deviasi tercatat: timing/ease/scrub yang terlihat adalah perilaku GSAP
+asli (power1–4, back.out(1.7), elastic.out(1,0.3), bounce.out, expo.out, sine.inOut,
+none) pada durasi sama 1 detik untuk perbandingan yang adil.
+
+Catatan verifikasi 2026-12-15: CDN jsDelivr HTTP 200 via curl [VERIFIED], tetapi Chromium headless di VM ini tidak bisa autentikasi proxy egress sehingga CDN gagal dimuat headless dan fallback tampil; logika demo diverifikasi dengan salinan berkas CDN yang sama di /tmp (timeline berjalan, ease race bergerak, progress terbaca) [VERIFIED]. Di browser biasa tanpa proxy, CDN termuat normal [LIKELY].

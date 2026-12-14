@@ -1,92 +1,112 @@
 ---
 name: hyperframes
-description: Plugin Codex untuk HyperFrames, framework render video dengan HTML sebagai sumber kebenaran [VERIFIED dari README plugin].
+description: Plugin Codex HyperFrames by HeyGen (v0.1.2, Apache-2.0) — tulis HTML/CSS/GSAP, render video. Lima skill authoring, CLI, registry, GSAP, website-to-video; caption per kata dan visual reaktif audio deterministik. Pakai saat membuat video dari HTML atau mengubah situs jadi video.
 ---
 
 # HyperFrames
 
-## Kapan dipakai
+Framework render video open-source dari HeyGen: **HTML adalah sumber
+kebenaran video**. Plugin Codex di `openai/plugins/plugins/hyperframes`
+(v0.1.2, Apache-2.0) mencerminkan skill dari upstream
+`heygen-com/hyperframes`. Syarat: Node.js ≥22 + FFmpeg di PATH, CLI via
+`npx hyperframes` [VERIFIED clone 2026-12-15, commit 89a096c].
+Dossier: `research/hyperframes.md`.
 
-Plugin Codex untuk HyperFrames, framework render video dengan HTML sebagai sumber kebenaran [VERIFIED dari README plugin]. Berisi lima skill: authoring komposisi HTML/CSS/GSAP, CLI, registry komponen, GSAP, dan pipeline website-to-video. Mendukung caption dan visual reaktif audio menurut README tersebut.
+## Lima skill
 
-Gunakan skill ini bila pekerjaan memang cocok dengan alat/workflow di atas,
-bukan sekadar karena namanya populer. Contoh konkret: Mengubah landing page produk menjadi video promo: tangkap URL, susun scene HTML/GSAP, render MP4.
+| Skill | Peran |
+|---|---|
+| hyperframes | Authoring komposisi: identity gate, layout, timing, caption, TTS, audio-reaktif, transisi, 9 palet + house-style |
+| hyperframes-cli | init/lint/inspect/preview/render/transcribe/tts/doctor/benchmark |
+| hyperframes-registry | `hyperframes add` blocks (sub-komposisi) & components (snippet) |
+| gsap | Referensi GSAP + `extract-audio-data.py` |
+| website-to-hyperframes | Pipeline 7 langkah URL → video (capture→DESIGN→SCRIPT→STORYBOARD→VO→build→validate) |
 
-Pertanyaan penentu sebelum mulai:
+## Kontrak komposisi (wajib persis) [VERIFIED]
 
-- Apakah output akhirnya video, audio, transkrip, atau paket workflow?
-- Apakah alat ini tahap produksi utama atau hanya satu tahap pipeline?
-- Apakah lisensi dan biaya API/kredit sudah jelas untuk pemakaian ini?
-- Apakah ada contoh kecil yang bisa diuji sebelum produksi penuh?
+- Clip: `id`, `data-start`, `data-duration`, `data-track-index` (setrack
+  tak boleh tumpang tindih; layer visual via z-index). Komposisi:
+  `data-composition-id`, `data-width/height` (1920×1080 / 1080×1920).
+- Timeline GSAP `{paused:true}` dan didaftarkan
+  `window.__timelines["<composition-id>"] = tl`; durasi dari
+  `data-duration`; konstruksi **sinkron** (tanpa async/setTimeout).
+- Deterministik: tanpa `Math.random()`/`Date.now()` (PRNG ber-seed mis.
+  mulberry32), tanpa `repeat:-1` (hitung repeat eksak), hanya animasikan
+  properti visual, video `muted playsinline` + `<audio>` terpisah.
+- GSAP dari CDN contoh skill:
+  `https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js`.
+- Sub-komposisi via `<template>` + `data-composition-src`; file utama
+  TIDAK memakai `<template>`.
 
-## Input yang dibutuhkan
+## Cara authoring yang benar
 
-- Node.js >=22, FFmpeg
-- HTML/CSS/GSAP, aset, audio
-- URL situs bila memakai website-to-hyperframes
+1. **Visual identity gate dulu**: DESIGN.md/visual-style/palet bernama
+   sebelum HTML apa pun. Warna generik (`#333`, `#3b82f6`, Roboto) =
+   langkah terlewat. Satu hue aksen, kontras WCAG AA.
+2. **Layout sebelum animasi**: bangun hero frame statis (keadaan paling
+   terlihat) dengan flex+padding penuh; masuk pakai `gsap.from()`, keluar
+   `gsap.to()`. Contoh: title `y:60,opacity:0,0.6s,power3.out` t=0;
+   subtitle 0.5s di 0.2; logo scale 0.8 0.4s power2.out di 0.3.
+3. House-style: gerak 0.3–0.6 dtk, ease bervariasi, headline 700–900
+   ≥60px, body 300–400 ≥20px (skala komposisi), latar punya kedalaman
+   (ghost text, garis aksen, grain) yang bergerak ambient pelan.
+   Hindari tell AI: teks gradien, stripe kiri kartu, cyan-on-dark,
+   grid kartu identik, semua rata tengah.
 
-Siapkan juga:
+## Caption per kata [VERIFIED]
 
-- Brief tertulis: tujuan, audiens, durasi, rasio aspek, dan bahasa.
-- Aset final (bukan tautan sementara) beserta hak pakainya.
-- Folder kerja dengan subfolder aset, proses, dan output.
-- Catatan versi alat/model agar hasil bisa direproduksi.
+- Transkrip JSON `[{text,start,end}]`; grup 2–3 kata (hype) / 3–5
+  (percakapan) / 4–6 (tenang), putus di kalimat/jeda ≥150 ms.
+- Landscape: bawah 80–120px tengah; portrait ±600–700px dari bawah;
+  satu grup tampil; jangan tutupi wajah.
+- Gaya mengikuti nada: hype 72–96px scale-pop `back.out(1.7)` 0.1–0.2 dtk;
+  corporate 56–72px fade+slide `power3.out` 0.3 dtk; dst.
+- Keluar wajib hard-kill: fade 0.12 dtk `power2.in` lalu
+  `tl.set(el,{opacity:0,visibility:"hidden"},group.end)` + self-lint.
+- Bahasa transkripsi: model whisper `.en` hanya bila audio Inggris —
+  model `.en` menerjemahkan audio non-Inggris, bukan mentranskrip.
+  Indonesia: `--model small --language id`.
 
-## Workflow
+## Audio-reaktif [VERIFIED]
 
-1. Siapkan Node.js >=22 dan FFmpeg di PATH [VERIFIED syarat README]
-2. Inisialisasi proyek dengan npx hyperframes init
-3. Tulis komposisi HTML/CSS dan animasi GSAP (tween/timeline/easing)
-4. Tambahkan blok registry dengan hyperframes add bila perlu overlay/transisi
-5. Lint dan pratinjau: hyperframes lint lalu preview
-6. Render: hyperframes render, lalu cek caption/audio-reactive pada hasil
+- Data band pra-ekstrak `{fps:30,totalFrames,frames:[{bands:[0..1]}]}`
+  (band 0 = bass), sampling **per frame** `tl.call(draw,[],f/fps)` —
+  satu tween panjang bukan reaktif.
+- Bass→scale pulse, treble→glow, amplitudo→opacity/y; teks hanya 3–6%
+  variasi scale, non-teks 10–30%.
+- Dilarang: equalizer bars, spectrum, waveform, partikel generik, orb
+  berdenyut. Visual dari narasi; audio memberi timing + intensitas.
+- `textShadow` di kata aktif saja, bukan kontainer caption.
 
-Catatan pelaksanaan:
+## CLI workflow
 
-- Kerjakan contoh terkecil dulu (satu scene/klip/baris) sampai lolos QA.
-- Simpan perintah, prompt, dan parameter persis yang menghasilkan output.
-- Jangan menimpa output bagus; beri versi pada file hasil iterasi.
-- Pisahkan biaya: kredit generate, API, render, dan waktu edit.
-- Bila tahap gagal, catat pesan error persis sebelum mengganti pendekatan.
+```bash
+npx hyperframes init my-video          # template: blank/warm-grain/swiss-grid/kinetic-type/product-promo/…
+npx hyperframes lint                   # atribut, track tumpang tindih, timeline tak terdaftar
+npx hyperframes inspect                # teks meluber/terpotong di timeline (headless Chrome)
+npx hyperframes preview                # studio, default port 3002 → http://localhost:3002/#project/my-video
+npx hyperframes render --quality high  # fps 24/30/60, format mp4/webm, --docker byte-identical
+npx hyperframes transcribe audio.mp3 --model small --language id
+npx hyperframes tts "Teks" --voice af_nova --output narration.wav
+npx hyperframes doctor                 # cek Chrome/FFmpeg/Node/memori
+```
 
-## Output
+Lint+inspect sebelum preview; serahkan URL studio, render MP4 hanya bila
+diminta. Registry: `hyperframes add data-chart` (block →
+`compositions/`) / `add grain-overlay` (component snippet ditempel).
 
-- Video MP4 hasil render HTML
-- Komposisi HTML yang bisa diedit
-- Transkrip/TTS bila perintah CLI terkait dipakai
+## Jebakan
 
-Standar penyerahan:
+- FFmpeg/Chrome hilang = render gagal; jalankan `doctor` dulu.
+- `repeat:-1`, timeline async, atau lupa registrasi `__timelines` =
+  capture engine rusak.
+- Website-to-video: jangan lompat gerbang artefak (DESIGN/SCRIPT/
+  STORYBOARD/VO timing) — durasi scene dari narasi nyata.
 
-- Nama file jelas: proyek, versi, resolusi/durasi bila relevan.
-- Sertakan sumber proyek/prompt agar bisa diedit ulang.
-- Laporkan batasan jujur: bagian belum terverifikasi dan risiko lisensi.
+## Sumber + atribusi
 
-## QA/verifikasi
-
-- Buka/putar output final, bukan hanya pratinjau editor.
-- Cek durasi, resolusi, fps, dan stream audio dengan ffprobe bila video/audio.
-- Periksa awal, tengah, akhir: teks terbaca, tidak terpotong, sinkron.
-- Dengarkan audio penuh untuk pelafalan, jeda, dan level suara.
-- Bandingkan klaim/fakta dalam naskah dengan sumbernya.
-- Pastikan label AI/kredit aset ditambahkan bila diwajibkan platform.
-
-## Jebakan umum
-
-- FFmpeg tidak di PATH membuat render gagal meski pratinjau jalan
-- Animasi GSAP non-deterministik/acak menyulitkan render ulang identik
-- Bedakan lisensi upstream Apache-2.0 dengan folder plugin tanpa lisensi eksplisit
-- Caption perlu dicek timing-nya, bukan hanya keberadaannya
-
-## Sumber + catatan lisensi
-
-- URL asli: https://t.co/XznZzJMVoK
-- URL tujuan: https://github.com/openai/plugins/tree/main/plugins/hyperframes
-- Status HTTP akhir saat dicek: 200
-- Tingkat verifikasi: verified
-- Lisensi: Apache-2.0 untuk repo upstream heygen-com/hyperframes [VERIFIED via GitHub API]; folder plugin di openai/plugins tanpa field lisensi
-
-Ringkasan ini ditulis dengan kata sendiri dari judul/meta/README/LICENSE
-yang terjangkau saat pemeriksaan. Bila lisensi tertulis belum terverifikasi,
-jangan mengklaim hak pakai ulang/redistribusi sebelum membaca syarat resmi
-di sumbernya. Harga, kuota, dan fitur API/kredit dapat berubah; cek ulang
-sebelum produksi berbayar.
+- Plugin: https://github.com/openai/plugins/tree/main/plugins/hyperframes
+- Upstream: https://github.com/heygen-com/hyperframes (HeyGen,
+  https://hyperframes.heygen.com)
+- Contoh prompt bawaan: "Turn this website into a 20-second product
+  promo"; "Add synced captions to this voiceover".

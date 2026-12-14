@@ -1,69 +1,67 @@
 ---
 name: motion-motiondivision
-description: Animasi spring/gestur React/JS/Vue dengan Motion. Pustaka animasi modern untuk React, JavaScript, dan Vue, penerus Framer Motion dengan import motion/react [VERIFIED].
+description: Animasi spring/gestur React/JS/Vue dengan Motion asli (npm motion 12.43.0 via CDN ESM, repo 15.0.2), parameter spring persis docs [VERIFIED].
 ---
 
-# Motion (motiondivision)
+# Motion (motiondivision) — bahan asli
 
-## Kapan dipakai
+Sumber: https://github.com/motiondivision/motion (MIT, Matt Perry). Repo main
+`framer-motion` 15.0.2; npm terbit `motion@12.43.0` [VERIFIED keduanya].
+Motion+ berbayar — contoh/API premiumnya jangan disalin.
 
-- Kartu produk React yang membesar halus saat hover dan berpindah layout tanpa lompatan posisi.
-- Tag terkait: react, spring, gestur, layout-animation, javascript, vue.
-- Bila kebutuhan di luar cakupan di bawah, berhenti dan pilih tool/skill lain yang lebih tepat.
+## Pasang
 
-## Input
-
-- Komponen React/Vue atau elemen DOM
-- State interaksi (hover, tap, drag, mount/unmount)
-- Contoh konkret: `npm install motion` dan `import { motion } from "motion/react"`.
-
-## Workflow
-
-1. Pasang: npm install motion (React/JS) atau npm install motion-v (Vue).
-2. React: import { motion } from 'motion/react', animasikan lewat prop animate/whileHover/whileTap.
-3. Atur transisi spring (stiffness/damping) atau tween sesuai rasa gerak yang diinginkan.
-4. Gunakan layout prop / AnimatePresence untuk transisi layout dan exit.
-5. JS vanilla: import { animate } from 'motion' lalu animate('#box', { x: 100 }).
-6. QA gestur dan exit animation di perangkat nyata, bukan hanya desktop.
-
-Artefak kunci yang harus ada sebelum lanjut: Komponen dengan animate/whileHover/exit.
-Catat keputusan (timing, stack, aset, lisensi) di file proyek agar iterasi berikutnya tidak menebak ulang.
-
-## Contoh kode
-
-```jsx
-import { motion } from "motion/react";
-
-export function Kartu() {
-  return <motion.div whileHover={{ scale: 1.03 }}
-    transition={{ type: "spring", stiffness: 300, damping: 24 }} />;
-}
+```bash
+npm install motion      # React / JavaScript
+npm install motion-v    # Vue
 ```
 
-- JS vanilla: `import { animate } from "motion"; animate("#box", { x: 100 });`.
+```jsx
+import { motion } from "motion/react"   // bukan lagi framer-motion
+<motion.div animate={{ x: 100 }} whileHover={{ scale: 1.03 }}
+  whileTap={{ scale: 0.97 }}
+  transition={{ type: "spring", stiffness: 300, damping: 24 }} />
+```
 
-## Output
+Vanilla JS / CDN ESM (ekspor persis entry DOM [VERIFIED]: `animate, inView,
+scroll, scrollInfo, delay, distance, distance2D, animateMini`):
 
-- Komponen animasi spring/gestur
-- Transisi layout dan exit
+```html
+<script type="module">
+import { animate, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@12.43.0/+esm";
+animate("#box", { x: 100 }, { type: "spring", stiffness: 100, damping: 10, mass: 1 });
+inView(".baris", (el) => animate(el, { opacity: [0,1], y: [18,0] }, { duration: 0.45 }));
+scroll((p) => { bar.style.transform = `scaleX(${p})`; });
+</script>
+```
 
-## QA / verifikasi
+## Spring persis docs [VERIFIED motion.dev]
 
-- Bandingkan hasil dengan sumber/brief asli, bukan dengan ingatan atau still tunggal.
-- Periksa gerak dan timing pada kecepatan penuh; catat frame/detik yang menyimpang.
-- Pastikan file output benar-benar ada di path proyek dan bisa dibuka/dijalankan ulang.
-- Tandai klaim yang belum terbukti sebagai [LIKELY] atau [GUESS], bukan [VERIFIED].
+- Fisik: `stiffness` default 100, `damping` default 10, `mass` default 1,
+  `velocity` default kecepatan saat ini, `restSpeed` 0.1, `restDelta` 0.01.
+- Berbasis durasi: `duration` default 0.3s (0.8s banyak keyframe), `bounce`
+  default 0.25 rentang -1..1 (0 = tanpa overshoot, negatif = overdamped).
+  Keduanya diabaikan bila stiffness/damping/mass diset.
+- Preset rasa [LIKELY pola umum]: snappy 500/30, smooth 300/25, gentle 200/20,
+  bouncy 400/15. Tanpa bounce: damping ≥ 2×√stiffness.
+- Spring mewarisi velocity gestur/animasi berjalan — interupsi terasa alami;
+  teruskan velocity lepas drag ke spring pulang.
+- `spring({keyframes:[0,100], stiffness:400})` generator untuk CSS/JS;
+  durasi visual default 800ms.
 
-## Jebakan umum
+## Pola
 
-- Import lama framer-motion sudah diganti motion/react; jangan campur dua paket
-- Fitur Motion+ berbayar; inti pustaka MIT, contoh/sumber Motion+ tidak otomatis bebas
-- Spring tanpa damping cukup bisa terasa memantul berlebihan untuk UI serius
+- Entrance: `initial={{opacity:0,y:20}} animate={{opacity:1,y:0}}`; stagger
+  React via variants `staggerChildren:0.08, delayChildren:0.1`; vanilla via
+  `delay` per elemen (tidak ada ekspor stagger di entry DOM [VERIFIED]).
+- Layout/exit React: prop `layout`, `layoutId`, `AnimatePresence` + `exit`.
+- Scroll: `whileInView` + `viewport={{once:true}}`, `useScroll`/`useTransform`;
+  vanilla `inView()` + `scroll()`.
+- Animasi transform/opacity saja; hormati reduced-motion.
 
-## Sumber + lisensi
+## QA / jebakan
 
-- Sumber tugas: https://t.co/rRI93jd1Eq
-- URL ter-resolve: https://github.com/motiondivision/motion (HTTP 200) [VERIFIED]
-- Lisensi: MIT
-- Status verifikasi entri ini: verified.
-- Ringkasan ditulis ulang dengan kata sendiri; jangan salin teks sumber secara verbatim ke produksi.
+Jangan campur `framer-motion` lama dengan `motion/react`. Spring damping terlalu
+kecil untuk UI serius = memantul berlebihan. Uji gestur di perangkat nyata.
+Fallback bila CDN ESM gagal: konten tetap terbaca. Dossier:
+`research/motion-motiondivision.md`.

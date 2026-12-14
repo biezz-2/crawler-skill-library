@@ -1,71 +1,95 @@
 ---
 name: cult-ui
-description: Menurut meta situsnya, Cult UI menyediakan komponen shadcn UI open-source, blok beranimasi, dan template penuh yang bisa disalin ke proyek TypeScript/Next.
+description: Registry komponen shadcn/ui niche beranimasi (MIT) oleh Jordan Gilliam/Nolly Studio — Texture Button, Shift Card, Dynamic Island, kit Halo, Dock, mockup perangkat; install via shadcn CLI namespace @cult-ui.
 ---
 
 # Cult UI
 
 ## Kapan dipakai
 
-Saat butuh blok shadcn yang lebih ekspresif daripada komponen dasar.
+Saat komponen dasar shadcn terasa terlalu netral dan butuh karakter taktil:
+tombol bertekstur neumorphic, kartu hover-reveal, pill morphing ala Dynamic
+Island, kontrol frosted gradient-rim (Halo), dock membesar, mockup
+perangkat, ilustrasi SVG. Bukan untuk primitif form dasar — itu wilayah
+shadcn/ui. [VERIFIED karakter dari cult-ui.com + llms.txt, 2026-12-15]
 
-## Input
+## Prasyarat
 
-- Proyek Next.js/TypeScript
-- Konten seksi
+- Proyek React (Next.js/Vite/React Router/Astro/TanStack) + Tailwind CSS v4
+  yang sudah `npx shadcn@latest init` (ada `components.json`, helper `cn`,
+  token tema shadcn). Tanpa itu komponen tidak mewarisi warna/radius/dark
+  mode proyekmu.
 
 ## Workflow
 
-Instalasi/akses: `Salin dari cult-ui.com ke proyek TypeScript/Next.js`
+```bash
+npx shadcn@latest add @cult-ui/texture-button
+npx shadcn@latest add @cult-ui/shift-card
+npx shadcn@latest add @cult-ui/dynamic-island
+# CLI lama/MCP: daftarkan di components.json
+# "registries": { "@cult-ui": "https://www.cult-ui.com/r/{name}.json" }
+# atau langsung: npx shadcn@latest add https://www.cult-ui.com/r/shift-card.json
+```
 
-1. Buka cult-ui.com dan pilih komponen/blok/template.
-2. Periksa pratinjau dan kebutuhan TypeScript/Next.js.
-3. Salin kode ke proyek dan pasang dependensinya.
-4. Ganti konten contoh dengan data nyata.
-5. Selaraskan token warna/radius dengan shadcn proyek.
-6. Uji responsif dan keadaan kosong/loading.
+1. Pilih per tugas produk di sidebar docs (Buttons, Cards, Feedback &
+   Status, Form Controls/Halo, Media & Mockups, Backgrounds & Effects,
+   Typography), bukan asal efek.
+2. Baca halaman komponen: peer dependency (biasanya `motion`, kadang
+   Base UI/Radix Slot, cobe, Embla) tertera di sana; CLI memasangnya.
+3. Pasang satu komponen, ganti konten contoh dengan data nyata, cek ia
+   membaca token proyek (`bg-card`, `text-muted-foreground`, `ring-ring`).
+4. Hormati `prefers-reduced-motion` dan fokus keyboard — Shift Card resmi
+   merespons hover *dan* fokus; tiru itu.
+5. Catat nama komponen + tanggal ambil (kode salinan milikmu, tidak
+   ter-update otomatis).
 
-Catatan pelaksanaan:
+## Parameter khas (docs resmi)
 
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+- **Shift Card**: `w-[280px] md:w-[300px] min-h-[300px] rounded-xl p-3`,
+  shadow inset berlapis, hover `scale 1.02`, panel bawah `height 38→194`
+  `duration .3 delay .1 ease circIn`; props `topContent/topAnimateContent/
+  middleContent/bottomContent`.
+- **Texture Button**: dua lapis gradien `p-[1px]`; varian
+  primary/accent(indigo)/destructive(red)/secondary/minimal/icon; sm
+  radius 6/4px text-xs, default 12/10px px-4 py-2 text-sm, lg text-base,
+  icon rounded-full; transisi 300ms ease-in-out; `asChild` Radix Slot.
+- **Dynamic Island**: Provider/Island/Container/Title/Description +
+  `useDynamicIslandSize()` (`setSize`, `scheduleAnimation` delay ms,
+  `state.isAnimating`); preset default/compact/compactLong/compactMedium/
+  large/long/medium/tall/ultra/massive/minimalLeading/minimalTrailing.
+  Satu preset = satu tugas (status/CTA/detail/konfirmasi).
+- **Halo kit**: gradient rim + frosted fill di atas Base UI (button, input,
+  switch spring, segmented, tabs, toast Sonner).
+- **Dock**: ikon magnify di bawah kursor, spring Motion.
 
 ## Output
 
-- Blok UI beranimasi siap adaptasi
-
-Contoh penggunaan: Seksi fitur Next.js dengan blok beranimasi dari katalog Cult UI.
+Komponen .tsx milik proyek, beranimasi Motion, mengikuti token shadcn.
 
 ## QA/verifikasi
 
-- Bandingkan pratinjau dan hasil lokal.
-- Cek dependensi baru dan ukuran bundle.
-- Uji keyboard dan kontras teks.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- Bandingkan pratinjau docs: hover, fokus, tap, dark mode.
+- Bundle: shader/mockup/ilustrasi berat jangan di jalur kritis.
+- Reduced-motion, kontras di atas gradien, target sentuh.
+- Aset contoh situs (gambar/logo) tidak ikut terbit.
 
 ## Jebakan umum
 
-- Template penuh dapat membawa gaya yang bertabrakan dengan design system sendiri.
-- Periksa lisensi tiap blok/template sebelum komersial.
-- Kode salinan menjadi tanggung jawab pemeliharaan tim.
+- AI SDK Agents (blok full-stack berbayar) produk terpisah dari registry
+  MIT — jangan salin bloknya seolah gratis.
+- Menumpuk efek niche = halaman pamer efek; 1–2 aksen per halaman.
+- Komponen "use client" + Motion bukan Server Component murni.
 
 ## Sumber + lisensi
 
-- Sumber awal: https://t.co/JaZvCteo97
-- URL ter-resolve: https://www.cult-ui.com/
-- Status HTTP saat dicek: 200
-- Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
-- Tingkat verifikasi: verified.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
+- https://www.cult-ui.com/ · https://www.cult-ui.com/llms.txt
+- Repo https://github.com/nolly-studio/cult-ui — **MIT** [VERIFIED
+  2026-12-15], bebas personal/komersial, atribusi tidak wajib (tetap
+  cantumkan Jordan Gilliam / Nolly Studio).
+- Dossier: `research/cult-ui.md`.
 
 ## Checklist rilis
 
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- [ ] shadcn init + token terverifikasi di proyek.
+- [ ] Peer dependency tercatat; hover/fokus/tap/dark/reduced-motion diuji.
+- [ ] Konten contoh diganti data nyata, aset contoh dibuang.

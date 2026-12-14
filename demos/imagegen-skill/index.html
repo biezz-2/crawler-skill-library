@@ -1,63 +1,202 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generator Frame Prosedural: Prompt + Seed — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
-.badge.part{border-color:#b45309;color:#b45309}
-.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
-main{max-width:1180px;margin:auto;padding:16px 28px 44px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
-button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
-button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-input[type=range]{accent-color:var(--acc);width:100%}
-label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
-code,pre{font-family:ui-monospace,Menlo,monospace}
-.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
-@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
-.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{background:#efe6d2;color:var(--ink);border:1.5px solid var(--line)}.btns button.on{background:var(--acc);color:#fff}
-.prompt{font:13px/1.6 ui-monospace,monospace;background:#171226;color:#e9e2ff;border-radius:10px;padding:12px}</style></head><body>
-<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Generator Frame Prosedural: Prompt + Seed</h1><p class="sub">Skill $imagegen membuat gambar raster dari prompt. Di sini gambarnya prosedural canvas (bukan model AI): pilih preset prompt, geser seed, buat variasi.</p></header>
-<main><div class="panel"><div class="grid"><div><canvas id="cv" width="720" height="720"></canvas>
-<p class="note" id="meta"></p></div>
-<div><label>Preset prompt</label><div class="btns" id="presets"></div>
-<p class="prompt" id="prompt"></p>
-<label>Seed — <span id="vs">42</span></label><input type="range" id="seed" min="1" max="999" value="42">
-<label>Kepadatan detail — <span id="vd">60</span>%</label><input type="range" id="dens" min="10" max="100" value="60">
-<button id="vary">🎲 Variasi baru</button> <button class="ghost" id="dl">Unduh PNG</button>
-<p class="note">Seed sama = gambar sama persis (deterministik). Itu sebabnya seed dicatat di pipeline aset: hasil bisa direproduksi, bukan sekali jadi lalu hilang.</p></div></div></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+<title>$imagegen — Workflow Prompt ke Aset Raster</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4efe6;color:#241d14;font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#9a4a12}header{max-width:1280px;margin:auto;padding:26px 28px 4px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.2em;color:#9a4a12}
+h1{font-size:clamp(25px,3.8vw,40px);margin:6px 0 8px;letter-spacing:-.02em}
+.sub{color:#6d5f4c;max-width:900px;line-height:1.6;margin:0}
+main{max-width:1280px;margin:auto;padding:18px 28px 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,1fr);gap:22px}
+@media(max-width:940px){main{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
+.panel{background:#fffdf8;border:1px solid #e2d5bd;border-radius:16px;padding:18px}
+.panel h2{font-size:15px;margin:0 0 12px}
+canvas#cv{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #e2d5bd;background:#efe6d4}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.thumb{border:2px solid #e2d5bd;border-radius:10px;overflow:hidden;cursor:pointer;background:#efe6d4;padding:0}
+.thumb canvas{width:100%;height:auto;display:block}.thumb.on{border-color:#9a4a12}
+.thumb span{display:block;font:600 11px ui-monospace,monospace;padding:5px;color:#6d5f4c;background:#fffdf8}
+label{font:700 11.5px ui-monospace,monospace;letter-spacing:.06em;color:#8a7557;display:block;margin:14px 0 5px}
+select,input[type=text]{width:100%;padding:9px 11px;border:1.5px solid #d8c8a8;border-radius:9px;font:14px system-ui;background:#fff;color:#241d14}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+button{font:600 13px system-ui;background:#f1e7d2;color:#4a3a24;border:1.5px solid #d8c8a8;border-radius:9px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:#9a4a12}button.on{background:#9a4a12;color:#fff;border-color:#9a4a12}
+button.primary{background:#241d14;color:#fff;border-color:#241d14;padding:11px 18px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid #9a4a12;outline-offset:2px}
+pre{background:#241d14;color:#f3e7cf;border-radius:11px;padding:14px;font-size:12.5px;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+.note{color:#6d5f4c;font-size:13px;line-height:1.65}
+.gate{background:#fdf3e0;border:1px solid #e5c98f;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.65;color:#5c4517;margin-top:14px}
+.path{font:12.5px/1.9 ui-monospace,monospace;color:#4a3a24}.path b{color:#9a4a12}
+footer{max-width:1280px;margin:auto;padding:0 28px 34px;color:#8a7557;font-size:13px;line-height:1.65}
+</style></head><body>
+<header><span class="cat">MOTION &amp; 3D · DEEP DIVE</span>
+<h1>$imagegen: dari prompt terstruktur ke aset raster yang tersimpan benar</h1>
+<p class="sub">Skill sistem Codex <code>imagegen</code> (openai/skills) punya tepat dua mode: tool bawaan
+<code>image_gen</code> (default, tanpa <code>OPENAI_API_KEY</code>) dan CLI <code>scripts/image_gen.py</code>
+yang <strong>hanya</strong> boleh dipakai atas permintaan eksplisit. Demo ini menjalankan workflow-nya —
+intent, taksonomi use-case, skema prompt berlabel, varian satu panggilan per aset, kebijakan simpan —
+dengan renderer prosedural canvas menggantikan model gambar (tanpa API berbayar; deviasi tercatat).</p></header>
+<main>
+<section class="panel"><h2>Aset hasil (prosedural, deterministik per varian)</h2>
+<canvas id="cv" width="1024" height="1024"></canvas>
+<div class="thumbs" id="thumbs"></div>
+<p class="note" id="meta"></p>
+<div class="seg"><button class="primary" id="save">Simpan terpilih ke workspace</button>
+<button id="dl">Unduh PNG ukuran penuh</button></div>
+<p class="path" id="pathlog" style="margin-top:12px"></p></section>
+<section class="panel"><h2>1 · Intent &amp; mode</h2>
+<div class="seg" id="intent"><button data-v="generate" class="on">generate — gambar baru</button>
+<button data-v="edit">edit — ubah yang ada</button></div>
+<label>MODE EKSEKUSI</label>
+<div class="seg" id="mode"><button data-v="builtin" class="on">built-in image_gen (default)</button>
+<button data-v="cli" id="cliBtn" disabled>CLI scripts/image_gen.py</button></div>
+<div class="gate"><label style="margin:0;display:flex;gap:9px;align-items:flex-start;font:600 13px system-ui;letter-spacing:0;color:#5c4517">
+<input type="checkbox" id="explicit" style="margin-top:3px">
+<span>Saya eksplisit meminta jalur CLI. (Tanpa ini CLI terkunci — skill melarang beralih otomatis;
+CLI butuh <code>OPENAI_API_KEY</code> + jaringan. Demo tidak menjalankan API apa pun.)</span></label>
+<pre id="clicmd" style="display:none;margin-top:11px"></pre></div>
+<h2 style="margin-top:20px">2 · Taksonomi use-case (slug persis skill)</h2>
+<label>GENERATE: photorealistic-natural · product-mockup · ui-mockup · infographic-diagram · logo-brand ·
+illustration-story · stylized-concept · historical-scene<br>
+EDIT: text-localization · identity-preserve · precise-object-edit · lighting-weather ·
+background-extraction · style-transfer · compositing · sketch-to-render</label>
+<select id="usecase"></select>
+<label>PERMINTAAN UTAMA (spesifik = hanya dinormalisasi, tidak ditambahi karangan)</label>
+<input type="text" id="req" value="foto produk mug keramik krem untuk hero landing page kedai kopi">
+<label>TEKS VERBATIM DI GAMBAR</label>
+<input type="text" id="verbatim" value="TUBRUK">
+<label id="invlabel" style="display:none">INVARIAN EDIT — ubah hanya latar; mug, label, dan tepinya tetap persis</label>
+<label>UKURAN (parameter CLI: 1024×1024 · 1536×1024 · 1024×1536 · auto)</label>
+<div class="seg" id="size"><button data-v="1024x1024" class="on">1024×1024</button>
+<button data-v="1536x1024">1536×1024</button><button data-v="1024x1536">1024×1536</button></div>
+<h2 style="margin-top:20px">3 · Prompt terstruktur (skema berlabel skill)</h2>
+<pre id="prompt"></pre>
+<p class="note">Urutan: scene/backdrop → subject → detail → constraints. Augmentasi hanya bila prompt generik;
+dilarang menambah karakter, brand, slogan, atau palet yang tidak tersirat. Iterasi = satu perubahan terarah,
+invarian diulang tiap putaran.</p>
+</section></main>
+<footer>Atribusi: skill <em>imagegen</em> oleh OpenAI, <a href="https://github.com/openai/skills/tree/main/skills/.system/imagegen">github.com/openai/skills</a>
+(Apache-2.0). Bukan untuk memperluas sistem ikon/logo vektor yang ada, dan bukan pengganti SVG/HTML/canvas
+untuk bentuk sederhana. Deviasi demo: renderer prosedural, bukan model GPT Image; workflow &amp; aturan 1:1.
+Detail: <code>research/imagegen-skill.md</code>.</footer>
+<script>
+const GEN=['photorealistic-natural','product-mockup','ui-mockup','infographic-diagram','logo-brand',
+ 'illustration-story','stylized-concept','historical-scene'];
+const EDT=['text-localization','identity-preserve','precise-object-edit','lighting-weather',
+ 'background-extraction','style-transfer','compositing','sketch-to-render'];
+let intent='generate',mode='builtin',variant=0,size=[1024,1024],saved=0;
+const $=id=>document.getElementById(id);
+const GLAZE=[['#f3e9d2','#c9b18a','krem'],['#dfe8dd','#7d9b84','sage'],['#f0dcd2','#b06a4a','terracotta']];
+const BGS=[['#efe3cd','#dcc7a2'],['#e8e2d4','#c9bfa8'],['#f3dfd2','#dfb79c']];
 function rng(s){return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
-const P={nebula:{name:'Nebula ungu',prompt:'"nebula ungu di langit malam, bintang rapat, gradasi lembut, tanpa teks"',
-draw(x,r,d){let g=x.createRadialGradient(360,340,40,360,360,520);g.addColorStop(0,'#4c1d95');g.addColorStop(.55,'#1e1238');g.addColorStop(1,'#0b0716');x.fillStyle=g;x.fillRect(0,0,720,720);
-for(let i=0;i<26*d;i++){let px=r()*720,py=r()*720,rad=40+r()*150;let gg=x.createRadialGradient(px,py,0,px,py,rad);
-gg.addColorStop(0,'rgba('+(120+r()*100|0)+',60,220,.20)');gg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gg;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}
-for(let i=0;i<900*d;i++){x.fillStyle='rgba(255,255,255,'+(.3+r()*.7)+')';x.fillRect(r()*720,r()*720,r()*2.2,r()*2.2)}}},
-retro:{name:'Grid retro',prompt:'"matahari retro di atas grid perspektif, palet ungu-oranye, gaya poster 80-an"',
-draw(x,r,d){let g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,'#1a0b2e');g.addColorStop(.6,'#4c1d95');g.addColorStop(1,'#0b0716');x.fillStyle=g;x.fillRect(0,0,720,720);
-for(let i=0;i<300*d;i++){x.fillStyle='rgba(255,255,255,'+r()+')';x.fillRect(r()*720,r()*380,2,2)}
-let sg=x.createLinearGradient(0,140,0,470);sg.addColorStop(0,'#fde68a');sg.addColorStop(1,'#f43f5e');x.fillStyle=sg;
-x.beginPath();x.arc(360,400,165,Math.PI,0);x.fill();
-x.fillStyle='#2a1350';for(let i=0;i<6;i++)x.fillRect(180,318+i*16,360,3+i*1.6);
-x.strokeStyle='#a78bfa';x.lineWidth=2;for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(360+i*36,440);x.lineTo(360+i*150,720);x.stroke()}
-for(let i=0;i<9;i++){let y=440+Math.pow(i/8,1.7)*280;x.beginPath();x.moveTo(0,y);x.lineTo(720,y);x.stroke()}}},
-kertas:{name:'Tekstur kertas',prompt:'"tekstur kertas krem serat halus, cocok jadi latar, tanpa pola mencolok"',
-draw(x,r,d){x.fillStyle='#f5efe3';x.fillRect(0,0,720,720);
-for(let i=0;i<9000*d;i++){x.fillStyle='rgba('+(150+r()*70|0)+','+(125+r()*55|0)+',85,'+(r()*.16)+')';
-x.fillRect(r()*720,r()*720,1+r()*7,1)}
-for(let i=0;i<40*d;i++){x.strokeStyle='rgba(120,95,60,.14)';x.beginPath();let px=r()*720,py=r()*720;
-x.moveTo(px,py);x.lineTo(px+(r()-.5)*90,py+(r()-.5)*24);x.stroke()}
-let g=x.createRadialGradient(360,360,240,360,360,540);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(90,65,30,.22)');x.fillStyle=g;x.fillRect(0,0,720,720)}}};
-let cur='nebula';const cv=document.getElementById('cv'),x=cv.getContext('2d');
-Object.keys(P).forEach(k=>{let b=document.createElement('button');b.textContent=P[k].name;if(k===cur)b.className='on';
-b.onclick=()=>{cur=k;[...presets.children].forEach(c=>c.classList.toggle('on',c===b));draw()};presets.appendChild(b)});
-function draw(){vs.textContent=seed.value;vd.textContent=dens.value;document.getElementById('prompt').textContent='prompt: '+P[cur].prompt;
-P[cur].draw(x,rng(+seed.value*7919+13),dens.value/60);
-meta.textContent='Preset '+P[cur].name+' · seed '+seed.value+' · 720×720 · digambar prosedural di browser, tanpa model AI.'}
-[seed,dens].forEach(i=>i.oninput=draw);
-vary.onclick=()=>{seed.value=1+Math.floor(Math.random()*999);draw()};
-dl.onclick=()=>{let a=document.createElement('a');a.download='frame-'+cur+'-seed'+seed.value+'.png';a.href=cv.toDataURL('image/png');a.click()};
-draw();</script></body></html>
+function draw(x,W,H,v){
+ const r=rng(1000+v*7919),[gTop,gBot]=intent==='edit'?['#f6c98a','#c96f3b']:BGS[v];
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,gTop);g.addColorStop(1,gBot);
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ // cahaya jendela + serat latar halus
+ const lg=x.createRadialGradient(W*.3,H*.25,40,W*.3,H*.25,W*.75);
+ lg.addColorStop(0,'rgba(255,250,235,.55)');lg.addColorStop(1,'rgba(255,250,235,0)');
+ x.fillStyle=lg;x.fillRect(0,0,W,H);
+ for(let i=0;i<2600;i++){x.fillStyle='rgba(120,90,50,'+(r()*.07)+')';x.fillRect(r()*W,r()*H,2,1)}
+ const cx=W/2,base=H*.8,mw=Math.min(W,H)*.34,mh=mw*1.12;
+ // meja + bayangan kontak
+ x.fillStyle='rgba(90,60,30,.28)';x.fillRect(0,base,W,H-base);
+ x.beginPath();x.ellipse(cx,base+mh*.05,mw*.78,mh*.09,0,0,7);x.fillStyle='rgba(60,38,18,.35)';x.fill();
+ // biji kopi berserak (deterministik per varian)
+ for(let i=0;i<16;i++){const bx=cx+(r()-.5)*W*.72,by=base+mh*.04+r()*H*.1;
+   x.save();x.translate(bx,by);x.rotate(r()*3);
+   x.beginPath();x.ellipse(0,0,13,9,0,0,7);x.fillStyle='#5b3a1e';x.fill();
+   x.beginPath();x.moveTo(-11,0);x.quadraticCurveTo(0,4,11,0);x.strokeStyle='#3d2712';x.lineWidth=2.5;x.stroke();x.restore()}
+ // gagang
+ x.beginPath();x.arc(cx+mw*.62,base-mh*.52,mw*.3,-1.15,1.15);
+ x.lineWidth=mw*.13;x.strokeStyle=GLAZE[v][0];x.stroke();
+ x.beginPath();x.arc(cx+mw*.62,base-mh*.52,mw*.3,-1.15,1.15);
+ x.lineWidth=3;x.strokeStyle='rgba(90,60,30,.35)';x.stroke();
+ // badan mug
+ const mg=x.createLinearGradient(cx-mw/2,0,cx+mw/2,0);
+ mg.addColorStop(0,GLAZE[v][1]);mg.addColorStop(.32,GLAZE[v][0]);mg.addColorStop(1,GLAZE[v][1]);
+ x.beginPath();
+ x.moveTo(cx-mw/2,base-mh);x.lineTo(cx+mw/2,base-mh);
+ x.quadraticCurveTo(cx+mw/2,base,cx+mw*.34,base);
+ x.lineTo(cx-mw*.34,base);x.quadraticCurveTo(cx-mw/2,base,cx-mw/2,base-mh);x.closePath();
+ x.fillStyle=mg;x.fill();x.strokeStyle='rgba(90,60,30,.4)';x.lineWidth=3;x.stroke();
+ // kopi + crema
+ x.beginPath();x.ellipse(cx,base-mh,mw/2,mw*.13,0,0,7);x.fillStyle='#3d2712';x.fill();
+ x.beginPath();x.ellipse(cx,base-mh,mw*.4,mw*.095,0,0,7);x.fillStyle='#6b4423';x.fill();
+ x.beginPath();x.ellipse(cx-mw*.1,base-mh,mw*.16,mw*.04,-.2,0,7);x.fillStyle='rgba(214,164,106,.8)';x.fill();
+ // uap
+ x.strokeStyle='rgba(255,252,245,.75)';x.lineWidth=7;x.lineCap='round';
+ for(const dx of[-.16,0,.16]){x.beginPath();const sx=cx+dx*mw;
+   x.moveTo(sx,base-mh-mw*.22);
+   x.bezierCurveTo(sx-16,base-mh-mw*.42,sx+16,base-mh-mw*.58,sx-6,base-mh-mw*.8);x.stroke()}
+ // label verbatim
+ const txt=($('verbatim').value||'').trim();
+ if(txt){x.fillStyle='#9a4a12';x.textAlign='center';
+   x.font='800 '+Math.round(mw*.17)+'px Georgia,serif';
+   x.fillText(txt,cx,base-mh*.52);
+   x.font='600 '+Math.round(mw*.07)+'px ui-monospace,monospace';x.fillStyle='#8a6a45';
+   x.fillText('K E D A I   K O P I',cx,base-mh*.52+mw*.13)}
+}
+function render(){
+ const cv=$('cv');cv.width=size[0];cv.height=size[1];
+ draw(cv.getContext('2d'),size[0],size[1],variant);
+ $('thumbs').innerHTML='';
+ for(let v=0;v<3;v++){const b=document.createElement('button');
+   b.className='thumb'+(v===variant?' on':'');
+   const c=document.createElement('canvas');c.width=384;c.height=288;
+   draw(c.getContext('2d'),384,288,v);
+   b.appendChild(c);
+   const s=document.createElement('span');
+   s.textContent='varian '+(v+1)+' · glasir '+GLAZE[v][2]+' · 1 panggilan';
+   b.appendChild(s);b.onclick=()=>{variant=v;render()};$('thumbs').appendChild(b)}
+ $('meta').textContent='Varian '+(variant+1)+' dari 3 — strategi skill: banyak varian = satu panggilan '+
+   'image_gen per aset (bukan satu panggilan minta tiga). Ukuran '+size.join('×')+
+   '. Renderer prosedural deterministik; model sungguhan tidak deterministik.';
+ prompt();
+}
+function prompt(){
+ const uc=$('usecase').value||'product-mockup';
+ const lines=['Use case: '+uc,'Asset type: hero landing page kedai kopi',
+  'Primary request: '+$('req').value];
+ if(intent==='edit')lines.push('Input images: Image 1: edit target (mug varian '+(variant+1)+')');
+ lines.push('Scene/backdrop: '+(intent==='edit'?'gradien senja hangat (diganti)':'studio krem, cahaya jendela lembut'),
+  'Subject: mug keramik glasir '+GLAZE[variant][2]+', kopi tubruk beruap, biji kopi di meja kayu',
+  'Style/medium: clean product photography',
+  'Composition/framing: wide, mug di tengah, negative space untuk copy',
+  'Lighting/mood: soft studio lighting, hangat pagi',
+  'Text (verbatim): "'+($('verbatim').value||'')+'"');
+ lines.push(intent==='edit'
+  ?'Constraints: change only the background; keep the mug, label, and its edges unchanged; no watermark'
+  :'Constraints: no logos, no watermark, teks persis seperti verbatim',
+  'Avoid: studio polish berlebihan; teks tambahan');
+ $('prompt').textContent=lines.join('\n');
+ $('clicmd').textContent='python "$IMAGE_GEN" '+(intent==='edit'?'edit --image input.png':'generate')+
+  ' \\\n  --prompt "<prompt di bawah>" --size '+size.join('x')+
+  ' \\\n  --out output/imagegen/mug-hero.png\n# butuh OPENAI_API_KEY; --dry-run untuk cek payload tanpa API';
+}
+function fillUsecases(){const list=intent==='generate'?GEN:EDT;
+ $('usecase').innerHTML=list.map(u=>'<option'+(u==='product-mockup'||u==='precise-object-edit'?' selected':'')+
+  '>'+u+'</option>').join('')}
+$('intent').onclick=e=>{if(e.target.dataset.v){intent=e.target.dataset.v;
+ [...$('intent').children].forEach(b=>b.classList.toggle('on',b===e.target));
+ $('invlabel').style.display=intent==='edit'?'block':'none';fillUsecases();render()}};
+$('explicit').onchange=e=>{$('cliBtn').disabled=!e.target.checked;
+ if(!e.target.checked&&mode==='cli'){mode='builtin';
+   [...$('mode').children].forEach(b=>b.classList.toggle('on',b.dataset.v==='builtin'));
+   $('clicmd').style.display='none'}};
+$('mode').onclick=e=>{if(e.target.dataset.v&&!e.target.disabled){mode=e.target.dataset.v;
+ [...$('mode').children].forEach(b=>b.classList.toggle('on',b===e.target));
+ $('clicmd').style.display=mode==='cli'?'block':'none';prompt()}};
+$('size').onclick=e=>{if(e.target.dataset.v){size=e.target.dataset.v.split('x').map(Number);
+ [...$('size').children].forEach(b=>b.classList.toggle('on',b===e.target));render()}};
+['req','verbatim','usecase'].forEach(id=>$(id).addEventListener('input',render));
+$('save').onclick=()=>{saved++;
+ const name=saved===1?'mug-hero.png':'mug-hero-v'+saved+'.png';
+ $('pathlog').innerHTML='generated: <b>$CODEX_HOME/generated_images/…/mug-hero.png</b><br>'+
+  '→ dipindah ke workspace: <b>assets/'+name+'</b> (versi sibling, tidak menimpa aset lama)<br>'+
+  'laporan akhir: path di atas + prompt final + mode <b>'+(mode==='cli'?'CLI eksplisit':'built-in image_gen')+'</b>';
+};
+$('dl').onclick=()=>{const a=document.createElement('a');
+ a.download='mug-hero-varian'+(variant+1)+'.png';a.href=$('cv').toDataURL('image/png');a.click()};
+fillUsecases();render();
+</script></body></html>

@@ -1,91 +1,64 @@
 ---
 name: whisper
-description: Model pengenalan suara OpenAI untuk transkripsi audio, dilatih dengan supervisi skala besar [VERIFIED dari deskripsi repo].
+description: Model ASR open-source OpenAI (MIT, kode + bobot) untuk transkripsi/terjemahan ucapan multibahasa lokal, enam ukuran model tiny–turbo, output txt/vtt/srt/tsv/json dengan timing segmen dan kata.
 ---
 
 # Whisper
 
 ## Kapan dipakai
+Transkrip + subtitle lokal tanpa API berbayar: caption video, arsip
+wawancara, bahan koreksi naskah. Butuh Python 3.8–3.11, PyTorch,
+tiktoken, dan binary `ffmpeg` di sistem [VERIFIED README].
 
-Model pengenalan suara OpenAI untuk transkripsi audio, dilatih dengan supervisi skala besar [VERIFIED dari deskripsi repo]. Dipakai membuat transkrip dan bahan subtitle; timing per kata bergantung mode/implementasi yang dipakai. Kualitas dipengaruhi bahasa, noise, dan ukuran model.
+## Model — pilih dari tabel resmi [VERIFIED]
+| Model | Parameter | VRAM | Kecepatan relatif |
+|---|---|---|---|
+| tiny / tiny.en | 39M | ~1 GB | ~10x |
+| base / base.en | 74M | ~1 GB | ~7x |
+| small / small.en | 244M | ~2 GB | ~4x |
+| medium / medium.en | 769M | ~5 GB | ~2x |
+| large | 1550M | ~10 GB | 1x |
+| turbo (default) | 809M | ~6 GB | ~8x |
 
-Gunakan skill ini bila pekerjaan memang cocok dengan alat/workflow di atas,
-bukan sekadar karena namanya populer. Contoh konkret: Membuat subtitle Indonesia untuk video explainer 70 detik, lalu mengoreksi istilah teknis sebelum render final.
-
-Pertanyaan penentu sebelum mulai:
-
-- Apakah output akhirnya video, audio, transkrip, atau paket workflow?
-- Apakah alat ini tahap produksi utama atau hanya satu tahap pipeline?
-- Apakah lisensi dan biaya API/kredit sudah jelas untuk pemakaian ini?
-- Apakah ada contoh kecil yang bisa diuji sebelum produksi penuh?
-
-## Input yang dibutuhkan
-
-- File audio/video dengan suara jelas
-- Pilihan model dan bahasa
-- GPU/CPU yang memadai untuk ukuran model
-
-Siapkan juga:
-
-- Brief tertulis: tujuan, audiens, durasi, rasio aspek, dan bahasa.
-- Aset final (bukan tautan sementara) beserta hak pakainya.
-- Folder kerja dengan subfolder aset, proses, dan output.
-- Catatan versi alat/model agar hasil bisa direproduksi.
+Kecepatan diukur ucapan Inggris di A100; hasil nyata bervariasi.
+`.en` khusus Inggris cenderung lebih baik di ukuran kecil. **Turbo
+tidak dilatih untuk terjemahan** — `--task translate` tetap
+mengembalikan bahasa asli; pakai medium/large untuk translate.
 
 ## Workflow
+1. `pip install -U openai-whisper`; pastikan `ffmpeg` ada di PATH.
+2. Transkripsi Indonesia dengan timing kata + ejaan istilah dituntun:
+   `whisper narasi.wav --model turbo --language Indonesian --word_timestamps True --initial_prompt "refrigeran, kompresor, kondensor" --output_format all --output_dir out`
+3. Format output: `txt vtt srt tsv json jsonl all` (default all).
+   SRT memakai koma desimal, VTT titik + header `WEBVTT`, TSV
+   milidetik, JSON memuat segmen (+ `words` bila word_timestamps).
+4. Rapikan cue: `--max_words_per_line` atau
+   `--max_line_width 42 --max_line_count 2` (keduanya butuh
+   `--word_timestamps True`, yang berlabel eksperimental).
+5. Koreksi manual nama/istilah/angka sambil mendengar audio asli —
+   wajib, bukan opsional.
+6. Mux/bakar subtitle dengan FFmpeg atau impor ke editor.
 
-1. Siapkan audio bersih (mono, sample rate sesuai kebutuhan) dengan FFmpeg bila perlu
-2. Pilih ukuran model sesuai akurasi vs kecepatan dan bahasa target
-3. Jalankan transkripsi, simpan JSON/SRT/VTT
-4. Periksa kata kunci, nama, dan angka terhadap audio asli
-5. Rapikan segmentasi caption: panjang baris dan durasi tampil
-6. Mux/bakar subtitle dengan FFmpeg atau impor ke editor
-
-Catatan pelaksanaan:
-
-- Kerjakan contoh terkecil dulu (satu scene/klip/baris) sampai lolos QA.
-- Simpan perintah, prompt, dan parameter persis yang menghasilkan output.
-- Jangan menimpa output bagus; beri versi pada file hasil iterasi.
-- Pisahkan biaya: kredit generate, API, render, dan waktu edit.
-- Bila tahap gagal, catat pesan error persis sebelum mengganti pendekatan.
-
-## Output
-
-- Transkrip teks
-- File subtitle SRT/VTT/JSON bertiming
-
-Standar penyerahan:
-
-- Nama file jelas: proyek, versi, resolusi/durasi bila relevan.
-- Sertakan sumber proyek/prompt agar bisa diedit ulang.
-- Laporkan batasan jujur: bagian belum terverifikasi dan risiko lisensi.
-
-## QA/verifikasi
-
-- Buka/putar output final, bukan hanya pratinjau editor.
-- Cek durasi, resolusi, fps, dan stream audio dengan ffprobe bila video/audio.
-- Periksa awal, tengah, akhir: teks terbaca, tidak terpotong, sinkron.
-- Dengarkan audio penuh untuk pelafalan, jeda, dan level suara.
-- Bandingkan klaim/fakta dalam naskah dengan sumbernya.
-- Pastikan label AI/kredit aset ditambahkan bila diwajibkan platform.
+## Parameter penting
+- `--initial_prompt`: menuntun ejaan nama/jargon (jendela pertama;
+  `--carry_initial_prompt` untuk mengulang di tiap jendela).
+- `--condition_on_previous_text False`: mengurangi loop halusinasi
+  pada audio sulit, konsistensi antarjendela turun.
+- `--hallucination_silence_threshold`: lewati hening panjang saat
+  halusinasi terdeteksi (butuh word_timestamps).
+- Python: `model = whisper.load_model("turbo")`;
+  `result = model.transcribe("audio.mp3")` — jendela geser 30 detik.
 
 ## Jebakan umum
+- Timing segmen ≠ timing kata; caption karaoke butuh word_timestamps.
+- Model besar di CPU sangat lambat — benchmark klip 30 detik dulu.
+- Musik keras/noise menurunkan akurasi; bersihkan audio dengan FFmpeg.
+- Mengira turbo bisa translate (tidak bisa).
 
-- Menganggap timing segmen sama dengan timing per kata
-- Nama merek/istilah sering salah dengar; wajib dengar ulang
-- Model besar lambat di CPU; benchmark dulu
-- Audio musik keras menurunkan akurasi
+## Lisensi
+MIT untuk kode dan bobot model [VERIFIED README].
 
-## Sumber + catatan lisensi
-
-- URL asli: https://t.co/DzZlL487k3
-- URL tujuan: https://github.com/openai/whisper
-- Status HTTP akhir saat dicek: 200
-- Tingkat verifikasi: verified
-- Lisensi: MIT [VERIFIED via GitHub API]
-
-Ringkasan ini ditulis dengan kata sendiri dari judul/meta/README/LICENSE
-yang terjangkau saat pemeriksaan. Bila lisensi tertulis belum terverifikasi,
-jangan mengklaim hak pakai ulang/redistribusi sebelum membaca syarat resmi
-di sumbernya. Harga, kuota, dan fitur API/kredit dapat berubah; cek ulang
-sebelum produksi berbayar.
+## Sumber
+- https://github.com/openai/whisper (blog/paper/model card dari README)
+- Dossier: `research/whisper.md`. Demo waveform+format:
+  `demos/whisper/index.html`.

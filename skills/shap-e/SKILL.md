@@ -1,69 +1,117 @@
 ---
 name: shap-e
-description: Sampling model 3D dari teks/gambar. Kode dan model resmi Shap-E untuk menghasilkan fungsi implisit 3D bersyarat teks atau gambar [VERIFIED].
+description: Sampling model 3D implisit dari teks/gambar dengan Shap-E OpenAI (text300M/image300M + transmitter, difusi laten Karras 64 langkah). Pakai untuk prototipe bentuk 3D cepat dari prompt; bukan aset hero final.
 ---
 
 # Shap-E (OpenAI)
 
+Kode dan model resmi untuk paper arXiv:2305.02463 "Generating Conditional
+3D Implicit Functions" [VERIFIED repo]. Encoder mengubah aset 3D menjadi
+parameter fungsi implisit (bentuk+tekstur); difusi laten menghasilkan
+laten baru dari teks/gambar yang diproyeksikan jadi implisit, lalu
+dirender mode `nerf` atau diekspor mesh mode `stf`. Model April 2023,
+HEAD repo 2023-11-08 — proyek riset, anggap tidak aktif [VERIFIED clone
+2026-12-15]. Dossier: `research/shap-e.md`.
+
 ## Kapan dipakai
 
-- Prototipe cepat objek 3D dari prompt 'kursi berbentuk alpukat' untuk eksplorasi bentuk sebelum modeling serius.
-- Tag terkait: text-to-3d, image-to-3d, model-3d, riset, python.
-- Bila kebutuhan di luar cakupan di bawah, berhenti dan pilih tool/skill lain yang lebih tepat.
+- Eksplorasi bentuk cepat dari prompt, mis. "a chair that looks like an
+  avocado" (prompt sorotan resmi), sebelum modeling serius.
+- Image-to-3D dari satu render/gambar objek tanpa latar.
+- Encode mesh yang ada ke laten implisit untuk render multiview.
+- Bukan untuk: aset hero final (tepi kasar, lubang, tekstur buram —
+  model-card sendiri memperingatkan), adegan multi-objek, jumlah objek
+  presisi, atau kebutuhan akurasi tinggi.
 
-## Input
+## Bahan + versi
 
-- Prompt teks objek atau gambar satu view tanpa latar
-- Python + GPU untuk sampling model
-- Blender >=3.3.1 untuk jalur encode
-- Contoh konkret: `pip install -e .` dan notebook sample_text_to_3d.
+- Python + PyTorch, `pip install -e .` dari clone repo [VERIFIED setup.py].
+- Checkpoint diunduh `load_model`: `transmitter` (encoder+proyeksi),
+  `decoder` (proyeksi saja, minimum decode), `text300M`, `image300M`.
+- CLIP dari git OpenAI untuk conditioning teks.
+- Blender ≥3.3.1 + env `BLENDER_PATH` hanya untuk jalur encode.
+- GPU CUDA sangat disarankan; notebook memilih `cuda` bila ada, else CPU.
 
 ## Workflow
 
-1. Clone repo dan pasang: pip install -e ..
-2. Text-to-3D: jalankan shap_e/examples/sample_text_to_3d.ipynb dengan prompt objek.
-3. Image-to-3D: pakai sample_image_to_3d.ipynb, hapus latar gambar masukan dulu.
-4. Encode model/trimesh yang ada: encode_model.ipynb, butuh Blender >= 3.3.1 dan env BLENDER_PATH.
-5. Render multiview hasil untuk QA bentuk dari beberapa sudut.
-6. Ekspor/pakai mesh hasil sebagai aset awal, bukan aset hero final tanpa poles.
+### Text-to-3D (`shap_e/examples/sample_text_to_3d.ipynb`)
 
-Artefak kunci yang harus ada sebelum lanjut: Mesh/render multiview hasil sampling.
-Catat keputusan (timing, stack, aset, lisensi) di file proyek agar iterasi berikutnya tidak menebak ulang.
+```python
+import torch
+from shap_e.diffusion.sample import sample_latents
+from shap_e.diffusion.gaussian_diffusion import diffusion_from_config
+from shap_e.models.download import load_model, load_config
+from shap_e.util.notebooks import create_pan_cameras, decode_latent_images, gif_widget, decode_latent_mesh
 
-## Contoh jalur notebook
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+xm = load_model('transmitter', device=device)
+model = load_model('text300M', device=device)
+diffusion = diffusion_from_config(load_config('diffusion'))
 
-```bash
-git clone https://github.com/openai/shap-e
-cd shap-e && pip install -e .
-# buka shap_e/examples/sample_text_to_3d.ipynb
-# atau sample_image_to_3d.ipynb (hapus latar dulu)
-export BLENDER_PATH=/path/ke/blender  # hanya jalur encode
+batch_size, guidance_scale, prompt = 4, 15.0, "a shark"   # default resmi
+latents = sample_latents(
+    batch_size=batch_size, model=model, diffusion=diffusion,
+    guidance_scale=guidance_scale,
+    model_kwargs=dict(texts=[prompt] * batch_size),
+    progress=True, clip_denoised=True, use_fp16=True,
+    use_karras=True, karras_steps=64, sigma_min=1e-3, sigma_max=160, s_churn=0)
+
+cameras = create_pan_cameras(64, device)          # 20 kamera pan, jarak 4
+for i, latent in enumerate(latents):
+    images = decode_latent_images(xm, latent, cameras, rendering_mode='nerf')  # atau 'stf'
+    display(gif_widget(images))                   # GIF 100 ms/frame, loop
+    t = decode_latent_mesh(xm, latent).tri_mesh()
+    t.write_ply(open(f'example_mesh_{i}.ply', 'wb'))
+    t.write_obj(open(f'example_mesh_{i}.obj', 'w'))
 ```
 
-- Simpan prompt/seed dan render multiview bersama mesh hasil untuk reproduksi.
+### Image-to-3D (`sample_image_to_3d.ipynb`)
 
-## Output
+Sama, tapi `load_model('image300M')`, `guidance_scale=3.0` (bukan 15),
+`model_kwargs=dict(images=[image] * batch_size)` dengan
+`load_image("example_data/corgi.png")`. Hapus latar dulu; hanya objeknya.
 
-- Model 3D implisit/mesh hasil sampling
-- Render multiview untuk QA
+### Encode model ada (`encode_model.ipynb`)
+
+`load_or_create_multimodal_batch(device, model_path=".../object.obj",
+mv_light_mode="basic", mv_image_size=256, cache_dir=...)` lalu
+`xm.encoder.encode_to_bottleneck(batch)`; render `stf` ukuran 128
+(turunkan resolusi bila `nerf`). Butuh Blender, bisa beberapa menit.
+
+## Parameter yang jangan ditebak
+
+- Guidance teks 15,0 vs gambar 3,0 [VERIFIED notebook] — menukar keduanya
+  adalah kesalahan klasik.
+- Karras 64 langkah, sigma 1e-3..160, `s_churn=0`, fp16, clip_denoised.
+- Batch 4 adalah cara resmi menilai varians; jangan nilai prompt dari
+  satu sampel. `samples.md` resmi: 36 prompt × 4 sampel, NeRF 128×128.
+- Kamera pan resmi: 20 posisi theta merata, elevasi dari `z=-0.5`,
+  jarak 4; GIF 100 ms/frame = putaran 2 detik.
 
 ## QA / verifikasi
 
-- Bandingkan hasil dengan sumber/brief asli, bukan dengan ingatan atau still tunggal.
-- Periksa gerak dan timing pada kecepatan penuh; catat frame/detik yang menyimpang.
-- Pastikan file output benar-benar ada di path proyek dan bisa dibuka/dijalankan ulang.
-- Tandai klaim yang belum terbukti sebagai [LIKELY] atau [GUESS], bukan [VERIFIED].
+- Lihat keempat sampel batch sebagai GIF pan penuh, bukan still tunggal.
+- Ekspor PLY/OBJ dan periksa mesh (lubang/tepi) di viewer sebelum pakai.
+- Simpan prompt, guidance, seed [LIKELY perlu set manual; notebook tidak
+  menetapkan seed], dan versi checkpoint bersama output.
+- Tandai hasil sebagai generatif kasar; hero asset tetap model
+  berlisensi nyata yang dipoles.
 
 ## Jebakan umum
 
-- Hasil model generatif bisa kasar; untuk hero asset tetap utamakan model berlisensi nyata
-- Repo tidak aktif sejak 2024; cek kompatibilitas dependensi Python/CUDA saat ini
-- Gambar masukan berlatar ramai menurunkan kualitas image-to-3D
+- Mengharap kualitas aset profesional — model-card: di bawah fidelitas
+  profesional, gaya kartun sederhana, atribut/jumlah sering meleset.
+- Gambar masukan berlatar ramai menurunkan image-to-3D.
+- Repo tua: cek kompatibilitas torch/CUDA saat ini sebelum janji jadwal
+  [tidak terverifikasi di lingkungan modern].
+- Saran kehati-hatian komersial di model-card bukan syarat lisensi,
+  tapi baca sebelum pemakaian komersial serius.
 
 ## Sumber + lisensi
 
-- Sumber tugas: https://t.co/RKGRZGtn7D
-- URL ter-resolve: https://github.com/openai/shap-e (HTTP 200) [VERIFIED]
-- Lisensi: MIT
-- Status verifikasi entri ini: verified.
-- Ringkasan ditulis ulang dengan kata sendiri; jangan salin teks sumber secara verbatim ke produksi.
+- Repo: https://github.com/openai/shap-e (HEAD 5013101, 2023-11-08)
+- Paper: https://arxiv.org/abs/2305.02463
+- Lisensi: MIT, Copyright (c) 2023 OpenAI [VERIFIED LICENSE].
+- Demo perpustakaan ini: point cloud prosedural per prompt resmi +
+  semantik notebook (batch 4, guidance, 64 langkah, kamera pan 20) —
+  model asli tidak jalan di browser, deviasi tercatat di dossier.

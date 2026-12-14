@@ -1,69 +1,265 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mini Scene Platformer: Lompat & Kumpulkan Koin — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
-.badge.part{border-color:#b45309;color:#b45309}
-.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
-main{max-width:1180px;margin:auto;padding:16px 28px 44px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
-button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
-button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-input[type=range]{accent-color:var(--acc);width:100%}
-label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
-code,pre{font-family:ui-monospace,Menlo,monospace}
-.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
-@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.hud{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font:600 13px ui-monospace,monospace;color:var(--mut)}
-.hud b{color:var(--ink);font-size:19px}.hud button{margin-left:auto}
-canvas{width:100%;height:auto;border-radius:14px;display:block;cursor:pointer;outline:none}canvas:focus{box-shadow:0 0 0 3px #6d28d966}</style></head><body>
-<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Mini Scene Platformer: Lompat & Kumpulkan Koin</h1><p class="sub">Plugin Game Studio merutekan pembuatan game browser (Phaser untuk 2D, Three.js untuk 3D). Ini scene 2D kecilnya: klik / spasi / sentuh untuk lompat.</p></header>
-<main><div class="panel"><div class="hud"><div>Skor <b id="score">0</b></div><div>Koin <b id="coins">0</b>/8</div><div>Status <b id="status">siap</b></div>
-<button id="reset">↺ Reset level</button></div>
-<canvas id="cv" width="980" height="440" tabindex="0" aria-label="Area game platformer"></canvas>
-<p class="note">Karakter berlari otomatis. Lompat untuk mengambil koin dan menghindari duri; jatuh ke duri mengembalikanmu ke awal (skor koin tetap). Parallax: gunung jauh bergerak lambat, tanah cepat — trik kedalaman klasik game 2D.</p></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv=document.getElementById('cv'),x=cv.getContext('2d');
-const scoreEl=document.getElementById('score'),statusEl=document.getElementById('status');
-const PLAT=[[0,380,980],[180,300,170],[430,240,170],[680,300,170],[300,160,140],[600,150,140]];
-let coinsArr,px,py,vy,ground,score=0,got=0,cam=0,dead=0;
-function reset(){coinsArr=[[240,262],[500,202],[745,262],[360,122],[660,112],[120,338],[560,338],[880,338]].map(c=>({x:c[0],y:c[1],taken:false}));
-px=70;py=330;vy=0;ground=true;score=0;got=0;statusEl.textContent='berlari';upd()}
-function upd(){scoreEl.textContent=score;document.getElementById('coins').textContent=got}
-function jump(){if(ground){vy=-13.5;ground=false;statusEl.textContent='melompat'}}
-cv.onpointerdown=jump;
-addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}});
-document.getElementById('reset').onclick=reset;
-let t=0;reset();
-(function loop(){t+=RM?0:1;cam=(cam+(RM?0:1.1))%980;
-if(!RM){vy+=.62;py+=vy;px+=2.1;if(px>940)px=40;
-ground=false;
-PLAT.forEach(p=>{if(px+26>p[0]&&px<p[0]+p[2]&&py+48>=p[1]&&py+48<=p[1]+22&&vy>=0){py=p[1]-48;vy=0;ground=true}});
-if(py>440){py=330;px=70;vy=0}
-[330,620].forEach(sx=>{if(Math.abs(px+14-sx)<24&&py+48>356){px=70;py=330;vy=0;dead++;statusEl.textContent='kena duri! ('+dead+'×) — coba lagi'}});
-coinsArr.forEach(c=>{if(!c.taken&&Math.hypot(px+14-c.x,py+24-c.y)<38){c.taken=true;got++;score+=100;statusEl.textContent=got===8?'semua koin terkumpul 🎉':'koin +100';upd()}});
-if(ground&&statusEl.textContent==='melompat')statusEl.textContent='berlari'}
-let g=x.createLinearGradient(0,0,0,440);g.addColorStop(0,'#1d1433');g.addColorStop(.7,'#3b2a63');g.addColorStop(1,'#171226');
-x.fillStyle=g;x.fillRect(0,0,980,440);
-x.fillStyle='#f5efe3';x.beginPath();x.arc(870,66,28,0,7);x.fill();
-for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,'+(((i*37)%10)/14+.2)+')';x.fillRect((i*173-cam*.15+980)%980,(i*61)%190,2,2)}
-x.fillStyle='#2a1c4d';for(let i=0;i<6;i++){let mx=((i*230-cam*.35)%1200+1200)%1200-120;
-x.beginPath();x.moveTo(mx,380);x.lineTo(mx+110,190+(i%3)*36);x.lineTo(mx+220,380);x.fill()}
-x.fillStyle='#241a3d';for(let i=0;i<8;i++){let tx=((i*160-cam*.65)%1200+1200)%1200-100;
-x.beginPath();x.moveTo(tx,380);x.lineTo(tx+34,286);x.lineTo(tx+68,380);x.fill()}
-PLAT.forEach(p=>{x.fillStyle='#4c3a7a';x.beginPath();x.roundRect(p[0],p[1],p[2],p[1]>370?60:18,7);x.fill();
-x.fillStyle='#8b5cf6';x.fillRect(p[0],p[1],p[2],5)});
-x.fillStyle='#f43f5e';[330,620].forEach(sx=>{for(let i=0;i<4;i++){x.beginPath();x.moveTo(sx-26+i*15,380);x.lineTo(sx-19+i*15,352);x.lineTo(sx-12+i*15,380);x.fill()}});
-coinsArr.forEach((c,i)=>{if(c.taken)return;let bob=Math.sin(t*.08+i)*4;
-x.fillStyle='#fbbf24';x.beginPath();x.ellipse(c.x,c.y+bob,Math.max(.5,12*Math.abs(Math.cos(t*.06+i))),14,0,0,7);x.fill();
-x.strokeStyle='#b45309';x.lineWidth=2;x.stroke()});
-let run=ground?Math.sin(t*.35)*8:0;
-x.strokeStyle='#f5efe3';x.lineWidth=6;x.lineCap='round';
-x.beginPath();x.moveTo(px+14,py+34);x.lineTo(px+14+run,py+48);x.moveTo(px+14,py+34);x.lineTo(px+14-run,py+48);x.stroke();
-x.fillStyle='#6d28d9';x.beginPath();x.roundRect(px,py+12,28,26,9);x.fill();
-x.fillStyle='#f5efe3';x.beginPath();x.arc(px+15,py+6,11,0,7);x.fill();
-x.fillStyle='#1a1712';x.beginPath();x.arc(px+19,py+5,2.2,0,7);x.fill();
-x.fillStyle='#f59e0b';x.fillRect(px+3,py-6,24,7);
-requestAnimationFrame(loop)})();</script></body></html>
+<title>Game Studio — Jalur Three.js Vanilla: Kumpulkan 8 Inti Energi</title>
+<style>
+:root{--paper:#f5efe3;--ink:#1a1712;--brand:#0F766E;--acc:#3dd9b8;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:1180px;margin:auto;padding:18px 28px}header{padding-bottom:4px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--brand)}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--brand);color:var(--brand);border-radius:99px;padding:3px 10px;margin-left:10px}
+h1{font-family:Georgia,serif;font-size:clamp(26px,4vw,42px);margin:6px 0 4px}
+.sub{color:var(--mut);max-width:860px;line-height:1.55;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+.stage{position:relative;background:#101418;border-radius:14px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:540px;outline:none}
+.stage canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
+/* Anggaran HUD resmi: chip objektif kiri-atas, strip status kanan-atas,
+   hint bawah-tengah transien, tengah layar bersih */
+.chip{position:absolute;top:14px;left:14px;background:rgba(10,16,18,.78);color:#e8f6f2;
+  border:1px solid rgba(61,217,184,.45);border-radius:12px;padding:10px 14px;pointer-events:none}
+.chip small{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:var(--acc)}
+.chip b{font-size:17px}
+.status{position:absolute;top:14px;right:14px;background:rgba(10,16,18,.72);color:#cfe8e0;
+  border-radius:99px;padding:8px 14px;font:600 12.5px ui-monospace,monospace;pointer-events:none}
+.status b{color:var(--acc)}
+.hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(10,16,18,.8);
+  color:#e8f6f2;border-radius:99px;padding:9px 18px;font:600 13px system-ui;pointer-events:none;
+  transition:opacity .6s;white-space:nowrap}
+.hint.faded{opacity:0}
+.endcard{position:absolute;inset:0;display:none;place-items:center;background:rgba(8,12,14,.55)}
+.endcard.show{display:grid}
+.endcard .box{background:#0d1517;border:1px solid var(--acc);border-radius:16px;padding:26px 34px;text-align:center;color:#e8f6f2}
+.endcard h2{margin:0 0 6px;font-family:Georgia,serif}.endcard p{margin:0 0 16px;color:#a9c8bf}
+button{font:600 14px system-ui;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+button.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+button:focus-visible{outline:3px solid #0F766E66;outline-offset:2px}
+#fallback{position:absolute;inset:0;display:none;place-items:center;color:#e8f6f2;padding:30px;text-align:center;line-height:1.6}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.toolbar .sp{flex:1}.toolbar span{font:600 12px ui-monospace,monospace;color:var(--mut)}
+.drawer{display:none;margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:18px;background:#fffdf6}
+.drawer.open{display:block}
+.drawer h2{margin:0 0 4px;font-size:16px}.drawer p{color:var(--mut);line-height:1.55;margin:4px 0 12px;max-width:78ch}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.route{text-align:left;background:#f7efdb;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;font:inherit}
+.route b{display:block;margin-bottom:3px}.route small{color:var(--mut);line-height:1.45;display:block}
+.route.on{border-color:var(--brand);background:#e3f2ee;box-shadow:0 0 0 2px #0F766E33}
+.verdict{margin-top:14px;background:#101418;color:#d9f2ea;border-radius:12px;padding:14px 16px;font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap}
+.verdict .k{color:var(--acc)}
+.note{color:var(--mut);font-size:13px;line-height:1.65;margin-top:14px}.note a{color:var(--brand)}
+.touch{display:none;gap:8px;margin-top:12px}
+.touch button{flex:1;padding:14px 0;background:#efe6d2;color:var(--ink);border:1.5px solid var(--line)}
+@media(pointer:coarse){.touch{display:flex}}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}.stage canvas{height:440px}.hint{white-space:normal;text-align:center;width:88%}}
+</style></head><body>
+<header><span class="cat">MOTION &amp; 3D · DEEP DIVE</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>Game Studio: jalur Three.js vanilla, dimainkan</h1>
+<p class="sub">Plugin OpenAI v0.1.2 merutekan dulu, baru membangun: 2D default Phaser, 3D non-React Three.js vanilla, 3D React pakai React Three Fiber. Demo ini menjalankan jalur vanilla-nya secara nyata — parameter starter persis (<code>#101418</code>, FOV 60, ambient 0,7, directional 1,2 di (4,6,3), aksen <code>#3dd9b8</code>), state simulasi terpisah dari mesh, HUD DOM low-chrome. Fisika integrator sederhana setara pola bridge Rapier (gravitasi −9,81, step lalu salin posisi); Rapier WASM asli tidak dimuat — deviasi tercatat.</p></header>
+<main><div class="panel">
+<div class="stage" id="stage">
+<div class="chip"><small>OBJEKTIF</small><b>Kumpulkan 8 inti energi</b></div>
+<div class="status">inti <b id="score">0/8</b> · waktu <b id="timer">0,0 dtk</b></div>
+<div class="hint" id="hint">WASD / panah untuk bergerak · Spasi lompat · klik arena untuk fokus</div>
+<div class="endcard" id="endcard"><div class="box">
+<h2 id="endTitle">Semua inti terkumpul</h2><p id="endText"></p>
+<button id="again">Main lagi</button></div></div>
+<div id="fallback">Three.js dari CDN tidak termuat (offline?).<br>Demo ini butuh <code>three@0.160.0</code> via jsDelivr; drawer routing di bawah tetap bisa dibuka.</div>
+</div>
+<div class="touch" aria-label="Kontrol sentuh">
+<button data-k="left">◀</button><button data-k="up">▲</button><button data-k="down">▼</button><button data-k="right">▶</button><button data-k="jump">Lompat</button>
+</div>
+<div class="toolbar">
+<button id="reset" class="ghost">↺ Reset arena</button>
+<button id="dropCrates" class="ghost">Jatuhkan peti fisika</button>
+<span class="sp"></span><span>simulation/ ≠ render/ · physics bridge 60 Hz</span>
+<button id="toggleDrawer" aria-expanded="false">Routing stack plugin ▾</button>
+</div>
+<section class="drawer" id="drawer" aria-label="Routing stack Game Studio">
+<h2>Klasifikasi dulu, baru route — aturan payung Game Studio</h2>
+<p>Pilih skenario; keputusan mengikuti <code>engine-selection.md</code> resmi. Drawer tertutup secara default sesuai anggaran HUD: informasi sekunder tidak membingkai playfield.</p>
+<div class="routes" id="routes"></div>
+<div class="verdict" id="verdict"></div>
+</section>
+<p class="note">Atribusi: plugin <a href="https://github.com/openai/plugins/tree/main/plugins/game-studio">Game Studio oleh OpenAI</a> v0.1.2, lisensi MIT menurut plugin.json. Render: Three.js 0.160.0 via CDN (plugin tidak memin versi npm). Aset GLB tidak dimuat di demo satu file ini; jalur GLTFLoader + Rapier asli didokumentasikan di <code>skills/game-studio-plugin/SKILL.md</code>, deviasi lengkap di <code>research/game-studio-plugin.md</code>.</p>
+</div></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+
+/* ---------- Routing resmi plugin (engine-selection.md) ---------- */
+const ROUTES=[
+ {id:'2d',t:'"Game platformer 2D sprite"',s:'side-view, tilemap, gameplay-first',
+  v:'klasifikasi : 2D default\nroute       : phaser-2d-game\nstack       : Phaser + HUD DOM\nbukan       : Three.js — jangan pilih 3D untuk 2D biasa'},
+ {id:'vanilla',t:'"Scene 3D di app Vite polos"',s:'kontrol loop imperatif, WebGL-first ← demo ini',
+  v:'klasifikasi : 3D + plain TS/Vite\nroute       : three-webgl-game\nstack       : three + TypeScript + Vite, GLB/glTF 2.0,\n              Rapier JS, HUD DOM low-chrome'},
+ {id:'r3f',t:'"Scene 3D di dalam app React"',s:'state bersama, komposisi deklaratif',
+  v:'klasifikasi : 3D + React\nroute       : react-three-fiber-game\nstack       : React Three Fiber + Drei + @react-three/rapier'},
+ {id:'asset',t:'"Model GLB terlalu besar"',s:'kompresi, LOD, ukuran runtime',
+  v:'klasifikasi : 3D asset pipeline\nroute       : web-3d-asset-pipeline\nstack       : GLB/glTF 2.0 + glTF Transform,\n              DRACOLoader/KTX2Loader bila pipeline menuntut'},
+ {id:'hud',t:'"HUD & menu game"',s:'permukaan UI di atas playfield',
+  v:'klasifikasi : shared / frontend\nroute       : game-ui-frontend\naturan      : DOM overlay, bukan WebGL;\n              chip objektif + strip status + hint transien'},
+ {id:'qa',t:'"Cek performa di browser"',s:'visual QA sebelum produksi',
+  v:'klasifikasi : shared / QA\nroute       : game-playtest\naturan      : playtest browser menutup workflow;\n              SpectorJS untuk debug frame WebGL'}];
+const routesEl=$('routes');
+function pickRoute(r){document.querySelectorAll('.route').forEach(b=>b.classList.toggle('on',b.dataset.id===r.id));
+  $('verdict').innerHTML=r.v.replace(/^([^:]+):/gm,'<span class="k">$1</span>:');}
+ROUTES.forEach(r=>{const b=document.createElement('button');b.className='route';b.dataset.id=r.id;
+  b.innerHTML=`<b>${r.t}</b><small>${r.s}</small>`;b.onclick=()=>pickRoute(r);routesEl.appendChild(b);});
+pickRoute(ROUTES[1]);
+$('toggleDrawer').onclick=()=>{const d=$('drawer'),open=d.classList.toggle('open');
+  $('toggleDrawer').setAttribute('aria-expanded',open);
+  $('toggleDrawer').textContent=open?'Routing stack plugin ▴':'Routing stack plugin ▾';};
+
+/* ---------- Three.js vanilla: parameter starter resmi persis ---------- */
+let THREE;
+try{ THREE=await import('three'); }catch(e){ $('fallback').style.display='grid'; throw e; }
+const stage=$('stage');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color("#101418");                       // starter resmi
+scene.fog=new THREE.Fog("#101418",16,30);
+const camera=new THREE.PerspectiveCamera(60,1,0.1,200);            // FOV 60, near .1 far 200
+camera.position.set(0,7.5,10.5);                                   // follow-cam eksplisit (aturan 3)
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));              // starter resmi
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('aria-label','Arena game 3D');
+stage.prepend(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));                   // starter resmi
+const light=new THREE.DirectionalLight(0xffffff,1.2);              // starter resmi
+light.position.set(4,6,3);light.castShadow=true;
+light.shadow.mapSize.set(2048,2048);
+light.shadow.camera.left=-11;light.shadow.camera.right=11;
+light.shadow.camera.top=11;light.shadow.camera.bottom=-11;
+scene.add(light);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight||540;
+  renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);
+
+/* ---------- simulation/: state di luar mesh (aturan inti 1) ---------- */
+const ARENA=8.4,GRAV=-9.81,STEP=1/60;
+const sim={player:{x:0,y:.45,z:5.5,vx:0,vy:0,vz:0,ground:true},
+  cores:[],crates:[],score:0,time:0,playing:true,started:false};
+const platforms=[ // x,z,w,d,topY
+  {x:-4.6,z:-3.4,w:3.4,d:2.6,y:1.1},{x:4.4,z:-4.2,w:3.0,d:2.4,y:1.7},
+  {x:0,z:-6.4,w:3.6,d:2.2,y:2.4},{x:-5.2,z:2.6,w:2.6,d:2.2,y:.8},
+  {x:5.4,z:2.2,w:2.6,d:2.2,y:.8}];
+const CORE_SPOTS=[[-4.6,1.85,-3.4],[4.4,2.45,-4.2],[0,3.15,-6.4],[-5.2,1.55,2.6],
+  [5.4,1.55,2.2],[-1.8,.75,-.6],[2.2,.75,1.4],[0,.75,-3.2]];
+function resetSim(){Object.assign(sim.player,{x:0,y:.45,z:5.5,vx:0,vy:0,vz:0,ground:true});
+  sim.cores=CORE_SPOTS.map(([x,y,z])=>({x,y,z,taken:false}));
+  sim.crates=[];sim.score=0;sim.time=0;sim.playing=true;sim.started=false;
+  $('endcard').classList.remove('show');$('hint').classList.remove('faded');
+  syncHud();}
+function groundAt(x,z,y){let g=.45; // lantai y=0 + radius pemain
+  for(const p of platforms)
+    if(Math.abs(x-p.x)<=p.w/2&&Math.abs(z-p.z)<=p.d/2&&y>=p.y+.2)g=Math.max(g,p.y+.45);
+  return g;}
+const keys={};
+function stepSim(dt){
+  if(!sim.playing)return;
+  const p=sim.player,SPEED=5.2;
+  let ax=(keys.right?1:0)-(keys.left?1:0),az=(keys.down?1:0)-(keys.up?1:0);
+  const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
+  if(ax||az)sim.started=true;
+  p.vx=ax*SPEED;p.vz=az*SPEED;
+  if(keys.jump&&p.ground){p.vy=6.4;p.ground=false;sim.started=true;}
+  p.vy+=GRAV*dt;
+  p.x=Math.max(-ARENA,Math.min(ARENA,p.x+p.vx*dt));
+  p.z=Math.max(-ARENA,Math.min(ARENA,p.z+p.vz*dt));
+  p.y+=p.vy*dt;
+  const g=groundAt(p.x,p.z,p.y);
+  if(p.y<=g){p.y=g;p.vy=0;p.ground=true;}else p.ground=false;
+  if(sim.started)sim.time+=dt;
+  for(const c of sim.cores){if(c.taken)continue;
+    if(Math.hypot(p.x-c.x,p.y-c.y,p.z-c.z)<.95){c.taken=true;sim.score++;syncHud();
+      if(sim.score===8)finish();}}
+  for(const c of sim.crates){ // fisika peti: gravitasi + pantulan lantai/platform
+    c.vy+=GRAV*dt;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=c.vy*dt;
+    c.rx+=c.wx*dt;c.rz+=c.wz*dt;
+    const cg=groundAt(c.x,c.z,c.y+.1)+.05;
+    if(c.y<cg){c.y=cg;if(Math.abs(c.vy)>1.2)c.vy*=-.42;else c.vy=0;
+      c.vx*=.82;c.vz*=.82;c.wx*=.7;c.wz*=.7;
+      c.rx*=.85;c.rz*=.85;}
+    c.x=Math.max(-ARENA,Math.min(ARENA,c.x));c.z=Math.max(-ARENA,Math.min(ARENA,c.z));}
+}
+function finish(){sim.playing=false;
+  $('endTitle').textContent='Semua inti terkumpul';
+  $('endText').textContent=`8/8 inti dalam ${sim.time.toFixed(1).replace('.',',')} detik. Playtest lulus: core loop tertutup.`;
+  $('endcard').classList.add('show');}
+function syncHud(){$('score').textContent=sim.score+'/8';
+  $('timer').textContent=sim.time.toFixed(1).replace('.',',')+' dtk';}
+
+/* ---------- render/: scene graph sebagai adapter (aturan inti 2) ---------- */
+const mat=(c,r=.55,m=.05)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.3,18),mat('#1b242c',.9));
+floor.position.y=-.15;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(18,18,0x0F766E,0x24313a);grid.position.y=.01;scene.add(grid);
+for(const p of platforms){
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(p.w,p.y,p.d),mat('#24313a',.8));
+  mesh.position.set(p.x,p.y/2,p.z);mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(p.w+.06,.07,p.d+.06),
+    new THREE.MeshStandardMaterial({color:'#0F766E',emissive:'#0F766E',emissiveIntensity:.35}));
+  trim.position.set(p.x,p.y+.02,p.z);scene.add(trim);}
+for(let i=0;i<4;i++){const a=i*Math.PI/2;   // pagar tepi arena
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(18,.5,.18),mat('#2c3a44',.8));
+  wall.position.set(Math.sin(a)*9,.25,Math.cos(a)*9);wall.rotation.y=a;scene.add(wall);}
+const playerMesh=new THREE.Mesh(new THREE.SphereGeometry(.45,40,28),
+  new THREE.MeshStandardMaterial({color:'#3dd9b8',roughness:.3,emissive:'#0F766E',emissiveIntensity:.45}));
+playerMesh.castShadow=true;scene.add(playerMesh);
+const ringMesh=new THREE.Mesh(new THREE.TorusGeometry(.58,.045,12,40),
+  new THREE.MeshStandardMaterial({color:'#f2c14e',roughness:.35,metalness:.4}));
+ringMesh.castShadow=true;scene.add(ringMesh);
+const coreMeshes=CORE_SPOTS.map(()=>{const g=new THREE.Group();
+  const core=new THREE.Mesh(new THREE.OctahedronGeometry(.34),
+    new THREE.MeshStandardMaterial({color:'#ffd166',emissive:'#b97e10',emissiveIntensity:.75,roughness:.25}));
+  core.castShadow=true;g.add(core);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(.52,.03,10,36),
+    new THREE.MeshStandardMaterial({color:'#3dd9b8',emissive:'#0F766E',emissiveIntensity:.6}));
+  halo.rotation.x=Math.PI/2.4;g.add(halo);scene.add(g);return g;});
+let crateMeshes=[];
+function dropCrates(){
+  for(let i=0;i<6;i++){const x=(Math.random()-.5)*10,z=(Math.random()-.5)*8-1;
+    sim.crates.push({x,y:5.5+i*1.1,z,vx:(Math.random()-.5)*1.6,vy:0,vz:(Math.random()-.5)*1.6,
+      rx:0,rz:0,wx:(Math.random()-.5)*3,wz:(Math.random()-.5)*3});
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),mat(i%2?'#8a6238':'#a9763f',.85));
+    mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);crateMeshes.push(mesh);}
+  sim.started=true;}
+$('dropCrates').onclick=dropCrates;
+$('reset').onclick=()=>{crateMeshes.forEach(m=>scene.remove(m));crateMeshes=[];resetSim();};
+$('again').onclick=()=>$('reset').click();
+
+/* Input: keyboard + sentuh, HUD DOM tetap di luar WebGL */
+const KEYMAP={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',
+  KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'jump'};
+addEventListener('keydown',e=>{const k=KEYMAP[e.code];if(!k)return;
+  if(document.activeElement===renderer.domElement||k==='jump')e.preventDefault();
+  keys[k]=true;$('hint').classList.add('faded');});
+addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)keys[k]=false;});
+document.querySelectorAll('.touch button').forEach(b=>{const k=b.dataset.k;
+  const on=e=>{e.preventDefault();keys[k]=true;$('hint').classList.add('faded');};
+  const off=()=>keys[k]=false;
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);
+  b.addEventListener('pointerleave',off);});
+renderer.domElement.addEventListener('pointerdown',()=>renderer.domElement.focus());
+
+/* Loop: fixed-timestep fisika (bridge), render tiap frame */
+let last=performance.now(),acc=0,elapsed=0;
+renderer.setAnimationLoop(now=>{
+  let dt=Math.min((now-last)/1000,.1);last=now;elapsed+=dt;acc+=dt;
+  while(acc>=STEP){stepSim(STEP);acc-=STEP;}       // world.step() setara
+  const p=sim.player;
+  playerMesh.position.set(p.x,p.y,p.z);            // salin translation → mesh
+  playerMesh.rotation.x+=p.vz*dt*1.6;playerMesh.rotation.z-=p.vx*dt*1.6;
+  ringMesh.position.set(p.x,p.y,p.z);
+  ringMesh.rotation.set(Math.PI/2.6,elapsed*1.8,0);
+  sim.cores.forEach((c,i)=>{const g=coreMeshes[i];g.visible=!c.taken;
+    g.position.set(c.x,c.y+Math.sin(elapsed*2.2+i)*.12,c.z);
+    g.rotation.y=elapsed*2.4+i;});
+  sim.crates.forEach((c,i)=>{const m=crateMeshes[i];if(!m)return;
+    m.position.set(c.x,c.y,c.z);m.rotation.set(c.rx,0,c.rz);});
+  camera.position.x+=(p.x*.45-camera.position.x)*.045;   // follow lembut, tengah bersih
+  camera.position.y+=((7.5+p.y*.25)-camera.position.y)*.045;
+  camera.lookAt(p.x*.7,.6,p.z*.55-1.2);
+  syncHud();
+  renderer.render(scene,camera);
+});
+resize();resetSim();
+</script></body></html>

@@ -1,176 +1,244 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>21st Dev — Demo konsep orisinal</title>
+<title>21st — Just copy-paste real designs</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0}
-body{background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid #e2d9c6;background:#fffdf7}
-.kicker{font:700 11px/1 ui-monospace,monospace;letter-spacing:.22em;color:#1d4ed8}
-h1{font-family:Georgia,serif;font-size:clamp(26px,3.6vw,38px);margin:2px 0 0;font-weight:600}
-.badge{font:600 11px/1 ui-monospace,monospace;padding:6px 10px;border:1px solid #e2d9c6;border-radius:999px;background:#f5efe3}
-.note{margin-left:auto;font-size:12.5px;color:#6f675a;max-width:340px;line-height:1.55}
-main{max-width:1180px;margin:0 auto;padding:20px clamp(16px,4vw,44px) 32px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:#fffdf7;border:1px solid #ddd2ba;border-radius:12px;padding:11px 14px}
-.search input{border:0;background:none;outline:none;font:400 14.5px system-ui,sans-serif;width:100%;color:#1a1712}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid #ddd2ba;background:#fffdf7;border-radius:999px;padding:9px 15px;font:600 13px system-ui,sans-serif;cursor:pointer;color:#5c5546;transition:all .25s}
-.chip[aria-pressed=true]{background:#1a1712;color:#f5efe3;border-color:#1a1712}
-.count{font:600 12px ui-monospace,monospace;color:#6f675a}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:#fffdf7;border:1px solid #e2d9c6;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s,opacity .3s}
-.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(60,48,20,.14)}
-.card:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
-.prev{height:138px;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:1px solid #eee4cd}
-.meta{padding:14px 16px 16px}
-.meta h3{margin:0 0 4px;font-size:15.5px}
-.meta .by{font-size:12.5px;color:#6f675a}
-.meta .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.cat{font:600 10.5px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#1d4ed8;background:#dbe6fd;padding:4px 8px;border-radius:999px}
-.likes{font:600 12px ui-monospace,monospace;color:#6f675a}
-.empty{display:none;text-align:center;padding:44px 16px;color:#6f675a;font-size:15px}
-/* pratinjau hidup mini */
-.p-hero{background:linear-gradient(135deg,#101828,#1d4ed8);color:#fff;text-align:center;padding:14px}
-.p-hero b{font-family:Georgia,serif;font-size:21px;display:block;line-height:1.15}
-.p-hero span{display:inline-block;margin-top:9px;background:#fff;color:#1d4ed8;font:700 11px system-ui,sans-serif;padding:6px 14px;border-radius:999px;animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.07)}}
-.p-price{background:#fdf6e3;gap:8px}
-.p-price .tiers{display:flex;gap:8px;align-items:flex-end}
-.p-price .tier{background:#fff;border:1px solid #e2d9c6;border-radius:10px;padding:10px 12px;text-align:center;font-size:11px;color:#6f675a}
-.p-price .tier b{display:block;font-size:18px;color:#1a1712}
-.p-price .tier.hot{border-color:#1d4ed8;box-shadow:0 8px 20px rgba(29,78,216,.22);transform:translateY(-6px)}
-.p-nav{background:#fffdf7;width:100%;height:100%;padding:16px}
-.p-nav .bar{display:flex;gap:8px;align-items:center;border:1px solid #e2d9c6;border-radius:999px;padding:8px 12px;font-size:11px;color:#6f675a}
-.p-nav .bar b{color:#1a1712;margin-right:auto}
-.p-nav .skl{height:9px;border-radius:5px;background:#eee4cd;margin-top:14px}
-.p-chart{background:#0f172a;width:100%;height:100%;display:flex;align-items:flex-end;gap:7px;padding:20px 24px}
-.p-chart i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#6ea8ff,#1d4ed8);animation:grow 2.6s ease-in-out infinite alternate}
-@keyframes grow{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
-.p-chart i{transform-origin:bottom}
-.p-form{background:#fff7ed;width:100%;height:100%;padding:18px 22px}
-.p-form .fld{height:30px;border:1.5px solid #e8d9bd;border-radius:9px;background:#fff;margin-bottom:9px;position:relative;overflow:hidden}
-.p-form .fld::after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(90deg,transparent,rgba(29,78,216,.16),transparent);animation:sheen 2.8s linear infinite}
-@keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
-.p-form .go{height:30px;border-radius:9px;background:#1a1712;color:#f5efe3;display:grid;place-items:center;font:700 12px system-ui,sans-serif}
-.p-cards{background:#eef3ff;width:100%;height:100%;display:grid;place-items:center}
-.p-cards .stack{position:relative;width:120px;height:84px}
-.p-cards .stack i{position:absolute;inset:0;border-radius:12px;border:1.5px solid #1a1712;transition:transform .4s}
-.p-cards .stack i:nth-child(1){background:#f2c14e;transform:rotate(-7deg)}
-.p-cards .stack i:nth-child(2){background:#fff;transform:rotate(3deg)}
-.p-cards .stack i:nth-child(3){background:#1d4ed8;transform:rotate(10deg)}
-.card:hover .p-cards .stack i:nth-child(1){transform:rotate(-13deg) translateX(-12px)}
-.card:hover .p-cards .stack i:nth-child(3){transform:rotate(16deg) translateX(12px)}
-/* panel kode */
-.overlay{position:fixed;inset:0;background:rgba(20,16,8,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
-.overlay.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(680px,94vw);max-height:82vh;overflow:auto;
- background:#14161c;color:#e8e6de;border-radius:20px 20px 0 0;padding:22px clamp(18px,4vw,30px) 28px;z-index:41;
- transition:transform .5s cubic-bezier(.25,.95,.3,1);box-shadow:0 -20px 60px rgba(0,0,0,.4)}
-.sheet.open{transform:translate(-50%,0)}
-.sheet h2{font-family:Georgia,serif;font-size:26px;margin:0 0 4px;font-weight:600}
-.sheet .by{color:#9a958a;font-size:13px;margin-bottom:16px}
-.sheet pre{background:#0c0e13;border:1px solid #262a36;border-radius:14px;padding:16px;font:12.5px/1.7 ui-monospace,Menlo,monospace;overflow:auto;margin:0 0 16px;color:#b8e0b0}
-.sheet .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.copy{border:0;background:#1d4ed8;color:#fff;font:700 14px system-ui,sans-serif;padding:12px 22px;border-radius:11px;cursor:pointer}
-.close{border:1px solid #333845;background:none;color:#e8e6de;font:600 14px system-ui,sans-serif;padding:11px 18px;border-radius:11px;cursor:pointer}
-.copy-status{font:12px ui-monospace,monospace;color:#8fd18f;min-height:16px}
-.sheet .warn{font-size:12.5px;color:#9a958a;line-height:1.6;margin-top:14px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.note{margin-left:0}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
+:root{--bg:#fff;--fg:#0a0a0a;--muted:#737373;--border:#e5e5e5;--soft:#fafafa;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);z-index:20}
+.nav{display:flex;align-items:center;gap:26px;height:58px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.03em}.logo i{font-style:normal;background:#0a0a0a;color:#fff;border-radius:6px;padding:1px 6px;margin-right:2px}
+.nav nav{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--fg)}
+.quota{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.quota b{color:var(--fg);font-variant-numeric:tabular-nums}
+.quota .bar{width:64px;height:6px;background:var(--border);border-radius:99px;overflow:hidden}
+.quota .bar i{display:block;height:100%;background:#0a0a0a;transition:width .4s}
+.upgrade{background:#0a0a0a;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px}
+.hero{padding:54px 0 26px;text-align:center}
+h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.035em;line-height:1.04;margin:0 0 14px;font-weight:800}
+.hero p{color:var(--muted);font-size:17px;margin:0 auto;max-width:56ch}
+.stats{display:flex;gap:26px;justify-content:center;margin-top:22px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.stats b{color:var(--fg);font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0 18px}
+.search{flex:1 1 260px;display:flex;gap:9px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:11px 14px;background:var(--soft)}
+.search input{border:0;background:none;outline:none;font:inherit;width:100%}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:500;color:#404040}
+.chip:hover{border-color:#a3a3a3}
+.chip[aria-pressed=true]{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.nav nav{display:none}}
+.card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff;text-align:left;padding:0;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{border-color:#d4d4d4;box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.prev{height:190px;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--soft);width:100%}
+.meta{padding:14px 16px 16px;width:100%}
+.meta .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.meta h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+.by{font-size:13px;color:var(--muted)}
+.bm{border:1px solid var(--border);background:#fff;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:15px;color:#a3a3a3;flex:none}
+.bm[aria-pressed=true]{color:#0a0a0a;border-color:#0a0a0a;background:#f5f5f5}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.cat{font:600 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#f5f5f5;border:1px solid var(--border);padding:3px 8px;border-radius:999px;color:#525252}
+.installs{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;margin-top:13px}
+.btn{flex:1;border-radius:9px;padding:9px 10px;font-weight:600;font-size:13.5px;border:1px solid #0a0a0a}
+.btn-dark{background:#0a0a0a;color:#fff}.btn-dark:hover{background:#262626}
+.btn-light{background:#fff;color:#0a0a0a}.btn-light:hover{background:#f5f5f5}
+.empty{display:none;text-align:center;padding:56px 16px;color:var(--muted)}
+/* pratinjau hidup per kategori */
+.p-shimmer{background:#0a0a0a;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:14px;font-weight:500;position:relative;overflow:hidden;transition:transform .2s}
+.p-shimmer:hover{transform:scale(1.05)}
+.p-shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shim 2.6s ease infinite}
+@keyframes shim{60%,100%{transform:translateX(120%)}}
+.p-ticker{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.p-ticker small{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.p-hero{text-align:center}.p-hero b{font-size:23px;letter-spacing:-.03em;line-height:1.12;display:block}
+.p-hero span{display:inline-block;margin-top:12px;background:#0a0a0a;color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600}
+.p-price{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 20px;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.07);width:190px}
+.p-price .amt{font-size:32px;font-weight:800;letter-spacing:-.03em}
+.p-price ul{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;color:var(--muted);text-align:left}
+.p-price li::before{content:"✓ ";color:#16a34a;font-weight:700}
+.p-dock{display:flex;gap:8px;align-items:flex-end;background:rgba(255,255,255,.8);border:1px solid var(--border);border-radius:18px;padding:9px 12px;box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.p-dock i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;transition:transform .18s;transform-origin:bottom}
+.p-dock i:hover{transform:scale(1.35) translateY(-4px)}
+.p-shader{width:100%;height:100%;border-radius:10px;background:conic-gradient(from 210deg at 60% 40%,#312e81,#7c3aed,#db2777,#f59e0b,#0ea5e9,#312e81);filter:saturate(1.1);animation:hue 9s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg) saturate(1.1)}}
+.p-testi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;width:240px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.p-testi p{margin:0 0 10px;font-size:13.5px;line-height:1.5}
+.p-testi .who{display:flex;gap:9px;align-items:center;font-size:12.5px;color:var(--muted)}
+.p-testi .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.p-form{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;width:230px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.p-form label{font-size:12px;font-weight:600;display:block;margin-bottom:5px}
+.p-form input{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:13px system-ui;margin-bottom:10px}
+.p-form button{width:100%;background:#0a0a0a;color:#fff;border:0;border-radius:8px;padding:9px;font-weight:600;font-size:13px}
+.p-nav{width:100%;background:#fff;border:1px solid var(--border);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:16px;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.p-nav b{letter-spacing:-.02em}.p-nav span{color:var(--muted)}
+.p-nav em{margin-left:auto;font-style:normal;background:#0a0a0a;color:#fff;border-radius:999px;padding:5px 13px;font-weight:600}
+.p-code{background:#0a0a0a;color:#e5e5e5;border-radius:12px;padding:15px 17px;font:12px/1.7 ui-monospace,monospace;width:100%;text-align:left;white-space:pre;overflow:hidden}
+.p-code .k{color:#f0abfc}.p-code .s{color:#86efac}
+/* detail + toast + pricing */
+dialog{border:1px solid var(--border);border-radius:18px;padding:0;max-width:640px;width:calc(100vw - 32px);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{padding:24px}.dlg h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.dlg .sub{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.dlg .prev{border:1px solid var(--border);border-radius:12px;margin-bottom:16px}
+.dlg label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin:14px 0 6px}
+.dlg pre{background:#0a0a0a;color:#e5e5e5;border-radius:10px;padding:13px 15px;font:12.5px/1.65 ui-monospace,monospace;white-space:pre-wrap;margin:0;max-height:170px;overflow:auto}
+.dlg .actions{margin-top:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#0a0a0a;color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:500;box-shadow:0 18px 44px rgba(0,0,0,.3);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:8px 0 20px}
+.plan{border:1px solid var(--border);border-radius:16px;padding:22px}
+.plan.hot{border-color:#0a0a0a;box-shadow:0 16px 40px rgba(0,0,0,.09)}
+.plan h3{margin:0 0 6px;font-size:16px}
+.plan .price{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.plan .per{color:var(--muted);font-size:13px}
+.plan ul{margin:14px 0 0;padding-left:18px;color:#404040;font-size:13.5px}.plan li{margin:5px 0}
+h2.sec{font-size:26px;letter-spacing:-.025em;margin:44px 0 6px}
+p.sec{color:var(--muted);margin:0 0 18px;max-width:64ch}
+.saved{display:none;border:1px dashed #d4d4d4;border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:14px}
+.saved.show{display:block}
+footer{border-top:1px solid var(--border);margin-top:40px;padding:26px 0 42px;color:var(--muted);font-size:13.5px}
+footer a{font-weight:600;color:var(--fg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header>
-  <div><div class="kicker">WEB &amp; UI</div><h1>21st Dev</h1></div>
-  <span class="badge">Demo konsep orisinal</span>
-  <p class="note">Katalog besar komponen React + Tailwind, template, dan tema shadcn karya design engineer. Pratinjau langsung, pasang satu perintah.</p>
-</header>
-<main>
-  <div class="toolbar">
-    <label class="search">⌕<input id="q" type="search" placeholder="Cari komponen… (mis. harga, grafik)" aria-label="Cari komponen"></label>
-    <div class="chips" id="chips"></div>
-    <span class="count" id="count"></span>
+</style></head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo"><i>21</i>st</div>
+  <nav><a href="#galeri">Komponen</a><a href="#galeri">Template</a><a href="#galeri">Tema</a><a href="#harga">Harga</a></nav>
+  <div class="quota"><span>Copy hari ini <b id="quotaText">0/2</b></span><span class="bar"><i id="quotaBar" style="width:0%"></i></span>
+  <button class="upgrade" onclick="document.getElementById('harga').scrollIntoView({behavior:'smooth'})">Upgrade</button></div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Just copy-paste<br>real designs.</h1>
+    <p>Temukan komponen, salin prompt-nya, dan kirim UI rapi bersama agen AI-mu — atau pasang source-nya langsung dengan satu perintah CLI.</p>
+    <div class="stats"><span><b>12.000+</b> komponen, template &amp; tema</span><span><b>5.174.794</b> builders</span><span>Free: <b>2 copy/hari</b></span><span>Builder <b>$6/bln</b> tahunan</span></div>
   </div>
+
+  <div class="toolbar" id="galeri">
+    <label class="search">⌕ <input id="q" type="search" placeholder="Cari hero, pricing, dock, shader…" aria-label="Cari komponen"></label>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="saved" id="savedBox"></div>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty">Tidak ada komponen yang cocok. Coba kata kunci atau kategori lain.</p>
+  <p class="empty" id="empty">Tidak ada komponen contoh yang cocok. Coba kata lain — di katalog aslinya ada 12.000+.</p>
+
+  <h2 class="sec" id="harga">Satu plan membuka seluruh library</h2>
+  <p class="sec">Browse dan cari selalu gratis. Yang dibatasi hanya copy/install: 2 per hari di Free, tanpa batas di plan berbayar. Harga persis dari 21st.dev/pricing, 15 Des 2026.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">$0</div><div class="per">selamanya, tanpa kartu</div>
+      <ul><li>Browse seluruh library</li><li>Copy 2 komponen/hari (web, MCP, CLI)</li><li>5 review Design Bug Bot</li><li>Inspirasi UI + cari logo SVG tanpa batas</li></ul></div>
+    <div class="plan hot"><h3>Builder</h3><div class="price">$6</div><div class="per">/bulan ditagih tahunan ($72) · kuartalan $8/bln</div>
+      <ul><li>Copy kode &amp; prompt tanpa batas</li><li>Install via <code>npx @21st-dev/cli add</code> + MCP</li><li>17.500+ ikon dicari berdasarkan makna</li><li>Shader, gradient &amp; ASCII tanpa batas</li></ul></div>
+    <div class="plan"><h3>Builder + AI</h3><div class="price">$15</div><div class="per">/bulan tahunan · 500 kredit AI</div>
+      <ul><li>Semua isi Builder</li><li>21st AI untuk generate UI</li><li>Design Bug Bot di tiap PR</li><li>Top-up +100 kredit $5</li></ul></div>
+    <div class="plan"><h3>Team</h3><div class="price">$7.50</div><div class="per">/seat/bulan tahunan · 2–50 seat</div>
+      <ul><li>Semua isi Builder untuk tim</li><li>Koleksi bersama + admin</li><li>Komponen privat tim</li><li>Kredit AI opsional per seat</li></ul></div>
+  </div>
 </main>
 
-<div class="overlay" id="overlay"></div>
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
-  <h2 id="sheetTitle"></h2><div class="by" id="sheetBy"></div>
-  <pre id="sheetCode"></pre>
+<dialog id="detail" aria-labelledby="dTitle"><div class="dlg">
+  <h2 id="dTitle"></h2><div class="sub" id="dSub"></div>
+  <div class="prev" id="dPrev"></div>
+  <label>Prompt untuk agen AI (Copy prompt)</label><pre id="dPrompt"></pre>
+  <label>Atau pasang source-nya</label><pre id="dInstall"></pre>
   <div class="actions">
-    <button class="copy" id="copy" type="button">Salin perintah pasang</button>
-    <button class="close" id="close" type="button">Tutup</button>
-    <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+    <button class="btn btn-dark" id="dCopyPrompt">Copy prompt</button>
+    <button class="btn btn-light" id="dCopyInstall">Copy perintah install</button>
+    <button class="btn btn-light" id="dClose" style="flex:0 0 auto;padding-left:18px;padding-right:18px">Tutup</button>
   </div>
-  <p class="warn">Contoh perintah ilustratif. Di katalog aslinya, periksa lisensi tiap komponen sebelum memasang — ketentuan dapat berbeda per kreator — dan catat sumbernya untuk atribusi.</p>
-</section>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<footer><div class="wrap">
+  Demo orisinal untuk crawler-skill-library — bukan situs 21st.dev dan kartu di atas adalah contoh berlabel <code>@contoh-…</code>, bukan katalog live. Alur Copy prompt, batas Free 2/hari, CLI/MCP, dan harga mengikuti <a href="https://21st.dev/">21st.dev</a> &amp; <a href="https://21st.dev/pricing">halaman harganya</a> (15 Des 2026). Lisensi komponen asli per kreator — periksa halaman komponennya sebelum memakai.
+</div></footer>
 
 <script>
-(function(){
-"use strict";
-var items=[
- {name:'Hero Gradient Berdenyut',by:'@kreator-demo',cat:'Hero',likes:482,prev:'hero',kw:'judul landing cta',
-  code:'npx shadcn@latest add hero-gradient\n\n// lalu di halaman:\nimport { HeroGradient } from "@/components/ui/hero-gradient"\n\nexport default function Page() {\n  return <HeroGradient title="Judul besar" cta="Mulai" />\n}'},
- {name:'Pricing Tiga Tingkat',by:'@studio-contoh',cat:'Harga',likes:391,prev:'price',kw:'pricing paket langganan',
-  code:'npx shadcn@latest add pricing-tiers\n\n<PricingTiers tiers={[\n  { name: "Dasar", price: "Rp0" },\n  { name: "Pro", price: "Rp99rb", hot: true },\n  { name: "Tim", price: "Rp249rb" },\n]} />'},
- {name:'Navbar Pil Melayang',by:'@desainer-uji',cat:'Navigasi',likes:264,prev:'nav',kw:'menu header navbar',
-  code:'npx shadcn@latest add floating-nav\n\n<FloatingNav links={["Fitur", "Harga", "Blog"]} />'},
- {name:'Grafik Batang Hidup',by:'@data-demo',cat:'Data',likes:518,prev:'chart',kw:'chart grafik statistik dasbor',
-  code:'npx shadcn@latest add live-bars\n\n<LiveBars data={[42, 68, 55, 80, 64, 92, 76]} />'},
- {name:'Formulir Kilau Halus',by:'@kreator-demo',cat:'Formulir',likes:197,prev:'form',kw:'input login daftar form',
-  code:'npx shadcn@latest add sheen-form\n\n<SheenForm onSubmit={kirim} />'},
- {name:'Tumpukan Kartu Kipas',by:'@studio-contoh',cat:'Kartu',likes:340,prev:'cards',kw:'card testimoni tumpuk',
-  code:'npx shadcn@latest add fan-stack\n\n<FanStack items={testimoni} />'}];
-var prevHTML={
- hero:'<div class="prev p-hero"><div><b>Judul yang<br>menjual</b><span>Mulai gratis</span></div></div>',
- price:'<div class="prev p-price"><div class="tiers"><div class="tier">Dasar<b>Rp0</b></div><div class="tier hot">Pro<b>Rp99rb</b></div><div class="tier">Tim<b>Rp249rb</b></div></div></div>',
- nav:'<div class="prev"><div class="p-nav"><div class="bar"><b>◆ merek</b><span>Fitur</span><span>Harga</span><span>Blog</span></div><div class="skl" style="width:72%"></div><div class="skl" style="width:52%"></div></div></div>',
- chart:'<div class="prev"><div class="p-chart">'+[42,68,55,80,64,92,76].map(function(h,i){
-   return '<i style="height:'+h+'%;animation-delay:'+(i*.18)+'s"></i>';}).join('')+'</div></div>',
- form:'<div class="prev"><div class="p-form"><div class="fld"></div><div class="fld"></div><div class="go">Buat akun</div></div></div>',
- cards:'<div class="prev"><div class="p-cards"><div class="stack"><i></i><i></i><i></i></div></div></div>'};
-var grid=document.getElementById('grid'),empty=document.getElementById('empty'),count=document.getElementById('count');
-var cards=items.map(function(it,i){var b=document.createElement('button');b.className='card';b.type='button';
-  b.innerHTML=prevHTML[it.prev]+'<div class="meta"><h3>'+it.name+'</h3><div class="by">oleh '+it.by+'</div>'+
-   '<div class="row"><span class="cat">'+it.cat+'</span><span class="likes">♥ '+it.likes+'</span></div></div>';
-  b.addEventListener('click',function(){openSheet(i);});grid.appendChild(b);return b;});
-/* filter kategori + pencarian */
-var cats=['Semua'].concat(items.map(function(i){return i.cat;}).filter(function(c,i,a){return a.indexOf(c)===i;}));
-var chips=document.getElementById('chips'),active='Semua',q=document.getElementById('q');
-cats.forEach(function(c){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c;
-  b.setAttribute('aria-pressed',c==='Semua');
-  b.addEventListener('click',function(){active=c;
-    chips.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b);});apply();});
-  chips.appendChild(b);});
-q.addEventListener('input',apply);
-function apply(){var needle=q.value.trim().toLowerCase(),shown=0;
-  items.forEach(function(it,i){var ok=(active==='Semua'||it.cat===active)&&
-    (!needle||(it.name+' '+it.cat+' '+it.kw).toLowerCase().indexOf(needle)>-1);
-    cards[i].style.display=ok?'':'none';if(ok)shown++;});
-  empty.style.display=shown?'none':'block';
-  count.textContent=shown+' dari '+items.length+' komponen';}
-apply();
-/* panel kode */
-var overlay=document.getElementById('overlay'),sheet=document.getElementById('sheet'),
-    title=document.getElementById('sheetTitle'),by=document.getElementById('sheetBy'),
-    code=document.getElementById('sheetCode'),status=document.getElementById('copyStatus'),current=null;
-function openSheet(i){current=items[i];title.textContent=current.name;
-  by.textContent='oleh '+current.by+' · kategori '+current.cat+' · ♥ '+current.likes;
-  code.textContent=current.code;status.textContent='';
-  sheet.hidden=false;requestAnimationFrame(function(){overlay.classList.add('open');sheet.classList.add('open');});
-  document.getElementById('copy').focus();}
-function closeSheet(){overlay.classList.remove('open');sheet.classList.remove('open');
-  setTimeout(function(){sheet.hidden=true;},420);}
-overlay.addEventListener('click',closeSheet);
-document.getElementById('close').addEventListener('click',closeSheet);
-addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet();});
-document.getElementById('copy').addEventListener('click',function(){
-  var text=current?current.code:'';
-  function done(ok){status.textContent=ok?'✓ tersalin ke clipboard':'salin manual dari kotak kode di atas';}
-  if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
-  else{try{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
-    ta.select();done(document.execCommand('copy'));ta.remove();}catch(e){done(false);}}});
-})();
-</script></body></html>
+const $=s=>document.querySelector(s);
+const ITEMS=[
+ {id:'shimmer-button',name:'Shimmer Button',by:'@contoh-ravi',cat:'Buttons',installs:'25,4 rb',
+  prev:'<button class="p-shimmer">Mulai sekarang →</button>',
+  prompt:'Buat komponen ShimmerButton React+Tailwind: tombol pill bg-neutral-950, px-7 py-3, text-sm font-medium text-white, hover:scale-105 dengan transisi transform, plus lapisan shimmer-ring yang menyapu permukaan tiap ~2,6 detik. Gunakan helper cn dari @/lib/utils, simpan di components/ui/shimmer-button.tsx, hormati prefers-reduced-motion.'},
+ {id:'number-ticker',name:'Number Ticker',by:'@contoh-magic',cat:'Text Effects',installs:'12,4 rb',
+  prev:'<div class="p-ticker"><small>Install minggu ini</small><span data-ticker>0</span></div>',
+  prompt:'Buat NumberTicker React: angka menghitung naik dengan spring (damping 60, stiffness 100) saat masuk viewport sekali saja, format Intl.NumberFormat id-ID, tabular-nums agar tidak bergeser. Props: value, delay, decimalPlaces.'},
+ {id:'hero-split',name:'Hero Split Editorial',by:'@contoh-studio',cat:'Heroes',installs:'9,1 rb',
+  prev:'<div class="p-hero"><b>Produk yang terasa<br>dibuat manusia.</b><span>Lihat demo</span></div>',
+  prompt:'Buat seksi hero React+Tailwind: headline dua baris tracking-tight, subcopy muted maksimal 56ch, satu CTA pill hitam dan satu tautan sekunder. Tanpa gradien ungu, tanpa dot-grid; ruang kosong yang disengaja, responsif mobile-first.'},
+ {id:'pricing-tiers',name:'Pricing Tiga Tingkat',by:'@contoh-saas',cat:'Pricing',installs:'18,7 rb',
+  prev:'<div class="p-price"><div style="font-size:12px;font-weight:700;letter-spacing:.1em">BUILDER</div><div class="amt">$6<span style="font-size:13px;color:#737373">/bln</span></div><ul><li>Copy tanpa batas</li><li>Install CLI + MCP</li><li>17.500+ ikon</li></ul></div>',
+  prompt:'Buat pricing section tiga tingkat React+Tailwind: kartu tengah ditonjolkan border hitam + shadow, harga besar tabular-nums, daftar fitur bercentang, toggle tahunan/kuartalan yang mengubah harga dengan animasi angka. Token warna dari CSS variables shadcn.'},
+ {id:'dock-magnify',name:'Dock Magnify',by:'@contoh-mac',cat:'Docks',installs:'7,9 rb',
+  prev:'<div class="p-dock"><i style="background:#38bdf8">◉</i><i style="background:#2563eb">◎</i><i style="background:#f59e0b">✉</i><i style="background:#ef4444">♪</i><i style="background:#171717">›_</i></div>',
+  prompt:'Buat Dock ala macOS React+Motion: ikon 48px membesar mengikuti jarak kursor dengan spring, tetangga ikut terangkat, tooltip nama di atas ikon, latar frosted backdrop-blur. Dukung fokus keyboard setara hover.'},
+ {id:'shader-aurora',name:'Shader Aurora',by:'@contoh-gl',cat:'Shaders',installs:'11,2 rb',
+  prev:'<div class="p-shader"></div>',
+  prompt:'Buat latar shader aurora WebGL ringan untuk hero: gradien conic berputar lambat hue-rotate 9 detik, pause saat tab tidak aktif dan saat prefers-reduced-motion, fallback gradien statis. Tanpa library berat; canvas satu file.'},
+ {id:'testimonial-card',name:'Kartu Testimoni',by:'@contoh-bukti',cat:'Testimonials',installs:'6,3 rb',
+  prev:'<div class="p-testi"><p>“Copy prompt-nya ditempel ke agen, hasilnya 90% jadi. Sisanya tinggal token merek kami.”</p><div class="who"><span class="av">RA</span><span><b style="color:#0a0a0a">Rani A.</b><br>Design Engineer, Jakarta</span></div></div>',
+  prompt:'Buat kartu testimoni React+Tailwind: kutipan 2–3 baris, avatar inisial gradien, nama + peran + kota, border halus dan shadow lembut. Sediakan varian grid masonry untuk 6 testimoni.'},
+ {id:'sign-in-form',name:'Form Masuk',by:'@contoh-auth',cat:'Forms',installs:'14,5 rb',
+  prev:'<div class="p-form"><label>Email</label><input value="rani@studio.id" readonly><label>Kata sandi</label><input type="password" value="rahasia123" readonly><button>Masuk</button></div>',
+  prompt:'Buat form sign-in React dengan komponen shadcn (Card, Label, Input, Button): validasi email, keadaan loading pada tombol, pesan error inline, tautan lupa kata sandi. Aksesibel: label terhubung, aria-invalid, fokus ring terlihat.'},
+ {id:'navbar-pill',name:'Navbar Pill',by:'@contoh-nav',cat:'Navigation',installs:'8,8 rb',
+  prev:'<div class="p-nav"><b>acme</b><span>Produk</span><span>Harga</span><span>Blog</span><em>Mulai</em></div>',
+  prompt:'Buat navbar pill melayang React+Tailwind: sticky, backdrop-blur, logo kiri, tautan tengah, CTA pill hitam kanan; menyusut jadi menu hamburger di bawah 768px dengan panel geser.'},
+ {id:'code-window',name:'Jendela Kode',by:'@contoh-dev',cat:'Cards',installs:'5,6 rb',
+  prev:'<div class="p-code"><span class="k">import</span> { cn } <span class="k">from</span> <span class="s">"@/lib/utils"</span>\n<span class="k">export function</span> ShimmerButton() {\n  <span class="k">return</span> &lt;button className={cn(\n    <span class="s">"rounded-full bg-neutral-950"</span>)}/&gt;\n}</div>',
+  prompt:'Buat komponen jendela kode React: header titik jendela + nama file, syntax highlight ringan tanpa library, tombol salin dengan umpan balik "Tersalin", scroll horizontal aman di mobile.'}
+];
+const cats=['Semua',...new Set(ITEMS.map(i=>i.cat))];
+let activeCat='Semua',query='',saved=new Set(),copies=0,current=null;
+$('#chips').innerHTML=cats.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c==='Semua'}">${c}</button>`).join('');
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{activeCat=ch.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));render()});
+$('#q').oninput=e=>{query=e.target.value.toLowerCase();render()};
+function installCmd(i){return `npx shadcn@latest add "https://21st.dev/r/${i.by.slice(1)}/${i.id}"`}
+function render(){
+ const list=ITEMS.filter(i=>(activeCat==='Semua'||i.cat===activeCat)&&(i.name+' '+i.cat+' '+i.by).toLowerCase().includes(query));
+ $('#empty').style.display=list.length?'none':'block';
+ $('#grid').innerHTML=list.map(i=>`<article class="card">
+   <button class="prev" data-open="${i.id}" aria-label="Buka detail ${i.name}" style="border:0;border-bottom:1px solid var(--border);cursor:pointer">${i.prev}</button>
+   <div class="meta"><div class="top"><div><h3>${i.name}</h3><div class="by">oleh ${i.by}</div></div>
+   <button class="bm" data-bm="${i.id}" aria-pressed="${saved.has(i.id)}" aria-label="Simpan ${i.name} ke list">${saved.has(i.id)?'★':'☆'}</button></div>
+   <div class="row"><span class="cat">${i.cat}</span><span class="installs">↓ ${i.installs} install</span></div>
+   <div class="actions"><button class="btn btn-dark" data-prompt="${i.id}">Copy prompt</button>
+   <button class="btn btn-light" data-install="${i.id}">Install CLI</button></div></div></article>`).join('');
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
+ document.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>toggleSave(b.dataset.bm));
+ document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>copyPrompt(ITEMS.find(i=>i.id===b.dataset.prompt)));
+ document.querySelectorAll('[data-install]').forEach(b=>b.onclick=()=>copyInstall(ITEMS.find(i=>i.id===b.dataset.install)));
+ runTickers();renderSaved();
+}
+function runTickers(){document.querySelectorAll('[data-ticker]').forEach(el=>{let v=0;const t=25431;const step=()=>{v+=Math.ceil((t-v)/14);el.textContent=v.toLocaleString('id-ID');if(v<t)requestAnimationFrame(step)};step()})}
+function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);render();
+ toast(saved.has(id)?'Disimpan ke list "Landing v2"':'Dihapus dari list')}
+function renderSaved(){const box=$('#savedBox');
+ if(!saved.size){box.className='saved';return}
+ box.className='saved show';
+ box.innerHTML=`<b>List “Landing v2”</b> · ${saved.size} komponen: `+[...saved].map(id=>ITEMS.find(i=>i.id===id).name).join(', ')}
+function quotaGate(){
+ if(copies>=2){toast('Batas Free tercapai: 2 copy/hari. Builder ($6/bln tahunan) menghapus batas ini.');return false}
+ copies++;$('#quotaText').textContent=copies+'/2';$('#quotaBar').style.width=(copies/2*100)+'%';return true}
+async function copyText(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch{toast('Clipboard ditolak browser — salin manual dari detail komponen.')}}
+function copyPrompt(i){if(!quotaGate())return;copyText(i.prompt,`Prompt "${i.name}" tersalin — tempel ke Claude Code / Cursor / Lovable.`)}
+function copyInstall(i){if(!quotaGate())return;copyText(installCmd(i),`Perintah install "${i.name}" tersalin — baca dulu sebelum menjalankan.`)}
+function openDetail(id){current=ITEMS.find(i=>i.id===id);
+ $('#dTitle').textContent=current.name;
+ $('#dSub').textContent=`oleh ${current.by} · ${current.cat} · ↓ ${current.installs} install · React + Tailwind, format registry shadcn`;
+ $('#dPrev').innerHTML=current.prev;$('#dPrompt').textContent=current.prompt;$('#dInstall').textContent=installCmd(current);
+ $('#detail').showModal();runTickers()}
+$('#dClose').onclick=()=>$('#detail').close();
+$('#detail').addEventListener('click',e=>{if(e.target.id==='detail')e.target.close()});
+$('#dCopyPrompt').onclick=()=>copyPrompt(current);
+$('#dCopyInstall').onclick=()=>copyInstall(current);
+let toastTimer;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400)}
+render();
+</script>
+</body></html>

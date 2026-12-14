@@ -1,70 +1,60 @@
 ---
 name: gsap
-description: Timeline animasi web/HTML dengan GSAP. Pustaka animasi JavaScript framework-agnostic untuk CSS, SVG, canvas, React, Vue, WebGL, dan objek JS apa pun [VERIFIED].
+description: Timeline animasi web/HTML dengan GSAP 3.15.1 asli (core + ScrollTrigger + MotionPathPlugin + Flip via CDN), ease dan position parameter persis [VERIFIED].
 ---
 
-# GSAP (GreenSock Animation Platform)
+# GSAP (GreenSock Animation Platform) — bahan asli
 
-## Kapan dipakai
+Sumber: https://github.com/greensock/GSAP, versi repo 3.15.1. Lisensi Standard
+"no charge" (bukan MIT), 100% gratis termasuk semua plugin + komersial sejak
+dukungan Webflow [VERIFIED README].
 
-- Video HTML produk: timeline GSAP menggerakkan headline, kartu, dan CTA berurutan lalu direkam frame-by-frame.
-- Tag terkait: javascript, timeline, scrolltrigger, svg, web-animation.
-- Bila kebutuhan di luar cakupan di bawah, berhenti dan pilih tool/skill lain yang lebih tepat.
+## Pasang
 
-## Input
-
-- Halaman/komponen web atau adegan HTML untuk video
-- Aset SVG/DOM/canvas
-- Spesifikasi timing dan urutan
-- Contoh konkret: `npm install gsap` lalu `gsap.registerPlugin(ScrollTrigger)`.
-
-## Workflow
-
-1. Pasang: npm install gsap (atau CDN jsDelivr gsap@3.15/dist/gsap.min.js).
-2. Import core dan plugin yang dipakai saja, lalu gsap.registerPlugin(...).
-3. Bangun timeline gsap.timeline() dengan label posisi agar urutan mudah diubah.
-4. Animasi properti transform/opacity; gunakan ScrollTrigger untuk animasi berbasis scroll.
-5. Gunakan gsap.matchMedia() untuk varian responsif dan reduced-motion.
-6. QA di browser: cek jank, urutan timeline, dan state akhir tiap tween.
-
-Artefak kunci yang harus ada sebelum lanjut: Timeline berlabel yang bisa di-scrub.
-Catat keputusan (timing, stack, aset, lisensi) di file proyek agar iterasi berikutnya tidak menebak ulang.
-
-## Contoh kode
-
-```js
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
-const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-tl.from(".headline", { y: 40, opacity: 0, duration: 0.6 })
-  .from(".card", { y: 24, opacity: 0, stagger: 0.08 }, "-=0.3");
+```html
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);</script>
 ```
 
-- CDN alternatif: `https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js`.
+NPM: `npm install gsap`, `import gsap from "gsap"`, plugin `gsap/ScrollTrigger`
+dsb., wajib `registerPlugin`. Plugin dist 3.15.1 [VERIFIED]: ScrollTrigger,
+ScrollSmoother, ScrollTo, Flip, Draggable, MotionPath(+Helper), SplitText,
+MorphSVG, DrawSVG, ScrambleText, Text, Observer, Physics2D/Props, Inertia,
+CustomEase/Bounce/Wiggle, EasePack, Pixi, Easel, CSSRule, GSDevTools.
 
-## Output
+## Inti yang harus persis
 
-- Animasi web/timeline HTML
-- Kode GSAP siap produksi
+- Default tween: `duration: 0.5` detik, `ease: "power1.out"` [VERIFIED].
+  Ubah global dengan `gsap.defaults({duration:0.6, ease:"power2.out"})`.
+- Ease: `power1`–`power4` (quad→quint), `back.out(1.7)` overshoot,
+  `elastic.out(1,0.3)`, `bounce.out`, `circ`, `expo`, `sine`, `none`;
+  sufiks `.in`/`.out`/`.inOut`.
+- Timeline berlabel + position parameter:
 
-## QA / verifikasi
+```js
+const tl = gsap.timeline({defaults:{ease:"power3.out"}});
+tl.addLabel("masuk")
+  .from(".headline .huruf", {y:44, opacity:0, duration:0.7, stagger:0.035})
+  .from(".kartu", {y:28, opacity:0, duration:0.6, stagger:0.09}, "-=0.35")
+  .from(".cta", {scale:0.9, opacity:0, duration:0.45, ease:"back.out(1.7)"}, "<0.15");
+tl.progress(0.5); tl.timeScale(0.5); tl.reverse(); // scrub persis
+```
 
-- Bandingkan hasil dengan sumber/brief asli, bukan dengan ingatan atau still tunggal.
-- Periksa gerak dan timing pada kecepatan penuh; catat frame/detik yang menyimpang.
-- Pastikan file output benar-benar ada di path proyek dan bisa dibuka/dijalankan ulang.
-- Tandai klaim yang belum terbukti sebagai [LIKELY] atau [GUESS], bukan [VERIFIED].
+- Stagger: detik (`0.08`) atau `{each:0.08, from:"center", grid:[3,4]}`.
+- ScrollTrigger: `{trigger, start:"top 80%", end:"bottom 40%", scrub:1,
+  toggleActions:"play none none reverse", pin:true}` [LIKELY API standar].
+- MotionPath: `{motionPath:{path:"#rute", align:"#rute", alignOrigin:[0.5,0.5],
+  autoRotate:true}}` [LIKELY API standar].
+- Flip: `const state = Flip.getState(".item"); /* ubah DOM */ Flip.from(state,
+  {duration:0.6, ease:"power3.inOut", stagger:0.04})`.
+- `gsap.matchMedia()` untuk breakpoint + `(prefers-reduced-motion: reduce)`.
+- Animasi transform/opacity (`x,y,scale,rotation,autoAlpha`), bukan layout.
 
-## Jebakan umum
+## QA / jebakan
 
-- Lisensinya bukan MIT; package.json menyebut Standard 'no charge' license, baca syaratnya untuk redistribusi
-- Plugin harus diregistrasi sebelum dipakai, kalau tidak animasi scroll/flip diam-diam tidak jalan
-- Animasi properti layout (width/top) lebih mahal daripada transform
-
-## Sumber + lisensi
-
-- Sumber tugas: https://t.co/ZkLVBC8As5
-- URL ter-resolve: https://github.com/greensock/GSAP (HTTP 200) [VERIFIED]
-- Lisensi: Standard 'no charge' license (https://gsap.com/standard-license)
-- Status verifikasi entri ini: verified.
-- Ringkasan ditulis ulang dengan kata sendiri; jangan salin teks sumber secara verbatim ke produksi.
+Plugin tanpa register = diam-diam tidak jalan. Cek state akhir tiap tween,
+scrub timeline bolak-balik, dan fallback bila CDN gagal (konten tetap terbaca).
+Jangan salin berkas dist ke repo publik tanpa membaca lisensi; muat dari CDN.
+Dossier: `research/gsap.md`.

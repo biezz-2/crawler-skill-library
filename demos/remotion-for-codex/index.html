@@ -1,76 +1,216 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Remotion for Codex — Demo Konsep</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:22px 20px 40px}header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-bottom:2px solid #1a1712;padding-bottom:12px}
-.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:0}
-.badge{margin-left:auto;border:1.5px solid #1a1712;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;background:#fff8}
-.sub{color:#5a5245;max-width:74ch;line-height:1.55}.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:16px}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.skill{text-align:left;background:#fffdf6;border:1.5px solid #1a1712;border-radius:10px;padding:10px 11px;cursor:pointer;font:inherit;transition:transform .15s,background .15s}
-.skill:hover{transform:translateY(-2px)}.skill.on{background:#1a1712;color:#f5efe3}
-.skill b{display:block;font:700 13px ui-monospace,monospace}.skill span{font-size:11.5px;opacity:.72;line-height:1.35;display:block;margin-top:3px}
-.skill .num{color:#b3402a;font:700 10px ui-monospace,monospace;letter-spacing:.12em}
-.stage{background:#171310;color:#f5efe3;border-radius:16px;aspect-ratio:16/10;position:relative;overflow:hidden;padding:26px 30px;box-shadow:0 18px 40px #1a171233}
-.stage .kick{font:700 11px ui-monospace,monospace;letter-spacing:.2em;color:#e0684a}
-.stage h2{font-family:Georgia,serif;font-size:clamp(24px,3.6vw,40px);margin:8px 0 6px}
-.stage p{opacity:.78;line-height:1.55;max-width:52ch;margin:0;font-size:14.5px}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
-.step{background:#f5efe314;border:1.5px solid #f5efe355;border-radius:999px;padding:7px 13px;font:600 12.5px ui-monospace,monospace;opacity:0;transform:translateY(10px);transition:all .45s cubic-bezier(.2,.8,.2,1)}
-.step.show{opacity:1;transform:none}.arr{color:#e0684a;font-weight:700;opacity:0;transition:opacity .4s}.arr.show{opacity:1}
-.preview{position:absolute;left:30px;right:30px;bottom:24px;height:64px}
-.capline{display:flex;gap:6px;flex-wrap:wrap}.capline span{background:#000a;padding:4px 9px;border-radius:6px;font-weight:700;font-size:15px;transition:all .3s}
-.capline span.hot{background:#b3402a;transform:scale(1.08)}
-.prog{height:10px;background:#f5efe322;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#e0684a;border-radius:99px;transition:width .2s}
-.mapbox{display:flex;gap:6px}.mapbox i{flex:1;border-radius:8px;background:linear-gradient(160deg,#3d5a45,#22392b);position:relative;overflow:hidden}
-.mapbox i:after{content:"";position:absolute;width:12px;height:12px;background:#e0684a;border-radius:50%;left:60%;top:35%;box-shadow:0 0 0 6px #e0684a44}
-.phone{width:44px;height:64px;border:2.5px solid #f5efe3;border-radius:9px;margin:auto;position:relative}.phone:after{content:"9:16";position:absolute;inset:0;display:grid;place-items:center;font:700 11px ui-monospace,monospace}
-.note{font-size:13px;color:#5a5245;line-height:1.6;margin-top:14px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.badge{margin-left:0}.stage{aspect-ratio:auto;min-height:430px}}
-@media(max-width:430px){.skills{grid-template-columns:1fr 1fr}.stage{padding:20px}.preview{left:20px;right:20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div class="wrap">
-<header><span class="lab">VIDEO</span><h1>Remotion for Codex</h1><span class="badge">Demo konsep orisinal</span></header>
-<p class="sub">Paket plugin berisi <b>12 skill</b> yang memandu agen coding dari membuat komposisi sampai render. Ini <b>peta konsep</b> buatan kami — klik tiap skill untuk melihat alur kerjanya dan pratinjau panggungnya. Bukan antarmuka aslinya.</p>
-<div class="grid"><div class="skills" id="skills"></div>
-<div><div class="stage"><div class="kick" id="kick">SKILL 01 / 12</div><h2 id="title"></h2><p id="desc"></p>
-<div class="flow" id="flow"></div><div class="preview" id="preview"></div></div>
-<p class="note" id="note"></p></div></div></div>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remotion for Codex — Studio, Caption, Render</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1116;color:#e8edf4;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#5db2f5}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #0b84f3;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px;border-bottom:1px solid #232b36;background:#12171f}
+.mark{width:30px;height:30px;border-radius:8px;background:#0b84f3;display:grid;place-items:center;font-weight:900;color:#fff}
+.top h1{font-size:19px;margin:0}.top .sub{color:#93a1b3;font-size:12.5px}
+.pill{margin-left:auto;border:1px solid #2b3646;border-radius:999px;padding:4px 12px;font:12px ui-monospace,monospace;color:#b9c6d6}
+.wrap{max-width:1280px;margin:auto;padding:18px 20px 34px}
+.intro{color:#aebacb;max-width:88ch;margin:0 0 16px}.intro b{color:#fff}
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:16px;align-items:start}
+.panel{background:#141a23;border:1px solid #232d3b;border-radius:14px;padding:14px}
+.panel h2{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:#7f8fa5;margin:0 0 10px}
+.skill{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;color:#c7d2e0;padding:7px 9px;font:12.5px ui-monospace,monospace}
+.skill small{display:block;font:11.5px system-ui;color:#7f8fa5;margin-top:1px}
+.skill:hover{background:#1a222f}.skill.on{background:#0b84f322;border-color:#0b84f3;color:#fff}
+.comp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.comp button{background:#1a222f;border:1px solid #2b3646;color:#c7d2e0;border-radius:999px;padding:6px 13px;font:12px ui-monospace,monospace}
+.comp button.on{background:#0b84f3;border-color:#0b84f3;color:#fff;font-weight:700}
+.stage{position:relative;aspect-ratio:16/9;background:#f7f9fc;color:#10151d;border-radius:12px;overflow:hidden}
+.safe{position:absolute;inset:7.4% 6.25%;border:1.5px dashed #0b84f355;border-radius:6px;pointer-events:none}
+.safe span{position:absolute;top:4px;right:8px;font:10px ui-monospace,monospace;color:#0b84f3}
+.scene{position:absolute;inset:0;padding:6% 9% 15%;display:flex;flex-direction:column}
+.scene h3{margin:0;font-size:clamp(20px,3.4vw,40px);letter-spacing:-.02em;line-height:1.08}
+.scene p{margin:6px 0 0;color:#5a6878;font-size:clamp(12px,1.5vw,17px)}
+.bars{flex:1;display:flex;align-items:flex-end;gap:4.5%;padding-top:4%}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:#0b84f3}
+.bar:nth-child(2) i{background:#39b5e5}.bar:nth-child(3) i{background:#0b84f3}.bar:nth-child(4) i{background:#7cc4f7}.bar:nth-child(5) i{background:#064e8f}
+.bar b{font:700 clamp(11px,1.6vw,18px) ui-monospace,monospace}.bar span{font-size:clamp(10px,1.3vw,14px);color:#5a6878}
+.caption{position:absolute;left:0;right:0;bottom:5.5%;text-align:center;font-weight:800;font-size:clamp(16px,2.9vw,34px);letter-spacing:.01em;text-shadow:0 2px 0 #fff,0 -1px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff;white-space:pre-wrap;padding:0 8%}
+.caption .act{color:#39e508;-webkit-text-stroke:1px #14532d}
+.cta{flex:1;display:grid;place-items:center;text-align:center}
+.cta .btn{background:#e62117;color:#fff;border:0;border-radius:999px;padding:16px 42px;font-size:clamp(18px,3vw,32px);font-weight:800;box-shadow:0 14px 34px #e6211740}
+.cta .bell{font-size:clamp(26px,4vw,46px);display:inline-block}
+.transport{display:flex;gap:10px;align-items:center;margin-top:12px}
+.transport button{background:#0b84f3;color:#fff;border:0;border-radius:9px;padding:8px 18px;font-weight:700}
+.transport input[type=range]{flex:1;accent-color:#0b84f3}
+.frame{font:12.5px ui-monospace,monospace;color:#b9c6d6;white-space:nowrap}
+.tracks{margin-top:10px;display:grid;gap:5px;font:11px ui-monospace,monospace;color:#7f8fa5}
+.track{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:center}
+.lane{position:relative;height:16px;background:#0e141d;border-radius:5px}
+.clip{position:absolute;top:2px;bottom:2px;border-radius:4px;background:#0b84f3aa}
+.clip.cap{background:#39e50888}.clip.aud{background:#f5a62388}
+.playhead{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
+label.lab{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.12em;color:#7f8fa5;margin:12px 0 5px}
+input[type=text]{width:100%;background:#0e141d;border:1px solid #2b3646;border-radius:9px;color:#fff;padding:9px 11px}
+pre{background:#0a0e14;border:1px solid #1e2836;border-radius:10px;padding:12px;font:11.5px/1.65 ui-monospace,monospace;color:#a9d3f7;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+.log{min-height:118px;color:#9fd6a4}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.actions button{flex:1;border-radius:9px;padding:10px;font-weight:700;border:1px solid #2b3646;background:#1a222f;color:#e8edf4}
+.actions button.primary{background:#0b84f3;border-color:#0b84f3;color:#fff}
+.actions button:disabled{opacity:.55;cursor:wait}
+.meter{height:8px;background:#0e141d;border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:#39e508;transition:width .12s linear}
+.note{color:#93a1b3;font-size:12.5px;margin-top:10px}
+footer{margin-top:20px;border-top:1px solid #232b36;padding-top:14px;color:#93a1b3;font-size:12.5px;max-width:100ch}
+@media(max-width:1020px){.grid{grid-template-columns:1fr 1fr}.panel.router{grid-column:1/-1}.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="mark" aria-hidden="true">R</div>
+<div><h1>Remotion for Codex</h1><div class="sub">Plugin Codex v1.0.7 · 12 skill v4.0.506 · “Make videos agentically”</div></div>
+<span class="pill">brand #0B84F3 · MIT (plugin)</span></header>
+<main class="wrap">
+<p class="intro">Alur persis skill-nya: <b>router best-practices</b> memilih skill tahap → markup React digerakkan
+<code>useCurrentFrame()</code> + <code>interpolate()</code> → caption gaya TikTok (page 1200&nbsp;ms, highlight
+<code>#39E508</code>) → pratinjau Studio → render hanya bila diminta. Panggung di bawah frame-driven sungguhan:
+geser scrubber, tiap nilai dihitung dari nomor frame dengan <code>Easing.bezier(0.16, 1, 0.3, 1)</code>.</p>
+<div class="grid">
+<section class="panel router" aria-label="Router 12 skill"><h2>REMOTION-BEST-PRACTICES · ROUTER</h2><div class="skills" id="skills"></div>
+<p class="note">Klik skill: panel kanan menampilkan peran + perintah/kode persis dari SKILL.md-nya.</p></section>
+
+<section class="panel" aria-label="Studio">
+<h2>STUDIO · localhost:3000/<span id="compId">AnimatedChart</span></h2>
+<div class="comp" id="comps">
+<button data-c="chart" class="on">AnimatedChart</button>
+<button data-c="caption">CaptionedVideo</button>
+<button data-c="cta">SubscribeCTA</button></div>
+<div class="stage" id="stage">
+<div class="scene" id="sceneChart">
+<h3 id="title">Penjualan kopi naik 5 bulan beruntun</h3>
+<p>Komposisi 1280×720 · 30 fps · 180 frame — contoh defaultPrompt plugin: “Create an animated chart with 5 bars”.</p>
+<div class="bars" id="bars"></div></div>
+<div class="scene" id="sceneCta" hidden><div class="cta"><div>
+<div class="bell" id="bell">🔔</div>
+<h3 style="margin:8px 0 18px">Jangan lewatkan episode berikutnya</h3>
+<button class="btn" id="ctaBtn" type="button">Subscribe</button>
+<p id="ctaSub" style="color:#5a6878">Tombol CTA dari defaultPrompt kedua plugin.</p>
+</div></div></div>
+<div class="caption" id="caption" aria-live="off"></div>
+<div class="safe"><span>safe area 80/100px @1080</span></div>
+</div>
+<div class="transport">
+<button id="play" type="button">▶ Putar</button>
+<input type="range" id="scrub" min="0" max="179" value="84" aria-label="Scrub frame">
+<span class="frame" id="frameLabel">frame 84 / 180 · 2.80s</span></div>
+<div class="tracks" aria-hidden="true">
+<div class="track"><span>Scene</span><div class="lane"><div class="clip" style="left:0;width:100%"></div><div class="playhead"></div></div></div>
+<div class="track"><span>Captions</span><div class="lane"><div class="clip cap" style="left:8.3%;width:83.4%"></div><div class="playhead"></div></div></div>
+<div class="track"><span>Audio</span><div class="lane"><div class="clip aud" style="left:0;width:100%"></div><div class="playhead"></div></div></div>
+</div>
+<label class="lab" for="titleInput">INTERACTIVITY · EDIT JUDUL (TULIS-BALIK KE KODE)</label>
+<input type="text" id="titleInput" value="Penjualan kopi naik 5 bulan beruntun" maxlength="60">
+<p class="note">Di Studio asli, elemen <code>Interactive.*</code> ber-<code>name</code> bisa diklik, digeser, dan
+keyframe-nya diedit lalu ditulis balik ke markup. Di sini judul terikat dua arah ke panel kode.</p>
+</section>
+
+<aside class="panel" aria-label="Skill dan render">
+<h2 id="skillName">REMOTION-CAPTIONS</h2>
+<p class="note" id="skillDesc" style="margin-top:0"></p>
+<pre id="code"></pre>
+<div class="actions">
+<button id="studioBtn" type="button">Buka Studio</button>
+<button id="renderBtn" class="primary" type="button">Render MP4</button></div>
+<div class="meter" aria-hidden="true"><i id="meter"></i></div>
+<label class="lab">LOG CLI</label>
+<pre class="log" id="log">$ npx remotion studio --no-open
+Studio siap di http://localhost:3000/AnimatedChart</pre>
+<p class="note">Render di halaman ini <b>simulasi per frame</b> (tanpa Node/Chromium) — perintah dan urutannya
+persis skill <code>remotion-render</code>; file MP4 tidak benar-benar dibuat.</p>
+</aside>
+</div>
+<footer>Atribusi: plugin Remotion untuk Codex oleh <a href="https://remotion.dev">Remotion</a> —
+sumber <a href="https://github.com/openai/plugins/tree/main/plugins/remotion">github.com/openai/plugins/tree/main/plugins/remotion</a>.
+Lisensi plugin MIT menurut plugin.json; lisensi Remotion itu sendiri terpisah (remotion.dev/terms).
+Deviasi: bukan Studio asli dan tidak merender MP4; kontrak frame/caption/easing direkreasi dari teks skill.
+Dossier: <code>research/remotion-for-codex.md</code>.</footer>
+</main>
 <script>
-const S=[
-['best-practices','Aturan main komposisi','Pola yang dianjurkan: timing berbasis frame, interpolasi, dan struktur proyek yang rapi.',['Baca pola','Terapkan','Periksa'],'prog'],
-['captions','Caption per kata','Transkrip diubah jadi caption sinkron kata demi kata di atas video.',['Transkrip','Timing kata','Render teks'],'cap'],
-['create','Buat komposisi baru','Scaffold proyek dan komposisi pertama dari nol dengan ukuran dan fps pilihan.',['Scaffold','Komposisi','Pratinjau'],'phone'],
-['docs','Rujuk dokumentasi','Agen mencari jawaban API yang tepat sebelum menulis kode, bukan menebak.',['Cari','Baca','Terapkan'],'prog'],
-['interactivity','Interaksi & input','Kontrol dan parameter yang bisa diubah penonton atau editor saat pratinjau.',['Kontrol','State','Umpan balik'],'prog'],
-['maps','Peta dalam video','Animasi peta: rute, penanda, dan pergerakan kamera di atas wilayah.',['Data wilayah','Rute','Animasi kamera'],'map'],
-['markup','Markup & anotasi','Label, panah, dan sorotan yang menempel pada elemen video.',['Pilih elemen','Label','Sorotan'],'cap'],
-['multimedia','Audio & media','Memasukkan audio, gambar, dan klip lain ke garis waktu komposisi.',['Impor','Sinkron','Mix'],'prog'],
-['render','Render keluaran','Komposisi diekspor menjadi berkas video, misalnya MP4 vertikal 1080×1920.',['Antre','Render frame','MP4 jadi'],'render'],
-['saas','Render sebagai layanan','Pola render massal di server untuk produk SaaS berbasis template.',['Template','Antrean job','Kirim hasil'],'render'],
-['studio','Studio pratinjau','Antarmuka pratinjau untuk menggeser frame dan mengubah props langsung.',['Buka studio','Geser frame','Ubah props'],'phone'],
-['upgrade','Naik versi','Memperbarui paket dan menyesuaikan kode dengan perubahan versi.',['Cek versi','Perbarui','Uji ulang'],'prog']];
-const $=id=>document.getElementById(id);let timer=null;
-S.forEach((s,i)=>{const b=document.createElement('button');b.className='skill';
- b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><b>${s[0]}</b><span>${s[1]}</span>`;
- b.onclick=()=>pick(i);$('skills').appendChild(b)});
-function pick(i){document.querySelectorAll('.skill').forEach((e,j)=>e.classList.toggle('on',j===i));
- const[n,t,d,flow,kind]=S[i];$('kick').textContent=`SKILL ${String(i+1).padStart(2,'0')} / 12 · ${n.toUpperCase()}`;
- $('title').textContent=t;$('desc').textContent=d;
- $('note').textContent=`Alur konsep “${n}”: ${flow.join(' → ')}. Dalam paket aslinya, skill adalah panduan tertulis untuk agen — bukan tombol di aplikasi.`;
- const f=$('flow');f.innerHTML='';flow.forEach((s,j)=>{if(j)f.insertAdjacentHTML('beforeend','<span class="arr">→</span>');
-  f.insertAdjacentHTML('beforeend',`<span class="step">${s}</span>`)});
- requestAnimationFrame(()=>[...f.children].forEach((e,j)=>setTimeout(()=>e.classList.add('show'),j*160)));
- clearInterval(timer);const p=$('preview');
- if(kind==='cap'){const w='Caption menyala mengikuti kata yang diucapkan'.split(' ');
-  p.innerHTML='<div class="capline">'+w.map(x=>`<span>${x}</span>`).join('')+'</div>';let k=0;
-  const spans=p.querySelectorAll('span');const tick=()=>{spans.forEach((s,j)=>s.classList.toggle('hot',j===k));k=(k+1)%w.length};
-  tick();timer=setInterval(tick,520)}
- else if(kind==='map'){p.innerHTML='<div class="mapbox" style="height:64px"><i></i><i></i><i></i></div>'}
- else if(kind==='phone'){p.innerHTML='<div class="phone"></div>'}
- else{p.innerHTML='<div class="prog"><i></i></div><div style="font:12px ui-monospace,monospace;opacity:.7;margin-top:8px" id="pl"></div>';
-  let v=0;const bar=p.querySelector('i'),pl=p.querySelector('#pl');
-  const tick=()=>{v=Math.min(100,v+4+Math.random()*7);bar.style.width=v+'%';
-   pl.textContent=kind==='render'?`merender frame ${Math.round(v*3)}/300 · ${Math.round(v)}%`:`memproses · ${Math.round(v)}%`;
-   if(v>=100){clearInterval(timer);pl.textContent+=' · selesai ✓'}};tick();timer=setInterval(tick,180)}}
-pick(1);
+const FPS=30,DUR=180;
+const SKILLS=[
+["remotion-best-practices","Router for all Remotion skills","Router: petakan niat ke skill tahap.\nTroubleshooting Codex:\n$ npx remotion studio --no-open\n# bila EMFILE: --webpack-poll 1000"],
+["remotion-create","Create a new Remotion video","$ npx create-video@latest --yes --blank \\\n    --no-tailwind my-video\n$ cd my-video && npm i\n# preview studio default;\n# render hanya bila user eksplisit minta"],
+["remotion-markup","Content, animation and effects","opacity: interpolate(frame, [0, 2*fps], [0, 1], {\n  extrapolateLeft: 'clamp',\n  extrapolateRight: 'clamp',\n  easing: Easing.bezier(0.16, 1, 0.3, 1),\n})\n// CSS transition TIDAK render benar"],
+["remotion-captions","Transcribing, displaying, animating","const {pages} = createTikTokStyleCaptions({\n  captions, // Caption[] JSON\n  combineTokensWithinMilliseconds: 1200,\n});\n// highlight kata aktif: #39E508"],
+["remotion-interactivity","Structure markup for interactivity","<Interactive.Div name=\"Hero title\"\n  style={{fontSize: 80}}>\n  {TITLE}\n</Interactive.Div>\n// style inline polos: tanpa spread/math"],
+["remotion-maps","Map animation knowledge","Pilih tepat satu teknik:\nstatic-map · Mapbox (key) · MapLibre\n(gratis) · MapTiler · CesiumJS"],
+["remotion-multimedia","Interacting with Mediabunny","Mediabunny di browser:\ndurasi audio, dimensi & durasi video\ntanpa server."],
+["remotion-studio","Preview a Remotion video","$ npx remotion studio --no-open\n# flag: --log --port --force-new\n# komposisi: /[composition-id]"],
+["remotion-render","Export a Remotion video","$ npx remotion render\n$ npx remotion still\n# + video transparan bila perlu"],
+["remotion-saas","Build an app with Remotion","<Player> untuk embed preview.\nRender: Lambda / Vercel / Cloudflare /\nExpress / client-side."],
+["remotion-docs","Search Remotion documentation","Cari via Algolia, ambil docs sebagai\nMarkdown: remotion.dev/docs/<hal>.md\nImplementasi dari docs, bukan hafalan."],
+["remotion-upgrade","Upgrade Remotion + packages","$ npx remotion upgrade\n# samakan semua remotion/@remotion/*\n# + Mediabunny yang kompatibel"]];
+const DATA=[["Jan",42],["Feb",58],["Mar",51],["Apr",74],["Mei",96]];
+// Caption[] persis tipe @remotion/captions {text,startMs,endMs,...}
+const WORDS="Penjualan kopi naik lima bulan beruntun dan Mei jadi yang tertinggi".split(" ");
+const CAPTIONS=WORDS.map((w,i)=>({text:(i?" ":"")+w,startMs:500+i*340,endMs:500+(i+1)*340,timestampMs:500+i*340,confidence:.98}));
+const SWITCH=1200;
+function pages(){const out=[];let cur=[],start=null;
+ for(const c of CAPTIONS){if(start===null||c.startMs-start>=SWITCH){if(cur.length)out.push({startMs:start,tokens:cur});cur=[];start=c.startMs}cur.push(c)}
+ if(cur.length)out.push({startMs:start,tokens:cur});return out}
+const PAGES=pages();
+// cubic-bezier(0.16,1,0.3,1) solver
+function bez(x){let t=x;for(let i=0;i<6;i++){const u=1-t,px=3*u*u*t*.16+3*u*t*t*.3+t*t*t,dx=3*u*u*.16+6*u*t*(.3-.16)+3*t*t*(1-.3);t-=(px-x)/dx}
+ const u=1-t;return 3*u*u*t+3*u*t*t+t*t*t}
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const interp=(f,a,b,x,y)=>x+(y-x)*bez(clamp01((f-a)/(b-a)));
+const $=id=>document.getElementById(id);
+const barsEl=$("bars");
+DATA.forEach(([m,v])=>{const d=document.createElement("div");d.className="bar";
+ d.innerHTML=`<b></b><i></i><span>${m}</span>`;barsEl.appendChild(d)});
+let frame=84,playing=false,comp="chart",raf=null,last=0;
+function draw(){
+ $("frameLabel").textContent=`frame ${frame} / ${DUR} · ${(frame/FPS).toFixed(2)}s`;
+ $("scrub").value=frame;
+ document.querySelectorAll(".playhead").forEach(p=>p.style.left=(frame/(DUR-1)*100)+"%");
+ const titleO=interp(frame,0,30,0,1);
+ $("title").style.opacity=titleO;
+ $("title").style.translate=`0 ${(1-titleO)*26}px`;
+ [...barsEl.children].forEach((el,i)=>{
+   const p=interp(frame,18+i*12,58+i*12,0,1);
+   el.querySelector("i").style.height=(DATA[i][1]*p)+"%";
+   el.querySelector("b").textContent=Math.round(DATA[i][1]*p);
+   el.querySelector("b").style.opacity=p;});
+ // CTA: spring-ish scale + bell swing dari frame
+ const s=interp(frame,20,55,.6,1),over=1+Math.sin(clamp01((frame-20)/35)*Math.PI)*.06;
+ $("ctaBtn").style.scale=(s*over).toFixed(3);
+ $("bell").style.rotate=(Math.sin(frame/5)*interp(frame,40,70,0,18))+"deg";
+ $("ctaSub").style.opacity=interp(frame,70,100,0,1);
+ // caption page aktif
+ const ms=frame/FPS*1000;let html="";
+ if(comp!=="cta"){const pg=[...PAGES].reverse().find(p=>ms>=p.startMs&&ms<p.startMs+SWITCH+340);
+  if(pg)html=pg.tokens.map(t=>ms>=t.startMs&&ms<t.endMs?`<span class="act">${t.text}</span>`:t.text).join("")}
+ $("caption").innerHTML=html;
+}
+function tick(ts){if(!playing)return;if(ts-last>1000/FPS){last=ts;frame=(frame+1)%DUR;draw()}raf=requestAnimationFrame(tick)}
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"⏸ Jeda":"▶ Putar";
+ if(playing){last=0;raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)};
+$("scrub").oninput=e=>{frame=+e.target.value;draw()};
+const COMP={chart:["AnimatedChart",false],caption:["CaptionedVideo",false],cta:["SubscribeCTA",true]};
+$("comps").onclick=e=>{const b=e.target.closest("button");if(!b)return;comp=b.dataset.c;
+ document.querySelectorAll("#comps button").forEach(x=>x.classList.toggle("on",x===b));
+ $("compId").textContent=COMP[comp][0];
+ $("sceneChart").hidden=COMP[comp][1];$("sceneCta").hidden=!COMP[comp][1];draw()};
+const skillsEl=$("skills");
+SKILLS.forEach(([name,desc,code],i)=>{const b=document.createElement("button");b.className="skill";
+ b.innerHTML=`${name}<small>${desc}</small>`;
+ b.onclick=()=>{document.querySelectorAll(".skill").forEach(x=>x.classList.toggle("on",x===b));
+  $("skillName").textContent=name.toUpperCase();$("skillDesc").textContent=desc;
+  $("code").textContent=name==="remotion-interactivity"
+   ?code.replace("{TITLE}",$("titleInput").value):code};
+ skillsEl.appendChild(b);if(name==="remotion-captions")b.click()});
+$("titleInput").oninput=e=>{$("title").textContent=e.target.value||"Tanpa judul";
+ if($("skillName").textContent==="REMOTION-INTERACTIVITY")
+  $("code").textContent=SKILLS[4][2].replace("{TITLE}",e.target.value)};
+function log(t){$("log").textContent=t}
+$("studioBtn").onclick=()=>log("$ npx remotion studio --no-open\nStudio siap di http://localhost:3000/"+COMP[comp][0]);
+$("renderBtn").onclick=()=>{const btn=$("renderBtn");btn.disabled=true;let f=0;
+ const iv=setInterval(()=>{f+=6;if(f>=DUR){f=DUR;clearInterval(iv);btn.disabled=false;
+   log("$ npx remotion render "+COMP[comp][0]+" out/video.mp4\nRendered 180/180 frame (simulasi)\nout/video.mp4 · 1280×720 · 30fps · 6.0s")}
+  else log("$ npx remotion render "+COMP[comp][0]+" out/video.mp4\nRendering frame "+f+"/"+DUR+" …");
+  $("meter").style.width=(f/DUR*100)+"%"},90)};
+draw();
 </script></body></html>

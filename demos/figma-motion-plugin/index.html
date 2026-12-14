@@ -1,69 +1,189 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Desain ke Kode: Klik Layer, Lihat Animasinya — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
-.badge.part{border-color:#b45309;color:#b45309}
-.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
-main{max-width:1180px;margin:auto;padding:16px 28px 44px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
-button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
-button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-input[type=range]{accent-color:var(--acc);width:100%}
-label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
-code,pre{font-family:ui-monospace,Menlo,monospace}
-.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
-@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.frame{border:2px solid var(--acc);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:12px}
-.fbar{font:600 11px ui-monospace,monospace;color:var(--mut)}
-.layer{border-radius:10px;padding:16px;cursor:pointer;border:2px solid transparent;font-weight:700}
-.layer[data-l=judul]{font:700 30px Georgia,serif;background:#efe6d2}
-.layer[data-l=gambar]{height:110px;background:linear-gradient(130deg,#8b5cf6,#6d28d9);color:#fff;display:flex;align-items:flex-end}
-.layer[data-l=harga]{background:#fef3c7;color:#92400e;width:max-content;padding:8px 14px;border-radius:99px}
-.layer[data-l=cta]{background:var(--ink);color:#fff;text-align:center}
-.layer.on{border-color:var(--acc);box-shadow:0 0 0 3px #6d28d933}
-#list button{display:block;width:100%;text-align:left;background:#efe6d2;color:var(--ink);margin:6px 0;border:1.5px solid var(--line)}
-#list button.on{background:var(--acc);color:#fff}
-.preview{background:#171226;border-radius:14px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pv{color:#fff;font-weight:700}.pv.judul{font:700 38px Georgia,serif}.pv.gambar{width:220px;height:140px;border-radius:14px;background:linear-gradient(130deg,#a78bfa,#6d28d9);display:flex;align-items:flex-end;padding:14px}
-.pv.harga{background:#f59e0b;color:#1a1712;padding:12px 22px;border-radius:99px;font-size:22px}
-.pv.cta{background:#f5efe3;color:#1a1712;padding:16px 34px;border-radius:12px;font-size:19px}
-.code{background:#171226;color:#e9e2ff;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.65;min-height:170px}</style></head><body>
-<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Desain ke Kode: Klik Layer, Lihat Animasinya</h1><p class="sub">Plugin Figma di openai/plugins menerjemahkan animasi desain menjadi kode produksi. Klik layer di frame kiri — kode dan preview kanan berubah.</p></header>
-<main><div class="panel"><div class="grid">
-<div><div class="frame" id="frame"><div class="fbar">Frame · Hero / 390×520</div>
-<div class="layer" data-l="judul">Judul besar</div><div class="layer" data-l="gambar">Gambar produk</div>
-<div class="layer" data-l="harga">Badge harga</div><div class="layer" data-l="cta">Tombol CTA</div></div>
-<p class="note">Daftar layer (seperti panel Figma):</p><div id="list"></div></div>
-<div><div class="preview" id="prev"></div><pre class="code" id="code"></pre>
-<button id="replay">↻ Putar preview</button> <button class="ghost" id="mode">Mode: motion.dev</button></div></div>
-<p class="note">Alur aslinya: agen membaca konteks desain + motion dari Figma (keyframe, easing, durasi), lalu memasangnya ke komponen React yang sama — bukan menebak dari screenshot.</p></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const D={judul:{name:'Judul besar',label:'Halo, dunia',anim:[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],dur:650,ease:'cubic-bezier(.16,1,.3,1)',
-motion:'initial={{ opacity: 0, y: 34 }}\nanimate={{ opacity: 1, y: 0 }}\ntransition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}',
-css:'@keyframes judul-masuk {\n  from { opacity: 0; transform: translateY(34px); }\n  to   { opacity: 1; transform: none; }\n}\n.judul { animation: judul-masuk .65s cubic-bezier(.16,1,.3,1) both; }'},
-gambar:{name:'Gambar produk',label:'Gambar produk',anim:[{transform:'scale(.82) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],dur:800,ease:'cubic-bezier(.34,1.4,.64,1)',
-motion:'initial={{ scale: 0.82, rotate: -3, opacity: 0 }}\nanimate={{ scale: 1, rotate: 0, opacity: 1 }}\ntransition={{ type: "spring", stiffness: 140, damping: 16 }}',
-css:'@keyframes gambar-masuk {\n  from { transform: scale(.82) rotate(-3deg); opacity: 0; }\n  to   { transform: none; opacity: 1; }\n}\n.gambar { animation: gambar-masuk .8s cubic-bezier(.34,1.4,.64,1) both; }'},
-harga:{name:'Badge harga',label:'Rp 149 rb',anim:[{transform:'scale(0)'},{transform:'scale(1.18)',offset:.7},{transform:'scale(1)'}],dur:550,ease:'ease-out',
-motion:'initial={{ scale: 0 }}\nanimate={{ scale: [0, 1.18, 1] }}\ntransition={{ duration: 0.55, times: [0, 0.7, 1] }}',
-css:'@keyframes harga-pop {\n  0% { transform: scale(0); }\n  70% { transform: scale(1.18); }\n  100% { transform: scale(1); }\n}\n.harga { animation: harga-pop .55s ease-out both; }'},
-cta:{name:'Tombol CTA',label:'Mulai sekarang →',anim:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],dur:500,ease:'ease-out',
-motion:'initial={{ opacity: 0, y: 18 }}\nwhileInView={{ opacity: 1, y: 0 }}\nwhileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}',
-css:'.cta { animation: cta-masuk .5s ease-out .2s both;\n       transition: transform .18s ease; }\n.cta:hover { transform: scale(1.04); }\n.cta:active { transform: scale(.97); }'}};
-let cur='judul',modeCss=false;
-Object.keys(D).forEach(k=>{let b=document.createElement('button');b.textContent='▸ '+D[k].name;b.dataset.l=k;
-b.onclick=()=>sel(k);list.appendChild(b)});
-document.querySelectorAll('.layer').forEach(el=>el.onclick=()=>sel(el.dataset.l));
-function sel(k){cur=k;document.querySelectorAll('.layer').forEach(e=>e.classList.toggle('on',e.dataset.l===k));
-[...list.children].forEach(b=>b.classList.toggle('on',b.dataset.l===k));
-prev.innerHTML='<div class="pv '+k+'">'+D[k].label+'</div>';
-code.textContent=(modeCss?'/* CSS keyframes */\n':'// motion.dev (React)\n<motion.div\n  ')+
-(modeCss?D[k].css:D[k].motion.split('\n').join('\n  ')+'\n/>');play()}
-function play(){const el=prev.firstElementChild;if(el&&!RM)el.animate(D[cur].anim,{duration:D[cur].dur,easing:D[cur].ease,fill:'both'})}
-replay.onclick=play;
-mode.onclick=()=>{modeCss=!modeCss;mode.textContent='Mode: '+(modeCss?'CSS keyframes':'motion.dev');sel(cur)};
-sel('judul');</script></body></html>
+<title>figma-implement-motion — Desain ke Kode lewat get_motion_context</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1e1e1e;color:#e6e6e6;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#7cc4ff}header{max-width:1320px;margin:auto;padding:24px 26px 4px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.2em;color:#0d99ff}
+h1{font-size:clamp(24px,3.6vw,38px);margin:6px 0 8px;letter-spacing:-.02em}
+.sub{color:#b3b3b3;max-width:900px;line-height:1.6;margin:0}.sub code{color:#e6e6e6}
+main{max-width:1320px;margin:auto;padding:18px 26px 30px;display:grid;grid-template-columns:230px minmax(0,1fr) 380px;gap:0;border:1px solid #333;border-radius:14px;overflow:hidden;background:#2c2c2c}
+@media(max-width:1080px){main{grid-template-columns:1fr}}
+.pane{padding:16px;min-width:0}.pane+.pane{border-left:1px solid #333}
+@media(max-width:1080px){.pane+.pane{border-left:0;border-top:1px solid #333}}
+.pane h2{font-size:11px;letter-spacing:.14em;color:#999;margin:0 0 12px;text-transform:uppercase}
+.layer{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#ccc;
+ font:13px system-ui;padding:7px 9px;border-radius:6px;cursor:pointer}
+.layer:hover{background:#383838}.layer.on{background:#0d99ff;color:#fff}
+.layer .dot{width:8px;height:8px;border-radius:2px;flex:none}
+.layer small{margin-left:auto;font:11px ui-monospace,monospace;opacity:.75}
+.steps{margin-top:18px;border-top:1px solid #3a3a3a;padding-top:14px}
+.step{display:flex;gap:9px;font-size:12.5px;line-height:1.5;color:#8a8a8a;padding:5px 0}
+.step .n{flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;font:700 10.5px ui-monospace,monospace}
+.step.done{color:#ccc}.step.done .n{border-color:#14ae5c;color:#14ae5c}
+.step.act{color:#fff}.step.act .n{border-color:#0d99ff;color:#0d99ff}
+.step code{color:#7cc4ff}
+.canvas{background:#242424;background-image:radial-gradient(#3a3a3a 1px,transparent 1px);background-size:22px 22px;
+ border-radius:10px;padding:26px;display:grid;place-items:center;min-height:460px}
+.frame{background:#faf6ef;color:#211a12;width:min(360px,100%);border-radius:18px;padding:26px 24px;position:relative;
+ box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.frame::before{content:"Kartu Harga — Kopi Tubruk  ·  node 42-10";position:absolute;top:-24px;left:2px;
+ font:600 11px ui-monospace,monospace;color:#0d99ff}
+.node{cursor:pointer;outline:1.5px solid transparent;outline-offset:3px;border-radius:6px}
+.node:hover{outline-color:#0d99ff88}.node.on{outline-color:#0d99ff}
+.node .tag{display:none}
+h3.node{font:700 30px/1.15 Georgia,serif;margin:0 0 6px}
+p.node{color:#6b5d4a;margin:0 0 16px;line-height:1.55;font-size:14.5px}
+.foto{height:150px;border-radius:12px;background:linear-gradient(150deg,#8a5a33,#5b3a1e 55%,#3d2712);
+ display:flex;align-items:flex-end;padding:12px;color:#f3e2c8;font:600 12px ui-monospace,monospace;transform-origin:top left}
+.row{display:flex;align-items:center;gap:12px;margin-top:18px}
+.badge{background:#f5b301;color:#3a2a00;font-weight:800;padding:7px 14px;border-radius:99px;font-size:15px}
+.cta{margin-left:auto;background:#211a12;color:#faf6ef;border:0;font:700 14px system-ui;padding:12px 20px;border-radius:11px;cursor:pointer}
+.timeline{margin-top:16px;background:#1e1e1e;border:1px solid #3a3a3a;border-radius:10px;padding:13px 15px}
+.timeline .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:12px ui-monospace,monospace;color:#aaa}
+button.act{background:#0d99ff;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:700 13px system-ui;cursor:pointer}
+button.ghost{background:#383838;color:#e6e6e6;border:1px solid #4a4a4a;border-radius:8px;padding:7px 12px;font:600 12.5px system-ui;cursor:pointer}
+button.ghost.on{border-color:#0d99ff;color:#7cc4ff}
+input[type=range]{flex:1;accent-color:#0d99ff;min-width:120px}
+.tracks{margin-top:11px;display:grid;gap:5px}
+.track{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font:11px ui-monospace,monospace;color:#999}
+.track .rail{position:relative;height:14px;background:#2c2c2c;border-radius:4px}
+.track .clip{position:absolute;top:2px;height:10px;border-radius:3px}
+.kv{font:12.5px/1.9 ui-monospace,monospace;color:#bbb}.kv b{color:#fff}.kv .hl{color:#7cc4ff}
+.tabs{display:flex;gap:7px;margin:14px 0 9px}
+pre{background:#161616;border:1px solid #333;border-radius:10px;padding:14px;font-size:12px;line-height:1.65;
+ overflow:auto;color:#d7e9ff;min-height:210px;margin:0;white-space:pre-wrap;word-break:break-word}
+.note{color:#999;font-size:12.5px;line-height:1.65}
+.warn{background:#3a2b12;border:1px solid #7a5a1c;color:#f2cf8a;border-radius:9px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:14px}
+footer{max-width:1320px;margin:auto;padding:0 26px 34px;color:#888;font-size:13px;line-height:1.65}
+:focus-visible{outline:2px solid #0d99ff;outline-offset:2px}
+</style></head><body>
+<header><span class="cat">MOTION &amp; 3D · DEEP DIVE</span>
+<h1>figma-implement-motion: dua konteks, satu kunci — node id</h1>
+<p class="sub">Bukan produk mandiri bernama “Figma Motion”: ini skill di plugin Figma resmi
+(<code>openai/plugins</code>). <code>get_design_context</code> memberi struktur + marker <code>data-node-id</code>;
+<code>get_motion_context</code> adalah sumber kebenaran animasi (snippet CSS/motion.dev, keyframe, easing, timing,
+<code>timelineCohorts</code>). Di bawah, alur itu dijalankan persis pada contoh desain “Kartu Harga — Kopi Tubruk”:
+klik node di canvas/panel layer, jalankan pipeline, scrub timeline cohort 1400&nbsp;ms, baca kode hasil merge-nya.</p></header>
+<main>
+<section class="pane"><h2>Layers · 42-10</h2><div id="layers"></div>
+<div class="steps" id="steps"></div>
+<div class="warn"><strong>figma-use-motion</strong> (edit di dalam Figma) digerbangi flag <code>metronome</code>:
+error “not a supported API” berarti berhenti, bukan retry. Easing publik <code>EASE_IN_AND_OUT</code>,
+bukan alias invalid <code>EASE_IN_OUT</code>.</div></section>
+<section class="pane"><h2>Canvas — hasil merge (animasi dari snippet)</h2>
+<div class="canvas"><div class="frame" id="frame">
+<h3 class="node" data-id="42-15">Kopi tubruk, diseduh pelan.</h3>
+<p class="node" data-id="42-16">Biji robusta Lampung, sangrai medium, digiling saat dipesan.</p>
+<div class="node foto" data-id="42-17">foto-produk.jpg · 312×150</div>
+<div class="row"><span class="node badge" data-id="42-18">Rp18 rb</span>
+<button class="node cta" data-id="42-19">Pesan sekarang</button></div>
+</div></div>
+<div class="timeline">
+<div class="bar"><button class="act" id="run">▶ Jalankan pipeline</button>
+<button class="ghost" id="play">Putar cohort</button>
+<input type="range" id="scrub" min="0" max="1400" value="0" step="10" aria-label="Scrub timeline cohort">
+<span id="clock">0 / 1400 ms</span>
+<button class="ghost on" data-loop="once">once</button><button class="ghost" data-loop="loop">loop</button>
+<button class="ghost" data-loop="boomerang">boomerang</button></div>
+<div class="tracks" id="tracks"></div>
+<p class="note" style="margin:10px 0 0">Satu <code>timelineCohort</code>: <code>{ rootNodeId:"42-10", durationMs:1400,
+loopMode }</code> — semua member digerakkan satu lifecycle bersama, bukan ditebak dari urutan sibling.</p>
+</div></section>
+<section class="pane"><h2>Inspector node terpilih</h2><div class="kv" id="insp"></div>
+<div class="tabs"><button class="ghost on" id="tabMotion">motion.dev</button>
+<button class="ghost" id="tabCss">CSS @keyframes</button></div>
+<pre id="code"></pre>
+<p class="note">Aturan kritis skill: pakai <em>nilai</em> snippet apa adanya (timing, easing, keyframe,
+<code>transformOrigin</code> per elemen) — jangan regenerasi dari <code>keyframeBindings</code> bila snippet ada.
+Node tanpa data motion dibiarkan statis; jangan mengarang animasi. Hormati <code>prefers-reduced-motion</code>.</p>
+</section></main>
+<footer>Atribusi: plugin Figma oleh Figma/OpenAI, <a href="https://github.com/openai/plugins/tree/main/plugins/figma">github.com/openai/plugins</a>;
+penggunaan tunduk pada Figma Developer Terms (bukan open source bebas), status beta. Demo ini simulasi orisinal
+alur skill-nya — tanpa koneksi Figma MCP sungguhan, nilai animasi contoh dibuat untuk demonstrasi merge.
+Detail: <code>research/figma-motion-plugin.md</code>.</footer>
+<script>
+const NODES=[
+ {id:'42-15',name:'Judul',type:'TEXT',color:'#9747ff',delay:0,dur:650,ease:[.16,1,.3,1],origin:'left top',
+  kf:[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'translateY(0)'}],
+  motion:'initial={{ opacity: 0, y: 34 }}\nanimate={{ opacity: 1, y: 0 }}\ntransition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}',
+  css:'@keyframes n42-15 {\n  from { opacity: 0; transform: translateY(34px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n[data-node-id="42-15"] {\n  animation: n42-15 .65s cubic-bezier(.16,1,.3,1) both;\n}'},
+ {id:'42-16',name:'Deskripsi',type:'TEXT',color:'#9747ff',delay:120,dur:600,ease:[.16,1,.3,1],origin:'left top',
+  kf:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],
+  motion:'initial={{ opacity: 0, y: 18 }}\nanimate={{ opacity: 1, y: 0 }}\ntransition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}',
+  css:'@keyframes n42-16 {\n  from { opacity: 0; transform: translateY(18px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n[data-node-id="42-16"] {\n  animation: n42-16 .6s cubic-bezier(.16,1,.3,1) .12s both;\n}'},
+ {id:'42-17',name:'Foto produk',type:'RECTANGLE',color:'#14ae5c',delay:200,dur:800,ease:[.34,1.3,.64,1],origin:'top left',
+  kf:[{opacity:0,transform:'scale(.86) rotate(-2deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],
+  motion:'initial={{ opacity: 0, scale: 0.86, rotate: -2 }}\nanimate={{ opacity: 1, scale: 1, rotate: 0 }}\nstyle={{ transformOrigin: "top left" }}\ntransition={{ duration: 0.8, delay: 0.2, ease: [0.34, 1.3, 0.64, 1] }}',
+  css:'@keyframes n42-17 {\n  from { opacity: 0; transform: scale(.86) rotate(-2deg); }\n  to { opacity: 1; transform: scale(1) rotate(0); }\n}\n[data-node-id="42-17"] {\n  transform-origin: top left;\n  animation: n42-17 .8s cubic-bezier(.34,1.3,.64,1) .2s both;\n}'},
+ {id:'42-18',name:'Badge harga',type:'FRAME',color:'#f5b301',delay:650,dur:550,ease:[.22,1,.36,1],origin:'center',
+  kf:[{transform:'scale(0) rotate(-14deg)'},{transform:'scale(1.18) rotate(3deg)',offset:.7},{transform:'scale(1) rotate(0)'}],
+  motion:'initial={{ scale: 0, rotate: -14 }}\nanimate={{ scale: [0, 1.18, 1], rotate: [-14, 3, 0] }}\ntransition={{ duration: 0.55, delay: 0.65,\n  times: [0, 0.7, 1], ease: [0.22, 1, 0.36, 1] }}',
+  css:'@keyframes n42-18 {\n  0% { transform: scale(0) rotate(-14deg); }\n  70% { transform: scale(1.18) rotate(3deg); }\n  100% { transform: scale(1) rotate(0); }\n}\n[data-node-id="42-18"] {\n  animation: n42-18 .55s cubic-bezier(.22,1,.36,1) .65s both;\n}'},
+ {id:'42-19',name:'Tombol CTA',type:'INSTANCE',color:'#0d99ff',delay:850,dur:500,ease:[.22,1,.36,1],origin:'center',
+  fallback:'4002:3957',
+  kf:[{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'translateY(0) scale(1)'}],
+  motion:'// exact nodeId 42-19 ketemu di design context;\n// fallbackNodeId 4002:3957 TIDAK dipakai\n// (fallback hanya bila exact gagal — kalau tidak,\n//  semua instance komponen ikut beranimasi)\ninitial={{ opacity: 0, y: 16, scale: 0.96 }}\nanimate={{ opacity: 1, y: 0, scale: 1 }}\ntransition={{ duration: 0.5, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}',
+  css:'@keyframes n42-19 {\n  from { opacity: 0; transform: translateY(16px) scale(.96); }\n  to { opacity: 1; transform: translateY(0) scale(1); }\n}\n[data-node-id="42-19"] {\n  animation: n42-19 .5s cubic-bezier(.22,1,.36,1) .85s both;\n}'}];
+const COHORT=1400,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sel=NODES[0],tab='motion',loopMode='once',anims=[];
+const $=id=>document.getElementById(id);
+NODES.forEach(n=>{
+ const b=document.createElement('button');b.className='layer';b.dataset.id=n.id;
+ b.innerHTML='<span class="dot" style="background:'+n.color+'"></span>'+n.name+'<small>'+n.id+'</small>';
+ b.onclick=()=>select(n);$('layers').appendChild(b);
+ const t=document.createElement('div');t.className='track';
+ t.innerHTML='<span>'+n.id+'</span><div class="rail"><div class="clip" style="left:'+(n.delay/COHORT*100)+
+   '%;width:'+(n.dur/COHORT*100)+'%;background:'+n.color+'"></div></div>';
+ $('tracks').appendChild(t);});
+document.querySelectorAll('.node').forEach(el=>el.onclick=()=>select(NODES.find(n=>n.id===el.dataset.id)));
+function select(n){sel=n;
+ document.querySelectorAll('.layer,.node').forEach(e=>e.classList.toggle('on',e.dataset.id===n.id));
+ $('insp').innerHTML='nodeId <b>'+n.id+'</b> · '+n.type+'<br>data-node-id <span class="hl">"'+n.id+'"</span> ✓ exact match'+
+  (n.fallback?'<br>fallbackNodeId <b>'+n.fallback+'</b> (tidak dipakai)':'')+
+  '<br>delay <b>'+n.delay+' ms</b> · durasi <b>'+n.dur+' ms</b><br>easing <b>cubic-bezier('+n.ease.join(', ')+')</b>'+
+  '<br>transformOrigin <b>'+n.origin+'</b><br>sumber nilai: <span class="hl">codeSnippets</span> get_motion_context';
+ $('code').textContent=tab==='motion'
+   ?'// motion.dev — merge ke elemen data-node-id="'+n.id+'"\n<motion.div\n  data-node-id="'+n.id+'"\n  '+
+     n.motion.split('\n').join('\n  ')+'\n/>'
+   :'/* CSS — snippet dipakai apa adanya */\n'+n.css;
+}
+$('tabMotion').onclick=()=>{tab='motion';$('tabMotion').classList.add('on');$('tabCss').classList.remove('on');select(sel)};
+$('tabCss').onclick=()=>{tab='css';$('tabCss').classList.add('on');$('tabMotion').classList.remove('on');select(sel)};
+const STEPS=[
+ 'Parse URL Figma → fileKey + nodeId <code>42-10</code>',
+ '<code>get_design_context</code> — struktur, aset, marker data-node-id',
+ '<code>get_motion_context(recursive:true)</code> — maks 500 node, snippet + timelineCohorts',
+ 'Merge per nodeId exact (fallbackNodeId hanya bila exact gagal)',
+ 'Pasang snippet apa adanya; validasi satu animasi end-to-end'];
+STEPS.forEach((s,i)=>{const d=document.createElement('div');d.className='step';
+ d.innerHTML='<span class="n">'+(i+1)+'</span><span>'+s+'</span>';$('steps').appendChild(d)});
+function buildAnims(){
+ anims.forEach(a=>a.cancel());anims=[];
+ NODES.forEach(n=>{const el=document.querySelector('.node[data-id="'+n.id+'"]');
+   el.style.transformOrigin=n.origin;
+   const a=el.animate(n.kf,{duration:n.dur,delay:n.delay,easing:'cubic-bezier('+n.ease.join(',')+')',
+     fill:'both',iterations:loopMode==='once'?1:Infinity,
+     direction:loopMode==='boomerang'?'alternate':'normal'});
+   a.pause();anims.push(a)});}
+function setTime(ms){anims.forEach(a=>{try{a.currentTime=ms}catch(e){}});
+ $('scrub').value=Math.min(ms,COHORT);$('clock').textContent=Math.round(ms)+' / '+COHORT+' ms'}
+$('scrub').oninput=e=>{anims.forEach(a=>a.pause());setTime(+e.target.value)};
+$('play').onclick=()=>{if(RM){setTime(COHORT);return}
+ buildAnims();const t0=performance.now();
+ anims.forEach(a=>a.play());
+ (function tick(){const ms=performance.now()-t0;
+   $('clock').textContent=Math.round(Math.min(ms,COHORT))+' / '+COHORT+' ms';
+   $('scrub').value=Math.min(ms,COHORT);
+   if(ms<COHORT||loopMode!=='once')requestAnimationFrame(tick)})();};
+document.querySelectorAll('[data-loop]').forEach(b=>b.onclick=()=>{
+ loopMode=b.dataset.loop;
+ document.querySelectorAll('[data-loop]').forEach(x=>x.classList.toggle('on',x===b));buildAnims();setTime(0)});
+$('run').onclick=async()=>{
+ const els=[...$('steps').children];els.forEach(e=>e.className='step');
+ buildAnims();setTime(0);
+ for(const e of els){e.classList.add('act');await new Promise(r=>setTimeout(r,RM?60:520));
+   e.classList.remove('act');e.classList.add('done')}
+ $('play').click();};
+buildAnims();select(sel);setTime(RM?COHORT:0);
+if(!RM)setTimeout(()=>$('run').click(),500);
+</script></body></html>
