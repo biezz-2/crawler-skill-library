@@ -47,3 +47,7 @@ Contoh penggunaan: Pakai analisis dan script sebagai acuan iterasi scene; ambil 
 ## Sumber + lisensi
 
 Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/blender-mmg-recreate). Lisensi: Milik Maringai / lihat sumber.
+
+## Deep dive 2026-12-15
+
+Bahan persis, parameter terukur, lisensi, dan deviasi: `research/hist-blender-mmg-recreate.md` di repo crawler-skill-library. Baca dossier itu sebelum memakai ulang; angka di berkas ini ringkasan katalog.

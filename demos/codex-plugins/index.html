@@ -1,114 +1,224 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Codex Plugins — Demo Konsep</title>
+<title>Codex Plugins — katalog openai-curated, 65 plugin asli</title>
 <style>
-:root{--paper:#f5efe3;--ink:#1a1712;--accent:#1d4ed8;--muted:#6b6252;--line:#ddd2ba}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{max-width:1180px;margin:auto;padding:26px 28px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
-.sub{color:var(--muted);max-width:580px;margin:0}
-.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
-main{max-width:1180px;margin:auto;padding:18px 28px 40px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.filters button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;font:inherit;font-size:13.5px;cursor:pointer;transition:.2s}
-.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.filters .count{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#fffdf6;border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.22s;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card:hover{transform:translateY(-2px);border-color:var(--ink)}
-.card.sel{border-color:var(--accent);box-shadow:5px 5px 0 #1d4ed82b}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;color:#fff;flex:none}
-.card h3{margin:12px 0 4px;font-size:17px}
-.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
-.card .meta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.tag{font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
-.tag.perm{color:#92400e;border-color:#92400e66;background:#92400e0d}
-.toggle{width:48px;height:27px;border-radius:999px;background:#d8cdb2;border:none;position:relative;cursor:pointer;transition:.25s;flex:none;padding:0}
-.toggle::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fffdf6;transition:.25s;box-shadow:0 1px 4px #0003}
-.toggle[aria-checked=true]{background:var(--accent)}
-.toggle[aria-checked=true]::after{left:24px}
-.detail{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px;position:sticky;top:20px}
-.detail .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9db8f5}
-.detail h3{font-family:Georgia,serif;font-size:26px;margin:8px 0 6px;font-weight:400}
-.detail p{color:#cfc4ab;font-size:14px;line-height:1.6;margin:0 0 16px}
-.detail h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9db8f5;margin:18px 0 8px}
-.detail ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
-.detail li::before{content:"→ ";color:#9db8f5}
-.detail .state{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff26;padding-top:16px;margin-top:18px;font-size:14px}
-.state b.on{color:#7ee2a0}.state b.off{color:#b7ab90}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px;border:1.5px dashed var(--line);border-radius:16px}
-.foot{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.detail{position:static}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><div><div class="cat">Web-UI · Infrastruktur Plugin Agen</div><h1>Codex Plugins</h1>
-<p class="sub">Katalog plugin untuk memperluas kemampuan agen koding. Saring per kategori, aktifkan yang dibutuhkan, dan periksa izinnya sebelum percaya.</p></div>
-<span class="badge">Demo konsep orisinal</span></header>
-<main>
-<div class="filters" id="filters"><span class="count" id="count"></span></div>
-<div class="layout">
-<div class="grid" id="grid"></div>
-<aside class="detail" id="detail"></aside>
-</div></main>
-<p class="foot">Nama plugin, ikon, dan kemampuannya contoh orisinal untuk mempelajari pola katalog; bukan daftar isi repo openai/plugins. Lisensi repo aslinya belum terverifikasi — periksa README dan izin tiap plugin sebelum memasang.</p>
+:root{--bg:#f7f7f5;--surface:#fff;--ink:#0d0d0d;--text:#242424;--muted:#6b6b6b;--line:#e3e3de;--soft:#efefec;
+ --accent:#0d0d0d;--ok:#0f6b4f;--warn:#8a5a00;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+a{color:var(--ink)}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);font-size:16px}
+.brand span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-left:10px}
+.hmeta{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.hero{padding:44px 0 6px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.lead{color:var(--muted);max-width:56ch;margin:16px 0 0;font-size:16px}
+.addbox{background:var(--ink);color:#f3f3f3;border-radius:14px;padding:18px 20px}
+.addbox .cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b9b9b4}
+.addbox code{display:block;font-family:var(--mono);font-size:14.5px;margin:8px 0;color:#fff;word-break:break-all}
+.addbox p{margin:0;font-size:13px;color:#b9b9b4}
+.addbox button{margin-top:12px;height:36px;padding:0 16px;border:1px solid #454540;border-radius:9px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.addbox button:hover{background:#242424}
+.stats{display:flex;gap:34px;flex-wrap:wrap;padding:28px 0 4px}
+.stat b{display:block;font-size:30px;line-height:1;color:var(--ink);letter-spacing:-.01em}
+.stat span{font-size:13px;color:var(--muted)}
+.toolbar{padding:26px 0 0}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 16px;height:50px;max-width:640px}
+.search:focus-within{border-color:var(--ink)}
+.search input{flex:1;border:none;outline:none;font:inherit;background:transparent;color:var(--ink)}
+.search kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:inherit;font-size:13.5px;cursor:pointer;color:var(--text);transition:background .12s var(--ease),color .12s var(--ease)}
+.chip small{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:5px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:#c9c9c4}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;padding:22px 0 8px}
+.resultline{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s var(--ease),transform .15s var(--ease)}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tile{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:var(--ink);margin-bottom:12px}
+.card h3{margin:0 0 2px;font-size:15.5px;color:var(--ink);word-break:break-word}
+.card .cat{font-size:12.5px;color:var(--muted)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.badge.auth-install{color:var(--warn);border-color:#8a5a0055;background:#8a5a000d}
+.badge.auth-use{color:var(--ok);border-color:#0f6b4f55;background:#0f6b4f0d}
+.badge.codex{color:var(--ink);border-color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px;border:1px dashed var(--line);border-radius:14px;background:var(--surface)}
+.detail{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.detail h2{margin:0 0 4px;font-size:22px;color:var(--ink);letter-spacing:-.01em}
+.detail .short{color:var(--muted);margin:0 0 16px;font-size:14px}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:8px 14px;font-size:13.5px;border-top:1px solid var(--line);padding-top:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;color:var(--ink);word-break:break-word}
+.kv code{font-family:var(--mono);font-size:12.5px;background:var(--soft);padding:1px 6px;border-radius:4px}
+.detail .note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.detail .prompts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.detail .prompts li{background:var(--soft);border-radius:9px;padding:10px 13px;font-size:13.5px}
+.detail .prompts li::before{content:"› ";color:var(--muted);font-weight:700}
+section{padding:40px 0 8px}
+h2.sec{font-size:28px;letter-spacing:-.015em;margin:0 0 6px;color:var(--ink)}
+.sub{color:var(--muted);max-width:70ch;margin:0 0 22px}
+.anatomy{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.tree{background:var(--ink);color:#e8e8e4;border-radius:14px;padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.9;overflow-x:auto;white-space:pre}
+.tree .req{color:#ffd479}.tree .opt{color:#9a9a94}
+.rules{display:grid;gap:0}
+.rule{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:13px 2px;border-top:1px solid var(--line);font-size:14px}
+.rule b{color:var(--ink)}.rule span{color:var(--muted)}
+.rule code{font-family:var(--mono);font-size:12.5px;background:var(--soft);padding:1px 6px;border-radius:4px;color:var(--ink)}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--muted)}
+@media(max-width:1000px){.hero,.layout,.anatomy{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.detail{position:static}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.rule{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap hbar">
+ <div class="brand">Codex official<span>marketplace: openai-curated</span></div>
+ <div class="hmeta">openai/plugins @ 89a096c · 8.779 star · <a href="https://github.com/openai/plugins">github.com/openai/plugins</a></div>
+</div></header>
+<div class="wrap">
+ <div class="hero">
+  <div>
+   <h1>Katalog plugin Codex, apa adanya.</h1>
+   <p class="lead">Repo <code>openai/plugins</code> adalah koleksi terkurasi contoh plugin Codex. Setiap plugin tinggal di <code>plugins/&lt;nama&gt;/</code> dengan manifest wajib <code>.codex-plugin/plugin.json</code>, dan marketplace bawaan di <code>.agents/plugins/marketplace.json</code> menunjuk ke sana. Di bawah: seluruh 65 entri marketplace itu, tanpa tambahan karangan.</p>
+  </div>
+  <div class="addbox">
+   <span class="cap">Tambahkan marketplace ini ke Codex</span>
+   <code>codex plugin marketplace add openai/plugins</code>
+   <p>Lalu pasang plugin dari direktori plugin Codex. 58 dari 65 meminta autentikasi saat instalasi — baca izinnya sebelum menyetujui.</p>
+   <button id="copyAdd" type="button">Salin perintah</button>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b>65</b><span>plugin di marketplace</span></div>
+  <div class="stat"><b>10</b><span>kategori</span></div>
+  <div class="stat"><b>58</b><span>auth ON_INSTALL</span></div>
+  <div class="stat"><b>7</b><span>auth ON_USE</span></div>
+  <div class="stat"><b>27</b><span>Developer Tools, kategori terbesar</span></div>
+ </div>
+ <div class="toolbar">
+  <label class="search">
+   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+   <input id="q" type="search" placeholder="Cari plugin: figma, notion, remotion, stripe…" aria-label="Cari plugin">
+   <kbd>/</kbd>
+  </label>
+  <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
+  <div class="chips" id="authChips" role="group" aria-label="Filter autentikasi"></div>
+ </div>
+ <div class="layout">
+  <div>
+   <div class="resultline" id="resultLine"></div>
+   <div class="grid" id="grid"></div>
+  </div>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+ </div>
+ <section aria-labelledby="h-anat">
+  <h2 class="sec" id="h-anat">Anatomi satu plugin</h2>
+  <p class="sub">Satu file wajib, sisanya permukaan pendamping opsional. Manifest mengidentifikasikan plugin, menunjuk komponen yang dibundel, dan membawa metadata marketplace: nama tampil, deskripsi, kapabilitas, warna brand, prompt bawaan, tautan privasi dan ketentuan.</p>
+  <div class="anatomy">
+   <div class="tree">plugins/&lt;nama&gt;/
+├─ <span class="req">.codex-plugin/plugin.json</span>  <span class="opt">wajib</span>
+├─ <span class="opt">skills/</span>            skill yang dibundel
+├─ <span class="opt">.app.json</span>          konektor aplikasi
+├─ <span class="opt">.mcp.json</span>          server MCP
+├─ <span class="opt">agents/ · commands/</span>
+├─ <span class="opt">hooks.json</span>         hook siklus hidup
+└─ <span class="opt">assets/</span>            logo, ikon composer</div>
+   <div class="rules">
+    <div class="rule"><b>Nama stabil</b><span><code>name</code> kebab-case adalah identitas plugin sekaligus namespace komponennya. Jangan diganti setelah terbit.</span></div>
+    <div class="rule"><b>Marketplace</b><span>Entri di <code>marketplace.json</code>: <code>name</code>, <code>source.path</code> berawalan <code>./</code>, <code>policy.installation</code>, <code>policy.authentication</code>, <code>category</code>. Pengguna API key punya marketplace terpisah: <code>api_marketplace.json</code>.</span></div>
+    <div class="rule"><b>Contoh kaya</b><span>README menyorot <code>figma</code> (use_figma, Code to Canvas, Code Connect), <code>notion</code>, <code>build-ios-apps</code>, <code>build-macos-apps</code>, <code>build-web-apps</code>, <code>expo</code>, plus <code>netlify</code>, <code>remotion</code>, <code>google-slides</code>.</span></div>
+    <div class="rule"><b>Lisensi per plugin</b><span>Repo tidak punya LICENSE akar. Tiap manifest menyatakan lisensinya sendiri — contoh terverifikasi di panel detail: Figma memakai ketentuan developer Figma, Build Web Apps dan Notion MIT. Periksa sebelum memakai ulang.</span></div>
+   </div>
+  </div>
+ </section>
+ <footer>Demo deep-dive crawler-skill-library. Daftar 65 plugin, kategori, dan kebijakan auth dibaca langsung dari <code>.agents/plugins/marketplace.json</code> di <a href="https://github.com/openai/plugins">github.com/openai/plugins</a> (OpenAI, commit 89a096c, dicek 2026-12-15). Logo plugin tidak disalin; tile inisial memakai warna brand hanya bila terverifikasi dari manifest. Dossier: <code>research/codex-plugins.md</code>.</footer>
+</div>
 <script>
-const PLUGINS=[
-{name:"Penjaga Tes",cat:"Kualitas",color:"#1d4ed8",icon:"✓",on:true,perm:"baca repo · jalankan tes",
- desc:"Menjalankan rangkaian tes setiap agen selesai mengubah kode, lalu merangkum kegagalan dalam bahasa manusia.",
- caps:["Deteksi tes yang terdampak perubahan","Ringkasan kegagalan + dugaan penyebab","Blokir selesai bila tes merah"]},
-{name:"Pembaca Dokumen",cat:"Konteks",color:"#0f766e",icon:"≡",on:true,perm:"baca berkas",
- desc:"Mengindeks dokumentasi proyek agar agen menjawab berdasarkan dokumen Anda, bukan tebakan.",
- caps:["Indeks Markdown dan PDF lokal","Kutipan sumber di setiap jawaban","Pembaruan indeks otomatis"]},
-{name:"Pengulas Diff",cat:"Kualitas",color:"#7c3aed",icon:"◐",on:false,perm:"baca repo",
- desc:"Memberi komentar tinjauan pada diff agen: risiko regresi, nama yang membingungkan, kasus tepi yang hilang.",
- caps:["Komentar per baris perubahan","Penanda risiko tinggi/sedang","Saran perbaikan satu klik"]},
-{name:"Jembatan Basis Data",cat:"Data",color:"#b45309",icon:"▦",on:false,perm:"akses jaringan · kredensial",
- desc:"Menghubungkan agen ke skema basis data (hanya baca) agar kueri yang ditulis sesuai struktur nyata.",
- caps:["Introspeksi skema dan relasi","Kueri contoh yang aman","Peringatan kueri mahal"]},
-{name:"Penerjemah Galat",cat:"Kualitas",color:"#be185d",icon:"!",on:false,perm:"baca log",
- desc:"Mengubah tumpukan galat yang menakutkan menjadi penjelasan sebab-akibat dan langkah perbaikan.",
- caps:["Penjelasan akar masalah","Tautan ke baris pemicu","Riwayat galat serupa"]},
-{name:"Penjadwal Tugas",cat:"Otomasi",color:"#334155",icon:"◷",on:false,perm:"tulis konfigurasi",
- desc:"Menjalankan tugas agen berkala: audit dependensi mingguan, laporan utang teknis bulanan.",
- caps:["Jadwal cron yang terbaca manusia","Laporan ke berkas atau obrolan","Batas anggaran per tugas"]},
-{name:"Pengelola Dependensi",cat:"Otomasi",color:"#15803d",icon:"⬡",on:true,perm:"akses jaringan · tulis berkas kunci",
- desc:"Memantau versi paket, mengusulkan pembaruan aman, dan membuka perubahan terpisah per paket.",
- caps:["Pembaruan minor otomatis","Catatan perubahan dirangkum","Uji regresi sebelum usul"]},
-{name:"Peta Kode",cat:"Konteks",color:"#0369a1",icon:"⌖",on:false,perm:"baca repo",
- desc:"Menggambar peta modul dan ketergantungan proyek agar agen (dan manusia) tidak tersesat di repo besar.",
- caps:["Graf modul interaktif","Deteksi ketergantungan melingkar","Jalur masuk untuk anggota baru"]}];
-const CATS=["Semua",...new Set(PLUGINS.map(p=>p.cat))];
-let filter="Semua",selected=0;
-const filtersEl=document.getElementById("filters"),grid=document.getElementById("grid"),
-detail=document.getElementById("detail"),count=document.getElementById("count");
-CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c;
- b.onclick=()=>{filter=c;render()};filtersEl.insertBefore(b,count)});
-function render(){
- [...filtersEl.querySelectorAll("button")].forEach(b=>b.classList.toggle("on",b.textContent===filter));
- const visible=PLUGINS.map((p,i)=>[p,i]).filter(([p])=>filter==="Semua"||p.cat===filter);
- const active=PLUGINS.filter(p=>p.on).length;
- count.textContent=`${active} dari ${PLUGINS.length} plugin aktif`;
- grid.innerHTML=visible.length?visible.map(([p,i])=>`
-  <article class="card ${i===selected?"sel":""}" data-i="${i}" tabindex="0">
-   <div class="top"><div class="icon" style="background:${p.color}">${p.icon}</div>
-   <button class="toggle" role="switch" aria-checked="${p.on}" data-t="${i}" aria-label="Aktifkan ${p.name}"></button></div>
-   <h3>${p.name}</h3><p>${p.desc}</p>
-   <div class="meta"><span class="tag">${p.cat}</span><span class="tag perm">izin: ${p.perm}</span></div>
-  </article>`).join(""):`<div class="empty">Tidak ada plugin di kategori ini.</div>`;
- grid.querySelectorAll(".card").forEach(card=>{
-  card.onclick=e=>{if(e.target.closest(".toggle"))return;selected=+card.dataset.i;render()};
-  card.onkeydown=e=>{if(e.key==="Enter"){selected=+card.dataset.i;render()}}});
- grid.querySelectorAll(".toggle").forEach(t=>t.onclick=()=>{
-  const p=PLUGINS[+t.dataset.t];p.on=!p.on;selected=+t.dataset.t;render()});
- const p=PLUGINS[selected];
- detail.innerHTML=`<div class="k">${p.cat} · detail plugin</div><h3>${p.name}</h3><p>${p.desc}</p>
-  <h4>Kemampuan</h4><ul>${p.caps.map(c=>`<li>${c}</li>`).join("")}</ul>
-  <h4>Izin yang diminta</h4><ul><li>${p.perm}</li></ul>
-  <div class="state"><span>Status</span><b class="${p.on?"on":"off"}">${p.on?"● Aktif":"○ Nonaktif"}</b></div>`;
+const PLUGINS=[{"n": "linear", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "atlassian-rovo", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "google-calendar", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "gmail", "c": "Communication", "a": "ON_INSTALL", "co": false}, {"n": "slack", "c": "Communication", "a": "ON_INSTALL", "co": false}, {"n": "teams", "c": "Communication", "a": "ON_INSTALL", "co": false}, {"n": "sharepoint", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "outlook-email", "c": "Communication", "a": "ON_INSTALL", "co": false}, {"n": "outlook-calendar", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "canva", "c": "Creativity", "a": "ON_INSTALL", "co": false}, {"n": "figma", "c": "Creativity", "a": "ON_INSTALL", "co": false}, {"n": "stripe", "c": "Finance", "a": "ON_INSTALL", "co": false}, {"n": "vercel", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "game-studio", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "superpowers", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "github", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "circleci", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "google-drive", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "notion", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "cloudflare", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "sentry", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "build-ios-apps", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "build-macos-apps", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "build-web-apps", "c": "Developer Tools", "a": "ON_USE", "co": true}, {"n": "build-web-data-visualization", "c": "Developer Tools", "a": "ON_USE", "co": true}, {"n": "test-android-apps", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "life-science-research", "c": "Education & Research", "a": "ON_INSTALL", "co": false}, {"n": "zotero", "c": "Education & Research", "a": "ON_INSTALL", "co": true}, {"n": "expo", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "coderabbit", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "remotion", "c": "Creativity", "a": "ON_INSTALL", "co": true}, {"n": "plugin-eval", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "granola", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "monday-com", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "temporal", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "hyperframes", "c": "Creativity", "a": "ON_INSTALL", "co": true}, {"n": "supabase", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "codex-security", "c": "Security", "a": "ON_USE", "co": true}, {"n": "twilio-developer-kit", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "openai-developers", "c": "Developer Tools", "a": "ON_INSTALL", "co": true}, {"n": "datadog", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "zoom", "c": "Communication", "a": "ON_INSTALL", "co": false}, {"n": "mixpanel-headless", "c": "Data & Analytics", "a": "ON_INSTALL", "co": false}, {"n": "airtable", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "nvidia", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "posthog", "c": "Data & Analytics", "a": "ON_INSTALL", "co": false}, {"n": "ngs-analysis", "c": "Education & Research", "a": "ON_INSTALL", "co": false}, {"n": "shopify", "c": "Business & Operations", "a": "ON_INSTALL", "co": false}, {"n": "magicpath", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "openai-ads-conversions", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "boltz-api-cli", "c": "Scientific Research", "a": "ON_INSTALL", "co": false}, {"n": "dropbox", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "product-design", "c": "Creativity", "a": "ON_USE", "co": false}, {"n": "data-analytics", "c": "Data & Analytics", "a": "ON_USE", "co": false}, {"n": "creative-production", "c": "Creativity", "a": "ON_USE", "co": false}, {"n": "public-equity-investing", "c": "Finance", "a": "ON_USE", "co": false}, {"n": "adobe", "c": "Creativity", "a": "ON_INSTALL", "co": false}, {"n": "lovable", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "clickup", "c": "Productivity", "a": "ON_INSTALL", "co": false}, {"n": "consensus", "c": "Education & Research", "a": "ON_INSTALL", "co": false}, {"n": "chatcut", "c": "Creativity", "a": "ON_INSTALL", "co": false}, {"n": "higgsfield", "c": "Creativity", "a": "ON_INSTALL", "co": false}, {"n": "crowdstrike-falcon-foundry", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "crowdstrike-falcon-fusion", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}, {"n": "qodo", "c": "Developer Tools", "a": "ON_INSTALL", "co": false}];
+/* Detail manifest yang benar-benar dibaca 2026-12-15; plugin lain hanya data marketplace */
+const RICH={
+ "figma":{display:"Figma",version:"2.0.20",author:"Figma",license:"LicenseRef-Figma-Developer-Terms",brand:"#1ABCFE",
+  short:"Figma design-to-code workflows",
+  long:"Workflow Figma untuk mengimplementasikan desain jadi kode, membuat template Code Connect untuk komponen terbit, dan menghasilkan aturan design system khusus proyek.",
+  caps:["Interactive","Read","Write"],surfaces:["skills/",".app.json"],
+  prompts:["Inspect a Figma design and implement it in code","Create Code Connect templates for my components","Build or update a screen in Figma"]},
+ "build-web-apps":{display:"Build Web Apps",version:"0.1.2",author:"OpenAI",license:"MIT",brand:"#111111",
+  short:"Build frontend-focused web apps with generated assets, browser testing, payments, and databases",
+  long:"Membuat permukaan aplikasi frontend dengan aset visual hasil Codex, verifikasi lewat Browser plugin, komposisi shadcn/ui, pembayaran Stripe, dan alur data Supabase/Postgres.",
+  caps:["Interactive","Read","Write"],surfaces:["skills/"],
+  prompts:["Design a new landing page for my new SaaS product."]},
+ "notion":{display:"Notion",version:"0.1.7",author:"Notion",license:"MIT",brand:"#111111",
+  short:"Notion workflows for specs, research, meetings, and knowledge capture",
+  long:"Workflow Notion untuk mengubah spesifikasi jadi rencana implementasi, mensintesis riset jadi dokumentasi terstruktur, menyiapkan materi rapat dari konteks workspace, dan menangkap keputusan jadi halaman pengetahuan yang awet.",
+  caps:["Interactive","Read","Write"],surfaces:["skills/",".app.json",".mcp.json"],
+  prompts:["Search Notion workspace content, update pages, or turn specs, notes, and meeting context into structured outputs"]}
+};
+const $=s=>document.querySelector(s);
+let cat="Semua",auth="Semua",query="",selected="figma";
+const cats=["Semua",...new Set(PLUGINS.map(p=>p.c))];
+const auths=[["Semua","Semua auth"],["ON_INSTALL","Auth saat instalasi"],["ON_USE","Auth saat dipakai"]];
+function chipRow(el,items,current,fn){
+ el.innerHTML=items.map(([v,label,n])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${v===current}">${label}${n!=null?`<small>${n}</small>`:""}</button>`).join("");
+ el.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>fn(b.dataset.v)));
 }
+function initials(n){return n.split("-").slice(0,2).map(w=>w[0].toUpperCase()).join("")}
+function filtered(){return PLUGINS.filter(p=>
+ (cat==="Semua"||p.c===cat)&&(auth==="Semua"||p.a===auth)&&
+ (!query||p.n.includes(query)||p.c.toLowerCase().includes(query)))}
+function render(){
+ chipRow($("#catChips"),cats.map(c=>[c,c,c==="Semua"?PLUGINS.length:PLUGINS.filter(p=>p.c===c).length]),cat,v=>{cat=v;render()});
+ chipRow($("#authChips"),auths.map(([v,l])=>[v,l,v==="Semua"?null:PLUGINS.filter(p=>p.a===v).length]),auth,v=>{auth=v;render()});
+ const list=filtered();
+ $("#resultLine").textContent=list.length+" dari "+PLUGINS.length+" plugin · urutan persis marketplace.json";
+ $("#grid").innerHTML=list.length?list.map(p=>{
+  const r=RICH[p.n];
+  return `<button type="button" class="card" data-n="${p.n}" aria-pressed="${p.n===selected}">
+   <span class="tile" ${r?`style="background:${r.brand};color:${r.brand==="#1ABCFE"?"#0d0d0d":"#fff"}"`:""}>${initials(p.n)}</span>
+   <h3>${r?r.display:p.n}</h3><span class="cat">${p.c} · plugins/${p.n}/</span>
+   <span class="badges"><span class="badge ${p.a==="ON_INSTALL"?"auth-install":"auth-use"}">${p.a}</span>${p.co?'<span class="badge codex">CODEX</span>':""}${r?'<span class="badge">manifest dibaca</span>':""}</span>
+  </button>`}).join("")
+  :`<div class="empty">Tidak ada plugin cocok. Longgarkan filter atau kata cari.</div>`;
+ document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{selected=c.dataset.n;render()}));
+ renderDetail();
+}
+function renderDetail(){
+ const p=PLUGINS.find(x=>x.n===selected)||PLUGINS[0],r=RICH[p.n];
+ $("#detail").innerHTML=`
+  <span class="tile" ${r?`style="background:${r.brand};color:${r.brand==="#1ABCFE"?"#0d0d0d":"#fff"}"`:""}>${initials(p.n)}</span>
+  <h2>${r?r.display:p.n}</h2>
+  <p class="short">${r?r.long:"Entri marketplace terverifikasi. Manifest plugin ini belum dibaca dalam deep dive — buka foldernya di repo sebelum memasang."}</p>
+  <dl class="kv">
+   <dt>Nama</dt><dd><code>${p.n}</code></dd>
+   <dt>Folder</dt><dd><code>plugins/${p.n}/</code></dd>
+   <dt>Kategori</dt><dd>${p.c}</dd>
+   <dt>Instalasi</dt><dd><code>AVAILABLE</code></dd>
+   <dt>Autentikasi</dt><dd><code>${p.a}</code> ${p.a==="ON_INSTALL"?"— login diminta saat memasang":"— login diminta saat pertama dipakai"}</dd>
+   ${p.co?"<dt>Produk</dt><dd><code>CODEX</code></dd>":""}
+   ${r?`<dt>Versi</dt><dd>${r.version}</dd><dt>Penulis</dt><dd>${r.author}</dd>
+   <dt>Lisensi</dt><dd><code>${r.license}</code></dd>
+   <dt>Kapabilitas</dt><dd>${r.caps.join(" · ")}</dd>
+   <dt>Permukaan</dt><dd>${r.surfaces.map(s=>`<code>${s}</code>`).join(" ")}</dd>`:""}
+  </dl>
+  ${r?`<ul class="prompts">${r.prompts.map(t=>`<li>${t}</li>`).join("")}</ul>
+  <p class="note">Prompt bawaan persis dari <code>interface.defaultPrompt</code> manifest. Deskripsi panjang diterjemahkan ringkas.</p>`
+  :`<p class="note">Yang terverifikasi untuk plugin ini hanya baris marketplace-nya: nama, kategori, kebijakan instalasi/auth. Versi, lisensi, dan kapabilitas ada di <code>plugins/${p.n}/.codex-plugin/plugin.json</code> — jangan menebaknya dari nama.</p>`}`;
+}
+$("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}
+});
+$("#copyAdd").addEventListener("click",async e=>{
+ const b=e.currentTarget;
+ try{await navigator.clipboard.writeText("codex plugin marketplace add openai/plugins");b.textContent="Tersalin"}
+ catch{b.textContent="Pilih teksnya, tekan Ctrl+C"}
+ setTimeout(()=>b.textContent="Salin perintah",1800);
+});
 render();
-</script></body></html>
+</script>
+</body></html>

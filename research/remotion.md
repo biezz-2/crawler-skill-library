@@ -155,3 +155,13 @@ fungsi murni `render(frame, props)`:
 Sequence dan ambang lisensi persis kode sumber + LICENSE.md yang dibaca;
 runtime React/renderer diganti replikasi satu file yang dinyatakan
 terbuka.
+
+## Video contoh
+
+`demos/remotion/example.mp4` — 5,5 dtk, H.264 960×540@30, 165 frame, 209.392 byte.
+Metode: tangkap frame demo lokal via Chromium headless-shell (cache Playwright)
++ CDP sederhana — state demo dilangkahkan deterministik per frame dengan fungsi
+demo sendiri `render(frame)` untuk frame 0–149 (komposisi 150 frame penuh),
+lalu tahan 15 frame di frame akhir; viewport 1200×675 diskala FFmpeg
+(libx264, CRF 23, yuv420p, faststart) ke 960×540. Tanpa audio. Diverifikasi
+ffprobe (durasi/resolusi/fps) + ekstrak frame tengah tidak kosong.

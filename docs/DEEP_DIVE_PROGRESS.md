@@ -18,8 +18,8 @@ Koordinator: integrasi catalog/UI/validator/screenshot/push/Pages per gelombang.
 | G1/G2 | 16 partial + X | selesai: 5 deviasi tercatat, 11 partial terhalang | lihat commit gelombang |
 | G3 | motion + video | selesai (deviasi tercatat) | lihat commit |
 | G4 | web-ui | selesai sebagian: impeccable+codex-plugins menyusul G5 | lihat commit |
-| G5 | histori + Astra | menunggu | - |
-| G6 | entri baru temuan | menunggu | - |
+| G5 | histori + Astra + impeccable/codex-plugins | selesai | lihat commit |
+| G6 | entri baru temuan | kandidat tercatat di research/astra-gallery.md, belum ditambah | - |
 
 ## Entri
 | Slug | Kategori | Verifikasi awal | Fidelitas deep dive | Commit |
@@ -63,25 +63,29 @@ Koordinator: integrasi catalog/UI/validator/screenshot/push/Pages per gelombang.
 | thinkui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | uizze | web-ui | verified | partial terhalang | G3/G4 |
 | outclass | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
-| impeccable | web-ui | verified | belum deep dive | - |
+| impeccable | web-ui | verified | 1:1 dengan deviasi tercatat | G5 |
 | codex-cli | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
-| codex-plugins | web-ui | verified | belum deep dive | - |
+| codex-plugins | web-ui | verified | 1:1 dengan deviasi tercatat | G5 |
 | apps-sdk-examples | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
-| astra-gallery | referensi | verified | belum deep dive | - |
-| hist-skill-motion-design-studio | histori | verified | belum deep dive | - |
-| hist-skill-d3motion-pro | histori | verified | belum deep dive | - |
-| hist-skill-video-code-studio | histori | verified | belum deep dive | - |
-| hist-skill-operator-briefing | histori | verified | belum deep dive | - |
-| hist-skill-mission-lead | histori | verified | belum deep dive | - |
-| hist-skill-prompt-tuner | histori | verified | belum deep dive | - |
-| hist-skill-trading-bot-observers | histori | verified | belum deep dive | - |
-| hist-motion-design-studio-proof | histori | verified | belum deep dive | - |
-| hist-wahadesk-spot-v1-v2 | histori | verified | belum deep dive | - |
-| hist-wahadesk-spot-v3-desain | histori | verified | belum deep dive | - |
-| hist-blender-3d-engineering-audit | histori | verified | belum deep dive | - |
-| hist-kulkas-video | histori | verified | belum deep dive | - |
-| hist-sam-ai-ugc-test | histori | verified | belum deep dive | - |
-| hist-vandanar-recreate | histori | verified | belum deep dive | - |
-| hist-prompt-maringai-v1 | histori | verified | belum deep dive | - |
-| hist-video-skill-extract-trading | histori | verified | belum deep dive | - |
-| hist-blender-mmg-recreate | histori | verified | belum deep dive | - |
+| astra-gallery | referensi | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-skill-motion-design-studio | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-skill-d3motion-pro | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-skill-video-code-studio | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-skill-operator-briefing | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-skill-mission-lead | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-skill-prompt-tuner | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-skill-trading-bot-observers | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-motion-design-studio-proof | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-wahadesk-spot-v1-v2 | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-wahadesk-spot-v3-desain | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-blender-3d-engineering-audit | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-kulkas-video | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-sam-ai-ugc-test | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-vandanar-recreate | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-prompt-maringai-v1 | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-video-skill-extract-trading | histori | verified | 1:1 dengan deviasi tercatat | G5 |
+| hist-blender-mmg-recreate | histori | verified | partial terhalang | G5 |
+
+## Ringkasan akhir gelombang 61 entri
+
+{'1:1 dengan deviasi tercatat': 48, 'partial terhalang': 13}. Dossier: research/<slug>.md untuk 61 entri. MP4 contoh: remotion, hatch-pet-skill, lottiefiles-motion-design-skill, hyperframes, whisper. QA anti-slop: docs/QA_ANTI_SLOP.md. Terhalang utama: utas X + kit gerbang butuh live browser pemilik; tidak diklaim 1:1.

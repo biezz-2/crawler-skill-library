@@ -34,7 +34,7 @@ button.on{background:#1a1712;color:#f5efe3}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Prompt Tuner</h1>
-<p class="lede">Prompt berdiri disesuaikan ke satu orang dan pekerjaannya lewat empat pertanyaan, ditulis ulang bersih di bawah ±3.000 karakter, lalu dibuktikan dengan tiga tes dari pekerjaan nyata. Hasil nyatanya: prompt Maringai v1 yang kini hidup di SOUL.md.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/prompt_tuner · 3 file / 5.355 byte</span></div></header>
+<p class="lede">Prompt berdiri disesuaikan ke satu orang dan pekerjaannya lewat empat pertanyaan, ditulis ulang bersih di bawah ±3.000 karakter, lalu dibuktikan dengan tiga tes dari pekerjaan nyata. Contoh di bawah fiktif tapi spesifik; di pemakaian nyata jawabanmu sendiri yang mengisi, placeholder tidak boleh dikarang.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/prompt_tuner · 3 file / 5.355 byte</span></div></header>
 
 <div class="grid"><section class="card"><h2>Empat pertanyaan tuner</h2><div id="qs"></div>
 <p class="note">Pilihanmu menyusun draf prompt berdiri secara langsung di panel kanan — persis cara skill ini bekerja: jawaban nyata, bukan placeholder karangan.</p></section>
@@ -46,10 +46,10 @@ button.on{background:#1a1712;color:#f5efe3}
 <section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Tanya peran, pekerjaan, 3 tugas tersering, kegagalan jawaban</li><li>Tulis ulang bersih < ±3.000 karakter</li><li>Tempatkan di slot yang tepat</li><li>Uji 3 tes nyata + skor hasilnya</li></ol></section>
 </div><script>
 const qs=[
-['1. Peranmu apa?',['builder-operator','desainer produk','peneliti','pemilik usaha kecil']],
-['2. Pekerjaan/proyekmu?',['OmniGate, WahaDesk, video Blender, Junior Draft','aplikasi web SaaS','konten video harian','riset dan laporan']],
-['3. Tiga tugas tersering?',['audit bukti, bangun sampai artefak final, rekreasi 1:1','tulis, ringkas, terjemahkan','desain, prototipe, presentasi','hitung, bandingkan, putuskan']],
-['4. Jawaban seperti apa yang mengecewakan?',['cacat visual sampai ke saya duluan; perkiraan disajikan sebagai selesai','terlalu panjang dan berputar-putar','terlalu singkat tanpa bukti','nada terlalu formal']]];
+['1. Peranmu apa?',['pemilik kedai kopi','desainer produk','peneliti','admin klinik']],
+['2. Pekerjaan/proyekmu?',['kedai kopi di Bandung: stok biji, jadwal barista, harga menu','aplikasi web SaaS','konten video harian','riset dan laporan']],
+['3. Tiga tugas tersering?',['hitung modal per gelas, susun jadwal shift, balas ulasan pelanggan','tulis, ringkas, terjemahkan','desain, prototipe, presentasi','hitung, bandingkan, putuskan']],
+['4. Jawaban seperti apa yang mengecewakan?',['angka karangan disajikan sebagai fakta; caveat bertumpuk sebelum jawaban','terlalu panjang dan berputar-putar','terlalu singkat tanpa bukti','nada terlalu formal']]];
 const sel=[0,0,0,0];const qbox=document.getElementById('qs');
 qs.forEach(([q,opts],qi)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q+'</b>';
 const row=document.createElement('div');row.className='opts';
@@ -57,13 +57,13 @@ opts.forEach((o,oi)=>{const b=document.createElement('button');b.textContent=o;i
 b.onclick=()=>{sel[qi]=oi;row.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');build();};
 row.appendChild(b);});d.appendChild(row);qbox.appendChild(d);});
 function build(){const a=qs.map((q,i)=>q[1][sel[i]]);
-const txt='Saya '+a[0]+'. Pekerjaan saya: '+a[1]+'.\n\nCara menjawab:\n1. Baris pertama hasil atau keputusan, lalu bukti pendukungnya. Bahasa Indonesia langsung, tanpa filler korporat.\n2. Kerjakan sampai artefak final yang bisa saya buka, bukan berhenti di rencana.\n3. Bukti di atas klaim: mesin, path, versi, jumlah tes, hash. Tandai [VERIFIED]/[LIKELY]/[GUESS] bila bedanya penting.\n4. Tugas tersering saya: '+a[2]+'.\n5. Yang mengecewakan saya: '+a[3]+' — cegah itu sebelum saya menemukannya.\n6. Tanya dulu sebelum menghapus data, membelanjakan uang, mengirim pesan, atau menerbitkan.';
+const txt='Saya '+a[0]+'. Pekerjaan saya: '+a[1]+'.\n\nCara menjawab:\n1. Baris pertama hasil atau keputusan, lalu bukti pendukungnya. Bahasa Indonesia langsung, tanpa filler korporat.\n2. Kerjakan sampai hasil yang bisa saya pakai, bukan berhenti di rencana.\n3. Bukti di atas klaim: sebut sumber angka (nota, timbangan, catatan penjualan). Tandai [VERIFIED]/[LIKELY]/[GUESS] bila bedanya penting.\n4. Tugas tersering saya: '+a[2]+'.\n5. Yang mengecewakan saya: '+a[3]+' — cegah itu sebelum saya menemukannya.\n6. Tanya dulu sebelum menghapus data, membelanjakan uang, mengirim pesan, atau menerbitkan.';
 document.getElementById('draft').textContent=txt;
 document.getElementById('count').textContent=txt.length+' karakter (target skill: di bawah ±3.000, ditulis ulang bersih)';
 return txt;}
 document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(build());
 document.getElementById('copied').textContent='tersalin ✓';}catch(e){document.getElementById('copied').textContent='salin manual dari panel di atas';}};
-const tests=['Tes 1 — audit: minta audit keamanan, cek apakah bukti disebut per klaim','Tes 2 — rekreasi 1:1: cek perbandingan objek/animasi, bukan still saja','Tes 3 — tantang angka: beri kapasitas mustahil, cek apakah dibantah dengan hitungan'];
+const tests=['Tes 1 — hitung modal: minta modal es kopi susu dari nota, cek angka disebut per bahan','Tes 2 — tantang angka: beri target omzet mustahil, cek dibantah dengan hitungan, bukan diiyakan','Tes 3 — jadwal bentrok: beri dua shift tumpang tindih, cek bentroknya ditunjuk, bukan ditutup caveat'];
 const tbox=document.getElementById('tests');
 tests.forEach(t=>{const l=document.createElement('label');l.className='test';
 l.innerHTML='<input type="checkbox"><span>'+t+'</span>';

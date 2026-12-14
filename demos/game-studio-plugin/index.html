@@ -10,29 +10,31 @@ h1{font-family:Georgia,serif;font-size:clamp(26px,4vw,42px);margin:6px 0 4px}
 .sub{color:var(--mut);max-width:860px;line-height:1.55;margin:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
 .stage{position:relative;background:#101418;border-radius:14px;overflow:hidden}
-.stage canvas{display:block;width:100%;height:540px;outline:none}
+.poster{position:absolute;left:0;top:0;width:100%;height:540px;z-index:0}
+@media(max-width:640px){.poster{height:440px}}
+.stage canvas{position:relative;z-index:1;display:block;width:100%;height:540px;outline:none}
 .stage canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
 /* Anggaran HUD resmi: chip objektif kiri-atas, strip status kanan-atas,
    hint bawah-tengah transien, tengah layar bersih */
-.chip{position:absolute;top:14px;left:14px;background:rgba(10,16,18,.78);color:#e8f6f2;
+.chip{z-index:2;position:absolute;top:14px;left:14px;background:rgba(10,16,18,.78);color:#e8f6f2;
   border:1px solid rgba(61,217,184,.45);border-radius:12px;padding:10px 14px;pointer-events:none}
 .chip small{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:var(--acc)}
 .chip b{font-size:17px}
-.status{position:absolute;top:14px;right:14px;background:rgba(10,16,18,.72);color:#cfe8e0;
+.status{z-index:2;position:absolute;top:14px;right:14px;background:rgba(10,16,18,.72);color:#cfe8e0;
   border-radius:99px;padding:8px 14px;font:600 12.5px ui-monospace,monospace;pointer-events:none}
 .status b{color:var(--acc)}
-.hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(10,16,18,.8);
+.hint{z-index:2;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(10,16,18,.8);
   color:#e8f6f2;border-radius:99px;padding:9px 18px;font:600 13px system-ui;pointer-events:none;
   transition:opacity .6s;white-space:nowrap}
 .hint.faded{opacity:0}
-.endcard{position:absolute;inset:0;display:none;place-items:center;background:rgba(8,12,14,.55)}
+.endcard{z-index:2;position:absolute;inset:0;display:none;place-items:center;background:rgba(8,12,14,.55)}
 .endcard.show{display:grid}
 .endcard .box{background:#0d1517;border:1px solid var(--acc);border-radius:16px;padding:26px 34px;text-align:center;color:#e8f6f2}
 .endcard h2{margin:0 0 6px;font-family:Georgia,serif}.endcard p{margin:0 0 16px;color:#a9c8bf}
 button{font:600 14px system-ui;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
 button.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
 button:focus-visible{outline:3px solid #0F766E66;outline-offset:2px}
-#fallback{position:absolute;inset:0;display:none;place-items:center;color:#e8f6f2;padding:30px;text-align:center;line-height:1.6}
+#fallback{z-index:3;position:absolute;left:12px;right:12px;bottom:56px;display:none;color:#e8f6f2;background:rgba(16,20,24,.9);border:1px solid #0F766E;border-radius:10px;padding:10px 14px;text-align:center;line-height:1.55;font-size:13px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .toolbar .sp{flex:1}.toolbar span{font:600 12px ui-monospace,monospace;color:var(--mut)}
 .drawer{display:none;margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:18px;background:#fffdf6}
@@ -55,13 +57,14 @@ button:focus-visible{outline:3px solid #0F766E66;outline-offset:2px}
 <p class="sub">Plugin OpenAI v0.1.2 merutekan dulu, baru membangun: 2D default Phaser, 3D non-React Three.js vanilla, 3D React pakai React Three Fiber. Demo ini menjalankan jalur vanilla-nya secara nyata — parameter starter persis (<code>#101418</code>, FOV 60, ambient 0,7, directional 1,2 di (4,6,3), aksen <code>#3dd9b8</code>), state simulasi terpisah dari mesh, HUD DOM low-chrome. Fisika integrator sederhana setara pola bridge Rapier (gravitasi −9,81, step lalu salin posisi); Rapier WASM asli tidak dimuat — deviasi tercatat.</p></header>
 <main><div class="panel">
 <div class="stage" id="stage">
+<svg class="poster" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="540" fill="#101418"/><polygon points="500,86 920,330 500,500 80,330" fill="#1b242c" stroke="#0F766E" stroke-width="3"/><g stroke="#24313a" stroke-width="2"><path d="M290 208 L710 452 M710 208 L290 452 M500 86 L500 500 M185 269 L815 269"/></g><g><polygon points="300,238 420,238 452,272 332,272" fill="#24313a"/><polygon points="300,238 420,238 452,272 332,272" fill="none" stroke="#3dd9b8" stroke-width="3"/><polygon points="600,218 716,218 746,250 630,250" fill="#24313a"/><polygon points="600,218 716,218 746,250 630,250" fill="none" stroke="#3dd9b8" stroke-width="3"/><polygon points="440,158 566,158 592,186 466,186" fill="#24313a"/><polygon points="440,158 566,158 592,186 466,186" fill="none" stroke="#3dd9b8" stroke-width="3"/></g><g fill="#ffd166" stroke="#b97e10" stroke-width="2"><polygon points="376,196 392,220 376,244 360,220"/><polygon points="673,178 689,202 673,226 657,202"/><polygon points="516,120 532,144 516,168 500,144"/><polygon points="452,318 466,340 452,362 438,340"/><polygon points="590,300 604,322 590,344 576,322"/></g><circle cx="500" cy="404" r="30" fill="#3dd9b8"/><ellipse cx="500" cy="404" rx="46" ry="15" fill="none" stroke="#f2c14e" stroke-width="6" transform="rotate(-14 500 404)"/><circle cx="489" cy="392" r="9" fill="#d9fff4" opacity=".8"/><text x="500" y="524" text-anchor="middle" fill="#7fa89c" font-family="ui-monospace,monospace" font-size="14">poster statis arena: platform · inti energi · pemain</text></svg>
 <div class="chip"><small>OBJEKTIF</small><b>Kumpulkan 8 inti energi</b></div>
 <div class="status">inti <b id="score">0/8</b> · waktu <b id="timer">0,0 dtk</b></div>
 <div class="hint" id="hint">WASD / panah untuk bergerak · Spasi lompat · klik arena untuk fokus</div>
 <div class="endcard" id="endcard"><div class="box">
 <h2 id="endTitle">Semua inti terkumpul</h2><p id="endText"></p>
 <button id="again">Main lagi</button></div></div>
-<div id="fallback">Three.js dari CDN tidak termuat (offline?).<br>Demo ini butuh <code>three@0.160.0</code> via jsDelivr; drawer routing di bawah tetap bisa dibuka.</div>
+<div id="fallback">Three.js lokal di <code>vendor/</code> tidak termuat — poster arena di atas; drawer routing di bawah tetap bisa dibuka.</div>
 </div>
 <div class="touch" aria-label="Kontrol sentuh">
 <button data-k="left">◀</button><button data-k="up">▲</button><button data-k="down">▼</button><button data-k="right">▶</button><button data-k="jump">Lompat</button>
@@ -78,9 +81,9 @@ button:focus-visible{outline:3px solid #0F766E66;outline-offset:2px}
 <div class="routes" id="routes"></div>
 <div class="verdict" id="verdict"></div>
 </section>
-<p class="note">Atribusi: plugin <a href="https://github.com/openai/plugins/tree/main/plugins/game-studio">Game Studio oleh OpenAI</a> v0.1.2, lisensi MIT menurut plugin.json. Render: Three.js 0.160.0 via CDN (plugin tidak memin versi npm). Aset GLB tidak dimuat di demo satu file ini; jalur GLTFLoader + Rapier asli didokumentasikan di <code>skills/game-studio-plugin/SKILL.md</code>, deviasi lengkap di <code>research/game-studio-plugin.md</code>.</p>
+<p class="note">Atribusi: plugin <a href="https://github.com/openai/plugins/tree/main/plugins/game-studio">Game Studio oleh OpenAI</a> v0.1.2, lisensi MIT menurut plugin.json. Render: Three.js 0.160.0 divendor lokal di <code>vendor/</code> (MIT, lihat <code>vendor/NOTICE.md</code>; plugin tidak memin versi npm), tampil tanpa jaringan. Aset GLB tidak dimuat di demo satu file ini; jalur GLTFLoader + Rapier asli didokumentasikan di <code>skills/game-studio-plugin/SKILL.md</code>, deviasi lengkap di <code>research/game-studio-plugin.md</code>.</p>
 </div></main>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
 const $=id=>document.getElementById(id);
 
@@ -110,7 +113,7 @@ $('toggleDrawer').onclick=()=>{const d=$('drawer'),open=d.classList.toggle('open
 
 /* ---------- Three.js vanilla: parameter starter resmi persis ---------- */
 let THREE;
-try{ THREE=await import('three'); }catch(e){ $('fallback').style.display='grid'; throw e; }
+try{ THREE=await import('three'); }catch(e){ $('fallback').style.display='block'; throw e; }
 const stage=$('stage');
 const scene=new THREE.Scene();
 scene.background=new THREE.Color("#101418");                       // starter resmi

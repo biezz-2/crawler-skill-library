@@ -26,9 +26,9 @@ button.on{background:#1a1712;color:#f5efe3}
 @media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-canvas{width:100%;height:260px;background:#171410;border-radius:14px;display:block}
+canvas{width:100%;height:260px;background:#09090B;border-radius:14px;display:block}
 .track{position:relative;height:74px;background:#efe6d0;border:2px dashed #b8a97f;border-radius:12px;margin-top:16px;overflow:hidden}
-.dot{position:absolute;top:12px;left:10px;width:50px;height:50px;border-radius:14px;background:#166534;color:#f5efe3;display:grid;place-items:center;font-weight:900;will-change:transform}
+.dot{position:absolute;top:12px;left:10px;width:50px;height:50px;border-radius:14px;background:#2563EB;color:#F4F4F5;display:grid;place-items:center;font-weight:900;will-change:transform}
 .goal{position:absolute;right:16px;top:8px;bottom:8px;width:3px;background:#b45309}
 label{display:block;font-weight:600;margin:14px 0 4px}input[type=range]{width:100%;accent-color:#166534}
 .presets{display:flex;gap:8px;flex-wrap:wrap}.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -41,19 +41,19 @@ label{display:block;font-weight:600;margin:14px 0 4px}input[type=range]{width:10
 <div class="grid"><section class="card"><h2>Kurva spring (simulasi fisika asli)</h2>
 <canvas id="cv" width="760" height="300"></canvas>
 <div class="track"><div class="goal"></div><div class="dot" id="dot">D3</div></div>
-<p class="note">Kotak bergerak mengikuti spring yang sama dengan kurva di atasnya. Garis oranye = target; lewati garis = overshoot.</p>
+<p class="note">Kotak bergerak mengikuti spring yang sama dengan kurva di atasnya. Garis putus-putus = target 1,0; lewati garis = overshoot. Simulasi semi-implicit Euler sub-step 1/240 detik (skill: maks 1/120).</p>
 <button class="primary" id="go">▶ Jalankan spring</button></section>
 <aside class="card"><h2>Preset per elemen</h2><div class="presets" id="presets"></div>
-<label>Kekakuan (stiffness) <span class="mono" id="kv"></span></label><input type="range" id="k" min="20" max="400" value="170">
+<label>Kekakuan (stiffness) <span class="mono" id="kv"></span></label><input type="range" id="k" min="20" max="1000" step="10" value="280">
 <label>Redaman (damping) <span class="mono" id="dv"></span></label><input type="range" id="d" min="4" max="60" value="22">
 <div class="readout"><div>Overshoot<b id="over">–</b></div><div>Waktu settle<b id="settle">–</b></div></div>
-<p class="note">Aturan skill: jangan pakai kurva linear/generik untuk UI fisik; pilih preset bernama sesuai elemen — <i>follow</i> untuk pointer, <i>settle</i> untuk pendaratan, <i>soft</i> panel besar, <i>pop</i> badge. Folder asli 8 file / 40.640 byte termasuk <span class="mono">scripts/d3motion-core.js</span>.</p></aside></div>
+<p class="note">Preset persis <span class="mono">SPRING_PRESETS</span> di <span class="mono">scripts/d3motion-core.js</span> (= references/motion-engine.md): follow 900/50 pointer, settle 280/22 pendaratan, soft 260/24 panel besar, lead 620/36 + trail 190/19 tepi pill melar, pop 520/16 badge, fade 420/32. Jangan kurva linear/generik untuk UI fisik. Warna: token dark skill, bg #09090B, aksen Royal Signal Blue #2563EB. Folder asli 8 file / 40.640 byte.</p></aside></div>
 
 <section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Pilih mode UI interaktif / motion deterministik</li><li>Baca referensi token atau motion-engine</li><li>Inline d3motion-core.js untuk HTML mandiri</li><li>Cek frame awal, tengah, hold akhir</li></ol></section>
 </div><script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dot=document.getElementById('dot');
 const K=document.getElementById('k'),D=document.getElementById('d');
-const presets={follow:[120,20],settle:[170,26],soft:[70,18],pop:[320,14]};
+const presets={follow:[900,50],settle:[280,22],soft:[260,24],lead:[620,36],trail:[190,19],pop:[520,16],fade:[420,32]};
 const pbox=document.getElementById('presets');
 Object.entries(presets).forEach(([n,[k,d]])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{K.value=k;D.value=d;sync();run();pbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');};pbox.appendChild(b);});
 function sim(){let x=0,v=0;const k=+K.value,c=+D.value,dt=1/240,pts=[];let over=0,settle=2;
@@ -62,7 +62,7 @@ return{pts,over,settle};}
 function draw(pts){ctx.clearRect(0,0,760,300);ctx.strokeStyle='#4a4234';ctx.setLineDash([6,6]);ctx.beginPath();
 const y1=300-40-1*190;ctx.moveTo(40,y1);ctx.lineTo(730,y1);ctx.stroke();ctx.setLineDash([]);
 ctx.fillStyle='#a89a7d';ctx.font='13px monospace';ctx.fillText('target = 1.0',44,y1-8);ctx.fillText('waktu →',660,288);
-ctx.strokeStyle='#4ade80';ctx.lineWidth=3.5;ctx.beginPath();
+ctx.strokeStyle='#3B82F6';ctx.lineWidth=3.5;ctx.beginPath();
 pts.forEach((x,i)=>{const px=40+i/(pts.length-1)*690,py=300-40-x*190;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();}
 function sync(){document.getElementById('kv').textContent=K.value;document.getElementById('dv').textContent=D.value;
 const s=sim();draw(s.pts);document.getElementById('over').textContent=(s.over*100).toFixed(1)+'%';

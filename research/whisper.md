@@ -72,3 +72,13 @@ Indonesia soal kulkas, 12,4 detik, timing kata dihitung proporsional —
 
 Atribusi: OpenAI — https://github.com/openai/whisper (paper/blog/model
 card tertaut dari README).
+
+## Video contoh
+
+`demos/whisper/example.mp4` — 6,0 dtk, H.264 960×540@30, 180 frame, 155.068
+byte. Metode: tangkap frame demo lokal via Chromium headless-shell (cache
+Playwright) + CDP sederhana — playhead dilangkahkan deterministik per frame
+(`cur = t; tick()`, fungsi demo sendiri) untuk 6 dtk pertama dari timing
+12,4 dtk, waveform + caption karaoke per kata bergerak sesuai data contoh;
+viewport 1200×675 diskala FFmpeg (libx264, CRF 23, yuv420p, faststart) ke
+960×540. Tanpa audio. Diverifikasi ffprobe + ekstrak frame tengah tidak kosong.

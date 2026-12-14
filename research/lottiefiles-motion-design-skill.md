@@ -95,3 +95,15 @@ disalin verbatim ke demo. Creator MCP adalah layanan terpisah, tidak dipakai di 
 
 1:1 dengan deviasi tercatat: seluruh durasi, stagger, offset, easing, overshoot di demo
 diambil dari tabel/resep di atas dan ditampilkan sebagai readout agar bisa diaudit.
+
+## Video contoh
+
+`demos/lottiefiles-motion-design-skill/example.mp4` — 6,0 dtk, H.264
+960×540@30, 180 frame, 199.213 byte. Metode: tangkap frame demo lokal via
+Chromium headless-shell (cache Playwright) + CDP sederhana — empat archetype
+diklik berurutan masing-masing 1,5 dtk (Playful → Premium → Corporate →
+Energetic) dan animasi Web Animations API demo dilangkahkan deterministik per
+frame (`getAnimations().currentTime`), jadi durasi/offset/stagger/overshoot
+yang terlihat persis tabel archetype; viewport 1200×675 (scroll 60px) diskala
+FFmpeg (libx264, CRF 23, yuv420p, faststart) ke 960×540. Tanpa audio.
+Diverifikasi ffprobe + ekstrak frame tengah tidak kosong.

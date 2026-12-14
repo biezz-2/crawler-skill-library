@@ -46,3 +46,7 @@ Contoh penggunaan: Jalankan python3 -m http.server -d site 8000 untuk studi layo
 ## Sumber + lisensi
 
 Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/vandanar-recreate). Lisensi: Milik Maringai / lihat sumber.
+
+## Deep dive 2026-12-15
+
+Bahan persis, parameter terukur, lisensi, dan deviasi: `research/hist-vandanar-recreate.md` di repo crawler-skill-library. Baca dossier itu sebelum memakai ulang; angka di berkas ini ringkasan katalog.

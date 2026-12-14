@@ -49,7 +49,7 @@ clip ber-<b>data-start/data-duration/data-track-index</b>, timeline GSAP <b>paus
 visual digerakkan <b>data band audio pra-ekstrak per frame</b> (bass→matahari membesar, treble→uap kopi),
 dan bunyinya dibangkitkan prosedural WebAudio saat diputar. Palet warm-editorial resmi skill:
 <code>#F4F1DE #E07A5F #3D405B #81B29A #F2CC8F</code>.</p>
-<div class="err" id="err">GSAP 3.14.2 dari CDN jsDelivr gagal dimuat — komposisi tidak bisa diputar. Periksa koneksi lalu muat ulang.</div>
+<div class="err" id="err">GSAP 3.14.2 lokal di <code>vendor/</code> gagal dimuat — komposisi statis di bawah tetap terlihat, tapi timeline tidak bisa diputar. Periksa folder <code>vendor/</code> lalu muat ulang.</div>
 
 <div class="stagebox">
 <div data-composition-id="kopi-senja" data-start="0" data-duration="8" data-width="1920" data-height="1080" id="comp">
@@ -96,8 +96,7 @@ dan bunyinya dibangkitkan prosedural WebAudio saat diputar. Palet warm-editorial
   &lt;audio id="el-a" data-start="0" data-duration="8"
          data-track-index="4" data-volume="1"&gt;&lt;/audio&gt;
 &lt;/div&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/
-  gsap@3.14.2/dist/gsap.min.js"&gt;&lt;/script&gt;
+&lt;script src="vendor/gsap.min.js"&gt;&lt;/script&gt; &lt;!-- GSAP 3.14.2, vendor lokal dari jsDelivr --&gt;
 const tl = gsap.timeline({paused:true});
 window.__timelines["kopi-senja"] = tl;</pre>
 <p style="margin-top:10px">Layout dibangun sebagai hero frame statis dulu (flex + padding), masuk dengan
@@ -116,11 +115,11 @@ clip setrack, dan registrasi <code>window.__timelines</code>. Render MP4 tidak d
 <footer>Atribusi: HyperFrames oleh <a href="https://hyperframes.heygen.com">HeyGen</a> —
 plugin <a href="https://github.com/openai/plugins/tree/main/plugins/hyperframes">openai/plugins/plugins/hyperframes</a>,
 upstream <a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a> (Apache-2.0);
-GSAP 3.14.2 via jsDelivr. Deviasi: bunyi prosedural WebAudio menggantikan file audio (visual tetap dari band
+GSAP 3.14.2 divendor lokal di <code>vendor/</code> dari jsDelivr (lihat <code>vendor/NOTICE.md</code>), jadi komposisi tampil tanpa jaringan. Deviasi: bunyi prosedural WebAudio menggantikan file audio (visual tetap dari band
 deterministik pra-ekstrak sesuai kontrak, tanpa equalizer/waveform sesuai larangan skill), panggung diskala dari
 1920×1080, tanpa render MP4. Dossier: <code>research/hyperframes.md</code>.</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 if(!window.gsap){$("err").style.display="block";throw new Error("gsap missing")}

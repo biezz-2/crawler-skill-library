@@ -50,3 +50,7 @@ Contoh penggunaan: Pakai master bersih untuk tambah musik/SFX sendiri; pakai pro
 ## Sumber + lisensi
 
 Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/blender-3d-engineering-video/jobs/kulkas). Lisensi: Milik Maringai / lihat sumber.
+
+## Deep dive 2026-12-15
+
+Bahan persis, parameter terukur, lisensi, dan deviasi: `research/hist-kulkas-video.md` di repo crawler-skill-library. Baca dossier itu sebelum memakai ulang; angka di berkas ini ringkasan katalog.

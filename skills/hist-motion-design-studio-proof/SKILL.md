@@ -49,3 +49,7 @@ Contoh penggunaan: Pakai proof ini sebagai bukti pipeline jalan sebelum mengisi 
 ## Sumber + lisensi
 
 Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/motion-design-studio). Lisensi: Milik Maringai / lihat sumber.
+
+## Deep dive 2026-12-15
+
+Bahan persis, parameter terukur, lisensi, dan deviasi: `research/hist-motion-design-studio-proof.md` di repo crawler-skill-library. Baca dossier itu sebelum memakai ulang; angka di berkas ini ringkasan katalog.

@@ -124,3 +124,13 @@ tautan di kaki demo.
 - Perilaku pemutar pet di aplikasi Codex live selain kontrak CSS background
   position yang dinyatakan codex-pet-contract.md.
 - Kualitas hasil $imagegen untuk strip (tidak dijalankan).
+
+## Video contoh
+
+`demos/hatch-pet-skill/example.mp4` — 6,0 dtk, H.264 960×540@30, 180 frame,
+151.533 byte. Metode: tangkap frame demo lokal via Chromium headless-shell
+(cache Playwright) + CDP sederhana — state dilangkahkan deterministik memakai
+tabel durasi per frame `ROWS` milik demo sendiri, empat state berurutan
+masing-masing 1,5 dtk: `running-right` → `jumping` → `waving` → `review`;
+viewport 1200×675 diskala FFmpeg (libx264, CRF 23, yuv420p, faststart) ke
+960×540. Tanpa audio. Diverifikasi ffprobe + ekstrak frame tengah tidak kosong.

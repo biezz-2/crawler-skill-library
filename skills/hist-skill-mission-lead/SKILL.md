@@ -7,42 +7,37 @@ description: Pakai ulang aset histori "Skill Mission Lead" dari workspace Maring
 
 Status: **selesai** · Path lokal: `~/workspace/custom-skills/mission_lead`
 
-Skill asli yang sudah ada: `~/workspace/custom-skills/mission_lead/SKILL.md` — baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang.
+Skill asli yang sudah ada: `~/workspace/custom-skills/mission_lead/SKILL.md` — baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang. Dossier deep dive: `research/hist-skill-mission-lead.md`.
 
 ## Kapan dipakai
 
-Skill custom untuk menjalankan pekerjaan besar sebagai misi: definisi selesai, rencana dengan cek per langkah, eksekusi, verifikasi, dan laporan status. Isi folder 2 file, 3.621 byte.
+Pekerjaan besar multi-langkah yang butuh artefak final terverifikasi, dijalankan sebagai misi bukan rantai prompt lepas. Dipasangkan dengan Operator Briefing (suara, label kebenaran, gerbang persetujuan).
 
-Contoh penggunaan: Pakai untuk pekerjaan multi-langkah yang butuh artefak final terverifikasi.
+Isi folder terverifikasi 2026-12-15: 2 file / 3.621 byte — SKILL.md 3.383, skill.yaml 238. Tanpa referensi/script/LICENSE.
 
 ## Input yang dibutuhkan
 
-- Tujuan pekerjaan besar
+- Tujuan pekerjaan besar; cakupan yang disetujui
 
-## Workflow (yang dulu dipakai / cara pakai ulang)
+## Workflow
 
-1. Definisikan done dan bukti pembuktinya
-2. Pecah langkah berurutan dengan cek masing-masing
-3. Eksekusi dalam cakupan yang disetujui
-4. Verifikasi terhadap kriteria done
-5. Lapor status done/untested/needs input
+1. Definisikan done dalam dua baris + artefak yang dibuka pengguna + cek pembuktinya; asumsi reversibel dinyatakan terbuka.
+2. Pecah sub-tugas bernomor urutan dependensi, tiap langkah punya cek; bukti tersulit/terisiko dulu; serialkan edit yang menyentuh repo/mesin/file sama.
+3. Eksekusi end-to-end dalam cakupan; periksa keadaan aktual saat laporan gagal; progres tanpa mengarang waktu selesai.
+4. Verifikasi hasil gabungan terhadap kriteria done asli; pisahkan terverifikasi vs belum teruji.
+5. Lapor apa/di mana/cara pakai/yang terbuka + satu baris status DONE / UNTESTED / NEEDS INPUT.
 
-## Output
+## Jebakan umum / batas jujur
 
-- SKILL.md 3.383 byte
-- skill.yaml
-- Total 2 file / 3.621 byte
+- Persetujuan tetap wajib sebelum hapus data, belanja, kirim pesan, terbit, push production, bahkan di tengah run otonom panjang.
+- Sukses satu langkah tidak mewakili seluruh misi; tantang asumsi kapasitas/biaya/jadwal tak realistis sejak awal.
+
+Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skills/mission_lead). Lisensi: Milik Maringai / lihat sumber; tidak ada file LICENSE di folder skill.
 
 ## QA/verifikasi
 
 - Pastikan berkas di path lokal di atas masih ada sebelum mengklaim aset ini bisa dipakai.
-- Video besar tidak disalin ke repo library; hanya metadata + cover SVG. Ambil berkas asli dari path lokal.
 - Jangan salin nama kontak/nomor WhatsApp asli dari aset mana pun ke laporan, commit, atau data demo.
-
-## Jebakan umum / batas jujur
-
-- Persetujuan tetap wajib sebelum hapus data, belanja, kirim pesan, terbit, atau push production.
 
 ## Sumber + lisensi
 
-Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skills/mission_lead). Lisensi: Milik Maringai / lihat sumber.

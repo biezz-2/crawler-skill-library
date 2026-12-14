@@ -31,7 +31,7 @@ button.on{background:#1a1712;color:#f5efe3}
 .tech{border:2px solid #d8cdb2;border-radius:12px;padding:12px;cursor:pointer;background:#fff;text-align:left}
 .tech:hover{border-color:#166534}.tech.sel{border-color:#166534;background:#eef6ee}
 .tech b{display:block;font-size:15px}.tech span{font-size:12px;color:#166534;font-family:ui-monospace,monospace}
-.stage2{background:#171410;color:#f5efe3;border-radius:14px;min-height:230px;display:grid;place-items:center;overflow:hidden;position:relative;padding:20px;text-align:center}
+.stage2{background:#fffdf6;color:#1a1712;border:2px solid #1a1712;border-radius:14px;min-height:230px;display:grid;place-items:center;overflow:hidden;position:relative;padding:20px;text-align:center}
 .demo{font-family:Georgia,serif;font-size:40px}
 .a-kin span{display:inline-block;animation:kin 1.6s ease-in-out infinite alternate}
 @keyframes kin{from{transform:translateY(14px);opacity:.3}to{transform:none;opacity:1}}
@@ -48,41 +48,40 @@ button.on{background:#1a1712;color:#f5efe3}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Video Code Studio</h1>
-<p class="lede">Routing katalog 662 skill video, bedah video referensi menjadi spec remake, dan produksi film code-only sampai ekspor terverifikasi (ffprobe).</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/video_code_studio · 23 file / 852.758 byte</span></div></header>
+<p class="lede">Routing katalog 662 skill video open-source (snapshot 2026-12-11: SAFE 640, CAUTION 22), bedah video referensi menjadi spec remake, dan produksi film code-only sampai ekspor terverifikasi (ffprobe). Kartu di bawah entri katalog asli, bukan teknik karangan.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/video_code_studio · 23 file / 852.758 byte</span></div></header>
 
-<div class="grid"><section class="card"><h2>Katalog teknik (contoh dari 662 entri)</h2>
+<div class="grid"><section class="card"><h2>Routing katalog: contoh entri asli (12 dari 662)</h2>
 <div class="filters" id="filters"></div><div class="techgrid" id="techgrid"></div>
-<p class="note">Katalog aslinya: <span class="mono">resources/skills_catalog.json</span> di folder skill (23 file / 852.758 byte), di-query dengan <span class="mono">scripts/query_skills.py</span>. Entri berating CAUTION tidak boleh auto-run.</p></section>
-<aside class="card"><h2>Panggung mini</h2><div class="stage2" id="stage2"></div>
-<h2 style="margin-top:16px" id="dtitle">Pilih teknik</h2><p class="note" id="ddesc">Klik kartu teknik untuk melihat contoh geraknya dan kapan dipakai dalam film code-only.</p></aside></div>
+<p class="note">Stars/lisensi/grade = snapshot katalog <span class="mono">resources/skills_catalog.json</span> 2026-12-11, bukan live. Query nyata: <span class="mono">python3 scripts/query_skills.py -c promo -q "product launch" --safe-only -n 5</span>. 22 entri CAUTION tidak ditampilkan di sini dan tidak boleh auto-run tanpa persetujuan eksplisit.</p></section>
+<aside class="card"><h2>Detail entri + perintahnya</h2><div class="stage2" id="stage2"></div>
+<h2 style="margin-top:16px" id="dtitle">Pilih entri</h2><p class="note" id="ddesc">Klik kartu untuk melihat kategori, grade, lisensi, dan perintah query yang menemukannya.</p>
+<p class="note">Mode bedah referensi: <span class="mono">python3 scripts/reverse_video_probe.py referensi.mp4 -o out/bedah --scene-threshold 0.30 --min-shot 0.35</span> lalu inspeksi storyboard sendiri, pisahkan bukti teramati vs inferensi. Mode produksi: kunci kontrak, storyboard beat, cek 8–12 keyframe, render, ffprobe.</p></aside></div>
 
-<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Query katalog: query_skills.py</li><li>Probe referensi: reverse_video_probe.py</li><li>Kunci kontrak delivery</li><li>Storyboard beat, cek 8–12 keyframe, render, ffprobe</li></ol></section>
+<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Query katalog: query_skills.py</li><li>Shortlist SAFE beralasan</li><li>Probe referensi: reverse_video_probe.py</li><li>Kunci kontrak delivery</li><li>Storyboard beat, cek 8–12 keyframe, render, ffprobe</li></ol></section>
 </div><script>
-const techs=[
-['Tipografi kinetik','tipografi','kin','Kata masuk per suku dengan spring; headline jadi aktor utama.'],
-['Caption kata-per-kata','tipografi','kin','Kata menyala mengikuti timing narasi; wajib untuk video vertikal.'],
-['Orbit 3D produk','3d','spin','Kamera mengelilingi objek terlacak; frame murni fungsi waktu.'],
-['Turntable model','3d','spin','Model berlisensi diputar 360° untuk bukti bentuk nyata.'],
-['Grafik batang tumbuh','data','bars','Angka naik bersama batangnya; odometer untuk nilai akhir.'],
-['Peta aliran / diagram','data','bars','Alur proses digambar bertahap, label muncul saat dibutuhkan.'],
-['Wipe diagonal','transisi','wipe','Sapuan warna aksen mengganti seksi tanpa potongan kasar.'],
-['Morph bentuk','transisi','zoom','Bubble chat berubah jadi jendela aplikasi, satu objek berkesinambungan.'],
-['Gelombang suara','audio','wave','Visual mengikuti amplitudo VO; bunyi kontak di beat visual.'],
-['Zoom kamera follow','3d','zoom','Kamera mengejar titik klik, lalu settle di frame bukti.'],
-['Stamp / cap bukti','tipografi','zoom','Cap menghantam frame sebagai tanda selesai yang terbaca sekejap.'],
-['Partikel ter-seed','transisi','wave','Konfeti deterministik: seed sekali, render ulang identik.']];
-const cats=['semua','tipografi','3d','data','transisi','audio'];
+const entries=[
+['heygen-com/hyperframes','general',98745,'Apache-2.0','tested','Tulis HTML, render MP4; editor video AI open-source dari HeyGen.'],
+['nexu-io/openmotion','general',19640,'Apache-2.0','','Alternatif motion terbuka: video referensi jadi animasi yang bisa diedit.'],
+['feitangyuan/onetake','promo',5146,'NOASSERTION','tested','Film motion tanpa potong slide: tiap beat tumbuh dari beat sebelumnya.'],
+['echris6/motion-video-kit','promo',1514,'MIT','tested','Kit skill film bisnis premium dengan loop kritikus independen.'],
+['EverMind-AI/Raven/skills/git-story-film','explainer',6476,'Apache-2.0','','Film animasi gambar tangan dua menit dari histori git sebuah repo.'],
+['Alisa0808/vox-director','explainer',3543,'MIT','','Satu topik jadi video explainer kolase kertas gaya Vox.'],
+['kaomei/stickman-video-director','shorts',11272,'MIT','','Naskah jadi video stickman animasi untuk format vertikal.'],
+['artemnovitckii/claude-animation-skills','shorts',2498,'MIT','','Sebelas skill animasi untuk reels tanpa footage.'],
+['diffusionstudio/lottie','motion',5899,'MIT','tested','Generate animasi Lottie siap produksi.'],
+['alexgreensh/anidoodle','motion',3063,'Apache-2.0','','Seni dan animasi ditulis sebagai kode, loop interaktif.'],
+['FireRedTeam/FireRed-OpenStoryline','editing',3805,'Apache-2.0','','Agen editing video AI: footage mentah jadi storyline.'],
+['Agentchengfeng/chengfeng-videocut-skills','editing',3316,'Apache-2.0','','Skill potong video untuk agen coding.']];
+const cats=['semua','general','promo','explainer','shorts','motion','editing'];
 const fbox=document.getElementById('filters'),grid=document.getElementById('techgrid'),stage=document.getElementById('stage2');
-function demoHTML(kind){if(kind=='kin')return '<div class="demo a-kin"><span>Ringan.</span> <span>Native.</span></div>';
-if(kind=='spin')return '<div class="a-spin"></div>';
-if(kind=='bars')return '<div class="a-bars">'+'<i></i>'.repeat(6)+'</div>';
-if(kind=='wipe')return '<div class="demo a-wipe">SEKSI BARU</div>';
-if(kind=='wave')return '<div class="a-wave">'+Array.from({length:14},(_,i)=>'<i style="animation-delay:'+(i*0.06)+'s"></i>').join('')+'</div>';
-return '<div class="demo a-zoom">TERKIRIM ✓</div>';}
-function render(cat){grid.innerHTML='';techs.filter(t=>cat=='semua'||t[1]==cat).forEach(t=>{
-const b=document.createElement('button');b.className='tech';b.innerHTML='<span>'+t[1].toUpperCase()+'</span><b>'+t[0]+'</b>';
+function fmt(n){return n.toLocaleString('id-ID');}
+function render(cat){grid.innerHTML='';entries.filter(e=>cat=='semua'||e[1]==cat).forEach(e=>{
+const b=document.createElement('button');b.className='tech';
+b.innerHTML='<span>'+e[1].toUpperCase()+' · SAFE'+(e[4]?' · TESTED':'')+'</span><b>'+e[0]+'</b><span>★ '+fmt(e[2])+' · '+e[3]+'</span>';
 b.onclick=()=>{grid.querySelectorAll('.tech').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
-stage.innerHTML=demoHTML(t[2]);document.getElementById('dtitle').textContent=t[0];document.getElementById('ddesc').textContent=t[3];};
+stage.innerHTML='<div class="demo a-kin"><span>'+e[1]+'</span></div>';
+document.getElementById('dtitle').textContent=e[0];
+document.getElementById('ddesc').textContent=e[5]+' Grade SAFE, lisensi '+e[3]+', ★ '+fmt(e[2])+' (snapshot 2026-12-11). Ditemukan dengan: query_skills.py -c '+e[1]+' --safe-only. Rekomendasikan hanya dengan alasan yang cocok brief, bukan karena stars.';};
 grid.appendChild(b);});}
 cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c=='semua'?'Semua':c.toUpperCase();if(i==0)b.className='on';
 b.onclick=()=>{fbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(c);};fbox.appendChild(b);});

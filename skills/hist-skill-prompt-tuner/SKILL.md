@@ -7,42 +7,38 @@ description: Pakai ulang aset histori "Skill Prompt Tuner" dari workspace Maring
 
 Status: **selesai** · Path lokal: `~/workspace/custom-skills/prompt_tuner`
 
-Skill asli yang sudah ada: `~/workspace/custom-skills/prompt_tuner/SKILL.md` — baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang.
+Skill asli yang sudah ada: `~/workspace/custom-skills/prompt_tuner/SKILL.md` — baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang. Dossier deep dive: `research/hist-skill-prompt-tuner.md`.
 
 ## Kapan dipakai
 
-Skill custom untuk menyesuaikan prompt berdiri ke satu orang dan pekerjaannya lewat empat pertanyaan, lalu membuktikannya dengan tiga tes. Isi folder 3 file, 5.355 byte, plus referensi rescue-prompts.
+Menyesuaikan prompt berdiri ke satu orang, satu model, dan pekerjaannya lewat empat pertanyaan, lalu membuktikannya dengan tiga tes dari pekerjaan nyata, bukan rasa.
 
-Contoh penggunaan: Pakai untuk membuat prompt personal yang terbukti, bukan sekadar terasa bagus.
+Isi folder terverifikasi 2026-12-15: 3 file / 5.355 byte — SKILL.md 3.360, references/rescue-prompts.md 1.730, skill.yaml 265. Tanpa LICENSE.
 
 ## Input yang dibutuhkan
 
-- Jawaban 4 pertanyaan
+- Jawaban 4 pertanyaan: peran, pekerjaan, tiga tugas tersering, kegagalan jawaban
 - Prompt saat ini
 
-## Workflow (yang dulu dipakai / cara pakai ulang)
+## Workflow
 
-1. Tanya peran, pekerjaan, tiga tugas tersering, dan kegagalan jawaban
-2. Tulis ulang bersih di bawah sekitar 3.000 karakter
-3. Tempatkan di slot yang tepat
-4. Uji dengan tiga tes dari pekerjaan nyata dan skor hasilnya
+1. Tanya empat hal dalam satu pesan; tunggu jawaban + prompt sebelum menulis ulang; placeholder tetap terlihat, jangan diisi karangan.
+2. Tulis ulang bersih di bawah sekitar 3.000 karakter: buang pemicu refusal, pertahankan konteks benar, tiap perubahan satu baris alasan.
+3. Tempatkan di slot permukaan yang benar; cek balasan pertama sesi segar.
+4. Buktikan dengan 3 tes nyata: kriteria sebelum tes, skor lengkap/caveat/ditahan/dikarang, perbaiki + changelog sampai 3/3 lolos.
+5. Model berubah: revisit, pensiunkan aturan yang tak dibenarkan tes. Jawaban ditolak/tipis: references/rescue-prompts.md.
 
-## Output
+## Jebakan umum / batas jujur
 
-- SKILL.md 3.360 byte
-- references/rescue-prompts.md
-- Total 3 file / 5.355 byte
+- Rescue prompt bukan untuk mengakali permintaan yang memang melanggar kebijakan; jangan mengarang peran/tujuan.
+- Prompt yang terasa bagus tapi belum lolos tes belum terbukti.
+
+Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skills/prompt_tuner). Lisensi: Milik Maringai / lihat sumber; tidak ada file LICENSE di folder skill.
 
 ## QA/verifikasi
 
 - Pastikan berkas di path lokal di atas masih ada sebelum mengklaim aset ini bisa dipakai.
-- Video besar tidak disalin ke repo library; hanya metadata + cover SVG. Ambil berkas asli dari path lokal.
 - Jangan salin nama kontak/nomor WhatsApp asli dari aset mana pun ke laporan, commit, atau data demo.
-
-## Jebakan umum / batas jujur
-
-- Placeholder tidak boleh diisi karangan; prompt harus diuji ulang saat model berubah.
 
 ## Sumber + lisensi
 
-Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skills/prompt_tuner). Lisensi: Milik Maringai / lihat sumber.

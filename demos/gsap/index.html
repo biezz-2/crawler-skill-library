@@ -38,10 +38,10 @@ svg.rute{width:100%;height:auto;background:#141714;border:1px solid var(--line);
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:13px;line-height:1.6}
 footer a{color:var(--green)}
 </style></head><body><div class="wrap">
-<p class="kicker">GSAP 3.15.1 · GREENSOCK · CDN JSDELIVR</p>
+<p class="kicker">GSAP 3.15.1 · GREENSOCK · VENDOR LOKAL (OFFLINE)</p>
 <h1 id="headline">Animasi tanpa tebakan.</h1>
-<p class="sub">Mesinnya GSAP asli, bukan tiruan: core + ScrollTrigger + MotionPathPlugin dari <code>cdn.jsdelivr.net/npm/gsap@3.15.1</code>. Default tween GSAP adalah <code>duration:0.5</code> dan <code>ease:"power1.out"</code> — di bawah ini semuanya dinyatakan eksplisit agar bisa diaudit.</p>
-<div class="fallback" id="fallback">CDN GSAP tidak terjangkau (offline/headless tanpa jaringan). Konten tetap terbaca dalam keadaan akhir; sambungkan jaringan lalu muat ulang untuk melihat timeline, ease race, MotionPath, dan ScrollTrigger berjalan.</div>
+<p class="sub">Mesinnya GSAP asli, bukan tiruan: core + ScrollTrigger + MotionPathPlugin disalin utuh ke <code>vendor/</code> dari <code>cdn.jsdelivr.net/npm/gsap@3.15.1</code>, jadi tetap jalan tanpa jaringan. Default tween GSAP adalah <code>duration:0.5</code> dan <code>ease:"power1.out"</code> — di bawah ini semuanya dinyatakan eksplisit agar bisa diaudit.</p>
+<div class="fallback" id="fallback">File GSAP lokal di <code>vendor/</code> gagal dimuat. Konten di bawah tetap terbaca dalam keadaan akhir (kartu, lane ease, rute kurir, batang ScrollTrigger); periksa folder <code>vendor/</code> lalu muat ulang.</div>
 
 <section class="stage" aria-label="Timeline utama">
 <div class="kartu-row">
@@ -70,7 +70,7 @@ footer a{color:var(--green)}
 <circle cx="60" cy="240" r="7" fill="#88ce02"/><circle cx="840" cy="110" r="7" fill="#e8a33d"/>
 <text x="44" y="272" fill="#a7b09b" font-size="15">Gudang Cikarang</text>
 <text x="726" y="86" fill="#a7b09b" font-size="15">Pelanggan Bekasi</text>
-<g id="kurir"><rect x="-17" y="-12" width="34" height="24" rx="6" fill="#88ce02"/><path d="M17,0 L27,-6 L27,6 Z" fill="#e8a33d"/></g>
+<g id="kurir" transform="translate(60,240)"><rect x="-17" y="-12" width="34" height="24" rx="6" fill="#88ce02"/><path d="M17,0 L27,-6 L27,6 Z" fill="#e8a33d"/></g>
 </svg>
 <div class="controls"><button class="btn" id="routeBtn" type="button">Kirim paket</button>
 <input type="range" id="routeScrub" min="0" max="1000" value="0" aria-label="Scrub rute">
@@ -84,11 +84,11 @@ footer a{color:var(--green)}
 <p class="note" style="margin:12px 0 0">Terus scroll — ketiga batang mencapai penuh tepat saat panel selesai melewati viewport.</p>
 </div></div>
 
-<footer>Atribusi: GSAP oleh <a href="https://github.com/greensock/GSAP">GreenSock</a>, gratis termasuk semua plugin berkat Webflow, lisensi Standard “no charge” (<a href="https://gsap.com/standard-license">gsap.com/standard-license</a>). Library dimuat dari CDN, tidak disalin ke repo. Deviasi tercatat di <code>research/gsap.md</code>.</footer>
+<footer>Atribusi: GSAP oleh <a href="https://github.com/greensock/GSAP">GreenSock</a>, gratis termasuk semua plugin berkat Webflow, lisensi Standard “no charge” (<a href="https://gsap.com/standard-license">gsap.com/standard-license</a>). Library divendor lokal di <code>vendor/</code> (lihat <code>vendor/NOTICE.md</code>) agar demo tampil offline; header lisensi tiap file dipertahankan. Deviasi tercatat di <code>research/gsap.md</code>.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
 <script>
 const EASES=["none","power1.out","power2.out","power3.out","power4.out","back.out(1.7)","elastic.out(1,0.3)","bounce.out","expo.out","sine.inOut"];
 const lanes=document.getElementById("lanes");

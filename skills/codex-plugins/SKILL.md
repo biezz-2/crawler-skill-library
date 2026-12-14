@@ -1,71 +1,101 @@
 ---
 name: codex-plugins
-description: Repo openai/plugins terverifikasi berjudul OpenAI Plugins.
+description: Memilih, meninjau, dan memasang plugin Codex dari marketplace resmi openai-curated (repo openai/plugins, 65 plugin) — membaca manifest .codex-plugin/plugin.json, kebijakan instalasi/autentikasi, dan lisensi per plugin sebelum menyetujui akses apa pun.
 ---
 
-# Codex Plugins
+# Codex Plugins — katalog openai-curated dan cara meninjaunya
 
 ## Kapan dipakai
 
-Saat kemampuan Codex perlu diperluas lewat plugin.
+- Kemampuan Codex perlu diperluas: konektor aplikasi (Figma, Notion, Gmail, Slack…),
+  skill terbundel (build-web-apps, build-ios-apps, remotion…), server MCP, atau hook.
+- Menilai plugin sebelum memasang: apa yang dibundel, kapan autentikasi diminta, lisensi
+  apa yang berlaku.
+- Menyusun marketplace sendiri untuk repo/tim mengikuti format yang sama.
 
 ## Input
 
-- Codex
-- Kebutuhan plugin
+- Codex (CLI/aplikasi) dan kebutuhan konkret: aplikasi yang mau dihubungkan atau workflow
+  yang mau dibundel.
+- Akun layanan terkait bila plugin meminta autentikasi (58 dari 65 meminta saat instalasi).
+- Lingkungan uji untuk pemasangan pertama; data non-sensitif untuk uji alur.
+
+## Fakta katalog [VERIFIED 2026-12-15, openai/plugins @ 89a096c]
+
+- Marketplace bawaan `.agents/plugins/marketplace.json`: nama `openai-curated`,
+  displayName "Codex official", **65 plugin**, semua `installation: AVAILABLE`,
+  `source.path: ./plugins/<nama>`. Pengguna API key memakai
+  `.agents/plugins/api_marketplace.json` terpisah.
+- Kategori: Developer Tools 27, Productivity 12, Creativity 9, Communication 5,
+  Education & Research 4, Data & Analytics 3, Finance 2, Security 1,
+  Business & Operations 1, Scientific Research 1.
+- Autentikasi `ON_INSTALL` 58; `ON_USE` 7 (build-web-apps, build-web-data-visualization,
+  codex-security, product-design, data-analytics, creative-production,
+  public-equity-investing). `products: [CODEX]` pada 15 entri.
+- Contoh kaya yang disorot README: figma (use_figma, Code to Canvas, Code Connect),
+  notion, build-ios-apps, build-macos-apps, build-web-apps, expo, netlify, remotion,
+  google-slides.
+- Anatomi plugin: manifest wajib `.codex-plugin/plugin.json`; opsional `skills/`,
+  `.app.json`, `.mcp.json`, `agents/`, `commands/`, `hooks.json`, `assets/`.
+  Manifest membawa `name` (kebab-case, identitas + namespace), `version`, `description`,
+  `author`, `license`, `keywords`, penunjuk komponen, dan `interface` (displayName,
+  short/longDescription, capabilities, defaultPrompt, brandColor, logo, tautan
+  privasi/ketentuan).
 
 ## Workflow
 
-Instalasi/akses: `Ikuti README plugin di repo tersebut`
-
-1. Inventarisasi plugin di repo openai/plugins.
-2. Baca README plugin yang relevan.
-3. Periksa izin dan dependensi plugin.
-4. Pasang pada lingkungan uji Codex.
-5. Uji satu alur kerja.
-6. Dokumentasikan commit plugin.
-
-Catatan pelaksanaan:
-
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+1. **Inventarisasi dari marketplace, bukan dari ingatan**: baca
+   `.agents/plugins/marketplace.json`, saring kategori + kebijakan auth. Catat commit
+   repo — katalog berubah.
+2. **Baca manifest plugin incaran** (`plugins/<nama>/.codex-plugin/plugin.json`):
+   versi, penulis, lisensi, kapabilitas (Interactive/Read/Write), permukaan yang dibundel
+   (skills/apps/MCP/hooks), prompt bawaan, tautan privasi dan ketentuan. Contoh
+   terverifikasi: figma 2.0.20 (lisensi ketentuan developer Figma, skills + .app.json),
+   build-web-apps 0.1.2 (OpenAI, MIT, skills saja), notion 0.1.7 (MIT, skills + .app.json
+   + .mcp.json).
+3. **Nilai izin sebelum memasang**: `ON_INSTALL` berarti login diminta di muka — pastikan
+   akun dan cakupan aksesnya memang mau diberikan ke plugin itu. Plugin berkapabilitas
+   Write dan yang membawa hooks/MCP layak tinjauan ekstra; hook tidak jalan sebelum
+   ditinjau/dipercaya pengguna.
+4. **Tambahkan marketplace** ke Codex: `codex plugin marketplace add openai/plugins`
+   [LIKELY — dari dokumentasi plugin Codex terindeks; verifikasi di versi Codex-mu],
+   lalu pasang plugin dari direktori plugin.
+5. **Uji satu alur** dengan prompt bawaan manifest (mis. Figma: "Inspect a Figma design
+   and implement it in code") pada data non-sensitif, di lingkungan uji dulu.
+6. **Dokumentasikan**: nama, versi manifest, commit repo, kebijakan auth, lisensi, dan
+   tanggal pemasangan — supaya pembaruan katalog bisa diaudit.
 
 ## Output
 
-- Plugin Codex terpasang dan teruji
-
-Contoh penggunaan: Menambah plugin Codex setelah meninjau izinnya.
+- Plugin terpasang dan teruji satu alur, dengan catatan versi/commit/izin/lisensi.
+- Keputusan sadar per plugin: pasang, tunda (auth/izin), atau tolak (lisensi/kapabilitas).
 
 ## QA/verifikasi
 
-- Baca manifest/README sebelum instalasi.
-- Uji dengan data non-sensitif.
-- Catat commit dan izin.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- Manifest dibaca sebelum instalasi, bukan sesudah; lisensi per plugin dicatat.
+- Alur uji tidak menyentuh data produksi; kapabilitas Write terbukti hanya pada target uji.
+- Versi terpasang cocok dengan manifest pada commit yang dicatat.
 
 ## Jebakan umum
 
-- Tidak ada lisensi terdeteksi via API.
-- Plugin dapat meminta akses luas.
-- Isi repo dapat berubah; catat commit.
+- **Repo tanpa LICENSE akar**: jangan anggap seluruh isi bebas pakai ulang. Lisensi
+  berlaku per plugin dari manifestnya (MIT, ketentuan developer vendor, dll).
+- Nama plugin tidak menceritakan izinnya: `gmail`/`slack`/`stripe` meminta auth saat
+  instalasi dan bisa berkapabilitas Write — baca manifestnya.
+- Katalog hidup: 65 plugin adalah potret 2026-12-15; selalu catat commit.
+- Marketplace API-key berbeda file-nya; jangan campur kebijakan keduanya.
 
 ## Sumber + lisensi
 
-- Sumber awal: https://t.co/F1lx5TqPxE
-- URL ter-resolve: https://github.com/openai/plugins
-- Status HTTP saat dicek: 200
-- Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
-- Tingkat verifikasi: verified.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
+- Repo: https://github.com/openai/plugins (OpenAI) @ `89a096c`, dicek 2026-12-15.
+  Marketplace: `.agents/plugins/marketplace.json` (blob `ea8a0c4`).
+- Lisensi repo: tidak ada LICENSE akar / tidak terdeteksi GitHub — perlakukan per plugin.
+- Dossier deep dive: `research/codex-plugins.md`. Demo katalog 65 plugin:
+  `demos/codex-plugins/index.html`.
 
 ## Checklist rilis
 
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- [ ] Manifest + lisensi plugin dibaca dan dicatat.
+- [ ] Kebijakan auth dan kapabilitas Write disetujui sadar.
+- [ ] Uji alur di lingkungan uji lolos.
+- [ ] Versi + commit katalog terdokumentasi.

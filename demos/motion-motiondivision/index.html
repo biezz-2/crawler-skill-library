@@ -39,10 +39,10 @@ h2.sec{font-size:28px;margin:46px 0 6px;letter-spacing:-.01em}
 footer{margin-top:42px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:13px;line-height:1.65}
 footer a{color:var(--blue)}
 </style></head><body><div id="progress"></div><div class="wrap">
-<p class="kicker">MOTION · MOTIONDIVISION · NPM motion@12.43.0 VIA CDN ESM</p>
+<p class="kicker">MOTION · MOTIONDIVISION · NPM motion@12.43.0 · VENDOR LOKAL ESM (OFFLINE)</p>
 <h1>Pegasnya asli. Tarik saja.</h1>
-<p class="sub">Demo ini memuat Motion sungguhan sebagai modul ES dari CDN dan memakai API JavaScript resminya — <code>animate</code>, <code>inView</code>, <code>scroll</code>. Default spring menurut docs: <code>stiffness:100, damping:10, mass:1</code>. Lepas tiketnya dengan lemparan: velocity tanganmu diteruskan ke spring pulang, persis perilaku yang didokumentasikan.</p>
-<div class="fallback" id="fallback">CDN ESM Motion tidak terjangkau (offline/headless tanpa jaringan). Konten tetap terbaca; sambungkan jaringan lalu muat ulang untuk merasakan spring, inView, dan scroll aslinya.</div>
+<p class="sub">Demo ini memuat Motion sungguhan sebagai modul ES dari <code>vendor/</code> lokal (bundle ESM jsDelivr yang sama, disalin utuh) dan memakai API JavaScript resminya — <code>animate</code>, <code>inView</code>, <code>scroll</code>. Default spring menurut docs: <code>stiffness:100, damping:10, mass:1</code>. Lepas tiketnya dengan lemparan: velocity tanganmu diteruskan ke spring pulang, persis perilaku yang didokumentasikan.</p>
+<div class="fallback" id="fallback">Modul Motion lokal di <code>vendor/</code> gagal dimuat. Tiket, panel spring, dan jadwal di bawah tetap terbaca; periksa folder <code>vendor/</code> lalu muat ulang untuk merasakan spring, inView, dan scroll aslinya.</div>
 
 <div class="grid">
 <section class="stage" id="stage" aria-label="Panggung tarik tiket">
@@ -79,12 +79,12 @@ footer a{color:var(--blue)}
 <div class="baris"><b>21.15 — Penutup + kembang api</b><span>keluar lewat gerbang B dan C</span></div>
 </div>
 
-<footer>Atribusi: Motion oleh <a href="https://github.com/motiondivision/motion">motiondivision</a> (Matt Perry), lisensi MIT; React memakai <code>motion/react</code>, Vue memakai <code>motion-v</code>. Motion+ berbayar dan tidak dipakai di sini. Repo main sudah 15.0.2, demo memaku npm terbit 12.43.0 — deviasi tercatat di <code>research/motion-motiondivision.md</code>.</footer>
+<footer>Atribusi: Motion oleh <a href="https://github.com/motiondivision/motion">motiondivision</a> (Matt Perry), lisensi MIT; React memakai <code>motion/react</code>, Vue memakai <code>motion-v</code>. Motion+ berbayar dan tidak dipakai di sini. Repo main sudah 15.0.2, demo memaku npm terbit 12.43.0 yang divendor lokal di <code>vendor/</code> (MIT, lihat <code>vendor/NOTICE.md</code>) — deviasi tercatat di <code>research/motion-motiondivision.md</code>.</footer>
 </div>
 <script type="module">
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let M=null;
-try{ M=await import("https://cdn.jsdelivr.net/npm/motion@12.43.0/+esm"); }
+try{ M=await import("./vendor/motion.js"); }
 catch(e){ $("#fallback").style.display="block"; $$(".baris").forEach(b=>b.style.opacity=1); }
 if(M){
  const {animate,inView,scroll}=M;

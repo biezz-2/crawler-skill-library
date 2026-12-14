@@ -43,7 +43,7 @@ button.on{background:#1a1712;color:#f5efe3}
 <p><span class="ro">READ-ONLY · TIDAK BISA TRADING</span></p>
 <div class="grid"><section class="card"><h2>Lima agen observer</h2><div class="agents" id="agents"></div>
 <p class="note">Mode PREPARE: disiapkan <i>sebelum</i> bot pertama ada. Skill ini belum berarti bot-nya sudah dibangun.</p></section>
-<aside><section class="card"><h2>Log observasi (mock)</h2><div class="log" id="log">observer belum jalan…</div>
+<aside><section class="card"><h2>Log kasus kalibrasi skill (fiktif, angka persis SKILL.md)</h2><div class="log" id="log">observer belum jalan…</div>
 <div style="margin-top:12px;display:flex;gap:8px"><button class="primary" id="toggle">▶ Jalankan observer</button><button id="clear">Bersihkan log</button></div></section>
 <section class="warn" style="margin-top:20px"><b>Peringatan risiko:</b> halaman ini hanya mendemonstrasikan observasi/audit. Bukan sinyal trading, bukan saran finansial. Observer tidak pernah trading, tidak meminta seed/secret, dan strategi tetap milik pengguna. Usulan perubahan hanya sebagai eksperimen yang butuh persetujuan.</section></aside></div>
 
@@ -60,13 +60,15 @@ agents.forEach(([n,r])=>{const d=document.createElement('div');d.className='agen
 d.innerHTML='<b>'+n+'</b><p class="role">'+r+'</p><span class="st"><span class="dotlive"></span><span class="stv">siaga</span></span>';
 abox.appendChild(d);});
 const lines=[
-'[auditor] rekonstruksi keputusan #1042 dari snapshot event store — lengkap',
-'[drift] deviasi perilaku dalam batas baseline, tidak ada eskalasi',
-'[fill] selisih harga eksekusi tercatat untuk tinjauan manusia',
-'[missed] satu kandidat terlewat dicatat beserta alasannya saat itu',
-'[failure] tidak ada kegagalan baru; heartbeat normal',
-'[auditor] event store append-only terverifikasi, tidak ada entri diubah',
-'[drift] usulan eksperimen disiapkan — menunggu persetujuan manusia'];
+'[kalibrasi fiktif] mode PREPARE — belum ada bot, belum ada akun, fixture terpisah dari histori kinerja',
+'[auditor] aturan close>100 + volume>=300; close 101 volume 320, masuk lalu rugi -> RULES_FOLLOWED, hasil negatif saja bukan bukti aturan salah',
+'[hunter] feed independen kualifikasi 12:05 UTC; heartbeat 12:04 + 12:06, tanpa evaluasi 12:05 -> cari receipt, tick scheduler, invocation',
+'[fill] beli 100 @ keputusan 2,00; quote pra-submit 2,03; fill 40@2,04 + 60@2,06; VWAP 2,052; selisih 5,20 + fee 0,30 = total 5,50',
+'[drift] baseline 40/1.000 jendela (4%) vs minggu ini 12/300 (4%) -> selidiki cakupan dulu, bukan strategi',
+'[insiden bersama] candle telat 8 dtk; scheduler evaluasi di 2 dtk, checkpoint maju, candle tak pernah ke strategi, heartbeat tetap sehat',
+'[auditor] menunggu candle tak lengkap itu benar · [hunter] evaluasi lanjutan absen · [fill] tak ada order terkirim',
+'[drift] evaluasi hilang mengelompok di sekitar keterlambatan publikasi · [investigator] reproduksi error checkpoint, uji handler late-data terbatas',
+'[eksperimen] usulan perbaikan disimpan sebagai eksperimen — menunggu persetujuan manusia, observer tidak deploy apa pun'];
 const log=document.getElementById('log');let timer=null,i=0,sec=0;
 const btn=document.getElementById('toggle');
 btn.onclick=()=>{if(timer){clearInterval(timer);timer=null;btn.textContent='▶ Jalankan observer';

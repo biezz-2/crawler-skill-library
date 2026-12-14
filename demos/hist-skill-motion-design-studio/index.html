@@ -26,52 +26,65 @@ button.on{background:#1a1712;color:#f5efe3}
 @media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.stage{background:#171410;border-radius:14px;min-height:340px;position:relative;overflow:hidden;color:#f5efe3;padding:26px}
-.stage .glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#16653488,transparent 70%);right:-80px;top:-80px}
-.kin{font-family:Georgia,serif;font-size:clamp(34px,6vw,58px);line-height:1.02;position:relative;z-index:2}
-.kin span{display:inline-block;opacity:0;transform:translateY(26px) rotate(2deg)}
-.play .kin span{animation:rise .6s cubic-bezier(.2,.9,.3,1.2) forwards}
-.play .kin span:nth-child(2){animation-delay:.18s}.play .kin span:nth-child(3){animation-delay:.36s;color:#4ade80}
-@keyframes rise{to{opacity:1;transform:none}}
-.prod{position:absolute;right:34px;bottom:38px;width:150px;height:190px;background:linear-gradient(150deg,#22c55e,#14532d);border-radius:14px;transform:rotate(8deg) translateY(30px);opacity:0;z-index:2;padding:14px;font-weight:800;box-shadow:0 24px 40px #0009}
-.prod small{display:block;font-weight:400;opacity:.85;margin-top:6px}
-.prod .orb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#9ca3af 55%,#374151);margin:16px auto 4px}
-.play .prod{animation:cardin .8s .7s cubic-bezier(.2,.9,.3,1.25) forwards}
-@keyframes cardin{to{opacity:1;transform:rotate(-4deg)}}
-.stamp{position:absolute;left:30px;bottom:44px;border:4px solid #4ade80;color:#4ade80;font-weight:900;letter-spacing:.14em;padding:6px 16px;border-radius:8px;transform:rotate(-9deg) scale(2.4);opacity:0;z-index:3;font-size:22px}
-.play .stamp{animation:stamp .35s 1.7s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes stamp{to{opacity:1;transform:rotate(-9deg) scale(1)}}
-.bar{height:8px;background:#3a342a;border-radius:99px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#22c55e}
-.play+.bar i,.bar.run i{animation:fill 2.6s linear forwards}@keyframes fill{to{width:100%}}
+.stage{background:#fffdf6;border:2px solid #1a1712;border-radius:14px;min-height:360px;position:relative;overflow:hidden;padding:26px}
+.hook{font-family:Georgia,serif;font-size:clamp(30px,5.4vw,50px);line-height:1.05;max-width:420px}
+.hook b{color:#166534}
+.hook small{display:block;font-family:system-ui,sans-serif;font-size:16px;margin-top:12px;color:#4a4234}
+.chat{position:absolute;right:26px;top:26px;width:min(300px,62%);background:#ece5d8;border:2px solid #1a1712;border-radius:16px;padding:14px;box-shadow:5px 5px 0 #1a1712}
+.chat .bar2{font-weight:800;border-bottom:1.5px solid #d8cdb2;padding-bottom:8px;margin-bottom:12px}
+.bubble{background:#d9fdd3;border:1.5px solid #1a1712;border-radius:12px 12px 2px 12px;padding:10px 12px;margin-left:44px;opacity:0;transform:translateY(46px) scale(.82);transform-origin:bottom right}
+.bubble .tick{color:#53bdeb;font-weight:900;letter-spacing:-2px;opacity:0}
+.reply{background:#fff;border:1.5px solid #1a1712;border-radius:12px 12px 12px 2px;padding:10px 12px;margin:12px 44px 0 0;opacity:0;transform:translateY(14px)}
+.composer{margin-top:14px;background:#fff;border:1.5px solid #1a1712;border-radius:999px;padding:8px 14px;color:#4a4234}
+.play .bubble{animation:send 1s .9s cubic-bezier(.2,.9,.3,1.15) forwards}
+.play .bubble .tick{animation:fadein .5s 2.1s forwards}
+.play .reply{animation:rise2 .9s 3.4s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes send{to{opacity:1;transform:none}}
+@keyframes rise2{to{opacity:1;transform:none}}
+@keyframes fadein{to{opacity:1}}
+.bar{height:8px;background:#e7dcc3;border-radius:99px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#166534}
+.bar.run i{animation:fill 6s linear forwards}@keyframes fill{to{width:100%}}
 .beats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .rule{border:1.5px solid #d8cdb2;border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer;background:#fff}
 .rule:hover{border-color:#166534}.rule.sel{border-color:#166534;background:#eef6ee}
 .rule b{display:block}.rule p{margin:4px 0 0;font-size:14px;color:#4a4234;display:none}.rule.sel p{display:block}
+.sync{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.sync th,.sync td{border:1.5px solid #d8cdb2;padding:6px 8px;text-align:left;vertical-align:top}
+.sync th{background:#f5efe3}
+@media(max-width:640px){.chat{position:static;width:100%;margin-top:18px}.stage{min-height:0}}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Motion Design Studio</h1>
-<p class="lede">Skill pengarah spot produk Maringai: satu objek terlacak, beat sheet, prototipe shot tersulit, lalu render deterministik sebagai fungsi waktu. Dipakai nyata untuk spot WahaDesk v3–v4.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/motion_design_studio · 3 file / 16.621 byte</span></div></header>
+<p class="lede">Pengarah spot produk: desain dulu, VO diukur sebelum timeline dikunci, satu objek terlacak, render deterministik sebagai fungsi waktu. Contoh di bawah mengikuti aturan pacing skill-nya sendiri: transisi minimal 0,8 detik, seksi ditahan terbaca, tanpa panggung gelap dan glow.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/motion_design_studio · 3 file / 23.458 byte</span></div></header>
 
-<div class="grid"><section class="card"><h2>Panggung spot produk (mock)</h2>
-<div class="stage" id="stage"><div class="glow"></div>
-<div class="kin"><span>Ringan.</span> <span>Native.</span> <span>Terkirim.</span></div>
-<div class="prod">WahaDesk<small>klien desktop</small><div class="orb"></div><small>25 MB · Rp0</small></div>
-<div class="stamp">TERKIRIM ✓</div></div>
+<div class="grid"><section class="card"><h2>Panggung spot: aplikasi chat desktop (mock UI)</h2>
+<div class="stage" id="stage">
+<div class="hook">Stop! Chat pelanggan masih numpuk di HP satu orang?<small>Hook 3 detik pertama, lalu produknya sendiri yang tampil: jendela chat, pesan terkirim, centang biru. Bukan metafora asing.</small></div>
+<div class="chat"><div class="bar2">Toko Berkah — pelanggan</div>
+<div class="bubble">Halo, stok beras 5 kg masih ada? <span class="tick">✓✓</span></div>
+<div class="reply">Masih, Kak. Diambil hari ini atau diantar?</div>
+<div class="composer">Ketik pesan…</div></div>
+</div>
 <div class="bar" id="bar"><i></i></div>
 <div class="beats"><button class="primary" id="replay">▶ Putar ulang beat</button>
-<button data-beat="0">Beat 1 · Hook</button><button data-beat="1">Beat 2 · Produk</button><button data-beat="2">Beat 3 · Bukti</button></div>
-<p class="mono" id="beatinfo">Satu objek terlacak dari frame pertama sampai terakhir: kartu produk.</p></section>
+<button data-beat="0">Beat 1 · Hook</button><button data-beat="1">Beat 2 · Terkirim</button><button data-beat="2">Beat 3 · Balasan</button></div>
+<p class="mono" id="beatinfo">Satu objek terlacak: bubble pesan, dari composer sampai centang biru.</p>
+<table class="sync"><tr><th>VO mulai</th><th>Kalimat VO</th><th>Seksi visual</th><th>Transisi</th></tr>
+<tr><td>0,0 dtk</td><td>“Stop! Chat pelanggan masih numpuk di HP satu orang?”</td><td>Hook + jendela chat</td><td>0,0–0,9 dtk</td></tr>
+<tr><td>3,1 dtk</td><td>“Balas dari desktop, pesan terkirim, centang biru.”</td><td>Bubble meluncur, centang digambar</td><td>2,9–3,9 dtk</td></tr>
+<tr><td>6,2 dtk</td><td>“Pelanggan dibalas, toko tetap jalan.”</td><td>Balasan masuk, tahan end card</td><td>6,0–6,9 dtk</td></tr></table>
+<p class="note">Tabel sinkron contoh: transisi mulai paling lambat 0,3 detik sebelum kalimat barunya, persis aturan skill. Durasi ditentukan VO + jeda 0,4–0,6 detik, bukan target yang dipaksakan.</p></section>
 <aside class="card"><h2>Aturan anti-slop (klik)</h2><div id="rules"></div>
-<p class="note">Skill asli: 3 file / 16.621 byte, metode lengkap di <span class="mono">references/source.md</span>. Renderer aktual bergantung alat di mesin tujuan.</p></aside></div>
+<p class="note">Skill asli: 3 file / 23.458 byte, metode lengkap di <span class="mono">references/source.md</span>, tambahan pacing/VO di SKILL.md. Renderer aktual bergantung alat di mesin tujuan. Demo ini mock HTML, bukan render MP4.</p></aside></div>
 
-<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Baca references/source.md</li><li>Tulis premis + objek terlacak</li><li>Blok beat sebelum polish</li><li>Prototipe shot tersulit</li><li>Render + decode-check ekspor</li></ol></section>
+<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Analisis referensi + dokumen desain</li><li>Storyboard disetujui</li><li>VO dibuat + diukur</li><li>Tabel sinkron dikunci</li><li>Prototipe shot tersulit</li><li>Render + decode-check ekspor</li></ol></section>
 </div><script>
 const stage=document.getElementById('stage'),bar=document.getElementById('bar'),info=document.getElementById('beatinfo');
-const beats=['Beat 1 — Hook: headline kinetik masuk per kata, satu janji dalam 1 detik pertama.','Beat 2 — Produk: kartu mendarat dengan spring, objek terlacak yang sama sejak awal.','Beat 3 — Bukti: stamp TERKIRIM menghantam frame; bunyi kontak, bukan musik generik.'];
+const beats=['Beat 1 — Hook: satu kalimat penghenti dalam 3 detik pertama, sebelum produk diperkenalkan.','Beat 2 — Terkirim: bubble meluncur dari composer mengikuti lengkung, membesar seiring mendekat, centang biru digambar setelah mendarat. Urutan sebab-akibat tidak terbalik.','Beat 3 — Balasan: indikator lawan bicara lalu balasan masuk; seksi ditahan minimal 2,5 detik supaya mata dan telinga mendarat.'];
 function play(){stage.classList.remove('play');bar.classList.remove('run');void stage.offsetWidth;stage.classList.add('play');bar.classList.add('run');}
 document.getElementById('replay').onclick=play;
 document.querySelectorAll('[data-beat]').forEach(b=>b.onclick=()=>{info.textContent=beats[b.dataset.beat];play();});
-const rules=[['Premis satu baris','Tulis premis dan pilih objek yang diikuti penonton dari frame pertama ke terakhir, supaya tiap pose punya alasan.'],['Blok beat sebelum polish','Tiap beat punya frame pendaratan, arah gerak, dan isyarat bunyi. Peristiwa ditempatkan dalam detik dulu, baru frame.'],['Prototipe shot tersulit dulu','Render penuh hanya setelah proof tahan di ukuran ponsel dan resolusi keluaran.'],['Frame = fungsi waktu murni','Teks, angka, logo, kursor layer vektor terpisah; partikel di-seed sekali; render ulang harus identik.'],['Desain dulu, baru produksi','Storyboard disetujui sebelum render. Transisi minimal 0,8 detik, satu seksi = satu kalimat VO.']];
+const rules=[['Desain dulu, produksi belakangan','Analisis referensi frame demi frame, dokumen desain, storyboard statis, persetujuan. Panggung gelap + dot grid + glow + bento = slop.'],['VO diukur sebelum timeline dikunci','Naskah → VO → ukur tiap kalimat → timeline visual dikunci ke batas kalimat. Dilarang memaksa VO masuk timeline jadi.'],['Pacing minimum','Transisi antar-seksi 0,8–1,2 detik; tahan seksi ≥2,5 detik; headline 0,7–1,0 detik per baris; bicara 2,2–2,6 kata/detik.'],['UI asli, bukan gambar ulang generik','Seksi hasil memperlihatkan UI produk aslinya. Gambar ulang hanya elemen animasi di atasnya, warna dan gaya sama persis.'],['Frame = fungsi waktu murni','Teks, angka, logo, kursor layer vektor terpisah; partikel di-seed sekali; render parsial identik dengan ekspor penuh; decode-check + ffprobe + hash.']];
 const box=document.getElementById('rules');
 rules.forEach(([t,d],i)=>{const el=document.createElement('div');el.className='rule'+(i==0?' sel':'');el.innerHTML='<b>'+t+'</b><p>'+d+'</p>';el.onclick=()=>{box.querySelectorAll('.rule').forEach(r=>r.classList.remove('sel'));el.classList.add('sel');};box.appendChild(el);});
 play();

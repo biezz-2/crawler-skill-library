@@ -7,44 +7,40 @@ description: Pakai ulang aset histori "Skill Video Code Studio" dari workspace M
 
 Status: **selesai** · Path lokal: `~/workspace/custom-skills/video_code_studio`
 
-Skill asli yang sudah ada: `~/workspace/custom-skills/video_code_studio/SKILL.md` — baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang.
+Skill asli yang sudah ada: `~/workspace/custom-skills/video_code_studio/SKILL.md` — baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang. Dossier deep dive: `research/hist-skill-video-code-studio.md`.
 
 ## Kapan dipakai
 
-Skill custom untuk routing katalog 662 skill video, bedah video referensi menjadi spec remake, dan produksi film code-only sampai ekspor terverifikasi. Isi folder 23 file, 852.758 byte, termasuk katalog JSON dan dua script Python.
+Routing katalog 662 skill video open-source, bedah video referensi menjadi prompt/spec remake, dan produksi film code-only sampai ekspor terverifikasi. Dipasangkan dengan Motion Design Studio + D3 Motion Pro.
 
-Contoh penggunaan: Pakai untuk memilih skill video yang aman dan membuat spec remake dari referensi.
+Isi folder terverifikasi 2026-12-15: 23 file / 852.758 byte — SKILL.md 2.203, README.md 15.227, references/00-13 + source-SKILL.md, resources/skills_catalog.json 544.720 (662 entri, snapshot 2026-12-11, safe 640 / caution 22, 10 kategori), scripts/query_skills.py + reverse_video_probe.py, LICENSE (MIT) + NOTICE.
 
 ## Input yang dibutuhkan
 
-- Topik video atau file referensi
+- Topik video (mode routing/produksi) atau file referensi (mode bedah)
 
-## Workflow (yang dulu dipakai / cara pakai ulang)
+## Workflow
 
-1. Query katalog dengan query_skills.py
-2. Atau probe referensi dengan reverse_video_probe.py dan inspeksi storyboard
-3. Kunci kontrak delivery
-4. Storyboard beat, cek 8-12 keyframe, render, ffprobe
+1. Routing: `python3 ~/workspace/custom-skills/video_code_studio/scripts/query_skills.py` dengan -c kategori / -q kata kunci / --safe-only / --tested; rekomendasikan shortlist SAFE beralasan.
+2. Bedah: `python3 ~/workspace/custom-skills/video_code_studio/scripts/reverse_video_probe.py <video> -o <out-dir>`; inspeksi storyboard sendiri; pisahkan bukti teramati vs inferensi.
+3. Produksi code-only: kunci kontrak delivery, stack deterministik, storyboard beat, cek 8-12 keyframe, render, verifikasi ffprobe.
 
 ## Output
 
-- SKILL.md 2.203 byte
-- 14 referensi kategori + source-SKILL.md
-- resources/skills_catalog.json
-- scripts/query_skills.py dan reverse_video_probe.py
-- LICENSE dan NOTICE
-- Total 23 file / 852.758 byte
+- Shortlist skill SAFE, atau spec remake/VIDEO.md, atau film code-only terverifikasi
+
+## Jebakan umum / batas jujur
+
+- Entri CAUTION (22) tidak tepercaya sampai direview; jangan auto-run install/remote script tanpa persetujuan eksplisit.
+- Stars/grade/benchmark snapshot kurasi hulu 2026-12-11, bukan live; tested di JSON 15 vs klaim 16 benchmark di README/NOTICE.
+- LICENSE + NOTICE wajib menyertai skill: metodologi reverse diadaptasi dari rea-video (Apache-2.0), katalog dari awesome-claude-video-skills + Agent Skills Hub.
+
+Aset histori dari sesi kerja sebelumnya (~/workspace/custom-skills/video_code_studio). Lisensi: MIT di folder skill + atribusi NOTICE (rea-video Apache-2.0; awesome-claude-video-skills; Agent Skills Hub).
 
 ## QA/verifikasi
 
 - Pastikan berkas di path lokal di atas masih ada sebelum mengklaim aset ini bisa dipakai.
-- Video besar tidak disalin ke repo library; hanya metadata + cover SVG. Ambil berkas asli dari path lokal.
 - Jangan salin nama kontak/nomor WhatsApp asli dari aset mana pun ke laporan, commit, atau data demo.
-
-## Jebakan umum / batas jujur
-
-- Entri katalog berating CAUTION tidak boleh auto-run; LICENSE/NOTICE harus tetap menyertai skill.
 
 ## Sumber + lisensi
 
-Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skills/video_code_studio). Lisensi: Lihat LICENSE/NOTICE di folder skill.

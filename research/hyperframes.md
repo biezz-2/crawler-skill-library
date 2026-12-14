@@ -120,3 +120,22 @@ FFmpeg di PATH; CLI via `npx hyperframes` [VERIFIED].
 HyperFrames oleh HeyGen — https://hyperframes.heygen.com — sumber plugin:
 https://github.com/openai/plugins/tree/main/plugins/hyperframes —
 upstream: https://github.com/heygen-com/hyperframes
+
+## Video contoh
+
+`demos/hyperframes/example.mp4` — 6,0 dtk, H.264 960×540@30, 180 frame,
+240.643 byte. GSAP 3.14.2 dari CDN jsDelivr terkonfirmasi tidak termuat di
+Chromium headless offline (`typeof gsap === "undefined"`, banner error demo
+muncul), jadi timeline tidak bisa diputar apa adanya. Pengganti yang sah:
+DOM/CSS komposisi asli demo ditangkap via CDP (clip ke elemen komposisi
+`kopi-senja`), dan transform per frame dihitung ulang dari parameter timeline
+demo persis — title `y:60, 0,6 dtk, power3.out` di t=0, subtitle `y:40, 0,5
+dtk` di 0,2, tag scale 0,8→1 `power2.out` di 0,3, kicker di 0,1, cup `y:70`
+di 0,4, ghost `x:-70` linear 8 dtk, caption per kata scale-pop
+`back.out(1.7)` + hard-kill di akhir grup, dan band audio deterministik
+mulberry32 seed 20261215 (bass→skala matahari/judul, treble→uap kopi,
+mid→bukit) — 6 dtk pertama dari timeline 8 dtk. Encode FFmpeg (libx264,
+CRF 23, yuv420p, faststart) ke 960×540, tanpa audio. Catatan jujur: kata
+caption non-aktif berwarna #3d405b di atas bukit gelap #3d405b sehingga
+tenggelam — itu perilaku demo aslinya, bukan artefak render. Diverifikasi
+ffprobe + ekstrak frame tengah tidak kosong.

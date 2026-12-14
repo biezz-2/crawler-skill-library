@@ -9,8 +9,9 @@ header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:16p
 main{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,44px) 28px}
 @media(max-width:820px){main{grid-template-columns:1fr}}
 .stage{position:relative;border:1px solid #262a33;border-radius:14px;overflow:hidden;background:#171a20;min-height:420px}
-canvas{display:block;width:100%;height:min(64vh,580px);min-height:420px;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
-.hud{position:absolute;left:12px;top:10px;font:12px/1.75 ui-monospace,monospace;color:#c6cede;text-shadow:0 1px 8px #000;pointer-events:none}
+.poster{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+canvas{position:relative;z-index:1;display:block;width:100%;height:min(64vh,580px);min-height:420px;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.hud{z-index:2;position:absolute;left:12px;top:10px;font:12px/1.75 ui-monospace,monospace;color:#c6cede;text-shadow:0 1px 8px #000;pointer-events:none}
 .hud b{color:#fff}.hint{position:absolute;right:12px;bottom:12px;font-size:12px;color:#d7dde8;background:rgba(10,12,16,.78);border:1px solid #333947;padding:6px 10px;border-radius:999px}
 #fallback{position:absolute;inset:auto 12px 12px 12px;display:none;background:#3a1414;border:1px solid #7a2d2d;color:#ffd7d7;padding:10px 12px;border-radius:10px;font-size:13px}
 .card{border:1px solid #262a33;border-radius:14px;padding:16px;background:#15181f;margin-bottom:14px}
@@ -23,16 +24,17 @@ table{width:100%;border-collapse:collapse;font:12px/1.5 ui-monospace,monospace;c
 code{font:12px ui-monospace,monospace;background:#0c0e12;border:1px solid #262a33;border-radius:8px;padding:9px 11px;display:block;overflow:auto;color:#cfe3ff}
 footer{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 30px;font-size:12.5px;color:#8b95a7;line-height:1.6}footer a{color:#8fb4ff}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head><body>
 <header><div><div class="kicker">WEB-UI · DEEP DIVE</div><h1>three.js — studio material PBR</h1></div>
-<p class="note">Scene WebGL asli dari CDN three@0.187.0 (import map, versi dipin sama untuk core + addons). Seret untuk orbit, scroll untuk zoom. Bukan model low-poly: bola kaca transmisi + cincin logam di atas pedestal, diukur di tabel kanan.</p></header>
+<p class="note">Scene WebGL asli dari three@0.187.0 yang divendor lokal di <code>vendor/</code> (import map, versi dipin sama untuk core + addons, tampil tanpa jaringan). Seret untuk orbit, scroll untuk zoom. Bukan model low-poly: bola kaca transmisi + cincin logam di atas pedestal, diukur di tabel kanan.</p></header>
 <main>
 <section class="stage" aria-label="Canvas WebGL three.js">
+<svg class="poster" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="pg" cx="38%" cy="30%"><stop offset="0%" stop-color="#dbeafe" stop-opacity=".95"/><stop offset="45%" stop-color="#93c5fd" stop-opacity=".35"/><stop offset="100%" stop-color="#1e3a5f" stop-opacity=".15"/></radialGradient><linearGradient id="pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient></defs><rect width="900" height="560" fill="#171a20"/><ellipse cx="450" cy="452" rx="255" ry="34" fill="#000" opacity=".45"/><ellipse cx="450" cy="438" rx="225" ry="30" fill="#232833"/><ellipse cx="450" cy="424" rx="225" ry="30" fill="#2b3242"/><ellipse cx="450" cy="262" rx="252" ry="92" fill="none" stroke="url(#pr)" stroke-width="52" transform="rotate(-16 450 262)"/><circle cx="450" cy="252" r="128" fill="url(#pg)" stroke="#bfdbfe" stroke-opacity=".55" stroke-width="2"/><polygon points="450,196 498,252 450,308 402,252" fill="#2563eb" opacity=".9"/><polygon points="450,196 498,252 450,252" fill="#60a5fa"/><ellipse cx="402" cy="196" rx="46" ry="24" fill="#fff" opacity=".5" transform="rotate(-24 402 196)"/><text x="450" y="516" text-anchor="middle" fill="#8b95a7" font-family="ui-monospace,monospace" font-size="15">poster statis adegan: bola kaca transmisi · cincin logam · pedestal</text></svg>
 <canvas id="c"></canvas>
 <div class="hud" id="hud">memuat three.js…</div>
 <div class="hint">OrbitControls · damping 0.05 · jarak 3–10</div>
-<div id="fallback">three.js gagal dimuat dari CDN jsDelivr. Periksa koneksi, lalu muat ulang. Di proyek nyata pasang lokal: <b>npm install three</b>.</div>
+<div id="fallback">three.js lokal di <code>vendor/</code> gagal dimuat — poster adegan di atas menunjukkan scene-nya. Periksa folder <code>vendor/</code>, lalu muat ulang. Di proyek nyata pasang lokal: <b>npm install three</b>.</div>
 </section>
 <aside>
 <div class="card"><h2>Kontrol material</h2>
@@ -58,14 +60,14 @@ footer{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 30px;font-s
 <code>npm install three
 npm install --save-dev vite
 npx vite</code>
-<p style="font-size:12.5px;color:#9aa3b2;line-height:1.55">Tanpa bundler: import map seperti halaman ini. Addon diimpor dari <span style="font-family:ui-monospace,monospace">three/addons/…</span> (alias resmi examples/jsm).</p></div>
+<p style="font-size:12.5px;color:#9aa3b2;line-height:1.55">Tanpa bundler: import map seperti halaman ini. Di halaman ini addon divendor lokal (<code>vendor/OrbitControls.js</code>, <code>vendor/RoomEnvironment.js</code>) dan tetap mengimpor <code>three</code> lewat import map.</p></div>
 </aside></main>
-<footer>Atribusi: three.js oleh mrdoob &amp; kontributor, lisensi MIT — <a href="https://github.com/mrdoob/three.js">github.com/mrdoob/three.js</a> · <a href="https://threejs.org/">threejs.org</a>. Scene, material, dan teks halaman ini ditulis untuk demo; pustakanya yang asli.</footer>
+<footer>Atribusi: three.js oleh mrdoob &amp; kontributor, lisensi MIT — <a href="https://github.com/mrdoob/three.js">github.com/mrdoob/three.js</a> · <a href="https://threejs.org/">threejs.org</a>. Scene, material, dan teks halaman ini ditulis untuk demo; pustakanya yang asli, divendor lokal (MIT, lihat <code>vendor/NOTICE.md</code>).</footer>
 <script>setTimeout(()=>{if(!window.__threeReady)document.getElementById('fallback').style.display='block'},6000);</script>
 <script type="module">
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 const canvas=document.getElementById('c'),hud=document.getElementById('hud');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
