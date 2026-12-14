@@ -1,0 +1,92 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Influencer Workflow — Character Sheet</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:22px 20px 48px}header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid #1a1712;padding-bottom:14px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0}
+.badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.badge{border:1.5px solid #b3402a;color:#b3402a;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff8;text-align:center}
+.badge.warn{background:#b3402a;color:#fff}.sub{max-width:750px;color:#4a4236;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:18px;align-items:start}
+.card{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #1a1712}
+h2{font-family:Georgia,serif;margin:0 0 6px;font-size:20px}.hint{font-size:13px;color:#5a5142;line-height:1.55}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.view{border:1.5px solid #1a1712;border-radius:12px;background:linear-gradient(180deg,#efe6d0,#fbf6ea);padding:14px 8px 10px;text-align:center;overflow:hidden}
+.view .cap{font:700 10.5px ui-monospace,monospace;letter-spacing:.14em;color:#5a5142;margin-top:8px}
+.fig{height:170px;position:relative;margin:auto;width:90px;transition:.4s}
+.head{width:44px;height:44px;background:#e8b48f;border:2px solid #1a1712;border-radius:50%;margin:auto;position:relative;z-index:2}
+.head:before{content:"";position:absolute;inset:-7px -4px 52%;background:var(--hair,#1a1712);border-radius:50% 50% 42% 42%}
+.torso{width:62px;height:64px;background:var(--outfit,#b3402a);border:2px solid #1a1712;border-radius:26px 26px 10px 10px;margin:-4px auto 0;transition:background .35s}
+.legs{width:52px;height:52px;margin:2px auto 0;background:linear-gradient(90deg,#2e3a45 0 44%,transparent 44% 56%,#2e3a45 56%);border-radius:0 0 8px 8px}
+.arm{position:absolute;top:52px;width:14px;height:58px;background:var(--outfit,#b3402a);border:2px solid #1a1712;border-radius:9px;transition:.4s}
+.arm.l{left:2px;transform:rotate(14deg)}.arm.r{right:2px;transform:rotate(-14deg)}
+.fig.wave .arm.r{transform:rotate(-148deg);transform-origin:top center}
+.fig.hold .arm.l{transform:rotate(-52deg)}.fig.hold .arm.r{transform:rotate(52deg)}
+.fig.walk{transform:translateX(6px)}.fig.walk .legs{transform:skewX(-7deg)}
+.prop{position:absolute;left:50%;top:96px;transform:translateX(-50%) scale(0);width:30px;height:40px;background:#1a1712;border-radius:7px;transition:.35s;z-index:3}
+.prop:before{content:"";position:absolute;inset:6px;background:#f5efe3;border-radius:4px}
+.fig.hold .prop{transform:translateX(-50%) scale(1)}
+.ctl{margin-top:14px}.ctl b{font-size:12px;letter-spacing:.1em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.chip{border:1.5px solid #1a1712;background:#fffdf6;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.chip.on{background:#b3402a;color:#fff;border-color:#b3402a}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #1a1712;cursor:pointer;padding:0}.sw.on{outline:3px solid #b3402a;outline-offset:2px}
+.week{display:grid;gap:9px;margin-top:10px}
+.day{display:flex;gap:11px;align-items:flex-start;border:1.5px solid #1a1712;border-radius:11px;padding:10px 12px;background:#fbf6ea;cursor:pointer;text-align:left;font:inherit;width:100%}
+.day.on{background:#1a1712;color:#f5efe3}.day .d{font:800 11px ui-monospace,monospace;color:#b3402a;flex:0 0 44px;padding-top:2px}
+.day b{font-size:14px}.day span{display:block;font-size:12.5px;color:#5a5142;line-height:1.45}.day.on span{color:#d8cfba}
+.lock{margin-top:14px;border:1.5px dashed #b3402a;background:#f7e8dd;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.6}
+.note{font-size:13px;color:#5a5142;line-height:1.6;margin-top:16px;max-width:880px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.badges{align-items:flex-start}}
+@media(max-width:560px){.sheet{grid-template-columns:1fr 1fr}.wrap{padding:16px 12px 36px}}
+@media(max-width:400px){.sheet{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><div><div class="lab">VIDEO · KARAKTER INFLUENCER AI</div><h1>Character sheet dulu, konten kemudian</h1>
+<p class="sub">Workflow influencer AI yang sehat dimulai dari karakter fiktif yang terkunci: wajah, rambut, outfit dasar. Ganti pose dan outfit di bawah — perhatikan yang <b>tidak</b> berubah. Itulah konsistensi yang dijaga di tiap klip.</p></div>
+<div class="badges"><span class="badge">Demo konsep orisinal</span><span class="badge warn">Sebagian terverifikasi — isi kit belum diaudit</span></div></header>
+
+<div class="grid"><section class="card"><h2>Character sheet — “Nara” (fiktif)</h2>
+<p class="hint">Siluet prosedural CSS, bukan orang nyata dan bukan aset dari kit mana pun. Tiga pandangan, satu identitas.</p>
+<div class="sheet" id="sheet"></div>
+<div class="ctl"><b>POSE (SEMUA PANDANGAN IKUT)</b><div class="chips" id="poses"></div></div>
+<div class="ctl"><b>OUTFIT</b><div class="chips" id="outfits"></div></div>
+<div class="ctl"><b>WARNA RAMBUT — TERKUNCI SETELAH DIPILIH</b><div class="chips" id="hairs"></div></div>
+<div class="lock" id="lock"></div></section>
+
+<aside class="card"><h2>Storyboard seminggu</h2><p class="hint">Klik hari untuk melihat beat kontennya. Pola umum: satu karakter, satu tema per hari, label AI selalu.</p>
+<div class="week" id="week"></div><p class="hint" id="daydetail" style="margin-top:12px"></p></aside></div>
+
+<p class="note"><b>Batas jujurnya:</b> resource workflow per pos di situs sumber belum diaudit isinya di sini (unduhan lewat gerbang tautan pos), jadi sheet dan jadwal di atas flow umum, bukan isi file-nya. Satu unduhan workflow bukan seluruh sistem, meniru wajah influencer nyata berisiko hak publisitas — pakai karakter fiktif merek sendiri dan beri label AI.</p>
+</div><script>
+const views=["DEPAN","3/4","AKSI"],sheet=document.getElementById('sheet');
+views.forEach((v,i)=>{const d=document.createElement('div');d.className='view';
+d.innerHTML='<div class="fig" style="'+(i===1?'transform:scaleX(.86)':'')+'"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="torso"></div><div class="legs"></div><div class="prop"></div></div><div class="cap">'+v+'</div>';
+sheet.appendChild(d)});
+const figs=[...document.querySelectorAll('.fig')];
+function chips(id,items,fn){const box=document.getElementById(id);
+items.forEach((it,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=it[0];
+b.onclick=()=>{box.querySelectorAll('.chip').forEach(e=>e.classList.remove('on'));b.classList.add('on');fn(it[1])};box.appendChild(b)})}
+chips('poses',[["Berdiri",""],["Melambai","wave"],["Pegang produk","hold"],["Berjalan","walk"]],
+p=>figs.forEach(f=>f.className='fig'+(p?' '+p:'')));
+chips('outfits',[["Merah bata","#b3402a"],["Hijau hutan","#3d5a4c"],["Navy","#2e3a45"],["Kuning kunyit","#c98a1b"]],
+c=>document.documentElement.style.setProperty('--outfit',c));
+let hairLocked=false;const hairs=document.getElementById('hairs');
+[["#1a1712","Hitam"],["#6b3f22","Cokelat"],["#8a2f22","Merah gelap"]].forEach(([c,n],i)=>{
+const b=document.createElement('button');b.className='sw'+(i?'':' on');b.style.background=c;b.title=n;b.setAttribute('aria-label','Rambut '+n);
+b.onclick=()=>{if(hairLocked)return;hairs.querySelectorAll('.sw').forEach(e=>e.classList.remove('on'));b.classList.add('on');
+document.documentElement.style.setProperty('--hair',c);hairLocked=true;lock(n)};hairs.appendChild(b)});
+function lock(n){document.getElementById('lock').innerHTML='<b>Referensi terkunci:</b> rambut '+n.toLowerCase()+' + wajah yang sama di semua klip. Pose dan outfit boleh berganti; identitas tidak. Simpan sheet ini sebagai acuan prompt tiap generate.'}
+document.getElementById('lock').innerHTML='<b>Referensi belum terkunci:</b> pilih warna rambut sekali — setelah itu terkunci, meniru disiplin character sheet sungguhan.';
+const W=[["SEN","Perkenalan","Hook: “Halo, aku Nara” + satu fakta karakter. Beat: lambaian, caption nama."],
+["SEL","Tutorial mini","Satu tips 20 detik sesuai niche merek. Beat: masalah → cara → hasil."],
+["RAB","Di balik layar","Proses membuat kontennya sendiri, jujur soal AI. Beat: sheet → klip jadi."],
+["KAM","Produk","Pegang produk, klaim yang bisa dibuktikan. Beat: hook → bukti → CTA."],
+["JUM","Tanya jawab","Jawab 3 komentar teratas. Beat: pertanyaan tampil, jawaban singkat."],
+["SAB","Kolaborasi","Karakter fiktif lain / kreator manusia dengan izin. Beat: duet layar belah."],
+["MIN","Rekap + teaser","Klip terbaik minggu ini + janji minggu depan. Beat: montase 4 detik."]];
+const week=document.getElementById('week');
+W.forEach((w,i)=>{const b=document.createElement('button');b.className='day'+(i?'':' on');
+b.innerHTML='<span class="d">'+w[0]+'</span><span><b>'+w[1]+'</b><span>'+w[2].split('. Beat')[0]+'.</span></span>';
+b.onclick=()=>{week.querySelectorAll('.day').forEach(e=>e.classList.remove('on'));b.classList.add('on');
+document.getElementById('daydetail').textContent=w[0]+' — '+w[2]};week.appendChild(b)});
+document.getElementById('daydetail').textContent='SEN — '+W[0][2];
+</script></body></html>

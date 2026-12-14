@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outclass — Demo Konsep</title>
+<style>
+:root{--paper:#f5efe3;--ink:#1a1712;--accent:#1d4ed8;--muted:#6b6252;--line:#ddd2ba}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1180px;margin:auto;padding:26px 28px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
+.sub{color:var(--muted);max-width:580px;margin:0}
+.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
+main{max-width:1180px;margin:auto;padding:18px 28px 40px}
+.patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.pat{text-align:left;background:#fffdf6;border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit;transition:.22s}
+.pat:hover{transform:translateY(-2px)}.pat.on{border-color:var(--accent);box-shadow:5px 5px 0 #1d4ed82b}
+.pat .no{font-family:ui-monospace,monospace;font-size:11px;color:var(--accent);letter-spacing:.16em}
+.pat h3{font-family:Georgia,serif;margin:5px 0 4px;font-size:19px}
+.pat p{margin:0;color:var(--muted);font-size:13px}
+.preview{border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#fffdf6;box-shadow:8px 8px 0 #1a171214}
+.bar{display:flex;gap:7px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-family:ui-monospace,monospace;font-size:11px;color:var(--muted)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d8cdb2;display:inline-block}
+.bar i:first-child{background:var(--accent)}
+.hero{padding:44px 48px;min-height:380px;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.hero h2{font-family:Georgia,serif;font-weight:400;line-height:1.02;margin:12px 0}
+.hero p{color:var(--muted);max-width:480px;line-height:1.55}
+.cta{display:inline-block;margin-top:18px;background:var(--ink);color:var(--paper);padding:13px 24px;border-radius:999px;font-weight:600;border:none;font:inherit;cursor:pointer}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
+/* pola 1: editorial raksasa */
+.p1 h2{font-size:clamp(44px,7vw,84px)}.p1 h2 em{color:var(--accent)}
+.p1 .meta{display:flex;gap:34px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+.p1 .meta b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--ink)}
+/* pola 2: split produk */
+.p2{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.p2 h2{font-size:clamp(34px,4.6vw,56px)}
+.phone{width:min(250px,80%);margin:auto;aspect-ratio:9/18.5;background:var(--ink);border-radius:34px;padding:12px;box-shadow:14px 18px 34px #1a171233;transform:rotate(2.5deg)}
+.screen{background:var(--paper);height:100%;border-radius:25px;padding:20px 16px;display:flex;flex-direction:column;gap:11px}
+.screen .row{height:52px;border-radius:13px;background:#fff;border:1px solid var(--line);padding:9px 12px;font-size:12px}
+.screen .row b{display:block;font-size:13px}
+.screen .big{height:104px;border-radius:16px;background:linear-gradient(140deg,var(--accent),#0e2a73);color:#fff;padding:14px}
+.screen .big b{font-family:Georgia,serif;font-size:27px;display:block}
+/* pola 3: indeks majalah */
+.p3 h2{font-size:clamp(36px,5vw,62px);max-width:640px}
+.index{margin-top:26px;border-top:1.5px solid var(--ink)}
+.index div{display:grid;grid-template-columns:56px 1fr auto;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:baseline;transition:.2s;cursor:pointer}
+.index div:hover{background:#1d4ed80d;padding-left:12px}
+.index .n{font-family:ui-monospace,monospace;color:var(--accent);font-size:12px}
+.index b{font-family:Georgia,serif;font-size:20px;font-weight:400}
+.index span{color:var(--muted);font-size:13px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.note-card{border-top:2.5px solid var(--accent);padding:12px 2px}
+.note-card h4{margin:0 0 5px;font-size:14px}.note-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.foot{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.patterns,.notes{grid-template-columns:1fr}.p2{grid-template-columns:1fr}.hero{padding:30px 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><div class="cat">Web-UI · Referensi Desain Kelas Atas</div><h1>Outclass</h1>
+<p class="sub">Galeri pola landing editorial untuk menaikkan standar: klik satu pola, pratinjau hero besar berganti tata letak, prinsip di baliknya dibedah di bawah.</p></div>
+<span class="badge">Demo konsep orisinal</span></header>
+<main>
+<div class="patterns" id="patterns"></div>
+<section class="preview"><div class="bar"><i></i><i></i><i></i><span id="url">contoh-anda.id</span></div>
+<div class="hero" id="hero"></div></section>
+<div class="notes" id="notes"></div>
+</main>
+<p class="foot">Semua pola, teks, dan mock di halaman ini orisinal untuk mempelajari prinsip komposisi; bukan salinan desain atau aset Outclass. Layanan aslinya berfokus pada perancangan layar mobile AI ke Figma; harga dan lisensinya belum terverifikasi.</p>
+<script>
+const DATA=[
+{name:"Tipografi Raksasa",desc:"Judul memenuhi layar, sisanya menepi.",url:"kopi-senja.id",
+ html:`<div class="p1"><div class="kicker">Sangrai mingguan · Bandung</div>
+ <h2>Kopi yang <em>berani</em><br>pelan.</h2>
+ <p>Biji pilihan petani Jawa Barat, disangrai dalam batch kecil setiap Senin dan dikirim sebelum aromanya sempat pergi.</p>
+ <button class="cta">Langganan batch ini</button><button class="cta ghost">Cerita petaninya</button>
+ <div class="meta"><div><b>12</b>petani mitra</div><div><b>48 jam</b>sangrai ke pintu</div><div><b>4,9</b>dari 2.300 penikmat</div></div></div>`,
+ notes:[["Satu gagasan per layar","Judul memikul seluruh argumen; elemen lain hanya mendukung, tidak bersaing."],
+ ["Skala sebagai hierarki","Ukuran huruf 84px melawan teks 16px menciptakan urutan baca tanpa perlu warna mencolok."],
+ ["Bukti di garis bawah","Angka kepercayaan ditaruh setelah ajakan, sebagai penutup, bukan pembuka."]]},
+{name:"Split Produk",desc:"Teks kiri, produk hidup di kanan.",url:"catatku.app",
+ html:`<div class="p2"><div><div class="kicker">Aplikasi keuangan pribadi</div>
+ <h2>Uangmu, akhirnya bisa dibaca.</h2>
+ <p>Catat pengeluaran dalam tiga detik, lihat pola borosmu sebelum akhir bulan, tanpa spreadsheet yang menyebalkan.</p>
+ <button class="cta">Unduh gratis</button><button class="cta ghost">Lihat demo</button></div>
+ <div class="phone"><div class="screen"><div class="big">Sisa bulan ini<b>Rp1.284.000</b></div>
+ <div class="row"><b>Makan siang</b>−Rp32.000 · hari ini</div>
+ <div class="row"><b>Transportasi</b>−Rp18.500 · hari ini</div>
+ <div class="row"><b>Gaji masuk</b>+Rp6.500.000 · 1 Des</div></div></div></div>`,
+ notes:[["Produk adalah buktinya","Mock layar nyata menggantikan ilustrasi generik; pengunjung langsung paham isinya."],
+ ["Kemiringan kecil, kesan hidup","Rotasi 2,5° membuat perangkat terasa difoto, bukan ditempel dari katalog."],
+ ["Dua ajakan, dua niat","Tombol utama untuk yang yakin, tombol hantu untuk yang masih ragu."]]},
+{name:"Indeks Majalah",desc:"Daftar isi sebagai navigasi utama.",url:"studio-arsip.id",
+ html:`<div class="p3"><div class="kicker">Studio desain independen</div>
+ <h2>Kami merancang merek yang diingat orang.</h2>
+ <div class="index">
+ <div><span class="n">01</span><b>Identitas visual</b><span>logo · sistem · panduan</span></div>
+ <div><span class="n">02</span><b>Situs &amp; produk digital</b><span>web · aplikasi · e-commerce</span></div>
+ <div><span class="n">03</span><b>Kemasan &amp; cetak</b><span>label · editorial · pameran</span></div>
+ <div><span class="n">04</span><b>Gerak &amp; film pendek</b><span>motion · iklan · sosial</span></div>
+ </div></div>`,
+ notes:[["Daftar sebagai panggung","Indeks bernomor mengubah menu layanan jadi komposisi editorial yang percaya diri."],
+ ["Garis, bukan kotak","Pemisah tipis memberi struktur tanpa kartu-kartu yang membuat halaman terasa templat."],
+ ["Gerak saat disorot","Geseran kecil saat hover memberi umpan balik tanpa animasi berlebihan."]]}];
+const patBox=document.getElementById("patterns"),hero=document.getElementById("hero"),
+notes=document.getElementById("notes"),url=document.getElementById("url");
+DATA.forEach((d,i)=>{const b=document.createElement("button");b.className="pat";
+ b.innerHTML=`<span class="no">POLA 0${i+1}</span><h3>${d.name}</h3><p>${d.desc}</p>`;
+ b.onclick=()=>show(i);patBox.appendChild(b)});
+function show(i){const d=DATA[i];
+ [...patBox.children].forEach((b,j)=>b.classList.toggle("on",j===i));
+ hero.innerHTML=d.html;url.textContent=d.url;
+ hero.style.animation="none";void hero.offsetWidth;hero.style.animation="";
+ notes.innerHTML=d.notes.map(([t,p])=>`<div class="note-card"><h4>${t}</h4><p>${p}</p></div>`).join("");}
+show(0);
+</script></body></html>

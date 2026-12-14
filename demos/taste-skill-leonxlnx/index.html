@@ -1,0 +1,94 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste Skill — Demo Selera Desain</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px clamp(18px,4vw,48px) 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.k{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#1d4ed8}
+.badge{font:600 12px ui-monospace,monospace;border:1px solid #1a1712;border-radius:999px;padding:6px 12px}
+.badge.partial{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.wrap{max-width:1220px;margin:auto;padding:10px clamp(18px,4vw,48px) 44px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin:8px 0 12px;max-width:22ch}
+h1 em{color:#1d4ed8}.lead{color:#4d4739;line-height:1.7;max-width:62ch;font-size:17px}
+.stage{position:relative;border:1px solid #d8cdb4;border-radius:22px;overflow:hidden;height:440px;margin-top:26px;box-shadow:0 24px 50px #0002;touch-action:none}
+.layer{position:absolute;inset:0;padding:clamp(20px,4vw,48px)}
+/* SEBELUM: generik */
+.before{background:#eef0f4;color:#333;font-family:Arial,Helvetica,sans-serif}
+.before .nav{display:flex;gap:18px;font-size:14px;color:#666;margin-bottom:44px}.before .nav b{color:#333}
+.before h2{font-size:34px;margin:0 0 12px;font-weight:700}.before p{color:#777;line-height:1.6;max-width:44ch}
+.before .btn{background:#6c8cff;color:#fff;border:0;border-radius:6px;padding:12px 22px;font-size:15px;margin-top:14px}
+.before .cards{display:flex;gap:14px;margin-top:34px}.before .c{flex:1;background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;color:#666;font-size:14px;line-height:1.5}
+.before .c b{color:#333;display:block;margin-bottom:6px}
+/* SESUDAH: berkarakter */
+.after{background:#171410;color:#f5efe3;clip-path:inset(0 0 0 var(--cut,50%));text-align:right}
+.after .nav{display:flex;justify-content:space-between;font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#c9a24b;margin-bottom:38px}
+.after h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.02;margin:0 0 16px auto;max-width:11ch}
+.after h2 em{color:#e3bc63}.after p{color:#cbbfa3;line-height:1.75;max-width:40ch;margin-left:auto}
+.after .btn{background:#e3bc63;color:#171106;border:0;border-radius:999px;padding:15px 30px;font:700 15px system-ui;margin-top:18px}
+.after .cards{display:flex;gap:0;margin-top:36px;border-top:1px solid #ffffff2a}
+.after .c{flex:1;padding:18px 0 0 18px;text-align:right;color:#b3a583;font-size:14px;line-height:1.6}
+.after .c b{font-family:Georgia,serif;font-size:26px;color:#f5efe3;display:block;font-weight:400}
+.tag{position:absolute;top:16px;z-index:3;font:700 11px ui-monospace,monospace;letter-spacing:.16em;padding:7px 12px;border-radius:999px}
+.tag.l{left:16px;background:#fff;color:#555;border:1px solid #ddd}.tag.r{right:16px;background:#e3bc63;color:#171106}
+.handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:#1d4ed8;z-index:4;transform:translateX(-50%);cursor:ew-resize}
+.handle::after{content:"⇔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 10px 26px #0005}
+input[type=range]{width:100%;accent-color:#1d4ed8;margin:18px 0 4px;height:28px}
+.rangelab{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:#8a7f66}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.pr{background:#fffdf7;border:1.5px solid #ddd2b8;border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:system-ui;transition:.2s;color:#1a1712}
+.pr:hover{transform:translateY(-3px)}.pr[aria-pressed=true]{border-color:#1d4ed8;box-shadow:0 14px 30px #1d4ed822}
+.pr .n{font:700 11px ui-monospace,monospace;color:#1d4ed8;letter-spacing:.15em}
+.pr h3{margin:8px 0 6px;font-size:17px}.pr p{margin:0;color:#6b6250;font-size:13.5px;line-height:1.6}
+.hl{outline:3px dashed #1d4ed8!important;outline-offset:5px;border-radius:6px}
+.note{margin-top:22px;background:#171410;color:#e9e0ca;border-radius:16px;padding:20px 24px;line-height:1.7}
+.note b{color:#e3bc63}
+@media(max-width:900px){.principles{grid-template-columns:1fr 1fr}.stage{height:520px}.before .cards,.after .cards{flex-direction:column;gap:10px}.after .c{padding-top:10px}}
+@media(max-width:480px){.principles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><div class="k">WEB &amp; UI</div><strong style="font-family:Georgia,serif;font-size:20px">Taste Skill (Leonxlnx)</strong></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge partial">Sebagian terverifikasi</span><span class="badge">Demo konsep orisinal</span></div></header>
+<div class="wrap">
+<h1>Selera desain adalah <em>keputusan</em>, bukan dekorasi.</h1>
+<p class="lead">Geser pembatasnya: kiri UI generik yang aman dan mudah dilupakan, kanan UI yang sama persis isinya — tetapi dengan tipografi, ruang, dan warna yang berani mengambil sikap.</p>
+<div class="stage" id="stage">
+<div class="layer before"><div class="nav"><b>Logo</b><span>Fitur</span><span>Harga</span><span>Tentang</span><span>Kontak</span></div>
+<h2 data-hl="type">Selamat datang di platform kami</h2>
+<p data-hl="space">Kami menyediakan solusi terbaik untuk kebutuhan bisnis Anda dengan fitur lengkap dan layanan terpercaya.</p>
+<button class="btn" data-hl="color">Mulai Sekarang</button>
+<div class="cards" data-hl="hier"><div class="c"><b>Fitur Satu</b>Deskripsi singkat fitur pertama kami.</div>
+<div class="c"><b>Fitur Dua</b>Deskripsi singkat fitur kedua kami.</div><div class="c"><b>Fitur Tiga</b>Deskripsi singkat fitur ketiga kami.</div></div></div>
+<div class="layer after" id="after"><div class="nav"><span>ATELIER ✦ STUDIO</span><span>EST. 2026</span></div>
+<h2 data-hl="type">Kami merancang yang <em>diingat.</em></h2>
+<p data-hl="space">Satu janji, diucapkan dengan yakin. Tanpa kata sifat berlebih, tanpa fitur yang berteriak bersamaan.</p>
+<button class="btn" data-hl="color">Mulai percakapan →</button>
+<div class="cards" data-hl="hier"><div class="c"><b>12</b>proyek dipilih tiap tahun</div>
+<div class="c"><b>98</b>skor performa rata-rata</div><div class="c"><b>1</b>aksen warna, dipakai disiplin</div></div></div>
+<span class="tag l">SEBELUM · GENERIK</span><span class="tag r">SESUDAH · BERKARAKTER</span>
+<div class="handle" id="handle"></div></div>
+<input type="range" id="rng" min="4" max="96" value="50" aria-label="Geser perbandingan sebelum dan sesudah">
+<div class="rangelab"><span>← lebih generik</span><span id="pct">50%</span><span>lebih berkarakter →</span></div>
+<div class="principles" id="prins"></div>
+<div class="note" id="note"><b>Cara membaca demo ini:</b> klik prinsip di atas — elemen yang berubah akan disorot di kedua sisi. Isi tidak berubah; yang berubah adalah sikap visualnya.</div>
+</div>
+<script>
+const stage=document.getElementById('stage'),after=document.getElementById('after'),handle=document.getElementById('handle'),rng=document.getElementById('rng');
+function setCut(p){p=Math.max(4,Math.min(96,p));stage.style.setProperty('--cut',p+'%');rng.value=p;document.getElementById('pct').textContent=Math.round(p)+'%'}
+rng.oninput=()=>setCut(+rng.value);setCut(50);
+let drag=false;const move=e=>{if(!drag)return;const r=stage.getBoundingClientRect();setCut((e.clientX-r.left)/r.width*100)};
+stage.addEventListener('pointerdown',e=>{drag=true;stage.setPointerCapture(e.pointerId);move(e)});
+stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',()=>drag=false);
+const PR=[
+{id:'type',n:'01 · TIPOGRAFI',t:'Judul punya suara',p:'Serif editorial besar menggantikan sans aman 34px. Ukuran adalah keberanian pertama.',note:'<b>Tipografi:</b> judul generik berbunyi seperti semua situs; judul berkarakter memilih serif, ukuran ekstrem, dan satu kata miring berwarna.'},
+{id:'space',n:'02 · RUANG',t:'Napasku lebih lega',p:'Paragraf dipersempit, jarak diperbesar. Kekosongan membuat yang tersisa terasa penting.',note:'<b>Ruang:</b> teks yang sama terasa premium hanya karena diberi jarak dan batas lebar baca yang manusiawi.'},
+{id:'color',n:'03 · WARNA',t:'Satu aksen, disiplin',p:'Biru bawaan templat diganti emas di atas tinta gelap — dan hanya dipakai di titik keputusan.',note:'<b>Warna:</b> aksen tunggal yang langka mengarahkan mata ke tombol; warna di mana-mana berarti tidak ada yang penting.'},
+{id:'hier',n:'04 · HIERARKI',t:'Angka bicara duluan',p:'Tiga kartu fitur identik menjadi tiga bukti: angka besar, label kecil, tanpa kotak.',note:'<b>Hierarki:</b> bukti konkret (12 proyek, skor 98) menggantikan klaim fitur yang tidak bisa diverifikasi.'}];
+const box=document.getElementById('prins'),note=document.getElementById('note');
+PR.forEach(pr=>{const b=document.createElement('button');b.className='pr';b.setAttribute('aria-pressed','false');
+b.innerHTML=`<div class="n">${pr.n}</div><h3>${pr.t}</h3><p>${pr.p}</p>`;
+b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';
+document.querySelectorAll('.pr').forEach(x=>x.setAttribute('aria-pressed','false'));
+document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+if(!on){b.setAttribute('aria-pressed','true');
+document.querySelectorAll(`[data-hl="${pr.id}"]`).forEach(x=>x.classList.add('hl'));note.innerHTML=pr.note}
+else note.innerHTML='<b>Cara membaca demo ini:</b> klik prinsip di atas — elemen yang berubah akan disorot di kedua sisi.'};
+box.appendChild(b)});
+</script></body></html>

@@ -2,8 +2,9 @@
 
 Platform library untuk menyimpan semua hasil crawler Maringai: tautan video AI,
 motion/3D, web/UI, referensi, dan aset histori workspace — masing-masing dengan
-skill sendiri (`SKILL.md`), contoh visual (`example.svg`), flow, dan status
-verifikasi yang jujur. Statis, tanpa build step, tanpa CDN: HTML/CSS/JS vanilla
+skill sendiri (`SKILL.md`), contoh visual (`example.svg`), **demo hidup**
+(`demos/<slug>/index.html` — desain UI/animasi/web mini interaktif per entri,
+plus `screenshot.png`-nya), flow, dan status verifikasi yang jujur. Statis, tanpa build step, tanpa CDN: HTML/CSS/JS vanilla
 + data JSON + script Python stdlib.
 
 ![Platform desktop](docs/screenshots/platform-desktop.png)
@@ -34,11 +35,14 @@ Harus lewat HTTP server (bukan `file://`) supaya `data/catalog.json` dan
 ## Fitur platform
 
 - Search (shortcut `/` atau Ctrl/Cmd+K), filter kategori/tag/status verifikasi, sort.
-- Kartu dengan cover SVG orisinal per entri, badge kategori berwarna, badge verifikasi.
-- Detail per entri (deep-link `#/entry/<slug>`): deskripsi, flow visual bernomor,
-  input/output, contoh penggunaan, jebakan, contoh visual besar, metadata
+- Kartu dengan cover screenshot demo per entri, badge kategori berwarna,
+  badge verifikasi, badge **▶ Demo hidup**.
+- Detail per entri (deep-link `#/entry/<slug>`): **preview demo hidup**
+  (iframe lazy-load, bisa diklik/digeser langsung), screenshot demo, deskripsi,
+  flow visual bernomor, input/output, contoh penggunaan, jebakan, metadata
   (lisensi, HTTP, sumber, path lokal).
-- Tombol **Copy Skill**, **Download SKILL.md**, **Copy Prompt Pakai**, **Buka Sumber**.
+- Tombol **Copy Skill**, **Download SKILL.md**, **Copy Prompt Pakai**,
+  **▶ Demo hidup** (layar penuh), **Buka Sumber**.
 - Form tambah entri hasil crawler (localStorage) + export/import JSON.
 - Responsif desktop + mobile, `prefers-reduced-motion` dihormati.
 
@@ -50,9 +54,12 @@ assets/app.css, app.js      gaya + logika (vanilla, tanpa dependensi)
 data/catalog.json           katalog 61 entri (sumber kebenaran)
 skills/<slug>/SKILL.md      skill per entri (61)
 skills/<slug>/example.svg   cover/contoh visual orisinal per entri (61)
+demos/<slug>/index.html     demo hidup orisinal per entri (61, 1 file, offline)
+demos/<slug>/screenshot.png screenshot demo 1200x800 per entri (61)
 scripts/ingest.py           crawler: URL -> entri katalog + scaffold skill
 scripts/validate.py         validasi skema/slug/URL/berkas + hitungan
 scripts/make_examples.py    generate example.svg massal
+scripts/demo_screenshots.py screenshot demo massal + contact sheet QA
 scripts/_common.py          modul bersama pipeline
 tests/test_pipeline.py      22 unit test (stdlib, tanpa jaringan)
 docs/FLOW.md                flow crawler -> skill -> library -> pakai ulang
@@ -69,8 +76,11 @@ python3 scripts/ingest.py https://contoh.com/tool-baru --dry-run   # pratinjau s
 
 # 2. Lengkapi workflow spesifik di skills/<slug>/SKILL.md (ganti TODO),
 #    perbaiki deskripsi Indonesia + lisensi di data/catalog.json bila perlu.
+#    Ingest juga membuat stub demos/<slug>/index.html + screenshot placeholder:
+#    ganti stub itu dengan demo unik per entri, lalu foto ulang:
+python3 scripts/demo_screenshots.py <slug> --contact-sheet
 
-# 3. Validasi + test
+# 3. Validasi + test (validator mewajibkan demo + screenshot ada)
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
 ```
@@ -104,6 +114,12 @@ export JSON lalu digabung manual ke `data/catalog.json`).
 - Video histori besar tidak disalin ke repo (cukup metadata + cover SVG);
   berkas asli tetap di path lokal yang tercatat di entri.
 - Cover `example.svg` adalah mock orisinal buatan sendiri, bukan screenshot situs orang.
+- Demo hidup adalah **konsep orisinal** yang meniru fungsi/gaya entri
+  (animasi untuk motion, desain web mini untuk web-ui, UI workflow untuk
+  video, artefak/rekonstruksi untuk histori), bukan produk aslinya dan bukan
+  salinan aset/kode/screenshot pihak ketiga. Entri `partial` tetap partial:
+  demonya hanya flow umum, isi kit/artikel yang belum diaudit tidak dikarang.
+- QA visual demo: `docs/screenshots/demo-contact-sheet.jpg` (61 sel).
 - Klaim model "GPT-6.3 Astra" pada referensi tidak diverifikasi; yang dipelajari
   hanya pola UI galerinya, dengan desain platform ini orisinal.
 

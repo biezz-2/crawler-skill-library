@@ -37,6 +37,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _common import (  # noqa: E402
     KATEGORI_VALID,
+    buat_demo_stub,
+    buat_png_placeholder,
     buat_svg,
     klasifikasi_kategori,
     muat_katalog,
@@ -319,6 +321,8 @@ def bangun_entri(url, hasil_fetch, judul_override, kategori_override,
         "pitfalls": pitfalls,
         "skill_path": f"skills/{slug}/SKILL.md",
         "example_path": f"skills/{slug}/example.svg",
+        "demo": f"demos/{slug}/index.html",
+        "demo_screenshot": f"demos/{slug}/screenshot.png",
     }
     return entri, catatan
 
@@ -410,7 +414,9 @@ def main(argv=None) -> int:
 
     path_skill = root / entri["skill_path"]
     path_contoh = root / entri["example_path"]
-    for path in (path_skill, path_contoh):
+    path_demo = root / entri["demo"]
+    path_shot = root / entri["demo_screenshot"]
+    for path in (path_skill, path_contoh, path_demo):
         if path.exists() and not argumen.force:
             print(
                 f"Galat: {path} sudah ada; pakai --force untuk menimpa. "
@@ -422,6 +428,9 @@ def main(argv=None) -> int:
     path_skill.parent.mkdir(parents=True, exist_ok=True)
     path_skill.write_text(_template_skill(entri, catatan), encoding="utf-8")
     path_contoh.write_text(buat_svg(entri), encoding="utf-8")
+    path_demo.parent.mkdir(parents=True, exist_ok=True)
+    path_demo.write_text(buat_demo_stub(entri), encoding="utf-8")
+    path_shot.write_bytes(buat_png_placeholder(entri))
     katalog["entries"].append(entri)
     simpan_katalog(path_katalog, katalog)
 
@@ -433,6 +442,9 @@ def main(argv=None) -> int:
     print(f"  katalog     : {path_katalog} ({len(katalog['entries'])} entri)")
     print(f"  skill       : {path_skill}")
     print(f"  contoh      : {path_contoh}")
+    print(f"  demo (TODO) : {path_demo}")
+    print(f"  screenshot  : {path_shot} (placeholder, ganti via "
+          "scripts/demo_screenshots.py)")
     if catatan:
         print(f"  catatan     : {catatan}")
     return 0

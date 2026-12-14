@@ -1,0 +1,80 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linus Scales Video Workflow — Demo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:22px 20px 48px}header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid #1a1712;padding-bottom:14px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0}
+.badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.badge{border:1.5px solid #b3402a;color:#b3402a;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff8;text-align:center}
+.badge.warn{background:#b3402a;color:#fff}.sub{max-width:740px;color:#4a4236;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:18px;align-items:start}
+.term{background:#1a1712;color:#f5efe3;border-radius:14px;padding:18px;box-shadow:5px 5px 0 #b3402a;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.75;min-height:300px}
+.term .dim{color:#a99e86}.term .red{color:#ff9a82}.term .ok{color:#9fd08a}
+.cursor{display:inline-block;width:8px;height:15px;background:#f5efe3;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.card{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #1a1712;margin-top:16px}
+h2{font-family:Georgia,serif;margin:0 0 10px;font-size:20px}
+.step{display:flex;gap:10px;padding:9px 10px;border-radius:10px;align-items:flex-start;transition:.3s}
+.step .box{flex:0 0 22px;height:22px;border:2px solid #1a1712;border-radius:6px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px}
+.step.doing{background:#f7e8dd}.step.done .box{background:#b3402a;border-color:#b3402a}
+.step b{font-size:14px}.step span{display:block;font-size:12.5px;color:#5a5142;line-height:1.45}
+.phone{aspect-ratio:9/16;background:#1a1712;border-radius:26px;padding:10px;box-shadow:5px 5px 0 #1a1712;position:sticky;top:16px}
+.screen{height:100%;border-radius:18px;background:linear-gradient(170deg,#e8dcc2,#f5efe3 55%,#e3c9b8);position:relative;overflow:hidden;padding:16px;display:flex;flex-direction:column}
+.hook{font-family:Georgia,serif;font-size:26px;line-height:1.1;font-weight:700}
+.prod{margin:auto;width:46%;aspect-ratio:.62;background:#b3402a;border-radius:14px 14px 18px 18px;position:relative;transition:.4s}
+.prod:before{content:"";position:absolute;top:-13%;left:32%;right:32%;height:13%;background:#1a1712;border-radius:6px 6px 0 0}
+.prod:after{content:"PRODUK";position:absolute;inset:auto 0 14%;text-align:center;color:#fff;font:700 10px ui-monospace,monospace;letter-spacing:.18em}
+.cap{background:#1a1712;color:#fff;border-radius:9px;padding:8px 10px;font-weight:800;font-size:14px;text-align:center;min-height:38px}
+.cta{margin-top:8px;background:#b3402a;color:#fff;text-align:center;border-radius:99px;padding:9px;font-weight:800;font-size:13px;opacity:.25;transition:.4s}
+.cta.on{opacity:1}.bar{height:5px;background:#0002;border-radius:9px;margin-bottom:12px;overflow:hidden}.bar i{display:block;height:100%;background:#b3402a;width:0;transition:width .5s}
+button.act{background:#b3402a;color:#fff;border:0;border-radius:99px;padding:11px 20px;font-weight:800;cursor:pointer;margin-top:16px}
+.note{font-size:13px;color:#5a5142;line-height:1.6;margin-top:16px;max-width:860px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.phone{max-width:290px;margin:auto;position:static}.badges{align-items:flex-start}}
+@media(max-width:430px){.wrap{padding:16px 12px 36px}.term{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="wrap">
+<header><div><div class="lab">VIDEO · WORKFLOW PERINTAH</div><h1>Satu perintah, pipeline iklan berjalan</h1>
+<p class="sub">Deskripsi awal kit ini menyebut perintah <b class="mono">/linusscales-video</b> untuk membuat video iklan AI. Demo ini mensimulasikan cara kerja perintah semacam itu: ketik, jalankan, tahapan pipeline tercentang satu per satu, pratinjau vertikal terisi.</p></div>
+<div class="badges"><span class="badge">Demo konsep orisinal</span><span class="badge warn">Sebagian terverifikasi — isi kit belum diaudit</span></div></header>
+
+<div class="grid"><div>
+<div class="term" id="term"><span class="dim"># sesi mock — bukan terminal asli, tidak ada yang dijalankan</span><br>
+<span class="red">›</span> <span id="typed"></span><span class="cursor"></span><div id="log"></div></div>
+<button class="act" id="run">▶ Jalankan /linusscales-video</button>
+<section class="card"><h2>Tahapan pipeline</h2><div id="steps"></div></section>
+</div>
+<div class="phone"><div class="screen"><div class="bar"><i id="pbar"></i></div>
+<div class="hook" id="hook">Hook akan muncul di sini…</div><div class="prod" id="prod"></div>
+<div class="cap" id="cap">caption menunggu pipeline</div><div class="cta" id="cta">CTA · Cek sekarang</div></div></div>
+</div>
+<p class="note"><b>Batas jujurnya:</b> isi paket dan perintah aslinya belum terverifikasi dari halaman depan kit (unduhan memakai gerbang tempel tautan pos). Tahapan di atas flow produksi iklan umum — hook, skrip, visual, voiceover, edit — bukan salinan isi paket. Periksa file unduhan sebelum menjalankan skrip apa pun, dan klaim traffic kit gratis bukan bukti hasil.</p>
+</div><script>
+const S=[["Brief produk","Produk, audiens, angle iklan, aset merek dikunci dulu.","brief terkunci: 1 produk · 1 audiens · 1 angle"],
+["Hook 3 varian","Tiga pembuka berbeda untuk diuji, bukan ditebak.","hook A/B/C siap — uji mana yang ditonton"],
+["Skrip pendek","Satu masalah, satu bukti, satu CTA. ±30 detik.","skrip 78 kata ≈ 30 dtk"],
+["Visual vertikal","Adegan 9:16: produk di tangan, wajah ke kamera.","visual 9:16 ter-render (mock)"],
+["Voiceover","Narasi mengikuti tempo skrip, bukan sebaliknya.","voiceover terpasang di beat skrip"],
+["Caption + edit","Caption besar per frasa, potongan mengikuti napas.","caption per frasa · ekspor 1080×1920"],
+["Uji satu varian","Tayang satu dulu, ukur, baru buat varian berikutnya.","siap uji — jangan buat 10 sebelum data pertama"]];
+const steps=document.getElementById('steps');
+S.forEach(s=>{const d=document.createElement('div');d.className='step';d.innerHTML='<div class="box"></div><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';steps.appendChild(d)});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hooks=["Berhenti scroll. Ini masalahmu tiap pagi.","Aku coba 7 hari. Hasilnya di detik ke-20.","Yang lain mahal. Yang ini masuk akal."];
+let running=false;
+document.getElementById('run').onclick=()=>{if(running)return;running=true;
+const typed=document.getElementById('typed'),log=document.getElementById('log');typed.textContent='';log.innerHTML='';
+document.querySelectorAll('.step').forEach(e=>{e.className='step';e.querySelector('.box').textContent=''});
+document.getElementById('cta').classList.remove('on');
+const cmd='/linusscales-video produk="contoh" varian=3';let c=0;
+const type=()=>{typed.textContent=cmd.slice(0,++c);if(c<cmd.length)setTimeout(type,reduced?0:34);else setTimeout(stage,350)};
+let i=0;const stage=()=>{if(i>=S.length){log.innerHTML+='<br><span class="ok">✓ selesai (simulasi) — 1 varian siap uji</span>';running=false;return}
+const el=document.querySelectorAll('.step')[i];el.classList.add('doing');
+log.innerHTML+='<br><span class="dim">['+(i+1)+'/'+S.length+']</span> '+S[i][2];
+document.getElementById('pbar').style.width=((i+1)/S.length*100)+'%';
+if(i===1)document.getElementById('hook').textContent=hooks[0];
+if(i===2)document.getElementById('cap').textContent='“masalahnya bukan di kamu…”';
+if(i===3)document.getElementById('prod').style.transform='rotate(-4deg) scale(1.06)';
+if(i===5)document.getElementById('cap').textContent='“tujuh hari, tanpa ribet”';
+if(i===6)document.getElementById('cta').classList.add('on');
+setTimeout(()=>{el.classList.remove('doing');el.classList.add('done');el.querySelector('.box').textContent='✓';i++;stage()},reduced?60:720)};
+type()};
+if(!reduced)setTimeout(()=>document.getElementById('run').click(),250);
+</script></body></html>

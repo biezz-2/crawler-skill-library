@@ -57,6 +57,8 @@ def entri_contoh(**timpa):
         "pitfalls": ["Render lama di CPU."],
         "skill_path": "skills/panduan-blender-3d/SKILL.md",
         "example_path": "skills/panduan-blender-3d/example.svg",
+        "demo": "demos/panduan-blender-3d/index.html",
+        "demo_screenshot": "demos/panduan-blender-3d/screenshot.png",
     }
     entri.update(timpa)
     return entri
@@ -169,6 +171,8 @@ class UjiIngest(unittest.TestCase):
             contoh = root / entri["example_path"]
             self.assertTrue(skill.exists())
             self.assertTrue(contoh.exists())
+            self.assertTrue((root / entri["demo"]).exists())
+            self.assertTrue((root / entri["demo_screenshot"]).exists())
             isi_skill = skill.read_text(encoding="utf-8")
             self.assertIn("TODO spesifik", isi_skill)
             self.assertIn("https://contoh.example/artikel", isi_skill)
@@ -239,7 +243,8 @@ class UjiValidate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             entri = entri_contoh()
-            for kunci in ("skill_path", "example_path"):
+            for kunci in ("skill_path", "example_path", "demo",
+                          "demo_screenshot"):
                 path = root / entri[kunci]
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("isi", encoding="utf-8")
@@ -275,6 +280,10 @@ class UjiValidate(unittest.TestCase):
                 skill_path="", example_path="",
                 existing_skill="skills-lama/SKILL.md",
             )
+            for kunci in ("demo", "demo_screenshot"):
+                path = root / entri[kunci]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("isi", encoding="utf-8")
             errors, _, _ = validate.validasi_katalog(
                 {"generated_at": "x", "entries": [entri]}, root)
             self.assertEqual(errors, [])

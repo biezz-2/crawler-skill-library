@@ -1,0 +1,77 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaxxKit 16 Modul — Peta Belajar</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:22px 20px 48px}header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid #1a1712;padding-bottom:14px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0}
+.badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.badge{border:1.5px solid #b3402a;color:#b3402a;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff8;text-align:center}
+.badge.warn{background:#b3402a;color:#fff}.sub{max-width:760px;color:#4a4236;line-height:1.55}
+.warnbox{margin-top:16px;border:1.5px dashed #b3402a;background:#f7e8dd;border-radius:12px;padding:12px 16px;font-size:13.5px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:18px;margin-top:18px;align-items:start}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cell{text-align:left;background:#fffdf6;border:1.5px solid #1a1712;border-radius:12px;padding:12px;cursor:pointer;font:inherit;min-height:104px;position:relative;transition:.25s}
+.cell:hover{transform:translateY(-2px)}.cell.on{background:#1a1712;color:#f5efe3}
+.cell .n{font:800 11px ui-monospace,monospace;color:#b3402a}.cell b{display:block;font-size:14px;margin:4px 0;line-height:1.25}
+.cell span{font-size:11.5px;color:#6a6050;line-height:1.4;display:block}.cell.on span{color:#d8cfba}
+.cell .done{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:#b3402a;color:#fff;display:none;place-items:center;font-size:12px;font-weight:900}
+.cell.fin .done{display:grid}
+.card{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:18px;box-shadow:4px 4px 0 #1a1712;position:sticky;top:16px}
+h2{font-family:Georgia,serif;margin:4px 0 8px;font-size:22px}.role{line-height:1.6;color:#3d362b;font-size:14px}
+.flow{margin:12px 0;padding:0;list-style:none}.flow li{padding:7px 0 7px 26px;position:relative;font-size:13.5px;line-height:1.5;border-bottom:1px dashed #d8cfba}
+.flow li:before{content:"→";position:absolute;left:4px;color:#b3402a;font-weight:900}
+label.chk{display:flex;gap:9px;align-items:center;font-weight:700;font-size:14px;cursor:pointer;margin-top:12px}
+label.chk input{width:19px;height:19px;accent-color:#b3402a}
+.prog{margin-top:18px}.bar{height:14px;border:1.5px solid #1a1712;border-radius:99px;overflow:hidden;background:#fffdf6}
+.bar i{display:block;height:100%;background:#b3402a;width:0;transition:width .5s}
+.note{font-size:13px;color:#5a5142;line-height:1.6;margin-top:16px;max-width:880px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.card{position:static}.badges{align-items:flex-start}}
+@media(max-width:560px){.cells{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px 12px 36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><div><div class="lab">VIDEO · PETA BELAJAR UGC</div><h1>16 sel, satu jalur belajar UGC</h1>
+<p class="sub">Deskripsi awal menyebut panduan 16 modul UGC AI. Peta ini memvisualkan cara belajar berurutan semacam itu: klik sel untuk melihat flow tahapnya, centang bila selesai, progres terisi.</p></div>
+<div class="badges"><span class="badge">Demo konsep orisinal</span><span class="badge warn">Sebagian terverifikasi — isi kit belum diaudit</span></div></header>
+
+<div class="warnbox"><b>Penting:</b> label 16 sel di bawah adalah <b>label tahap umum produksi UGC, bukan isi modul asli</b>. Rincian modul sebenarnya tidak tampil sebelum gerbang unduhan dibuka, jadi demo ini tidak mengarang judul/isi modul kit.</div>
+
+<div class="prog"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px"><span>Progres belajar (demo)</span><span id="pct">0 dari 16 · 0%</span></div>
+<div class="bar"><i id="bar"></i></div></div>
+
+<div class="grid"><div class="cells" id="cells"></div>
+<aside class="card"><div class="lab" id="dnum">SEL 01</div><h2 id="dtitle"></h2><p class="role" id="drole"></p>
+<ul class="flow" id="dflow"></ul>
+<label class="chk"><input type="checkbox" id="chk"> Tandai tahap ini selesai</label>
+<p class="note" style="margin-top:10px">Catat alat + biaya tiap tahap saat belajar sungguhan — biaya alat AI di panduan mana pun bisa berubah.</p></aside></div>
+
+<p class="note">Cara pakai yang sehat: pelajari berurutan, pilih satu produk, buat skrip UGC pertama, generate klip, edit caption/hook, ekspor vertikal, lalu evaluasi retensi untuk iterasi hook berikutnya. Jumlah “16 modul” sendiri berasal dari deskripsi awal dan belum terverifikasi di halaman unduhannya.</p>
+</div><script>
+const M=[["Riset produk","Pahami produk dan siapa yang benar-benar membutuhkannya.",["Baca klaim produk yang bisa dibuktikan","Catat 3 masalah nyata pengguna","Simpan contoh UGC referensi"]],
+["Angle & audiens","Satu video, satu angle, satu audiens. Jangan semua sekaligus.",["Pilih satu masalah utama","Tentukan siapa yang bicara","Tulis janji video satu kalimat"]],
+["Hook 3 detik","Pembuka menentukan ditonton atau dilewati.",["Tulis 5 varian hook","Ucapkan keras-keras, ukur 3 detik","Pilih yang paling spesifik"]],
+["Skrip pendek","Masalah → bukti → CTA dalam ±30 detik.",["Susun 70–90 kata","Satu klaim per kalimat","CTA tunggal di akhir"]],
+["Karakter kreator","Persona yang konsisten antar-video.",["Tentukan usia/gaya bicara fiktif","Simpan referensi wajah & outfit","Labeli konten AI sesuai aturan"]],
+["Prompt visual","Deskripsikan adegan, cahaya, dan gerak kamera.",["Tulis prompt per beat","Kunci rasio 9:16","Satu aksi per klip"]],
+["Foto produk","Referensi produk yang bersih untuk generate.",["Foto latar polos, cahaya rata","Beberapa sudut","Pastikan label terbaca"]],
+["Generate klip","Buat klip per beat, jangan satu render panjang.",["Generate beat hook dulu","Nilai konsistensi karakter","Ulangi hanya beat yang gagal"]],
+["Voiceover","Suara mengikuti skrip dan tempo bicara natural.",["Rekam/generate per kalimat","Cek pelafalan nama produk","Samakan tempo dengan potongan"]],
+["Edit & potong","Ritme potongan mengikuti napas dan caption.",["Buang jeda mati","Zoom halus di momen bukti","Jangan tutupi produk dengan teks"]],
+["Caption besar","Caption per frasa, terbaca tanpa suara.",["Maksimal 4–5 kata per baris","Sorot kata kunci","Kontras tinggi, zona aman"]],
+["Musik & SFX","Latar tipis, jangan menenggelamkan suara.",["Volume di bawah voiceover","SFX hanya di transisi","Cek lisensi musik"]],
+["Thumbnail & judul","Kemasan sebelum orang menekan play.",["Satu wajah + satu produk","Judul = janji hook","Uji terbaca di ukuran kecil"]],
+["Ekspor vertikal","1080×1920, aman dari UI platform.",["Cek zona aman atas/bawah","Ekspor master + salinan","Simpan proyek & prompt"]],
+["Publikasi berlabel","Unggah dengan label AI dan klaim yang benar.",["Aktifkan label konten AI","Deskripsi jujur soal produk","Catat jam & varian hook"]],
+["Evaluasi retensi","Data menentukan iterasi berikutnya.",["Lihat titik penonton pergi","Bandingkan varian hook","Ubah satu variabel per iterasi"]]];
+const cells=document.getElementById('cells');let cur=0;const done=new Set();
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='cell';
+b.innerHTML='<span class="done">✓</span><span class="n">SEL '+String(i+1).padStart(2,'0')+'</span><b>'+m[0]+'</b><span>'+m[1]+'</span>';
+b.onclick=()=>pick(i);cells.appendChild(b)});
+function pick(i){cur=i;document.querySelectorAll('.cell').forEach((e,j)=>e.classList.toggle('on',j===i));
+document.getElementById('dnum').textContent='SEL '+String(i+1).padStart(2,'0')+' · LABEL TAHAP UMUM';
+document.getElementById('dtitle').textContent=M[i][0];document.getElementById('drole').textContent=M[i][1];
+document.getElementById('dflow').innerHTML=M[i][2].map(s=>'<li>'+s+'</li>').join('');
+document.getElementById('chk').checked=done.has(i)}
+document.getElementById('chk').onchange=e=>{e.target.checked?done.add(cur):done.delete(cur);
+document.querySelectorAll('.cell')[cur].classList.toggle('fin',e.target.checked);
+const p=Math.round(done.size/16*100);document.getElementById('bar').style.width=p+'%';
+document.getElementById('pct').textContent=done.size+' dari 16 · '+p+'%'};
+pick(0);
+</script></body></html>

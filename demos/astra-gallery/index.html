@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra Gallery — Demo Konsep</title>
+<style>
+:root{--paper:#f5efe3;--ink:#1a1712;--accent:#92400e;--muted:#6b6252;--line:#ddd2ba}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1180px;margin:auto;padding:26px 28px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
+.sub{color:var(--muted);max-width:600px;margin:0}
+.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
+main{max-width:1180px;margin:auto;padding:18px 28px 40px}
+.search{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.search input{flex:1;min-width:220px;padding:14px 18px;border:1.5px solid var(--ink);border-radius:999px;font:inherit;background:#fffdf6;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px #92400e22}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.filters button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 15px;font:inherit;font-size:13.5px;cursor:pointer;transition:.2s}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.filters button .n{font-family:ui-monospace,monospace;font-size:11px;opacity:.75;margin-left:5px}
+.filters .count{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fffdf6;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.22s;text-align:left;font:inherit;padding:0;color:inherit}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:6px 8px 0 #1a17121a}
+.card canvas{display:block;width:100%;aspect-ratio:16/10}
+.card .body{padding:14px 16px 16px}
+.card h3{margin:0 0 4px;font-size:16.5px;font-family:Georgia,serif;font-weight:400}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.card .meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.tag{font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.tag.has{color:var(--accent);border-color:#92400e66;background:#92400e0d}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px;border:1.5px dashed var(--line);border-radius:16px}
+dialog{border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);max-width:760px;width:calc(100% - 32px);padding:0;overflow:hidden}
+dialog::backdrop{background:#1a1712aa}
+.modal{display:grid;grid-template-columns:1.1fr .9fr}
+.modal canvas{width:100%;height:100%;min-height:320px;display:block}
+.modal .side{padding:24px}
+.modal .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.modal h3{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:7px 0 6px}
+.modal .desc{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 16px}
+.prompt-box{background:#16130e;color:#e8dfca;border-radius:12px;padding:14px 16px;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.7}
+.prompt-box .lbl{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#e0aa6e;margin-bottom:7px}
+.copy{margin-top:14px;width:100%;padding:12px;border:none;border-radius:11px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.copy:hover{filter:brightness(1.12)}
+.close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;font-size:16px;z-index:2}
+.foot{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.modal{grid-template-columns:1fr}.modal canvas{min-height:200px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><div class="cat">Referensi · Pola Galeri Prompt</div><h1>Astra Gallery</h1>
+<p class="sub">Mock galeri untuk mempelajari polanya: cari di hero, chip kategori berhitung, kartu karya, dan detail dua panel dengan kotak salin prompt. Semua karya dan prompt di sini buatan demo ini.</p></div>
+<span class="badge">Demo konsep orisinal</span></header>
+<main>
+<div class="search"><input id="q" type="search" placeholder="Cari karya mock… misalnya: laut, kota, gerak" aria-label="Cari karya"></div>
+<div class="filters" id="filters"><span class="count" id="count"></span></div>
+<div class="grid" id="grid"></div>
+</main>
+<p class="foot">Bukan salinan Astra Gallery: tidak ada karya, penulis, atau prompt asli yang dipakai. Galeri aslinya adalah referensi tidak resmi berisi contoh video dari X; klaim model di baliknya tidak terverifikasi dalam analisis katalog. Gambar kartu digambar prosedural dengan canvas.</p>
+<dialog id="dlg"><button class="close" id="closeBtn" aria-label="Tutup">✕</button>
+<div class="modal"><canvas id="modalCanvas" width="640" height="520"></canvas>
+<div class="side"><div class="k" id="mCat"></div><h3 id="mTitle"></h3><p class="desc" id="mDesc"></p>
+<div class="prompt-box"><span class="lbl">Prompt mock — buatan demo ini</span><span id="mPrompt"></span></div>
+<button class="copy" id="copyBtn">Salin prompt mock</button></div></div></dialog>
+<script>
+const WORKS=[
+{title:"Laut yang Bernapas",cat:"Motion",kind:"waves",hue:205,
+ desc:"Gelombang garis bertumpuk yang naik-turun seperti napas; studi ritme untuk latar video pendek.",
+ prompt:"garis gelombang tipis bertumpuk di atas latar kertas, bergerak naik turun perlahan seperti napas, satu aksen biru tua, tanpa teks"},
+{title:"Kota Jam 6 Pagi",cat:"Web",kind:"city",hue:32,
+ desc:"Siluet gedung prosedural dengan jendela menyala acak; hero situs yang terasa hidup tanpa foto.",
+ prompt:"siluet kota datar saat fajar, jendela kuning menyala acak, langit gradasi amber ke kertas, gaya poster editorial"},
+{title:"Orbit Kecil",cat:"Motion",kind:"orbit",hue:262,
+ desc:"Titik-titik mengorbit satu pusat dengan jejak memudar; cocok untuk penanda muat yang elegan.",
+ prompt:"titik kecil mengorbit pusat dengan jejak memudar, gerak halus 6 detik berulang, latar gelap hangat, satu aksen ungu"},
+{title:"Hujan di Kaca",cat:"Ads",kind:"rain",hue:190,
+ desc:"Tetes vertikal berkecepatan beda untuk iklan minuman hangat di musim hujan.",
+ prompt:"tetes hujan vertikal di kaca buram, bokeh lampu kota di belakang, suasana hangat kontras dingin, kamera diam"},
+{title:"Papan Skor Retro",cat:"Games",kind:"grid",hue:140,
+ desc:"Grid piksel hijau terminal untuk layar skor gim arkade buatan sendiri.",
+ prompt:"grid piksel hijau terminal di latar hitam, angka skor besar berkedip pelan, nuansa arkade 1982, tanpa logo"},
+{title:"Bukit Berlapis",cat:"Web",kind:"hills",hue:96,
+ desc:"Lapisan bukit dengan paralaks lembut untuk bagian pembuka situs perjalanan.",
+ prompt:"bukit berlapis lima tingkat hijau ke kertas, kabut tipis antar lapisan, matahari kecil amber, gaya potongan kertas"},
+{title:"Denyut Suara",cat:"Motion",kind:"bars",hue:350,
+ desc:"Batang-batang setara suara menari mengikuti pola sinus; visual untuk klip podcast.",
+ prompt:"batang penyetara suara vertikal menari mengikuti irama, warna merah bata di latar kertas, gerak elastis"},
+{title:"Peta Bintang Saku",cat:"Games",kind:"stars",hue:228,
+ desc:"Rasi bintang acak terhubung garis tipis; latar menu gim penjelajahan luar angkasa.",
+ prompt:"bintang kecil acak terhubung garis tipis membentuk rasi, latar biru malam pekat, kedip sangat pelan"},
+{title:"Label yang Menempel",cat:"Ads",kind:"rings",hue:18,
+ desc:"Cincin konsentris membesar seperti stempel harga; aksen untuk promo yang berani.",
+ prompt:"cincin konsentris oranye membesar dari tengah seperti stempel, latar kertas, tipografi besar di tengah, gaya risograf"}];
+const CATS=["Semua",...new Set(WORKS.map(w=>w.cat))];
+let filter="Semua",query="";
+const grid=document.getElementById("grid"),filtersEl=document.getElementById("filters"),
+count=document.getElementById("count"),q=document.getElementById("q");
+CATS.forEach(c=>{const b=document.createElement("button");
+ const n=c==="Semua"?WORKS.length:WORKS.filter(w=>w.cat===c).length;
+ b.innerHTML=`${c}<span class="n">${n}</span>`;
+ b.onclick=()=>{filter=c;render()};filtersEl.insertBefore(b,count)});
+q.addEventListener("input",()=>{query=q.value.trim().toLowerCase();render()});
+function draw(cv,w){
+ const x=cv.getContext("2d"),W=cv.width,H=cv.height,h=w.hue;
+ x.fillStyle=`hsl(${h} 45% 92%)`;x.fillRect(0,0,W,H);
+ const rnd=(s=>()=>((s=(s*16807)%2147483647)/2147483647))(w.title.length*977+13);
+ if(w.kind==="waves"){for(let i=0;i<9;i++){x.beginPath();x.strokeStyle=`hsl(${h} 70% ${28+i*5}%)`;x.lineWidth=3;
+   for(let px=0;px<=W;px+=6){const y=H*.25+i*H*.075+Math.sin(px/46+i)*13;px===0?x.moveTo(px,y):x.lineTo(px,y)}x.stroke()}}
+ else if(w.kind==="city"){x.fillStyle=`hsl(${h} 80% 78%)`;x.beginPath();x.arc(W*.8,H*.24,30,0,7);x.fill();
+   let bx=0;while(bx<W){const bw=34+rnd()*56,bh=H*(.35+rnd()*.5);
+     x.fillStyle=`hsl(${h} 30% ${16+rnd()*14}%)`;x.fillRect(bx,H-bh,bw,bh);
+     x.fillStyle="#f5c86b";for(let wy=H-bh+12;wy<H-14;wy+=18)for(let wx=bx+7;wx<bx+bw-8;wx+=15)
+       if(rnd()>.55)x.fillRect(wx,wy,7,9);
+     bx+=bw+5}}
+ else if(w.kind==="orbit"){x.fillStyle="#1c1830";x.fillRect(0,0,W,H);
+   for(let i=0;i<5;i++){const r=26+i*30;x.beginPath();x.strokeStyle=`hsl(${h} 60% ${45+i*8}% / .5)`;x.lineWidth=2;
+     x.arc(W/2,H/2,r,0,7);x.stroke();const a=rnd()*7;
+     x.fillStyle=`hsl(${h} 85% 78%)`;x.beginPath();x.arc(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r,6-i*.6,0,7);x.fill()}
+   x.fillStyle="#fff";x.beginPath();x.arc(W/2,H/2,9,0,7);x.fill()}
+ else if(w.kind==="rain"){x.fillStyle=`hsl(${h} 35% 22%)`;x.fillRect(0,0,W,H);
+   for(let i=0;i<26;i++){x.fillStyle=`hsl(${30+rnd()*30} 85% 65% / .35)`;x.beginPath();
+     x.arc(rnd()*W,rnd()*H,10+rnd()*26,0,7);x.fill()}
+   x.strokeStyle="#ffffffcc";x.lineWidth=2.4;
+   for(let i=0;i<70;i++){const rx=rnd()*W,ry=rnd()*H,l=14+rnd()*30;
+     x.beginPath();x.moveTo(rx,ry);x.lineTo(rx-3,ry+l);x.stroke()}}
+ else if(w.kind==="grid"){x.fillStyle="#07130a";x.fillRect(0,0,W,H);
+   for(let gy=0;gy<10;gy++)for(let gx=0;gx<16;gx++)if(rnd()>.62){
+     x.fillStyle=`hsl(${h} 85% ${35+rnd()*35}%)`;x.fillRect(18+gx*(W-36)/16,18+gy*(H-36)/10,(W-36)/16-5,(H-36)/10-5)}}
+ else if(w.kind==="hills"){x.fillStyle=`hsl(${h} 55% 88%)`;x.fillRect(0,0,W,H);
+   x.fillStyle="#e8a33d";x.beginPath();x.arc(W*.76,H*.26,26,0,7);x.fill();
+   for(let i=0;i<5;i++){x.beginPath();x.fillStyle=`hsl(${h} 42% ${68-i*11}%)`;
+     x.moveTo(0,H);for(let px=0;px<=W;px+=8)x.lineTo(px,H*.42+i*H*.13+Math.sin(px/90+i*1.7)*20);
+     x.lineTo(W,H);x.fill()}}
+ else if(w.kind==="bars"){const n=22,bw=W/(n*1.7);
+   for(let i=0;i<n;i++){const bh=H*(.18+.62*Math.abs(Math.sin(i*.62)));
+     x.fillStyle=`hsl(${h} 72% ${38+ (i%3)*9}%)`;
+     const bx=W*.07+i*(W*.86/n);x.beginPath();x.roundRect(bx,(H-bh)/2,bw,bh,bw/2);x.fill()}}
+ else if(w.kind==="stars"){x.fillStyle=`hsl(${h} 55% 12%)`;x.fillRect(0,0,W,H);
+   const pts=Array.from({length:26},()=>[rnd()*W,rnd()*H]);
+   x.strokeStyle="#ffffff55";x.lineWidth=1.4;x.beginPath();
+   pts.slice(0,12).forEach(([px,py],i)=>i===0?x.moveTo(px,py):x.lineTo(px,py));x.stroke();
+   pts.forEach(([px,py])=>{x.fillStyle="#fff";x.beginPath();x.arc(px,py,1.6+rnd()*2.2,0,7);x.fill()})}
+ else{for(let i=8;i>0;i--){x.beginPath();x.fillStyle=`hsl(${h} 82% ${88-i*6}%)`;
+   x.arc(W/2,H/2,i*H*.062,0,7);x.fill()}
+   x.fillStyle="#1a1712";x.font=`700 ${H*.17}px Georgia,serif`;x.textAlign="center";
+   x.fillText("−40%",W/2,H/2+H*.06)}
+}
+function render(){
+ [...filtersEl.querySelectorAll("button")].forEach((b,i)=>b.classList.toggle("on",CATS[i]===filter));
+ const visible=WORKS.map((w,i)=>[w,i]).filter(([w])=>
+  (filter==="Semua"||w.cat===filter)&&
+  (!query||(w.title+" "+w.desc+" "+w.cat).toLowerCase().includes(query)));
+ count.textContent=`${visible.length} karya mock ditampilkan`;
+ grid.innerHTML=visible.length?visible.map(([w,i])=>`
+  <button class="card" data-i="${i}"><canvas width="480" height="300"></canvas>
+  <div class="body"><h3>${w.title}</h3><p>${w.desc}</p>
+  <div class="meta"><span class="tag">${w.cat}</span><span class="tag has">prompt mock tersedia</span></div></div></button>`).join("")
+  :`<div class="empty">Tidak ada karya mock yang cocok. Coba kata atau kategori lain.</div>`;
+ grid.querySelectorAll(".card").forEach(card=>{
+  draw(card.querySelector("canvas"),WORKS[+card.dataset.i]);
+  card.onclick=()=>openDetail(WORKS[+card.dataset.i])});
+}
+const dlg=document.getElementById("dlg");
+function openDetail(w){
+ draw(document.getElementById("modalCanvas"),w);
+ document.getElementById("mCat").textContent=w.cat+" · karya mock";
+ document.getElementById("mTitle").textContent=w.title;
+ document.getElementById("mDesc").textContent=w.desc;
+ document.getElementById("mPrompt").textContent=w.prompt;
+ const btn=document.getElementById("copyBtn");btn.textContent="Salin prompt mock";
+ btn.onclick=()=>{const done=()=>btn.textContent="✓ Prompt mock tersalin";
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(w.prompt).then(done).catch(done);
+  else done()};
+ dlg.showModal();
+}
+document.getElementById("closeBtn").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+render();
+</script></body></html>

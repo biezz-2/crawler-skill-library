@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Scene Platformer: Lompat & Kumpulkan Koin — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hud{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font:600 13px ui-monospace,monospace;color:var(--mut)}
+.hud b{color:var(--ink);font-size:19px}.hud button{margin-left:auto}
+canvas{width:100%;height:auto;border-radius:14px;display:block;cursor:pointer;outline:none}canvas:focus{box-shadow:0 0 0 3px #6d28d966}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Mini Scene Platformer: Lompat & Kumpulkan Koin</h1><p class="sub">Plugin Game Studio merutekan pembuatan game browser (Phaser untuk 2D, Three.js untuk 3D). Ini scene 2D kecilnya: klik / spasi / sentuh untuk lompat.</p></header>
+<main><div class="panel"><div class="hud"><div>Skor <b id="score">0</b></div><div>Koin <b id="coins">0</b>/8</div><div>Status <b id="status">siap</b></div>
+<button id="reset">↺ Reset level</button></div>
+<canvas id="cv" width="980" height="440" tabindex="0" aria-label="Area game platformer"></canvas>
+<p class="note">Karakter berlari otomatis. Lompat untuk mengambil koin dan menghindari duri; jatuh ke duri mengembalikanmu ke awal (skor koin tetap). Parallax: gunung jauh bergerak lambat, tanah cepat — trik kedalaman klasik game 2D.</p></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+const scoreEl=document.getElementById('score'),statusEl=document.getElementById('status');
+const PLAT=[[0,380,980],[180,300,170],[430,240,170],[680,300,170],[300,160,140],[600,150,140]];
+let coinsArr,px,py,vy,ground,score=0,got=0,cam=0,dead=0;
+function reset(){coinsArr=[[240,262],[500,202],[745,262],[360,122],[660,112],[120,338],[560,338],[880,338]].map(c=>({x:c[0],y:c[1],taken:false}));
+px=70;py=330;vy=0;ground=true;score=0;got=0;statusEl.textContent='berlari';upd()}
+function upd(){scoreEl.textContent=score;document.getElementById('coins').textContent=got}
+function jump(){if(ground){vy=-13.5;ground=false;statusEl.textContent='melompat'}}
+cv.onpointerdown=jump;
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}});
+document.getElementById('reset').onclick=reset;
+let t=0;reset();
+(function loop(){t+=RM?0:1;cam=(cam+(RM?0:1.1))%980;
+if(!RM){vy+=.62;py+=vy;px+=2.1;if(px>940)px=40;
+ground=false;
+PLAT.forEach(p=>{if(px+26>p[0]&&px<p[0]+p[2]&&py+48>=p[1]&&py+48<=p[1]+22&&vy>=0){py=p[1]-48;vy=0;ground=true}});
+if(py>440){py=330;px=70;vy=0}
+[330,620].forEach(sx=>{if(Math.abs(px+14-sx)<24&&py+48>356){px=70;py=330;vy=0;dead++;statusEl.textContent='kena duri! ('+dead+'×) — coba lagi'}});
+coinsArr.forEach(c=>{if(!c.taken&&Math.hypot(px+14-c.x,py+24-c.y)<38){c.taken=true;got++;score+=100;statusEl.textContent=got===8?'semua koin terkumpul 🎉':'koin +100';upd()}});
+if(ground&&statusEl.textContent==='melompat')statusEl.textContent='berlari'}
+let g=x.createLinearGradient(0,0,0,440);g.addColorStop(0,'#1d1433');g.addColorStop(.7,'#3b2a63');g.addColorStop(1,'#171226');
+x.fillStyle=g;x.fillRect(0,0,980,440);
+x.fillStyle='#f5efe3';x.beginPath();x.arc(870,66,28,0,7);x.fill();
+for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,'+(((i*37)%10)/14+.2)+')';x.fillRect((i*173-cam*.15+980)%980,(i*61)%190,2,2)}
+x.fillStyle='#2a1c4d';for(let i=0;i<6;i++){let mx=((i*230-cam*.35)%1200+1200)%1200-120;
+x.beginPath();x.moveTo(mx,380);x.lineTo(mx+110,190+(i%3)*36);x.lineTo(mx+220,380);x.fill()}
+x.fillStyle='#241a3d';for(let i=0;i<8;i++){let tx=((i*160-cam*.65)%1200+1200)%1200-100;
+x.beginPath();x.moveTo(tx,380);x.lineTo(tx+34,286);x.lineTo(tx+68,380);x.fill()}
+PLAT.forEach(p=>{x.fillStyle='#4c3a7a';x.beginPath();x.roundRect(p[0],p[1],p[2],p[1]>370?60:18,7);x.fill();
+x.fillStyle='#8b5cf6';x.fillRect(p[0],p[1],p[2],5)});
+x.fillStyle='#f43f5e';[330,620].forEach(sx=>{for(let i=0;i<4;i++){x.beginPath();x.moveTo(sx-26+i*15,380);x.lineTo(sx-19+i*15,352);x.lineTo(sx-12+i*15,380);x.fill()}});
+coinsArr.forEach((c,i)=>{if(c.taken)return;let bob=Math.sin(t*.08+i)*4;
+x.fillStyle='#fbbf24';x.beginPath();x.ellipse(c.x,c.y+bob,Math.max(.5,12*Math.abs(Math.cos(t*.06+i))),14,0,0,7);x.fill();
+x.strokeStyle='#b45309';x.lineWidth=2;x.stroke()});
+let run=ground?Math.sin(t*.35)*8:0;
+x.strokeStyle='#f5efe3';x.lineWidth=6;x.lineCap='round';
+x.beginPath();x.moveTo(px+14,py+34);x.lineTo(px+14+run,py+48);x.moveTo(px+14,py+34);x.lineTo(px+14-run,py+48);x.stroke();
+x.fillStyle='#6d28d9';x.beginPath();x.roundRect(px,py+12,28,26,9);x.fill();
+x.fillStyle='#f5efe3';x.beginPath();x.arc(px+15,py+6,11,0,7);x.fill();
+x.fillStyle='#1a1712';x.beginPath();x.arc(px+19,py+5,2.2,0,7);x.fill();
+x.fillStyle='#f59e0b';x.fillRect(px+3,py-6,24,7);
+requestAnimationFrame(loop)})();</script></body></html>

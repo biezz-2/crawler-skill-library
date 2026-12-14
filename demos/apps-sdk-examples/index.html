@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps SDK Examples — Demo Konsep</title>
+<style>
+:root{--paper:#f5efe3;--ink:#1a1712;--accent:#1d4ed8;--muted:#6b6252;--line:#ddd2ba}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1180px;margin:auto;padding:26px 28px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
+.sub{color:var(--muted);max-width:580px;margin:0}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
+.badge.warn{border-color:#92400e;color:#92400e;background:#92400e14}
+main{max-width:1180px;margin:auto;padding:18px 28px 40px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.thumb{background:#fffdf6;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;font:inherit;transition:.22s}
+.thumb:hover{transform:translateY(-2px);border-color:var(--ink)}
+.thumb.on{border-color:var(--accent);box-shadow:5px 5px 0 #1d4ed82b}
+.thumb .mini{height:96px;border-radius:11px;margin-bottom:13px;position:relative;overflow:hidden}
+.thumb h3{margin:0 0 3px;font-size:16px}.thumb p{margin:0;color:var(--muted);font-size:13px}
+.mini-weather{background:linear-gradient(150deg,#1d4ed8,#0e2a73)}
+.mini-weather::after{content:"24°";position:absolute;left:14px;bottom:8px;font-family:Georgia,serif;font-size:38px;color:#fff}
+.mini-weather::before{content:"";position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;background:#f5c86b;box-shadow:0 0 0 8px #f5c86b33}
+.mini-map{background:#e3dcc6}
+.mini-map::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(24deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%),
+ linear-gradient(-38deg,transparent 60%,#fff 60%,#fff 67%,transparent 67%),
+ linear-gradient(90deg,transparent 68%,#c9d8b8 68%)}
+.mini-map::after{content:"";position:absolute;left:58%;top:30%;width:16px;height:16px;border-radius:50% 50% 50% 0;background:#be185d;transform:rotate(-45deg);border:2.5px solid #fff}
+.mini-cal{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:12px}
+.mini-cal i{background:#efe7d3;border-radius:5px}.mini-cal i.hot{background:var(--accent)}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.chat{background:#fffdf6;border:1.5px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 #1a171214}
+.chat .who{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.bubble{background:#efe7d3;border-radius:16px 16px 16px 4px;padding:13px 17px;max-width:88%;line-height:1.5;margin-bottom:16px}
+.widget{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.w-weather{background:linear-gradient(155deg,#1d4ed8,#0e2a73);color:#fff;padding:24px}
+.w-weather .city{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.w-weather .temp{font-family:Georgia,serif;font-size:76px;line-height:1;margin:8px 0 2px}
+.w-weather .days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}
+.w-weather .days div{background:#ffffff1f;border-radius:11px;padding:10px 6px;text-align:center;font-size:12.5px}
+.w-weather .days b{display:block;font-size:16px;margin-top:3px}
+.w-map{background:#e9e2cd;padding:0}
+.w-map .canvas{height:210px;position:relative;background:
+ linear-gradient(24deg,transparent 45%,#fffdf6 45%,#fffdf6 53%,transparent 53%),
+ linear-gradient(-35deg,transparent 58%,#fffdf6 58%,#fffdf6 65%,transparent 65%),
+ linear-gradient(90deg,#d7e2c2 0 30%,transparent 30%),#e9e2cd}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;border:2.5px solid #fff;box-shadow:0 4px 10px #0003;cursor:pointer;transition:.2s}
+.pin:hover{transform:scale(1.18)}
+.w-map .list{padding:8px 18px 14px;background:#fffdf6}
+.w-map .list div{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.w-map .list span{color:var(--muted)}
+.w-cal{background:#fffdf6;padding:22px}
+.w-cal .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.w-cal .head b{font-family:Georgia,serif;font-size:22px}
+.w-cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13.5px}
+.w-cal .grid span{padding:9px 0;border-radius:9px;color:var(--muted)}
+.w-cal .grid span.d{color:var(--ink);background:#f3ecdb}
+.w-cal .grid span.hot{background:var(--accent);color:#fff;font-weight:700}
+.w-cal .agenda{margin-top:16px;display:grid;gap:9px;font-size:14px}
+.w-cal .agenda div{display:flex;gap:12px;border-left:3.5px solid var(--accent);padding-left:12px}
+.w-cal .agenda time{font-family:ui-monospace,monospace;color:var(--muted)}
+.manifest{background:#16130e;color:#e8dfca;border-radius:16px;padding:20px 22px}
+.manifest .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9db8f5;margin-bottom:12px}
+.manifest pre{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.manifest .key{color:#9db8f5}.manifest .str{color:#7ee2a0}
+.note{margin-top:16px;background:#fffdf6;border:1.5px solid var(--ink);border-radius:16px;padding:18px}
+.note h3{font-family:Georgia,serif;margin:0 0 6px;font-size:19px}
+.note p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.foot{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.gallery,.layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><div class="cat">Web-UI · Contoh Aplikasi SDK Agen</div><h1>Apps SDK Examples</h1>
+<p class="sub">Galeri contoh aplikasi kecil yang hidup di dalam percakapan agen: widget cuaca, peta daftar, dan kalender. Klik contoh untuk melihat widget dan manifest mock-nya.</p></div>
+<div class="badges"><span class="badge warn">Sebagian terverifikasi</span><span class="badge">Demo konsep orisinal</span></div></header>
+<main>
+<div class="gallery" id="gallery"></div>
+<div class="layout">
+<section class="chat"><div class="who">Pengguna</div><div class="bubble" id="ask"></div>
+<div class="who">Agen · widget aplikasi</div><div class="widget" id="widget"></div></section>
+<div>
+<section class="manifest"><div class="k">Struktur manifest — mock buatan demo ini</div><pre id="manifest"></pre></section>
+<div class="note"><h3 id="noteTitle"></h3><p id="noteBody"></p></div>
+</div></div></main>
+<p class="foot">Widget dan manifest di halaman ini orisinal untuk mempelajari polanya; bukan contoh resmi dari repo. Repo contoh Apps SDK terverifikasi via GitHub API (lisensi MIT), tetapi halaman reponya memberi 403 saat dicek, jadi detail contoh aslinya tidak diklaim di sini.</p>
+<script>
+const APPS=[
+{name:"Widget Cuaca",desc:"Prakiraan ringkas di dalam obrolan",mini:"mini-weather",
+ ask:"Besok di Bandung hujan tidak? Saya mau bersepeda pagi.",
+ widget:`<div class="w-weather"><div class="city">Bandung · besok</div><div class="temp">24°</div>
+ <div>Cerah berawan, peluang hujan 10% sebelum pukul 10.00.</div>
+ <div class="days"><div>06.00<b>19°</b></div><div>08.00<b>22°</b></div><div>10.00<b>25°</b></div><div>12.00<b>27°</b></div><div>14.00<b>26°</b></div></div></div>`,
+ manifest:{nama:"cuaca-ringkas",versi:"0.1.0",widget:"kartu-cuaca",izin:["lokasi-perkiraan"],aksi:["ganti-kota","perbarui"]},
+ note:["Pola: jawaban + bukti visual","Agen menjawab singkat dalam teks, widget memikul detail per jam yang sulit dibaca sebagai paragraf."]},
+{name:"Peta Daftar Tempat",desc:"Hasil pencarian tempat yang bisa dijelajahi",mini:"mini-map",
+ ask:"Carikan kedai kopi yang buka sampai malam dekat Dago.",
+ widget:`<div class="w-map"><div class="canvas">
+ <span class="pin" style="left:22%;top:34%">1</span><span class="pin" style="left:52%;top:58%">2</span><span class="pin" style="left:74%;top:26%">3</span></div>
+ <div class="list">
+ <div><b>1 · Kopi Senja</b><span>350 m · s.d. 23.00</span></div>
+ <div><b>2 · Ruang Baca Kafe</b><span>600 m · s.d. 22.00</span></div>
+ <div><b>3 · Teras Pagi</b><span>900 m · s.d. 21.00</span></div></div></div>`,
+ manifest:{nama:"peta-tempat",versi:"0.1.0",widget:"peta-daftar",izin:["lokasi-perkiraan"],aksi:["pilih-tempat","petunjuk-arah"]},
+ note:["Pola: peta dan daftar saling menunjuk","Pin bernomor yang sama dengan daftar membuat mata tidak perlu menebak pasangan lokasi dan nama."]},
+{name:"Kalender Agenda",desc:"Jadwal bulan ini tanpa keluar obrolan",mini:"mini-cal",
+ ask:"Tampilkan agenda saya minggu depan, ada hari yang kosong?",
+ widget:`<div class="w-cal"><div class="head"><b>Desember 2026</b><span style="color:var(--muted);font-size:13px">minggu ke-3</span></div>
+ <div class="grid" id="calGrid"></div>
+ <div class="agenda">
+ <div><time>Sen 14</time><span>Tinjauan desain mingguan</span></div>
+ <div><time>Rab 16</time><span>Rilis versi 0.3 — jendela sore</span></div>
+ <div><time>Jum 18</time><span>Kosong — cocok untuk fokus</span></div>
+ </div></div>`,
+ manifest:{nama:"agenda-bulanan",versi:"0.1.0",widget:"kalender",izin:["baca-kalender"],aksi:["pilih-tanggal","buat-acara"]},
+ note:["Pola: ringkasan dulu, detail menyusul","Grid bulan memberi gambaran kepadatan; agenda teks di bawah menjawab pertanyaan sebenarnya: hari mana yang kosong."]}];
+const gallery=document.getElementById("gallery"),widget=document.getElementById("widget"),
+ask=document.getElementById("ask"),manifest=document.getElementById("manifest");
+APPS.forEach((a,i)=>{const b=document.createElement("button");b.className="thumb";
+ const mini=a.mini==="mini-cal"
+  ?`<div class="mini mini-cal">${Array.from({length:28},(_,d)=>`<i class="${[13,15,17].includes(d)?"hot":""}"></i>`).join("")}</div>`
+  :`<div class="mini ${a.mini}"></div>`;
+ b.innerHTML=`${mini}<h3>${a.name}</h3><p>${a.desc}</p>`;
+ b.onclick=()=>show(i);gallery.appendChild(b)});
+function fmtManifest(m){
+ const lines=Object.entries(m).map(([k,v])=>{
+  const val=Array.isArray(v)?"["+v.map(x=>`<span class="str">"${x}"</span>`).join(", ")+"]":`<span class="str">"${v}"</span>`;
+  return `  <span class="key">"${k}"</span>: ${val}`});
+ return "{\n"+lines.join(",\n")+"\n}";
+}
+function show(i){const a=APPS[i];
+ [...gallery.children].forEach((b,j)=>b.classList.toggle("on",j===i));
+ ask.textContent=a.ask;widget.innerHTML=a.widget;
+ widget.style.animation="none";void widget.offsetWidth;widget.style.animation="";
+ const grid=document.getElementById("calGrid");
+ if(grid){const names=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
+  grid.innerHTML=names.map(n=>`<span>${n}</span>`).join("")+
+   Array.from({length:21},(_,d)=>`<span class="d ${[13,15,17].includes(d)?"hot":""}">${d+1}</span>`).join("");}
+ manifest.innerHTML=fmtManifest(a.manifest);
+ document.getElementById("noteTitle").textContent=a.note[0];
+ document.getElementById("noteBody").textContent=a.note[1];
+}
+show(0);
+</script></body></html>

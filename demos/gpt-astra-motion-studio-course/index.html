@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Motion dari Agen AI: Pipeline Storyboard — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.step{flex:1;min-width:110px;background:#efe6d2;color:var(--ink);border:1.5px solid var(--line);text-align:left}
+.step small{display:block;font:600 10px ui-monospace,monospace;opacity:.6}.step.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;border-radius:12px;background:#171226}.cap{font:600 12px ui-monospace,monospace;color:var(--mut);margin-top:8px}
+h2{font-family:Georgia,serif;margin:0 0 8px}.row{display:flex;justify-content:space-between;gap:14px;border-top:1px dashed var(--line);padding:9px 0;font-size:14px}.row span{color:var(--mut)}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><span class="badge part">Sebagian terverifikasi</span><h1>Studio Motion dari Agen AI: Pipeline Storyboard</h1><p class="sub">Artikel kursus tentang merangkai agen AI jadi studio motion. Isi lengkap artikel belum terbaca publik, jadi demo ini memvisualkan alur pipeline generiknya saja — klik tiap tahap.</p></header>
+<main><div class="panel"><div class="steps" id="steps"></div>
+<div class="grid"><div class="stage"><canvas id="cv" width="640" height="360"></canvas><div class="cap" id="cap"></div></div>
+<div><h2 id="dt"></h2><p id="dd"></p><div class="row"><span>Peran agen</span><b id="dr"></b></div><div class="row"><span>Artefak keluar</span><b id="da"></b></div><div class="row"><span>Kriteria lolos</span><b id="dk"></b></div>
+<button id="next">Tahap berikutnya →</button> <button class="ghost" id="auto">Putar otomatis</button></div></div>
+<p class="note">Prinsipnya: kontrak antar-agen jelas (format brief, aset, timing), tiap tahap punya kriteria lolos sebelum lanjut. Rincian kurikulum artikel asli belum terverifikasi.</p></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=[
+["Brief","Agen perencana","Beat sheet 10 detik","Satu pesan, satu CTA","Tujuan & audiens dikunci sebelum aset dibuat: produk, durasi, nada, dan satu aksi yang diminta penonton."],
+["Storyboard","Agen visual","6 panel adegan","Alur terbaca tanpa suara","Tiap beat jadi panel: komposisi, arah gerak kamera, dan posisi teks. Panel yang membingungkan dibuang di sini, bukan saat render."],
+["Animasi","Agen animator","Scene bergerak","Timing sesuai beat","Elemen masuk berurutan mengikuti beat sheet; easing konsisten supaya gerak terasa satu keluarga."],
+["Render","Agen produksi","File video final","Resolusi & fps sesuai target","Render frame demi frame, audio ditempel, caption dibakar atau disiapkan sebagai trek terpisah."],
+["QA","Agen pemeriksa","Laporan frame","Tidak ada teks terpotong","Frame dicek: overlap, teks keluar bingkai, sinkron suara. Gagal QA berarti kembali ke tahap penyebabnya."]];
+let cur=0,t=0,timer=null;const cv=document.getElementById('cv'),x=cv.getContext('2d');
+const steps=document.getElementById('steps');
+S.forEach((s,i)=>{let b=document.createElement('button');b.className='step';b.innerHTML='<small>TAHAP '+(i+1)+'</small>'+s[0];b.onclick=()=>sel(i);steps.appendChild(b)});
+function sel(i){cur=i;[...steps.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+dt.textContent=S[i][0];dd.textContent=S[i][4];dr.textContent=S[i][1];da.textContent=S[i][2];dk.textContent=S[i][3];
+cap.textContent='Preview prosedural: '+S[i][0].toLowerCase()+' — digambar ulang tiap frame, bukan aset artikel asli.'}
+next.onclick=()=>sel((cur+1)%5);
+auto.onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='Putar otomatis'}else{timer=setInterval(()=>sel((cur+1)%5),2200);e.target.textContent='Berhenti'}};
+function draw(){t+=RM?0:.016;const W=640,H=360;x.fillStyle='#171226';x.fillRect(0,0,W,H);
+x.fillStyle='#241a3d';for(let i=0;i<5;i++)x.fillRect(40+i*118,300,86,8);
+if(cur===0){x.fillStyle='#f5efe3';x.font='700 44px Georgia';x.fillText('Satu pesan.',60,130);x.font='20px system-ui';x.fillStyle='#c4b5fd';x.fillText('Produk · 10 detik · satu CTA',60,175);
+x.strokeStyle='#6d28d9';x.lineWidth=3;x.strokeRect(56,205,300+Math.sin(t*2)*8,64);x.fillStyle='#f5efe3';x.font='600 20px system-ui';x.fillText('Unduh sekarang',78,245)}
+if(cur===1){for(let i=0;i<6;i++){let px=40+(i%3)*200,py=40+Math.floor(i/3)*160;x.strokeStyle='#8b5cf6';x.lineWidth=2;x.strokeRect(px,py,170,130);
+x.fillStyle='#6d28d9';x.beginPath();x.arc(px+45+((t*30+i*22)%80),py+65,18,0,7);x.fill();x.fillStyle='#c4b5fd';x.font='600 13px monospace';x.fillText('PANEL '+(i+1),px+10,py+22)}}
+if(cur===2){for(let i=0;i<4;i++){let p=Math.min(1,Math.max(0,(t%2.4)-i*.3));let e=1-Math.pow(1-p,3);
+x.fillStyle=['#6d28d9','#8b5cf6','#a78bfa','#f59e0b'][i];x.beginPath();x.roundRect(70,60+i*66,180+e*300,44,12);x.fill();
+x.fillStyle='#fff';x.font='600 17px system-ui';x.fillText(['Headline','Kartu produk','Harga','CTA'][i],92,88+i*66)}}
+if(cur===3){x.fillStyle='#f5efe3';x.font='600 18px monospace';x.fillText('render frame '+(Math.floor(t*30)%300)+' / 300',60,80);
+x.fillStyle='#312254';x.fillRect(60,110,520,26);x.fillStyle='#8b5cf6';x.fillRect(60,110,520*((t*30%300)/300),26);
+for(let i=0;i<24;i++){x.fillStyle=i<(t*8%24)?'#a78bfa':'#312254';x.fillRect(60+i*22,180,16,90)}}
+if(cur===4){x.font='600 19px monospace';['teks dalam bingkai','tidak ada overlap','sinkron suara ±0,1 dtk','kontras caption lolos'].forEach((s,i)=>{
+let ok=(t%3)>i*.5;x.fillStyle=ok?'#34d399':'#57506e';x.fillText((ok?'✓ ':'… ')+s,70,100+i*58)})}
+requestAnimationFrame(draw)}sel(0);draw();</script></body></html>

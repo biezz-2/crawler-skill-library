@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desain ke Kode: Klik Layer, Lihat Animasinya — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.frame{border:2px solid var(--acc);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.fbar{font:600 11px ui-monospace,monospace;color:var(--mut)}
+.layer{border-radius:10px;padding:16px;cursor:pointer;border:2px solid transparent;font-weight:700}
+.layer[data-l=judul]{font:700 30px Georgia,serif;background:#efe6d2}
+.layer[data-l=gambar]{height:110px;background:linear-gradient(130deg,#8b5cf6,#6d28d9);color:#fff;display:flex;align-items:flex-end}
+.layer[data-l=harga]{background:#fef3c7;color:#92400e;width:max-content;padding:8px 14px;border-radius:99px}
+.layer[data-l=cta]{background:var(--ink);color:#fff;text-align:center}
+.layer.on{border-color:var(--acc);box-shadow:0 0 0 3px #6d28d933}
+#list button{display:block;width:100%;text-align:left;background:#efe6d2;color:var(--ink);margin:6px 0;border:1.5px solid var(--line)}
+#list button.on{background:var(--acc);color:#fff}
+.preview{background:#171226;border-radius:14px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pv{color:#fff;font-weight:700}.pv.judul{font:700 38px Georgia,serif}.pv.gambar{width:220px;height:140px;border-radius:14px;background:linear-gradient(130deg,#a78bfa,#6d28d9);display:flex;align-items:flex-end;padding:14px}
+.pv.harga{background:#f59e0b;color:#1a1712;padding:12px 22px;border-radius:99px;font-size:22px}
+.pv.cta{background:#f5efe3;color:#1a1712;padding:16px 34px;border-radius:12px;font-size:19px}
+.code{background:#171226;color:#e9e2ff;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.65;min-height:170px}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Desain ke Kode: Klik Layer, Lihat Animasinya</h1><p class="sub">Plugin Figma di openai/plugins menerjemahkan animasi desain menjadi kode produksi. Klik layer di frame kiri — kode dan preview kanan berubah.</p></header>
+<main><div class="panel"><div class="grid">
+<div><div class="frame" id="frame"><div class="fbar">Frame · Hero / 390×520</div>
+<div class="layer" data-l="judul">Judul besar</div><div class="layer" data-l="gambar">Gambar produk</div>
+<div class="layer" data-l="harga">Badge harga</div><div class="layer" data-l="cta">Tombol CTA</div></div>
+<p class="note">Daftar layer (seperti panel Figma):</p><div id="list"></div></div>
+<div><div class="preview" id="prev"></div><pre class="code" id="code"></pre>
+<button id="replay">↻ Putar preview</button> <button class="ghost" id="mode">Mode: motion.dev</button></div></div>
+<p class="note">Alur aslinya: agen membaca konteks desain + motion dari Figma (keyframe, easing, durasi), lalu memasangnya ke komponen React yang sama — bukan menebak dari screenshot.</p></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D={judul:{name:'Judul besar',label:'Halo, dunia',anim:[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],dur:650,ease:'cubic-bezier(.16,1,.3,1)',
+motion:'initial={{ opacity: 0, y: 34 }}\nanimate={{ opacity: 1, y: 0 }}\ntransition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}',
+css:'@keyframes judul-masuk {\n  from { opacity: 0; transform: translateY(34px); }\n  to   { opacity: 1; transform: none; }\n}\n.judul { animation: judul-masuk .65s cubic-bezier(.16,1,.3,1) both; }'},
+gambar:{name:'Gambar produk',label:'Gambar produk',anim:[{transform:'scale(.82) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],dur:800,ease:'cubic-bezier(.34,1.4,.64,1)',
+motion:'initial={{ scale: 0.82, rotate: -3, opacity: 0 }}\nanimate={{ scale: 1, rotate: 0, opacity: 1 }}\ntransition={{ type: "spring", stiffness: 140, damping: 16 }}',
+css:'@keyframes gambar-masuk {\n  from { transform: scale(.82) rotate(-3deg); opacity: 0; }\n  to   { transform: none; opacity: 1; }\n}\n.gambar { animation: gambar-masuk .8s cubic-bezier(.34,1.4,.64,1) both; }'},
+harga:{name:'Badge harga',label:'Rp 149 rb',anim:[{transform:'scale(0)'},{transform:'scale(1.18)',offset:.7},{transform:'scale(1)'}],dur:550,ease:'ease-out',
+motion:'initial={{ scale: 0 }}\nanimate={{ scale: [0, 1.18, 1] }}\ntransition={{ duration: 0.55, times: [0, 0.7, 1] }}',
+css:'@keyframes harga-pop {\n  0% { transform: scale(0); }\n  70% { transform: scale(1.18); }\n  100% { transform: scale(1); }\n}\n.harga { animation: harga-pop .55s ease-out both; }'},
+cta:{name:'Tombol CTA',label:'Mulai sekarang →',anim:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],dur:500,ease:'ease-out',
+motion:'initial={{ opacity: 0, y: 18 }}\nwhileInView={{ opacity: 1, y: 0 }}\nwhileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}',
+css:'.cta { animation: cta-masuk .5s ease-out .2s both;\n       transition: transform .18s ease; }\n.cta:hover { transform: scale(1.04); }\n.cta:active { transform: scale(.97); }'}};
+let cur='judul',modeCss=false;
+Object.keys(D).forEach(k=>{let b=document.createElement('button');b.textContent='▸ '+D[k].name;b.dataset.l=k;
+b.onclick=()=>sel(k);list.appendChild(b)});
+document.querySelectorAll('.layer').forEach(el=>el.onclick=()=>sel(el.dataset.l));
+function sel(k){cur=k;document.querySelectorAll('.layer').forEach(e=>e.classList.toggle('on',e.dataset.l===k));
+[...list.children].forEach(b=>b.classList.toggle('on',b.dataset.l===k));
+prev.innerHTML='<div class="pv '+k+'">'+D[k].label+'</div>';
+code.textContent=(modeCss?'/* CSS keyframes */\n':'// motion.dev (React)\n<motion.div\n  ')+
+(modeCss?D[k].css:D[k].motion.split('\n').join('\n  ')+'\n/>');play()}
+function play(){const el=prev.firstElementChild;if(el&&!RM)el.animate(D[cur].anim,{duration:D[cur].dur,easing:D[cur].ease,fill:'both'})}
+replay.onclick=play;
+mode.onclick=()=>{modeCss=!modeCss;mode.textContent='Mode: '+(modeCss?'CSS keyframes':'motion.dev');sel(cur)};
+sel('judul');</script></body></html>

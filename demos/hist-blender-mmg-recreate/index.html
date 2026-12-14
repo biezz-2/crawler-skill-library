@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekreasi Blender MMG Cyberpunk Lambo — Demo Histori</title><style>:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6}
+*{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:26px 22px 60px}
+header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:20px}
+.lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:var(--aksen);font-weight:700}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4.4vw,40px);margin:6px 0 8px;line-height:1.12}
+.badge{display:inline-block;background:var(--aksen);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;vertical-align:middle}
+.badge.parsial{background:#b45309}.badge.proof{background:#0e7490}
+.meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--redup);margin-top:8px;word-break:break-all}
+h2{font-family:Georgia,serif;font-size:22px;margin:30px 0 10px}
+p{max-width:72ch}.redup{color:var(--redup)}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(26,23,18,.06)}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:7px 16px;font-weight:600;transition:all .2s}
+button:hover{transform:translateY(-1px)}button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
+.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+figure{margin:0}figcaption{font-size:12.5px;color:var(--redup);margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+img.nyata{width:100%;height:auto;border-radius:12px;border:1px solid var(--garis);display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:18px 14px 44px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+footer{margin-top:36px;border-top:1px solid var(--garis);padding-top:12px;font-size:13px;color:var(--redup)}
+.layar{position:relative;border-radius:16px;overflow:hidden;background:#070812}
+.layar canvas{width:100%;height:auto;display:block}
+.lirik{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:clamp(20px,4vw,36px);font-weight:900;color:#fff;text-shadow:0 0 14px #ec4899,0 2px 4px #000;letter-spacing:.02em}
+.lirik span{opacity:.45;transition:all .15s}.lirik span.aktif{opacity:1;color:#f0abfc}
+input[type=range]{accent-color:var(--aksen);width:180px;vertical-align:middle}
+</style></head><body><div class="wrap">
+<header><div class="lbl">HISTORI · ARTEFAK MARINGAI</div>
+<h1>Rekreasi Blender MMG Cyberpunk Lambo <span class="badge parsial">parsial</span></h1>
+<div class="meta">path asli: ~/workspace/blender-mmg-recreate</div></header>
+
+<p>Analisis frame-by-frame dan rekreasi Blender 5 scene video MMG: mobil cyberpunk, lampu neon, lirik karaoke yang harus sinkron dengan musik. Render final 1080p60 tercatat selesai di biezz-pc, tetapi file finalnya tidak ada di workspace VM ini, jadi statusnya <b>parsial</b> di katalog. Canvas prosedural di bawah meniru adegannya; geser timing lirik seperti penyesuaian −30 frame yang pernah dilakukan.</p>
+<div class="layar"><canvas id="cv" width="960" height="460"></canvas>
+<div class="lirik" id="lirik"></div></div>
+<div class="baris" style="margin-top:14px">
+<button id="playBtn">▶ Putar adegan</button>
+<label>Geser timing lirik <input type="range" id="geser" min="-60" max="60" value="-30" step="1"> <b id="geserVal">−30 frame (−0,50 dtk)</b></label>
+</div>
+<p class="redup">Di file v11 asli, semua key skala lirik S1_T1..S4_T2 digeser −30 frame karena frasa dinyanyikan ±0,5 detik lebih awal dari jendela teks. Penilaian akhir tetap telinga Maringai saat playback.</p>
+<div class="grid2">
+<div class="kartu"><b>Yang ada</b><p>407 file / 34 MB: analisis, script patch dan render, ratusan preview dan contact sheet sampai v32. Preview drift 60 fps terverifikasi 121 frame.</p></div>
+<div class="kartu"><b>Yang belum</b><p>File final render tidak di VM ini; ambil dari biezz-pc bila dibutuhkan. Jangan edit file yang sama di GUI saat render berjalan.</p></div></div>
+
+<footer>Demo rekonstruksi interaktif dari artefak nyata di workspace Maringai. Bukan berkas aslinya; buka path di atas untuk artefak penuh.</footer>
+</div><script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let jalan=false,t0=0,offset=-30;
+const baris=['NEON DI JALANAN MALAM','MESIN MENYALA, KOTA BERCAHAYA','MELUNCUR TANPA RAGU','CAHAYA MENINGGALKAN JEJAK'];
+const lirikEl=document.getElementById('lirik');
+function gambar(t){
+ const W=cv.width,H=cv.height;
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0620');g.addColorStop(.62,'#1b0f3a');g.addColorStop(1,'#070812');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#f0abfc';ctx.beginPath();ctx.arc(W*.82,H*.2,44,0,7);ctx.fill();
+ ctx.fillStyle='rgba(11,6,32,.85)';for(let i=0;i<4;i++)ctx.fillRect(W*.82-44,H*.2-30+i*18,88,7);
+ for(let i=0;i<26;i++){const x=(i*173)%W,h=60+((i*97)%150);ctx.fillStyle='#120a2e';ctx.fillRect(x,H*.66-h,44,h);
+  ctx.fillStyle=i%2?'rgba(34,211,238,.8)':'rgba(236,72,153,.8)';
+  for(let j=0;j<5;j++)if((i+j)%3)ctx.fillRect(x+7+(j%2)*18,H*.66-h+12+j*22,9,5)}
+ ctx.fillStyle='#0a0a18';ctx.fillRect(0,H*.66,W,H*.34);
+ ctx.strokeStyle='rgba(34,211,238,.55)';ctx.lineWidth=2;
+ for(let i=0;i<9;i++){const y=H*.66+Math.pow(i/8,1.7)*H*.32;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ const laju=(t/16)%1;
+ ctx.fillStyle='#22d3ee';for(let i=0;i<12;i++){const x=((i/12+laju)%1)*W;ctx.fillRect(x,H*.845,54,5)}
+ const cx=W*.5+Math.sin(t*.7)*26,cy=H*.74+Math.sin(t*9)*1.6;
+ ctx.save();ctx.translate(cx,cy);
+ ctx.shadowColor='#ec4899';ctx.shadowBlur=34;
+ ctx.fillStyle='#14101f';ctx.beginPath();
+ ctx.moveTo(-190,26);ctx.lineTo(-150,-8);ctx.lineTo(-58,-34);ctx.lineTo(38,-38);ctx.lineTo(128,-14);ctx.lineTo(196,10);ctx.lineTo(200,28);ctx.lineTo(150,34);ctx.lineTo(-150,34);ctx.closePath();ctx.fill();
+ ctx.shadowBlur=0;ctx.fillStyle='rgba(125,211,252,.5)';ctx.beginPath();
+ ctx.moveTo(-52,-30);ctx.lineTo(32,-34);ctx.lineTo(96,-16);ctx.lineTo(-96,-12);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ec4899';ctx.fillRect(-196,14,26,7);ctx.fillStyle='#a5f3fc';ctx.fillRect(168,12,30,7);
+ ctx.strokeStyle='#22d3ee';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-170,38);ctx.lineTo(180,38);ctx.stroke();
+ [-118,122].forEach(x=>{ctx.fillStyle='#05050c';ctx.beginPath();ctx.arc(x,36,27,0,7);ctx.fill();
+  ctx.strokeStyle='#ec4899';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,36,17,t*7,t*7+4.4);ctx.stroke()});
+ ctx.restore();
+ const beat=(t+offset/60)%8,idx=Math.floor(beat/2),kata=baris[idx].split(' '),prog=(beat%2)/2;
+ lirikEl.innerHTML=kata.map((w,i)=>'<span class="'+(i/kata.length<=prog?'aktif':'')+'">'+w+'</span>').join(' ');
+}
+function loop(ts){if(!jalan)return;if(!t0)t0=ts;gambar((ts-t0)/1000);requestAnimationFrame(loop)}
+const btn=document.getElementById('playBtn');
+btn.onclick=()=>{jalan=!jalan;btn.textContent=jalan?'⏸ Jeda':'▶ Putar adegan';if(jalan){t0=0;requestAnimationFrame(loop)}};
+const geser=document.getElementById('geser'),val=document.getElementById('geserVal');
+geser.oninput=()=>{offset=+geser.value;val.textContent=(offset<0?'−':'+')+Math.abs(offset)+' frame ('+(offset/60).toFixed(2).replace('.',',')+' dtk)';if(!jalan)gambar(2.4)};
+gambar(2.4);
+</script></body></html>

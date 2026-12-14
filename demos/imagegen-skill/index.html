@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Frame Prosedural: Prompt + Seed — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{background:#efe6d2;color:var(--ink);border:1.5px solid var(--line)}.btns button.on{background:var(--acc);color:#fff}
+.prompt{font:13px/1.6 ui-monospace,monospace;background:#171226;color:#e9e2ff;border-radius:10px;padding:12px}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Generator Frame Prosedural: Prompt + Seed</h1><p class="sub">Skill $imagegen membuat gambar raster dari prompt. Di sini gambarnya prosedural canvas (bukan model AI): pilih preset prompt, geser seed, buat variasi.</p></header>
+<main><div class="panel"><div class="grid"><div><canvas id="cv" width="720" height="720"></canvas>
+<p class="note" id="meta"></p></div>
+<div><label>Preset prompt</label><div class="btns" id="presets"></div>
+<p class="prompt" id="prompt"></p>
+<label>Seed — <span id="vs">42</span></label><input type="range" id="seed" min="1" max="999" value="42">
+<label>Kepadatan detail — <span id="vd">60</span>%</label><input type="range" id="dens" min="10" max="100" value="60">
+<button id="vary">🎲 Variasi baru</button> <button class="ghost" id="dl">Unduh PNG</button>
+<p class="note">Seed sama = gambar sama persis (deterministik). Itu sebabnya seed dicatat di pipeline aset: hasil bisa direproduksi, bukan sekali jadi lalu hilang.</p></div></div></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+const P={nebula:{name:'Nebula ungu',prompt:'"nebula ungu di langit malam, bintang rapat, gradasi lembut, tanpa teks"',
+draw(x,r,d){let g=x.createRadialGradient(360,340,40,360,360,520);g.addColorStop(0,'#4c1d95');g.addColorStop(.55,'#1e1238');g.addColorStop(1,'#0b0716');x.fillStyle=g;x.fillRect(0,0,720,720);
+for(let i=0;i<26*d;i++){let px=r()*720,py=r()*720,rad=40+r()*150;let gg=x.createRadialGradient(px,py,0,px,py,rad);
+gg.addColorStop(0,'rgba('+(120+r()*100|0)+',60,220,.20)');gg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gg;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}
+for(let i=0;i<900*d;i++){x.fillStyle='rgba(255,255,255,'+(.3+r()*.7)+')';x.fillRect(r()*720,r()*720,r()*2.2,r()*2.2)}}},
+retro:{name:'Grid retro',prompt:'"matahari retro di atas grid perspektif, palet ungu-oranye, gaya poster 80-an"',
+draw(x,r,d){let g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,'#1a0b2e');g.addColorStop(.6,'#4c1d95');g.addColorStop(1,'#0b0716');x.fillStyle=g;x.fillRect(0,0,720,720);
+for(let i=0;i<300*d;i++){x.fillStyle='rgba(255,255,255,'+r()+')';x.fillRect(r()*720,r()*380,2,2)}
+let sg=x.createLinearGradient(0,140,0,470);sg.addColorStop(0,'#fde68a');sg.addColorStop(1,'#f43f5e');x.fillStyle=sg;
+x.beginPath();x.arc(360,400,165,Math.PI,0);x.fill();
+x.fillStyle='#2a1350';for(let i=0;i<6;i++)x.fillRect(180,318+i*16,360,3+i*1.6);
+x.strokeStyle='#a78bfa';x.lineWidth=2;for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(360+i*36,440);x.lineTo(360+i*150,720);x.stroke()}
+for(let i=0;i<9;i++){let y=440+Math.pow(i/8,1.7)*280;x.beginPath();x.moveTo(0,y);x.lineTo(720,y);x.stroke()}}},
+kertas:{name:'Tekstur kertas',prompt:'"tekstur kertas krem serat halus, cocok jadi latar, tanpa pola mencolok"',
+draw(x,r,d){x.fillStyle='#f5efe3';x.fillRect(0,0,720,720);
+for(let i=0;i<9000*d;i++){x.fillStyle='rgba('+(150+r()*70|0)+','+(125+r()*55|0)+',85,'+(r()*.16)+')';
+x.fillRect(r()*720,r()*720,1+r()*7,1)}
+for(let i=0;i<40*d;i++){x.strokeStyle='rgba(120,95,60,.14)';x.beginPath();let px=r()*720,py=r()*720;
+x.moveTo(px,py);x.lineTo(px+(r()-.5)*90,py+(r()-.5)*24);x.stroke()}
+let g=x.createRadialGradient(360,360,240,360,360,540);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(90,65,30,.22)');x.fillStyle=g;x.fillRect(0,0,720,720)}}};
+let cur='nebula';const cv=document.getElementById('cv'),x=cv.getContext('2d');
+Object.keys(P).forEach(k=>{let b=document.createElement('button');b.textContent=P[k].name;if(k===cur)b.className='on';
+b.onclick=()=>{cur=k;[...presets.children].forEach(c=>c.classList.toggle('on',c===b));draw()};presets.appendChild(b)});
+function draw(){vs.textContent=seed.value;vd.textContent=dens.value;document.getElementById('prompt').textContent='prompt: '+P[cur].prompt;
+P[cur].draw(x,rng(+seed.value*7919+13),dens.value/60);
+meta.textContent='Preset '+P[cur].name+' · seed '+seed.value+' · 720×720 · digambar prosedural di browser, tanpa model AI.'}
+[seed,dens].forEach(i=>i.oninput=draw);
+vary.onclick=()=>{seed.value=1+Math.floor(Math.random()*999);draw()};
+dl.onclick=()=>{let a=document.createElement('a');a.download='frame-'+cur+'-seed'+seed.value+'.png';a.href=cv.toDataURL('image/png');a.click()};
+draw();</script></body></html>

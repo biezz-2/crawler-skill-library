@@ -1,0 +1,70 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antigravity & Nano Banana 3 — Peta Pabrik Konten</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:22px 20px 48px}header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid #1a1712;padding-bottom:14px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0}
+.badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.badge{border:1.5px solid #b3402a;color:#b3402a;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff8;text-align:center}
+.badge.warn{background:#b3402a;color:#fff}.sub{max-width:770px;color:#4a4236;line-height:1.55}
+.canvas{margin-top:18px;border:2px solid #1a1712;border-radius:16px;background:
+ repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#00000008 0 1px,transparent 1px 28px),#fffdf6;
+ box-shadow:5px 5px 0 #1a1712;padding:22px 16px;overflow-x:auto}
+.pipe{display:flex;align-items:stretch;gap:0;min-width:760px}
+.node{flex:1;text-align:center;background:#f5efe3;border:2px solid #1a1712;border-radius:14px;padding:16px 8px;cursor:pointer;font:inherit;transition:.25s;position:relative}
+.node:hover{transform:translateY(-3px)}.node.on{background:#b3402a;color:#fff;border-color:#b3402a}
+.node .ic{font-size:26px;display:block}.node b{display:block;font-family:Georgia,serif;font-size:17px;margin:5px 0 2px}
+.node span{font-size:11.5px;line-height:1.4;color:#5a5142;display:block}.node.on span{color:#ffd9cc}
+.node .st{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#1a1712;color:#f5efe3;font:800 10px ui-monospace,monospace;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.link{flex:0 0 34px;display:grid;place-items:center;color:#b3402a;font-weight:900;font-size:19px}
+.link i{display:block;width:100%;height:3px;background:repeating-linear-gradient(90deg,#b3402a 0 6px,transparent 6px 11px)}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:18px;align-items:start}
+.card{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:18px;box-shadow:4px 4px 0 #1a1712}
+h2{font-family:Georgia,serif;margin:4px 0 8px;font-size:22px}.role{line-height:1.65;color:#3d362b;font-size:14.5px}
+.flow{margin:12px 0 0;padding:0;list-style:none}.flow li{padding:7px 0 7px 26px;position:relative;font-size:13.5px;line-height:1.5;border-bottom:1px dashed #d8cfba}
+.flow li:before{content:"→";position:absolute;left:4px;color:#b3402a;font-weight:900}
+.repo{border:1.5px dashed #b3402a;background:#f7e8dd;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.65}
+.repo b{color:#b3402a}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.slot{border:1.5px dashed #a99e86;border-radius:9px;padding:9px 4px;text-align:center;font:700 11px ui-monospace,monospace;color:#8d826c;background:#fff8}
+button.act{background:#b3402a;color:#fff;border:0;border-radius:99px;padding:11px 20px;font-weight:800;cursor:pointer;margin-top:16px}
+.note{font-size:13px;color:#5a5142;line-height:1.6;margin-top:16px;max-width:900px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.badges{align-items:flex-start}}
+@media(max-width:430px){.wrap{padding:16px 12px 36px}.slots{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><div><div class="lab">VIDEO · PABRIK KONTEN</div><h1>Dari ide sampai publish, satu pipa</h1>
+<p class="sub">Utas sumber membingkai Antigravity + Nano Banana 3 sebagai studio game, pabrik konten, dan kru film. Demo ini memetakan pipa pabrik kontennya sebagai diagram node — klik tiap node untuk detail tahapnya.</p></div>
+<div class="badges"><span class="badge">Demo konsep orisinal</span><span class="badge warn">Sebagian terverifikasi — isi kit belum diaudit</span></div></header>
+
+<div class="canvas"><div class="pipe" id="pipe"></div></div>
+<button class="act" id="run">▶ Jalankan pipa (simulasi)</button>
+
+<div class="grid">
+<section class="card"><div class="lab" id="nnum">NODE 1/5</div><h2 id="ntitle"></h2><p class="role" id="nrole"></p><ul class="flow" id="nflow"></ul></section>
+<aside class="repo"><b>Catatan jujur soal “16 repo”:</b> utas mengklaim 16 repo open-source, tetapi daftar lengkapnya terpotong di pratinjau dan <b>belum terbaca</b> di sini. Karena itu demo ini tidak menampilkan nama repo apa pun — mengarang daftarnya akan jadi misinformasi.
+<div class="slots" id="slots"></div>
+<p style="margin:12px 0 0">Langkah yang benar: buka utas langsung, ekstrak daftar repo + tautan GitHub-nya, verifikasi lisensi dan aktivitas tiap repo, lalu uji 1–2 repo dulu di mesin terpisah — jangan pasang semuanya sekaligus. Klaim bintang/model di utas bukan verifikasi primer.</p></aside>
+</div>
+<p class="note">Node di atas tahap produksi umum (ide → gambar → video → edit → publish), bukan pemetaan alat/repo asli dari utas. Nama model/fitur dalam utas juga belum diverifikasi ke sumber primer.</p>
+</div><script>
+const N=[["💡","Ide","Brief, naskah, storyboard","Pabrik konten mulai dari brief yang bisa diulang: topik, audiens, durasi, rasio. Ide yang tidak tertulis tidak bisa diproduksi massal.",["Tulis brief satu halaman per seri","Naskah per beat, bukan per video utuh","Storyboard kasar sebelum generate apa pun"]],
+["🖼","Gambar","Aset & keyframe","Tahap gambar membuat aset dan keyframe yang mengunci gaya visual sebelum gerak dibuat — lebih murah mengoreksi gambar diam daripada klip.",["Generate keyframe per beat","Kunci palet & karakter lewat referensi","Simpan prompt + seed tiap aset"]],
+["🎬","Video","Gerak dari keyframe","Keyframe dihidupkan jadi klip pendek per beat. Satu aksi per klip membuat kegagalan murah untuk diulang.",["Animasi per beat, 3–6 detik","Nilai konsistensi antar-klip","Ulangi hanya klip yang gagal"]],
+["✂️","Edit","Susun, caption, suara","Edit merangkai klip mengikuti narasi: potongan di beat kalimat, caption per frasa, musik di bawah suara.",["Susun mengikuti naskah","Caption besar terbaca tanpa suara","QA fakta & klaim sebelum ekspor"]],
+["🚀","Publish","Label AI & ukur","Terbit dengan label konten AI, lalu data retensi memberi makan brief berikutnya. Pipa yang baik adalah lingkaran.",["Aktifkan label AI platform","Catat varian hook yang tayang","Evaluasi retensi → brief seri berikut"]]];
+const pipe=document.getElementById('pipe');
+N.forEach((n,i)=>{if(i){const l=document.createElement('div');l.className='link';l.innerHTML='<i></i>';pipe.appendChild(l)}
+const b=document.createElement('button');b.className='node';
+b.innerHTML='<span class="st">TAHAP '+(i+1)+'</span><span class="ic">'+n[0]+'</span><b>'+n[1]+'</b><span>'+n[2]+'</span>';
+b.onclick=()=>pick(i);pipe.appendChild(b)});
+function pick(i){document.querySelectorAll('.node').forEach((e,j)=>e.classList.toggle('on',j===i));
+document.getElementById('nnum').textContent='NODE '+(i+1)+'/5 · '+N[i][1].toUpperCase();
+document.getElementById('ntitle').textContent=N[i][1]+' — '+N[i][2];
+document.getElementById('nrole').textContent=N[i][3];
+document.getElementById('nflow').innerHTML=N[i][4].map(s=>'<li>'+s+'</li>').join('')}
+pick(0);
+const slots=document.getElementById('slots');
+for(let i=1;i<=16;i++){const d=document.createElement('div');d.className='slot';d.textContent='repo '+String(i).padStart(2,'0')+' · ?';slots.appendChild(d)}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let timer=null;
+document.getElementById('run').onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='▶ Jalankan pipa (simulasi)';return}
+let i=0;pick(0);e.target.textContent='⏸ Berhenti';
+timer=setInterval(()=>{i++;if(i>=5){clearInterval(timer);timer=null;e.target.textContent='▶ Jalankan pipa (simulasi)';return}pick(i)},reduced?150:1100)};
+</script></body></html>

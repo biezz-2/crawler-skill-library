@@ -109,6 +109,8 @@ function normalizeEntry(raw, isLocal) {
     pitfalls: asArray(e.pitfalls),
     skill_path: String(e.skill_path || ""),
     example_path: String(e.example_path || ""),
+    demo: String(e.demo || ""),
+    demo_screenshot: String(e.demo_screenshot || ""),
     _local: !!isLocal
   };
 }
@@ -349,7 +351,7 @@ function verificationBadge(entry) {
 
 function cardHtml(entry) {
   var cat = CATEGORIES[entry.category];
-  var cover = safeUrl(entry.example_path);
+  var cover = safeUrl(entry.demo_screenshot) || safeUrl(entry.example_path);
   var coverHtml = cover
     ? "<img src=\"" + escapeHtml(cover) + "\" alt=\"Contoh visual " + escapeHtml(entry.title) + "\" loading=\"lazy\">"
     : "<span class=\"card-cover-fallback\" aria-hidden=\"true\">" + escapeHtml(entry.title.charAt(0) || "S") + "</span>";
@@ -366,6 +368,7 @@ function cardHtml(entry) {
         "<span class=\"badge\">" + escapeHtml(cat.label) + "</span>" +
         verificationBadge(entry) +
         (entry._local ? "<span class=\"badge badge-local\">Lokal</span>" : "") +
+        (entry.demo ? "<span class=\"badge badge-demo\">▶ Demo hidup</span>" : "") +
       "</span>" +
       "<h3 class=\"card-title\">" + escapeHtml(entry.title) + "</h3>" +
       "<span class=\"card-desc\">" + escapeHtml(entry.description_id || "Belum ada deskripsi.") + "</span>" +
@@ -465,6 +468,8 @@ function detailHtml(entry) {
   var source = safeUrl(entry.resolved_url || entry.source_url);
   var skill = safeUrl(entry.skill_path);
   var example = safeUrl(entry.example_path);
+  var demo = safeUrl(entry.demo);
+  var demoShot = safeUrl(entry.demo_screenshot);
 
   var meta = [];
   meta.push(["Slug", "<code>" + escapeHtml(entry.slug) + "</code>"]);
@@ -504,6 +509,22 @@ function detailHtml(entry) {
       "</div></div></section>"
     : "";
 
+  var demoSection = demo
+    ? "<section class=\"detail-section demo-section\"><h2>Demo hidup — desain UI &amp; interaksinya</h2>" +
+      "<p class=\"demo-note\">Demo konsep orisinal yang meniru fungsi dan gaya entri ini, " +
+      "bukan produk aslinya. Klik, geser, dan coba kontrolnya langsung di bingkai ini.</p>" +
+      "<div class=\"demo-frame-wrap\"><iframe class=\"demo-frame\" src=\"" + escapeHtml(demo) +
+      "\" title=\"Demo hidup " + escapeHtml(entry.title) +
+      "\" loading=\"lazy\" sandbox=\"allow-scripts\"></iframe></div>" +
+      "<div class=\"demo-actions\"><a class=\"btn btn-primary\" href=\"" + escapeHtml(demo) +
+      "\" target=\"_blank\" rel=\"noopener\">Buka demo layar penuh ↗</a>" +
+      (demoShot
+        ? "<a class=\"btn\" href=\"" + escapeHtml(demoShot) +
+          "\" target=\"_blank\" rel=\"noopener\">Screenshot demo</a>"
+        : "") +
+      "</div></section>"
+    : "";
+
   var figure = "<figure class=\"detail-figure\">" +
     (example
       ? "<img src=\"" + escapeHtml(example) + "\" alt=\"Contoh visual besar " + escapeHtml(entry.title) + "\">"
@@ -530,6 +551,10 @@ function detailHtml(entry) {
         "<button type=\"button\" class=\"btn btn-primary\" data-action=\"copy-skill\">Copy Skill</button>" +
         "<button type=\"button\" class=\"btn\" data-action=\"download-skill\">Download SKILL.md</button>" +
         "<button type=\"button\" class=\"btn\" data-action=\"copy-prompt\">Copy Prompt Pakai</button>" +
+        (demo
+          ? "<a class=\"btn\" href=\"" + escapeHtml(demo) +
+            "\" target=\"_blank\" rel=\"noopener\">▶ Demo hidup</a>"
+          : "") +
         (source
           ? "<a class=\"btn\" href=\"" + escapeHtml(source) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Buka Sumber ↗</a>"
           : "") +
@@ -538,6 +563,7 @@ function detailHtml(entry) {
           : "") +
       "</div>" +
     "</header>" +
+    demoSection +
     "<div class=\"detail-layout\">" +
       "<div>" +
         flow +
@@ -551,6 +577,13 @@ function detailHtml(entry) {
           "<div class=\"prompt-preview\">" + escapeHtml(promptFor(entry)) + "</div></section>" +
       "</div>" +
       "<aside class=\"detail-aside\">" +
+        (demoShot
+          ? "<section class=\"detail-section\"><h2>Screenshot demo</h2>" +
+            "<figure class=\"detail-figure\"><img src=\"" + escapeHtml(demoShot) +
+            "\" alt=\"Screenshot demo " + escapeHtml(entry.title) +
+            "\" loading=\"lazy\"><figcaption>" + escapeHtml(entry.demo_screenshot) +
+            "</figcaption></figure></section>"
+          : "") +
         "<section class=\"detail-section\"><h2>Contoh visual</h2>" + figure + "</section>" +
       "</aside>" +
     "</div>" +

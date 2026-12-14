@@ -1,0 +1,73 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$speech skill — Demo Konsep</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px 20px 40px}header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-bottom:2px solid #1a1712;padding-bottom:12px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:0}
+.badge{margin-left:auto;border:1.5px solid #1a1712;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;background:#fff8}
+.sub{color:#5a5245;max-width:74ch;line-height:1.55}
+.voices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.voice{text-align:left;background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:18px;cursor:pointer;font:inherit;transition:all .25s}
+.voice:hover{transform:translateY(-3px)}.voice.on{background:#1a1712;color:#f5efe3}
+.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;color:#fff;margin-bottom:12px}
+.voice b{font-size:18px;display:block}.voice span{font-size:12.5px;opacity:.75;line-height:1.5;display:block;margin-top:4px}
+.voice .use{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;color:#b3402a;margin-top:10px}
+.stage{background:#171310;color:#f5efe3;border-radius:16px;padding:24px;margin-top:16px;box-shadow:0 18px 40px #1a171233}
+.line{font-family:Georgia,serif;font-size:clamp(20px,3vw,30px);line-height:1.4;max-width:34ch}
+.line em{color:#e8a13c}
+canvas{display:block;width:100%;height:110px;margin-top:16px}
+.controls{display:grid;grid-template-columns:auto 1fr 1fr;gap:22px;align-items:center;margin-top:16px;background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px 20px}
+.play{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:12px 24px;font:700 15px system-ui;cursor:pointer;white-space:nowrap}
+.ctl label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.ctl label output{font-family:ui-monospace,monospace;color:#b3402a}
+.ctl input{width:100%;accent-color:#b3402a}
+.cmd{margin-top:14px;background:#171310;color:#f0c9a8;border-radius:12px;padding:15px 18px;font:12.5px/1.75 ui-monospace,monospace;overflow-x:auto;white-space:pre}
+.note{font-size:13px;color:#5a5245;line-height:1.6;margin-top:12px}
+@media(max-width:900px){.voices{grid-template-columns:1fr 1fr}.badge{margin-left:0}.controls{grid-template-columns:1fr}}
+@media(max-width:430px){.voices{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><span class="lab">VIDEO</span><h1>$speech skill</h1><span class="badge">Demo konsep orisinal</span></header>
+<p class="sub">Skill text-to-speech untuk voiceover: pilih karakter suara, atur kecepatan dan nada, lalu “putar” untuk melihat gelombang suaranya bergerak. Default <b>senyap visual</b> — tidak ada audio asli, nama karakter di sini karangan kami.</p>
+<div class="voices" id="voices"></div>
+<div class="stage"><div class="line" id="line"></div><canvas id="cv" width="1040" height="110"></canvas></div>
+<div class="controls"><button class="play" id="play">▶ Putar pratinjau</button>
+<div class="ctl"><label>Kecepatan <output id="oSpeed">1.00×</output></label>
+<input type="range" id="speed" min="0.6" max="1.6" step="0.05" value="1"></div>
+<div class="ctl"><label>Nada (pitch) <output id="oPitch">0 st</output></label>
+<input type="range" id="pitch" min="-6" max="6" step="1" value="0"></div></div>
+<div class="cmd" id="cmd"></div>
+<p class="note">Dalam skill aslinya, perintah serupa dijalankan lewat CLI terbundel untuk menghasilkan berkas suara — satu klip atau batch, misalnya 15 baris narasi menjadi 15 berkas. Suara kustom di luar cakupannya.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const V=[
+['Narator','Hangat dan tenang, untuk explainer.','EXPLAINER','#b3402a',1.0,0],
+['Penyiar','Tegas dan jernih, untuk berita.','BERITA','#5b83c4',1.08,-2],
+['Sahabat','Ringan dan akrab, untuk iklan santai.','IKLAN','#4f9d7a',1.15,3],
+['Pencerita','Dalam dan lambat, untuk dokumenter.','DOKUMENTER','#7a4f8c',0.85,-4]];
+let sel=0,playing=false,t0=0,raf=null;
+const LINE='“Hari ini kita membuat <em>video pendek</em> yang jelas, ringkas, dan enak ditonton.”';
+$('line').innerHTML=LINE;
+V.forEach((v,i)=>{const b=document.createElement('button');b.className='voice'+(i?'':' on');
+ b.innerHTML=`<span class="avatar" style="background:${v[3]}">${v[0][0]}</span><b>${v[0]}</b><span>${v[1]}</span><span class="use">${v[2]}</span>`;
+ b.onclick=()=>{sel=i;document.querySelectorAll('.voice').forEach((e,j)=>e.classList.toggle('on',j===i));
+  $('speed').value=v[4];$('pitch').value=v[5];sync()};$('voices').appendChild(b)});
+function sync(){$('oSpeed').textContent=(+$('speed').value).toFixed(2)+'×';
+ $('oPitch').textContent=($('pitch').value>0?'+':'')+$('pitch').value+' st';
+ $('cmd').textContent=`$ python scripts/text_to_speech.py \\\n  --voice ${V[sel][0].toLowerCase()} --speed ${(+$('speed').value).toFixed(2)} \\\n  --text "Hari ini kita membuat video pendek…" \\\n  --out narasi-01.mp3   # contoh mock`;draw(0)}
+const cv=$('cv'),ctx=cv.getContext('2d');
+function draw(phase){ctx.clearRect(0,0,1040,110);const n=88,pitch=+$('pitch').value,speed=+$('speed').value;
+ for(let i=0;i<n;i++){const x=i*(1040/n);
+  const env=Math.sin(i/n*Math.PI);
+  const amp=env*(0.45+0.55*Math.abs(Math.sin(i*(0.55+pitch*0.045)+phase*speed*6)));
+  const h=8+amp*92;const active=playing&&i/n<((phase*speed)%1);
+  ctx.fillStyle=active?'#e0684a':V[sel][3]+'cc';
+  ctx.beginPath();ctx.roundRect(x+2,(110-h)/2,7,h,3.5);ctx.fill()}}
+function loop(now){if(!playing)return;draw((now-t0)/1000);raf=requestAnimationFrame(loop)}
+$('play').onclick=()=>{playing=!playing;
+ $('play').textContent=playing?'❚❚ Berhenti':'▶ Putar pratinjau';
+ if(playing){t0=performance.now();raf=requestAnimationFrame(loop)}
+ else{cancelAnimationFrame(raf);draw(0)}};
+$('speed').oninput=sync;$('pitch').oninput=sync;sync();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>$('play').click(),500);
+</script></body></html>

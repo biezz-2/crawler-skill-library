@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring Physics: Tarik Kartunya — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.stage{position:relative;background:#171226;border-radius:14px;height:380px;overflow:hidden;touch-action:none}
+.home{position:absolute;left:50%;top:50%;width:190px;height:240px;transform:translate(-50%,-50%);border:2px dashed #4c3a7a;border-radius:16px}
+#card{position:absolute;left:50%;top:50%;width:190px;height:240px;margin:-120px 0 0 -95px;background:linear-gradient(150deg,#8b5cf6,#6d28d9);color:#fff;border-radius:16px;padding:20px;cursor:grab;user-select:none;box-shadow:0 18px 40px #0007;display:flex;flex-direction:column;gap:6px}
+#card:active{cursor:grabbing}#card b{font:700 22px Georgia,serif}#card span{color:#ddd6fe;font-size:13px}#card em{margin-top:auto;font:800 24px system-ui;font-style:normal}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stats div{background:#efe6d2;border-radius:10px;padding:10px;font:600 11px ui-monospace,monospace;color:var(--mut)}
+.stats b{display:block;font:700 19px system-ui;color:var(--ink);margin-top:3px}
+.code{background:#171226;color:#e9e2ff;border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.6}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Spring Physics: Tarik Kartunya</h1><p class="sub">Motion (penerus Framer Motion) memakai spring untuk gerak yang terasa fisik. Tarik kartu ke mana saja lalu lepas — atur stiffness, damping, mass dan lihat overshoot-nya.</p></header>
+<main><div class="panel"><div class="grid"><div class="stage" id="stage"><div class="home"></div><div id="card"><b>Kartu produk</b><span>tarik aku, lalu lepas</span><em>Rp 149 rb</em></div></div>
+<div><label>Stiffness — <span id="vk">170</span></label><input type="range" id="k" min="30" max="500" value="170">
+<label>Damping — <span id="vc">16</span></label><input type="range" id="c" min="2" max="60" value="16">
+<label>Mass — <span id="vm">1.0</span></label><input type="range" id="m" min="4" max="40" value="10">
+<div class="stats"><div>Overshoot<b id="over">—</b></div><div>Waktu settle<b id="settle">—</b></div><div>Rasa<b id="feel">—</b></div></div>
+<button id="kick">Tendang kartu</button>
+<pre class="code" id="code"></pre></div></div>
+<p class="note">Damping rendah = memantul lama (playful). Damping tinggi = berhenti tanpa overshoot (serius, untuk UI finansial). Spring tidak punya durasi tetap — ia selesai saat energinya habis.</p></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let px=0,py=0,vx=0,vy=0,drag=false,ox=0,oy=0,peak=0,t0=0,settled=true;
+const card=document.getElementById('card');
+function vals(){vk.textContent=k.value;vc.textContent=c.value;vm.textContent=(m.value/10).toFixed(1);
+code.textContent='<motion.div drag\n  transition={{ type: "spring",\n    stiffness: '+k.value+', damping: '+c.value+',\n    mass: '+(m.value/10).toFixed(1)+' }} />';
+const zeta=c.value/(2*Math.sqrt(k.value*m.value/10));
+feel.textContent=zeta<0.35?'kenyal':zeta<0.9?'seimbang':'kaku'}
+[k,c,m].forEach(i=>i.oninput=vals);vals();
+card.onpointerdown=e=>{drag=true;card.setPointerCapture(e.pointerId);ox=e.clientX-px;oy=e.clientY-py;vx=vy=0};
+card.onpointermove=e=>{if(!drag)return;let nx=e.clientX-ox,ny=e.clientY-oy;vx=(nx-px)*8;vy=(ny-py)*8;px=nx;py=ny};
+card.onpointerup=()=>{drag=false;peak=0;t0=performance.now();settled=false};
+kick.onclick=()=>{vx=900;vy=-650;peak=0;t0=performance.now();settled=false};
+let last=performance.now();
+(function loop(now){let dt=Math.min(.032,(now-last)/1000);last=now;
+if(!drag&&!RM){const K=+k.value,C=+c.value,M=m.value/10;
+vx+=(-K*px-C*vx)/M*dt;vy+=(-K*py-C*vy)/M*dt;px+=vx*dt;py+=vy*dt;
+peak=Math.max(peak,Math.hypot(px,py));
+if(!settled&&Math.hypot(px,py)<2&&Math.hypot(vx,vy)<14){settled=true;
+over.textContent=Math.round(peak)+' px';settle.textContent=((now-t0)/1000).toFixed(2)+' dtk'}}
+card.style.transform='translate('+px+'px,'+py+'px) rotate('+(px*0.04)+'deg)';
+requestAnimationFrame(loop)})(last);</script></body></html>

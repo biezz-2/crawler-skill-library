@@ -95,3 +95,28 @@ katalog/repo ini.
 - Lisensi pustaka komponen web mayoritas belum terverifikasi per komponen.
 - Interaksi live Astra Gallery tidak dijalankan di browser; perilaku runtime
   disimpulkan dari kode [LIKELY].
+
+
+## 6. Demo hidup per entri (upgrade 2026-12-15)
+
+[VERIFIED] Ke-61 entri kini punya demo hidup orisinal satu file di
+`demos/<slug>/index.html` (inline CSS/JS, tanpa CDN/aset eksternal, jalan
+offline dan di GitHub Pages) + `screenshot.png` 1200x800, terintegrasi ke
+halaman detail sebagai iframe lazy-load dan cover kartu. Standar per kategori:
+motion-3d = animasi interaktif (timeline/easing GSAP, spring Motion,
+spritesheet 8x9 hatch-pet, awan titik Shap-E, platformer Game Studio);
+web-ui = desain web mini hidup (scene 3D three.js, galeri komponen
+React Bits/Animate UI/Magic UI/Cult UI/21st, component system shadcn/ui,
+landing 3D Recordmee, terminal Codex); video = UI workflow (scrubber frame
+Remotion, pipeline FFmpeg, waveform+caption Whisper, storyboard kit UGC);
+histori = artefak asli sejauh aman (frame proof, still kulkas, character
+sheet Sam, storyboard WahaDesk v3) atau rekonstruksi UI/flow-nya;
+referensi = mock galeri Astra dengan filter + copy prompt.
+
+QA: screenshot massal via `scripts/demo_screenshots.py`, contact sheet 61 sel
+diperiksa visual; cacat yang ditemukan dan diperbaiki sebelum rilis antara
+lain canvas hatch-pet kosong pada frame pertama, kartu Astra Gallery pudar
+karena animasi masuk, dan terminal mock (Linus/Codex) yang kini berjalan
+otomatis saat dibuka. Batas jujur: demo adalah konsep orisinal peniru
+fungsi/gaya, bukan produk aslinya; 16 entri partial tetap partial dan isi
+kit/artikel yang belum diaudit tidak dikarang di demonya.

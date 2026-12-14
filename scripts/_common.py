@@ -13,7 +13,10 @@ import os
 import re
 import tempfile
 import textwrap
+import struct
 import unicodedata
+import zlib
+from html import escape as html_escape
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -321,3 +324,55 @@ def buat_svg(entri: dict) -> str:
         "",
     ]
     return "\n".join(bagian)
+
+
+def buat_png_placeholder(entri: dict, lebar: int = 1200, tinggi: int = 800) -> bytes:
+    """PNG polos warna kategori sebagai placeholder screenshot demo.
+
+    Diganti screenshot asli oleh scripts/demo_screenshots.py.
+    Hanya pustaka standar (zlib + struct).
+    """
+    latar, _, _ = WARNA_KATEGORI.get(str(entri.get("category")), WARNA_DEFAULT)
+    r, g, b = (int(latar[i:i + 2], 16) for i in (1, 3, 5))
+    baris = b"\x00" + bytes((r, g, b)) * lebar
+    mentah = baris * tinggi
+
+    def chunk(tipe: bytes, data: bytes) -> bytes:
+        return (struct.pack(">I", len(data)) + tipe + data
+                + struct.pack(">I", zlib.crc32(tipe + data) & 0xFFFFFFFF))
+
+    ihdr = struct.pack(">IIBBBBB", lebar, tinggi, 8, 2, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+            + chunk(b"IDAT", zlib.compress(mentah, 9)) + chunk(b"IEND", b""))
+
+
+def buat_demo_stub(entri: dict) -> str:
+    """Demo HTML mandiri minimal untuk entri baru hasil ingest.
+
+    Kerangka interaktif jujur berlabel TODO: wajib diganti demo unik
+    per entri sebelum dianggap selesai.
+    """
+    judul = html_escape(str(entri.get("title") or entri.get("slug") or "Demo"))
+    kategori = html_escape(str(entri.get("category") or ""))
+    deskripsi = html_escape(str(entri.get("description_id") or ""))
+    return f"""<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{judul} — demo konsep</title>
+<style>
+body{{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f5efe3;color:#1a1712;padding:32px}}
+h1{{font-family:Georgia,serif;font-size:clamp(28px,5vw,52px);margin:.2em 0}}
+.badge{{display:inline-block;border:1.5px solid #1a1712;border-radius:999px;padding:2px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}}
+button{{font:inherit;padding:10px 18px;border-radius:999px;border:1.5px solid #1a1712;background:#1a1712;color:#f5efe3;cursor:pointer}}
+#kotak{{width:120px;height:120px;border-radius:24px;background:#b3402a;margin:28px 0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}}
+@media (prefers-reduced-motion: reduce){{#kotak{{transition:none}}}}
+</style></head><body>
+<span class="badge">{kategori} · Demo konsep orisinal · TODO demo unik</span>
+<h1>{judul}</h1><p>{deskripsi}</p>
+<div id="kotak"></div>
+<button id="putar" type="button">Putar kotak</button>
+<script>
+var sudut=0;document.getElementById('putar').addEventListener('click',function(){{
+sudut+=90;document.getElementById('kotak').style.transform='rotate('+sudut+'deg) scale(1.08)';}});
+</script></body></html>
+"""

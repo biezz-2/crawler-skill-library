@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekreasi Halaman Animasi: Referensi vs Hasil — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cmp{position:relative;border-radius:14px;overflow:hidden;background:#171226;touch-action:none;cursor:ew-resize}
+.cmp canvas{display:block;width:100%;height:auto}.clip{position:absolute;top:0;bottom:0;right:0;overflow:hidden;width:50%}
+.clip canvas{max-width:none;position:absolute;right:0;top:0}.handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#f5efe3;box-shadow:0 0 12px #0008}
+.handle:after{content:'⇔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#f5efe3;color:#1a1712;border-radius:99px;padding:4px 9px;font-size:14px}
+.tag{position:absolute;top:12px;font:700 10px ui-monospace,monospace;letter-spacing:.15em;background:#0009;color:#fff;padding:4px 9px;border-radius:6px}.t1{left:12px}.t2{right:12px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:8px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+h3{font-family:Georgia,serif}.ck{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:14px;cursor:pointer}
+.score b{font-family:Georgia,serif;font-size:64px;color:var(--acc)}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><span class="badge part">Sebagian terverifikasi</span><h1>Rekreasi Halaman Animasi: Referensi vs Hasil</h1><p class="sub">Artikel prompt untuk merekreasi halaman animasi; cakupan persisnya belum terverifikasi. Demo: geser slider untuk membandingkan panel referensi dan rekreasi prosedural, lalu centang checklist konsistensi.</p></header>
+<main><div class="panel"><div class="cmp" id="cmp"><canvas id="ref" width="760" height="420"></canvas><div class="clip" id="clip"><canvas id="rec" width="760" height="420"></canvas></div>
+<div class="handle" id="handle"></div><span class="tag t1">REFERENSI</span><span class="tag t2">REKREASI</span></div>
+<label>Geser pembanding — <span id="pct">50</span>%</label><input type="range" id="sl" min="0" max="100" value="50">
+<div class="grid"><div><h3>Checklist konsistensi</h3><div id="checks"></div></div>
+<div><h3>Skor kemiripan</h3><div class="score"><b id="sc">0</b><span>/ 100</span></div><p class="note" id="verdict">Centang yang sudah cocok. Rekreasi yang jujur diukur per elemen: karakter, palet, timing, easing, transisi.</p>
+<button id="sync">Samakan timing rekreasi</button></div></div></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=0,lag=.45;const R=ref.getContext('2d'),C=rec.getContext('2d');
+function scene(x,tt,alt){const W=760,H=420;x.fillStyle=alt?'#1d1433':'#171226';x.fillRect(0,0,W,H);
+x.fillStyle=alt?'#2a1c4d':'#241a3d';for(let i=0;i<7;i++){let h=70+((i*53)%130);x.fillRect(i*112,H-90-h,84,h)}
+x.fillStyle='#f5efe3';x.beginPath();x.arc(640,74,30,0,7);x.fill();
+let bx=120+((tt*90)%520),by=300-Math.abs(Math.sin(tt*4))*70;
+x.fillStyle=alt?'#f59e0b':'#8b5cf6';x.beginPath();x.arc(bx,by,34,0,7);x.fill();
+x.fillStyle='#171226';x.beginPath();x.arc(bx-11,by-8,5,0,7);x.arc(bx+13,by-8,5,0,7);x.fill();
+x.strokeStyle='#171226';x.lineWidth=4;x.beginPath();x.arc(bx+1,by+6,13,.15,Math.PI-.15);x.stroke();
+x.fillStyle='#f5efe3';x.font='700 40px Georgia';x.fillText('Halo, dunia',56,92);
+x.font='600 17px system-ui';x.fillStyle='#c4b5fd';x.fillText(alt?'subjudul rekreasi':'subjudul referensi',58,126);
+x.fillStyle='#6d28d9';x.beginPath();x.roundRect(56,150,190,50,25);x.fill();x.fillStyle='#fff';x.font='600 18px system-ui';x.fillText('Mulai →',104,182)}
+function loop(){t+=RM?0:.016;scene(R,t,false);scene(C,Math.max(0,t-lag),true);requestAnimationFrame(loop)}loop();
+function setP(p){clip.style.width=(100-p)+'%';handle.style.left=p+'%';pct.textContent=Math.round(p);
+rec.style.width=cmp.clientWidth+'px'}
+sl.oninput=()=>setP(+sl.value);
+cmp.onpointerdown=e=>{const move=ev=>{let r=cmp.getBoundingClientRect();let p=Math.min(100,Math.max(0,(ev.clientX-r.left)/r.width*100));sl.value=p;setP(p)};move(e);
+const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up)};addEventListener('pointermove',move);addEventListener('pointerup',up)};
+addEventListener('resize',()=>setP(+sl.value));setP(50);
+const items=[['Proporsi karakter sama',20],['Palet warna cocok',15],['Timing gerak sinkron',25],['Easing terasa sama',15],['Tipografi & posisi teks',15],['Transisi antar adegan',10]];
+items.forEach(([s,w])=>{let l=document.createElement('label');l.className='ck';l.innerHTML='<input type="checkbox" data-w="'+w+'"> '+s+' <span style="margin-left:auto;color:var(--mut)">'+w+' poin</span>';
+l.querySelector('input').onchange=upd;checks.appendChild(l)});
+function upd(){let s=0;document.querySelectorAll('.ck input:checked').forEach(i=>s+=+i.dataset.w);sc.textContent=s;
+verdict.textContent=s>=85?'Layak disebut rekreasi setia — sisa selisih tinggal poles.':s>=50?'Sudah dekat; perbaiki item berbobot besar dulu (timing).':'Masih jauh: capture ulang sumbernya, jangan menebak dari ingatan.'}
+sync.onclick=()=>{lag=0;sync.textContent='Timing sudah sama ✓';document.querySelectorAll('.ck input')[2].checked=true;upd()};</script></body></html>

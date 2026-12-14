@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21st Dev — Demo konsep orisinal</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid #e2d9c6;background:#fffdf7}
+.kicker{font:700 11px/1 ui-monospace,monospace;letter-spacing:.22em;color:#1d4ed8}
+h1{font-family:Georgia,serif;font-size:clamp(26px,3.6vw,38px);margin:2px 0 0;font-weight:600}
+.badge{font:600 11px/1 ui-monospace,monospace;padding:6px 10px;border:1px solid #e2d9c6;border-radius:999px;background:#f5efe3}
+.note{margin-left:auto;font-size:12.5px;color:#6f675a;max-width:340px;line-height:1.55}
+main{max-width:1180px;margin:0 auto;padding:20px clamp(16px,4vw,44px) 32px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:#fffdf7;border:1px solid #ddd2ba;border-radius:12px;padding:11px 14px}
+.search input{border:0;background:none;outline:none;font:400 14.5px system-ui,sans-serif;width:100%;color:#1a1712}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #ddd2ba;background:#fffdf7;border-radius:999px;padding:9px 15px;font:600 13px system-ui,sans-serif;cursor:pointer;color:#5c5546;transition:all .25s}
+.chip[aria-pressed=true]{background:#1a1712;color:#f5efe3;border-color:#1a1712}
+.count{font:600 12px ui-monospace,monospace;color:#6f675a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fffdf7;border:1px solid #e2d9c6;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s,opacity .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(60,48,20,.14)}
+.card:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.prev{height:138px;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:1px solid #eee4cd}
+.meta{padding:14px 16px 16px}
+.meta h3{margin:0 0 4px;font-size:15.5px}
+.meta .by{font-size:12.5px;color:#6f675a}
+.meta .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.cat{font:600 10.5px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#1d4ed8;background:#dbe6fd;padding:4px 8px;border-radius:999px}
+.likes{font:600 12px ui-monospace,monospace;color:#6f675a}
+.empty{display:none;text-align:center;padding:44px 16px;color:#6f675a;font-size:15px}
+/* pratinjau hidup mini */
+.p-hero{background:linear-gradient(135deg,#101828,#1d4ed8);color:#fff;text-align:center;padding:14px}
+.p-hero b{font-family:Georgia,serif;font-size:21px;display:block;line-height:1.15}
+.p-hero span{display:inline-block;margin-top:9px;background:#fff;color:#1d4ed8;font:700 11px system-ui,sans-serif;padding:6px 14px;border-radius:999px;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.p-price{background:#fdf6e3;gap:8px}
+.p-price .tiers{display:flex;gap:8px;align-items:flex-end}
+.p-price .tier{background:#fff;border:1px solid #e2d9c6;border-radius:10px;padding:10px 12px;text-align:center;font-size:11px;color:#6f675a}
+.p-price .tier b{display:block;font-size:18px;color:#1a1712}
+.p-price .tier.hot{border-color:#1d4ed8;box-shadow:0 8px 20px rgba(29,78,216,.22);transform:translateY(-6px)}
+.p-nav{background:#fffdf7;width:100%;height:100%;padding:16px}
+.p-nav .bar{display:flex;gap:8px;align-items:center;border:1px solid #e2d9c6;border-radius:999px;padding:8px 12px;font-size:11px;color:#6f675a}
+.p-nav .bar b{color:#1a1712;margin-right:auto}
+.p-nav .skl{height:9px;border-radius:5px;background:#eee4cd;margin-top:14px}
+.p-chart{background:#0f172a;width:100%;height:100%;display:flex;align-items:flex-end;gap:7px;padding:20px 24px}
+.p-chart i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#6ea8ff,#1d4ed8);animation:grow 2.6s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
+.p-chart i{transform-origin:bottom}
+.p-form{background:#fff7ed;width:100%;height:100%;padding:18px 22px}
+.p-form .fld{height:30px;border:1.5px solid #e8d9bd;border-radius:9px;background:#fff;margin-bottom:9px;position:relative;overflow:hidden}
+.p-form .fld::after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(90deg,transparent,rgba(29,78,216,.16),transparent);animation:sheen 2.8s linear infinite}
+@keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+.p-form .go{height:30px;border-radius:9px;background:#1a1712;color:#f5efe3;display:grid;place-items:center;font:700 12px system-ui,sans-serif}
+.p-cards{background:#eef3ff;width:100%;height:100%;display:grid;place-items:center}
+.p-cards .stack{position:relative;width:120px;height:84px}
+.p-cards .stack i{position:absolute;inset:0;border-radius:12px;border:1.5px solid #1a1712;transition:transform .4s}
+.p-cards .stack i:nth-child(1){background:#f2c14e;transform:rotate(-7deg)}
+.p-cards .stack i:nth-child(2){background:#fff;transform:rotate(3deg)}
+.p-cards .stack i:nth-child(3){background:#1d4ed8;transform:rotate(10deg)}
+.card:hover .p-cards .stack i:nth-child(1){transform:rotate(-13deg) translateX(-12px)}
+.card:hover .p-cards .stack i:nth-child(3){transform:rotate(16deg) translateX(12px)}
+/* panel kode */
+.overlay{position:fixed;inset:0;background:rgba(20,16,8,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(680px,94vw);max-height:82vh;overflow:auto;
+ background:#14161c;color:#e8e6de;border-radius:20px 20px 0 0;padding:22px clamp(18px,4vw,30px) 28px;z-index:41;
+ transition:transform .5s cubic-bezier(.25,.95,.3,1);box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+.sheet.open{transform:translate(-50%,0)}
+.sheet h2{font-family:Georgia,serif;font-size:26px;margin:0 0 4px;font-weight:600}
+.sheet .by{color:#9a958a;font-size:13px;margin-bottom:16px}
+.sheet pre{background:#0c0e13;border:1px solid #262a36;border-radius:14px;padding:16px;font:12.5px/1.7 ui-monospace,Menlo,monospace;overflow:auto;margin:0 0 16px;color:#b8e0b0}
+.sheet .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.copy{border:0;background:#1d4ed8;color:#fff;font:700 14px system-ui,sans-serif;padding:12px 22px;border-radius:11px;cursor:pointer}
+.close{border:1px solid #333845;background:none;color:#e8e6de;font:600 14px system-ui,sans-serif;padding:11px 18px;border-radius:11px;cursor:pointer}
+.copy-status{font:12px ui-monospace,monospace;color:#8fd18f;min-height:16px}
+.sheet .warn{font-size:12.5px;color:#9a958a;line-height:1.6;margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.note{margin-left:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+  <div><div class="kicker">WEB &amp; UI</div><h1>21st Dev</h1></div>
+  <span class="badge">Demo konsep orisinal</span>
+  <p class="note">Katalog besar komponen React + Tailwind, template, dan tema shadcn karya design engineer. Pratinjau langsung, pasang satu perintah.</p>
+</header>
+<main>
+  <div class="toolbar">
+    <label class="search">⌕<input id="q" type="search" placeholder="Cari komponen… (mis. harga, grafik)" aria-label="Cari komponen"></label>
+    <div class="chips" id="chips"></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Tidak ada komponen yang cocok. Coba kata kunci atau kategori lain.</p>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <h2 id="sheetTitle"></h2><div class="by" id="sheetBy"></div>
+  <pre id="sheetCode"></pre>
+  <div class="actions">
+    <button class="copy" id="copy" type="button">Salin perintah pasang</button>
+    <button class="close" id="close" type="button">Tutup</button>
+    <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+  </div>
+  <p class="warn">Contoh perintah ilustratif. Di katalog aslinya, periksa lisensi tiap komponen sebelum memasang — ketentuan dapat berbeda per kreator — dan catat sumbernya untuk atribusi.</p>
+</section>
+
+<script>
+(function(){
+"use strict";
+var items=[
+ {name:'Hero Gradient Berdenyut',by:'@kreator-demo',cat:'Hero',likes:482,prev:'hero',kw:'judul landing cta',
+  code:'npx shadcn@latest add hero-gradient\n\n// lalu di halaman:\nimport { HeroGradient } from "@/components/ui/hero-gradient"\n\nexport default function Page() {\n  return <HeroGradient title="Judul besar" cta="Mulai" />\n}'},
+ {name:'Pricing Tiga Tingkat',by:'@studio-contoh',cat:'Harga',likes:391,prev:'price',kw:'pricing paket langganan',
+  code:'npx shadcn@latest add pricing-tiers\n\n<PricingTiers tiers={[\n  { name: "Dasar", price: "Rp0" },\n  { name: "Pro", price: "Rp99rb", hot: true },\n  { name: "Tim", price: "Rp249rb" },\n]} />'},
+ {name:'Navbar Pil Melayang',by:'@desainer-uji',cat:'Navigasi',likes:264,prev:'nav',kw:'menu header navbar',
+  code:'npx shadcn@latest add floating-nav\n\n<FloatingNav links={["Fitur", "Harga", "Blog"]} />'},
+ {name:'Grafik Batang Hidup',by:'@data-demo',cat:'Data',likes:518,prev:'chart',kw:'chart grafik statistik dasbor',
+  code:'npx shadcn@latest add live-bars\n\n<LiveBars data={[42, 68, 55, 80, 64, 92, 76]} />'},
+ {name:'Formulir Kilau Halus',by:'@kreator-demo',cat:'Formulir',likes:197,prev:'form',kw:'input login daftar form',
+  code:'npx shadcn@latest add sheen-form\n\n<SheenForm onSubmit={kirim} />'},
+ {name:'Tumpukan Kartu Kipas',by:'@studio-contoh',cat:'Kartu',likes:340,prev:'cards',kw:'card testimoni tumpuk',
+  code:'npx shadcn@latest add fan-stack\n\n<FanStack items={testimoni} />'}];
+var prevHTML={
+ hero:'<div class="prev p-hero"><div><b>Judul yang<br>menjual</b><span>Mulai gratis</span></div></div>',
+ price:'<div class="prev p-price"><div class="tiers"><div class="tier">Dasar<b>Rp0</b></div><div class="tier hot">Pro<b>Rp99rb</b></div><div class="tier">Tim<b>Rp249rb</b></div></div></div>',
+ nav:'<div class="prev"><div class="p-nav"><div class="bar"><b>◆ merek</b><span>Fitur</span><span>Harga</span><span>Blog</span></div><div class="skl" style="width:72%"></div><div class="skl" style="width:52%"></div></div></div>',
+ chart:'<div class="prev"><div class="p-chart">'+[42,68,55,80,64,92,76].map(function(h,i){
+   return '<i style="height:'+h+'%;animation-delay:'+(i*.18)+'s"></i>';}).join('')+'</div></div>',
+ form:'<div class="prev"><div class="p-form"><div class="fld"></div><div class="fld"></div><div class="go">Buat akun</div></div></div>',
+ cards:'<div class="prev"><div class="p-cards"><div class="stack"><i></i><i></i><i></i></div></div></div>'};
+var grid=document.getElementById('grid'),empty=document.getElementById('empty'),count=document.getElementById('count');
+var cards=items.map(function(it,i){var b=document.createElement('button');b.className='card';b.type='button';
+  b.innerHTML=prevHTML[it.prev]+'<div class="meta"><h3>'+it.name+'</h3><div class="by">oleh '+it.by+'</div>'+
+   '<div class="row"><span class="cat">'+it.cat+'</span><span class="likes">♥ '+it.likes+'</span></div></div>';
+  b.addEventListener('click',function(){openSheet(i);});grid.appendChild(b);return b;});
+/* filter kategori + pencarian */
+var cats=['Semua'].concat(items.map(function(i){return i.cat;}).filter(function(c,i,a){return a.indexOf(c)===i;}));
+var chips=document.getElementById('chips'),active='Semua',q=document.getElementById('q');
+cats.forEach(function(c){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c;
+  b.setAttribute('aria-pressed',c==='Semua');
+  b.addEventListener('click',function(){active=c;
+    chips.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b);});apply();});
+  chips.appendChild(b);});
+q.addEventListener('input',apply);
+function apply(){var needle=q.value.trim().toLowerCase(),shown=0;
+  items.forEach(function(it,i){var ok=(active==='Semua'||it.cat===active)&&
+    (!needle||(it.name+' '+it.cat+' '+it.kw).toLowerCase().indexOf(needle)>-1);
+    cards[i].style.display=ok?'':'none';if(ok)shown++;});
+  empty.style.display=shown?'none':'block';
+  count.textContent=shown+' dari '+items.length+' komponen';}
+apply();
+/* panel kode */
+var overlay=document.getElementById('overlay'),sheet=document.getElementById('sheet'),
+    title=document.getElementById('sheetTitle'),by=document.getElementById('sheetBy'),
+    code=document.getElementById('sheetCode'),status=document.getElementById('copyStatus'),current=null;
+function openSheet(i){current=items[i];title.textContent=current.name;
+  by.textContent='oleh '+current.by+' · kategori '+current.cat+' · ♥ '+current.likes;
+  code.textContent=current.code;status.textContent='';
+  sheet.hidden=false;requestAnimationFrame(function(){overlay.classList.add('open');sheet.classList.add('open');});
+  document.getElementById('copy').focus();}
+function closeSheet(){overlay.classList.remove('open');sheet.classList.remove('open');
+  setTimeout(function(){sheet.hidden=true;},420);}
+overlay.addEventListener('click',closeSheet);
+document.getElementById('close').addEventListener('click',closeSheet);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet();});
+document.getElementById('copy').addEventListener('click',function(){
+  var text=current?current.code:'';
+  function done(ok){status.textContent=ok?'✓ tersalin ke clipboard':'salin manual dari kotak kode di atas';}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+  else{try{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();done(document.execCommand('copy'));ta.remove();}catch(e){done(false);}}});
+})();
+</script></body></html>

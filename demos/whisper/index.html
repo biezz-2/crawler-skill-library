@@ -1,0 +1,84 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whisper — Demo Konsep</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px 20px 40px}header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-bottom:2px solid #1a1712;padding-bottom:12px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:0}
+.badge{margin-left:auto;border:1.5px solid #1a1712;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;background:#fff8}
+.sub{color:#5a5245;max-width:74ch;line-height:1.55}
+.stage{background:#171310;color:#f5efe3;border-radius:16px;padding:22px 24px;margin-top:16px;box-shadow:0 18px 40px #1a171233}
+.stageTop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.play{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:11px 22px;font:700 15px system-ui;cursor:pointer}
+.meta{font:700 13px ui-monospace,monospace}.lang{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.lang button{padding:7px 13px;border-radius:999px;border:1.5px solid #f5efe366;background:transparent;color:#f5efe3;cursor:pointer;font:700 12.5px system-ui}
+.lang button.on{background:#f5efe3;color:#1a1712}
+.waveWrap{position:relative}canvas{display:block;width:100%;height:130px}
+#head{position:absolute;top:0;bottom:0;width:2.5px;background:#e0684a;left:0;pointer-events:none}
+#head:after{content:"";position:absolute;top:-1px;left:-5px;border:6px solid transparent;border-top:8px solid #e0684a}
+.ruler{display:flex;justify-content:space-between;font:11px ui-monospace,monospace;opacity:.55;margin-top:6px}
+.transcript{margin-top:18px;background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:20px 22px}
+.transcript h2{font-size:12px;letter-spacing:.15em;font-family:ui-monospace,monospace;margin:0 0 12px;color:#b3402a}
+#words{font-family:Georgia,serif;font-size:clamp(19px,2.6vw,26px);line-height:1.75}
+.w{cursor:pointer;border-radius:6px;padding:1px 3px;transition:background .2s,color .2s}
+.w:hover{background:#b3402a22}.w.done{color:#8a7d68}.w.hot{background:#b3402a;color:#fff}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.seg{background:#fffdf6;border:1.5px solid #1a1712;border-radius:12px;padding:14px;text-align:left;cursor:pointer;font:inherit;transition:all .2s}
+.seg:hover{transform:translateY(-2px)}.seg.on{border-color:#b3402a;box-shadow:0 0 0 2px #b3402a inset}
+.seg b{font:700 12px ui-monospace,monospace;color:#b3402a;display:block;margin-bottom:5px}.seg span{font-size:13.5px;line-height:1.5}
+.note{font-size:13px;color:#5a5245;line-height:1.6;margin-top:14px}
+@media(max-width:900px){.badge{margin-left:0}.segs{grid-template-columns:1fr}.lang{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><span class="lab">VIDEO</span><h1>Whisper</h1><span class="badge">Demo konsep orisinal</span></header>
+<p class="sub">Pengenalan suara menjadi transkrip bertiming: tiap kata tahu kapan ia diucapkan. Tekan putar dan perhatikan kata menyala mengikuti playhead — atau <b>klik kata mana pun</b> untuk melompat ke waktunya. Audio dan transkrip di sini mock.</p>
+<div class="stage"><div class="stageTop"><button class="play" id="play">▶ Putar</button>
+<span class="meta" id="meta">0.0 / 12.0 dtk</span>
+<div class="lang" id="lang"></div></div>
+<div class="waveWrap"><canvas id="cv" width="1040" height="130"></canvas><div id="head"></div></div>
+<div class="ruler"><span>0 dtk</span><span>3</span><span>6</span><span>9</span><span>12 dtk</span></div></div>
+<div class="transcript"><h2 id="tTitle">TRANSKRIP · BAHASA INDONESIA (MOCK)</h2><div id="words"></div></div>
+<div class="segs" id="segs"></div>
+<p class="note">Timing per kata seperti ini menjadi bahan subtitle: kata yang sedang diucapkan bisa disorot, dan editor bisa melompat dari teks ke audio. Kualitas hasil nyata bergantung bahasa, kebisingan, dan ukuran model.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id),DUR=12;
+const TEXTS={
+'Indonesia':"Selamat datang di studio kami hari ini kita membahas cara membuat video pendek yang jelas ringkas dan enak ditonton sampai selesai",
+'English':"Welcome to our studio today we discuss how to make short videos that stay clear concise and enjoyable to watch until the very end",
+'日本語':"ようこそ 私たちの スタジオへ 今日は 短い 動画を 分かりやすく 作る 方法を 紹介します 最後まで ご覧ください"};
+let lang='Indonesia',t=0,playing=false,last=0,wordEls=[];
+Object.keys(TEXTS).forEach(l=>{const b=document.createElement('button');b.textContent=l;
+ if(l===lang)b.className='on';b.onclick=()=>{lang=l;
+ document.querySelectorAll('#lang button').forEach(x=>x.classList.toggle('on',x===b));build()};$('lang').appendChild(b)});
+function build(){const words=TEXTS[lang].split(' '),step=DUR/words.length;
+ $('tTitle').textContent='TRANSKRIP · '+lang.toUpperCase()+' (MOCK)';
+ $('words').innerHTML='';wordEls=words.map((w,i)=>{const s=document.createElement('span');
+  s.className='w';s.textContent=w;s.title=(i*step).toFixed(1)+' dtk';
+  s.onclick=()=>{t=i*step+0.01;render()};$('words').append(s,document.createTextNode(' '));return s});
+ const segs=$('segs');segs.innerHTML='';
+ for(let k=0;k<3;k++){const chunk=words.slice(k*Math.ceil(words.length/3),(k+1)*Math.ceil(words.length/3)).join(' ');
+  const b=document.createElement('button');b.className='seg';b.dataset.k=k;
+  b.innerHTML=`<b>SEGMEN ${k+1} · ${(k*4).toFixed(0)}–${(k*4+4).toFixed(0)} DTK</b><span>${chunk}…</span>`;
+  b.onclick=()=>{t=k*4+0.01;render()};segs.appendChild(b)}
+ render()}
+const cv=$('cv'),ctx=cv.getContext('2d');
+function drawWave(){ctx.clearRect(0,0,1040,130);const n=104;
+ for(let i=0;i<n;i++){const x=i*(1040/n),ph=i/n*DUR;
+  const amp=(Math.sin(i*1.7)*.5+Math.sin(i*.43)*.5)*.5+.55;
+  const h=14+amp*100*(0.55+0.45*Math.sin(ph/12*Math.PI));
+  ctx.fillStyle=ph<=t?'#e0684a':'#f5efe355';
+  ctx.beginPath();ctx.roundRect(x+2,(130-h)/2,6,h,3);ctx.fill()}}
+function render(){drawWave();$('head').style.left=(t/DUR*100)+'%';
+ $('meta').textContent=t.toFixed(1)+' / 12.0 dtk';
+ const step=DUR/wordEls.length;
+ wordEls.forEach((el,i)=>{el.classList.toggle('hot',t>=i*step&&t<(i+1)*step);
+  el.classList.toggle('done',t>=(i+1)*step)});
+ document.querySelectorAll('.seg').forEach((s,k)=>s.classList.toggle('on',t>=k*4&&t<k*4+4))}
+function loop(ts){if(!playing)return;t+=Math.min(50,ts-last)/1000;last=ts;
+ if(t>=DUR){t=DUR;setPlay(false)}render();requestAnimationFrame(loop)}
+function setPlay(p){playing=p;$('play').textContent=p?'❚❚ Jeda':'▶ Putar';
+ if(p){if(t>=DUR)t=0;last=performance.now();requestAnimationFrame(loop)}}
+$('play').onclick=()=>setPlay(!playing);
+cv.onclick=e=>{const r=cv.getBoundingClientRect();t=(e.clientX-r.left)/r.width*DUR;render()};
+build();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>setPlay(true),400);
+</script></body></html>

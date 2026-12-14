@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Trading Bot Observers — Demo Histori</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 56px}
+header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#166534;font-weight:700}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px}
+.lede{max-width:760px;font-size:17px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #1a1712;border-radius:999px;padding:4px 12px;background:#fffdf6}
+.chip.badge{background:#166534;color:#f5efe3;border-color:#166534;font-weight:700}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712}
+.card h2{font-family:Georgia,serif;margin:0 0 12px;font-size:22px}
+button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#f5efe3;color:#1a1712;border-radius:10px;padding:8px 16px;font-weight:600;transition:transform .15s,background .15s}
+button:hover{background:#e7dcc3}button:active{transform:scale(.97)}
+button.primary{background:#166534;color:#f5efe3;border-color:#166534}
+button.on{background:#1a1712;color:#f5efe3}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
+.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
+.note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.agent{border:2px solid #d8cdb2;border-radius:14px;padding:14px;background:#fff}
+.agent b{display:block;font-size:16px}.agent .role{font-size:13px;color:#4a4234;min-height:56px}
+.dotlive{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9ca3af;margin-right:6px}
+.agent.live .dotlive{background:#22c55e;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.agent .st{font-family:ui-monospace,monospace;font-size:12px}
+.log{font-family:ui-monospace,monospace;font-size:13px;background:#171410;color:#a7f3c9;border-radius:12px;padding:14px;height:220px;overflow:auto;white-space:pre-wrap}
+.ro{font-family:ui-monospace,monospace;font-weight:900;letter-spacing:.1em;border:3px solid #b45309;color:#b45309;border-radius:10px;padding:6px 14px;display:inline-block;transform:rotate(-2deg)}
+</style></head>
+<body><div class="wrap">
+<header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Trading Bot Observers</h1>
+<p class="lede">Lima agen observer read-only hasil ekstraksi video X — decision auditor, missed signal hunter, fill analyst, drift monitor, failure investigator — disiapkan sebelum bot trading pertama ada. Tanpa em dash, sesuai syarat Maringai saat ekstraksi.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/trading_bot_observers · 2 file / 20.129 byte</span></div></header>
+
+<p><span class="ro">READ-ONLY · TIDAK BISA TRADING</span></p>
+<div class="grid"><section class="card"><h2>Lima agen observer</h2><div class="agents" id="agents"></div>
+<p class="note">Mode PREPARE: disiapkan <i>sebelum</i> bot pertama ada. Skill ini belum berarti bot-nya sudah dibangun.</p></section>
+<aside><section class="card"><h2>Log observasi (mock)</h2><div class="log" id="log">observer belum jalan…</div>
+<div style="margin-top:12px;display:flex;gap:8px"><button class="primary" id="toggle">▶ Jalankan observer</button><button id="clear">Bersihkan log</button></div></section>
+<section class="warn" style="margin-top:20px"><b>Peringatan risiko:</b> halaman ini hanya mendemonstrasikan observasi/audit. Bukan sinyal trading, bukan saran finansial. Observer tidak pernah trading, tidak meminta seed/secret, dan strategi tetap milik pengguna. Usulan perubahan hanya sebagai eksperimen yang butuh persetujuan.</section></aside></div>
+
+<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Mulai mode PREPARE sebelum bot ada</li><li>Bangun event store append-only + dashboard lokal</li><li>Rekonstruksi keputusan dari fakta saat itu</li><li>Usulkan perubahan sebagai eksperimen berpersetujuan</li></ol></section>
+</div><script>
+const agents=[
+['Decision Auditor','Merekonstruksi tiap keputusan dari fakta yang tersedia saat itu, bukan dari hasil akhirnya.'],
+['Missed Signal Hunter','Mencatat peluang yang terlewat menurut aturan strategi sendiri untuk ditinjau manusia.'],
+['Fill Analyst','Membandingkan harga eksekusi vs harga yang diharapkan; mengukur slippage.'],
+['Drift Monitor','Mengawasi pergeseran perilaku bot dari baseline yang disetujui.'],
+['Failure Investigator','Mengumpulkan bukti saat ada kegagalan: log, urutan event, akar masalah.']];
+const abox=document.getElementById('agents');
+agents.forEach(([n,r])=>{const d=document.createElement('div');d.className='agent';
+d.innerHTML='<b>'+n+'</b><p class="role">'+r+'</p><span class="st"><span class="dotlive"></span><span class="stv">siaga</span></span>';
+abox.appendChild(d);});
+const lines=[
+'[auditor] rekonstruksi keputusan #1042 dari snapshot event store — lengkap',
+'[drift] deviasi perilaku dalam batas baseline, tidak ada eskalasi',
+'[fill] selisih harga eksekusi tercatat untuk tinjauan manusia',
+'[missed] satu kandidat terlewat dicatat beserta alasannya saat itu',
+'[failure] tidak ada kegagalan baru; heartbeat normal',
+'[auditor] event store append-only terverifikasi, tidak ada entri diubah',
+'[drift] usulan eksperimen disiapkan — menunggu persetujuan manusia'];
+const log=document.getElementById('log');let timer=null,i=0,sec=0;
+const btn=document.getElementById('toggle');
+btn.onclick=()=>{if(timer){clearInterval(timer);timer=null;btn.textContent='▶ Jalankan observer';
+abox.querySelectorAll('.agent').forEach(a=>{a.classList.remove('live');a.querySelector('.stv').textContent='jeda';});return;}
+btn.textContent='⏸ Jeda observer';if(i==0)log.textContent='';
+abox.querySelectorAll('.agent').forEach(a=>{a.classList.add('live');a.querySelector('.stv').textContent='mengamati';});
+timer=setInterval(()=>{sec+=7;const mm=String(Math.floor(sec/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');
+log.textContent+='['+mm+':'+ss+'] '+lines[i%lines.length]+'\n';i++;log.scrollTop=log.scrollHeight;},1100);};
+document.getElementById('clear').onclick=()=>{log.textContent='';};
+btn.click();
+</script></body></html>

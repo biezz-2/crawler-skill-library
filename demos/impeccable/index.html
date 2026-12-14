@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impeccable — Demo Konsep</title>
+<style>
+:root{--paper:#f5efe3;--ink:#1a1712;--accent:#1d4ed8;--muted:#6b6252;--line:#ddd2ba}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1180px;margin:auto;padding:26px 28px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
+.sub{color:var(--muted);max-width:580px;margin:0}
+.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
+main{max-width:1180px;margin:auto;padding:18px 28px 40px;display:grid;grid-template-columns:1fr 340px;gap:22px}
+.stage{position:relative;background:#fffdf6;border:1.5px solid var(--ink);border-radius:16px;padding:34px 38px;overflow:hidden;box-shadow:8px 8px 0 #1a171214}
+.grid-overlay{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+background:repeating-linear-gradient(to right,#1d4ed81f 0 1px,transparent 1px calc(100%/12)),
+repeating-linear-gradient(to bottom,#1d4ed814 0 1px,transparent 1px 8px)}
+.stage.show-grid .grid-overlay{opacity:1}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;position:relative;z-index:2;flex-wrap:wrap;gap:10px}
+.toolbar .cap{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.switch{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;cursor:pointer;background:none;border:none;font:inherit}
+.track{width:46px;height:26px;border-radius:999px;background:#d8cdb2;position:relative;transition:.25s;flex:none}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fffdf6;transition:.25s;box-shadow:0 1px 4px #0003}
+.switch[aria-checked=true] .track{background:var(--accent)}
+.switch[aria-checked=true] .track::after{left:23px}
+.specimen{position:relative;z-index:1}
+.specimen .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.specimen h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;margin:10px 0 12px;transition:font-size .25s}
+.specimen p{color:#3d372c;line-height:1.65;max-width:520px;margin:0 0 22px}
+.comp{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:#fff;border:none;padding:12px 22px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px #1d4ed840}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.field{display:flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.field input{border:none;padding:11px 14px;font:inherit;background:transparent;outline:none;width:190px}
+.field button{border:none;background:var(--ink);color:var(--paper);padding:0 16px;font:inherit;cursor:pointer}
+.mini-card{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;background:#fff;flex-wrap:wrap}
+.mini-card b{font-family:Georgia,serif;font-size:18px}
+.mini-card span{color:var(--muted);font-size:13px}
+.pill{font-family:ui-monospace,monospace;font-size:11px;background:#1d4ed814;color:var(--accent);border-radius:999px;padding:4px 10px;align-self:center}
+aside{display:grid;gap:18px;align-content:start}
+.box{background:#fffdf6;border:1.5px solid var(--ink);border-radius:16px;padding:18px}
+.box h3{font-family:Georgia,serif;margin:0 0 4px;font-size:19px}
+.box p{color:var(--muted);font-size:13px;margin:0 0 14px}
+.box label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.box output{font-family:ui-monospace,monospace;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.scale-rows{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);display:grid;gap:5px;margin-top:12px}
+.scale-rows div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding-bottom:4px}
+.tokens{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tok{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fff;cursor:pointer;text-align:left;font:inherit;transition:.2s}
+.tok:hover{border-color:var(--accent);transform:translateY(-1px)}
+.tok .sw{height:26px;border-radius:7px;margin-bottom:7px;border:1px solid #0002}
+.tok b{display:block;font-size:12.5px}.tok code{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted)}
+.tok .bar{height:8px;background:var(--accent);border-radius:4px;margin:9px 0 7px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:var(--paper);
+padding:12px 20px;border-radius:999px;font-size:14px;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:9;box-shadow:0 10px 30px #0004}
+.toast.show{transform:translate(-50%,0)}
+.foot{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
+@media(max-width:900px){main{grid-template-columns:1fr}.stage{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><div class="cat">Web-UI · Standar Mutu Anti-Slop</div><h1>Impeccable</h1>
+<p class="sub">Lapisan kritik kualitas untuk UI buatan agen: presisi grid, skala tipografi, dan token yang konsisten. Nyalakan grid-nya, ubah skalanya, klik token untuk menyalin.</p></div>
+<span class="badge">Demo konsep orisinal</span></header>
+<main>
+<section class="stage" id="stage"><div class="grid-overlay"></div>
+<div class="toolbar"><span class="cap">Spesimen komponen — grid 12 kolom · baseline 8px</span>
+<button class="switch" id="gridToggle" role="switch" aria-checked="false">Tampilkan grid<span class="track"></span></button></div>
+<div class="specimen">
+<div class="k">Buletin desain mingguan</div>
+<h2 id="headline">Rapi bukan kebetulan.<br>Rapi adalah sistem.</h2>
+<p id="bodyText">Setiap jarak kelipatan delapan, setiap ukuran huruf turunan satu rasio, setiap warna punya nama dan tugas. Itulah bedanya tampilan yang dirancang dan tampilan yang sekadar jadi.</p>
+<div class="comp">
+<button class="btn">Mulai audit UI</button><button class="btn ghost">Lihat standarnya</button>
+<div class="field"><input placeholder="Email kerja Anda" aria-label="Email"><button>Ikut</button></div>
+</div>
+<div class="mini-card"><div><b>Skor presisi halaman ini</b><br><span>Grid sejajar · skala konsisten · token bernama</span></div><span class="pill">98 / 100</span></div>
+</div></section>
+<aside>
+<div class="box"><h3>Skala tipografi</h3><p>Satu rasio menggerakkan seluruh tangga ukuran. Geser dan perhatikan judul serta teks isi berubah serempak.</p>
+<label>Rasio skala <output id="ratioOut">1.250</output></label>
+<input type="range" id="ratio" min="112" max="150" value="125">
+<div class="scale-rows" id="scaleRows"></div></div>
+<div class="box"><h3>Token warna</h3><p>Klik untuk menyalin nilai hex.</p><div class="tokens" id="colorToks"></div></div>
+<div class="box"><h3>Token jarak</h3><p>Klik untuk menyalin nilai px.</p><div class="tokens" id="spaceToks"></div></div>
+</aside></main>
+<p class="foot">Mock orisinal untuk mempelajari gagasan standar mutu UI; bukan aset atau dokumentasi Impeccable. Cara pemasangan dan lisensi layanan aslinya belum terverifikasi di katalog.</p>
+<div class="toast" id="toast">Tersalin</div>
+<script>
+const stage=document.getElementById("stage"),toggle=document.getElementById("gridToggle");
+toggle.onclick=()=>{const on=stage.classList.toggle("show-grid");toggle.setAttribute("aria-checked",on)};
+const ratio=document.getElementById("ratio"),headline=document.getElementById("headline"),
+bodyText=document.getElementById("bodyText"),rows=document.getElementById("scaleRows");
+function renderScale(){
+ const r=+ratio.value/100,base=16;
+ document.getElementById("ratioOut").textContent=r.toFixed(3);
+ const steps=[["Judul",4],["Subjudul",2],["Teks isi",0],["Keterangan",-1]];
+ headline.style.fontSize=Math.round(base*Math.pow(r,4))+"px";
+ bodyText.style.fontSize=Math.round(base*Math.pow(r,0))+"px";
+ rows.innerHTML=steps.map(([n,s])=>`<div><span>${n} · langkah ${s>0?"+":""}${s}</span><span>${Math.round(base*Math.pow(r,s))}px</span></div>`).join("");
+}
+ratio.addEventListener("input",renderScale);renderScale();
+const toast=document.getElementById("toast");let toastTimer;
+function copy(val,label){
+ const done=()=>{toast.textContent=`${label} tersalin: ${val}`;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1900)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(val).then(done).catch(done);
+ else done();
+}
+const COLORS=[["kertas","#f5efe3"],["tinta","#1a1712"],["aksen","#1d4ed8"],["redup","#6b6252"],["garis","#ddd2ba"],["permukaan","#fffdf6"]];
+document.getElementById("colorToks").innerHTML=COLORS.map(([n,v])=>
+ `<button class="tok" data-v="${v}" data-n="--${n}"><div class="sw" style="background:${v}"></div><b>--${n}</b><code>${v}</code></button>`).join("");
+const SPACES=[["ruang-1",4],["ruang-2",8],["ruang-3",16],["ruang-4",24],["ruang-5",40],["ruang-6",64]];
+document.getElementById("spaceToks").innerHTML=SPACES.map(([n,v])=>
+ `<button class="tok" data-v="${v}px" data-n="--${n}"><div class="bar" style="width:${Math.min(v,64)}px"></div><b>--${n}</b><code>${v}px</code></button>`).join("");
+document.querySelectorAll(".tok").forEach(t=>t.onclick=()=>copy(t.dataset.v,t.dataset.n));
+</script></body></html>

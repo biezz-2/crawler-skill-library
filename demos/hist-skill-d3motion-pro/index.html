@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill D3 Motion Pro — Demo Histori</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 56px}
+header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#166534;font-weight:700}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px}
+.lede{max-width:760px;font-size:17px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #1a1712;border-radius:999px;padding:4px 12px;background:#fffdf6}
+.chip.badge{background:#166534;color:#f5efe3;border-color:#166534;font-weight:700}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712}
+.card h2{font-family:Georgia,serif;margin:0 0 12px;font-size:22px}
+button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#f5efe3;color:#1a1712;border-radius:10px;padding:8px 16px;font-weight:600;transition:transform .15s,background .15s}
+button:hover{background:#e7dcc3}button:active{transform:scale(.97)}
+button.primary{background:#166534;color:#f5efe3;border-color:#166534}
+button.on{background:#1a1712;color:#f5efe3}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
+.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
+.note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+canvas{width:100%;height:260px;background:#171410;border-radius:14px;display:block}
+.track{position:relative;height:74px;background:#efe6d0;border:2px dashed #b8a97f;border-radius:12px;margin-top:16px;overflow:hidden}
+.dot{position:absolute;top:12px;left:10px;width:50px;height:50px;border-radius:14px;background:#166534;color:#f5efe3;display:grid;place-items:center;font-weight:900;will-change:transform}
+.goal{position:absolute;right:16px;top:8px;bottom:8px;width:3px;background:#b45309}
+label{display:block;font-weight:600;margin:14px 0 4px}input[type=range]{width:100%;accent-color:#166534}
+.presets{display:flex;gap:8px;flex-wrap:wrap}.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.readout div{background:#efe6d0;border-radius:10px;padding:10px}.readout b{font-size:20px;display:block}
+</style></head>
+<body><div class="wrap">
+<header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill D3 Motion Pro</h1>
+<p class="lede">UI dan motion graphics berbasis fisika spring, token desain, dan helper JavaScript deterministik — untuk micro-interaction dan animasi produk 60/120 fps tanpa kurva linear generik.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/d3motion_pro · 8 file / 40.640 byte</span></div></header>
+
+<div class="grid"><section class="card"><h2>Kurva spring (simulasi fisika asli)</h2>
+<canvas id="cv" width="760" height="300"></canvas>
+<div class="track"><div class="goal"></div><div class="dot" id="dot">D3</div></div>
+<p class="note">Kotak bergerak mengikuti spring yang sama dengan kurva di atasnya. Garis oranye = target; lewati garis = overshoot.</p>
+<button class="primary" id="go">▶ Jalankan spring</button></section>
+<aside class="card"><h2>Preset per elemen</h2><div class="presets" id="presets"></div>
+<label>Kekakuan (stiffness) <span class="mono" id="kv"></span></label><input type="range" id="k" min="20" max="400" value="170">
+<label>Redaman (damping) <span class="mono" id="dv"></span></label><input type="range" id="d" min="4" max="60" value="22">
+<div class="readout"><div>Overshoot<b id="over">–</b></div><div>Waktu settle<b id="settle">–</b></div></div>
+<p class="note">Aturan skill: jangan pakai kurva linear/generik untuk UI fisik; pilih preset bernama sesuai elemen — <i>follow</i> untuk pointer, <i>settle</i> untuk pendaratan, <i>soft</i> panel besar, <i>pop</i> badge. Folder asli 8 file / 40.640 byte termasuk <span class="mono">scripts/d3motion-core.js</span>.</p></aside></div>
+
+<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Pilih mode UI interaktif / motion deterministik</li><li>Baca referensi token atau motion-engine</li><li>Inline d3motion-core.js untuk HTML mandiri</li><li>Cek frame awal, tengah, hold akhir</li></ol></section>
+</div><script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dot=document.getElementById('dot');
+const K=document.getElementById('k'),D=document.getElementById('d');
+const presets={follow:[120,20],settle:[170,26],soft:[70,18],pop:[320,14]};
+const pbox=document.getElementById('presets');
+Object.entries(presets).forEach(([n,[k,d]])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{K.value=k;D.value=d;sync();run();pbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');};pbox.appendChild(b);});
+function sim(){let x=0,v=0;const k=+K.value,c=+D.value,dt=1/240,pts=[];let over=0,settle=2;
+for(let i=0;i<480;i++){const a=-k*(x-1)-c*v;v+=a*dt;x+=v*dt;if(i%2==0)pts.push(x);over=Math.max(over,x-1);if(Math.abs(x-1)>0.01)settle=(i+1)*dt;}
+return{pts,over,settle};}
+function draw(pts){ctx.clearRect(0,0,760,300);ctx.strokeStyle='#4a4234';ctx.setLineDash([6,6]);ctx.beginPath();
+const y1=300-40-1*190;ctx.moveTo(40,y1);ctx.lineTo(730,y1);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#a89a7d';ctx.font='13px monospace';ctx.fillText('target = 1.0',44,y1-8);ctx.fillText('waktu →',660,288);
+ctx.strokeStyle='#4ade80';ctx.lineWidth=3.5;ctx.beginPath();
+pts.forEach((x,i)=>{const px=40+i/(pts.length-1)*690,py=300-40-x*190;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();}
+function sync(){document.getElementById('kv').textContent=K.value;document.getElementById('dv').textContent=D.value;
+const s=sim();draw(s.pts);document.getElementById('over').textContent=(s.over*100).toFixed(1)+'%';
+document.getElementById('settle').textContent=s.settle.toFixed(2)+' dtk';return s;}
+let raf;function run(){cancelAnimationFrame(raf);const s=sync();const track=dot.parentElement.clientWidth-76;const t0=performance.now();
+function step(t){const el=(t-t0)/1000;const idx=Math.min(s.pts.length-1,Math.floor(el/2*s.pts.length));
+dot.style.transform='translateX('+(s.pts[idx]*track)+'px)';if(el<2)raf=requestAnimationFrame(step);}raf=requestAnimationFrame(step);}
+K.oninput=D.oninput=()=>sync();document.getElementById('go').onclick=run;sync();run();
+</script></body></html>

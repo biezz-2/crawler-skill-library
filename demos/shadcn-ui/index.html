@@ -1,0 +1,96 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>shadcn/ui — Demo Sistem Komponen</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px clamp(18px,4vw,48px) 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;border-bottom:1px solid #d8cdb4}
+.k{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#1d4ed8}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0 0;font-weight:500}
+.badge{font:600 12px ui-monospace,monospace;border:1px solid #1a1712;border-radius:999px;padding:6px 12px;background:#fff8}
+main{display:grid;grid-template-columns:1.25fr .85fr;gap:20px;padding:22px clamp(18px,4vw,48px) 40px;max-width:1280px;margin:auto}
+.card{background:#fffdf7;border:1px solid #ddd2b8;border-radius:16px;padding:20px;box-shadow:0 10px 30px #0001}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b6250;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+button{font:600 14px system-ui;border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid transparent;transition:.18s}
+button:hover{transform:translateY(-1px)}button:focus-visible,input:focus-visible{outline:3px solid #1d4ed855;outline-offset:2px}
+.primary{background:#1a1712;color:#f5efe3}.secondary{background:#e9e0ca;color:#1a1712}.outline{background:transparent;border-color:#b9ac8d;color:#1a1712}
+.ghost{background:transparent;color:#1d4ed8}.danger{background:#b42318;color:#fff}.blue{background:#1d4ed8;color:#fff}
+.tabs{display:flex;gap:4px;background:#eee5cf;padding:4px;border-radius:10px;width:max-content;max-width:100%}
+.tabs button{background:transparent;color:#5c5545;padding:8px 14px}.tabs button[aria-selected=true]{background:#fffdf7;color:#1a1712;box-shadow:0 2px 8px #0002}
+.tabpanel{padding:14px 4px 4px;color:#4d4739;line-height:1.55}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}input[type=text],input[type=email]{width:100%;padding:11px 12px;border:1px solid #c9bc9c;border-radius:9px;background:#fff;font:14px system-ui}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;background:#cfc3a6;border:0;padding:0;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px #0003}
+.switch[aria-checked=true]{background:#1d4ed8}.switch[aria-checked=true]::after{left:25px}
+input[type=range]{accent-color:#1d4ed8;width:200px;max-width:60vw}.val{font:700 14px ui-monospace,monospace;color:#1d4ed8}
+pre{background:#171410;color:#e8dfc9;border-radius:12px;padding:18px;overflow:auto;font:13px/1.65 ui-monospace,Menlo,monospace;min-height:340px;margin:0;white-space:pre-wrap}
+pre .t{color:#93b4ff}pre .s{color:#f0c674}.note{color:#6b6250;font-size:13px;line-height:1.6}
+dialog{border:1px solid #d8cdb4;border-radius:18px;padding:0;max-width:min(440px,92vw);background:#fffdf7;color:#1a1712;box-shadow:0 30px 80px #0005}
+dialog::backdrop{background:#1a171288;backdrop-filter:blur(3px)}.dlg{padding:26px}.dlg h3{font-family:Georgia,serif;font-size:24px;margin:0 0 8px;font-weight:500}.dlg p{color:#5c5545;line-height:1.6}
+#toast{position:fixed;right:20px;bottom:20px;background:#1a1712;color:#f5efe3;padding:14px 18px;border-radius:12px;box-shadow:0 16px 40px #0004;opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s;max-width:88vw}
+#toast.show{opacity:1;transform:none}#toast b{color:#93b4ff}
+.sel{outline:2px dashed #1d4ed8;outline-offset:3px}
+@media(max-width:900px){main{grid-template-columns:1fr}pre{min-height:220px}}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}.tabs{width:100%}.tabs button{flex:1;padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div><div class="k">WEB &amp; UI</div><h1>shadcn/ui — komponen yang kamu miliki</h1></div><span class="badge">Demo konsep orisinal</span></header>
+<main>
+<section class="card" aria-label="Galeri komponen">
+<h2>Tombol — klik untuk lihat kodenya</h2>
+<div class="row" id="btns">
+<button class="primary" data-c="button-primary">Utama</button><button class="blue" data-c="button-blue">Biru</button>
+<button class="secondary" data-c="button-secondary">Sekunder</button><button class="outline" data-c="button-outline">Garis luar</button>
+<button class="ghost" data-c="button-ghost">Hantu</button><button class="danger" data-c="button-danger">Bahaya</button>
+</div>
+<h2>Tab</h2>
+<div class="tabs" role="tablist" data-c="tabs" id="tabs">
+<button role="tab" aria-selected="true" data-p="0">Akun</button><button role="tab" aria-selected="false" data-p="1">Kata sandi</button><button role="tab" aria-selected="false" data-p="2">Notifikasi</button></div>
+<div class="tabpanel" id="panel">Kelola nama, email, dan foto profil tim kamu di satu tempat.</div>
+<h2 style="margin-top:20px">Formulir</h2>
+<form id="form" data-c="form"><div class="grid2">
+<div><label for="nama">Nama proyek</label><input id="nama" type="text" placeholder="mis. Dashboard Penjualan" required></div>
+<div><label for="email">Email penanggung jawab</label><input id="email" type="email" placeholder="nama@perusahaan.id" required></div></div>
+<div class="row" style="margin:18px 0 0"><button type="button" class="switch" id="sw" role="switch" aria-checked="true" aria-label="Aktifkan mode gelap" data-c="switch"></button>
+<span>Mode gelap otomatis</span><span style="flex:1"></span><label for="rng" style="margin:0">Radius sudut</label>
+<input type="range" id="rng" min="0" max="24" value="9" data-c="slider"><span class="val" id="rngv">9px</span></div>
+<div class="row" style="margin:18px 0 0"><button class="primary" type="submit">Simpan perubahan</button>
+<button class="outline" type="button" id="openDlg" data-c="dialog">Buka dialog</button>
+<button class="ghost" type="button" id="toastBtn" data-c="toast">Tampilkan toast</button></div></form>
+</section>
+<aside class="card"><h2>Kode komponen terpilih</h2><pre id="code" aria-live="polite"></pre>
+<p class="note">Idenya: komponen disalin ke proyekmu, bukan diimpor dari pustaka tertutup — token warna, radius, dan font bebas kamu ubah. Geser slider radius: semua tombol berubah seketika.</p></aside>
+</main>
+<dialog id="dlg"><div class="dlg"><h3>Hapus proyek ini?</h3><p>Tindakan ini tidak bisa dibatalkan. Semua data dashboard dan riwayat ekspor akan hilang permanen.</p>
+<div class="row" style="margin:20px 0 0;justify-content:flex-end"><button class="outline" id="cancel">Batal</button><button class="danger" id="confirm">Ya, hapus</button></div></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+const C={
+"button-primary":`<Button variant="default">Utama</Button>\n\n// token: bg tinta, teks kertas\n// radius mengikuti --radius`,
+"button-blue":`<Button className="bg-[#1d4ed8]">\n  Biru\n</Button>`,
+"button-secondary":`<Button variant="secondary">\n  Sekunder\n</Button>`,
+"button-outline":`<Button variant="outline">\n  Garis luar\n</Button>`,
+"button-ghost":`<Button variant="ghost">Hantu</Button>`,
+"button-danger":`<Button variant="destructive">\n  Bahaya\n</Button>`,
+tabs:`<Tabs defaultValue="akun">\n  <TabsList>\n    <TabsTrigger value="akun">Akun</TabsTrigger>\n    <TabsTrigger value="sandi">Kata sandi</TabsTrigger>\n  </TabsList>\n  <TabsContent value="akun">…</TabsContent>\n</Tabs>`,
+form:`<form onSubmit={simpan}>\n  <Label htmlFor="nama">Nama proyek</Label>\n  <Input id="nama" required />\n  <Label htmlFor="email">Email</Label>\n  <Input id="email" type="email" />\n</form>`,
+switch:`<Switch checked={gelap}\n  onCheckedChange={setGelap} />`,
+slider:`<Slider value={[radius]} max={24}\n  onValueChange={([v]) => setRadius(v)} />`,
+dialog:`<Dialog>\n  <DialogTrigger>Buka dialog</DialogTrigger>\n  <DialogContent>\n    <DialogTitle>Hapus proyek ini?</DialogTitle>\n  </DialogContent>\n</Dialog>`,
+toast:`toast("Perubahan tersimpan", {\n  description: "Dashboard diperbarui."\n})`};
+const code=document.getElementById('code');
+function show(k,el){code.textContent=C[k]||'';document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(el)el.classList.add('sel')}
+show('button-primary');
+document.querySelectorAll('[data-c]').forEach(el=>el.addEventListener('click',()=>show(el.dataset.c,el)));
+const panels=["Kelola nama, email, dan foto profil tim kamu di satu tempat.","Ganti kata sandi dan aktifkan verifikasi dua langkah untuk keamanan ekstra.","Atur kapan ringkasan mingguan dan peringatan penting dikirim ke email."];
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');document.getElementById('panel').textContent=panels[b.dataset.p]});
+const sw=document.getElementById('sw');sw.onclick=()=>sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');
+const rng=document.getElementById('rng');rng.oninput=()=>{document.getElementById('rngv').textContent=rng.value+'px';document.querySelectorAll('#btns button,form .primary,form .outline').forEach(b=>b.style.borderRadius=rng.value+'px')};
+const toast=document.getElementById('toast');let tt;
+function fireToast(msg){toast.innerHTML='<b>✓</b> '+msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3400)}
+document.getElementById('toastBtn').onclick=()=>fireToast('Perubahan tersimpan — dashboard diperbarui.');
+document.getElementById('form').onsubmit=e=>{e.preventDefault();fireToast('Proyek “'+(document.getElementById('nama').value||'Tanpa nama')+'” tersimpan.')};
+const dlg=document.getElementById('dlg');
+document.getElementById('openDlg').onclick=()=>dlg.showModal();
+document.getElementById('cancel').onclick=()=>dlg.close();
+document.getElementById('confirm').onclick=()=>{dlg.close();fireToast('Proyek dihapus (demo — tidak ada data nyata).')};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script></body></html>

@@ -1,0 +1,87 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>openai.fm — Demo Konsep</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px 20px 40px}header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-bottom:2px solid #1a1712;padding-bottom:12px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:0}
+.badge{margin-left:auto;border:1.5px solid #1a1712;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;background:#fff8}
+.badge.partial{background:#d9a441;color:#1a1712}
+.sub{color:#5a5245;max-width:74ch;line-height:1.55}.grid{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:16px}
+.panel{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px}
+.panel h2{font-size:12px;letter-spacing:.15em;font-family:ui-monospace,monospace;margin:0 0 10px;color:#b3402a}
+.opt{display:block;width:100%;text-align:left;background:#f5efe3;border:1.5px solid #1a1712;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit}
+.opt.on{background:#1a1712;color:#f5efe3}.opt b{display:block;font-size:14.5px}.opt span{font-size:12px;opacity:.75;line-height:1.45}
+.stage{background:#171310;color:#f5efe3;border-radius:16px;padding:26px 28px;box-shadow:0 18px 40px #1a171233}
+.onair{display:flex;align-items:center;gap:10px;font:700 11px ui-monospace,monospace;letter-spacing:.2em;color:#e8a13c}
+.onair i{width:10px;height:10px;border-radius:50%;background:#b3402a;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.text{font-family:Georgia,serif;font-size:clamp(21px,3.2vw,32px);line-height:1.45;margin:16px 0 4px}
+.text .w{transition:color .25s,background .25s;border-radius:5px;padding:0 2px}
+.text .w.hot{background:#b3402a;color:#fff}
+canvas{display:block;width:100%;height:150px;margin-top:14px}
+.legend{display:flex;justify-content:space-between;font:11px ui-monospace,monospace;opacity:.55;margin-top:4px}
+.controls{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.play{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:12px 24px;font:700 15px system-ui;cursor:pointer}
+.meta{font:600 13px ui-monospace,monospace}
+.note{font-size:13px;color:#5a5245;line-height:1.65;margin-top:14px;border-left:4px solid #d9a441;padding-left:12px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.badge{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="wrap">
+<header><span class="lab">VIDEO</span><h1>openai.fm</h1><span class="badge partial">Sebagian terverifikasi</span><span class="badge" style="margin-left:0">Demo konsep orisinal</span></header>
+<p class="sub">Studio gaya suara: kalimat yang sama dibawakan berbeda oleh narator, pengisi iklan, dan pembaca berita. Pilih suara dan gaya — kurva intonasi serta penekanan kata berubah mengikuti. Visualisasi ini mock, tanpa audio.</p>
+<div class="grid"><aside class="panel">
+<h2>SUARA (MOCK)</h2><div id="voices"></div>
+<h2 style="margin-top:18px">GAYA PENYAMPAIAN</h2><div id="styles"></div>
+</aside>
+<div><div class="stage"><div class="onair"><i></i><span id="onair">STUDIO · NARATOR</span></div>
+<div class="text" id="text"></div>
+<canvas id="cv" width="760" height="150"></canvas>
+<div class="legend"><span>awal kalimat</span><span>kurva intonasi (ilustrasi)</span><span>akhir</span></div></div>
+<div class="controls"><button class="play" id="play">▶ Putar gaya ini</button>
+<span class="meta" id="meta"></span></div>
+<p class="note"><b>Catatan verifikasi:</b> openai.fm diduga demo web Speech API untuk mencoba suara dan gaya narasi [LIKELY dari repo pendamping]. Saat dicek, halamannya mengembalikan 429 (Vercel Security Checkpoint), jadi isi langsungnya belum terverifikasi. Demo ini konsep orisinal berdasarkan dugaan fungsi tersebut — bukan tiruan antarmukanya.</p>
+</div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const VOICES=[['Suara A','Jernih, netral, serbaguna.',0],['Suara B','Lebih dalam dan berwibawa.',-18],['Suara C','Cerah dan bersemangat.',16]];
+const STYLES={
+'Narator':{desc:'Tenang, jeda terukur, akhir kalimat turun lembut.',curve:[.45,.55,.5,.62,.55,.48,.52,.44,.38,.3],dur:4200,meta:'tempo santai · dinamika sedang'},
+'Iklan':{desc:'Energik, penekanan besar di kata kunci, akhir naik.',curve:[.5,.75,.55,.9,.6,.85,.7,.95,.8,1],dur:3000,meta:'tempo cepat · dinamika besar'},
+'Berita':{desc:'Datar, tegas, ritme rata tanpa ayunan berlebih.',curve:[.55,.58,.54,.57,.55,.56,.54,.55,.5,.42],dur:3400,meta:'tempo tegas · dinamika rata'}};
+const WORDS='Selamat datang kembali — hari ini kita mulai sesuatu yang benar-benar baru.'.split(' ');
+let voice=0,style='Narator',playing=false,raf=null;
+VOICES.forEach((v,i)=>{const b=document.createElement('button');b.className='opt'+(i?'':' on');
+ b.innerHTML=`<b>${v[0]}</b><span>${v[1]}</span>`;
+ b.onclick=()=>{voice=i;document.querySelectorAll('#voices .opt').forEach((e,j)=>e.classList.toggle('on',j===i));draw(0)};
+ $('voices').appendChild(b)});
+Object.keys(STYLES).forEach(s=>{const b=document.createElement('button');b.className='opt'+(s===style?' on':'');
+ b.innerHTML=`<b>${s}</b><span>${STYLES[s].desc}</span>`;
+ b.onclick=()=>{style=s;document.querySelectorAll('#styles .opt').forEach(e=>e.classList.toggle('on',e===b));sync()};
+ $('styles').appendChild(b)});
+$('text').innerHTML=WORDS.map(w=>`<span class="w">${w}</span>`).join(' ');
+const cv=$('cv'),ctx=cv.getContext('2d');
+function draw(prog){const W=760,H=150;ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='#f5efe322';ctx.lineWidth=1;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,H*i/4);ctx.lineTo(W,H*i/4);ctx.stroke()}
+ const pts=STYLES[style].curve.map((v,i)=>[40+i*(W-80)/9,H-18-(v+VOICES[voice][2]/220)*(H-44)]);
+ ctx.beginPath();pts.forEach((p,i)=>{if(!i)ctx.moveTo(...p);
+  else{const q=pts[i-1];ctx.bezierCurveTo((q[0]+p[0])/2,q[1],(q[0]+p[0])/2,p[1],p[0],p[1])}});
+ ctx.strokeStyle='#e0684a';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.stroke();
+ ctx.lineTo(W-40,H-8);ctx.lineTo(40,H-8);ctx.closePath();
+ ctx.fillStyle='#b3402a2e';ctx.fill();
+ pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],prog*9>=i?6:4,0,7);
+  ctx.fillStyle=prog*9>=i?'#e8a13c':'#f5efe3';ctx.fill()});
+ if(prog>0){const x=40+prog*(W-80);ctx.strokeStyle='#f5efe3aa';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x,8);ctx.lineTo(x,H-8);ctx.stroke()}
+ const wi=Math.min(WORDS.length-1,Math.floor(prog*WORDS.length));
+ document.querySelectorAll('#text .w').forEach((e,i)=>e.classList.toggle('hot',playing&&i===wi))}
+function sync(){$('onair').textContent='STUDIO · '+style.toUpperCase()+' · '+VOICES[voice][0].toUpperCase();
+ $('meta').textContent=STYLES[style].meta;draw(0)}
+$('play').onclick=()=>{if(playing)return;playing=true;$('play').textContent='❚❚ Memutar…';
+ const t0=performance.now(),dur=STYLES[style].dur;
+ const loop=now=>{const p=Math.min(1,(now-t0)/dur);draw(p);
+  if(p<1)raf=requestAnimationFrame(loop);
+  else{playing=false;$('play').textContent='▶ Putar gaya ini';draw(1)}};
+ raf=requestAnimationFrame(loop)};
+sync();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>$('play').click(),500);
+</script></body></html>

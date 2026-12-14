@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Mission Lead — Demo Histori</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 56px}
+header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#166534;font-weight:700}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px}
+.lede{max-width:760px;font-size:17px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #1a1712;border-radius:999px;padding:4px 12px;background:#fffdf6}
+.chip.badge{background:#166534;color:#f5efe3;border-color:#166534;font-weight:700}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712}
+.card h2{font-family:Georgia,serif;margin:0 0 12px;font-size:22px}
+button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#f5efe3;color:#1a1712;border-radius:10px;padding:8px 16px;font-weight:600;transition:transform .15s,background .15s}
+button:hover{background:#e7dcc3}button:active{transform:scale(.97)}
+button.primary{background:#166534;color:#f5efe3;border-color:#166534}
+button.on{background:#1a1712;color:#f5efe3}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
+.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
+.note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.step{display:flex;gap:12px;border:1.5px solid #d8cdb2;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;align-items:flex-start}
+.step input{width:20px;height:20px;accent-color:#166534;margin-top:2px;flex:none}
+.step.done{border-color:#166534;background:#eef6ee}.step.done b{text-decoration:line-through}
+.step small{display:block;color:#4a4234}
+.pbar{height:14px;background:#e7dcc3;border-radius:99px;overflow:hidden;border:1.5px solid #1a1712}
+.pbar i{display:block;height:100%;width:0;background:#166534;transition:width .4s}
+.status{font-family:ui-monospace,monospace;font-weight:900;font-size:26px;letter-spacing:.06em}
+.def{border:2px dashed #166534;border-radius:12px;padding:14px;background:#eef6ee}
+</style></head>
+<body><div class="wrap">
+<header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Mission Lead</h1>
+<p class="lede">Pekerjaan besar dijalankan sebagai misi: definisi selesai, rencana dengan cek per langkah, eksekusi dalam cakupan yang disetujui, verifikasi, lalu laporan status DONE / UNTESTED / NEEDS INPUT.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/mission_lead · 2 file / 3.621 byte</span></div></header>
+
+<div class="grid"><section class="card"><h2>Rencana dengan cek per langkah</h2><div id="steps"></div>
+<p class="note">Centang langkah hanya bila ceknya benar-benar lolos — itulah inti skill ini.</p></section>
+<aside><section class="card"><h2>Definisi selesai</h2><div class="def">
+<b>Misi contoh:</b> spot WahaDesk 15 detik ter-render dan terverifikasi.<br>
+<span class="note">Bukti pembuktinya: 900 frame / 15,000 dtk, decode bersih, loudness terukur, hash file tercatat.</span></div></section>
+<section class="card" style="margin-top:20px"><h2>Status misi</h2>
+<div class="pbar"><i id="fill"></i></div><p class="mono" id="pct">0% langkah tercek</p>
+<div class="status" id="status">UNTESTED</div><p class="note" id="hint">Status berubah mengikuti cek: belum ada bukti = UNTESTED, semua lolos = DONE.</p>
+<button id="need">Tandai butuh input operator</button></section></aside></div>
+
+<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Definisikan done + bukti pembuktinya</li><li>Pecah langkah berurutan + cek masing-masing</li><li>Eksekusi dalam cakupan disetujui</li><li>Verifikasi terhadap kriteria done</li><li>Lapor DONE / UNTESTED / NEEDS INPUT</li></ol></section>
+</div><script>
+const steps=[
+['Kunci definisi selesai + bukti pembuktinya','Cek: kriteria tertulis sebelum kerja mulai'],
+['Storyboard + beat sheet disetujui','Cek: persetujuan operator tercatat'],
+['VO dibuat dan diukur durasinya','Cek: timeline dikunci ke batas kalimat VO'],
+['Render penuh 1920×1080@60fps','Cek: jumlah frame = durasi × fps'],
+['Verifikasi ekspor','Cek: decode bersih, loudness, hash SHA256'],
+['Lapor status + batas jujur','Cek: DONE/UNTESTED/NEEDS INPUT disebut apa adanya']];
+const box=document.getElementById('steps');let needs=false;
+steps.forEach(([t,c])=>{const el=document.createElement('label');el.className='step';
+el.innerHTML='<input type="checkbox"><span><b>'+t+'</b><small>'+c+'</small></span>';
+el.querySelector('input').onchange=e=>{el.classList.toggle('done',e.target.checked);update();};box.appendChild(el);});
+function update(){const all=box.querySelectorAll('input'),done=[...all].filter(i=>i.checked).length;
+document.getElementById('fill').style.width=(done/all.length*100)+'%';
+document.getElementById('pct').textContent=done+'/'+all.length+' langkah tercek';
+const st=document.getElementById('status'),hint=document.getElementById('hint');
+if(needs){st.textContent='NEEDS INPUT';st.style.color='#b45309';hint.textContent='Terhalang keputusan operator — sebut izin/input yang membukanya dalam satu baris.';}
+else if(done==all.length){st.textContent='DONE';st.style.color='#166534';hint.textContent='Semua cek lolos terhadap definisi selesai. Artefak final siap dibuka.';}
+else{st.textContent='UNTESTED';st.style.color='#6b6252';hint.textContent='Belum semua bukti terkumpul — jangan klaim selesai.';}}
+document.getElementById('need').onclick=e=>{needs=!needs;e.target.classList.toggle('on',needs);update();};
+update();
+</script></body></html>

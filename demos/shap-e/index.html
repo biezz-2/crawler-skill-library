@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text-to-3D: Prompt Jadi Awan Titik — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.stage{position:relative;background:#100a1e;border-radius:14px;overflow:hidden}
+canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.hint{position:absolute;left:14px;bottom:12px;color:#a78bfa;font:600 11px ui-monospace,monospace}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{background:#efe6d2;color:var(--ink);border:1.5px solid var(--line)}.btns button.on{background:var(--acc);color:#fff}
+.prompt{font:13px/1.6 ui-monospace,monospace;background:#171226;color:#e9e2ff;border-radius:10px;padding:12px}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Text-to-3D: Prompt Jadi Awan Titik</h1><p class="sub">Shap-E menghasilkan fungsi implisit 3D dari teks/gambar (proyek riset, terakhir aktif 2024). Di sini bentuknya prosedural: pilih prompt, seret untuk orbit.</p></header>
+<main><div class="panel"><div class="grid"><div class="stage"><canvas id="cv" width="760" height="520"></canvas>
+<span class="hint">seret untuk orbit · lepas untuk putar otomatis</span></div>
+<div><label>Prompt preset</label><div class="btns" id="presets"></div>
+<p class="prompt" id="prompt"></p>
+<label>Jumlah titik sampel — <span id="vn">2600</span></label><input type="range" id="n" min="600" max="6000" step="200" value="2600">
+<label>Ukuran titik</label><input type="range" id="sz" min="1" max="5" value="2">
+<button id="spin">⏸ Hentikan putaran</button>
+<p class="note">Model aslinya menyampling fungsi implisit lalu mengekstrak mesh. Awan titik ini meniru tahap sampling-nya: makin banyak titik, makin terbaca bentuknya.</p></div></div></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+function box(r,cx,cy,cz,w,h,d,col){return[cx+(r()-.5)*w,cy+(r()-.5)*h,cz+(r()-.5)*d,col]}
+const SHAPES={
+kursi:{name:'Kursi',prompt:'"a wooden chair" — kursi kayu sederhana',gen(r,n){let p=[];
+for(let i=0;i<n;i++){let u=r();
+if(u<.34)p.push(box(r,0,0,0,1.5,.12,1.5,'#a78bfa'));
+else if(u<.58)p.push(box(r,0,.75,-.68,1.5,1.5,.12,'#8b5cf6'));
+else{let sx=r()<.5?-.62:.62,sz=r()<.5?-.62:.62;p.push(box(r,sx,-.65,sz,.13,1.3,.13,'#f59e0b'))}}return p}},
+roket:{name:'Roket',prompt:'"a small rocket ship" — roket kecil',gen(r,n){let p=[];
+for(let i=0;i<n;i++){let u=r(),a=r()*6.283;
+if(u<.55){let y=-.7+r()*1.7,rad=.42*(y>.55?1-(y-.55)*1.5:1);p.push([Math.cos(a)*rad,y,Math.sin(a)*rad,'#e9e2ff'])}
+else if(u<.8){let f=Math.floor(r()*3)*2.094;p.push([Math.cos(f)*(.42+r()*.34),-.85+r()*.55,Math.sin(f)*.08,'#f43f5e'])}
+else{let y=.15+r()*.4;p.push([Math.cos(a)*.43,y,Math.sin(a)*.43,'#38bdf8'])}}return p}},
+pohon:{name:'Pohon',prompt:'"a pine tree" — pohon pinus',gen(r,n){let p=[];
+for(let i=0;i<n;i++){let u=r();
+if(u<.18)p.push(box(r,0,-.85,0,.24,.9,.24,'#b45309'));
+else{let y=-.45+r()*1.75,rad=.95*(1-(y+.45)/2.1),a=r()*6.283,rr=Math.sqrt(r())*rad;
+p.push([Math.cos(a)*rr,y,Math.sin(a)*rr,r()<.3?'#34d399':'#059669'])}}return p}}};
+let cur='kursi',pts=[],yaw=.6,pitch=.35,auto=!RM,drag=false,lx=0,ly=0;
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+Object.keys(SHAPES).forEach(k=>{let b=document.createElement('button');b.textContent=SHAPES[k].name;if(k===cur)b.className='on';
+b.onclick=()=>{cur=k;[...presets.children].forEach(c=>c.classList.toggle('on',c===b));build()};presets.appendChild(b)});
+function build(){vn.textContent=n.value;document.getElementById('prompt').textContent='prompt: '+SHAPES[cur].prompt;
+pts=SHAPES[cur].gen(rng(cur.length*999+7),+n.value)}
+n.oninput=build;
+cv.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-lx)*.01;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-ly)*.01));lx=e.clientX;ly=e.clientY};
+cv.onpointerup=()=>drag=false;
+spin.onclick=()=>{auto=!auto;spin.textContent=auto?'⏸ Hentikan putaran':'▶ Putar otomatis'};
+if(RM)spin.textContent='▶ Putar otomatis';
+(function loop(){if(auto&&!drag)yaw+=.008;
+x.fillStyle='#100a1e';x.fillRect(0,0,760,520);
+x.strokeStyle='#2a1c4d';for(let i=-4;i<=4;i++){x.beginPath();x.moveTo(380+i*60,452);x.lineTo(380+i*110,520);x.stroke()}
+let cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+let proj=pts.map(p=>{let X=p[0]*cy-p[2]*sy,Z=p[0]*sy+p[2]*cy;
+let Y=p[1]*cp-Z*sp,Z2=p[1]*sp+Z*cp;let s=300/(3.4+Z2);
+return[380+X*s*1.55,268-Y*s*1.55,Z2,p[3]]}).sort((a,b)=>b[2]-a[2]);
+proj.forEach(p=>{x.globalAlpha=Math.max(.25,1-(p[2]+1.4)/3);x.fillStyle=p[3];
+x.beginPath();x.arc(p[0],p[1],+sz.value,0,7);x.fill()});x.globalAlpha=1;
+requestAnimationFrame(loop)})();build();</script></body></html>

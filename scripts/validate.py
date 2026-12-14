@@ -42,7 +42,7 @@ FIELD_WAJIB = (
     "slug", "title", "category", "source_url", "resolved_url",
     "http_status", "description_id", "tags", "license", "verification",
     "flow", "inputs", "outputs", "example_use", "pitfalls",
-    "skill_path", "example_path",
+    "skill_path", "example_path", "demo", "demo_screenshot",
 )
 FIELD_TEKS = (
     "slug", "title", "category", "source_url", "description_id",
@@ -191,6 +191,17 @@ def validasi_katalog(katalog, root: Path):
                 elif not (root / nilai).exists():
                     errors.append(
                         f"{label}: berkas {field} tidak ada: {root / nilai}")
+
+        # Demo hidup + screenshot wajib untuk semua entri.
+        for field in ("demo", "demo_screenshot"):
+            nilai = entri.get(field)
+            if nilai in (None, ""):
+                errors.append(f"{label}: field '{field}' kosong")
+            elif not isinstance(nilai, str):
+                errors.append(f"{label}: field '{field}' harus teks path")
+            elif not (root / nilai).exists():
+                errors.append(
+                    f"{label}: berkas {field} tidak ada: {root / nilai}")
 
         # Peringatan kualitas isi.
         if isinstance(entri.get("title"), str) and not entri["title"].strip():

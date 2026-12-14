@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spritesheet Pet 8×9: Pilih Animasinya — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
+.badge.part{border-color:#b45309;color:#b45309}
+.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
+main{max-width:1180px;margin:auto;padding:16px 28px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
+button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+input[type=range]{accent-color:var(--acc);width:100%}
+label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
+code,pre{font-family:ui-monospace,Menlo,monospace}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;border-radius:12px}
+.preview{background:#171226;border-radius:14px;padding:18px;display:flex;justify-content:center}
+.preview canvas{width:220px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{background:#efe6d2;color:var(--ink);border:1.5px solid var(--line)}.btns button.on{background:var(--acc);color:#fff}
+.code{background:#171226;color:#e9e2ff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.6;overflow:auto}</style></head><body>
+<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><h1>Spritesheet Pet 8×9: Pilih Animasinya</h1><p class="sub">Skill $hatch-pet mengemas pet animasi sebagai atlas 8 kolom × 9 baris. Karakternya digambar prosedural di sini; pilih state dan lihat frame aktif berjalan di sheet.</p></header>
+<main><div class="panel"><div class="grid"><div><canvas id="sheet" width="768" height="864"></canvas>
+<p class="note">Atlas 8×9 · sel 96×96 · sel tak terpakai transparan (pola papan catur). Bingkai ungu = frame yang sedang diputar.</p></div>
+<div><div class="preview"><canvas id="big" width="288" height="288"></canvas></div>
+<label>State animasi</label><div class="btns" id="states"></div>
+<label>Kecepatan — <span id="vf">8</span> fps</label><input type="range" id="fps" min="2" max="16" value="8">
+<p class="note" id="info"></p>
+<pre class="code">pet.json
+{ "name": "Kucing Ungu",
+  "spritesheet": "sheet.png",
+  "grid": [8, 9], "cell": [96, 96] }</pre></div></div></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROWS=[['Diam (idle)',6],['Jalan kanan',8],['Jalan kiri',8],['Lompat',7],['Lari',8],['Tidur',4],['Melambai',5],['Kaget',3],['Senang',6]];
+let cur=1,frame=0,last=0;
+function pet(x,cx,cy,s,row,f){const t=f/8;x.save();x.translate(cx,cy);x.scale(s,s);
+let bob=0,leg=0,arm=0,eye=1,flip=1;
+if(row===0)bob=Math.sin(t*6.28)*2;
+if(row===1||row===2){bob=-Math.abs(Math.sin(t*6.28))*4;leg=Math.sin(t*6.28)*14;if(row===2)flip=-1}
+if(row===3)bob=-Math.sin(Math.min(1,f/6)*Math.PI)*30;
+if(row===4){bob=-Math.abs(Math.sin(t*12.56))*6;leg=Math.sin(t*12.56)*20}
+if(row===5){bob=8;eye=.08}
+if(row===6)arm=Math.sin(t*12.56)*.7;
+if(row===7){bob=-6;eye=1.5}
+if(row===8)bob=-Math.abs(Math.sin(t*6.28))*10;
+x.translate(0,bob);x.scale(flip,1);
+x.strokeStyle='#4c1d95';x.lineWidth=7;x.lineCap='round';
+x.beginPath();x.moveTo(26,22);x.quadraticCurveTo(48,8,42,-16+Math.sin(t*6.28)*5);x.stroke();
+x.fillStyle='#6d28d9';x.beginPath();x.ellipse(0,14,30,26,0,0,7);x.fill();
+x.fillStyle='#ede9fe';x.beginPath();x.ellipse(2,20,17,15,0,0,7);x.fill();
+x.strokeStyle='#4c1d95';x.lineWidth=8;
+x.beginPath();x.moveTo(-12,36);x.lineTo(-12+leg,50);x.moveTo(14,36);x.lineTo(14-leg,50);x.stroke();
+x.beginPath();x.moveTo(-26,8);x.lineTo(-40,20);x.stroke();
+x.save();x.translate(26,4);x.rotate(row===6?-2.2+arm:.5);x.beginPath();x.moveTo(0,0);x.lineTo(16,8);x.stroke();x.restore();
+x.fillStyle='#7c3aed';x.beginPath();x.arc(0,-22,26,0,7);x.fill();
+x.beginPath();x.moveTo(-22,-38);x.lineTo(-26,-60);x.lineTo(-6,-46);x.moveTo(22,-38);x.lineTo(26,-60);x.lineTo(6,-46);x.fill();
+x.fillStyle='#fbcfe8';x.beginPath();x.moveTo(-20,-42);x.lineTo(-22,-53);x.lineTo(-11,-45);x.moveTo(20,-42);x.lineTo(22,-53);x.lineTo(11,-45);x.fill();
+x.fillStyle='#1a1712';x.beginPath();x.ellipse(-9,-24,3.4,4.4*eye,0,0,7);x.ellipse(10,-24,3.4,4.4*eye,0,0,7);x.fill();
+x.strokeStyle='#1a1712';x.lineWidth=2.4;x.beginPath();
+if(row===5)x.arc(0,-12,4,0,7);else x.arc(0,-16,7,.2,Math.PI-.2);x.stroke();
+if(row===5){x.fillStyle='#a78bfa';x.font='700 20px Georgia';x.fillText('z',34,-44-f*3)}
+x.restore()}
+const sh=sheet.getContext('2d'),bg=big.getContext('2d');
+function drawSheet(){for(let r=0;r<9;r++)for(let c=0;c<8;c++){let px=c*96,py=r*96;
+sh.fillStyle=(r+c)%2?'#e7ddc8':'#f8f3e7';sh.fillRect(px,py,96,96);
+if(c<ROWS[r][1])pet(sh,px+48,py+52,.72,r,c);
+if(r===cur&&c===frame){sh.strokeStyle='#6d28d9';sh.lineWidth=5;sh.strokeRect(px+3,py+3,90,90)}}
+sh.fillStyle='#6b6252';sh.font='600 11px monospace';
+ROWS.forEach((r,i)=>sh.fillText(r[0].split(' ')[0],6,i*96+16))}
+ROWS.forEach((r,i)=>{let b=document.createElement('button');b.textContent=r[0];if(i===cur)b.className='on';
+b.onclick=()=>{cur=i;frame=0;[...states.children].forEach((c,j)=>c.classList.toggle('on',j===i));upd()};states.appendChild(b)});
+function upd(){info.textContent='Baris '+(cur+1)+' · '+ROWS[cur][0]+' · '+ROWS[cur][1]+' frame terpakai dari 8 sel. Sisa sel wajib transparan agar validator atlas lolos.'}
+fps.oninput=()=>vf.textContent=fps.value;
+drawSheet();pet(bg,144,150,2.1,cur,frame);
+(function loop(now){if(now-last>1000/+fps.value){last=now;if(!RM)frame=(frame+1)%ROWS[cur][1];
+drawSheet();bg.clearRect(0,0,288,288);pet(bg,144,150,2.1,cur,frame)}requestAnimationFrame(loop)})(0);
+upd();</script></body></html>

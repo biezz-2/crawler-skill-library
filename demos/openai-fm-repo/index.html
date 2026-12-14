@@ -1,0 +1,72 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repositori Pendamping openai.fm — Demo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:22px 20px 48px}header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start;border-bottom:2px solid #1a1712;padding-bottom:14px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#b3402a}h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0;line-height:1.05}
+.badge{border:1.5px solid #b3402a;color:#b3402a;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff8}
+.sub{max-width:720px;color:#4a4236;line-height:1.55}.grid{display:grid;grid-template-columns:320px 1fr;gap:16px;margin-top:18px}
+.card{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px;box-shadow:4px 4px 0 #1a1712}
+h2{font-family:Georgia,serif;margin:0 0 10px;font-size:20px}.mono{font-family:ui-monospace,Menlo,monospace}
+.file{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:7px 9px;cursor:pointer;font:13px ui-monospace,monospace;color:#1a1712;border-radius:6px}
+.file:hover{background:#f0e6d2}.file.on{border-left-color:#b3402a;background:#f7e8dd;font-weight:700}
+.ind{padding-left:22px}.role{line-height:1.6;color:#3d362b}.tag{display:inline-block;background:#b3402a;color:#fff;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
+pre{background:#1a1712;color:#f5efe3;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.6;margin:12px 0 0}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.node{border:1.5px solid #1a1712;background:#fffdf6;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;text-align:center;transition:.3s}
+.node.hot{background:#b3402a;color:#fff;transform:translateY(-3px)}.arr{color:#b3402a;font-weight:900}
+button.act{background:#b3402a;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer;margin-top:14px}
+.wave{display:flex;gap:3px;align-items:center;height:44px;margin-top:12px}.wave i{width:5px;background:#b3402a;border-radius:3px;height:8px;transition:height .18s}
+.note{font-size:13px;color:#5a5142;line-height:1.6;margin-top:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:430px){.wrap{padding:16px 12px 36px}.card{box-shadow:2px 2px 0 #1a1712}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="wrap">
+<header><div><div class="lab">VIDEO · REPO PENDAMPING</div><h1>Peta file openai.fm</h1>
+<p class="sub">Demo Speech API itu kode sumber terbuka (MIT). Cara mempelajarinya: telusuri pohon file, pahami peran tiap bagian, lalu ikuti alur suara dari teks sampai audio. Klik file di kiri.</p></div>
+<span class="badge">Demo konsep orisinal</span></header>
+
+<div class="grid">
+<section class="card"><h2>Pohon file <span class="mono" style="font-size:12px;color:#b3402a">(mock)</span></h2>
+<div id="tree"></div>
+<p class="note">Nama file di sini ilustrasi generik struktur aplikasi web demo, bukan salinan isi repo. Baca README repo asli saat clone untuk struktur versi terkini.</p></section>
+
+<section>
+<div class="card"><span class="tag" id="tag">MULAI DI SINI</span><h2 id="fname" class="mono" style="margin-top:8px">README</h2>
+<p class="role" id="role"></p><pre id="code"></pre></div>
+
+<div class="card" style="margin-top:16px"><h2>Alur suara: teks → audio</h2>
+<div class="flow" id="flow"></div>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<button class="act" id="run">▶ Jalankan alur (simulasi)</button>
+<p class="note" id="status">Kunci API tinggal di server, tidak pernah di browser. Itu aturan pertama sebelum mengadaptasi demo ini jadi alat internal.</p></div>
+</section></div>
+
+<p class="note"><b>Adaptasi yang masuk akal:</b> halaman audition suara narator internal tim — pilih suara, tulis instruksi gaya, dengarkan, catat yang cocok sebelum produksi video. Tambahkan auth + rate-limit sendiri; demo bukan produk produksi, dan lisensi MIT kode tidak menghapus biaya/ketentuan API.</p>
+</div><script>
+const F=[
+["README","MULAI DI SINI",0,"Pintu masuk repo: cara menjalankan dev server, variabel lingkungan yang dibutuhkan, dan batasan demo. Selalu baca versi saat ini sebelum clone — model dan suara bisa berubah.","# demo TTS\n$ pasang dependensi\n$ isi kunci API di .env server\n$ jalankan dev server"],
+["app/ (halaman utama)","UI",0,"Halaman tempat pengguna memilih suara, menulis teks, dan mengatur instruksi gaya. Di sinilah pola UI pemilihan suara/gaya dipelajari untuk diadaptasi.","<VoicePicker />\n<TextArea teks />\n<StylePrompt gaya />\n<Button>Generate</Button>"],
+["components/voice-picker","UI",1,"Daftar suara sebagai pilihan visual. Pelajaran: audition cepat butuh perbandingan berdampingan, bukan dropdown panjang.","suara.map(s => <KartuSuara\n  nama={s} onPilih={setSuara} />)"],
+["components/style-presets","UI",1,"Preset instruksi gaya (ceria, tenang, narator berita…). Instruksi gaya adalah teks bebas yang mengarahkan cara bicara model.","preset = [\n 'ceria, tempo cepat',\n 'tenang, jeda panjang',\n 'narator dokumenter']"],
+["api/speech (rute server)","SERVER · KUNCI DI SINI",0,"Satu-satunya tempat kunci API dipakai. Browser mengirim teks+suara+gaya ke rute ini; server yang memanggil Speech API dan mengembalikan audio.","POST /api/speech\n{ teks, suara, gaya }\n→ server + kunci API\n→ audio stream"],
+["lib/audio-player","KLIEN",0,"Memutar hasil, menampilkan gelombang/progres, dan menangani error API dengan pesan yang bisa dipahami pengguna.","player.play(blobAudio)\nplayer.onError(tampilPesan)"],
+[".env.example","KONFIGURASI",0,"Contoh nama variabel tanpa nilai rahasia. Kunci asli hanya di environment server — jangan pernah dipindah ke frontend.","OPENAI_API_KEY=  # isi di server\n# jangan commit nilai asli"]];
+const tree=document.getElementById('tree');
+F.forEach((f,i)=>{const b=document.createElement('button');b.className='file'+(f[2]?' ind':'');b.textContent=(f[2]?'└ ':'▸ ')+f[0];b.onclick=()=>pick(i);tree.appendChild(b)});
+function pick(i){document.querySelectorAll('.file').forEach((e,j)=>e.classList.toggle('on',j===i));
+document.getElementById('tag').textContent=F[i][1];document.getElementById('fname').textContent=F[i][0];
+document.getElementById('role').textContent=F[i][3];document.getElementById('code').textContent=F[i][4]}
+pick(0);
+const steps=["Teks + suara + gaya","Rute server","Speech API","Audio kembali","Putar & nilai"];
+const flow=document.getElementById('flow');
+steps.forEach((s,i)=>{if(i)flow.innerHTML+='<span class="arr">→</span>';const d=document.createElement('div');d.className='node';d.textContent=s;flow.appendChild(d)});
+const wave=document.getElementById('wave');for(let i=0;i<42;i++)wave.appendChild(document.createElement('i'));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('run').onclick=()=>{const nodes=[...flow.querySelectorAll('.node')];const bars=[...wave.children];
+nodes.forEach(n=>n.classList.remove('hot'));let i=0;
+const tick=()=>{if(i>0)nodes[i-1].classList.remove('hot');
+if(i>=nodes.length){document.getElementById('status').textContent='Selesai (simulasi): audio siap dinilai. Di repo asli, langkah ini memanggil API sungguhan dan bisa kena biaya per generate.';bars.forEach(b=>b.style.height='8px');return}
+nodes[i].classList.add('hot');
+if(i===3)bars.forEach(b=>b.style.height=(reduced?20:6+Math.random()*36)+'px');
+i++;setTimeout(tick,reduced?60:650)};tick()};
+</script></body></html>

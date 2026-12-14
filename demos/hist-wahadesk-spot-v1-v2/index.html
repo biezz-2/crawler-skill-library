@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot Promo WahaDesk v1 dan v2 — Demo Histori</title><style>:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6}
+*{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:26px 22px 60px}
+header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:20px}
+.lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:var(--aksen);font-weight:700}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4.4vw,40px);margin:6px 0 8px;line-height:1.12}
+.badge{display:inline-block;background:var(--aksen);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;vertical-align:middle}
+.badge.parsial{background:#b45309}.badge.proof{background:#0e7490}
+.meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--redup);margin-top:8px;word-break:break-all}
+h2{font-family:Georgia,serif;font-size:22px;margin:30px 0 10px}
+p{max-width:72ch}.redup{color:var(--redup)}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(26,23,18,.06)}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:7px 16px;font-weight:600;transition:all .2s}
+button:hover{transform:translateY(-1px)}button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
+.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+figure{margin:0}figcaption{font-size:12.5px;color:var(--redup);margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+img.nyata{width:100%;height:auto;border-radius:12px;border:1px solid var(--garis);display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:18px 14px 44px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+footer{margin-top:36px;border-top:1px solid var(--garis);padding-top:12px;font-size:13px;color:var(--redup)}
+.panggung{position:relative;aspect-ratio:16/9;background:#141210;border-radius:16px;overflow:hidden;color:#f5efe3}
+.gelembung{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(1);background:#25d366;color:#0b2e1a;font-weight:700;padding:16px 26px;border-radius:26px 26px 26px 6px;font-size:clamp(15px,2.4vw,24px);transition:all .9s cubic-bezier(.2,.9,.25,1.2);z-index:3}
+.panggung.morph .gelembung{transform:translate(-50%,-50%) scale(6);opacity:0}
+.jendela{position:absolute;inset:7% 9%;background:#fffdf6;color:#1a1712;border-radius:14px;display:flex;overflow:hidden;opacity:0;transform:scale(.86);transition:all .8s cubic-bezier(.2,.9,.3,1.15);z-index:2}
+.panggung.morph .jendela{opacity:1;transform:scale(1)}
+.panggung.zoom .jendela{transform:scale(1.14) translateX(-3%)}
+.sidebar{width:34%;border-right:1px solid #e3dac4;padding:12px;background:#f8f3e6}
+.kontak{padding:9px 10px;border-radius:10px;font-size:13px}.kontak span{display:block;color:#6b6252;font-size:12px}.kontak.aktif{background:#dcf2e3}
+.chat{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;background:#efe7d3}
+.pesan{max-width:78%;padding:9px 13px;border-radius:12px;font-size:14px}.masuk{background:#fff;align-self:flex-start}.keluar{background:#c9f2d4;align-self:flex-end;opacity:0;transform:translateY(10px);transition:all .5s}
+.panggung.kirim .keluar{opacity:1;transform:none}
+.ketik{margin-top:auto;background:#fff;border-radius:99px;padding:8px 16px;color:#6b6252;font-size:13px}
+.endcard{position:absolute;inset:0;background:#166534;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;clip-path:polygon(120% 0,120% 0,120% 100%,120% 100%);transition:clip-path .8s ease;z-index:4}
+.panggung.end .endcard{clip-path:polygon(-20% 0,120% 0,100% 100%,-40% 100%)}
+.endcard .logo{font-family:Georgia,serif;font-size:clamp(34px,6vw,64px);font-weight:700}
+.bento{position:absolute;left:9%;right:9%;bottom:6%;display:flex;gap:10px;z-index:3;opacity:0;transform:translateY(16px);transition:all .6s}
+.panggung.bento-on .bento{opacity:1;transform:none}
+.bento .sel{flex:1;background:rgba(255,253,246,.94);color:#1a1712;border-radius:12px;padding:12px;text-align:center;font-weight:800}
+.beatbar{display:flex;gap:6px;margin-top:12px}.beatbar i{flex:1;height:6px;border-radius:99px;background:#d8cdb4;transition:background .3s}.beatbar i.on{background:#166534}
+@media(max-width:600px){.sidebar{display:none}.jendela{inset:5%}}
+</style></head><body><div class="wrap">
+<header><div class="lbl">HISTORI · ARTEFAK MARINGAI</div>
+<h1>Spot Promo WahaDesk v1 dan v2 <span class="badge ">selesai</span></h1>
+<div class="meta">path asli: ~/workspace/your_files/motion-design-test</div></header>
+
+<p>Dua versi spot 10 detik 1920×1080 60fps, dirender langsung dengan Python/Pillow/FFmpeg dan suara sintetis. V1 (836.453 byte) membuktikan alurnya; v2 (5.287.007 byte) menggabungkan tiga skill motion: kamera follow-zoom ke klik, kurva spring, kartu fitur bento hidup, dan musik bed 120 BPM dengan klik tepat di beat 4,00 detik. Nama di UI contoh generik.</p>
+<div class="baris" style="margin:14px 0"><button id="bv1" class="aktif">Versi 1</button><button id="bv2">Versi 2</button><button id="replay">▶ Putar ulang beat</button><span class="redup" id="info">v1: gelembung morph jadi jendela app, balasan terkirim, wipe diagonal ke end card.</span></div>
+<div class="panggung" id="stage">
+ <div class="gelembung" id="bubble">Halo! 👋</div>
+ <div class="jendela" id="win"><div class="sidebar"><div class="kontak aktif"><b>Andi Contoh</b><span>Siap, meluncur</span></div><div class="kontak"><b>Grup Demo</b><span>Rapat jam 9</span></div><div class="kontak"><b>Sari Contoh</b><span>File sudah kukirim</span></div></div>
+ <div class="chat"><div class="pesan masuk">Halo! Aplikasi chat desktop-nya sudah jadi?</div><div class="pesan keluar" id="reply">Sudah. Ringan, native, tanpa Electron. ✓✓</div><div class="ketik">Ketik pesan…</div></div></div>
+ <div class="endcard" id="end"><div class="logo">WahaDesk</div><div>Ringan. Native. Gratis.</div></div>
+ <div class="bento" id="bento"><div class="sel">25 MB</div><div class="sel">WAHA lokal / remote</div><div class="sel">60 fps</div></div>
+</div>
+<div class="beatbar" id="beats"></div>
+<h2>Beat sheet</h2><div class="grid2">
+<div class="kartu"><b>0–3 dtk · Morph</b><p>Gelembung chat membesar menjadi jendela aplikasi; sidebar dan percakapan muncul bertahap.</p></div>
+<div class="kartu"><b>3–6 dtk · Balasan</b><p>Pesan keluar terkirim dengan centang biru; di v2 kamera follow-zoom mengikuti klik.</p></div>
+<div class="kartu"><b>6–8 dtk · Fitur</b><p>V2: kartu bento hidup (pulse ring, toggle WAHA, odometer 25 MB). V1 langsung wipe.</p></div>
+<div class="kartu"><b>8–10 dtk · End card</b><p>Wipe diagonal ke kartu merek. V2: klik mendarat tepat di beat 4,00 pada musik 120 BPM.</p></div></div>
+
+<footer>Demo rekonstruksi interaktif dari artefak nyata di workspace Maringai. Bukan berkas aslinya; buka path di atas untuk artefak penuh.</footer>
+</div><script>
+let versi=1,timers=[];
+const stage=document.getElementById('stage'),info=document.getElementById('info');
+const beats=document.getElementById('beats');for(let i=0;i<10;i++){const d=document.createElement('i');beats.appendChild(d)}
+function play(){timers.forEach(clearTimeout);timers=[];stage.className='panggung';
+ [...beats.children].forEach(b=>b.className='');
+ const langkah=[[400,'morph',1],[2600,'kirim',3]];
+ if(versi===2)langkah.push([3400,'zoom',4],[5200,'bento-on',6]);
+ langkah.push([versi===2?7600:6200,'end',versi===2?8:7]);
+ langkah.forEach(([t,cls])=>timers.push(setTimeout(()=>stage.classList.add(cls),t)));
+ for(let s=0;s<10;s++)timers.push(setTimeout(()=>beats.children[s].className='on',s*900+300));}
+function setV(v){versi=v;document.getElementById('bv1').className=v===1?'aktif':'';document.getElementById('bv2').className=v===2?'aktif':'';
+ info.textContent=v===1?'v1: gelembung morph jadi jendela app, balasan terkirim, wipe diagonal ke end card.':'v2: follow-zoom ke klik, spring, bento hidup, musik 120 BPM, klik di beat 4,00 dtk.';play()}
+document.getElementById('bv1').onclick=()=>setV(1);document.getElementById('bv2').onclick=()=>setV(2);
+document.getElementById('replay').onclick=play;play();
+</script></body></html>

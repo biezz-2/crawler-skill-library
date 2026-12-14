@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uizze — Demo Konsep</title>
+<style>
+:root{--paper:#f5efe3;--ink:#1a1712;--accent:#1d4ed8;--muted:#6b6252;--line:#ddd2ba;
+--r:14px;--sh:14px;--sp:18px;--ct:72%}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1180px;margin:auto;padding:26px 28px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
+.sub{color:var(--muted);max-width:560px;margin:0}
+.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
+main{max-width:1180px;margin:auto;padding:18px 28px 44px;display:grid;grid-template-columns:320px 1fr;gap:22px}
+.panel{background:#fffdf6;border:1.5px solid var(--ink);border-radius:16px;padding:20px;box-shadow:6px 6px 0 #1a171214}
+.panel h2{font-family:Georgia,serif;margin:0 0 4px;font-size:21px}
+.panel p{color:var(--muted);font-size:13px;margin:0 0 16px}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.preset button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:7px 13px;cursor:pointer;font:inherit;font-size:13px;transition:.2s}
+.preset button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ctl{margin-bottom:16px}.ctl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.ctl label output{font-family:ui-monospace,monospace;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.score{display:flex;align-items:center;gap:14px;border-top:1px dashed var(--line);padding-top:16px}
+.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;flex:none;
+background:conic-gradient(var(--accent) calc(var(--p)*1%),#e7ddc8 0);position:relative;transition:.3s}
+.ring::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fffdf6}
+.ring b{position:relative;z-index:1}
+.checks{list-style:none;margin:14px 0 0;padding:0;font-size:13px;display:grid;gap:7px}
+.checks li{color:var(--muted);transition:.25s}.checks li.ok{color:var(--ink)}
+.checks li::before{content:"○ ";color:var(--accent)}.checks li.ok::before{content:"● "}
+.stage{background:linear-gradient(160deg,#efe6d2,#e9dfc9);border:1.5px solid var(--ink);border-radius:16px;padding:26px;overflow:hidden}
+.stage .cap{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp);transition:gap .25s}
+.card{background:#fff;border-radius:var(--r);padding:calc(var(--sp) + 6px);box-shadow:0 var(--sh) calc(var(--sh)*2.2) #1a17122b;transition:.25s;border:1px solid #0001}
+.card h3{margin:0 0 4px;font-size:15px}
+.card .price{font-family:Georgia,serif;font-size:36px;margin:8px 0 2px}
+.card .per{color:var(--muted);font-size:12px}
+.card ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:9px;font-size:13.5px;color:color-mix(in srgb,var(--ink) var(--ct),#fff)}
+.card li::before{content:"✓ ";color:var(--accent);font-weight:700}
+.card button{width:100%;padding:11px;border-radius:calc(var(--r)*.7);border:1.5px solid var(--ink);background:transparent;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.card.hot{background:var(--ink);color:#f5efe3;transform:translateY(-8px)}
+.card.hot .per{color:#cbbfa3}.card.hot ul{color:color-mix(in srgb,#f5efe3 var(--ct),#1a1712)}
+.card.hot button{background:var(--accent);border-color:var(--accent);color:#fff}
+.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.14em;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px}
+.note{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
+@media(max-width:900px){main{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}.card.hot{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><div class="cat">Web-UI · Referensi Visual Agen</div><h1>Uizze</h1>
+<p class="sub">Alat peningkatan selera visual: agen koding diberi referensi aplikasi nyata, font, dan ikon agar UI terasa dirancang, bukan generik. Geser kontrolnya, lihat kartu harga berubah.</p></div>
+<span class="badge">Demo konsep orisinal</span></header>
+<main>
+<section class="panel"><h2>Panel selera</h2><p>Pilih arah referensi, lalu sesuaikan empat tuas visual. Skor menilai kedekatan ke arah terpilih.</p>
+<div class="preset" id="presets"></div>
+<div class="ctl"><label>Radius sudut <output id="o-r"></output></label><input type="range" id="s-r" min="0" max="32" value="14"></div>
+<div class="ctl"><label>Kedalaman bayangan <output id="o-sh"></output></label><input type="range" id="s-sh" min="0" max="36" value="14"></div>
+<div class="ctl"><label>Jarak antar elemen <output id="o-sp"></output></label><input type="range" id="s-sp" min="6" max="40" value="18"></div>
+<div class="ctl"><label>Kontras teks isi <output id="o-ct"></output></label><input type="range" id="s-ct" min="35" max="100" value="72"></div>
+<div class="score"><div class="ring" id="ring"><b id="score">–</b></div>
+<div><strong id="verdict">—</strong><div style="color:var(--muted);font-size:13px" id="hint"></div></div></div>
+<ul class="checks" id="checks"></ul></section>
+<section class="stage"><div class="cap">Pratinjau langsung — blok harga mock</div>
+<div class="pricing">
+<article class="card"><h3>Dasar</h3><div class="price">Rp0</div><div class="per">per bulan, selamanya</div>
+<ul><li>1 proyek aktif</li><li>Referensi UI dasar</li><li>Ikon garis standar</li></ul><button>Mulai gratis</button></article>
+<article class="card hot"><span class="tag">PALING DIPILIH</span><h3 style="margin-top:8px">Studio</h3><div class="price">Rp149rb</div><div class="per">per bulan, per kursi</div>
+<ul><li>Proyek tanpa batas</li><li>Referensi aplikasi nyata</li><li>Pasangan font terkurasi</li><li>Umpan balik selera agen</li></ul><button>Coba 14 hari</button></article>
+<article class="card"><h3>Tim</h3><div class="price">Rp399rb</div><div class="per">per bulan, 5 kursi</div>
+<ul><li>Semua fitur Studio</li><li>Pustaka merek bersama</li><li>Tinjauan desain mingguan</li></ul><button>Hubungi kami</button></article>
+</div></section></main>
+<p class="note">Mock orisinal untuk mempelajari fungsi alat referensi visual; bukan tangkapan layar atau aset Uizze. Harga dan lisensi layanan aslinya belum terverifikasi di katalog.</p>
+<script>
+const PRESETS={
+ "Editorial":{r:4,sh:2,sp:30,ct:88,desc:"Sudut tegas, bayangan nyaris nol, ruang napas lebar."},
+ "Fintech":{r:16,sh:12,sp:18,ct:74,desc:"Lembut dan terpercaya, bayangan halus terukur."},
+ "Playful":{r:30,sh:24,sp:22,ct:80,desc:"Bulat besar dan bayangan berani, terasa ramah."},
+ "Brutalis":{r:0,sh:0,sp:10,ct:100,desc:"Tanpa radius, tanpa bayangan, kontras penuh."}};
+let cur="Fintech";
+const keys=["r","sh","sp","ct"], sliders={}, outs={};
+keys.forEach(k=>{sliders[k]=document.getElementById("s-"+k);outs[k]=document.getElementById("o-"+k)});
+const box=document.getElementById("presets");
+Object.keys(PRESETS).forEach(name=>{const b=document.createElement("button");b.textContent=name;
+ b.onclick=()=>{cur=name;const p=PRESETS[name];keys.forEach(k=>sliders[k].value=p[k]);render()};
+ box.appendChild(b)});
+const CHECKS=[["Radius konsisten dengan arah",p=>Math.abs(+sliders.r.value-p.r)<=6],
+ ["Bayangan tidak berlebihan",p=>+sliders.sh.value<=p.sh+10],
+ ["Ruang napas cukup",p=>+sliders.sp.value>=p.sp-6],
+ ["Kontras teks terbaca (≥65%)",()=>+sliders.ct.value>=65]];
+function render(){
+ const p=PRESETS[cur];
+ [...box.children].forEach(b=>b.classList.toggle("on",b.textContent===cur));
+ const v={};keys.forEach(k=>v[k]=+sliders[k].value);
+ document.documentElement.style.setProperty("--r",v.r+"px");
+ document.documentElement.style.setProperty("--sh",v.sh+"px");
+ document.documentElement.style.setProperty("--sp",v.sp+"px");
+ document.documentElement.style.setProperty("--ct",v.ct+"%");
+ outs.r.textContent=v.r+"px";outs.sh.textContent=v.sh+"px";outs.sp.textContent=v.sp+"px";outs.ct.textContent=v.ct+"%";
+ const dist=Math.abs(v.r-p.r)/32+Math.abs(v.sh-p.sh)/36+Math.abs(v.sp-p.sp)/34+Math.abs(v.ct-p.ct)/65;
+ const score=Math.max(5,Math.round(100-dist*38));
+ document.getElementById("score").textContent=score;
+ document.getElementById("ring").style.setProperty("--p",score);
+ document.getElementById("verdict").textContent=score>=90?"Selera terkunci":score>=70?"Hampir terarah":score>=45?"Masih generik":"Jauh dari referensi";
+ document.getElementById("hint").textContent=p.desc;
+ document.getElementById("checks").innerHTML=CHECKS.map(([t,f])=>`<li class="${f(p)?"ok":""}">${t}</li>`).join("");
+}
+keys.forEach(k=>sliders[k].addEventListener("input",render));
+const p0=PRESETS[cur];keys.forEach(k=>sliders[k].value=p0[k]);render();
+</script></body></html>

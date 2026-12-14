@@ -1,0 +1,104 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThinkUI — Demo Perancang Struktur UI</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px clamp(18px,4vw,48px) 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.k{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#1d4ed8}
+.badge{font:600 12px ui-monospace,monospace;border:1px solid #1a1712;border-radius:999px;padding:6px 12px}
+.wrap{max-width:1260px;margin:auto;padding:6px clamp(18px,4vw,48px) 44px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,5vw,56px);line-height:1.05;margin:6px 0 10px}
+h1 em{color:#1d4ed8}.lead{color:#4d4739;line-height:1.7;max-width:64ch}
+.app{display:grid;grid-template-columns:250px 1fr 300px;gap:16px;margin-top:24px;align-items:start}
+.card{background:#fffdf7;border:1px solid #ddd2b8;border-radius:18px;padding:18px}
+h2{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#7a6f57;margin:0 0 14px}
+.block-btn{width:100%;text-align:left;border:1.5px solid #ddd2b8;background:#fbf7ea;border-radius:13px;padding:13px 15px;margin-bottom:10px;cursor:pointer;font-family:system-ui;transition:.18s;color:#1a1712}
+.block-btn:hover{border-color:#1d4ed8;transform:translateX(3px)}
+.block-btn b{display:block;font-size:15px}.block-btn span{font-size:12.5px;color:#7a6f57}
+.block-btn .plus{float:right;color:#1d4ed8;font-weight:800;font-size:18px}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.preset button{border:1px solid #c9bc9c;background:transparent;border-radius:999px;padding:8px 14px;font:600 13px system-ui;cursor:pointer}
+.preset button:hover{background:#1a1712;color:#f5efe3}
+/* kanvas wireframe */
+.browser{border:1.5px solid #c9bc9c;border-radius:16px;overflow:hidden;background:#fff}
+.bar{display:flex;gap:7px;align-items:center;background:#ece2cb;padding:11px 14px;border-bottom:1px solid #ddd2b8}
+.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fffdf7;border-radius:7px;padding:5px 12px;font:12px ui-monospace,monospace;color:#7a6f57;margin-left:8px;white-space:nowrap;overflow:hidden}
+#canvas{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:430px;background:repeating-linear-gradient(0deg,#fff 0 27px,#f6f0df 27px 28px)}
+.sec{border:2px dashed #b9ac8d;border-radius:13px;padding:16px;position:relative;background:#fffdf7ee;animation:in .35s ease}
+@keyframes in{from{transform:translateY(8px)}to{transform:none}}
+.sec .tools{position:absolute;top:10px;right:10px;display:flex;gap:5px}
+.sec .tools button{width:30px;height:30px;border-radius:8px;border:1px solid #c9bc9c;background:#fff;cursor:pointer;font-weight:700}
+.sec .tools button:hover{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.sec .tools button:disabled{opacity:.3;cursor:default;background:#fff;color:#1a1712}
+.sec .lab{font:700 10.5px ui-monospace,monospace;letter-spacing:.16em;color:#1d4ed8}
+.skel{height:11px;border-radius:6px;background:#e3d8bd;margin-top:9px}
+.hero-sec{text-align:center;padding:30px 16px 24px}.hero-sec .big{font-family:Georgia,serif;font-size:27px;margin:8px auto 4px;max-width:20ch;line-height:1.15}
+.pill{display:inline-block;background:#1d4ed8;color:#fff;border-radius:999px;padding:9px 20px;font:700 13px system-ui;margin-top:12px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.col{border:1px solid #e3d8bd;border-radius:10px;padding:12px;background:#fff}.col b{font-size:13.5px}
+.price-sec .col{text-align:center}.price-sec .amt{font-family:Georgia,serif;font-size:26px;display:block;margin:6px 0}
+.col.hot{border-color:#1d4ed8;background:#eef2ff}
+.foot-sec{background:#1a1712;color:#cfc3a6;border-color:#1a1712}.foot-sec .skel{background:#3a352b}
+.empty{border:2px dashed #d8cdb4;border-radius:13px;padding:44px 20px;text-align:center;color:#8a7f66;line-height:1.7}
+ol#tree{margin:0;padding-left:22px;line-height:2.1;font-size:14.5px}
+ol#tree code{font:12px ui-monospace,monospace;color:#1d4ed8;background:#eef2ff;padding:2px 7px;border-radius:6px}
+pre{background:#171410;color:#e8dfc9;border-radius:12px;padding:15px;font:12px/1.7 ui-monospace,monospace;overflow:auto;margin:16px 0 0;white-space:pre-wrap}
+.score{margin-top:16px}.score .bar2{height:10px;background:#eee3c8;border-radius:99px;overflow:hidden}
+.score i{display:block;height:100%;background:linear-gradient(90deg,#4a73e8,#1d4ed8);border-radius:99px;transition:width .5s}
+.score p{font-size:13px;color:#6b6250;line-height:1.6}
+@media(max-width:1020px){.app{grid-template-columns:1fr}}
+@media(max-width:480px){.cols{grid-template-columns:1fr}.hero-sec .big{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><div class="k">WEB &amp; UI</div><strong style="font-family:Georgia,serif;font-size:20px">ThinkUI</strong></div>
+<span class="badge">Demo konsep orisinal</span></header>
+<div class="wrap">
+<h1>Rancang struktur halaman <em>sebelum</em> menulis UI.</h1>
+<p class="lead">Konsep perancang wireframe: agen koding (atau kamu) menyusun blok layar dari referensi antarmuka nyata, mengurutkannya, lalu menerima daftar struktur siap implementasi. Klik blok di kiri untuk menambah, geser dengan panah, hapus dengan ×.</p>
+<div class="app">
+<aside class="card"><h2>Palet blok</h2><div id="palette"></div>
+<h2 style="margin-top:20px">Preset alur</h2><div class="preset">
+<button data-preset="landing">Landing produk</button><button data-preset="harga">Halaman harga</button><button data-preset="kosong">Kosongkan</button></div></aside>
+<main class="browser" aria-label="Kanvas susunan halaman"><div class="bar">
+<span class="dot" style="background:#e0655a"></span><span class="dot" style="background:#e3bc63"></span><span class="dot" style="background:#7fb069"></span>
+<span class="url">pratinjau.struktur/halaman-saya</span></div><div id="canvas"></div></main>
+<aside class="card"><h2>Struktur hasil</h2><ol id="tree"></ol>
+<div class="score"><div class="bar2"><i id="scoreBar" style="width:0%"></i></div><p id="scoreTxt"></p></div>
+<pre id="json" aria-live="polite"></pre></aside>
+</div></div>
+<script>
+const TYPES={
+nav:{name:"Navigasi",desc:"Logo, tautan, tombol utama",html:`<div style="display:flex;justify-content:space-between;align-items:center;padding-right:104px"><strong style="font-family:Georgia,serif;font-size:18px">Merek</strong><span style="color:#7a6f57;font-size:13px">Fitur&nbsp;&nbsp;Harga&nbsp;&nbsp;Tentang&nbsp;&nbsp;<b style="color:#1d4ed8">Masuk</b></span></div>`},
+hero:{name:"Hero",desc:"Judul besar + CTA tunggal",html:`<div class="hero-sec" style="padding:8px"><div class="lab">HERO</div><div class="big">Satu janji yang jelas, diucapkan yakin.</div><div class="skel" style="width:55%;margin:10px auto 0"></div><span class="pill">Mulai sekarang</span></div>`},
+fitur:{name:"Fitur",desc:"Tiga kartu manfaat",html:`<div class="lab">FITUR</div><div class="cols">${["Cepat","Aman","Terukur"].map(t=>`<div class="col"><b>${t}</b><div class="skel"></div><div class="skel" style="width:70%"></div></div>`).join('')}</div>`},
+bukti:{name:"Bukti sosial",desc:"Logo & testimoni",html:`<div class="lab">BUKTI SOSIAL</div><p style="font-family:Georgia,serif;font-size:19px;margin:10px 0 4px">“Struktur halamannya terasa dipikirkan, bukan ditempel.”</p><small style="color:#7a6f57">— Kepala Produk, perusahaan contoh</small>`},
+harga:{name:"Harga",desc:"Tiga paket, satu unggulan",html:`<div class="lab">HARGA</div><div class="cols">${[["Dasar","Rp0",0],["Pro","Rp99rb",1],["Tim","Rp299rb",0]].map(p=>`<div class="col ${p[2]?'hot':''}"><b>${p[0]}</b><span class="amt">${p[1]}</span><div class="skel"></div><div class="skel" style="width:65%;margin-left:auto;margin-right:auto"></div></div>`).join('')}</div>`},
+faq:{name:"FAQ",desc:"Pertanyaan yang sering muncul",html:`<div class="lab">FAQ</div>${["Apakah bisa dibatalkan kapan saja?","Bagaimana cara memulai?","Apakah ada uji coba gratis?"].map(q=>`<div style="display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid #eee3c8;font-size:14px"><span>${q}</span><b style="color:#1d4ed8">+</b></div>`).join('')}`},
+footer:{name:"Footer",desc:"Tautan & legal",html:`<div class="lab" style="color:#e3bc63">FOOTER</div><div class="skel" style="width:40%"></div><div class="skel" style="width:65%"></div>`}};
+let seq=['nav','hero','fitur','harga','footer'];
+const pal=document.getElementById('palette');
+Object.entries(TYPES).forEach(([id,t])=>{const b=document.createElement('button');b.className='block-btn';
+b.innerHTML=`<span class="plus">+</span><b>${t.name}</b><span>${t.desc}</span>`;
+b.onclick=()=>{seq.push(id);render()};pal.appendChild(b)});
+const PRESETS={landing:['nav','hero','bukti','fitur','faq','footer'],harga:['nav','hero','harga','faq','footer'],kosong:[]};
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{seq=[...PRESETS[b.dataset.preset]];render()});
+function render(){
+const cv=document.getElementById('canvas');cv.innerHTML='';
+if(!seq.length)cv.innerHTML='<div class="empty">Kanvas kosong.<br>Klik blok di palet untuk mulai menyusun halaman.</div>';
+seq.forEach((id,i)=>{const d=document.createElement('div');d.className='sec'+(id==='footer'?' foot-sec':id==='harga'?' price-sec':'');
+d.innerHTML=TYPES[id].html+`<div class="tools">
+<button aria-label="Geser ${TYPES[id].name} ke atas" ${i===0?'disabled':''} data-a="up">↑</button>
+<button aria-label="Geser ${TYPES[id].name} ke bawah" ${i===seq.length-1?'disabled':''} data-a="down">↓</button>
+<button aria-label="Hapus ${TYPES[id].name}" data-a="del">×</button></div>`;
+d.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+if(a==='del')seq.splice(i,1);else{const j=a==='up'?i-1:i+1;[seq[i],seq[j]]=[seq[j],seq[i]]}render()});
+cv.appendChild(d)});
+document.getElementById('tree').innerHTML=seq.length?seq.map(id=>`<li>${TYPES[id].name} <code>&lt;${id}&gt;</code></li>`).join(''):'<li style="color:#8a7f66">belum ada blok</li>';
+document.getElementById('json').textContent=JSON.stringify({halaman:"halaman-saya",blok:seq},null,2);
+// skor kelengkapan sederhana
+const want=['nav','hero','fitur','harga','footer'],have=want.filter(w=>seq.includes(w));
+const pct=Math.round(have.length/want.length*100);
+document.getElementById('scoreBar').style.width=pct+'%';
+const miss=want.filter(w=>!seq.includes(w)).map(w=>TYPES[w].name);
+document.getElementById('scoreTxt').textContent=seq.length?
+`Kelengkapan struktur ${pct}%.`+(miss.length?` Belum ada: ${miss.join(', ')}.`:' Semua blok inti lengkap — siap diimplementasikan.'):'Tambahkan blok untuk menilai kelengkapan struktur.';}
+render();
+</script></body></html>
