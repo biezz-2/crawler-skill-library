@@ -1,58 +1,349 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rekreasi Halaman Animasi: Referensi vs Hasil — Demo Motion &amp; 3D</title><style>:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px 28px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;max-width:1180px;margin:auto}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,4vw,40px);margin:4px 0;width:100%}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px}
-.badge.part{border-color:#b45309;color:#b45309}
-.sub{color:var(--mut);max-width:760px;line-height:1.55;margin:6px 0 0}
-main{max-width:1180px;margin:auto;padding:16px 28px 44px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
-button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
-button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-input[type=range]{accent-color:var(--acc);width:100%}
-label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:12px 0 4px}
-code,pre{font-family:ui-monospace,Menlo,monospace}
-.note{color:var(--mut);font-size:13px;line-height:1.6;margin-top:14px}
-@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.cmp{position:relative;border-radius:14px;overflow:hidden;background:#171226;touch-action:none;cursor:ew-resize}
-.cmp canvas{display:block;width:100%;height:auto}.clip{position:absolute;top:0;bottom:0;right:0;overflow:hidden;width:50%}
-.clip canvas{max-width:none;position:absolute;right:0;top:0}.handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#f5efe3;box-shadow:0 0 12px #0008}
-.handle:after{content:'⇔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#f5efe3;color:#1a1712;border-radius:99px;padding:4px 9px;font-size:14px}
-.tag{position:absolute;top:12px;font:700 10px ui-monospace,monospace;letter-spacing:.15em;background:#0009;color:#fff;padding:4px 9px;border-radius:6px}.t1{left:12px}.t2{right:12px}
-.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:8px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
-h3{font-family:Georgia,serif}.ck{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:14px;cursor:pointer}
-.score b{font-family:Georgia,serif;font-size:64px;color:var(--acc)}</style></head><body>
-<header><span class="cat">MOTION &amp; 3D</span><span class="badge">Demo konsep orisinal</span><span class="badge part">Sebagian terverifikasi</span><h1>Rekreasi Halaman Animasi: Referensi vs Hasil</h1><p class="sub">Artikel prompt untuk merekreasi halaman animasi; cakupan persisnya belum terverifikasi. Demo: geser slider untuk membandingkan panel referensi dan rekreasi prosedural, lalu centang checklist konsistensi.</p></header>
-<main><div class="panel"><div class="cmp" id="cmp"><canvas id="ref" width="760" height="420"></canvas><div class="clip" id="clip"><canvas id="rec" width="760" height="420"></canvas></div>
-<div class="handle" id="handle"></div><span class="tag t1">REFERENSI</span><span class="tag t2">REKREASI</span></div>
-<label>Geser pembanding — <span id="pct">50</span>%</label><input type="range" id="sl" min="0" max="100" value="50">
-<div class="grid"><div><h3>Checklist konsistensi</h3><div id="checks"></div></div>
-<div><h3>Skor kemiripan</h3><div class="score"><b id="sc">0</b><span>/ 100</span></div><p class="note" id="verdict">Centang yang sudah cocok. Rekreasi yang jujur diukur per elemen: karakter, palet, timing, easing, transisi.</p>
-<button id="sync">Samakan timing rekreasi</button></div></div></div></main><script>const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let t=0,lag=.45;const R=ref.getContext('2d'),C=rec.getContext('2d');
-function scene(x,tt,alt){const W=760,H=420;x.fillStyle=alt?'#1d1433':'#171226';x.fillRect(0,0,W,H);
-x.fillStyle=alt?'#2a1c4d':'#241a3d';for(let i=0;i<7;i++){let h=70+((i*53)%130);x.fillRect(i*112,H-90-h,84,h)}
-x.fillStyle='#f5efe3';x.beginPath();x.arc(640,74,30,0,7);x.fill();
-let bx=120+((tt*90)%520),by=300-Math.abs(Math.sin(tt*4))*70;
-x.fillStyle=alt?'#f59e0b':'#8b5cf6';x.beginPath();x.arc(bx,by,34,0,7);x.fill();
-x.fillStyle='#171226';x.beginPath();x.arc(bx-11,by-8,5,0,7);x.arc(bx+13,by-8,5,0,7);x.fill();
-x.strokeStyle='#171226';x.lineWidth=4;x.beginPath();x.arc(bx+1,by+6,13,.15,Math.PI-.15);x.stroke();
-x.fillStyle='#f5efe3';x.font='700 40px Georgia';x.fillText('Halo, dunia',56,92);
-x.font='600 17px system-ui';x.fillStyle='#c4b5fd';x.fillText(alt?'subjudul rekreasi':'subjudul referensi',58,126);
-x.fillStyle='#6d28d9';x.beginPath();x.roundRect(56,150,190,50,25);x.fill();x.fillStyle='#fff';x.font='600 18px system-ui';x.fillText('Mulai →',104,182)}
-function loop(){t+=RM?0:.016;scene(R,t,false);scene(C,Math.max(0,t-lag),true);requestAnimationFrame(loop)}loop();
-function setP(p){clip.style.width=(100-p)+'%';handle.style.left=p+'%';pct.textContent=Math.round(p);
-rec.style.width=cmp.clientWidth+'px'}
-sl.oninput=()=>setP(+sl.value);
-cmp.onpointerdown=e=>{const move=ev=>{let r=cmp.getBoundingClientRect();let p=Math.min(100,Math.max(0,(ev.clientX-r.left)/r.width*100));sl.value=p;setP(p)};move(e);
-const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up)};addEventListener('pointermove',move);addEventListener('pointerup',up)};
-addEventListener('resize',()=>setP(+sl.value));setP(50);
-const items=[['Proporsi karakter sama',20],['Palet warna cocok',15],['Timing gerak sinkron',25],['Easing terasa sama',15],['Tipografi & posisi teks',15],['Transisi antar adegan',10]];
-items.forEach(([s,w])=>{let l=document.createElement('label');l.className='ck';l.innerHTML='<input type="checkbox" data-w="'+w+'"> '+s+' <span style="margin-left:auto;color:var(--mut)">'+w+' poin</span>';
-l.querySelector('input').onchange=upd;checks.appendChild(l)});
-function upd(){let s=0;document.querySelectorAll('.ck input:checked').forEach(i=>s+=+i.dataset.w);sc.textContent=s;
-verdict.textContent=s>=85?'Layak disebut rekreasi setia — sisa selisih tinggal poles.':s>=50?'Sudah dekat; perbaiki item berbobot besar dulu (timing).':'Masih jauh: capture ulang sumbernya, jangan menebak dari ingatan.'}
-sync.onclick=()=>{lag=0;sync.textContent='Timing sudah sama ✓';document.querySelectorAll('.ck input')[2].checked=true;upd()};</script></body></html>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recreate Animation Page — Dua Format Vertikal (Bruno)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101014;color:#ece9e2;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #e8b33c;outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:26px 20px 42px}
+.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#e8b33c}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:6px 0 8px;letter-spacing:-.02em}
+.sub{max-width:84ch;margin:0 0 14px;color:#b6b2a6}.sub b{color:#ece9e2}
+.sistem{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font:700 12.5px ui-monospace,monospace}
+.sistem span{border:1.5px solid #34343e;border-radius:999px;padding:5px 12px;background:#17171e}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:760px){.frames{grid-template-columns:1fr}}
+.frame{position:relative;max-width:420px;margin:auto;width:100%;aspect-ratio:9/16;background:#000;
+ border:1px solid #34343e;border-radius:22px;overflow:hidden;box-shadow:0 22px 50px #000a}
+.frame canvas{width:100%;height:100%;display:block}
+figcaption{max-width:420px;margin:12px auto 0;color:#b6b2a6;font-size:14px}
+figcaption b{color:#ece9e2}
+.vote{position:absolute;left:5%;right:5%;bottom:4.5%;background:#f4efe2;color:#191510;border-radius:14px;
+ padding:12px 14px;box-shadow:0 10px 28px #0009}
+.vote p{margin:0 0 9px;font-weight:800;font-size:15px}
+.vote .row{display:flex;gap:8px}
+.vote button{flex:1;border:2px solid #191510;background:#fff;border-radius:9px;padding:8px 6px;font-weight:700}
+.vote button.picked{background:#b3231b;border-color:#b3231b;color:#fff}
+.vote .hasil{margin:9px 0 0;font:12px ui-monospace,monospace;color:#5c5546}
+.controls{display:flex;gap:10px;align-items:center;margin:18px 0 26px;flex-wrap:wrap}
+.controls button{border:1.5px solid #34343e;background:#17171e;color:#ece9e2;border-radius:10px;padding:9px 20px;font-weight:700}
+.state{font:12.5px ui-monospace,monospace;color:#8f8b7e}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:#17171e;border:1px solid #2c2c36;border-radius:14px;padding:18px 20px}
+.panel h2{font-size:18px;margin:0 0 6px}.panel p{color:#b6b2a6;font-size:14px;margin:0 0 12px}
+ol.prompts{margin:0;padding-left:22px}ol.prompts li{margin:0 0 11px;font-size:14.5px}
+ol.prompts b{color:#e8b33c}ol.prompts code{color:#9fd8a8;font-size:13px}
+ul.params{margin:0;padding-left:19px;font-size:14.5px}ul.params li{margin:0 0 8px}
+ul.params b{color:#e8b33c}
+.note{margin-top:22px;font-size:14px;color:#b6b2a6;max-width:90ch}.note b{color:#e8b33c}
+</style></head><body>
+<div class="wrap">
+<p class="lab">DEMO · ARTIKEL X BRUNO @BrunoF566 · 14 DES 2026</p>
+<h1>Animasi sebagai kode: curi formatnya, bukan karakternya</h1>
+<p class="sub">Dua format contoh dari artikel, dibangun ulang prosedural dalam frame
+<b>720×1280</b>: horor vektor datar (gaya oddhourtales) dan menyetir malam low-poly
+(gaya allyollyo). Model “GPT 6.3 Astra” adalah <b>klaim penulis</b>. Aturan penulis:
+<b>hook di detik pertama</b>, caption &lt;6 kata, penutup dua opsi.</p>
+<p class="sistem"><span>ANIMASI = KODE</span><span>KARAKTER = FUNGSI</span><span>CAPTION FONT ASLI</span><span>KAMERA = ANGKA</span></p>
+
+<div class="frames">
+<figure style="margin:0">
+<div class="frame">
+<canvas id="horor" width="720" height="1280" aria-label="Format horor vektor datar: kamar gelap, pintu terbuka, notepad aturan, HUD game"></canvas>
+<div class="vote" id="vote">
+<p>Kartu voting — buka pintunya?</p>
+<div class="row">
+<button type="button" data-v="buka">BUKA</button>
+<button type="button" data-v="jangan">JANGAN</button>
+</div>
+<p class="hasil" id="hasil">Pilih satu — hasil contoh tampil di sini.</p>
+</div>
+</div>
+<figcaption><b>(a) Horor vektor datar.</b> Kamera tetap + slow push-in, notepad aturan,
+HUD game (nyawa + sanity), caption lower-third &lt;6 kata dengan 1 kata aksen merah,
+kartu voting interaktif di akhir beat.</figcaption>
+</figure>
+
+<figure style="margin:0">
+<div class="frame">
+<canvas id="drive" width="720" height="1280" aria-label="Format menyetir malam low-poly: 16 banding 9 dalam frame vertikal, bar hitam caption"></canvas>
+</div>
+<figcaption><b>(b) Menyetir malam low-poly prosedural.</b> Scene 16:9 di dalam frame vertikal,
+bar hitam atas-bawah untuk caption, <b>4 shot hard cut</b> berganti tiap 3 detik,
+tanpa voice — audio hanya kejadian layar (di demo ini: tanpa audio).</figcaption>
+</figure>
+</div>
+
+<div class="controls">
+<button id="toggle" type="button">❚❚ Jeda kedua format</button>
+<span class="state" id="state">720×1280 · 30fps target render · canvas prosedural</span>
+</div>
+
+<div class="grid">
+<section class="panel">
+<h2>4 prompt inti (diringkas berparameter)</h2>
+<p>Teks prompt panjang tidak disalin; struktur dan parameternya dipertahankan.</p>
+<ol class="prompts">
+<li><b>Style bible JSON</b> dari 4 video <code>{{VIDEO}}</code>: canvas, palette hex, character,
+backgrounds, camera, captions, audio, structure beat/detik, engagement, fixed vs variable.
+Tulis <code>unsure</code>, jangan menebak.</li>
+<li><b>Renderer</b> MP4 vertikal: satu fungsi per scene, satu JSON per episode
+<code>{{EPISODE_JSON}}</code>.</li>
+<li><b>Diff loop</b>: daftar 10 perbedaan terbesar vs referensi, perbaiki 5 teratas,
+ulangi sampai sisa &lt;3.</li>
+<li><b>Episode baru = JSON baru saja</b>: caption &lt;6 kata, penutup dua opsi / pelajaran.</li>
+</ol>
+</section>
+<section class="panel">
+<h2>Parameter sistem</h2>
+<ul class="params">
+<li><b>720×1280 · 30fps</b>, JSON per episode</li>
+<li><b>6 still QC</b> sebelum render penuh</li>
+<li>SFX <b>disintesis di kode</b>, sinkron timestamp JSON</li>
+<li>Stack: Python + Cairo <i>atau</i> HTML Canvas + FFmpeg</li>
+<li>Bahan penulis: Codex / ChatGPT desktop + model klaim penulis</li>
+<li>Aturan: curi <b>format</b>, bukan karakter/cerita; hook detik pertama</li>
+</ul>
+</section>
+</div>
+<p class="note"><b>Monetisasi (klaim penulis, bukan rekomendasi):</b> artikel menyebut afiliasi
+Glitchy + ManyChat DM keyword (tautan affiliateops.uk). Dicatat sebagai klaim penulis saja.
+<b>Deviasi:</b> adegan, caption, dan angka voting adalah rekonstruksi kami mengikuti parameter
+format dari temuan browser; bukan frame asli oddhourtales/allyollyo.</p>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const W=720,H=1280;
+
+/* ---------- (a) HOROR VEKTOR DATAR ---------- */
+const CAPTIONS=[["JANGAN","buka","pintu","itu."],["Dia","masih","berdiri","di","sana."],["Lampu","kedip","tiga","kali."]];
+function drawHoror(ctx,t){
+  const cyc=t%14, push=1+0.13*(cyc/14); /* kamera tetap + slow push-in */
+  ctx.save();ctx.translate(W/2,H/2);ctx.scale(push,push);ctx.translate(-W/2,-H/2);
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#191c28");g.addColorStop(.72,"#12141e");g.addColorStop(1,"#0a0b11");
+  ctx.fillStyle=g;ctx.fillRect(-80,-80,W+160,H+160);
+  /* lantai + karpet */
+  ctx.fillStyle="#1d1a24";ctx.beginPath();
+  ctx.moveTo(-80,940);ctx.lineTo(W+80,940);ctx.lineTo(W+80,H+80);ctx.lineTo(-80,H+80);ctx.fill();
+  ctx.fillStyle="#3a1f24";ctx.beginPath();
+  ctx.moveTo(150,1010);ctx.lineTo(570,1010);ctx.lineTo(650,1210);ctx.lineTo(70,1210);ctx.fill();
+  ctx.strokeStyle="#5a2c31";ctx.lineWidth=5;ctx.stroke();
+  /* jendela + cahaya bulan */
+  ctx.fillStyle="#232a3d";ctx.fillRect(64,290,190,300);
+  ctx.strokeStyle="#0c0e16";ctx.lineWidth=10;ctx.strokeRect(64,290,190,300);
+  ctx.beginPath();ctx.moveTo(159,290);ctx.lineTo(159,590);ctx.moveTo(64,440);ctx.lineTo(254,440);ctx.stroke();
+  ctx.fillStyle="#e8e4cf";ctx.beginPath();ctx.arc(205,355,30,0,7);ctx.fill();
+  ctx.fillStyle="#aebbd622";ctx.beginPath();
+  ctx.moveTo(254,380);ctx.lineTo(520,940);ctx.lineTo(300,940);ctx.lineTo(120,590);ctx.fill();
+  /* lukisan miring */
+  ctx.save();ctx.translate(322,520);ctx.rotate(-0.07);
+  ctx.fillStyle="#2a2118";ctx.fillRect(-70,-90,140,180);
+  ctx.fillStyle="#46506b";ctx.fillRect(-54,-74,108,148);
+  ctx.fillStyle="#141824";ctx.beginPath();ctx.arc(0,-14,26,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-34,74);ctx.quadraticCurveTo(0,4,34,74);ctx.fill();ctx.restore();
+  /* pintu terbuka + celah cahaya + sosok */
+  ctx.fillStyle="#0c0e16";ctx.fillRect(468,190,196,750);
+  const slit=ctx.createLinearGradient(468,0,664,0);
+  slit.addColorStop(0,"#f0d492");slit.addColorStop(.25,"#8a6f3c");slit.addColorStop(1,"#171310");
+  ctx.fillStyle=slit;ctx.fillRect(480,202,172,726);
+  const appear=Math.min(1,Math.max(0,(cyc-3)/5));
+  ctx.fillStyle="rgba(8,8,12,"+(0.25+0.75*appear)+")";
+  ctx.beginPath();ctx.arc(566,470,52,0,7);ctx.fill();           /* kepala */
+  ctx.beginPath();ctx.moveTo(486,928);ctx.quadraticCurveTo(500,560,566,540);
+  ctx.quadraticCurveTo(632,560,646,928);ctx.fill();              /* badan */
+  ctx.fillStyle="rgba(240,220,170,"+(0.85*appear)+")";           /* mata */
+  ctx.beginPath();ctx.arc(548,462,6,0,7);ctx.arc(584,462,6,0,7);ctx.fill();
+  ctx.fillStyle="#241c14";ctx.beginPath();                        /* daun pintu */
+  ctx.moveTo(468,190);ctx.lineTo(398,238);ctx.lineTo(398,884);ctx.lineTo(468,940);ctx.fill();
+  ctx.fillStyle="#c9a24d";ctx.beginPath();ctx.arc(428,575,9,0,7);ctx.fill();
+  /* lampu gantung berayun + kedip */
+  const sway=Math.sin(t*0.9)*0.06, flick=(Math.sin(t*23)>0.86)?0.25:1;
+  ctx.save();ctx.translate(360,0);ctx.rotate(sway);
+  ctx.strokeStyle="#05060a";ctx.lineWidth=6;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,150);ctx.stroke();
+  ctx.fillStyle="#2c2c34";ctx.beginPath();
+  ctx.moveTo(-58,205);ctx.lineTo(58,205);ctx.lineTo(26,148);ctx.lineTo(-26,148);ctx.fill();
+  ctx.fillStyle="rgba(255,214,130,"+flick+")";
+  ctx.beginPath();ctx.arc(0,212,17,0,7);ctx.fill();
+  const lg=ctx.createRadialGradient(0,212,10,0,212,330);
+  lg.addColorStop(0,"rgba(255,205,110,"+(0.30*flick)+")");lg.addColorStop(1,"rgba(255,205,110,0)");
+  ctx.fillStyle=lg;ctx.beginPath();ctx.arc(0,212,330,0,7);ctx.fill();
+  ctx.restore();
+  ctx.restore();
+  /* notepad aturan (tetap, di luar push-in) */
+  ctx.save();ctx.translate(128,128);ctx.rotate(-0.045);
+  ctx.fillStyle="#0008";ctx.fillRect(-104,-84,224,196);
+  ctx.fillStyle="#f2ead2";ctx.fillRect(-112,-92,224,196);
+  ctx.fillStyle="#b3231b";ctx.fillRect(-112,-92,224,34);
+  ctx.fillStyle="#fff";ctx.font="800 21px system-ui";ctx.textAlign="center";
+  ctx.fillText("ATURAN RUMAH",0,-68);
+  ctx.fillStyle="#2a2418";ctx.font="600 17px system-ui";ctx.textAlign="left";
+  ctx.fillText("1. Jangan buka pintu.",-96,-24);
+  ctx.fillText("2. Abaikan ketukan.",-96,10);
+  ctx.fillText("3. Kedip = diam saja.",-96,44);
+  ctx.strokeStyle="#cbbfa0";ctx.lineWidth=2;
+  [62,84].forEach(y=>{ctx.beginPath();ctx.moveTo(-96,y);ctx.lineTo(96,y);ctx.stroke();});
+  ctx.restore();
+  /* HUD game */
+  ctx.textAlign="right";ctx.font="38px system-ui";ctx.fillStyle="#e0453a";
+  ctx.fillText("♥♥",W-96,80);ctx.fillStyle="#4a4a55";ctx.fillText("♥",W-40,80);
+  ctx.font="700 19px ui-monospace,monospace";ctx.fillStyle="#cfd2dd";
+  ctx.fillText("SANITY",W-40,112);
+  ctx.fillStyle="#2c2f3d";ctx.fillRect(W-220,124,180,14);
+  ctx.fillStyle="#e8b33c";ctx.fillRect(W-220,124,180*(0.82-0.35*appear),14);
+  /* caption lower-third: <6 kata, 1 kata aksen */
+  const cap=CAPTIONS[Math.floor(t/3.5)%CAPTIONS.length];
+  ctx.fillStyle="rgba(5,5,9,.85)";ctx.fillRect(0,866,W,96);
+  ctx.fillStyle="#b3231b";ctx.fillRect(0,866,10,96);
+  ctx.font="800 46px system-ui";ctx.textAlign="left";
+  const widths=cap.map(w=>ctx.measureText(w+" ").width);
+  let x=(W-widths.reduce((a,b)=>a+b,0))/2;
+  cap.forEach((w,n)=>{ctx.fillStyle=n===0?"#ff5a4e":"#f4f1e6";ctx.fillText(w,x,928);x+=widths[n];});
+}
+
+/* ---------- (b) MENYETIR MALAM LOW-POLY ---------- */
+const SHOTS=[
+ {cap:"Jalan kosong. Lampu satu-satu.",curve:0,rain:0,car:0,sign:0},
+ {cap:"Ada lampu dari lawan arah.",curve:0,rain:0,car:1,sign:1},
+ {cap:"Tikungan. Pelan-pelan saja.",curve:1,rain:0,car:0,sign:0},
+ {cap:"Hujan mulai turun.",curve:0,rain:1,car:0,sign:1}
+];
+function drawDrive(ctx,t){
+  const shot=Math.floor(t/3)%4, s=SHOTS[shot], lt=t%3;
+  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  const sy=300, sh=405, horizon=sy+168; /* scene 16:9 di tengah frame vertikal */
+  ctx.save();ctx.beginPath();ctx.rect(0,sy,W,sh);ctx.clip();
+  const sky=ctx.createLinearGradient(0,sy,0,horizon);
+  sky.addColorStop(0,"#0a1030");sky.addColorStop(1,"#2c2a55");
+  ctx.fillStyle=sky;ctx.fillRect(0,sy,W,sh);
+  let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  ctx.fillStyle="#fff";
+  for(let n=0;n<70;n++){ctx.globalAlpha=0.3+rnd()*0.7;ctx.fillRect(rnd()*W,sy+rnd()*130,2.4,2.4);}
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#f2ead2";ctx.beginPath();ctx.arc(596,sy+58,26,0,7);ctx.fill();
+  /* pegunungan low-poly */
+  const ridge=(base,amp,col,sd)=>{let q=sd;const r=()=>{q=(q*1103515245+12345)%2147483648;return q/2147483648;};
+    ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,horizon);
+    for(let x=0;x<=W;x+=60)ctx.lineTo(x,horizon-base-r()*amp);
+    ctx.lineTo(W,horizon);ctx.fill();};
+  ridge(26,64,"#1b2044",11);ridge(8,38,"#12162f",23);
+  /* jalan perspektif (curve menggeser titik hilang) */
+  const vx=W/2+(s.curve?Math.sin(lt/3*Math.PI)*130:0);
+  ctx.fillStyle="#0d1420";ctx.fillRect(0,horizon,W,sy+sh-horizon);
+  ctx.fillStyle="#1d2027";ctx.beginPath();
+  ctx.moveTo(vx-26,horizon);ctx.lineTo(vx+26,horizon);ctx.lineTo(W+60,sy+sh);ctx.lineTo(-60,sy+sh);ctx.fill();
+  ctx.strokeStyle="#c8c2a4";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(vx-26,horizon);ctx.lineTo(-60,sy+sh);
+  ctx.moveTo(vx+26,horizon);ctx.lineTo(W+60,sy+sh);ctx.stroke();
+  /* marka jalan bergerak */
+  ctx.fillStyle="#e8e2c8";
+  for(let n=0;n<7;n++){
+    const p=((n/7)+(t*0.55)%(1/7)*7/7)%1, y=horizon+Math.pow(p,2.1)*(sy+sh-horizon);
+    const wdt=2+p*13, len=4+p*44, cx=vx+(W/2-vx)*Math.pow(p,1.6);
+    ctx.fillRect(cx-wdt/2,y,wdt,len);
+  }
+  /* lampu jalan lewat */
+  for(let side=-1;side<=1;side+=2)for(let n=0;n<4;n++){
+    const p=((n/4)+(t*0.34))%1, sc=Math.pow(p,2.2);
+    const y=horizon+sc*(sy+sh-horizon), x=vx+side*(44+sc*430)+(W/2-vx)*sc*0.4;
+    const hgt=14+sc*230;
+    ctx.strokeStyle="#05070d";ctx.lineWidth=2+sc*7;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-hgt);ctx.lineTo(x-side*(8+sc*52),y-hgt);ctx.stroke();
+    const lx=x-side*(8+sc*52), ly=y-hgt;
+    const lg=ctx.createRadialGradient(lx,ly,2,lx,ly,8+sc*44);
+    lg.addColorStop(0,"rgba(255,214,130,.95)");lg.addColorStop(.35,"rgba(255,196,92,.45)");lg.addColorStop(1,"rgba(255,196,92,0)");
+    ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lx,ly,8+sc*44,0,7);ctx.fill();
+    ctx.fillStyle="#ffe9b8";ctx.beginPath();ctx.arc(lx,ly,2.5+sc*6,0,7);ctx.fill();
+  }
+  /* rambu */
+  if(s.sign){
+    const p=Math.min(1,lt/2.6), sc=Math.pow(p,2), x=vx+70+sc*300, y=horizon+sc*(sy+sh-horizon)-30-sc*190;
+    ctx.fillStyle="#0a5c36";ctx.fillRect(x,y,26+sc*120,18+sc*64);
+    ctx.strokeStyle="#dfe8dd";ctx.lineWidth=2;ctx.strokeRect(x+3,y+3,20+sc*114,12+sc*58);
+    if(sc>0.35){ctx.fillStyle="#fff";ctx.font="800 "+(10+sc*26)+"px system-ui";ctx.textAlign="center";
+      ctx.fillText("NGAMPRAH →",x+(26+sc*120)/2,y+(18+sc*64)/2+sc*9);}
+  }
+  /* mobil lawan arah */
+  if(s.car){
+    const p=Math.min(1,lt/2.8), sc=Math.pow(p,2.4);
+    const x=vx-40-sc*330, y=horizon+sc*(sy+sh-horizon)-6-sc*60;
+    [-1,1].forEach(d=>{
+      const hx=x+d*(6+sc*44);
+      const hg=ctx.createRadialGradient(hx,y,2,hx,y,10+sc*80);
+      hg.addColorStop(0,"rgba(255,244,200,1)");hg.addColorStop(1,"rgba(255,244,200,0)");
+      ctx.fillStyle=hg;ctx.beginPath();ctx.arc(hx,y,10+sc*80,0,7);ctx.fill();
+    });
+    ctx.fillStyle="#0a0c14";ctx.fillRect(x-(16+sc*70),y-(16+sc*66),(16+sc*70)*2,14+sc*58);
+  }
+  /* hujan */
+  if(s.rain){
+    ctx.strokeStyle="rgba(180,200,235,.55)";ctx.lineWidth=2;
+    for(let n=0;n<90;n++){
+      const x=(rnd()*W+t*260)%W, y=sy+((rnd()*sh+t*620)%sh);
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-7,y+22);ctx.stroke();
+    }
+  }
+  /* dashboard + setir */
+  ctx.fillStyle="#0b0d13";ctx.beginPath();
+  ctx.moveTo(0,sy+sh);ctx.lineTo(0,sy+sh-58);
+  ctx.quadraticCurveTo(W/2,sy+sh-118,W,sy+sh-58);ctx.lineTo(W,sy+sh);ctx.fill();
+  ctx.strokeStyle="#2e3342";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(0,sy+sh-58);
+  ctx.quadraticCurveTo(W/2,sy+sh-118,W,sy+sh-58);ctx.stroke();
+  ctx.strokeStyle="#343947";ctx.lineWidth=17;
+  ctx.beginPath();ctx.arc(212,sy+sh-26,86,0,7);ctx.stroke();
+  ctx.lineWidth=13;ctx.beginPath();
+  ctx.moveTo(126,sy+sh-26);ctx.lineTo(298,sy+sh-26);
+  ctx.moveTo(212,sy+sh-26);ctx.lineTo(212,sy+sh+52);ctx.stroke();
+  ctx.strokeStyle="#e8b33c";ctx.lineWidth=5;
+  ctx.beginPath();ctx.arc(468,sy+sh-44,40,Math.PI*0.85,Math.PI*(0.85+0.9*(0.45+0.3*Math.sin(t*0.7))));ctx.stroke();
+  ctx.fillStyle="#9fd8a8";ctx.font="700 20px ui-monospace,monospace";ctx.textAlign="center";
+  ctx.fillText((58+Math.round(9*Math.sin(t*0.7)))+" km/j",468,sy+sh-10);
+  ctx.restore();
+  /* bar hitam: atas label, bawah caption */
+  ctx.textAlign="center";ctx.fillStyle="#8f8b7e";
+  ctx.font="700 21px ui-monospace,monospace";
+  ctx.fillText("TANPA VOICE · AUDIO KEJADIAN LAYAR",W/2,150);
+  ctx.fillStyle="#e8b33c";ctx.font="800 24px ui-monospace,monospace";
+  ctx.fillText("SHOT "+(shot+1)+" / 4 — HARD CUT",W/2,196);
+  ctx.fillStyle="#f4f1e6";ctx.font="800 40px system-ui";
+  ctx.fillText(s.cap,W/2,sy+sh+150);
+  for(let n=0;n<4;n++){
+    ctx.fillStyle=n===shot?"#e8b33c":"#33333d";
+    ctx.fillRect(W/2-96+n*52,sy+sh+196,40,8);
+  }
+}
+
+/* ---------- loop ---------- */
+const cH=$("horor").getContext("2d"), cD=$("drive").getContext("2d");
+let playing=!reduced, raf=null, t0=performance.now(), frozen=1.6;
+function frame(now){
+  const t=frozen+(now-t0)/1000;
+  drawHoror(cH,t);drawDrive(cD,t);
+  if(playing)raf=requestAnimationFrame(frame);
+}
+function setPlaying(p){
+  playing=p;
+  $("toggle").textContent=p?"❚❚ Jeda kedua format":"▶ Putar kedua format";
+  $("state").textContent=reduced?"reduced-motion: frame diam, voting tetap bisa diklik":
+    p?"720×1280 · 30fps target render · canvas prosedural":"dijeda";
+  cancelAnimationFrame(raf);
+  if(p){t0=performance.now();raf=requestAnimationFrame(frame);}
+}
+drawHoror(cH,frozen);drawDrive(cD,frozen);
+setPlaying(playing);
+$("toggle").onclick=()=>setPlaying(!playing);
+
+/* voting interaktif (angka contoh, diberi label) */
+document.querySelectorAll("#vote button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#vote button").forEach(x=>x.classList.toggle("picked",x===b));
+    $("hasil").textContent=b.dataset.v==="buka"
+      ?"Kamu memilih BUKA · contoh hasil: 38% buka / 62% jangan"
+      :"Kamu memilih JANGAN · contoh hasil: 38% buka / 62% jangan";
+  };
+});
+</script></body></html>

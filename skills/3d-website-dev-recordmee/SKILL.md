@@ -1,70 +1,87 @@
 ---
 name: 3d-website-dev-recordmee
-description: Memakai RecordMee (design.recordmee.com) sebagai referensi prompt situs 3D — headline terverifikasi "Copy 3D website prompts", penawaran $49, kompatibel Claude/Cursor/Windsurf/Lovable; isi prompt berbayar dan belum terverifikasi lisensinya.
+description: Memakai Recordmee (design.recordmee.com, redirect ke recordmee.com) sebagai galeri prompt website 3D — pilih kartu, salin prompt, jalankan di agen koding; harga $49/diskon/refund adalah klaim situs belum terverifikasi, tidak ada landing premium terpisah.
 ---
 
 # 3D Website Dev (recordmee)
 
 ## Kapan dipakai
 
-Saat butuh inspirasi prompt awal untuk situs 3D, bukan aset jadi. [VERIFIED 2026-12-15]
-design.recordmee.com dan recordmee.com menampilkan hero yang sama: "Copy 3D website
-prompts. Build yours in one click.", penawaran "$49" dengan countdown 1 jam, dan
-"Works with" Claude, Cursor, Windsurf, Lovable (ikon via jsDelivr thesvg).
+Saat butuh titik awal prompt untuk website 3D, bukan aset jadi.
+[VERIFIED live 2026-12-15] `design.recordmee.com` dan subdomain pasangannya sama-sama
+redirect ke recordmee.com yang sama: galeri inspirasi + prompt AI 3D,
+hero “Copy 3D website prompts. Build yours in one click.”, ratusan kartu
+“Get prompt”, kategori pil, `/sections/3d`, modal kartu (contoh
+“3D Character Studio”: Next.js/Tailwind/HTML, lisensi komersial/resale
+menurut teks modal). Agen disebut: Claude, Codex, Cursor, Windsurf,
+Lovable, Gemini CLI, Replit, v0, Bolt, MCP.
 
 ## Input
 
-- Referensi desain 3D
-- Aset merek sendiri
-- Keputusan anggaran bila membeli paket $49 (periode/isi belum terverifikasi)
+- Konsep website 3D + aset/merek sendiri
+- Agen koding tujuan (Claude/Codex/Cursor/dll.)
+- Keputusan anggaran: harga tampil $49 “60% off” + countdown adalah
+  klaim pemasaran belum terverifikasi; klik harga membuka dialog masuk,
+  About menyebut kredit/paket yang tidak konsisten
 
 ## Workflow
 
-Instalasi/akses: `Tidak ada instalasi; buka https://design.recordmee.com/ di browser live`
+Instalasi/akses: `Tidak ada instalasi; buka https://design.recordmee.com/ (redirect recordmee.com)`
 
-1. Buka design.recordmee.com di browser live; catat URL akhir persis (alat teks 2026-12-15 tidak melihat redirect; katalog lama mencatat redirect ke root).
-2. Telusuri katalog prompt 3D-nya; catat mana yang gratis vs terkunci $49.
-3. Baca ketentuan lisensi/atribusi sebelum menyalin atau membeli prompt apa pun.
-4. Tulis ulang konsep dengan aset dan merek sendiri; jangan tempel prompt berbayar ke repo publik.
-5. Bangun prototipe (mis. three.js CDN) dari referensi gerak/kamera, bukan dari aset kreator.
-6. Bandingkan hasil dengan referensi dan audit kemiripan sebelum publikasi.
+1. Buka design.recordmee.com; sadari kamu mendarat di recordmee.com yang sama untuk
+   kedua entri — jangan cari halaman “premium” terpisah, tidak ada.
+2. Saring galeri dengan kategori pil atau buka `/sections/3d`; gulir kartu
+   “Get prompt” sampai menemukan arah visual yang cocok.
+3. Klik kartu: baca modalnya (pratinjau, stack yang disebut, teks lisensi)
+   sebelum menyalin apa pun. Contoh tercatat: “3D Character Studio”
+   Next.js/Tailwind/HTML, lisensi komersial/resale menurut teks modal.
+4. Salin prompt dari kartu, tempel ke agen koding, lalu ganti merek, aset,
+   dan copy dengan milikmu; jangan kirim tiruan dekat ke publik.
+5. Verifikasi harga akhir, isi paket, dan syarat refund (FAQ menyebut
+   34 hari — klaim situs) di halaman ketentuan sebelum membayar.
+6. Bangun, bandingkan dengan referensi, audit kemiripan dan performa 3D
+   (FPS, mobile, prefers-reduced-motion) sebelum rilis.
 
 Catatan pelaksanaan:
 
-- Stack situs RecordMee sendiri tidak terverifikasi; jangan klaim three.js/React atas namanya.
-- Countdown 1 jam adalah pola urgensi penawaran; verifikasi harga akhir di checkout, bukan di hero.
+- Situs tidak menyebut library 3D spesifik secara publik; stack per kartu
+  hanya yang tertulis di modalnya. Jangan klaim three.js atas namanya.
+- Countdown/diskon adalah pola urgensi; angka revenue/diskon/refund =
+  klaim pemasaran belum terverifikasi.
 
 ## Output
 
-- Prototipe situs 3D terinspirasi referensi
+- Website 3D hasil prompt kartu terpilih, dengan aset/merek sendiri
 
-Contoh penggunaan: Mengambil inspirasi gerak kamera situs 3D untuk hero portofolio sendiri.
+Contoh penggunaan: Memilih kartu hero 3D, menyalin prompt-nya ke Claude
+Code, lalu mengganti objek dan copy untuk landing produk sendiri.
 
 ## QA/verifikasi
 
-- Buka ulang URL sumber dan catat URL akhir + tanggal sebelum mengutip fitur/harga.
-- Bandingkan hasil dengan referensi; pastikan aset final milik sendiri/berlisensi.
-- Periksa tampilan mobile dan desktop, keadaan hover/fokus, dan prefers-reduced-motion.
-- Ukur performa (FPS/bobot halaman) bila memakai 3D.
+- Catat URL akhir (recordmee.com) + tanggal sebelum mengutip harga/fitur.
+- Lisensi kartu yang dipakai dibaca dari teks modal/ketentuan aslinya.
+- Hasil dibandingkan dengan referensi; aset final milik sendiri/berlisensi.
+- Mobile + desktop, hover/fokus, reduced-motion, FPS 3D diperiksa.
 
 ## Jebakan umum
 
-- Subdomain dan root menampilkan halaman sama; halaman spesifik 3D belum terverifikasi.
-- Jangan menyalin aset/desain kreator tanpa hak dan atribusi.
-- Prompt siap pakai dapat menghasilkan tiruan yang terlalu dekat.
+- Mengira ada produk “premium” terpisah: kedua subdomain redirect sama.
+- Membayar berdasarkan countdown tanpa membaca isi paket/kredit.
+- Menyalin prompt/aset berbayar ke repo publik.
+- Mengarang library 3D yang tidak disebut situs.
 
 ## Sumber + lisensi
 
 - Sumber awal: https://t.co/WLDFYPwc43
-- URL ter-resolve: https://design.recordmee.com/
-- Dossier: research/3d-website-dev-recordmee.md (dibuka 2026-12-15)
-- Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
-- Tingkat verifikasi: partial.
+- URL ter-resolve: https://design.recordmee.com/ → https://recordmee.com/
+- Dossier: research/3d-website-dev-recordmee.md (browser live 2026-12-15)
+- Lisensi: komersial/resale menurut teks modal kartu contoh (klaim situs);
+  verifikasi ketentuan asli sebelum pemakaian komersial.
+- Tingkat verifikasi: 1:1 dengan deviasi tercatat.
 
 ## Checklist rilis
 
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- [ ] Sumber, URL akhir, dan lisensi kartu dicatat.
+- [ ] Aset/merek sendiri; bukan tiruan dekat.
+- [ ] Diuji mobile dan desktop; reduced-motion aman.
+- [ ] Performa 3D terukur; screenshot final disimpan.

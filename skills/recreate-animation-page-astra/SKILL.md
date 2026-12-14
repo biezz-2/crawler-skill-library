@@ -1,42 +1,48 @@
 ---
 name: recreate-animation-page-astra
-description: Merekreasi halaman animasi dengan GPT-6.3 Astra yang menonton rekaman lalu menulis kode; prompt BrunoF566 belum terbaca, metode di sini sintesis berlabel dari kemampuan model terverifikasi.
+description: Rekreasi format animasi vertikal sebagai kode ala Bruno — style bible JSON dari 4 video, renderer 720x1280 30fps, diff loop, episode baru cukup JSON.
 ---
 
 # How to recreate ANY ANIMATION PAGE with GPT 6.3 ASTRA (FREE prompts) (@BrunoF566)
 
-Sumber: https://x.com/BrunoF566/status/2132221526166683784 — artikel + prompt gratisnya
-tidak terbaca (x.com terblokir fetch, 2026-12-15); hanya judul/meta terverifikasi.
-Prompt Bruno TIDAK dikutip di sini karena belum dibaca; prompt pack pihak lain bukan promptnya.
-Dossier: `research/recreate-animation-page-astra.md`.
+Sumber: https://x.com/BrunoF566/status/2132221526166683784 (artikel 14 Des 2026, dibuka
+penuh di live browser Maringai 2026-12-15, hanya-baca). Dossier:
+`research/recreate-animation-page-astra.md`. "GPT 6.3 Astra" dan klaim "ANY" adalah
+**klaim penulis**. Catatan: ini rekreasi format animasi vertikal, bukan halaman web —
+tafsir lama skill ini salah dan sudah diganti.
 
-## Bahan terverifikasi
+## Sistem
 
-- GPT-6.3 Astra [LIKELY, sumber sekunder konsisten, rilis 11 Des 2026]: persepsi video+audio
-  langsung di ChatGPT Work/Codex, meninjau ulang potongan detik di frame rate lebih tinggi;
-  API `gpt-6.3-astra` output teks saja. Rekreasi = model menonton lalu menulis kode halaman.
-- Batas vendor: analisis bisa tidak lengkap/tidak akurat; kejadian singkat/teks kecil bisa
-  terlewat. Klaim judul "ANY" belum terverifikasi — perlakukan sebagai klaim penulis.
+Animasi sebagai kode, karakter = fungsi, caption font asli, kamera = angka.
+Stack: Codex/ChatGPT desktop + model klaim penulis; Python + Cairo **atau** HTML Canvas +
+FFmpeg; **720×1280, 30fps**; JSON per episode; SFX disintesis di kode sinkron timestamp
+JSON; **6 still QC** sebelum render penuh.
+Aturan: curi **format**, bukan karakter/cerita; hook di detik pertama.
 
-## Workflow (sintesis kami: Record → Rebuild → Review)
+Contoh format penulis: oddhourtales (horor vektor datar, kamera tetap + slow push-in,
+notepad aturan, HUD game, caption lower-third 1 kata aksen, kartu voting) dan allyollyo
+(menyetir low-poly malam, 16:9 dalam frame vertikal bar hitam caption, 4 shot hard cut,
+tanpa voice, audio kejadian layar).
 
-1. Record: rekam halaman sumber <1 menit (scroll, hover, klik, keadaan akhir). Minta Astra
-   daftar kejadian motion per timestamp; pisahkan observasi dari tebakan. Ukur sendiri:
-   layout, warna hex, font, durasi, delay, easing, urutan stagger.
-2. Rebuild: prompt menyebut elemen yang wajib sama vs boleh berubah, nilai timing persis dari
-   pengukuran, stack target, dan larangan aset tak berlisensi. Bangun per bagian, bukan sekali jadi.
-3. Review: rekam hasil, jalankan prompt analisis yang sama, bandingkan daftar kejadian dan
-   frame setara; iterasi hanya bagian menyimpang. Uji lebar ponsel + desktop, reduced-motion,
-   fokus keyboard, kontras.
-4. Laporan deviasi: yang sama, yang beda, yang tidak bisa direkreasi (aset/font berlisensi
-   diganti padanan terdekat + dicatat).
+## Workflow (4 prompt inti penulis, diringkas berparameter)
+
+1. **Style bible JSON** dari 4 video referensi `{{VIDEO}}`: canvas, palette hex, character,
+   backgrounds, camera, captions, audio, structure beat/detik, engagement, fixed vs
+   variable. Yang tidak terbukti tulis `unsure` — jangan menebak.
+2. **Renderer** MP4 vertikal: satu fungsi per scene, satu JSON per episode
+   `{{EPISODE_JSON}}`. Karakter digambar fungsi dari parameter, bukan aset tempel.
+3. **Diff loop**: bandingkan hasil vs referensi, daftar 10 perbedaan terbesar, perbaiki
+   5 teratas, ulangi sampai sisa perbedaan <3. Cek 6 still QC sebelum render penuh.
+4. **Episode baru = JSON baru saja**: caption <6 kata (1 kata aksen), hook detik pertama,
+   penutup dua opsi/pelajaran (mis. kartu voting).
 
 ## QA / jebakan
 
-- Still mirip ≠ gerak sama; bandingkan pada kecepatan penuh dan frame setara.
-- Prompt gratis ≠ lisensi atas desain/aset halaman asli; untuk publikasi, ganti aset/font
-  berhak cipta atau minta izin.
-- Jangan mengarang prompt Bruno; bila artikel terbaca nanti, salin prompt pendeknya berkredit
-  dan perbarui skill + dossier.
-- Biaya langganan/API Astra nyata; capture dan pengukuran manual tetap wajib meski model
-  bisa menonton video.
+- Format boleh ditiru, karakter/cerita/font berlisensi tidak — ganti dengan milik sendiri
+  dan catat deviasinya.
+- Caption font "asli" hanya bila lisensinya memang mengizinkan; kalau tidak, padanan
+  terdekat + catatan.
+- Still mirip ≠ gerak sama: diff loop menilai beat/timing/kamera, bukan satu frame.
+- Monetisasi yang disebut penulis (afiliasi Glitchy + ManyChat DM keyword) adalah klaim
+  penulis, bukan rekomendasi; jangan jadikan janji penghasilan.
+- Biaya langganan/model nyata; render penuh hanya setelah 6 still QC lolos.

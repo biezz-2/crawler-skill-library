@@ -91,8 +91,9 @@ def validasi_katalog(katalog, root: Path):
                 errors.append(f"{label}: field wajib '{field}' tidak ada")
 
         for field in FIELD_TEKS:
-            # Entri histori berasal dari workspace lokal: source_url boleh null.
-            if field == "source_url" and entri.get("category") == "histori" \
+            # Entri histori/kit unggahan lokal: source_url boleh null.
+            if field == "source_url" and (entri.get("category") == "histori"
+                    or entri.get("local_path")) \
                     and entri.get(field) is None:
                 continue
             if field in entri and not isinstance(entri[field], str):

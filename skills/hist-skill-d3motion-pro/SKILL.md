@@ -45,3 +45,12 @@ Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skill
 
 ## Sumber + lisensi
 
+
+## Verifikasi zip asli 2026-12-15
+
+Paket unggahan `d3motion-pro-skill.zip`: 6 file / 37.795 byte tak-terkompresi
+(SKILL 5.686, 4 referensi, core 5.973), SHA256 identik salinan custom-skills.
+Rincian token/radius/tactile, 27 resep berparameter, pola bento/cursor/camera,
+dan catatan audit core (override preset memutasi preset bersama; resep rubber
+dock 640/38+150/16 beda dari preset resmi 620/36+190/19): dossier
+`research/hist-skill-d3motion-pro.md` bagian perkayaan zip asli.

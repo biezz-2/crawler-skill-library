@@ -10,8 +10,11 @@ description: Workflow per video Simone Canciello — tempel tautan pos X di simo
 https://simonecanc.com/ : "You read the post. Now get the workflow." Tempel
 tautan tweet penulis, dapatkan prompt dan workflow di balik video itu
 [VERIFIED teks halaman]; resource disebut berupa Claude skill / file .md
-[LIKELY meta]. Satu unduhan = satu video, bukan seluruh sistem. Isi gerbang
-tidak disalin di sini. Dossier:
+[LIKELY meta]. Satu unduhan = satu video, bukan seluruh sistem. Cek live
+2026-12-15: gratis, tanpa form kontak/bayar; dua tautan postingan relevan
+@simonecanciello dicoba dan situs menjawab resource belum ditambahkan untuk
+postingan itu. Pembuka: tautan postingan spesifik yang resource-nya sudah
+ditambahkan. Isi gerbang tidak dikarang di sini. Dossier:
 `research/simone-canc-ai-influencer-workflow.md`.
 
 ## Teknik publik penulis [LIKELY — dua sumber sekunder konsisten]
@@ -43,7 +46,8 @@ tidak disalin di sini. Dossier:
 
 ## Jebakan
 
-- Resource per pos: workflow video A belum tentu cocok untuk format B.
+- Resource per pos: workflow video A belum tentu cocok untuk format B — dan
+  resource pos tertentu bisa belum ditambahkan sama sekali (terbukti live).
 - Model dan harga Seedance/Higgsfield berubah; cek sebelum produksi.
 - Lisensi resource simonecanc.com belum terverifikasi — jangan redistribusi.
 

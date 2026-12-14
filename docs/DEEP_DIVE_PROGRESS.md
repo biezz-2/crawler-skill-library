@@ -33,14 +33,14 @@ Koordinator: integrasi catalog/UI/validator/screenshot/push/Pages per gelombang.
 | speech-skill | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | openai-fm | video | partial | 1:1 dengan deviasi tercatat | G1 |
 | openai-fm-repo | video | verified | 1:1 dengan deviasi tercatat | G3/G4 |
-| fern-style-kit | video | partial | partial terhalang | G1 |
-| linus-scales-video-workflow | video | partial | partial terhalang | G1 |
+| fern-style-kit | video | partial | 1:1 dengan deviasi tercatat | G1 |
+| linus-scales-video-workflow | video | partial | 1:1 dengan deviasi tercatat | G1 |
 | maxxkit-16-modul | video | partial | partial terhalang | G1 |
 | demon-ugc-kit | video | partial | partial terhalang | G1 |
 | simone-canc-ai-influencer-workflow | video | partial | partial terhalang | G1 |
-| antigravity-nano-banana-3 | video | partial | partial terhalang | G1 |
-| gpt-astra-motion-studio-course | motion-3d | partial | partial terhalang | G1 |
-| recreate-animation-page-astra | motion-3d | partial | partial terhalang | G1 |
+| antigravity-nano-banana-3 | video | partial | 1:1 dengan deviasi tercatat | G1 |
+| gpt-astra-motion-studio-course | motion-3d | partial | 1:1 dengan deviasi tercatat | G1 |
+| recreate-animation-page-astra | motion-3d | partial | 1:1 dengan deviasi tercatat | G1 |
 | lottiefiles-motion-design-skill | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | gsap | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | motion-motiondivision | motion-3d | verified | 1:1 dengan deviasi tercatat | G3/G4 |
@@ -56,12 +56,12 @@ Koordinator: integrasi catalog/UI/validator/screenshot/push/Pages per gelombang.
 | cult-ui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | 21st-dev | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | shadcn-ui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
-| 3d-website-dev-recordmee | web-ui | partial | partial terhalang | G1 |
-| premium-3d-website-recordmee | web-ui | partial | partial terhalang | G1 |
-| enterprise-skills-lounchpad | web-ui | partial | partial terhalang | G1 |
+| 3d-website-dev-recordmee | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
+| premium-3d-website-recordmee | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
+| enterprise-skills-lounchpad | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
 | taste-skill-leonxlnx | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
 | thinkui | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
-| uizze | web-ui | verified | partial terhalang | G3/G4 |
+| uizze | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | outclass | web-ui | verified | 1:1 dengan deviasi tercatat | G3/G4 |
 | impeccable | web-ui | verified | 1:1 dengan deviasi tercatat | G5 |
 | codex-cli | web-ui | partial | 1:1 dengan deviasi tercatat | G1 |
@@ -85,7 +85,20 @@ Koordinator: integrasi catalog/UI/validator/screenshot/push/Pages per gelombang.
 | hist-prompt-maringai-v1 | histori | verified | 1:1 dengan deviasi tercatat | G5 |
 | hist-video-skill-extract-trading | histori | verified | 1:1 dengan deviasi tercatat | G5 |
 | hist-blender-mmg-recreate | histori | verified | partial terhalang | G5 |
+| zack-3d-explainer-reel | video | verified | 1:1 dengan deviasi tercatat | gelombang browser+kit |
 
 ## Ringkasan akhir gelombang 61 entri
 
 {'1:1 dengan deviasi tercatat': 48, 'partial terhalang': 13}. Dossier: research/<slug>.md untuk 61 entri. MP4 contoh: remotion, hatch-pet-skill, lottiefiles-motion-design-skill, hyperframes, whisper. QA anti-slop: docs/QA_ANTI_SLOP.md. Terhalang utama: utas X + kit gerbang butuh live browser pemilik; tidak diklaim 1:1.
+
+## Gelombang browser + kit asli (2026-12-15)
+
+Live browser Maringai (hanya-baca) membuka 3 utas X, 5 gerbang kit, Recordmee x2, Lounchpad, Uizze. Follow @caesarscales + @linusscales selesai atas izin Maringai; Telegram Linus tidak bergabung (perlu akun) tetapi situs menandai DONE sehingga unduhan terbuka. Kit Fern (4,8 MB) dan Linus (hash identik unggahan Maringai) diaudit dan diringkas kata sendiri, tidak disalin/diunggah ke repo. Entri baru gelombang dua: zack-3d-explainer-reel dari kit unggahan. Dossier d3motion + Sam diperkaya dari file asli unggahan.
+
+Hitungan baru: **62 entri** (video 16, motion-3d 10, web-ui 18, histori 17, referensi 1); fidelitas **58 '1:1 dengan deviasi tercatat', 4 'partial terhalang'** (maxxkit-16-modul, demon-ugc-kit, simone-canc-ai-influencer-workflow, hist-blender-mmg-recreate); verifikasi 54 verified, 8 partial. Tidak ada klaim 1:1 terverifikasi penuh tanpa perbandingan screenshot sumber.
+
+Menunggu keputusan/input Maringai:
+- MaxxKit: tautan postingan X spesifik @maxxmalist yang membawa ke situs (postingan terpin ditolak gerbang).
+- Simone: tautan postingan spesifik @simonecanciello yang resource-nya sudah ditambahkan.
+- Demon: situs Netlify mati; menunggu situs hidup atau arsip kit.
+- hist-blender-mmg-recreate: file final ada di biezz-pc, tidak di VM ini.

@@ -1,41 +1,77 @@
 # Dossier: recreate-animation-page-astra
 
-Penulis sumber: Bruno (@BrunoF566). Judul katalog: "How to recreate ANY ANIMATION PAGE with GPT 6.3 ASTRA (FREE prompts)".
-Sumber: https://x.com/BrunoF566/status/2132221526166683784
-Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
+Penulis sumber: Bruno (@BrunoF566). Judul katalog: "How to recreate ANY ANIMATION PAGE with
+GPT 6.3 ASTRA (FREE prompts)". Sumber: https://x.com/BrunoF566/status/2132221526166683784
+Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat** (bukan
+terverifikasi penuh — tidak ada perbandingan screenshot sumber-vs-demo).
 
-## Sumber yang benar-benar dicoba/dibuka
+## Sumber yang dibuka
 
 | Sumber | Tanggal | Hasil |
 |---|---|---|
-| https://x.com/BrunoF566/status/2132221526166683784 (browser.open) | 2026-12-15 | GAGAL persis: `browser.open failed: Domain x.com is blocked by policy`. Artikel + prompt gratisnya tidak terbaca; tidak diakali lewat mirror. |
-| Pencarian judul + "BrunoF566 animation page Astra prompts" | 2026-12-15 | Tidak ada kutipan/arsip publik artikel ini yang ditemukan [VERIFIED sebatas pencarian ini]. Hasil lain (prompt pack Beehiiv, pos Bruno lama soal iklan Claude/ElevenLabs, clay parable) adalah karya/pos berbeda — tidak boleh disajikan sebagai prompt artikel ini. |
-| https://digcy.com/blog/gpt-6-3-astra-for-designers | 2026-12-15 | Terbuka; konteks kemampuan model + loop Record/Rebuild/Review versi Digcy [LIKELY], bukan metode Bruno. |
+| Artikel X Bruno 14 Des 2026 | 2026-12-15 02:32–02:36 WIB | Dibuka penuh di live browser Maringai (hanya-baca), tanpa login wall/captcha. Ringkasan sah di `deep-dive-browser/x-findings.md`; prompt panjang tidak disalin utuh. |
 
-## Bahan penulis yang terbukti
+Catatan koreksi: dossier lama menafsirkan artikel ini sebagai rekreasi *halaman web* animasi
+(Record→Rebuild→Review) karena artikel tidak terbaca. Isi sebenarnya adalah sistem
+**merekreasi format halaman/akun animasi vertikal** (episode animasi pendek), bukan halaman
+web. Tafsir lama dibuang.
 
-Hanya judul dari meta katalog [VERIFIED sebatas meta]: rekreasi halaman animasi apa pun dengan GPT-6.3 Astra, prompt dibagikan gratis. Prompt persis, halaman contoh yang direkreasi, stack hasil (HTML/GSAP/Three.js/React?), parameter timing/easing, dan bukti perbandingan sebelum-sesudah: **tidak terbaca**. Klaim "ANY" adalah klaim judul, belum terverifikasi. Cakupan konsistensi karakter/adegan dari deskripsi tugas lama juga belum terbukti dari artikelnya.
+## Sistem penulis
 
-## Bahan dasar terverifikasi (modelnya, bukan artikelnya)
+Animasi sebagai kode, karakter = fungsi, caption font asli, kamera = angka.
 
-- GPT-6.3 Astra (OpenAI, 11 Des 2026) [LIKELY dari sumber sekunder konsisten]: persepsi video+audio langsung di ChatGPT Work/Codex, bisa meninjau ulang potongan detik di frame rate lebih tinggi, output API teks saja (`gpt-6.3-astra`, $8/$40 per 1M token) — jadi "merekreasi halaman animasi" secara teknis berarti model menonton rekaman lalu menulis kode halaman, bukan menyalin aset.
-- Batas vendor yang dikutip sekunder: analisis bisa tidak lengkap/tidak akurat, kejadian singkat dan teks kecil bisa terlewat. Untuk rekreasi 1:1 itu berarti capture + pengukuran manual tetap wajib; prompt saja tidak membuktikan kesamaan gerak.
-- Loop kerja sekunder (Digcy, bukan Bruno): Record (rekaman <1 menit, minta daftar kejadian motion per timestamp, pisahkan observasi vs tebakan) → Rebuild (perbaikan dalam nilai persis: durasi, kurva easing, urutan stagger; uji lebar ponsel+desktop) → Review (rekam ulang, prompt yang sama, bandingkan daftar). Dipakai di skill sebagai sintesis kami berlabel jelas.
+Bahan: "GPT 6.3 Astra" (**klaim penulis**), Codex/ChatGPT desktop, Python + Cairo **atau**
+HTML Canvas + FFmpeg, JSON per episode, **720×1280 30fps**, SFX disintesis di kode sinkron
+timestamp JSON, **6 still QC** sebelum render penuh.
 
-## Parameter desain/animasi terukur dari sumber
+Aturan: curi **format**, bukan karakter/cerita; hook di detik pertama; caption <6 kata;
+penutup dua opsi/pelajaran.
 
-Tidak ada: halaman target, layout, warna hex, font, durasi, easing, state hover/scroll dari artikel tidak terakses. Parameter dari pos Bruno lain yang muncul di pencarian sengaja tidak dipakai karena beda karya.
+## 4 prompt inti (diringkas berparameter)
 
-## Lisensi
+1. **Style bible JSON** dari 4 video: canvas, palette hex, character, backgrounds, camera,
+   captions, audio, structure beat/detik, engagement, fixed vs variable; tulis `unsure`,
+   jangan menebak.
+2. **Renderer** MP4 vertikal: satu fungsi per scene, satu JSON per episode.
+3. **Diff loop**: 10 perbedaan terbesar vs referensi, perbaiki 5 teratas, ulangi sampai
+   sisa <3.
+4. **Episode baru hanya JSON**: caption <6 kata, penutup dua opsi/pelajaran.
 
-Prompt "FREE" di judul bukan lisensi atas halaman/aset yang direkreasi; merekreasi halaman orang lain tetap tunduk hak cipta desain/aset aslinya. Artikel: tidak ada lisensi pakai ulang terbaca. Model: langganan/API berbayar.
+## Contoh format
 
-## Tidak terverifikasi / deviasi
+- **oddhourtales** — horor vektor datar: kamera tetap + slow push-in, notepad aturan,
+  HUD game, caption lower-third 1 kata aksen, kartu voting.
+- **allyollyo** — menyetir low-poly malam: 16:9 di dalam frame vertikal dengan bar hitam
+  caption, 4 shot hard cut, tanpa voice, audio kejadian layar.
 
-- Semua prompt Bruno, contoh halaman, stack, dan kualitas hasil rekreasi: belum terverifikasi.
-- Demo lama dibiarkan (slider referensi-vs-rekreasi prosedural konsep orisinal). Tidak dibangun ulang 1:1 karena tidak ada sumber yang bisa diukur; mengarang halaman "hasil Bruno" adalah slop.
-- Yang dibutuhkan dari live browser Maringai: buka artikel login, salin prompt persis yang dibagikan, URL halaman target + screenshot/video sebelum-sesudah, stack/kode hasil bila ditautkan, tanggal pos.
+Demo merekreasi kedua format prosedural dalam canvas 720×1280: (a) kamar horor vektor datar
+dengan push-in, notepad, HUD nyawa/sanity, caption <6 kata 1 kata aksen merah, kartu voting
+interaktif; (b) menyetir malam low-poly prosedural (jalan perspektif, lampu jalan, dashboard,
+setir) 16:9 dalam bar hitam, 4 shot hard cut tiap 3 detik, caption di bar bawah, tanpa voice.
+
+## Monetisasi (klaim penulis, bukan rekomendasi)
+
+Artikel menyebut Glitchy afiliasi + ManyChat DM keyword (tautan article.affiliateops.uk,
+starterpack.affiliateops.uk). Dicatat sebagai klaim penulis saja; bukan rekomendasi dan
+tidak diuji.
+
+## Lisensi / klaim belum terverifikasi
+
+- "GPT 6.3 Astra" dan klaim judul "ANY ANIMATION PAGE": klaim penulis.
+- Prompt "FREE" bukan lisensi atas format/karakter akun contoh; aturan penulis sendiri:
+  curi format, bukan karakter/cerita. Font caption asli tunduk lisensi fontnya.
+- Artikel X: tidak ada lisensi pakai ulang terbaca — ringkasan berkredit.
+
+## Deviasi
+
+- Adegan, caption, dan angka voting demo adalah rekonstruksi kami mengikuti parameter
+  format temuan; bukan frame asli oddhourtales/allyollyo, dan karakter/cerita tidak disalin.
+- Demo tanpa audio: SFX sintesis sinkron JSON adalah parameter sistem penulis, tidak
+  direproduksi di halaman demo.
+- Palet/hex demo dipilih kami; style bible hex persis akun contoh tidak tercatat di temuan.
 
 ## Status fidelitas
 
-**partial terhalang** — artikel tidak terbaca (x.com terblokir policy); terverifikasi hanya judul/meta dan kemampuan dasar model dari sumber sekunder.
+**1:1 dengan deviasi tercatat** — sistem, 4 prompt inti, parameter render, dan dua format
+contoh mengikuti temuan live browser; belum terverifikasi penuh karena tidak ada
+perbandingan screenshot sumber-vs-demo.

@@ -11,8 +11,12 @@ https://demonugckit.netlify.app/ menjanjikan prompt, alat gratis, dan urutan
 memakainya untuk video gaya UGC: kreator AI bicara ke kamera, menunjukkan
 produk, terasa seperti orang asli yang posting [VERIFIED teks halaman].
 Meta halaman menyebut Google Flow + Veo 3.1 dan durasi ±24 detik [LIKELY].
-Kit diambil lewat gerbang 3 langkah (tempel tautan pos → follow @demonugc →
-ambil kit); isinya tidak disalin di sini. Dossier: `research/demon-ugc-kit.md`.
+Kit dulu diambil lewat gerbang 3 langkah (tempel tautan pos → follow
+@demonugc → ambil kit), tetapi pada cek live 2026-12-15 02:32–02:38 WIB situs
+**mati**: Netlify “Site not available” [VERIFIED]. Isi kit tidak pernah
+diunduh dan tidak dikarang di sini; workflow di bawah pola koroborasi
+[LIKELY], bukan isi kit. Pembuka: situs hidup lagi/arsip resmi.
+Dossier: `research/demon-ugc-kit.md`.
 
 ## Bahan
 
@@ -50,7 +54,8 @@ adegan; jangan regenerasi membabi buta.
 ## Jebakan
 
 - Kredit gratis berubah per akun/waktu; angka di atas bukan janji.
-- Isi PDF/prompt persis kit belum terverifikasi (gerbang tidak dibuka).
+- Isi PDF/prompt persis kit belum terverifikasi — gerbang tidak dibuka dan
+  situsnya kini mati; jangan mengutip prompt kit seolah sudah diaudit.
 - Lisensi kit belum terverifikasi — jangan redistribusi file-nya.
 
 Sumber: https://demonugckit.netlify.app/ (dibuka 2026-12-15) ·

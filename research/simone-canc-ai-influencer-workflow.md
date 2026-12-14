@@ -1,6 +1,18 @@
 # Deep Dive — SimoneCanc AI Influencer Workflow
 
-Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
+Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang — resource
+belum ditambahkan untuk postingan yang dicoba; menunggu tautan postingan
+spesifik Maringai**.
+
+## Cek live browser 2026-12-15 02:32–02:38 WIB [VERIFIED]
+
+Di browser Maringai: gratis, prompt+workflow per postingan @simonecanciello,
+tanpa form kontak dan tanpa pembayaran. **Dua tautan postingan relevan dicoba**
+dan situs menjawab **resource belum ditambahkan untuk postingan itu** —
+keduanya. Follow tidak dilakukan; belum diketahui apakah ada langkah follow
+setelah resource yang ada ditemukan.
+**Pembuka:** tautan postingan spesifik dari Maringai yang resource-nya memang
+sudah ditambahkan penulis. Resource tidak dikarang di repo ini.
 
 ## Sumber yang benar-benar dibuka
 
@@ -10,7 +22,7 @@ Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
 | Katalog repo (pemeriksaan sebelumnya) | — | Meta: prompt, alat, workflow di balik video AI Simone Canciello; resource berupa Claude skill / file .md [LIKELY — meta tak tampil ulang di fetch kali ini] |
 | https://ulazai.com/jean-phil-ai/ + https://top5apps.ai/news/ai-lord-farquaad-jean-phil-2-who-made-it-how-to/ (hasil pencarian) | 2026-12-15 | Metode publik Canciello (pos 1 Okt 2026): character sheet dibuat dengan ChatGPT + foto referensi, lalu swap orang di video referensi menjaga gerak/grading/kualitas kamera; model disebut Seedance 2.5 "edit with references" [LIKELY — dua sumber sekunder konsisten] |
 
-Tidak dilakukan: menempel tautan, follow, mengunduh skill/.md gerbang.
+Tidak dilakukan: follow, mengunduh skill/.md gerbang. (Menempel dua tautan postingan dilakukan di cek live; keduanya dijawab resource belum ditambahkan.)
 
 ## Bahan workflow penulis (nama / peran / bukti)
 
@@ -36,8 +48,8 @@ Lisensi resource belum terverifikasi. Teknik swap orang hanya sah untuk karakter
 
 1. Hero + "cara kerja" ditiru strukturnya dengan teks Indonesia ditulis ulang; aksen italic dipertahankan karena terverifikasi, warna/font persis tidak diklaim.
 2. Character sheet di demo adalah diagram prosedural (depan/belakang/close-up abstrak), bukan gambar karakter penulis.
-3. Kolom tautan demo validasi lokal saja; resource asli tetap di balik gerbang sumber.
+3. Demo meniru hasil live: format tautan valid → status “resource belum ditambahkan untuk postingan ini” + catatan butuh tautan spesifik; validasi lokal saja.
 
 ## Yang tidak terverifikasi
 
-Isi skill/.md per pos, langkah 2–3 "How it works" di bawah lipatan teks, harga/lisensi, model persis yang dipakai di tiap video terbaru.
+Isi skill/.md per pos (dua pos yang dicoba belum punya resource), apakah ada langkah follow, lisensi, model persis tiap video terbaru. Pembuka: tautan postingan spesifik yang resource-nya ada.

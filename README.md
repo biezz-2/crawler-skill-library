@@ -11,15 +11,15 @@ plus `screenshot.png`-nya), flow, dan status verifikasi yang jujur. Statis, tanp
 
 ## Isi katalog saat ini
 
-61 entri: **video 15 · motion-3d 10 · web-ui 18 · histori 17 · referensi 1**.
-45 `verified`, 16 `partial`, 0 `unreachable` (link-check terakhir: 42/44 URL
+62 entri: **video 16 · motion-3d 10 · web-ui 18 · histori 17 · referensi 1**.
+54 `verified`, 8 `partial`, 0 `unreachable` (link-check terakhir: 42/44 URL
 tujuan HTTP 200; openai.fm 429 checkpoint, Apps SDK Examples 403 bot-block
 tetapi repo terverifikasi via GitHub API).
 
 Catatan hitungan: daftar awal user menyebut 40 tautan; hitungan uniknya **43**
 (15 video + 10 motion/3D + 18 web) karena beberapa baris berisi 2–3 tautan
 (openai.fm + repo pendamping; Codex CLI + Plugins + Apps SDK). Ditambah 1
-referensi Astra Gallery dan 17 entri histori = 61.
+referensi Astra Gallery, 17 entri histori, dan 1 entri kit unggahan gelombang dua (Zack 3D Explainer) = 62.
 
 ## Cara jalan lokal
 
@@ -51,11 +51,11 @@ Harus lewat HTTP server (bukan `file://`) supaya `data/catalog.json` dan
 ```
 index.html                  platform (UI)
 assets/app.css, app.js      gaya + logika (vanilla, tanpa dependensi)
-data/catalog.json           katalog 61 entri (sumber kebenaran)
-skills/<slug>/SKILL.md      skill per entri (61)
-skills/<slug>/example.svg   cover/contoh visual orisinal per entri (61)
-demos/<slug>/index.html     demo hidup orisinal per entri (61, 1 file, offline)
-demos/<slug>/screenshot.png screenshot demo 1200x800 per entri (61)
+data/catalog.json           katalog 62 entri (sumber kebenaran)
+skills/<slug>/SKILL.md      skill per entri (62)
+skills/<slug>/example.svg   cover/contoh visual orisinal per entri (62)
+demos/<slug>/index.html     demo hidup orisinal per entri (62, 1 file, offline)
+demos/<slug>/screenshot.png screenshot demo 1200x800 per entri (62)
 scripts/ingest.py           crawler: URL -> entri katalog + scaffold skill
 scripts/validate.py         validasi skema/slug/URL/berkas + hitungan
 scripts/make_examples.py    generate example.svg massal
@@ -119,7 +119,7 @@ export JSON lalu digabung manual ke `data/catalog.json`).
   video, artefak/rekonstruksi untuk histori), bukan produk aslinya dan bukan
   salinan aset/kode/screenshot pihak ketiga. Entri `partial` tetap partial:
   demonya hanya flow umum, isi kit/artikel yang belum diaudit tidak dikarang.
-- QA visual demo: `docs/screenshots/demo-contact-sheet.jpg` (61 sel).
+- QA visual demo: `docs/screenshots/demo-contact-sheet.jpg` (62 sel).
 - Klaim model "GPT-6.3 Astra" pada referensi tidak diverifikasi; yang dipelajari
   hanya pola UI galerinya, dengan desain platform ini orisinal.
 

@@ -52,3 +52,13 @@ Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/your_files/s
 ## Deep dive 2026-12-15
 
 Bahan persis, parameter terukur, lisensi, dan deviasi: `research/hist-sam-ai-ugc-test.md` di repo crawler-skill-library. Baca dossier itu sebelum memakai ulang; angka di berkas ini ringkasan katalog.
+
+## Verifikasi PDF asli 2026-12-15
+
+Kit Sam @sammgrowth 16 halaman, 8 bab / 27 langkah / 18 prompt, dibaca utuh dan
+diringkas kata sendiri di dossier `research/hist-sam-ai-ugc-test.md` (struktur,
+alur hook-karakter-scene-klip-edit-posting-troubleshooting, parameter 9:16,
+sheet 4:3 3x2, edit contoh 0-4/4-7/7-10 dtk, warna -3/+2/-6, pace 1,15x,
+ekspor 1080x1920) beserta pemetaan proof vs kit dan deviasinya (tanpa berkas
+Turn, suara antar klip belum terverifikasi, sheet terpotong/bergaris).
+Jangan salin isi/prompt PDF ke repo publik.

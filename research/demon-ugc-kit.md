@@ -1,6 +1,18 @@
 # Deep Dive — Demon UGC Kit (@demonugc)
 
-Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
+Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang — situs
+mati** (Netlify “Site not available” saat cek live; isi kit tidak pernah
+diunduh dan tidak dikarang).
+
+## Cek live browser 2026-12-15 02:32–02:38 WIB [VERIFIED]
+
+Di browser Maringai, https://demonugckit.netlify.app/ menjawab Netlify
+**“Site not available”** — situs mati. Tidak ada form kontak/pembayaran yang
+bisa diuji, gerbang tempel-tautan + follow tidak bisa lagi dijalankan, dan
+tidak ada kit yang diambil. Tabel di bawah adalah bukti historis dari fetch
+teks di hari yang sama, sebelum/saat situs masih terbaca — bukan isi kit.
+**Pembuka:** situs hidup lagi atau arsip resmi penulis; lalu ulangi gerbang
+dengan izin follow @demonugc bila masih disyaratkan.
 
 ## Sumber yang benar-benar dibuka
 
@@ -10,7 +22,7 @@ Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
 | Katalog repo (pemeriksaan sebelumnya) | — | Meta description menyebut iklan ±24 detik, Google Flow + Veo 3.1, prompt/langkah/PDF [LIKELY — meta tak tampil ulang di fetch teks kali ini] |
 | https://upkeep.blog/post/ai-ugc-product-ad-4-prompts (hasil pencarian) | 2026-12-15 | Workflow sejenis dari penulis lain (@1egitc): 1 gambar referensi + 3 adegan bicara 8 dtk (hook/fitur/CTA) + B-roll opsional; biaya tutorial: Lite 10, Fast 20, Quality 100 kredit per klip 8 dtk [LIKELY — bukan kit demonugc, hanya koroborasi pola & angka kredit] |
 
-Tidak dilakukan: menempel tautan, follow, mengunduh PDF/prompt gerbang.
+Tidak dilakukan: menempel tautan, follow, mengunduh PDF/prompt gerbang — dan pada cek live situsnya sudah mati sehingga ketiganya tidak mungkin diuji.
 
 ## Bahan workflow (nama / peran / bukti)
 
@@ -35,10 +47,10 @@ Belum terverifikasi; tidak ada syarat lisensi di teks publik. PDF/prompt gerbang
 
 ## Deviasi dari 1:1 + alasan
 
-1. Demo mengikuti urutan halaman (badge → tawaran → peringatan kredit → 3 langkah) dengan teks Indonesia ditulis ulang; warna/tipografi rekonstruksi karena CSS sumber tak terjangkau.
-2. Kalkulator kredit + storyboard 3×8 dtk di demo berasal dari koroborasi sekunder berlabel [LIKELY] di dossier, bukan dari isi PDF — ditandai di demo sebagai perkiraan, bukan isi kit.
-3. Langkah gerbang di demo hanya simulasi lokal (centang manual); tidak ada follow/tautan yang dikirim.
+1. Demo kini halaman mati yang jujur: “Site not available” + garis waktu bukti (fetch teks terbaca → cek live mati → menunggu situs hidup/arsip). Bukan lagi rekreasi halaman kit, karena halamannya tidak ada.
+2. Catatan halaman lama (gerbang 3 langkah, meta Flow/Veo [LIKELY]) hanya tampil sebagai panel historis berlabel, bukan isi kit.
+3. Tombol “cek lagi” adalah simulasi lokal berlabel; demo tidak menghubungi Netlify, tidak follow, tidak mengirim tautan.
 
 ## Yang tidak terverifikasi
 
-Isi PDF dan prompt persis, apakah struktur 24 dtk di kit sama dengan pola 3×8, angka kredit terkini di akun pengguna, lisensi redistribusi.
+Semuanya di balik situs mati: isi PDF/prompt persis, apakah struktur 24 dtk sama dengan pola 3×8, angka kredit terkini, lisensi. Pembuka: situs hidup lagi/arsip resmi.

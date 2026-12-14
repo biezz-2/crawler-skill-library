@@ -28,8 +28,11 @@ Catatan jujur: belum terverifikasi stack ini sama dengan isi 16 modul.
 
 ## Cara memakai
 
-1. Ambil file dari sumbernya sendiri (tempel tautan pos asal di halaman
-   gerbang). Catat daftar modul yang benar-benar ada sebelum mengutipnya.
+1. Ambil file dari sumbernya sendiri: tempel tautan postingan @maxxmalist yang
+   memang membawa ke situs itu. Catatan live 2026-12-15: halaman tidak
+   mencantumkan 16 modul dan postingan terpin DITOLAK — butuh tautan postingan
+   spesifik dari pemilik timeline; jangan mengarang judul modul. Setelah file
+   didapat, catat daftar modul yang benar-benar ada sebelum mengutipnya.
 2. Bangun satu karakter fiktif: still wajah di model gambar, lalu anchor
    pack (depan/samping/belakang/close-up, cahaya dan pakaian sama).
 3. Animasikan dari still/referensi, bukan text-to-video polos, supaya wajah
@@ -52,5 +55,7 @@ Catatan jujur: belum terverifikasi stack ini sama dengan isi 16 modul.
 - Harga kredit HappyWan/Higgsfield berubah; verifikasi di akun sendiri.
 - Lisensi file gerbang belum terverifikasi — jangan redistribusi.
 
+Status: partial — gerbang menolak pos terpin, menunggu tautan spesifik;
+tanpa form kontak/bayar, follow belum diketahui/dilakukan.
 Sumber: https://maxxkit.maxxkit.workers.dev/ (dibuka 2026-12-15) ·
 atribusi MAX (@maxxmalist).

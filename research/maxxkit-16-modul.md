@@ -1,6 +1,18 @@
 # Deep Dive — MaxxKit 16 Modul (MAXXMALIST)
 
-Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
+Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang — gerbang
+menolak postingan terpin; menunggu tautan postingan spesifik Maringai**.
+
+## Cek live browser 2026-12-15 02:32–02:38 WIB [VERIFIED]
+
+Di browser Maringai: gratis, tanpa form kontak dan tanpa pembayaran. Halaman
+**tidak mencantumkan daftar 16 modul**. Gerbang meminta tautan postingan
+@maxxmalist **yang membawa pengunjung ke situs ini**; tautan postingan terpin
+dicoba dan **ditolak**. Pencarian X tidak menemukan postingan penaut
+domain/16 modul. Follow tidak dilakukan dan belum diketahui apakah ada langkah
+follow setelah tautan yang benar diterima.
+**Pembuka:** tautan postingan spesifik dari Maringai (asal tautan di
+timeline-nya). Judul/isi 16 modul TIDAK dikarang di repo ini.
 
 ## Sumber yang benar-benar dibuka
 
@@ -10,7 +22,7 @@ Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
 | https://lunarcrush.com/en/creator/x:maxxmalist (hasil pencarian) | 2026-12-15 | Cuplikan pos X @maxxmalist 11 Des 2026: playbook AI UGC ultra-realistis "$0", "16 modules — all the methods, prompts, why they work…" [LIKELY — agregator pihak ketiga, bukan pos asli] |
 | https://xtracticle.com/maxxmalist/status/2130456123563991148 (hasil pencarian) | 2026-12-15 | Artikel X penulis 9 Des 2026 tentang "AI UGC factory": enam bagian, prompt copy-paste [LIKELY — cermin pihak ketiga] |
 
-Tidak dilakukan: menempel tautan, follow, mengunduh file gerbang. Isi 16 modul tidak dibuka dan tidak disalin.
+Tidak dilakukan: follow, mengunduh file gerbang. (Menempel tautan postingan terpin dilakukan di cek live dan ditolak — lihat di atas.) Isi 16 modul tidak dibuka dan tidak disalin.
 
 ## Bahan workflow penulis (nama / peran / bukti)
 
@@ -39,8 +51,8 @@ Belum terverifikasi. Tidak ada syarat lisensi di teks publik yang terbaca. File 
 
 1. Demo meniru struktur gerbang (judul, tawaran, instruksi salin tautan, kolom tempel) dengan teks Indonesia ditulis ulang; palet hitam/kertas dan tipografi kondensasi adalah rekonstruksi, bukan hasil ukur — karena CSS sumber tidak terjangkau.
 2. 16 tab berkas di demo sengaja tanpa judul modul ("judul di balik gerbang") — mengarang 16 judul = slop/fakta palsu.
-3. Validasi tautan di demo lokal saja; tidak mengirim apa pun, tidak membuka gerbang asli.
+3. Demo meniru hasil live: format tautan valid pun berakhir status ditolak/belum terbuka + catatan butuh tautan spesifik; validasi lokal saja, tidak mengirim apa pun.
 
 ## Yang tidak terverifikasi
 
-Judul/isi 16 modul, format file, apakah follow wajib, lisensi, apakah stack NB3/HappyWan/Grok Bot ada di dalam modul, harga kredit terkini.
+Judul/isi 16 modul (halaman gerbang tidak mencantumkannya), format/nama file, apakah ada langkah follow setelah tautan benar, lisensi, apakah stack NB3/HappyWan/Grok Bot ada di dalam modul, harga kredit terkini. Pembuka tunggal: tautan postingan spesifik Maringai.

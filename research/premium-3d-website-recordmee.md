@@ -1,37 +1,66 @@
 # Dossier: premium-3d-website-recordmee
 
-Status fidelitas: `partial terhalang` — halaman identik dengan root; klaim "premium/award-winning" hanya dari pos pihak ketiga.
+Status fidelitas: `1:1 dengan deviasi tercatat` — struktur, mekanik, dan teks kunci
+dari pengamatan browser live 2026-12-15; kartu galeri prosedural, bukan katalog asli.
 
-## Sumber yang benar-benar dibuka (2026-12-15 WIB, browser.open)
+## Sumber yang benar-benar dibuka
 
-- [VERIFIED] https://3d.site.recordmee.com/ — judul "Recordmee - Design Inspiration & Resources", URL akhir tetap subdomain tersebut pada alat baca teks.
-- [VERIFIED] Isi teksnya identik kata-per-kata dengan https://design.recordmee.com/ dan https://recordmee.com/ (headline, $49, countdown, Works with). [LIKELY] ketiga host melayani SPA yang sama (wildcard), bukan halaman premium terpisah.
-- [VERIFIED] Konteks publik: ringkasan Threads atas pos X Ethan (@Ethanm876, ~2026-12-14) menyebut 3d.site.recordmee.com sebagai "an award-winning website" dan design.recordmee.com untuk "premium 3D website prompts" — label premium/award berasal dari pos kurator, bukan dari situsnya.
+- [VERIFIED] Browser live Maringai 2026-12-15 02:32–02:39 WIB (hanya baca):
+  `3d.site.recordmee.com` **redirect ke recordmee.com** yang sama persis dengan `design.recordmee.com`.
+  Tidak ada landing “premium” terpisah; beda positioning kedua entri katalog
+  tidak tercermin di produk.
+- [VERIFIED] Alat baca teks 2026-12-15: headline hero, harga $49 + countdown,
+  dan “Works with” terbaca; isi galeri tidak terekstrak (SPA JS) — celah itu
+  kini tertutup pengamatan live di atas.
+- [VERIFIED] Konteks pihak ketiga: pos kurator (Instagram/Threads atas pos X)
+  melabeli entri ini prompt website 3D / “premium”; label itu bukan dari situs.
 
-## Bahan persis + bukti
+## Bahan persis + bukti (live 2026-12-15)
 
-- [VERIFIED] Headline: "Copy 3D website prompts. Build yours in one click."
-- [VERIFIED] "$49 Offer expires in 01:00:00 (valid only)" — satu-satunya bukti harga; tidak terbaca apakah sekali bayar/langganan, dan apa isi paketnya.
-- [VERIFIED] "Works with" Claude, Cursor, Windsurf, Lovable via `cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/...`.
-- [GUESS] Stack/framework/library 3D situs: tidak terlihat. Tidak diklaim.
-- Prompt penulis: tidak terbaca; tidak ada yang disalin.
+- Galeri inspirasi desain + prompt AI website 3D; hero copy prompt 3D satu klik:
+  “Copy 3D website prompts. Build yours in one click.”
+- Agen disebut: Claude, Codex, Cursor, Windsurf, Lovable, Gemini CLI, Replit,
+  v0, Bolt, MCP.
+- Ratusan kartu “Get prompt” infinite scroll, kategori pil, `/sections/3d`.
+- Modal kartu contoh “3D Character Studio”: video pratinjau,
+  stack Next.js/Tailwind/HTML, lisensi komersial/resale **menurut teks modal**
+  (klaim situs).
+- Harga tampil $49 label “60% off” + hitung mundur; klik membuka dialog masuk.
+  FAQ menyebut refund 34 hari. About menyebut kredit/paket (tidak konsisten
+  dengan harga tampil). Semua angka = **klaim pemasaran situs, belum
+  terverifikasi**.
+- Tidak ada library 3D spesifik yang disebut publik. Jangan mengarang
+  three.js/React tertentu atas nama Recordmee.
+- Prompt penulis tidak disalin ke repo (berbayar/terkunci dialog masuk).
 
-## Parameter desain terukur
+## Parameter desain teramati
 
-- Hanya urutan teks hero yang terukur (sama seperti entri design.recordmee).
-- Warna/font/ukuran/animasi: TIDAK terverifikasi. Tidak dikarang.
+- Gelap nyaris hitam, aksen biru, sans tebal rapat (letter-spacing negatif).
+- Grid/masonry kartu video sudut ±16px, overlay gradasi di kaki kartu.
+- Modal kartu dengan backdrop blur; FAQ akordeon.
+- Hex/font persis tidak terukur dari pengamatan; demo memakai token gelap/biru
+  setara secara visual, dicatat sebagai deviasi token.
 
 ## Lisensi
 
-- Belum terverifikasi; penawaran $49 menandakan isi berbayar. Jangan salin prompt/aset ke repo publik; jangan beli tanpa membaca ketentuan lisensi di situs live.
+- Lisensi komersial/resale hanya menurut teks modal kartu contoh — klaim situs,
+  bukan verifikasi hukum. Baca ketentuan asli sebelum pemakaian komersial.
+- Jangan salin prompt/video/aset Recordmee ke repo publik.
 
 ## Deviasi dari 1:1 + alasan
 
-- Karena sumbernya identik dengan root, demo tidak mengarang halaman "premium" terpisah: demo menampilkan hero terverifikasi yang sama, dengan panel penawaran $49 + countdown fungsional sebagai fokus entri ini, dan status isi premium ditandai eksplisit "tidak terbaca".
-- Warna/font/layout netral pilihan sendiri (deviasi tercatat).
-- Contoh prompt di demo orisinal berbahasa Indonesia; bukan prompt RecordMee.
-- Tanpa adegan 3D karangan: visual 3D sumber tidak terverifikasi.
+- Demo entri ini dan entri pasangannya sengaja sama isi (karena situsnya sama),
+  dibedakan hanya label entri asal `3d.site.recordmee.com` + catatan redirect dan
+  “tidak ada beda produk”.
+- Kartu galeri prosedural canvas (animasi halus, sudut 16px, overlay gradasi),
+  bukan video curian; hanya “3D Character Studio” yang nyata dari modal situs,
+  kartu lain berlabel contoh prosedural.
+- Contoh prompt di modal orisinal berbahasa Indonesia, bukan prompt Recordmee.
+- Harga/diskon/refund ditampilkan dengan label klaim; countdown 1 jam fungsional
+  meniru pola penawaran, bukan bukti harga.
+- Token warna/font persis tidak terukur; tidak dikarang sebagai token asli.
 
 ## Yang tidak terverifikasi
 
-- Keberadaan halaman/template premium khusus, isi & periode paket $49, lisensi, visual, stack, redirect persis di browser live (perlu cek live oleh parent), klaim award.
+- Isi katalog prompt lengkap, isi/periode paket $49, syarat refund 34 hari,
+  cakupan lisensi sebenarnya, stack/library 3D di balik prompt.

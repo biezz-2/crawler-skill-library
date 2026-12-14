@@ -1,95 +1,143 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enterprise Skills — Demo Dashboard Skill</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px clamp(16px,3.5vw,44px) 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.k{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#1d4ed8}
-.badge{font:600 12px ui-monospace,monospace;border:1px solid #1a1712;border-radius:999px;padding:6px 12px}
-.badge.partial{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-.app{display:grid;grid-template-columns:210px 1fr 300px;gap:16px;padding:8px clamp(16px,3.5vw,44px) 36px;max-width:1340px;margin:auto;align-items:start}
-nav{background:#1a1712;color:#e9e0ca;border-radius:18px;padding:20px 14px;position:sticky;top:14px}
-nav .logo{font-family:Georgia,serif;font-size:20px;padding:2px 10px 16px;color:#f5efe3}
-nav button{display:flex;justify-content:space-between;width:100%;background:transparent;border:0;color:#cfc3a6;padding:11px 12px;border-radius:10px;font:600 14px system-ui;cursor:pointer;text-align:left}
-nav button:hover{background:#ffffff14;color:#fff}nav button[aria-pressed=true]{background:#1d4ed8;color:#fff}
-nav button span{font:12px ui-monospace,monospace;opacity:.8}
-.card{background:#fffdf7;border:1px solid #ddd2b8;border-radius:18px;padding:20px}
-h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(26px,3.4vw,38px);margin:2px 0 6px}
-.sub{color:#6b6250;line-height:1.6;margin:0 0 18px;font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:#f1e9d4;border-radius:14px;padding:16px}.kpi b{font-family:Georgia,serif;font-size:30px;font-weight:500;display:block}
-.kpi span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7a6f57}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.filters button{border:1px solid #c9bc9c;background:transparent;border-radius:999px;padding:8px 15px;font:600 13px system-ui;cursor:pointer}
-.filters button[aria-pressed=true]{background:#1a1712;color:#f5efe3;border-color:#1a1712}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a7f66;padding:10px 8px;border-bottom:2px solid #e3d8bd}
-td{padding:12px 8px;border-bottom:1px solid #eee3c8;vertical-align:middle}
-tbody tr{cursor:pointer;transition:.15s}tbody tr:hover{background:#f7f1de}tbody tr.sel{background:#e4ebff}
-.pill{font:700 11px ui-monospace,monospace;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.ok{background:#d9ecd2;color:#27632a}.rev{background:#f7e3b0;color:#7a5510}.draft{background:#e8e2d2;color:#6b6250}
-.bar{height:8px;background:#eee3c8;border-radius:99px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:#1d4ed8;border-radius:99px;transition:width .6s}
-aside{position:sticky;top:14px}aside h2{font-family:Georgia,serif;font-weight:500;font-size:23px;margin:4px 0 8px}
-.meta{font:12px ui-monospace,monospace;color:#8a7f66;line-height:1.9}
-.chart{display:flex;align-items:end;gap:8px;height:110px;margin:16px 0 6px;border-bottom:2px solid #e3d8bd;padding:0 2px}
-.chart div{flex:1;background:linear-gradient(180deg,#4a73e8,#1d4ed8);border-radius:6px 6px 0 0;position:relative;transition:height .6s;min-height:6px}
-.chart div:hover{background:#1a1712}.chartlab{display:flex;gap:8px;font:10px ui-monospace,monospace;color:#8a7f66}
-.chartlab span{flex:1;text-align:center}
-.btn{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:12px 18px;font:700 14px system-ui;cursor:pointer;width:100%;margin-top:14px}
-.btn:hover{background:#173fae}.empty{padding:28px;text-align:center;color:#8a7f66}
-@media(max-width:1020px){.app{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:6px}nav .logo{width:100%}nav button{width:auto}aside{position:static}}
-@media(max-width:560px){.kpis{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3){display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lounchpad — Katalog Skill AI Enterprise (rekreasi demo)</title>
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:#000;color:#f5f5f7;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:#7db4ff}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid #ff7a59;outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.85);backdrop-filter:blur(14px);border-bottom:1px solid #1c1c22;padding:14px clamp(16px,4vw,48px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:22px}.logo i{color:#ff7a59;font-style:normal}
+.top .sp{flex:1}.top .src{font:600 12px ui-monospace,monospace;color:#9a9aa8}
+.btn{background:#fff;color:#000;border:0;border-radius:999px;padding:11px 22px;font-weight:800}
+.btn.coral{background:#ff7a59;color:#1a0b06}
+.btn.ghost{background:transparent;border:1px solid #33333f;color:#e8e8ee}
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px) 60px}
+.hero{text-align:center;padding:72px 0 34px}
+.hero .kick{font:700 12px ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#7db4ff}
+.hero h1{font-size:clamp(40px,6.6vw,80px);line-height:.98;letter-spacing:-.045em;font-weight:900;margin:16px auto;max-width:16ch}
+.hero h1 em{font-style:normal;color:#ff7a59}
+.hero p{color:#a7a7b5;max-width:64ch;margin:0 auto;font-size:17px}
+.claim{color:#ffd166;font-weight:700}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 6px}
+.stats div{border:1px solid #23232d;background:#0a0a0e;border-radius:16px;padding:14px 22px;min-width:170px}
+.stats b{font-size:26px;letter-spacing:-.03em;display:block}
+.stats span{color:#9a9aa8;font-size:12.5px}
+.stack{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 0}
+.stack span{border:1px solid #23232d;background:#0a0a0e;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px}
+.stack .lbl{border:0;background:none;color:#9a9aa8;font-weight:600}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:44px 0 18px}
+.toolbar h2{margin:0;letter-spacing:-.03em;font-size:28px}
+.toolbar input{flex:1;min-width:200px;background:#0a0a0e;border:1px solid #2a2a36;color:#fff;border-radius:999px;padding:12px 20px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}}
+.card{background:#0a0a0e;border:1px solid #1f1f29;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;
+ opacity:0;filter:blur(14px);transform:translateY(26px);transition:opacity .7s ease,filter .7s ease,transform .7s ease}
+.card.in{opacity:1;filter:blur(0);transform:none}
+.card:hover{border-color:#3a3a4a}
+.card .row{display:flex;align-items:center;gap:10px}
+.glyph{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff}
+.card h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.ver{margin-left:auto;font:700 12px ui-monospace,monospace;border:1px solid #2c2c3a;border-radius:999px;padding:4px 10px;color:#c9c9d6;flex:none}
+.card p{margin:0;color:#a7a7b5;font-size:14px;flex:1}
+.card .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#9a9aa8;flex-wrap:wrap}
+.connect{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#17171f;border:1px solid #2c2c3a;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800}
+.connect:hover{border-color:#ff7a59}
+.generic{border-style:dashed}
+.note{max-width:860px;margin:40px auto 0;background:#0a0a0e;border:1px solid #2c2c3a;border-radius:16px;padding:16px 20px;color:#c9c9d6;font-size:14px}
+dialog{border:1px solid #2c2c3a;background:#0d0d12;color:#f5f5f7;border-radius:20px;padding:0;max-width:min(440px,92vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(10px)}
+.dlg{padding:28px;text-align:center}
+.dlg h3{margin:10px 0 6px;font-size:22px;letter-spacing:-.02em}
+.dlg p{color:#a7a7b5;font-size:14.5px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#1f1f1f;border:0;border-radius:999px;padding:13px;font-weight:700;margin:18px 0 10px}
+footer{color:#77778a;font-size:13px;max-width:860px;margin:44px auto 0;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card{opacity:1;filter:none;transform:none}}
 </style></head><body>
-<header><div><div class="k">WEB &amp; UI</div><strong style="font-family:Georgia,serif;font-size:20px">Enterprise Skills (lounchpad)</strong></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge partial">Sebagian terverifikasi</span><span class="badge">Demo konsep orisinal</span></div></header>
-<div class="app">
-<nav aria-label="Departemen"><div class="logo">SkillHub<br><small style="font:11px ui-monospace,monospace;color:#8a7f66">ENTERPRISE</small></div><div id="navBtns"></div></nav>
-<main class="card"><h1>Katalog skill perusahaan</h1>
-<p class="sub">Konsep dashboard untuk mengelola skill agen AI per departemen: status tinjauan, tingkat adopsi, dan pemakaian mingguan. Data contoh fiktif — klik baris untuk detail.</p>
-<div class="kpis"><div class="kpi"><b id="kTotal">–</b><span>Skill tampil</span></div>
-<div class="kpi"><b id="kOk">–</b><span>Sudah disetujui</span></div><div class="kpi"><b id="kAvg">–</b><span>Rata-rata adopsi</span></div></div>
-<div class="filters" id="filters" role="group" aria-label="Filter status"></div>
-<table><thead><tr><th>Skill</th><th>Departemen</th><th>Adopsi</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
-<div class="empty" id="empty" hidden>Tidak ada skill dengan filter ini.</div></main>
-<aside class="card" aria-live="polite"><div class="k">DETAIL SKILL</div><h2 id="dName">Pilih skill</h2>
-<p class="sub" id="dDesc">Klik salah satu baris di tabel untuk melihat ringkasan, pemilik, dan grafik pemakaian 7 hari.</p>
-<div class="meta" id="dMeta"></div>
-<div class="chart" id="chart" aria-label="Grafik pemakaian 7 hari"></div>
-<div class="chartlab"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
-<button class="btn" id="install">Pasang ke agen tim</button><p class="sub" id="msg" style="margin-top:10px"></p></aside>
-</div>
+<header class="top">
+  <span class="logo">lounchpad<i>.</i></span>
+  <span class="src">skill.lounchpad.com → lounchpad.com</span>
+  <span class="sp"></span>
+  <button class="btn coral" data-access>Request Access</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kick">Katalog premium AI skills · enterprise</p>
+    <h1>Skill AI kelas <em>enterprise</em>, siap connect ke Claude.</h1>
+    <p>Rekreasi demo dari temuan browser live 2026-12-15: katalog skill premium dengan tombol “Connect Now” berikon Claude, tanpa harga publik, dan akses yang berhenti di dinding masuk Google.</p>
+    <div class="stats">
+      <div><b>300+</b><span>skills — <span class="claim">klaim situs, belum terverifikasi</span></span></div>
+      <div><b>38</b><span>kartu tampil saat diamati live</span></div>
+      <div><b>—</b><span>harga publik: tidak ada; akses via Request Access</span></div>
+    </div>
+    <p style="margin-top:18px;font-size:14px">Klaim revenue besar di situs juga <span class="claim">klaim pemasaran, belum terverifikasi</span> — angkanya tidak dikutip di demo ini.</p>
+    <div class="stack" aria-label="Stack yang disebut situs"><span class="lbl">Stack disebut:</span><span>Claude</span><span>React Native</span><span>Flutter</span><span>AWS</span><span>GCP</span><span>Azure</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span></div>
+  </section>
+
+  <div class="toolbar">
+    <h2>Katalog skill</h2>
+    <input id="q" type="search" placeholder="Cari skill… (mis. motion, ui, 3d)" aria-label="Cari skill">
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p id="empty" hidden style="color:#a7a7b5">Tidak ada kartu yang cocok dengan pencarian.</p>
+
+  <div class="note"><b>Cara membaca katalog ini:</b> 12 nama + versi di atas tercatat persis dari pengamatan live. Situs menampilkan 38 kartu; kartu yang namanya tidak tercatat ditampilkan sebagai kartu generik berlabel jujur, bukan nama karangan. Angka unduhan di kartu asli adalah <span class="claim">klaim situs, belum terverifikasi</span>, dan nilai persisnya tidak tercatat di temuan — jadi demo tidak mengarang angkanya. “Connect Now” dan “Request Access” di situs asli berhenti di dinding masuk Google; demo meniru dinding itu sebagai modal, tanpa login sungguhan. Deskripsi singkat tiap kartu adalah ringkasan demo dari namanya, bukan teks situs.</div>
+  <footer>Demo rekreasi untuk crawler-skill-library. Bukan situs Lounchpad; tidak ada skill, prompt, atau aset Lounchpad yang disalin. Perhatikan ejaan domain: lounchpad.com.</footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg">
+  <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M44 24.5c0-1.7-.2-3.3-.5-4.9H24v9.3h11.2c-.5 2.6-2 4.9-4.2 6.4v5.3h6.8c4-3.7 6.2-9.1 6.2-16.1z"/><path fill="#34A853" d="M24 46c5.7 0 10.5-1.9 14-5.1l-6.8-5.3c-1.9 1.3-4.3 2-7.2 2-5.5 0-10.2-3.7-11.9-8.8H5v5.5C8.5 41.2 15.8 46 24 46z"/><path fill="#FBBC05" d="M12.1 28.8c-.4-1.3-.7-2.6-.7-4s.2-2.7.7-4V15.3H5C3.7 17.9 3 21 3 24s.7 6.1 2 8.7l7.1-3.9z"/><path fill="#EA4335" d="M24 12.4c3.1 0 5.9 1.1 8.1 3.2l6-6C34.5 6.1 29.7 4 24 4 15.8 4 8.5 8.8 5 15.3l7.1 3.9C13.8 16.1 18.5 12.4 24 12.4z"/></svg>
+  <h3 id="dlgTitle">Masuk untuk melanjutkan</h3>
+  <p>Di situs asli, langkah ini berhenti di dinding masuk Google dan tidak ada harga publik. Demo berhenti di sini juga — tidak ada login, tidak ada data yang dikirim.</p>
+  <button class="gbtn" id="gBtn">Lanjutkan dengan Google (di situs asli)</button>
+  <button class="btn ghost" id="closeBtn">Kembali ke katalog</button>
+  <p id="gMsg" role="status" style="min-height:1.4em;color:#ffd166;font-weight:700"></p>
+</div></dialog>
+
 <script>
 const SKILLS=[
-{n:"Ringkasan Rapat",d:"Operasional",s:"Disetujui",a:92,v:[42,55,61,58,70,18,9],o:"Tim Ops",desc:"Mengubah transkrip rapat menjadi keputusan, pemilik tugas, dan tenggat."},
-{n:"Tinjauan Kontrak",d:"Legal",s:"Dalam tinjauan",a:64,v:[12,20,18,26,22,4,2],o:"Tim Legal",desc:"Menandai klausul berisiko dan membandingkannya dengan templat standar."},
-{n:"Balasan Dukungan",d:"Dukungan",s:"Disetujui",a:88,v:[80,92,88,95,90,40,35],o:"Tim CX",desc:"Menyusun draf balasan pelanggan dengan nada merek yang konsisten."},
-{n:"Audit Kode Aman",d:"Teknik",s:"Disetujui",a:76,v:[30,38,44,40,52,15,8],o:"Tim Platform",desc:"Memeriksa diff terhadap daftar periksa keamanan internal."},
-{n:"Riset Kompetitor",d:"Pemasaran",s:"Draf",a:31,v:[6,9,14,11,16,3,1],o:"Tim Growth",desc:"Mengumpulkan perubahan harga dan fitur pesaing tiap minggu."},
-{n:"Onboarding Karyawan",d:"SDM",s:"Dalam tinjauan",a:57,v:[15,22,19,28,24,5,3],o:"Tim People",desc:"Menjawab pertanyaan kebijakan dan menyusun rencana 30 hari pertama."},
-{n:"Prakiraan Penjualan",d:"Pemasaran",s:"Disetujui",a:71,v:[25,33,29,41,38,10,6],o:"Tim Growth",desc:"Merangkum pipeline dan menandai peluang yang berisiko macet."},
-{n:"Dokumentasi API",d:"Teknik",s:"Draf",a:44,v:[18,24,21,30,27,7,4],o:"Tim Platform",desc:"Menulis contoh permintaan/respons dari skema OpenAPI."}];
-const depts=["Semua",...new Set(SKILLS.map(s=>s.d))],stats=["Semua status","Disetujui","Dalam tinjauan","Draf"];
-let dept="Semua",stat="Semua status",sel=null;
-const nav=document.getElementById('navBtns'),fil=document.getElementById('filters');
-depts.forEach(d=>{const b=document.createElement('button');b.innerHTML=d+'<span>'+(d==="Semua"?SKILLS.length:SKILLS.filter(s=>s.d===d).length)+'</span>';
-b.setAttribute('aria-pressed',d===dept);b.onclick=()=>{dept=d;render()};nav.appendChild(b)});
-stats.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',s===stat);
-b.onclick=()=>{stat=s;render()};fil.appendChild(b)});
-const pill=s=>s==="Disetujui"?"ok":s==="Dalam tinjauan"?"rev":"draft";
-function render(){
-[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',depts[i]===dept));
-[...fil.children].forEach((b,i)=>b.setAttribute('aria-pressed',stats[i]===stat));
-const list=SKILLS.filter(s=>(dept==="Semua"||s.d===dept)&&(stat==="Semua status"||s.s===stat));
-const tb=document.getElementById('rows');tb.innerHTML='';
-list.forEach(s=>{const tr=document.createElement('tr');if(s===sel)tr.className='sel';tr.tabIndex=0;
-tr.innerHTML=`<td><strong>${s.n}</strong></td><td>${s.d}</td><td><div class="bar"><i style="width:${s.a}%"></i></div><small>${s.a}% tim memakai</small></td><td><span class="pill ${pill(s.s)}">${s.s}</span></td>`;
-const pick=()=>{sel=s;detail(s);render()};tr.onclick=pick;tr.onkeydown=e=>{if(e.key==='Enter')pick()};tb.appendChild(tr)});
-document.getElementById('empty').hidden=list.length>0;
-kTotal.textContent=list.length;kOk.textContent=list.filter(s=>s.s==="Disetujui").length;
-kAvg.textContent=list.length?Math.round(list.reduce((a,s)=>a+s.a,0)/list.length)+'%':'–';}
-function detail(s){dName.textContent=s.n;dDesc.textContent=s.desc;
-dMeta.innerHTML=`DEPARTEMEN&nbsp;&nbsp;${s.d}<br>PEMILIK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${s.o}<br>STATUS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${s.s}<br>ADOPSI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${s.a}%`;
-const mx=Math.max(...s.v);chart.innerHTML=s.v.map(v=>`<div style="height:${Math.max(6,v/mx*100)}%" title="${v} pemakaian"></div>`).join('');
-msg.textContent='';}
-install.onclick=()=>{msg.textContent=sel?`“${sel.n}” ditandai untuk dipasang (demo — tidak ada perubahan nyata).`:'Pilih skill dulu dari tabel.'};
-sel=SKILLS[0];detail(sel);render();
+ ["Skill Engineer","V39","Mesin pembuat skill: menyusun skill agen baru dari kebutuhan tim."],
+ ["Motion Magic","M12","Gerak antarmuka: transisi dan micro-interaction siap pakai."],
+ ["Graphic Designer","VD28","Desain grafis: komposisi, hierarki, dan aset visual."],
+ ["Animation Studio","A15","Animasi produk dan explainer untuk tim konten."],
+ ["UI Component","UI7","Komponen UI konsisten untuk design system."],
+ ["Icon Generator","I5","Set ikon seragam mengikuti gaya merek."],
+ ["Motion Templates","M11","Templat gerak untuk landing dan presentasi."],
+ ["Color Palette","D7","Palet warna terkurasi beserta peran semantiknya."],
+ ["Typography Master","D6","Skala tipografi dan pasangan font."],
+ ["3D Design","3D4","Arah visual 3D untuk hero dan produk."],
+ ["DesignFlow","HF21","Alur kerja desain dari brief sampai handoff."],
+ ["ComputeMax","HS18","Komputasi dan infrastruktur skala enterprise."]
+];
+const GENERIC=6; /* 38 kartu tampil live; 12 nama tercatat, sisanya generik berlabel jujur */
+const grid=document.getElementById("grid");
+const claudeIcon='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></g></svg>';
+function card(name,ver,desc,i,generic){
+ const el=document.createElement("article");el.className="card"+(generic?" generic":"");
+ const hue=i%2?18:215;
+ el.innerHTML='<div class="row"><span class="glyph" style="background:linear-gradient(135deg,hsl('+hue+' 85% 52%),hsl('+(hue+40)+' 85% 38%))">'+(generic?"?":name[0])+'</span>'
+  +'<h3>'+name+'</h3>'+(ver?'<span class="ver">'+ver+'</span>':"")+'</div>'
+  +'<p>'+desc+'</p>'
+  +'<div class="meta"><span>↓ unduhan: angka <span class="claim">klaim situs</span></span>'
+  +'<button class="connect" data-access data-skill="'+name+'">'+claudeIcon+'Connect Now</button></div>';
+ el.dataset.search=(name+" "+(ver||"")).toLowerCase();
+ return el;
+}
+SKILLS.forEach((s,i)=>grid.appendChild(card(s[0],s[1],s[2],i,false)));
+for(let i=0;i<GENERIC;i++)grid.appendChild(card("Kartu lain di katalog situs","",
+ "Salah satu dari 38 kartu yang tampil saat diamati live; nama dan versinya tidak tercatat di temuan, jadi tidak dikarang di sini.",SKILLS.length+i,true));
+/* reveal blur baris bawah saat scroll, seperti situs asli */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+[...grid.children].forEach(c=>io.observe(c));
+const q=document.getElementById("q");
+q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();let n=0;
+ [...grid.children].forEach(c=>{const show=!v||c.dataset.search.includes(v);c.style.display=show?"":"none";if(show){n++;c.classList.add("in");}});
+ document.getElementById("empty").hidden=n>0;});
+const dlg=document.getElementById("dlg");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-access]");if(!b)return;
+ document.getElementById("dlgTitle").textContent=b.dataset.skill?'Connect “'+b.dataset.skill+'”':"Request Access";
+ document.getElementById("gMsg").textContent="";dlg.showModal();});
+document.getElementById("gBtn").onclick=()=>{document.getElementById("gMsg").textContent="Demo berhenti di dinding ini — persis seperti akses publik situs aslinya.";};
+document.getElementById("closeBtn").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
 </script></body></html>

@@ -1,48 +1,91 @@
 # Dossier: gpt-astra-motion-studio-course
 
-Penulis sumber: @slash1sol. Judul katalog: "GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course)".
-Sumber: https://x.com/slash1sol/status/2132187700958572639
-Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
+Penulis sumber: slash1s (@slash1sol). Judul katalog: "GPT-6.3 Astra: How to Turn It Into a
+Motion Studio (Full Course)". Sumber: https://x.com/slash1sol/status/2132187700958572639
+Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat** (bukan
+terverifikasi penuh — tidak ada perbandingan screenshot sumber-vs-demo).
 
-## Sumber yang benar-benar dicoba/dibuka
+## Sumber yang dibuka
 
 | Sumber | Tanggal | Hasil |
 |---|---|---|
-| https://x.com/slash1sol/status/2132187700958572639 (browser.open) | 2026-12-15 | GAGAL persis: `browser.open failed: Domain x.com is blocked by policy`. Artikel tidak terbaca; tidak diakali lewat mirror. |
-| Pencarian "slash1sol Motion Studio Astra full course" + judul | 2026-12-15 | Tidak ada kutipan/arsip publik artikel slash1sol yang ditemukan [VERIFIED sebatas pencarian ini]. Hasil terdekat adalah pos orang lain (Movez @0xMovez, 20 repo) — BUKAN artikel ini, tidak boleh diatribusikan ke slash1sol. |
-| https://news.sulat.com/2026/12/14/motion-studio-stack/ | 2026-12-15 | Terbuka [VERIFIED sebagai artikel Sulat tentang Movez]. Dipakai hanya sebagai konteks ekosistem, diberi label jelas bukan bahan slash1sol. |
-| https://digcy.com/blog/gpt-6-3-astra-for-designers | 2026-12-15 | Terbuka; ringkasan sekunder pengumuman OpenAI [LIKELY]. |
+| Kursus X slash1s 14 Des 2026 | 2026-12-15 02:32–02:36 WIB | Dibuka penuh di live browser Maringai (hanya-baca), tanpa login wall/captcha. Ringkasan sah di `deep-dive-browser/x-findings.md`; prompt panjang tidak disalin utuh, perintah terminal boleh persis. |
+| Sumber sekunder model (gelombang sebelumnya) | 2026-12-15 | GPT-6.3 Astra konsisten disebut rilis 11 Des 2026 di sumber sekunder yang mengutip OpenAI [LIKELY]; halaman resmi tidak dibuka langsung. |
 
-## Bahan penulis yang terbukti
+Catatan koreksi: dossier lama menyebut artikel "tidak terbaca" (x.com terblokir fetch) dan
+memakai konteks ekosistem Movez/Sulat sebagai pengganti. Sekarang isi kursus slash1s sendiri
+terbaca; konteks Movez/Sulat tidak lagi disajikan sebagai bahan kursus ini.
 
-Hanya judul dari meta katalog [VERIFIED sebatas meta] dan topiknya: merangkai GPT-6.3 Astra menjadi motion studio, format "full course". Pembagian peran agen, tool, prompt, library, versi, dan aset yang disebut slash1sol: **tidak terbaca sama sekali**. Tidak ada prompt penulis yang bisa disalin.
+## Prinsip & stack penulis
 
-## Bahan dasar terverifikasi (modelnya, bukan artikelnya)
+Prinsip: model menulis program yang menggambar tiap frame, render, menonton, memperbaiki —
+**Brief → Code → Render → Watch → Fix**.
 
-- GPT-6.3 Astra dirilis OpenAI 11 Des 2026 [LIKELY — konsisten di beberapa sumber sekunder yang mengutip pengumuman resmi; halaman resmi OpenAI tidak dibuka langsung di riset ini]: ChatGPT Work + Codex (Plus/Pro/Business/Edu/Enterprise, bertahap), API id `gpt-6.3-astra`, harga API $8/$40 per 1M token input/output, output teks saja (image generation/Realtime tidak didukung di API).
-- Kemampuan relevan motion [LIKELY]: persepsi audio+video langsung (bukan transkrip/still saja), bisa meninjau ulang potongan detik pada frame rate lebih tinggi; Persistent mode di Codex (kerja berjam-jam, s.d. ~24 jam/turn); klaim vendor "lebih baik membuat/mengedit video dan animasi" berarti menulis kode/file yang menghasilkan animasi, bukan model video generatif.
-- Peringatan vendor yang dikutip sekunder: analisis video "can be incomplete or inaccurate" — timestamp/easing dari model adalah petunjuk cek, bukan vonis.
+Stack: Codex berbayar + "GPT-6.3 Astra" (**klaim penulis**), Persistent mode, HyperFrames
+HeyGen (Apache 2.0 **klaim penulis**; github.com/heygen-com/hyperframes, hyperframes.studio,
+MCP mcp.heygen.com/mcp/hyperframes), Blender, FFmpeg, Node ≥22.19.
 
-## Konteks ekosistem (bukan slash1sol — jangan dicampur)
+Perintah kunci (persis dari temuan):
 
-Stack 20 repo Movez yang diperiksa Sulat (14 Des 2026) menunjukkan bentuk motion studio Astra yang beredar saat itu: Codex CLI (Apache-2.0, versi uji 0.177.4) sebagai harness, satu renderer (Remotion plugin 12 skill ATAU HyperFrames HTML+GSAP), LottieFiles motion-design skill (MIT) untuk timing/easing, $speech (butuh OPENAI_API_KEY), Whisper (MIT) untuk caption, FFmpeg (LGPL/GPL) untuk encode; urutan rantai "skill, scene, motion, sound, final cut". Uji Sulat: brief 15 detik 1920×1080 30fps selesai ±7 menit, Remotion merender 450 frame. Sora sample app di daftar itu mati (Videos API ditutup 24 Sep 2026 menurut Sulat) — contoh kenapa daftar repo hype wajib diverifikasi satu per satu. Semua ini [VERIFIED sebagai isi artikel Sulat], [GUESS] bila diklaim sebagai isi kursus slash1sol.
+```
+npm install -g @openai/codex@latest
+/model gpt-6.3-astra
+codex plugin marketplace add heygen-com/hyperframes
+codex plugin add hyperframes@hyperframes
+npx skills add heygen-com/hyperframes
+npx hyperframes init / dev / check / render / doctor / lint / browser ensure
+npx hyperframes add flash-through-white / data-chart
+```
 
-Lisensi renderer [LIKELY dari perbandingan publik Nov 2026]: HyperFrames Apache-2.0 tanpa fee render; Remotion lisensi sendiri — gratis individu/nonprofit/perusahaan ≤3 karyawan, di atasnya Company License (Creators $25/seat/bulan atau Automators $0.01/render min $100/bulan). Cek ulang sebelum produksi berbayar.
+`npx skills add` memasang 6 core skills; `/hyperframes-registry` ±450 blok (**klaim penulis**);
+`/reverse-any-video` untuk membedah video referensi.
 
-## Parameter desain/animasi terukur dari sumber
+## Komposisi contoh terukur
 
-Tidak ada dari artikel slash1sol (tidak terbaca). Angka 15s/1080p/30fps/450 frame di atas adalah parameter uji Sulat, bukan kursus ini.
+HTML 1920×1080, durasi 10 detik, clip dengan `data-start`/`data-duration`/`data-track-index`;
+GSAP timeline **paused** terdaftar di `window.__timelines`.
 
-## Lisensi
+| Elemen | Gerakan | Durasi | Ease | Mulai |
+|---|---|---|---|---|
+| Bulan | y 330→0 | 2,6 | power3.out | 0,2 |
+| Judul | y 420→0 + opacity | 2,4 | power4.out | 1,1 |
+| Judul (fade keluar) | opacity→0 | 0,5 | — | 6,8 |
+| End-card | masuk | 0,7 | — | 7,5 |
 
-Artikel X: tidak ada lisensi pakai ulang terbaca. Model: langganan/API OpenAI berbayar. Tool ekosistem: per repo seperti di atas.
+Judul di track **bawah** bulan: judul terbit dari balik horizon (z-index/urutan track adalah
+keputusan komposisi, bukan dekorasi). Demo merekreasi persis tabel ini dalam komposisi
+1920×1080 yang diskalakan responsif, dengan kontrol play/pause/scrub.
 
-## Tidak terverifikasi / deviasi
+## Workflow penulis
 
-- Seluruh kurikulum, peran agen, prompt, dan contoh hasil slash1sol: belum terverifikasi.
-- Demo lama dibiarkan (pipeline storyboard konsep orisinal berlabel sebagian terverifikasi). Tidak dibangun ulang 1:1 karena tidak ada sumber visual/teks yang bisa diukur.
-- Yang dibutuhkan dari live browser Maringai: buka artikel login, salin daftar bab/peran/tool/prompt persis, screenshot contoh hasil + media, catat tanggal dan apakah ada tautan repo/kit (gratis/berbayar).
+- Motion library: 1 gerakan per komponen, nama deskriptif, preview sebelum dipakai.
+- Ide dulu: minta 10 ide, lalu **berhenti** — manusia memilih sebelum produksi.
+- First cut 60fps + SFX di tiap hit.
+- Catatan revisi bertimestamp.
+- Self-review: tonton 2× dengan suara sebelum menyatakan selesai.
+- Paket 10 prompt: setup studio, reference breakdown, ideas first, first cut, self-review,
+  overnight /goal, 3D shot Blender, soundtrack tempo, animate still, fix render —
+  berparameter placeholder `{{FILE}}` `{{CONCEPT}}` `{{SECONDS}}` `{{WHO}}` dst.
+  (diringkas di demo/SKILL; teks panjang tidak disalin).
+
+## Lisensi / klaim belum terverifikasi
+
+- "GPT-6.3 Astra" sebagai model yang dipakai penulis, lisensi Apache 2.0 HyperFrames, dan
+  ±450 blok registry: klaim penulis, belum diverifikasi independen dalam gelombang ini.
+- Codex berbayar; Persistent mode berjam-jam tanpa brief ketat berisiko biaya.
+- Artikel X: tidak ada lisensi pakai ulang terbaca — ringkasan berkredit, perintah persis.
+
+## Deviasi
+
+- Teks judul/end-card dan gambar bulan-horizon demo adalah rekonstruksi kami mengikuti
+  parameter terukur; temuan browser tidak memuat teks persis komposisi contoh.
+- Demo memakai GSAP 3.14.2 vendor lokal repo (`../hyperframes/vendor/gsap.min.js`, pola
+  demo lain; batch ini hanya boleh mengubah index.html slug ini) dengan fallback CDN;
+  bila keduanya gagal panggung diam di frame awal.
+- Render MP4 HyperFrames tidak dijalankan; demo adalah komposisi HTML interaktifnya.
 
 ## Status fidelitas
 
-**partial terhalang** — artikel tidak terbaca (x.com terblokir policy); yang terverifikasi hanya judul/meta dan bahan dasar model dari sumber sekunder.
+**1:1 dengan deviasi tercatat** — prinsip, stack, perintah, dan parameter komposisi mengikuti
+temuan live browser; belum terverifikasi penuh karena tidak ada perbandingan screenshot
+sumber-vs-demo.
