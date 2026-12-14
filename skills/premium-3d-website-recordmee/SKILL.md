@@ -1,66 +1,67 @@
 ---
 name: premium-3d-website-recordmee
-description: Tautan mengarah ke 3d.
+description: Menilai penawaran premium RecordMee (3d.site.recordmee.com) — terverifikasi identik dengan root: hero prompt 3D + $49 countdown; label premium/award-winning hanya klaim pos kurator, isi paket belum terverifikasi.
 ---
 
 # Premium 3D Website (recordmee)
 
 ## Kapan dipakai
 
-Saat mengevaluasi referensi 3D kelas premium sebelum investasi implementasi.
+Saat mengevaluasi referensi 3D kelas premium sebelum investasi implementasi. [VERIFIED 2026-12-15]
+3d.site.recordmee.com, design.recordmee.com, dan recordmee.com menampilkan hero yang sama persis; tidak ada halaman premium terpisah yang terbaca. Hero itu: "Copy 3D website
+prompts. Build yours in one click.", penawaran "$49" dengan countdown 1 jam, dan
+"Works with" Claude, Cursor, Windsurf, Lovable (ikon via jsDelivr thesvg).
 
 ## Input
 
-- Referensi 3D premium
-- Anggaran bila berbayar
+- Referensi desain 3D
+- Aset merek sendiri
+- Keputusan anggaran bila membeli paket $49 (periode/isi belum terverifikasi)
 
 ## Workflow
 
-Instalasi/akses: `Tidak ada instalasi terverifikasi; verifikasi penawaran di recordmee.com`
+Instalasi/akses: `Tidak ada instalasi; buka https://3d.site.recordmee.com/ di browser live`
 
-1. Buka 3d.site.recordmee.com dan catat redirect ke recordmee.com.
-2. Verifikasi manual apakah ada halaman/template premium 3D.
-3. Baca ketentuan harga, lisensi, dan atribusi sebelum membeli.
-4. Pilih referensi gerak/kamera, lalu buat aset sendiri.
-5. Implementasikan dengan three.js dan ukur FPS.
-6. Audit kemiripan dan hak pakai sebelum publikasi.
+1. Buka 3d.site.recordmee.com di browser live; catat URL akhir persis dan apakah ada halaman premium terpisah dari root.
+2. Telusuri katalog prompt 3D-nya; catat mana yang gratis vs terkunci $49.
+3. Baca ketentuan lisensi/atribusi sebelum menyalin atau membeli prompt apa pun.
+4. Tulis ulang konsep dengan aset dan merek sendiri; jangan tempel prompt berbayar ke repo publik.
+5. Bangun prototipe (mis. three.js CDN) dari referensi gerak/kamera, bukan dari aset kreator.
+6. Bandingkan hasil dengan referensi dan audit kemiripan sebelum publikasi.
 
 Catatan pelaksanaan:
 
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+- Stack situs RecordMee sendiri tidak terverifikasi; jangan klaim three.js/React atas namanya.
+- Countdown 1 jam adalah pola urgensi penawaran; verifikasi harga akhir di checkout, bukan di hero.
 
 ## Output
 
-- Konsep situs 3D interaktif lanjutan
+- Konsep situs 3D interaktif lanjutan + keputusan beli/tidak paket $49
 
 Contoh penggunaan: Menilai referensi situs 3D premium untuk landing page produk flagship.
 
 ## QA/verifikasi
 
-- Konfirmasi halaman, harga, dan lisensi langsung di situs.
-- Uji prototipe di GPU kelas menengah.
-- Pastikan aset final milik sendiri/berlisensi.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- Buka ulang URL sumber dan catat URL akhir + tanggal sebelum mengutip fitur/harga.
+- Bandingkan hasil dengan referensi; pastikan aset final milik sendiri/berlisensi.
+- Periksa tampilan mobile dan desktop, keadaan hover/fokus, dan prefers-reduced-motion.
+- Ukur performa (FPS/bobot halaman) bila memakai 3D.
 
 ## Jebakan umum
 
-- Klaim premium/harga tidak terverifikasi karena redirect ke root.
+- Label premium/award-winning berasal dari pos kurator pihak ketiga, bukan situsnya; isi & periode paket $49 belum terverifikasi.
 - Membeli tanpa membaca lisensi dapat membatasi pemakaian komersial.
 - Efek 3D berat dapat merusak konversi di mobile.
+- Jangan menyalin aset/desain kreator tanpa hak dan atribusi.
+- Prompt siap pakai dapat menghasilkan tiruan yang terlalu dekat.
 
 ## Sumber + lisensi
 
 - Sumber awal: https://t.co/aRPiM1ou6x
 - URL ter-resolve: https://3d.site.recordmee.com/
-- Status HTTP saat dicek: 200
+- Dossier: research/premium-3d-website-recordmee.md (dibuka 2026-12-15)
 - Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
 - Tingkat verifikasi: partial.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
 
 ## Checklist rilis
 

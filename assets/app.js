@@ -111,6 +111,11 @@ function normalizeEntry(raw, isLocal) {
     example_path: String(e.example_path || ""),
     demo: String(e.demo || ""),
     demo_screenshot: String(e.demo_screenshot || ""),
+    materials: asArray(e.materials),
+    research: String(e.research || ""),
+    comparison: String(e.comparison || ""),
+    fidelity: String(e.fidelity || ""),
+    example_video: String(e.example_video || ""),
     _local: !!isLocal
   };
 }
@@ -476,6 +481,7 @@ function detailHtml(entry) {
   meta.push(["Kategori", escapeHtml(cat.label)]);
   meta.push(["Lisensi", escapeHtml(entry.license || "Tidak diketahui")]);
   if (entry.status) meta.push(["Status", escapeHtml(entry.status)]);
+  if (entry.fidelity) meta.push(["Fidelitas deep dive", escapeHtml(entry.fidelity)]);
   if (entry.http_status != null && entry.http_status !== "") {
     meta.push(["HTTP sumber", escapeHtml(String(entry.http_status))]);
   }
@@ -511,8 +517,9 @@ function detailHtml(entry) {
 
   var demoSection = demo
     ? "<section class=\"detail-section demo-section\"><h2>Demo hidup — desain UI &amp; interaksinya</h2>" +
-      "<p class=\"demo-note\">Demo konsep orisinal yang meniru fungsi dan gaya entri ini, " +
-      "bukan produk aslinya. Klik, geser, dan coba kontrolnya langsung di bingkai ini.</p>" +
+      "<p class=\"demo-note\">" + escapeHtml(entry.fidelity
+        ? "Status fidelitas: " + entry.fidelity + ". Bahan dan deviasi tercatat di dossier riset."
+        : "Demo ini belum melewati deep dive 1:1.") + "</p>" +
       "<div class=\"demo-frame-wrap\"><iframe class=\"demo-frame\" src=\"" + escapeHtml(demo) +
       "\" title=\"Demo hidup " + escapeHtml(entry.title) +
       "\" loading=\"lazy\" sandbox=\"allow-scripts\"></iframe></div>" +
@@ -566,6 +573,17 @@ function detailHtml(entry) {
     demoSection +
     "<div class=\"detail-layout\">" +
       "<div>" +
+        (entry.materials.length
+          ? "<section class=\"detail-section\"><h2>Bahan asli yang dipakai penulis</h2><ul>" +
+            entry.materials.map(function (m) { return "<li>" + escapeHtml(m) + "</li>"; }).join("") +
+            "</ul>" + (entry.research
+              ? "<p><a href=\"" + escapeHtml(safeUrl(entry.research)) + "\" target=\"_blank\" rel=\"noopener\">Dossier riset lengkap ↗</a></p>"
+              : "") + "</section>"
+          : "") +
+        (entry.example_video
+          ? "<section class=\"detail-section\"><h2>Video contoh</h2><video controls preload=\"metadata\" style=\"width:100%\" src=\"" +
+            escapeHtml(safeUrl(entry.example_video)) + "\"></video></section>"
+          : "") +
         flow +
         io +
         (entry.example_use
@@ -583,6 +601,12 @@ function detailHtml(entry) {
             "\" alt=\"Screenshot demo " + escapeHtml(entry.title) +
             "\" loading=\"lazy\"><figcaption>" + escapeHtml(entry.demo_screenshot) +
             "</figcaption></figure></section>"
+          : "") +
+        (entry.comparison
+          ? "<section class=\"detail-section\"><h2>Perbandingan sumber vs hasil</h2>" +
+            "<figure class=\"detail-figure\"><img src=\"" + escapeHtml(safeUrl(entry.comparison)) +
+            "\" alt=\"Perbandingan sumber dan hasil " + escapeHtml(entry.title) +
+            "\" loading=\"lazy\"></figure></section>"
           : "") +
         "<section class=\"detail-section\"><h2>Contoh visual</h2>" + figure + "</section>" +
       "</aside>" +

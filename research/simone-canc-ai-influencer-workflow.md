@@ -1,0 +1,43 @@
+# Deep Dive — SimoneCanc AI Influencer Workflow
+
+Tanggal riset: 2026-12-15. Status fidelitas: **partial terhalang**.
+
+## Sumber yang benar-benar dibuka
+
+| Sumber | Tanggal | Yang terbukti |
+|---|---|---|
+| https://simonecanc.com/ | 2026-12-15 | Judul "SimoneCanc - AI Prompts & Workflows"; hero dua baris dengan aksen miring: "You read the post. Now *get the workflow.*"; instruksi tempel tautan tweet → dapat prompt + workflow di balik video; bagian "How it *works.*" langkah 1: salin tautan pos (Share → Copy link) [VERIFIED teks halaman publik] |
+| Katalog repo (pemeriksaan sebelumnya) | — | Meta: prompt, alat, workflow di balik video AI Simone Canciello; resource berupa Claude skill / file .md [LIKELY — meta tak tampil ulang di fetch kali ini] |
+| https://ulazai.com/jean-phil-ai/ + https://top5apps.ai/news/ai-lord-farquaad-jean-phil-2-who-made-it-how-to/ (hasil pencarian) | 2026-12-15 | Metode publik Canciello (pos 1 Okt 2026): character sheet dibuat dengan ChatGPT + foto referensi, lalu swap orang di video referensi menjaga gerak/grading/kualitas kamera; model disebut Seedance 2.5 "edit with references" [LIKELY — dua sumber sekunder konsisten] |
+
+Tidak dilakukan: menempel tautan, follow, mengunduh skill/.md gerbang.
+
+## Bahan workflow penulis (nama / peran / bukti)
+
+| Bahan | Peran | Bukti |
+|---|---|---|
+| Tautan pos X → prompt + workflow per video | Produk situs: satu resource per pos | [VERIFIED] teks halaman |
+| Claude skill / file .md | Format resource unduhan | [LIKELY] meta katalog |
+| ChatGPT + foto referensi | Membuat character sheet (orang fiktif dari beberapa sudut) | [LIKELY] UlazAI |
+| Seedance 2.5 edit-with-references | Swap karakter ke video referensi, gerak dipertahankan | [LIKELY] Top5Apps |
+| Prompt swap penulis (pendek, dibagikan publik, berkredit Simone Canciello): "replace the person in {video} with this character {pic}. keep the same motion, color grading and camera quality." | Inti teknik | [LIKELY] dikutip dua sumber sekunder |
+
+## Parameter desain halaman publik terukur
+
+- Struktur [VERIFIED]: hero editorial dua baris, kata kunci dimiringkan ("get the workflow", "works") — aksen italic adalah satu-satunya sinyal tipografi yang terukur dari teks; kolom tempel tautan; bagian "How it works" bernomor.
+- Warna hex, nama font, ukuran, easing: **tidak terukur** (fetch teks saja). Serif+italic di demo meniru sinyal italic terverifikasi; paletnya rekonstruksi.
+- Harga: tidak tampil di teks publik yang terbaca; gerbang = tautan pos (+ kemungkinan follow menurut katalog [LIKELY]).
+
+## Lisensi & etika
+
+Lisensi resource belum terverifikasi. Teknik swap orang hanya sah untuk karakter fiktif sendiri / orang yang menyetujui; meniru wajah influencer nyata = risiko hak publisitas dan peniruan identitas. Demo memakai figur prosedural abstrak, bukan wajah siapa pun.
+
+## Deviasi dari 1:1 + alasan
+
+1. Hero + "cara kerja" ditiru strukturnya dengan teks Indonesia ditulis ulang; aksen italic dipertahankan karena terverifikasi, warna/font persis tidak diklaim.
+2. Character sheet di demo adalah diagram prosedural (depan/belakang/close-up abstrak), bukan gambar karakter penulis.
+3. Kolom tautan demo validasi lokal saja; resource asli tetap di balik gerbang sumber.
+
+## Yang tidak terverifikasi
+
+Isi skill/.md per pos, langkah 2–3 "How it works" di bawah lipatan teks, harga/lisensi, model persis yang dipakai di tiap video terbaru.

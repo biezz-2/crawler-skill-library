@@ -1,145 +1,248 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apps SDK Examples — Demo Konsep</title>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps SDK Examples — widget Pizzaz asli (list + carousel)</title>
 <style>
-:root{--paper:#f5efe3;--ink:#1a1712;--accent:#1d4ed8;--muted:#6b6252;--line:#ddd2ba}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{max-width:1180px;margin:auto;padding:26px 28px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
-.sub{color:var(--muted);max-width:580px;margin:0}
-.badges{display:flex;gap:8px;flex-wrap:wrap}
-.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
-.badge.warn{border-color:#92400e;color:#92400e;background:#92400e14}
-main{max-width:1180px;margin:auto;padding:18px 28px 40px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
-.thumb{background:#fffdf6;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;font:inherit;transition:.22s}
-.thumb:hover{transform:translateY(-2px);border-color:var(--ink)}
-.thumb.on{border-color:var(--accent);box-shadow:5px 5px 0 #1d4ed82b}
-.thumb .mini{height:96px;border-radius:11px;margin-bottom:13px;position:relative;overflow:hidden}
-.thumb h3{margin:0 0 3px;font-size:16px}.thumb p{margin:0;color:var(--muted);font-size:13px}
-.mini-weather{background:linear-gradient(150deg,#1d4ed8,#0e2a73)}
-.mini-weather::after{content:"24°";position:absolute;left:14px;bottom:8px;font-family:Georgia,serif;font-size:38px;color:#fff}
-.mini-weather::before{content:"";position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;background:#f5c86b;box-shadow:0 0 0 8px #f5c86b33}
-.mini-map{background:#e3dcc6}
-.mini-map::before{content:"";position:absolute;inset:0;background:
- linear-gradient(24deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%),
- linear-gradient(-38deg,transparent 60%,#fff 60%,#fff 67%,transparent 67%),
- linear-gradient(90deg,transparent 68%,#c9d8b8 68%)}
-.mini-map::after{content:"";position:absolute;left:58%;top:30%;width:16px;height:16px;border-radius:50% 50% 50% 0;background:#be185d;transform:rotate(-45deg);border:2.5px solid #fff}
-.mini-cal{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:12px}
-.mini-cal i{background:#efe7d3;border-radius:5px}.mini-cal i.hot{background:var(--accent)}
-.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
-.chat{background:#fffdf6;border:1.5px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 #1a171214}
-.chat .who{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.bubble{background:#efe7d3;border-radius:16px 16px 16px 4px;padding:13px 17px;max-width:88%;line-height:1.5;margin-bottom:16px}
-.widget{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;animation:in .4s ease}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.w-weather{background:linear-gradient(155deg,#1d4ed8,#0e2a73);color:#fff;padding:24px}
-.w-weather .city{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
-.w-weather .temp{font-family:Georgia,serif;font-size:76px;line-height:1;margin:8px 0 2px}
-.w-weather .days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}
-.w-weather .days div{background:#ffffff1f;border-radius:11px;padding:10px 6px;text-align:center;font-size:12.5px}
-.w-weather .days b{display:block;font-size:16px;margin-top:3px}
-.w-map{background:#e9e2cd;padding:0}
-.w-map .canvas{height:210px;position:relative;background:
- linear-gradient(24deg,transparent 45%,#fffdf6 45%,#fffdf6 53%,transparent 53%),
- linear-gradient(-35deg,transparent 58%,#fffdf6 58%,#fffdf6 65%,transparent 65%),
- linear-gradient(90deg,#d7e2c2 0 30%,transparent 30%),#e9e2cd}
-.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;border:2.5px solid #fff;box-shadow:0 4px 10px #0003;cursor:pointer;transition:.2s}
-.pin:hover{transform:scale(1.18)}
-.w-map .list{padding:8px 18px 14px;background:#fffdf6}
-.w-map .list div{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.w-map .list span{color:var(--muted)}
-.w-cal{background:#fffdf6;padding:22px}
-.w-cal .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-.w-cal .head b{font-family:Georgia,serif;font-size:22px}
-.w-cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13.5px}
-.w-cal .grid span{padding:9px 0;border-radius:9px;color:var(--muted)}
-.w-cal .grid span.d{color:var(--ink);background:#f3ecdb}
-.w-cal .grid span.hot{background:var(--accent);color:#fff;font-weight:700}
-.w-cal .agenda{margin-top:16px;display:grid;gap:9px;font-size:14px}
-.w-cal .agenda div{display:flex;gap:12px;border-left:3.5px solid var(--accent);padding-left:12px}
-.w-cal .agenda time{font-family:ui-monospace,monospace;color:var(--muted)}
-.manifest{background:#16130e;color:#e8dfca;border-radius:16px;padding:20px 22px}
-.manifest .k{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9db8f5;margin-bottom:12px}
-.manifest pre{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
-.manifest .key{color:#9db8f5}.manifest .str{color:#7ee2a0}
-.note{margin-top:16px;background:#fffdf6;border:1.5px solid var(--ink);border-radius:16px;padding:18px}
-.note h3{font-family:Georgia,serif;margin:0 0 6px;font-size:19px}
-.note p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-.foot{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
-@media(max-width:900px){.gallery,.layout{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><div><div class="cat">Web-UI · Contoh Aplikasi SDK Agen</div><h1>Apps SDK Examples</h1>
-<p class="sub">Galeri contoh aplikasi kecil yang hidup di dalam percakapan agen: widget cuaca, peta daftar, dan kalender. Klik contoh untuk melihat widget dan manifest mock-nya.</p></div>
-<div class="badges"><span class="badge warn">Sebagian terverifikasi</span><span class="badge">Demo konsep orisinal</span></div></header>
-<main>
-<div class="gallery" id="gallery"></div>
-<div class="layout">
-<section class="chat"><div class="who">Pengguna</div><div class="bubble" id="ask"></div>
-<div class="who">Agen · widget aplikasi</div><div class="widget" id="widget"></div></section>
-<div>
-<section class="manifest"><div class="k">Struktur manifest — mock buatan demo ini</div><pre id="manifest"></pre></section>
-<div class="note"><h3 id="noteTitle"></h3><p id="noteBody"></p></div>
-</div></div></main>
-<p class="foot">Widget dan manifest di halaman ini orisinal untuk mempelajari polanya; bukan contoh resmi dari repo. Repo contoh Apps SDK terverifikasi via GitHub API (lisensi MIT), tetapi halaman reponya memberi 403 saat dicek, jadi detail contoh aslinya tidak diklaim di sini.</p>
+  /* Ukuran/warna diterjemahkan 1:1 dari kelas Tailwind di src/pizzaz-list/index.jsx,
+     src/pizzaz-carousel/{index,PlaceCard}.jsx (repo openai-apps-sdk-examples, MIT).
+     Font mewarisi host seperti widget aslinya. */
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f7f5;color:#0d0d0d;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:880px;margin:auto;padding:30px 20px 44px}
+  .head h1{font-size:24px;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+  .head p{margin:0 0 6px;color:rgba(0,0,0,.65);font-size:14.5px;line-height:1.65;max-width:74ch}
+  .toolchip{display:flex;gap:8px;align-items:center;margin:16px 0 10px;flex-wrap:wrap;
+    font:12.5px ui-monospace,Menlo,Consolas,monospace;color:rgba(0,0,0,.6)}
+  .toolchip b{color:#0d0d0d;font-weight:600}
+  .toolchip .dot{width:7px;height:7px;border-radius:50%;background:#10a37f;display:inline-block;flex:none}
+  .src{font:12px ui-monospace,Menlo,Consolas,monospace;color:rgba(0,0,0,.45);margin:10px 0 22px;line-height:1.6}
+  .list{background:#fff;color:#000;padding:0 16px 8px;border:1px solid rgba(0,0,0,.1);
+    border-radius:16px;overflow:hidden}
+  @media(min-width:640px){.list{border-radius:24px}}
+  .list-head{display:flex;align-items:center;gap:16px;border-bottom:1px solid rgba(0,0,0,.05);padding:16px 0}
+  .list-head img{width:64px;height:64px;aspect-ratio:1;border-radius:12px;object-fit:cover;background:#f0f0f0}
+  @media(min-width:640px){.list-head img{width:72px;height:72px}}
+  .list-head .t{font-size:16px;font-weight:500}
+  @media(min-width:640px){.list-head .t{font-size:20px}}
+  .list-head .s{font-size:14px;color:rgba(0,0,0,.6)}
+  .list-head .sp{flex:1;display:none;justify-content:flex-end;padding-right:8px}
+  @media(min-width:640px){.list-head .sp{display:flex}}
+  .btn{font:inherit;font-size:14px;font-weight:500;background:#0d0d0d;color:#fff;border:0;
+    border-radius:999px;padding:9px 16px;cursor:pointer}
+  .btn:hover{background:#2a2a2a}
+  .btn:focus-visible{outline:2px solid #0d0d0d;outline-offset:2px}
+  .btn.sm{font-size:13px;padding:7px 13px}
+  .btn.block{width:100%}
+  .save-mobile{padding:8px 0}
+  @media(min-width:640px){.save-mobile{display:none}}
+  .row{padding:0 12px;margin:0 -8px;border-radius:16px}
+  .row:hover{background:rgba(0,0,0,.05)}
+  .row-in{display:flex;width:100%;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,.05)}
+  .row:hover .row-in{border-bottom-color:transparent}
+  .row .main{padding:12px 12px 12px 0;min-width:0;width:100%}
+  @media(min-width:640px){.row .main{width:60%}}
+  .row .flex{display:flex;align-items:center;gap:12px}
+  .row img.thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;
+    box-shadow:0 0 0 1px rgba(0,0,0,.05);background:#f0f0f0}
+  @media(min-width:640px){.row img.thumb{width:44px;height:44px}}
+  .row .rank{width:12px;text-align:right;font-size:14px;color:rgba(0,0,0,.4);display:none}
+  @media(min-width:640px){.row .rank{display:block}}
+  .row .name{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;max-width:40ch}
+  .row .meta{margin-top:4px;display:flex;align-items:center;gap:12px;color:rgba(0,0,0,.7);font-size:14px}
+  @media(min-width:640px){.row .meta{margin-top:1px}}
+  .row .meta .rate{display:flex;align-items:center;gap:4px}
+  @media(min-width:640px){.row .city-m{display:none}}
+  .row .city{display:none;text-align:right;padding:8px 12px;font-size:14px;
+    color:rgba(0,0,0,.6);white-space:nowrap;flex:1}
+  @media(min-width:640px){.row .city{display:block}}
+  .row .act{padding:8px 0;white-space:nowrap;display:flex;justify-content:flex-end}
+  .ghost{background:none;border:0;border-radius:999px;width:36px;height:36px;cursor:pointer;
+    display:grid;place-items:center;color:#0d0d0d}
+  .ghost:hover{background:rgba(0,0,0,.06)}
+  .ghost:focus-visible{outline:2px solid #0d0d0d;outline-offset:1px}
+  .ghost.saved{color:#10a37f}
+  .car-wrap{position:relative;background:#fff;padding:20px 0;border:1px solid rgba(0,0,0,.1);
+    border-radius:16px;overflow:hidden}
+  @media(min-width:640px){.car-wrap{border-radius:24px}}
+  .car{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+  .car::-webkit-scrollbar{display:none}
+  .car:active{cursor:grabbing}
+  .car-track{display:flex;gap:16px;align-items:stretch;padding:0 20px;width:max-content}
+  .card{min-width:220px;max-width:220px;width:65vw;user-select:none;display:flex;flex-direction:column;
+    scroll-snap-align:center}
+  @media(min-width:640px){.card{width:220px}}
+  .card img{width:100%;aspect-ratio:1;border-radius:16px;object-fit:cover;
+    box-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.06);background:#f0f0f0}
+  .card .nm{font-size:16px;font-weight:500;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .mt{font-size:12px;margin-top:4px;color:rgba(0,0,0,.6);display:flex;align-items:center;gap:4px}
+  .card .ds{font-size:14px;margin-top:8px;color:rgba(0,0,0,.8);flex:1;line-height:1.45}
+  .card .cta{margin-top:20px}
+  .edge{position:absolute;top:0;bottom:0;width:12px;z-index:5;pointer-events:none;
+    opacity:0;transition:opacity .2s}
+  .edge.l{left:0;border-left:1px solid rgba(0,0,0,.15);
+    background:linear-gradient(to right,rgba(0,0,0,.1),transparent);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#fff 30%,#fff 70%,transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#fff 30%,#fff 70%,transparent 100%)}
+  .edge.r{right:0;border-right:1px solid rgba(0,0,0,.15);
+    background:linear-gradient(to left,rgba(0,0,0,.1),transparent);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#fff 30%,#fff 70%,transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#fff 30%,#fff 70%,transparent 100%)}
+  .edge.on{opacity:1}
+  .arrows{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px 0}
+  .arrow{width:36px;height:36px;border-radius:999px;border:1px solid rgba(0,0,0,.15);
+    background:#fff;cursor:pointer;display:grid;place-items:center;color:#0d0d0d}
+  .arrow:disabled{opacity:.3;cursor:default}
+  .arrow:focus-visible{outline:2px solid #0d0d0d;outline-offset:2px}
+  .state{margin-top:18px;background:#0d0d0d;color:#d6d6d6;border-radius:14px;padding:16px 18px;
+    font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+  .state b{color:#fff}
+  .note{margin-top:18px;color:rgba(0,0,0,.6);font-size:13px;line-height:1.7;max-width:80ch}
+  .note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <h1>Apps SDK Examples — widget Pizzaz aslinya</h1>
+    <p>Dua widget dari repo GitHub <b>openai/openai-apps-sdk-examples</b> (MIT) dibangun
+      ulang dari source JSX-nya: data 10 tempat dari <code>src/pizzaz/markers.json</code>,
+      gambar asli contohnya (disalin lokal ke <code>img/</code> agar demo offline), ukuran
+      persis kelas Tailwind-nya. Di ChatGPT, widget ini dirender host sebagai hasil tool
+      MCP; di sini host-nya disimulasikan lokal (lihat panel <code>widgetState</code>).</p>
+  </div>
+
+  <div class="toolchip"><span class="dot"></span><span>tool <b>pizza-list</b> · template widget <b>pizza-list.html</b> · _meta openai/outputTemplate</span></div>
+  <div class="list" id="list" aria-label="Widget National Best Pizza List"></div>
+  <p class="src">sumber: src/pizzaz-list/index.jsx — menampilkan 7 dari 10 tempat; tombol + dan Save List di contoh asli tanpa handler, di sini meniru setWidgetState</p>
+
+  <div class="toolchip"><span class="dot"></span><span>tool <b>pizza-carousel</b> · template widget <b>pizza-carousel.html</b> · Embla align:center, containScroll:trimSnaps</span></div>
+  <div class="car-wrap">
+    <div class="edge l" id="edgeL"></div><div class="edge r" id="edgeR"></div>
+    <div class="car" id="car" aria-label="Carousel tempat pizza, bisa digeser">
+      <div class="car-track" id="track"></div>
+    </div>
+    <div class="arrows">
+      <button class="arrow" id="prev" type="button" aria-label="Sebelumnya"></button>
+      <button class="arrow" id="next" type="button" aria-label="Berikutnya"></button>
+    </div>
+  </div>
+  <p class="src">sumber: src/pizzaz-carousel/index.jsx + PlaceCard.jsx — kartu 220px, gambar 1:1 radius 16px, gradien tepi 12px transisi 200ms, 10 tempat</p>
+
+  <div class="state" id="state" aria-live="polite"></div>
+
+  <p class="note">Cara kerja aslinya: server MCP (Python/Node di repo) mengekspos tools;
+    hasil tool membawa structured content + <code>_meta</code> berisi
+    <code>openai/outputTemplate</code> dan <code>openai/widgetAccessible: true</code>;
+    host ChatGPT merender bundle widget-nya dan menyuntik <code>window.openai</code>
+    (<code>toolInput/toolOutput/theme/displayMode/widgetState</code> + aksi
+    <code>callTool/setWidgetState/sendFollowUpMessage/requestDisplayMode/openExternal</code>).
+    Contoh lain di repo: peta Pizzaz (Mapbox), pizzaz-shop, shopping-cart, solar-system 3D,
+    kitchen-sink-lite (seluruh permukaan API), cards-against-ai, mixed-auth.
+    Stack: React 19.1.1, Vite 7, Tailwind 4.1.11, @openai/apps-sdk-ui 0.2.1, lucide-react,
+    Embla 8. Gambar © OpenAI dari aset contohnya. Dossier:
+    <code>research/apps-sdk-examples.md</code>.</p>
+</div>
 <script>
-const APPS=[
-{name:"Widget Cuaca",desc:"Prakiraan ringkas di dalam obrolan",mini:"mini-weather",
- ask:"Besok di Bandung hujan tidak? Saya mau bersepeda pagi.",
- widget:`<div class="w-weather"><div class="city">Bandung · besok</div><div class="temp">24°</div>
- <div>Cerah berawan, peluang hujan 10% sebelum pukul 10.00.</div>
- <div class="days"><div>06.00<b>19°</b></div><div>08.00<b>22°</b></div><div>10.00<b>25°</b></div><div>12.00<b>27°</b></div><div>14.00<b>26°</b></div></div></div>`,
- manifest:{nama:"cuaca-ringkas",versi:"0.1.0",widget:"kartu-cuaca",izin:["lokasi-perkiraan"],aksi:["ganti-kota","perbarui"]},
- note:["Pola: jawaban + bukti visual","Agen menjawab singkat dalam teks, widget memikul detail per jam yang sulit dibaca sebagai paragraf."]},
-{name:"Peta Daftar Tempat",desc:"Hasil pencarian tempat yang bisa dijelajahi",mini:"mini-map",
- ask:"Carikan kedai kopi yang buka sampai malam dekat Dago.",
- widget:`<div class="w-map"><div class="canvas">
- <span class="pin" style="left:22%;top:34%">1</span><span class="pin" style="left:52%;top:58%">2</span><span class="pin" style="left:74%;top:26%">3</span></div>
- <div class="list">
- <div><b>1 · Kopi Senja</b><span>350 m · s.d. 23.00</span></div>
- <div><b>2 · Ruang Baca Kafe</b><span>600 m · s.d. 22.00</span></div>
- <div><b>3 · Teras Pagi</b><span>900 m · s.d. 21.00</span></div></div></div>`,
- manifest:{nama:"peta-tempat",versi:"0.1.0",widget:"peta-daftar",izin:["lokasi-perkiraan"],aksi:["pilih-tempat","petunjuk-arah"]},
- note:["Pola: peta dan daftar saling menunjuk","Pin bernomor yang sama dengan daftar membuat mata tidak perlu menebak pasangan lokasi dan nama."]},
-{name:"Kalender Agenda",desc:"Jadwal bulan ini tanpa keluar obrolan",mini:"mini-cal",
- ask:"Tampilkan agenda saya minggu depan, ada hari yang kosong?",
- widget:`<div class="w-cal"><div class="head"><b>Desember 2026</b><span style="color:var(--muted);font-size:13px">minggu ke-3</span></div>
- <div class="grid" id="calGrid"></div>
- <div class="agenda">
- <div><time>Sen 14</time><span>Tinjauan desain mingguan</span></div>
- <div><time>Rab 16</time><span>Rilis versi 0.3 — jendela sore</span></div>
- <div><time>Jum 18</time><span>Kosong — cocok untuk fokus</span></div>
- </div></div>`,
- manifest:{nama:"agenda-bulanan",versi:"0.1.0",widget:"kalender",izin:["baca-kalender"],aksi:["pilih-tanggal","buat-acara"]},
- note:["Pola: ringkasan dulu, detail menyusul","Grid bulan memberi gambaran kepadatan; agenda teks di bawah menjawab pertanyaan sebenarnya: hari mana yang kosong."]}];
-const gallery=document.getElementById("gallery"),widget=document.getElementById("widget"),
-ask=document.getElementById("ask"),manifest=document.getElementById("manifest");
-APPS.forEach((a,i)=>{const b=document.createElement("button");b.className="thumb";
- const mini=a.mini==="mini-cal"
-  ?`<div class="mini mini-cal">${Array.from({length:28},(_,d)=>`<i class="${[13,15,17].includes(d)?"hot":""}"></i>`).join("")}</div>`
-  :`<div class="mini ${a.mini}"></div>`;
- b.innerHTML=`${mini}<h3>${a.name}</h3><p>${a.desc}</p>`;
- b.onclick=()=>show(i);gallery.appendChild(b)});
-function fmtManifest(m){
- const lines=Object.entries(m).map(([k,v])=>{
-  const val=Array.isArray(v)?"["+v.map(x=>`<span class="str">"${x}"</span>`).join(", ")+"]":`<span class="str">"${v}"</span>`;
-  return `  <span class="key">"${k}"</span>: ${val}`});
- return "{\n"+lines.join(",\n")+"\n}";
+/* Data persis src/pizzaz/markers.json (10 tempat); thumbnail lokal img/pizzaz-N.webp */
+const PLACES=[
+ {id:'nova-slice-lab',name:'Nova Slice Lab',description:'Award‑winning Neapolitan pies in North Beach.',city:'North Beach',rating:4.8,price:'$$$',img:'img/pizzaz-1.webp'},
+ {id:'midnight-marinara',name:'Midnight Marinara',description:'Focaccia‑style squares, late‑night favorite.',city:'North Beach',rating:4.6,price:'$',img:'img/pizzaz-2.webp'},
+ {id:'cinder-oven-co',name:'Cinder Oven Co.',description:'Thin‑crust classics on 18th Street.',city:'Mission',rating:4.5,price:'$$',img:'img/pizzaz-3.webp'},
+ {id:'neon-crust-works',name:'Neon Crust Works',description:'Deep‑dish and cornmeal crust favorites.',city:'Alamo Square',rating:4.5,price:'$$',img:'img/pizzaz-6.webp'},
+ {id:'luna-pie-collective',name:'Luna Pie Collective',description:'Wood‑fired pies and burrata in North Beach.',city:'North Beach',rating:4.6,price:'$$',img:'img/pizzaz-4.webp'},
+ {id:'bricklight-deep-dish',name:'Bricklight Deep Dish',description:'Chicago‑style pies from Tony Gemignani.',city:'North Beach',rating:4.4,price:'$$$',img:'img/pizzaz-5.webp'},
+ {id:'garden-ember-pies',name:'Garden Ember Pies',description:'Neighborhood spot with seasonal toppings.',city:'Lower Haight',rating:4.4,price:'$$',img:'img/pizzaz-1.webp'},
+ {id:'atlas-fire-pizzeria',name:'Atlas Fire Pizzeria',description:'Sourdough, wood‑fired pies near Nob Hill.',city:'Nob Hill',rating:4.6,price:'$$$',img:'img/pizzaz-2.webp'},
+ {id:'circuit-slice-garage',name:'Circuit Slice Garage',description:'Crispy‑edged Detroit‑style in SoMa.',city:'SoMa',rating:4.5,price:'$$',img:'img/pizzaz-3.webp'},
+ {id:'velvet-mozza-lounge',name:'Velvet Mozza Lounge',description:'Bianca pies and cocktails near Yerba Buena.',city:'Yerba Buena',rating:4.3,price:'$$',img:'img/pizzaz-6.webp'},
+];
+const star='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.123 2.123 0 0 0 1.597-1.16z"/></svg>';
+const plus='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>';
+const check='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+const arrowL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>';
+const arrowR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+/* Simulasi window.openai host (types.ts): widgetState + setWidgetState */
+const host={theme:'light',displayMode:'inline',widgetState:{saved:[]}};
+function renderState(){
+  document.querySelector('#state').innerHTML=
+`<b>window.openai</b> (simulasi host lokal)
+  theme: "${host.theme}" · displayMode: "${host.displayMode}"
+  widgetState: ${JSON.stringify(host.widgetState)}
+  → setWidgetState() dipanggil tiap tombol + / Save List`;
 }
-function show(i){const a=APPS[i];
- [...gallery.children].forEach((b,j)=>b.classList.toggle("on",j===i));
- ask.textContent=a.ask;widget.innerHTML=a.widget;
- widget.style.animation="none";void widget.offsetWidth;widget.style.animation="";
- const grid=document.getElementById("calGrid");
- if(grid){const names=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
-  grid.innerHTML=names.map(n=>`<span>${n}</span>`).join("")+
-   Array.from({length:21},(_,d)=>`<span class="d ${[13,15,17].includes(d)?"hot":""}">${d+1}</span>`).join("");}
- manifest.innerHTML=fmtManifest(a.manifest);
- document.getElementById("noteTitle").textContent=a.note[0];
- document.getElementById("noteBody").textContent=a.note[1];
+function setWidgetState(next){host.widgetState=next;renderState();}
+
+const list=document.querySelector('#list');
+function renderList(){
+  const saved=host.widgetState.saved;
+  list.innerHTML=`
+  <div class="list-head">
+    <img src="img/title.webp" alt="">
+    <div><div class="t">National Best Pizza List</div>
+    <div class="s">A ranking of the best pizzerias in the world</div></div>
+    <div class="sp"><button class="btn" type="button" data-save>Save List${saved.length?` (${saved.length})`:''}</button></div>
+  </div>
+  ${PLACES.slice(0,7).map((p,i)=>`
+  <div class="row"><div class="row-in">
+    <div class="main"><div class="flex">
+      <img class="thumb" src="${p.img}" alt="${p.name}" loading="lazy">
+      <div class="rank">${i+1}</div>
+      <div style="min-width:0">
+        <div class="name">${p.name}</div>
+        <div class="meta"><span class="rate">${star}<span>${p.rating.toFixed(1)}</span></span>
+        <span class="city-m">${p.city}</span></div>
+      </div>
+    </div></div>
+    <div class="city">${p.city}</div>
+    <div class="act"><button class="ghost ${saved.includes(p.id)?'saved':''}" type="button"
+      data-add="${p.id}" aria-label="${saved.includes(p.id)?'Hapus':'Tambah'} ${p.name}"
+      aria-pressed="${saved.includes(p.id)}">${saved.includes(p.id)?check:plus}</button></div>
+  </div></div>`).join('')}
+  <div class="save-mobile"><button class="btn block" type="button" data-save>Save List${saved.length?` (${saved.length})`:''}</button></div>`;
+  list.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.add, cur=host.widgetState.saved;
+    setWidgetState({saved:cur.includes(id)?cur.filter(x=>x!==id):[...cur,id]});
+    renderList();
+  }));
+  list.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{
+    b.textContent=host.widgetState.saved.length?`Saved (${host.widgetState.saved.length})`:'Save List';
+    setTimeout(renderList,1400);
+  }));
 }
-show(0);
-</script></body></html>
+renderList(); renderState();
+
+const track=document.querySelector('#track');
+track.innerHTML=PLACES.map(p=>`
+  <div class="card">
+    <img src="${p.img}" alt="${p.name}" loading="lazy" draggable="false">
+    <div class="nm">${p.name}</div>
+    <div class="mt">${star}${p.rating.toFixed(1)}<span>· ${p.price}</span><span>· San Francisco</span></div>
+    <div class="ds">${p.description}</div>
+    <div class="cta"><button class="btn sm" type="button">Learn more</button></div>
+  </div>`).join('');
+
+const car=document.querySelector('#car'), prev=document.querySelector('#prev'), next=document.querySelector('#next');
+prev.innerHTML=arrowL; next.innerHTML=arrowR;
+function syncCar(){
+  const max=car.scrollWidth-car.clientWidth;
+  prev.disabled=car.scrollLeft<=2; next.disabled=car.scrollLeft>=max-2;
+  document.querySelector('#edgeL').classList.toggle('on',car.scrollLeft>2);
+  document.querySelector('#edgeR').classList.toggle('on',car.scrollLeft<max-2);
+}
+car.addEventListener('scroll',syncCar,{passive:true});
+prev.addEventListener('click',()=>car.scrollBy({left:-236,behavior:'smooth'}));
+next.addEventListener('click',()=>car.scrollBy({left:236,behavior:'smooth'}));
+let drag=null;
+car.addEventListener('pointerdown',e=>{drag={x:e.clientX,l:car.scrollLeft};car.setPointerCapture(e.pointerId)});
+car.addEventListener('pointermove',e=>{if(drag)car.scrollLeft=drag.l-(e.clientX-drag.x)});
+car.addEventListener('pointerup',()=>drag=null);
+car.addEventListener('pointercancel',()=>drag=null);
+syncCar();
+</script>
+</body>
+</html>

@@ -1,36 +1,38 @@
 ---
 name: 3d-website-dev-recordmee
-description: Tautan mengarah ke design.
+description: Memakai RecordMee (design.recordmee.com) sebagai referensi prompt situs 3D — headline terverifikasi "Copy 3D website prompts", penawaran $49, kompatibel Claude/Cursor/Windsurf/Lovable; isi prompt berbayar dan belum terverifikasi lisensinya.
 ---
 
 # 3D Website Dev (recordmee)
 
 ## Kapan dipakai
 
-Saat butuh inspirasi dan prompt awal untuk situs 3D, bukan aset jadi.
+Saat butuh inspirasi prompt awal untuk situs 3D, bukan aset jadi. [VERIFIED 2026-12-15]
+design.recordmee.com dan recordmee.com menampilkan hero yang sama: "Copy 3D website
+prompts. Build yours in one click.", penawaran "$49" dengan countdown 1 jam, dan
+"Works with" Claude, Cursor, Windsurf, Lovable (ikon via jsDelivr thesvg).
 
 ## Input
 
 - Referensi desain 3D
 - Aset merek sendiri
+- Keputusan anggaran bila membeli paket $49 (periode/isi belum terverifikasi)
 
 ## Workflow
 
-Instalasi/akses: `Tidak ada instalasi terverifikasi; gunakan sebagai referensi di recordmee.com`
+Instalasi/akses: `Tidak ada instalasi; buka https://design.recordmee.com/ di browser live`
 
-1. Buka design.recordmee.com dan catat redirect ke recordmee.com.
-2. Cari video/referensi desain 3D yang relevan.
-3. Baca prompt/skill dan ketentuan atribusi kreatornya.
-4. Tulis ulang konsep dengan aset dan merek sendiri.
-5. Bangun prototipe 3D (mis. three.js) dari referensi gerak/kamera.
-6. Bandingkan hasil dengan referensi tanpa menyalin aset kreator.
+1. Buka design.recordmee.com di browser live; catat URL akhir persis (alat teks 2026-12-15 tidak melihat redirect; katalog lama mencatat redirect ke root).
+2. Telusuri katalog prompt 3D-nya; catat mana yang gratis vs terkunci $49.
+3. Baca ketentuan lisensi/atribusi sebelum menyalin atau membeli prompt apa pun.
+4. Tulis ulang konsep dengan aset dan merek sendiri; jangan tempel prompt berbayar ke repo publik.
+5. Bangun prototipe (mis. three.js CDN) dari referensi gerak/kamera, bukan dari aset kreator.
+6. Bandingkan hasil dengan referensi dan audit kemiripan sebelum publikasi.
 
 Catatan pelaksanaan:
 
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+- Stack situs RecordMee sendiri tidak terverifikasi; jangan klaim three.js/React atas namanya.
+- Countdown 1 jam adalah pola urgensi penawaran; verifikasi harga akhir di checkout, bukan di hero.
 
 ## Output
 
@@ -40,15 +42,14 @@ Contoh penggunaan: Mengambil inspirasi gerak kamera situs 3D untuk hero portofol
 
 ## QA/verifikasi
 
-- Verifikasi ulang URL spesifik sebelum mengutip fitur.
-- Catat atribusi dan batas penggunaan referensi.
-- Bandingkan kemiripan hasil dengan sumber.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- Buka ulang URL sumber dan catat URL akhir + tanggal sebelum mengutip fitur/harga.
+- Bandingkan hasil dengan referensi; pastikan aset final milik sendiri/berlisensi.
+- Periksa tampilan mobile dan desktop, keadaan hover/fokus, dan prefers-reduced-motion.
+- Ukur performa (FPS/bobot halaman) bila memakai 3D.
 
 ## Jebakan umum
 
-- Redirect ke root membuat halaman spesifik tidak terverifikasi.
+- Subdomain dan root menampilkan halaman sama; halaman spesifik 3D belum terverifikasi.
 - Jangan menyalin aset/desain kreator tanpa hak dan atribusi.
 - Prompt siap pakai dapat menghasilkan tiruan yang terlalu dekat.
 
@@ -56,11 +57,9 @@ Contoh penggunaan: Mengambil inspirasi gerak kamera situs 3D untuk hero portofol
 
 - Sumber awal: https://t.co/WLDFYPwc43
 - URL ter-resolve: https://design.recordmee.com/
-- Status HTTP saat dicek: 200
+- Dossier: research/3d-website-dev-recordmee.md (dibuka 2026-12-15)
 - Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
 - Tingkat verifikasi: partial.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
 
 ## Checklist rilis
 

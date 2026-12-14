@@ -1,68 +1,42 @@
 ---
 name: recreate-animation-page-astra
-description: Rekreasi halaman animasi dengan prompt + capture sumber. Artikel X tentang merekreasi halaman animasi dengan prompt, judul meta terverifikasi [VERIFIED].
+description: Merekreasi halaman animasi dengan GPT-6.3 Astra yang menonton rekaman lalu menulis kode; prompt BrunoF566 belum terbaca, metode di sini sintesis berlabel dari kemampuan model terverifikasi.
 ---
 
 # How to recreate ANY ANIMATION PAGE with GPT 6.3 ASTRA (FREE prompts) (@BrunoF566)
 
-## Kapan dipakai
+Sumber: https://x.com/BrunoF566/status/2132221526166683784 — artikel + prompt gratisnya
+tidak terbaca (x.com terblokir fetch, 2026-12-15); hanya judul/meta terverifikasi.
+Prompt Bruno TIDAK dikutip di sini karena belum dibaca; prompt pack pihak lain bukan promptnya.
+Dossier: `research/recreate-animation-page-astra.md`.
 
-- Merekreasi landing page animasi: capture hero dan transisi scroll, lalu bangun ulang dan bandingkan timing-nya.
-- Tag terkait: recreate, animasi-web, prompt, artikel-x, konsistensi.
-- Bila kebutuhan di luar cakupan di bawah, berhenti dan pilih tool/skill lain yang lebih tepat.
+## Bahan terverifikasi
 
-## Input
+- GPT-6.3 Astra [LIKELY, sumber sekunder konsisten, rilis 11 Des 2026]: persepsi video+audio
+  langsung di ChatGPT Work/Codex, meninjau ulang potongan detik di frame rate lebih tinggi;
+  API `gpt-6.3-astra` output teks saja. Rekreasi = model menonton lalu menulis kode halaman.
+- Batas vendor: analisis bisa tidak lengkap/tidak akurat; kejadian singkat/teks kecil bisa
+  terlewat. Klaim judul "ANY" belum terverifikasi — perlakukan sebagai klaim penulis.
 
-- Artikel X + prompt di dalamnya
-- Capture halaman/video sumber
-- Referensi karakter/adegan
-- Contoh konkret: Folder `capture/` berisi screenshot, rekaman gerak, dan catatan timing.
+## Workflow (sintesis kami: Record → Rebuild → Review)
 
-## Workflow
+1. Record: rekam halaman sumber <1 menit (scroll, hover, klik, keadaan akhir). Minta Astra
+   daftar kejadian motion per timestamp; pisahkan observasi dari tebakan. Ukur sendiri:
+   layout, warna hex, font, durasi, delay, easing, urutan stagger.
+2. Rebuild: prompt menyebut elemen yang wajib sama vs boleh berubah, nilai timing persis dari
+   pengukuran, stack target, dan larangan aset tak berlisensi. Bangun per bagian, bukan sekali jadi.
+3. Review: rekam hasil, jalankan prompt analisis yang sama, bandingkan daftar kejadian dan
+   frame setara; iterasi hanya bagian menyimpang. Uji lebar ponsel + desktop, reduced-motion,
+   fokus keyboard, kontras.
+4. Laporan deviasi: yang sama, yang beda, yang tidak bisa direkreasi (aset/font berlisensi
+   diganti padanan terdekat + dicatat).
 
-1. Baca artikel dan salin prompt yang benar-benar tertulis, tandai yang tidak terbaca.
-2. Capture sumber asli: screenshot, video gerak, timing, easing, dan state interaksi.
-3. Buat character/scene sheet bila ada karakter: pose, palet, proporsi, latar tetap.
-4. Generate/rekreasi per adegan memakai referensi yang sama, bukan prompt bebas tiap adegan.
-5. Bandingkan frame-by-frame dengan sumber, catat deviasi, iterasi hanya bagian yang menyimpang.
+## QA / jebakan
 
-Artefak kunci yang harus ada sebelum lanjut: Laporan deviasi frame-by-frame.
-Catat keputusan (timing, stack, aset, lisensi) di file proyek agar iterasi berikutnya tidak menebak ulang.
-
-## Contoh capture sumber
-
-```text
-capture/hero-awal.png, hero-tengah.png, hero-akhir.png
-capture/gerak.mp4 (rekaman scroll/interaksi penuh)
-capture/timing.md: durasi, delay, easing yang teramati
-```
-
-- Prompt rekreasi menyebut elemen yang harus tetap sama dan yang boleh berubah.
-- Bandingkan posisi elemen di frame yang setara, bukan hanya kesan visual.
-
-## Output
-
-- Rekreasi halaman/adegan animasi
-- Laporan deviasi vs sumber
-- Prompt terkunci untuk iterasi
-
-## QA / verifikasi
-
-- Bandingkan hasil dengan sumber/brief asli, bukan dengan ingatan atau still tunggal.
-- Periksa gerak dan timing pada kecepatan penuh; catat frame/detik yang menyimpang.
-- Pastikan file output benar-benar ada di path proyek dan bisa dibuka/dijalankan ulang.
-- Tandai klaim yang belum terbukti sebagai [LIKELY] atau [GUESS], bukan [VERIFIED].
-
-## Jebakan umum
-
-- Judul meta berbeda nuansa dari deskripsi tugas; verifikasi isi sebelum menjanjikan konsistensi karakter
-- Prompt gratis tidak menjamin lisensi aset hasil rekreasi
-- Still yang mirip belum membuktikan gerak/timing sama
-
-## Sumber + lisensi
-
-- Sumber tugas: https://x.com/BrunoF566/status/2132221526166683784
-- URL ter-resolve: https://x.com/BrunoF566/status/2132221526166683784 (HTTP 200) [VERIFIED]
-- Lisensi: Belum terverifikasi
-- Status verifikasi entri ini: partial.
-- Ringkasan ditulis ulang dengan kata sendiri; jangan salin teks sumber secara verbatim ke produksi.
+- Still mirip ≠ gerak sama; bandingkan pada kecepatan penuh dan frame setara.
+- Prompt gratis ≠ lisensi atas desain/aset halaman asli; untuk publikasi, ganti aset/font
+  berhak cipta atau minta izin.
+- Jangan mengarang prompt Bruno; bila artikel terbaca nanti, salin prompt pendeknya berkredit
+  dan perbarui skill + dossier.
+- Biaya langganan/API Astra nyata; capture dan pengukuran manual tetap wajib meski model
+  bisa menonton video.

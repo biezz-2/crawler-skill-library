@@ -1,72 +1,76 @@
 ---
 name: codex-cli
-description: Repo openai/codex terverifikasi via GitHub API sebagai agen koding ringan yang berjalan di terminal.
+description: Muse (openai/codex, Apache-2.0) — agen koding OpenAI yang berjalan lokal di terminal; TUI Rust dengan composer, status Working, diff Edited, dan popup slash.
 ---
 
 # Codex CLI
 
+Dossier: `research/codex-cli.md` (clone @ `d9658ce`, rilis terbaru saat dicek
+`rust-v0.177.4`; splash README v0.172.0).
+
 ## Kapan dipakai
 
-Saat butuh agen koding di terminal untuk tugas repo yang terukur.
+Saat butuh agen koding di terminal untuk tugas repo yang terukur: perbaiki bug,
+tulis tes, refactor kecil, review diff — dengan persetujuan eksplisit untuk
+perintah/perubahan yang berisiko.
 
 ## Input
 
-- Terminal
-- Repo kode
-- Akun/akses yang disyaratkan
+- Terminal + repo git bersih (agar diff mudah ditinjau/dibatalkan)
+- Akun ChatGPT (Plus/Pro/Business/Edu/Enterprise) atau API key; kuota model terpisah
+  dari lisensi Apache-2.0 kode CLI
 
 ## Workflow
 
-Instalasi/akses: `Ikuti README openai/codex`
+Instalasi resmi (README): Mac/Linux `curl -fsSL https://chatgpt.com/codex/install.sh | sh`;
+Windows PowerShell `irm https://chatgpt.com/codex/install.ps1 | iex`; atau
+`npm install -g @openai/codex`; atau `brew install --cask codex`. Lalu jalankan `codex`.
 
-1. Buka repo openai/codex dan baca README instalasi terkini.
-2. Pasang Codex CLI sesuai platform.
-3. Masuk/autentikasi sesuai petunjuk resmi.
-4. Jalankan di repo uji dengan batas izin yang jelas.
-5. Beri tugas kecil, tinjau diff, lalu naikkan cakupan.
-6. Catat versi dan konfigurasi yang dipakai.
-
-Catatan pelaksanaan:
-
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+1. Jalankan `codex` di root repo; header sesi menampilkan versi + direktori kerja.
+   Masuk dengan **Sign in with ChatGPT** atau API key sesuai docs.
+2. Atur batas dulu: `/permissions` untuk mode persetujuan/sandbox, `/model` untuk
+   model + reasoning effort. Jangan pakai mode longgar (YOLO) di repo penting.
+3. Beri tugas kecil dan spesifik di composer (`Ask Codex to do anything`), sebut file
+   dan kriteria selesai. Status `Working (Ns • esc to interrupt)` berjalan selama agen
+   bekerja; Esc menginterupsi.
+4. Tinjau hasilnya di transkrip: blok `• Edited <file> (+N -M)` berisi diff bernomor
+   baris, `• Ran <perintah>` berisi keluaran tes, ringkasan, lalu `Worked for …`.
+5. Perintah berguna: `/diff` lihat perubahan, `/review` minta review, `/status` sesi,
+   `/compact` ringkas konteks, `/resume` lanjut sesi, `/init` buat AGENTS.md,
+   `/plan` mode rencana, `/theme` tema TUI, `/usage` pemakaian.
+6. Jalankan tes proyek sendiri, baca diff penuh (`git diff`), baru commit. Naikkan
+   cakupan tugas bertahap; catat versi CLI + model yang dipakai.
 
 ## Output
 
-- Perubahan kode oleh agen terminal
+- Perubahan kode oleh agen terminal + diff dan hasil tes untuk ditinjau manusia
 
-Contoh penggunaan: Meminta agen terminal memperbaiki bug UI dan menunjukkan diff untuk ditinjau.
+Contoh penggunaan: "Speed up prefix search and benchmark it" → `Edited index.py (+5 -1)`,
+`Ran python3 index.py`, ringkasan benchmark (contoh persis splash README).
 
 ## QA/verifikasi
 
-- Cek versi terpasang dan status git sebelum/sesudah.
-- Jalankan tes proyek setelah perubahan agen.
-- Tinjau diff penuh sebelum commit.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- `git status` bersih sebelum mulai; diff sesudah dibaca baris demi baris.
+- Tes proyek lulus dari perintah yang dijalankan agen maupun manual.
+- Tidak ada file/kredensial tak terkait ikut berubah; secret tidak masuk prompt/commit.
+- Versi CLI dan model dicatat untuk reproduksibilitas.
 
 ## Jebakan umum
 
-- Halaman GitHub tidak ter-fetch di sini; verifikasi perintah instalasi di README.
-- Agen terminal dapat mengubah banyak file; gunakan git dan tinjau diff.
-- Biaya/kuota model terpisah dari lisensi Apache-2.0 kode CLI.
+- Menyetujui perintah tanpa membaca — approval overlay adalah pagar terakhir.
+- Tugas terlalu besar sekali jalan; pecah dan tinjau per langkah.
+- Mengira lisensi Apache-2.0 berarti model gratis — kuota/biaya terpisah.
+- Warna TUI mengikuti tema terminal; jangan hardcode asumsi warna di skrip.
 
 ## Sumber + lisensi
 
-- Sumber awal: https://t.co/ZmY8159qaM
-- URL ter-resolve: https://github.com/openai/codex
-- Status HTTP saat dicek: tidak ter-fetch (lihat catatan)
-- Lisensi: Apache-2.0 (terverifikasi via GitHub API publik).
-- Tingkat verifikasi: partial.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
+- Repo: `openai/codex`, Apache-2.0; docs di developers.openai.com/codex
+- Dibaca 2026-12-15 dari clone + splash resmi; tidak dijalankan live di katalog ini
+- Merek OpenAI/Codex milik OpenAI; demo katalog hanya reproduksi antarmuka berkredit
 
 ## Checklist rilis
 
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- [ ] Mode permissions/sandbox sesuai risiko tugas
+- [ ] Diff penuh ditinjau, tes lulus
+- [ ] Tidak ada secret/artefak ikut ter-commit
+- [ ] Versi CLI + model dicatat

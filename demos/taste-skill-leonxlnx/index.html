@@ -1,94 +1,339 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taste Skill — Demo Selera Desain</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:20px clamp(18px,4vw,48px) 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.k{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#1d4ed8}
-.badge{font:600 12px ui-monospace,monospace;border:1px solid #1a1712;border-radius:999px;padding:6px 12px}
-.badge.partial{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-.wrap{max-width:1220px;margin:auto;padding:10px clamp(18px,4vw,48px) 44px}
-h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin:8px 0 12px;max-width:22ch}
-h1 em{color:#1d4ed8}.lead{color:#4d4739;line-height:1.7;max-width:62ch;font-size:17px}
-.stage{position:relative;border:1px solid #d8cdb4;border-radius:22px;overflow:hidden;height:440px;margin-top:26px;box-shadow:0 24px 50px #0002;touch-action:none}
-.layer{position:absolute;inset:0;padding:clamp(20px,4vw,48px)}
-/* SEBELUM: generik */
-.before{background:#eef0f4;color:#333;font-family:Arial,Helvetica,sans-serif}
-.before .nav{display:flex;gap:18px;font-size:14px;color:#666;margin-bottom:44px}.before .nav b{color:#333}
-.before h2{font-size:34px;margin:0 0 12px;font-weight:700}.before p{color:#777;line-height:1.6;max-width:44ch}
-.before .btn{background:#6c8cff;color:#fff;border:0;border-radius:6px;padding:12px 22px;font-size:15px;margin-top:14px}
-.before .cards{display:flex;gap:14px;margin-top:34px}.before .c{flex:1;background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;color:#666;font-size:14px;line-height:1.5}
-.before .c b{color:#333;display:block;margin-bottom:6px}
-/* SESUDAH: berkarakter */
-.after{background:#171410;color:#f5efe3;clip-path:inset(0 0 0 var(--cut,50%));text-align:right}
-.after .nav{display:flex;justify-content:space-between;font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#c9a24b;margin-bottom:38px}
-.after h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.02;margin:0 0 16px auto;max-width:11ch}
-.after h2 em{color:#e3bc63}.after p{color:#cbbfa3;line-height:1.75;max-width:40ch;margin-left:auto}
-.after .btn{background:#e3bc63;color:#171106;border:0;border-radius:999px;padding:15px 30px;font:700 15px system-ui;margin-top:18px}
-.after .cards{display:flex;gap:0;margin-top:36px;border-top:1px solid #ffffff2a}
-.after .c{flex:1;padding:18px 0 0 18px;text-align:right;color:#b3a583;font-size:14px;line-height:1.6}
-.after .c b{font-family:Georgia,serif;font-size:26px;color:#f5efe3;display:block;font-weight:400}
-.tag{position:absolute;top:16px;z-index:3;font:700 11px ui-monospace,monospace;letter-spacing:.16em;padding:7px 12px;border-radius:999px}
-.tag.l{left:16px;background:#fff;color:#555;border:1px solid #ddd}.tag.r{right:16px;background:#e3bc63;color:#171106}
-.handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:#1d4ed8;z-index:4;transform:translateX(-50%);cursor:ew-resize}
-.handle::after{content:"⇔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 10px 26px #0005}
-input[type=range]{width:100%;accent-color:#1d4ed8;margin:18px 0 4px;height:28px}
-.rangelab{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:#8a7f66}
-.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
-.pr{background:#fffdf7;border:1.5px solid #ddd2b8;border-radius:16px;padding:20px;text-align:left;cursor:pointer;font-family:system-ui;transition:.2s;color:#1a1712}
-.pr:hover{transform:translateY(-3px)}.pr[aria-pressed=true]{border-color:#1d4ed8;box-shadow:0 14px 30px #1d4ed822}
-.pr .n{font:700 11px ui-monospace,monospace;color:#1d4ed8;letter-spacing:.15em}
-.pr h3{margin:8px 0 6px;font-size:17px}.pr p{margin:0;color:#6b6250;font-size:13.5px;line-height:1.6}
-.hl{outline:3px dashed #1d4ed8!important;outline-offset:5px;border-radius:6px}
-.note{margin-top:22px;background:#171410;color:#e9e0ca;border-radius:16px;padding:20px 24px;line-height:1.7}
-.note b{color:#e3bc63}
-@media(max-width:900px){.principles{grid-template-columns:1fr 1fr}.stage{height:520px}.before .cards,.after .cards{flex-direction:column;gap:10px}.after .c{padding-top:10px}}
-@media(max-width:480px){.principles{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<header><div><div class="k">WEB &amp; UI</div><strong style="font-family:Georgia,serif;font-size:20px">Taste Skill (Leonxlnx)</strong></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge partial">Sebagian terverifikasi</span><span class="badge">Demo konsep orisinal</span></div></header>
-<div class="wrap">
-<h1>Selera desain adalah <em>keputusan</em>, bukan dekorasi.</h1>
-<p class="lead">Geser pembatasnya: kiri UI generik yang aman dan mudah dilupakan, kanan UI yang sama persis isinya — tetapi dengan tipografi, ruang, dan warna yang berani mengambil sikap.</p>
-<div class="stage" id="stage">
-<div class="layer before"><div class="nav"><b>Logo</b><span>Fitur</span><span>Harga</span><span>Tentang</span><span>Kontak</span></div>
-<h2 data-hl="type">Selamat datang di platform kami</h2>
-<p data-hl="space">Kami menyediakan solusi terbaik untuk kebutuhan bisnis Anda dengan fitur lengkap dan layanan terpercaya.</p>
-<button class="btn" data-hl="color">Mulai Sekarang</button>
-<div class="cards" data-hl="hier"><div class="c"><b>Fitur Satu</b>Deskripsi singkat fitur pertama kami.</div>
-<div class="c"><b>Fitur Dua</b>Deskripsi singkat fitur kedua kami.</div><div class="c"><b>Fitur Tiga</b>Deskripsi singkat fitur ketiga kami.</div></div></div>
-<div class="layer after" id="after"><div class="nav"><span>ATELIER ✦ STUDIO</span><span>EST. 2026</span></div>
-<h2 data-hl="type">Kami merancang yang <em>diingat.</em></h2>
-<p data-hl="space">Satu janji, diucapkan dengan yakin. Tanpa kata sifat berlebih, tanpa fitur yang berteriak bersamaan.</p>
-<button class="btn" data-hl="color">Mulai percakapan →</button>
-<div class="cards" data-hl="hier"><div class="c"><b>12</b>proyek dipilih tiap tahun</div>
-<div class="c"><b>98</b>skor performa rata-rata</div><div class="c"><b>1</b>aksen warna, dipakai disiplin</div></div></div>
-<span class="tag l">SEBELUM · GENERIK</span><span class="tag r">SESUDAH · BERKARAKTER</span>
-<div class="handle" id="handle"></div></div>
-<input type="range" id="rng" min="4" max="96" value="50" aria-label="Geser perbandingan sebelum dan sesudah">
-<div class="rangelab"><span>← lebih generik</span><span id="pct">50%</span><span>lebih berkarakter →</span></div>
-<div class="principles" id="prins"></div>
-<div class="note" id="note"><b>Cara membaca demo ini:</b> klik prinsip di atas — elemen yang berubah akan disorot di kedua sisi. Isi tidak berubah; yang berubah adalah sikap visualnya.</div>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste Skill — sebelum/sesudah menurut aturannya sendiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Token "sesudah" persis dari repo Leonxlnx/taste-skill 2.5.1:
+     palet flour-terracotta (library/palettes.json), font Nunito (library/type.json),
+     skala tipe place + radius persegi/2px + gerak (assets/system.css, references/motion.md) */
+  :root{
+    --bg:#f6f1e7; --surface:#ebe3d4; --ink:#2b241e; --muted:#6a5f54; --accent:#a3472b;
+    --ease:cubic-bezier(.2,.8,.2,1); --ease-enter:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#ece7dd;color:#211d18;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .page{max-width:1180px;margin:auto;padding:28px 20px 44px}
+  .head h1{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
+  .head p{margin:0;color:rgba(0,0,0,.65);font-size:14.5px;line-height:1.65;max-width:78ch}
+  .head a{color:#211d18}
+  .seg{display:inline-flex;background:#fff;border:1px solid rgba(0,0,0,.15);border-radius:999px;
+    padding:4px;margin:18px 0 14px;gap:2px;flex-wrap:wrap}
+  .seg button{font:inherit;font-size:13.5px;font-weight:600;border:0;background:none;
+    padding:8px 16px;border-radius:999px;cursor:pointer;color:rgba(0,0,0,.6)}
+  .seg button[aria-pressed="true"]{background:#211d18;color:#fff}
+  .seg button:focus-visible{outline:2px solid #211d18;outline-offset:2px}
+  .stage{position:relative;border:1px solid rgba(0,0,0,.18);overflow:hidden;background:var(--bg)}
+  .layer{position:relative}
+  .layer.before{position:absolute;inset:0;display:none}
+  .stage[data-mode="before"] .layer.after{visibility:hidden}
+  .stage[data-mode="before"] .layer.before{display:block}
+  .stage[data-mode="compare"] .layer.before{display:block;clip-path:inset(0 0 0 var(--cut,50%))}
+  .cutline{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#211d18;
+    display:none;z-index:6;pointer-events:none}
+  .stage[data-mode="compare"] .cutline{display:block}
+  .cutline span{position:absolute;top:14px;left:10px;background:#211d18;color:#fff;
+    font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .cutline span:first-child{left:auto;right:10px}
+  input[type=range]{width:100%;margin:12px 0 0;accent-color:#211d18;display:none}
+  .stage-wrap[data-mode="compare"] input[type=range]{display:block}
+
+  /* ---------- SESUDAH: kind=place, satu sistem ---------- */
+  .after{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+  .after .wrap{max-width:1200px;margin:auto;padding-inline:clamp(24px,8vw,120px)}
+  .after nav{display:flex;align-items:center;gap:32px;height:72px}
+  .after .mark{font-weight:700;font-size:19px;letter-spacing:-.02em}
+  .after nav .links{display:flex;gap:26px;margin-left:auto}
+  .after nav a{color:var(--ink);text-decoration:none;font-size:15px;position:relative;padding:6px 0}
+  .after nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;
+    background:var(--ink);transition:right .15s var(--ease)}
+  .after nav a:hover::after{right:0}
+  .after .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:2px;
+    background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:0;
+    transition:transform .15s var(--ease),background .15s var(--ease)}
+  .after .btn:hover{transform:translateY(-1px);background:#8f3d24}
+  .after .btn:active{transform:translateY(1px) scale(.985);transition-duration:.09s}
+  .after .btn:focus-visible,.after a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .after .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding:40px 0 56px}
+  .after h2{font-size:clamp(32px,1.524vw + 26.06px,48px);line-height:1.104;font-weight:400;
+    letter-spacing:-.02em;margin:0 0 18px;max-width:14ch}
+  .after .sub{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 28px;max-width:44ch}
+  .after .actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .after .textlink{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;
+    border-bottom:1px solid rgba(43,36,30,.35);padding-bottom:2px}
+  .after .textlink:hover{border-bottom-color:var(--ink)}
+  .after .photo{overflow:hidden;border-radius:0}
+  .after .photo img{width:100%;height:100%;aspect-ratio:4/3.4;object-fit:cover;display:block;
+    transition:transform .6s var(--ease)}
+  .after a.photo:hover img{transform:scale(1.03);transition-duration:.6s}
+  .after .facts{display:flex;gap:0;border-top:1px solid rgba(43,36,30,.18)}
+  .after .facts div{flex:1;padding:18px 20px 22px 0}
+  .after .facts b{display:block;font-size:20px;font-weight:700}
+  .after .facts span{color:var(--muted);font-size:14px}
+  /* hero entrance: h1 per baris naik, lead+tombol menyusul, foto menetap dari 1.05, ±1.1s */
+  .enter .rise{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+  .enter .rise>span{display:block;transform:translateY(110%);animation:rise .7s var(--ease-enter) forwards}
+  .enter .rise:nth-child(2)>span{animation-delay:.09s}
+  .enter .fade{opacity:0;transform:translateY(14px);animation:fade .6s var(--ease-enter) .28s forwards}
+  .enter .fade2{opacity:0;transform:translateY(14px);animation:fade .6s var(--ease-enter) .4s forwards}
+  .enter .photo img{animation:settle 1.1s var(--ease-enter)}
+  @keyframes rise{to{transform:none}}
+  @keyframes fade{to{opacity:1;transform:none}}
+  @keyframes settle{from{transform:scale(1.05)}to{transform:scale(1)}}
+
+  /* ---------- SEBELUM: generik, melanggar aturan yang sama ---------- */
+  .before{background:linear-gradient(135deg,#7c3aed,#db2777 60%,#f59e0b);color:#fff;
+    font-family:Arial,Helvetica,sans-serif;text-align:center;padding:0 24px}
+  .before nav{display:flex;justify-content:center;gap:28px;padding:22px 0;font-size:14px;opacity:.92}
+  .before .glow{position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);top:-140px;left:50%;
+    transform:translateX(-50%);filter:blur(10px);pointer-events:none}
+  .before h2{font-size:clamp(30px,4.5vw,52px);margin:26px auto 14px;max-width:18ch;line-height:1.12;
+    text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .before p{max-width:52ch;margin:0 auto 26px;line-height:1.65;opacity:.94}
+  .before .btn{display:inline-block;background:#fff;color:#7c3aed;font-weight:700;border-radius:999px;
+    padding:14px 34px;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+  .before .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:38px auto 0}
+  .before .cards div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    border-radius:20px;padding:20px;backdrop-filter:blur(6px);font-size:14px;line-height:1.55}
+  .before .cards b{display:block;font-size:26px;margin-bottom:6px}
+  .before figure{margin:30px auto 0;max-width:860px}
+  .before figure img{width:100%;height:150px;object-fit:cover;border-radius:20px;display:block}
+  .before figcaption{font-size:12.5px;opacity:.85;margin-top:8px;padding-bottom:26px}
+
+  /* ---------- di bawah stage: section sesudah ---------- */
+  .below{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;
+    border:1px solid rgba(0,0,0,.18);border-top:0}
+  .below .wrap{max-width:1200px;margin:auto;padding:52px clamp(24px,8vw,120px)}
+  .below h3{font-size:clamp(24px,.762vw + 21px,32px);line-height:1.25;font-weight:400;
+    letter-spacing:-.02em;margin:0 0 8px}
+  .below .lead{color:var(--muted);font-size:16px;margin:0 0 30px}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .menu div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;
+    border-bottom:1px solid rgba(43,36,30,.14);font-size:16px}
+  .menu span{color:var(--muted)}
+  .menu b{font-weight:700;white-space:nowrap}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  .photos a{overflow:hidden;display:block}
+  .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+  .photos a:hover img{transform:scale(1.03)}
+  .moment{padding:64px clamp(24px,8vw,120px);max-width:1200px;margin:auto}
+  .moment p{font-size:clamp(24px,2.6vw,36px);line-height:1.35;font-weight:400;margin:0;max-width:26ch}
+  .moment .w{color:rgba(43,36,30,.28);transition:color .3s linear}
+  .moment .w.on{color:var(--ink)}
+  .below footer{border-top:1px solid rgba(43,36,30,.18)}
+  .below footer .wrap{padding-top:26px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:14px 34px;
+    align-items:baseline;font-size:14px;color:var(--muted)}
+  .below footer .mark{font-weight:700;color:var(--ink);font-size:17px}
+  .below details{font-size:13px}
+  .below summary{cursor:pointer}
+  .rules{margin-top:26px;background:#fff;border:1px solid rgba(0,0,0,.14);padding:8px 22px}
+  .rules h3{font-size:17px;margin:16px 0 6px}
+  .rules table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+  .rules td{padding:10px 14px 10px 0;border-top:1px solid rgba(0,0,0,.09);vertical-align:top}
+  .rules td:first-child{font-weight:700;white-space:nowrap;width:1%}
+  .rules .bad{color:#9a3412}
+  .note{margin-top:16px;color:rgba(0,0,0,.62);font-size:13px;line-height:1.7;max-width:84ch}
+  .note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+  @media(max-width:760px){
+    .after .hero{grid-template-columns:1fr;gap:28px;padding-top:24px}
+    .after nav .links{display:none}
+    .after .facts{flex-direction:column}
+    .before .cards{grid-template-columns:1fr}
+    .menu,.photos{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .enter .rise>span,.enter .fade,.enter .fade2{animation:none;transform:none;opacity:1}
+    .enter .photo img{animation:none}
+    .moment .w{color:var(--ink)}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <h1>Taste Skill — aturan yang sama, halaman yang sama</h1>
+    <p>Contoh kedai kopi fiktif dibangun dua kali. Versi <b>sesudah</b> menerapkan aturan
+      asli <a href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a>
+      v2.5.1 (MIT) untuk kind <code>place</code>: palet <code>flour-terracotta</code>,
+      font Nunito, skala tipe place, foto persegi, tombol radius 2px, tepi sama rata,
+      copy kategori+tempat, tanpa caption, nol efek. Versi <b>sebelum</b> melanggar
+      aturan itu satu per satu. Geser mode Bandingkan untuk melihat keduanya sekaligus.</p>
+  </div>
+
+  <div class="seg" role="group" aria-label="Mode perbandingan">
+    <button type="button" data-mode="after" aria-pressed="true">Sesudah (aturan Taste)</button>
+    <button type="button" data-mode="before" aria-pressed="false">Sebelum (generik)</button>
+    <button type="button" data-mode="compare" aria-pressed="false">Bandingkan</button>
+  </div>
+
+  <div class="stage-wrap" id="stageWrap" data-mode="after">
+    <div class="stage" id="stage" data-mode="after">
+      <!-- SESUDAH -->
+      <section class="layer after" aria-label="Hero kedai kopi menurut aturan Taste Skill">
+        <div class="wrap">
+          <nav>
+            <span class="mark">Sela Kopi</span>
+            <div class="links">
+              <a href="#menu">Menu dan harga</a><a href="#jam">Jam buka</a><a href="#kunjungi">Kunjungi kedai</a>
+            </div>
+          </nav>
+          <div class="hero enter" id="heroAfter">
+            <div>
+              <h2><span class="rise"><span>Kedai kopi di Jalan</span></span>
+                  <span class="rise"><span>Braga, Bandung</span></span></h2>
+              <p class="sub fade">Espresso, pour over, dan roti panggang dari pukul 07.00,
+                Selasa sampai Minggu.</p>
+              <div class="actions fade2">
+                <a class="btn" href="#menu">Lihat menu dan harga</a>
+                <a class="textlink" href="#kunjungi">Lihat rute ke kedai</a>
+              </div>
+            </div>
+            <a class="photo" href="#menu" aria-label="Lihat menu dan harga">
+              <img src="img/hero.webp" alt="Tangan memegang cangkir latte art di kedai kopi">
+            </a>
+          </div>
+          <div class="facts" id="jam">
+            <div><b>07.00–21.00</b><span>Selasa sampai Minggu</span></div>
+            <div><b>Rp18 ribu</b><span>Espresso, harga mulai</span></div>
+            <div><b>24 kursi</b><span>Di dalam dan di teras</span></div>
+          </div>
+        </div>
+      </section>
+      <!-- SEBELUM -->
+      <section class="layer before" aria-label="Hero generik yang melanggar aturan">
+        <div class="glow"></div>
+        <nav><span>Home</span><span>About</span><span>Features</span><span>Testimonials</span><span>Contact</span></nav>
+        <h2>Elevate Your Coffee Experience ✨</h2>
+        <p>Discover a world of flavor crafted with passion. We blend innovation and
+          tradition to bring you an unforgettable journey in every single cup.</p>
+        <a class="btn" href="#menu">Learn More</a>
+        <div class="cards">
+          <div><b>☕</b>Premium Quality Beans sourced from the finest regions</div>
+          <div><b>🚀</b>Fast &amp; Friendly Service that exceeds expectations</div>
+          <div><b>💎</b>Cozy Ambiance designed for your comfort</div>
+        </div>
+        <figure>
+          <img src="img/hero.webp" alt="">
+          <figcaption>Our barista crafting your perfect cup with love and passion.</figcaption>
+        </figure>
+      </section>
+      <div class="cutline"><span>SESUDAH</span><span>SEBELUM</span></div>
+    </div>
+    <input type="range" id="cut" min="4" max="96" value="50" aria-label="Geser batas perbandingan">
+  </div>
+
+  <!-- Section lanjutan versi sesudah: menu, foto, moment, footer -->
+  <div class="below">
+    <div class="wrap" id="menu">
+      <h3>Menu dan harga</h3>
+      <p class="lead">Biji arabika dari Pangalengan dan Gayo, disangrai tiap Senin.</p>
+      <div class="menu">
+        <div><span>Espresso</span><b>Rp18 ribu</b></div>
+        <div><span>Pour over V60</span><b>Rp28 ribu</b></div>
+        <div><span>Kopi susu Sela</span><b>Rp24 ribu</b></div>
+        <div><span>Cappuccino</span><b>Rp26 ribu</b></div>
+        <div><span>Roti panggang srikaya</span><b>Rp20 ribu</b></div>
+        <div><span>Kue pisang</span><b>Rp16 ribu</b></div>
+      </div>
+      <div class="photos">
+        <a href="#menu" aria-label="Pour over di menu"><img src="img/pour.webp" alt="Air panas dituang ke dripper pour over" loading="lazy"></a>
+        <a href="#menu" aria-label="Kue di menu"><img src="img/cake.webp" alt="Dua cappuccino dan sepotong kue di meja kayu" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="moment" id="moment" aria-label="Pernyataan kedai">
+      <p id="momentText">Kami menyangrai biji tiap Senin, menyeduh per cangkir, dan menutup dapur pukul sembilan malam.</p>
+    </div>
+    <footer id="kunjungi">
+      <div class="wrap">
+        <span class="mark">Sela Kopi</span>
+        <span>Jalan Braga, Bandung</span>
+        <span>Selasa–Minggu 07.00–21.00</span>
+        <details>
+          <summary>Kredit foto</summary>
+          <span>Foto stand-in terlisensi dari pustaka Taste Skill (Wikimedia Commons, CC0):
+            Chevanon Photography, Kim Sanso, Alisa Anton. Kedai, harga, dan jam di halaman
+            ini contoh fiktif untuk demo.</span>
+        </details>
+      </div>
+    </footer>
+  </div>
+
+  <div class="rules">
+    <h3>Aturan asli → yang diterapkan di versi sesudah</h3>
+    <table>
+      <tr><td>Kind menentukan segalanya</td>
+          <td>Kafe = <code>place</code>: foto + tipografi + warna flat, nol WebGL/shader.
+              <span class="bad">Sebelum: gradien violet + glow (violet dilarang mutlak).</span></td></tr>
+      <tr><td>Deal, bukan selera</td>
+          <td>Palet <code>flour-terracotta</code> (#f6f1e7/#ebe3d4/#2b241e/#a3472b) dan Nunito
+              dari library skill untuk trade cafe; terracotta hanya tombol utama.</td></tr>
+      <tr><td>Copy lima aturan</td>
+          <td>H1 kategori+tempat 34 karakter, fakta keras di layar pertama (07.00, Selasa–Minggu),
+              tombol kata kerja+objek "Lihat menu dan harga".
+              <span class="bad">Sebelum: "Elevate Your…", "Learn More".</span></td></tr>
+      <tr><td>Satu sistem, equal edges</td>
+          <td>Container 1200px, gut sama kiri-kanan, skala tipe place (h1 maks 48px),
+              foto persegi, tombol radius 2px, satu gaya tombol.
+              <span class="bad">Sebelum: bento kaca, pill, radius campur.</span></td></tr>
+      <tr><td>Tanpa caption</td>
+          <td>Tidak ada teks di bawah foto; kredit CC0 satu baris footer yang bisa dibuka.
+              <span class="bad">Sebelum: caption sentimental di bawah gambar.</span></td></tr>
+      <tr><td>Gerak terukur</td>
+          <td>Hero entrance ±1.1s sekali (baris naik, foto menetap dari 1.05), hover foto
+              zoom 1.03/600ms, tombol naik 1px/150ms, press scale .985/90ms, ease
+              cubic-bezier(.2,.8,.2,1). Scroll hanya menggerakkan moment pernyataan di atas.</td></tr>
+      <tr><td>Checker + gate</td>
+          <td>Di pemakaian asli halaman dicek headless Chrome 1440/1024/820/768/390 lalu
+              finish gate sampai <code>GATE: PASS</code>. Demo katalog ini tidak menjalankan
+              gate — kepatuhan dinilai manual dari token/aturan (lihat dossier).</td></tr>
+    </table>
+  </div>
+
+  <p class="note">Taste Skill © Leonxlnx, MIT — pasang dengan
+    <code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code>
+    (butuh Node 22+ dan Chrome/Chromium). Foto CC0 dari pustaka skill, disalin lokal ke
+    <code>img/</code>. Dossier: <code>research/taste-skill-leonxlnx.md</code>.</p>
 </div>
+
 <script>
-const stage=document.getElementById('stage'),after=document.getElementById('after'),handle=document.getElementById('handle'),rng=document.getElementById('rng');
-function setCut(p){p=Math.max(4,Math.min(96,p));stage.style.setProperty('--cut',p+'%');rng.value=p;document.getElementById('pct').textContent=Math.round(p)+'%'}
-rng.oninput=()=>setCut(+rng.value);setCut(50);
-let drag=false;const move=e=>{if(!drag)return;const r=stage.getBoundingClientRect();setCut((e.clientX-r.left)/r.width*100)};
-stage.addEventListener('pointerdown',e=>{drag=true;stage.setPointerCapture(e.pointerId);move(e)});
-stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',()=>drag=false);
-const PR=[
-{id:'type',n:'01 · TIPOGRAFI',t:'Judul punya suara',p:'Serif editorial besar menggantikan sans aman 34px. Ukuran adalah keberanian pertama.',note:'<b>Tipografi:</b> judul generik berbunyi seperti semua situs; judul berkarakter memilih serif, ukuran ekstrem, dan satu kata miring berwarna.'},
-{id:'space',n:'02 · RUANG',t:'Napasku lebih lega',p:'Paragraf dipersempit, jarak diperbesar. Kekosongan membuat yang tersisa terasa penting.',note:'<b>Ruang:</b> teks yang sama terasa premium hanya karena diberi jarak dan batas lebar baca yang manusiawi.'},
-{id:'color',n:'03 · WARNA',t:'Satu aksen, disiplin',p:'Biru bawaan templat diganti emas di atas tinta gelap — dan hanya dipakai di titik keputusan.',note:'<b>Warna:</b> aksen tunggal yang langka mengarahkan mata ke tombol; warna di mana-mana berarti tidak ada yang penting.'},
-{id:'hier',n:'04 · HIERARKI',t:'Angka bicara duluan',p:'Tiga kartu fitur identik menjadi tiga bukti: angka besar, label kecil, tanpa kotak.',note:'<b>Hierarki:</b> bukti konkret (12 proyek, skor 98) menggantikan klaim fitur yang tidak bisa diverifikasi.'}];
-const box=document.getElementById('prins'),note=document.getElementById('note');
-PR.forEach(pr=>{const b=document.createElement('button');b.className='pr';b.setAttribute('aria-pressed','false');
-b.innerHTML=`<div class="n">${pr.n}</div><h3>${pr.t}</h3><p>${pr.p}</p>`;
-b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';
-document.querySelectorAll('.pr').forEach(x=>x.setAttribute('aria-pressed','false'));
-document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
-if(!on){b.setAttribute('aria-pressed','true');
-document.querySelectorAll(`[data-hl="${pr.id}"]`).forEach(x=>x.classList.add('hl'));note.innerHTML=pr.note}
-else note.innerHTML='<b>Cara membaca demo ini:</b> klik prinsip di atas — elemen yang berubah akan disorot di kedua sisi.'};
-box.appendChild(b)});
-</script></body></html>
+const stage=document.querySelector('#stage'), wrap=document.querySelector('#stageWrap');
+const hero=document.querySelector('#heroAfter');
+function setMode(mode){
+  stage.dataset.mode=mode; wrap.dataset.mode=mode;
+  document.querySelectorAll('.seg button').forEach(b=>
+    b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  if(mode!=='before'){ /* putar ulang entrance tiap kembali ke sesudah */
+    hero.classList.remove('enter'); void hero.offsetWidth; hero.classList.add('enter');
+  }
+}
+document.querySelectorAll('.seg button').forEach(b=>
+  b.addEventListener('click',()=>setMode(b.dataset.mode)));
+const cut=document.querySelector('#cut');
+cut.addEventListener('input',()=>stage.style.setProperty('--cut',cut.value+'%'));
+
+/* Dealt moment place: word-highlight — kata menyala mengikuti scroll di section-nya sendiri */
+const mt=document.querySelector('#momentText');
+mt.innerHTML=mt.textContent.trim().split(/\s+/)
+  .map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=[...mt.querySelectorAll('.w')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function highlight(){
+  if(reduced){words.forEach(w=>w.classList.add('on'));return;}
+  const r=document.querySelector('#moment').getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(r.height+innerHeight*0.35)));
+  const n=Math.round(p*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',i<n));
+}
+addEventListener('scroll',highlight,{passive:true});
+addEventListener('resize',highlight);
+highlight();
+</script>
+</body>
+</html>

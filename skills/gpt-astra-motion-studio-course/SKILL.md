@@ -1,69 +1,44 @@
 ---
 name: gpt-astra-motion-studio-course
-description: Pipeline agen motion studio dari artikel kursus. Artikel X tentang merangkai agen AI menjadi studio motion design, judulnya terverifikasi dari meta halaman [VERIFIED].
+description: Menyusun motion studio di atas GPT-6.3 Astra + Codex; artikel kursus slash1sol belum terbaca, skill ini memakai bahan model terverifikasi dan konteks ekosistem berlabel jelas.
 ---
 
 # GPT-6.3 Astra: How to Turn It Into a Motion Studio (Full Course) (@slash1sol)
 
-## Kapan dipakai
+Sumber: https://x.com/slash1sol/status/2132187700958572639 — artikel tidak terbaca
+(x.com terblokir fetch, 2026-12-15); hanya judul/meta terverifikasi. Kurikulum, peran agen,
+dan prompt slash1sol TIDAK dikutip di sini karena belum dibaca. Dossier:
+`research/gpt-astra-motion-studio-course.md`.
 
-- Menyusun pipeline agen untuk spot produk 10 detik: satu agen menulis beat sheet, satu membuat aset, satu menganimasikan, satu QA frame.
-- Tag terkait: motion-design, agen-ai, artikel-x, studio, orkestrasi.
-- Bila kebutuhan di luar cakupan di bawah, berhenti dan pilih tool/skill lain yang lebih tepat.
+## Bahan terverifikasi
 
-## Input
+- GPT-6.3 Astra [LIKELY, sumber sekunder konsisten mengutip OpenAI, rilis 11 Des 2026]:
+  ChatGPT Work + Codex (Plus ke atas, bertahap), API `gpt-6.3-astra` $8/$40 per 1M token,
+  output teks saja. Persepsi audio+video langsung; Persistent mode Codex berjam-jam.
+  "Membuat video/animasi" = menulis kode yang merender animasi, bukan model video.
+- Konteks ekosistem (stack Movez @0xMovez diperiksa Sulat 14 Des 2026 — BUKAN isi kursus ini):
+  rantai "skill, scene, motion, sound, final cut"; Codex CLI harness (Apache-2.0);
+  satu renderer saja — Remotion (React, plugin 12 skill, lisensi sendiri: gratis ≤3 karyawan,
+  di atasnya berbayar) ATAU HyperFrames (HTML+GSAP, Apache-2.0); LottieFiles motion-design
+  skill (MIT) untuk timing/easing; speech butuh OPENAI_API_KEY; Whisper (MIT) caption;
+  FFmpeg encode. Uji Sulat: 15s 1920×1080 30fps (450 frame) ±7 menit.
+  Peringatan: entri Sora sample app di daftar itu mati (Videos API tutup 24 Sep 2026).
 
-- Artikel X (perlu akses baca)
-- Brief video: durasi, rasio, gaya, naskah
-- Aset/model berlisensi dan tool render lokal
-- Contoh konkret: `brief.md` berisi beat, durasi per beat, dan kriteria lolos.
+## Workflow (sintesis kami dari bahan di atas)
 
-## Workflow
+1. Brief tertulis: durasi, rasio, fps, beat per detik, gaya, kriteria lolos. Storyboard +
+   beat sheet sebelum render apa pun.
+2. Pilih satu renderer berdasarkan lisensi tim, bukan hype; kunci versi tool di catatan proyek.
+3. Agen menulis scene/motion sebagai kode deterministik (frame = fungsi waktu), preview
+   still per beat dulu, render penuh hanya setelah preview disetujui.
+4. Suara + caption kata-per-kata, lalu encode FFmpeg; catat tool yang benar-benar dipakai
+   dan yang gagal (seperti NOTES.md pada uji Sulat).
+5. Review: putar hasil penuh, bandingkan timing/easing terhadap brief; analisis video oleh
+   Astra adalah petunjuk cek (vendor: bisa tidak lengkap/akurat), vonis tetap manusia.
 
-1. Buka artikel X dan catat pembagian peran agen yang disebut penulis (jangan asumsikan dari judul).
-2. Petakan peran ke pipeline lokal: brief, storyboard, aset, animasi, render, QA.
-3. Tetapkan kontrak antar-agen: format brief, aset, timing, dan kriteria lolos tiap tahap.
-4. Jalankan satu video pendek sebagai uji pipeline sebelum produksi penuh.
-5. Review frame dan timing terhadap brief, perbaiki tahap yang gagal, lalu kunci template.
+## QA / jebakan
 
-Artefak kunci yang harus ada sebelum lanjut: Storyboard + beat sheet sebelum render apa pun.
-Catat keputusan (timing, stack, aset, lisensi) di file proyek agar iterasi berikutnya tidak menebak ulang.
-
-## Contoh kontrak antar-agen
-
-```text
-brief: spot 10s, 16:9, beat=[hook 0-2s, demo 2-7s, CTA 7-10s]
-agen-aset -> aset/ + daftar lisensi tiap aset
-agen-animasi -> timeline + preview frame per beat
-agen-QA -> lolos/gagal per beat + frame bukti
-```
-
-- Satu agen tidak mengubah brief diam-diam; perubahan brief dicatat sebagai revisi.
-- Render penuh hanya setelah preview per beat disetujui.
-
-## Output
-
-- Peta peran agen
-- Template pipeline motion
-- Video uji + catatan QA
-
-## QA / verifikasi
-
-- Bandingkan hasil dengan sumber/brief asli, bukan dengan ingatan atau still tunggal.
-- Periksa gerak dan timing pada kecepatan penuh; catat frame/detik yang menyimpang.
-- Pastikan file output benar-benar ada di path proyek dan bisa dibuka/dijalankan ulang.
-- Tandai klaim yang belum terbukti sebagai [LIKELY] atau [GUESS], bukan [VERIFIED].
-
-## Jebakan umum
-
-- Isi artikel belum terverifikasi dari fetch publik; jangan kutip langkah yang tidak dibaca
-- Klaim kemampuan model GPT-6.3 Astra di artikel adalah klaim penulis, bukan verifikasi independen
-- Jangan belanjakan kredit render/voice sebelum pipeline uji lolos
-
-## Sumber + lisensi
-
-- Sumber tugas: https://x.com/slash1sol/status/2132187700958572639
-- URL ter-resolve: https://x.com/slash1sol/status/2132187700958572639 (HTTP 200) [VERIFIED]
-- Lisensi: Belum terverifikasi
-- Status verifikasi entri ini: partial.
-- Ringkasan ditulis ulang dengan kata sendiri; jangan salin teks sumber secara verbatim ke produksi.
+- Jangan atribusikan stack Movez/Sulat ke slash1sol; bila artikel terbaca nanti, perbarui skill.
+- Cek lisensi Remotion sebelum kerja berbayar tim >3 orang; HyperFrames Apache-2.0 lebih bebas.
+- Kredit/API: Astra, speech, dan image tool bisa berbayar/tergantung login — uji kecil dulu.
+- Persistent mode berjam-jam tanpa brief ketat = detour mahal; beri scope + titik berhenti.

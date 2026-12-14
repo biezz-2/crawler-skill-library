@@ -1,91 +1,56 @@
 ---
 name: maxxkit-16-modul
-description: Halaman unduhan file gratis MAXXMALIST yang menyebut seluruh pengetahuan UGC AI dikemas dalam file gratis [VERIFIED dari teks halaman].
+description: Playbook AI UGC 16 modul MAXXMALIST (@maxxmalist) di balik gerbang tautan pos; stack publiknya Nano Banana 3 untuk wajah, HappyWan/Higgsfield untuk gerak+suara, Grok Bot sebagai operator.
 ---
 
-# MaxxKit 16 Modul
+# MaxxKit — Playbook AI UGC 16 Modul
 
-## Kapan dipakai
+## Apa ini
 
-Halaman unduhan file gratis MAXXMALIST yang menyebut seluruh pengetahuan UGC AI dikemas dalam file gratis [VERIFIED dari teks halaman]. Deskripsi awal menyebut panduan 16 modul plus paket skill, tetapi rincian modul tidak tampil sebelum gerbang dibuka. Akses memakai tempel tautan pos dan follow.
+Halaman https://maxxkit.maxxkit.workers.dev/ menawarkan file gratis berisi
+seluruh pengetahuan AI UGC penulis [VERIFIED teks halaman]. Pos asal menyebut
+16 modul berisi metode, prompt, dan alasan kenapa metode itu bekerja [LIKELY —
+cuplikan agregator]. Isi modul ada di balik gerbang tempel-tautan-pos; skill
+ini tidak menyalinnya. Dossier: `research/maxxkit-16-modul.md`.
 
-Gunakan skill ini bila pekerjaan memang cocok dengan alat/workflow di atas,
-bukan sekadar karena namanya populer. Contoh konkret: Mengikuti modul untuk membuat video UGC produk skincare 30 detik dari script sampai ekspor.
+## Stack yang penulis pakai di publik [LIKELY, artikel 9 Des 2026]
 
-Pertanyaan penentu sebelum mulai:
+- **Nano Banana 3** (`gemini-nano-banana-3`) — wajah dan still karakter;
+  sampai 4 referensi karakter per panggilan, edit multi-turn menjaga adegan.
+- **Anchor pack** — set referensi untuk mengunci wajah yang sama antar-klip.
+- **HappyWan di Higgsfield** — gerak + suara: text/image/reference-to-video,
+  edit, extend, 2–45 detik satu pass, audio natif. Klaim biaya $0.05/detik
+  480p dan $0.20/detik 1080p; cek ulang sebelum anggaran.
+- **Grok Bot** — operator loop harian: riset format viral, bedah pemenang,
+  tulis batch prompt, panggil API gambar/video, catat biaya, jalan terjadwal.
 
-- Apakah output akhirnya video, audio, transkrip, atau paket workflow?
-- Apakah alat ini tahap produksi utama atau hanya satu tahap pipeline?
-- Apakah lisensi dan biaya API/kredit sudah jelas untuk pemakaian ini?
-- Apakah ada contoh kecil yang bisa diuji sebelum produksi penuh?
+Catatan jujur: belum terverifikasi stack ini sama dengan isi 16 modul.
 
-## Input yang dibutuhkan
+## Cara memakai
 
-- Tautan pos asal
-- Produk dan contoh UGC referensi
-- Alat video AI sesuai panduan
+1. Ambil file dari sumbernya sendiri (tempel tautan pos asal di halaman
+   gerbang). Catat daftar modul yang benar-benar ada sebelum mengutipnya.
+2. Bangun satu karakter fiktif: still wajah di model gambar, lalu anchor
+   pack (depan/samping/belakang/close-up, cahaya dan pakaian sama).
+3. Animasikan dari still/referensi, bukan text-to-video polos, supaya wajah
+   tidak bergeser. Satu klip uji dulu; periksa wajah frame pertama vs akhir.
+4. Setelah satu klip lolos, baru batch: variasi hook saja, karakter dan
+   setting tetap. Catat prompt, model, dan biaya per klip.
+5. Otomatisasi (operator/agent) hanya setelah loop manual terbukti; agent
+   yang menghabiskan kredit tanpa gerbang biaya adalah jebakan utama.
 
-Siapkan juga:
+## QA
 
-- Brief tertulis: tujuan, audiens, durasi, rasio aspek, dan bahasa.
-- Aset final (bukan tautan sementara) beserta hak pakainya.
-- Folder kerja dengan subfolder aset, proses, dan output.
-- Catatan versi alat/model agar hasil bisa direproduksi.
+- Wajah konsisten antar-klip (bandingkan still anchor, bukan ingatan).
+- Suara natif sinkron bibir; klaim produk di naskah benar dan terbukti.
+- Label AI sesuai aturan platform iklan; jangan pakai wajah orang nyata.
+- Biaya per video final dihitung dari log, bukan dari klaim "$0".
 
-## Workflow
+## Jebakan
 
-1. Buka halaman MaxxKit dan ikuti gerbang tautan pos/follow
-2. Unduh file, catat daftar modul yang benar-benar ada
-3. Pelajari modul berurutan; tandai alat dan biaya tiap tahap
-4. Pilih satu produk dan buat script UGC pertama
-5. Generate klip, edit caption/hook, ekspor vertikal
-6. Evaluasi retensi dan buat iterasi hook berikutnya
+- "16 modul" dan "$0" adalah klaim pemasaran penulis, bukan hasil audit.
+- Harga kredit HappyWan/Higgsfield berubah; verifikasi di akun sendiri.
+- Lisensi file gerbang belum terverifikasi — jangan redistribusi.
 
-Catatan pelaksanaan:
-
-- Kerjakan contoh terkecil dulu (satu scene/klip/baris) sampai lolos QA.
-- Simpan perintah, prompt, dan parameter persis yang menghasilkan output.
-- Jangan menimpa output bagus; beri versi pada file hasil iterasi.
-- Pisahkan biaya: kredit generate, API, render, dan waktu edit.
-- Bila tahap gagal, catat pesan error persis sebelum mengganti pendekatan.
-
-## Output
-
-- File panduan/paket skill
-- Video UGC AI vertikal
-
-Standar penyerahan:
-
-- Nama file jelas: proyek, versi, resolusi/durasi bila relevan.
-- Sertakan sumber proyek/prompt agar bisa diedit ulang.
-- Laporkan batasan jujur: bagian belum terverifikasi dan risiko lisensi.
-
-## QA/verifikasi
-
-- Buka/putar output final, bukan hanya pratinjau editor.
-- Cek durasi, resolusi, fps, dan stream audio dengan ffprobe bila video/audio.
-- Periksa awal, tengah, akhir: teks terbaca, tidak terpotong, sinkron.
-- Dengarkan audio penuh untuk pelafalan, jeda, dan level suara.
-- Bandingkan klaim/fakta dalam naskah dengan sumbernya.
-- Pastikan label AI/kredit aset ditambahkan bila diwajibkan platform.
-
-## Jebakan umum
-
-- Jumlah 16 modul berasal dari deskripsi awal, belum terverifikasi di halaman
-- Gerbang sosial dan JavaScript menghalangi audit isi
-- Biaya alat AI di dalam panduan bisa berubah
-- Jangan klaim lisensi/hak redistribusi file
-
-## Sumber + catatan lisensi
-
-- URL asli: https://t.co/PnHRubrfsJ
-- URL tujuan: https://maxxkit.maxxkit.workers.dev/
-- Status HTTP akhir saat dicek: 200
-- Tingkat verifikasi: partial
-- Lisensi: Belum terverifikasi
-
-Ringkasan ini ditulis dengan kata sendiri dari judul/meta/README/LICENSE
-yang terjangkau saat pemeriksaan. Bila lisensi tertulis belum terverifikasi,
-jangan mengklaim hak pakai ulang/redistribusi sebelum membaca syarat resmi
-di sumbernya. Harga, kuota, dan fitur API/kredit dapat berubah; cek ulang
-sebelum produksi berbayar.
+Sumber: https://maxxkit.maxxkit.workers.dev/ (dibuka 2026-12-15) ·
+atribusi MAX (@maxxmalist).

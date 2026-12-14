@@ -1,91 +1,55 @@
 ---
 name: antigravity-nano-banana-3
-description: Utas X Lunar tentang memakai Antigravity dan Nano Banana 3 sebagai studio game, pabrik konten, dan kru film, dengan klaim 16 repo open-source dan total bintang besar [VERIFIED sebatas meta description pos].
+description: Kurasi 16 repo open-source Nano Banana 3 + Gemini 4 Neon + Antigravity dari pos Lunar; mulai dari 3 starter terverifikasi, jangan pasang 16 sekaligus.
 ---
 
 # Antigravity & Nano Banana 3 (@LunarResearcher)
 
-## Kapan dipakai
+Sumber: https://x.com/LunarResearcher/status/2132467008906141969 — pos tidak terbaca langsung
+(x.com terblokir fetch, 2026-12-15); daftar di bawah dari snippet indeks pencarian [LIKELY],
+bahan dasar model [VERIFIED blog.google 8 Des 2026]. Dossier: `research/antigravity-nano-banana-3.md`.
 
-Utas X Lunar tentang memakai Antigravity dan Nano Banana 3 sebagai studio game, pabrik konten, dan kru film, dengan klaim 16 repo open-source dan total bintang besar [VERIFIED sebatas meta description pos]. Daftar lengkap repo terpotong di pratinjau, jadi perlu dibuka langsung. Nama model/fitur dalam utas belum diverifikasi ke sumber primer.
+## Inti pos (kutipan pendek, kredit @LunarResearcher)
 
-Gunakan skill ini bila pekerjaan memang cocok dengan alat/workflow di atas,
-bukan sekadar karena namanya populer. Contoh konkret: Mengkurasi repo dari utas menjadi shortlist alat produksi film AI, lalu menguji satu repo render dulu.
+> "start with 3, not 16: banana3-25d-parallax, design.md, banana-slides"
+> "paste this post into Antigravity and let it pick what your project actually needs"
 
-Pertanyaan penentu sebelum mulai:
+Klaim pos: 396K+ bintang gabungan 16 repo untuk Nano Banana 3, Gemini 4 Neon, Antigravity
+[LIKELY, angka saat pos dibuat]. Daftar: gemini-cli, design.md, Gemini cookbook, stitch-skills
+(official Google); banana3-25d-parallax, banana3-3d-poster, playbanana3, langcore-live2d-studio
+(3D & motion); ui-ux-pro-max, banana-slides, Edit-Banana, GenMedia Creative Studio,
+Awesome Nano Banana, awesome-image-video-prompts, gflow-cli, Nano Banana 3 usecases
+(design & decks). Owner/tautan persis 13 repo selain starter belum terverifikasi — ambil dari
+pos langsung, waspada typosquatting.
 
-- Apakah output akhirnya video, audio, transkrip, atau paket workflow?
-- Apakah alat ini tahap produksi utama atau hanya satu tahap pipeline?
-- Apakah lisensi dan biaya API/kredit sudah jelas untuk pemakaian ini?
-- Apakah ada contoh kecil yang bisa diuji sebelum produksi penuh?
+## Bahan dasar
 
-## Input yang dibutuhkan
-
-- Akses membuka utas X secara penuh
-- Daftar repo dari utas
-- Mesin uji terpisah untuk repo baru
-
-Siapkan juga:
-
-- Brief tertulis: tujuan, audiens, durasi, rasio aspek, dan bahasa.
-- Aset final (bukan tautan sementara) beserta hak pakainya.
-- Folder kerja dengan subfolder aset, proses, dan output.
-- Catatan versi alat/model agar hasil bisa direproduksi.
+- Nano Banana 3 [VERIFIED]: model gambar Google; isolasi objek, split layer
+  background/objek/teks + inpainting, recolor hex persis, background transparan, SVG editable
+  via API/Flow, konsistensi subjek multi-turn, native 1K/2K upscale 8K, SynthID+C2PA.
+  Akses builder: Antigravity, Gemini API paid tier, AI Studio paid/Pro/Ultra.
+- Starter 1 — maobao-ai/banana3-25d-parallax, MIT [LIKELY]: skill Antigravity; 1 gambar →
+  3–6 layer RGBA native (maks 3 panggilan konkuren) → OpenCV+FFmpeg, 60fps, loop 8s,
+  preset depth low/medium/high, 1080×1920 atau 1920×1080. Python 3.10+, FFmpeg di PATH.
+  Gerak = kamera atas layer datar, bukan 3D sejati; piksel asli tidak digambar ulang.
+- Starter 2 — google-labs-code/design.md (+ stitch-skills), Apache-2.0 [LIKELY]: DESIGN.md
+  menyimpan token warna/tipografi/spacing agar build agen konsisten; stitch-skills 16 skill
+  Stitch MCP (sebagian butuh Stitch API key).
+- Starter 3 — Anionex/banana-slides, AGPL-3.0 [LIKELY]: deck dari prompt/outline/dokumen,
+  ekspor PPTX/PDF/editable-PPTX beta; biaya model per slide; editable export butuh OCR tambahan.
+  AGPL: jangan jadikan layanan jaringan tertutup tanpa membuka source.
 
 ## Workflow
 
-1. Buka utas langsung di X dan baca seluruh rangkaian posnya
-2. Ekstrak daftar 16 repo beserta tautan GitHub masing-masing
-3. Verifikasi tiap repo: lisensi, aktivitas, dan relevansi film/konten
-4. Pilih 1-2 repo untuk uji kecil, jangan pasang semuanya sekaligus
-5. Bangun pipeline uji: aset, scene, render/edit, QA
-6. Catat repo yang benar-benar dipakai dan lisensinya
+1. Tempel pos ke Antigravity hanya sebagai daftar kandidat; agen memilih sesuai proyek,
+   manusia menyetujui sebelum install apa pun.
+2. Uji satu starter pada aset kecil dulu (satu gambar parallax / satu DESIGN.md / satu deck 5 slide).
+3. Verifikasi tiap repo tambahan sebelum pakai: owner persis, lisensi, aktivitas, biaya API.
+4. Catat repo yang benar-benar dipakai + lisensinya di file proyek.
 
-Catatan pelaksanaan:
+## QA / jebakan
 
-- Kerjakan contoh terkecil dulu (satu scene/klip/baris) sampai lolos QA.
-- Simpan perintah, prompt, dan parameter persis yang menghasilkan output.
-- Jangan menimpa output bagus; beri versi pada file hasil iterasi.
-- Pisahkan biaya: kredit generate, API, render, dan waktu edit.
-- Bila tahap gagal, catat pesan error persis sebelum mengganti pendekatan.
-
-## Output
-
-- Daftar 16 repo terverifikasi satu per satu
-- Pipeline konten/film hasil uji
-
-Standar penyerahan:
-
-- Nama file jelas: proyek, versi, resolusi/durasi bila relevan.
-- Sertakan sumber proyek/prompt agar bisa diedit ulang.
-- Laporkan batasan jujur: bagian belum terverifikasi dan risiko lisensi.
-
-## QA/verifikasi
-
-- Buka/putar output final, bukan hanya pratinjau editor.
-- Cek durasi, resolusi, fps, dan stream audio dengan ffprobe bila video/audio.
-- Periksa awal, tengah, akhir: teks terbaca, tidak terpotong, sinkron.
-- Dengarkan audio penuh untuk pelafalan, jeda, dan level suara.
-- Bandingkan klaim/fakta dalam naskah dengan sumbernya.
-- Pastikan label AI/kredit aset ditambahkan bila diwajibkan platform.
-
-## Jebakan umum
-
-- Daftar repo terpotong; jangan mengarang 16 nama repo
-- Klaim bintang/model di utas bukan verifikasi primer
-- Tiap repo punya lisensi sendiri; tidak ada lisensi payung utas
-- Waspada repo tiruan/typosquatting dari tautan utas
-
-## Sumber + catatan lisensi
-
-- URL asli: https://x.com/LunarResearcher/status/2132467008906141969
-- URL tujuan: https://x.com/LunarResearcher/status/2132467008906141969
-- Status HTTP akhir saat dicek: 200
-- Tingkat verifikasi: partial
-- Lisensi: Belum terverifikasi
-
-Ringkasan ini ditulis dengan kata sendiri dari judul/meta/README/LICENSE
-yang terjangkau saat pemeriksaan. Bila lisensi tertulis belum terverifikasi,
-jangan mengklaim hak pakai ulang/redistribusi sebelum membaca syarat resmi
-di sumbernya. Harga, kuota, dan fitur API/kredit dapat berubah; cek ulang
-sebelum produksi berbayar.
+- Bintang besar ≠ cocok/lisensi aman; tiap repo lisensi sendiri, tidak ada lisensi payung pos.
+- Output Nano Banana 3 ber-SynthID/C2PA; biaya per gambar nyata di paid tier — hitung sebelum batch.
+- Parallax layer bukan pengganti model 3D; jangan janjikan orbit bebas.
+- Jangan mengarang 13 tautan repo yang belum terbaca.

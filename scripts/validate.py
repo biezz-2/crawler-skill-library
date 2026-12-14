@@ -203,6 +203,30 @@ def validasi_katalog(katalog, root: Path):
                 errors.append(
                     f"{label}: berkas {field} tidak ada: {root / nilai}")
 
+        # Field deep dive (opsional sampai gelombang entri selesai).
+        FIDELITAS_VALID = ("1:1 terverifikasi", "1:1 dengan deviasi tercatat",
+                           "partial terhalang", "belum deep dive")
+        fid = entri.get("fidelity")
+        if fid is not None and fid not in FIDELITAS_VALID:
+            errors.append(f"{label}: fidelity tidak sah: {fid!r}")
+        mats = entri.get("materials")
+        if mats is not None and (not isinstance(mats, list)
+                or not all(isinstance(x, str) for x in mats)):
+            errors.append(f"{label}: materials harus daftar teks")
+        for field in ("research", "comparison", "example_video"):
+            nilai = entri.get(field)
+            if nilai not in (None, ""):
+                if not isinstance(nilai, str):
+                    errors.append(f"{label}: field '{field}' harus teks path")
+                elif not (root / nilai).exists():
+                    errors.append(
+                        f"{label}: berkas {field} tidak ada: {root / nilai}")
+        if fid in ("1:1 terverifikasi", "1:1 dengan deviasi tercatat"):
+            if not entri.get("research"):
+                errors.append(f"{label}: fidelity 1:1 tanpa dossier research")
+            if not mats:
+                errors.append(f"{label}: fidelity 1:1 tanpa materials")
+
         # Peringatan kualitas isi.
         if isinstance(entri.get("title"), str) and not entri["title"].strip():
             warnings.append(f"{label}: title kosong")

@@ -1,91 +1,57 @@
 ---
 name: demon-ugc-kit
-description: Kit UGC AI gratis untuk membuat iklan produk sekitar 24 detik dengan Google Flow dan Veo 3.1 memakai anggaran kredit gratis [VERIFIED dari meta description].
+description: Kit gratis @demonugc untuk iklan UGC AI ±24 detik — kreator AI bicara ke kamera menunjukkan produk, dibangun di atas kredit gratis Google Flow/Veo 3.1, prompt dan urutan alat di balik gerbang follow.
 ---
 
-# Demon UGC Kit
+# Demon UGC Kit — Iklan 24 Detik dari Kredit Gratis
 
-## Kapan dipakai
+## Apa ini
 
-Kit UGC AI gratis untuk membuat iklan produk sekitar 24 detik dengan Google Flow dan Veo 3.1 memakai anggaran kredit gratis [VERIFIED dari meta description]. Halaman menyebut prompt, langkah, dan panduan PDF, serta bisa dari ponsel atau PC. Kredit akun sendiri wajib dicek sebelum generate.
+https://demonugckit.netlify.app/ menjanjikan prompt, alat gratis, dan urutan
+memakainya untuk video gaya UGC: kreator AI bicara ke kamera, menunjukkan
+produk, terasa seperti orang asli yang posting [VERIFIED teks halaman].
+Meta halaman menyebut Google Flow + Veo 3.1 dan durasi ±24 detik [LIKELY].
+Kit diambil lewat gerbang 3 langkah (tempel tautan pos → follow @demonugc →
+ambil kit); isinya tidak disalin di sini. Dossier: `research/demon-ugc-kit.md`.
 
-Gunakan skill ini bila pekerjaan memang cocok dengan alat/workflow di atas,
-bukan sekadar karena namanya populer. Contoh konkret: Membuat iklan UGC 24 detik: kreator AI memegang produk, menyebut masalah, lalu menunjukkan hasil.
+## Bahan
 
-Pertanyaan penentu sebelum mulai:
+- Akun Google Flow dengan kredit — halaman sendiri menyuruh cek saldo akun
+  sebelum generate [VERIFIED]. Angka sekunder Des 2026: ±50 kredit
+  gratis/hari; Veo 3.1 per klip 8 detik Lite 10 / Fast 20 / Quality 100
+  kredit [LIKELY, wajib cek akun].
+- Foto produk asli (label tidak boleh berubah) dan satu klaim produk yang
+  benar-benar bisa dibuktikan.
+- Editor timeline apa pun untuk merakit klip dan caption.
 
-- Apakah output akhirnya video, audio, transkrip, atau paket workflow?
-- Apakah alat ini tahap produksi utama atau hanya satu tahap pipeline?
-- Apakah lisensi dan biaya API/kredit sudah jelas untuk pemakaian ini?
-- Apakah ada contoh kecil yang bisa diuji sebelum produksi penuh?
+## Workflow pola 3×8 detik [LIKELY — pola koroborasi, bukan isi PDF]
 
-## Input yang dibutuhkan
+1. **Brief dulu**: produk, satu masalah, satu fitur terverifikasi, CTA.
+   Tulis tiga baris dialog pendek; satu baris per adegan 8 detik.
+2. **Gambar referensi**: kreator fiktif memegang produk, vertikal 9:16,
+   gaya kamera ponsel. Ini kunci konsistensi wajah + produk.
+3. **Tiga klip bicara** dari referensi yang sama: hook (0–8 dtk, masalah),
+   fitur (8–16 dtk, close-up bukti), CTA (16–24 dtk). Prompt tiap klip:
+   cocokkan referensi persis, dialog persis satu baris, lip-sync natural,
+   bentuk produk stabil, tanpa teks di layar.
+4. **B-roll opsional** satu klip senyap produk bila anggaran kredit cukup.
+5. **Rakit + caption**, ekspor vertikal, beri label AI.
 
-- Akun Google Flow dengan kredit
-- Foto/nama produk dan script pendek
-- Tautan pos asal untuk gerbang
+Anggaran: 3 klip Lite ≈ 30 kredit (muat di jatah harian), Fast ≈ 60,
+Quality ≈ 300 — Quality bukan jalur "gratis". Generate satu output per
+adegan; jangan regenerasi membabi buta.
 
-Siapkan juga:
+## QA
 
-- Brief tertulis: tujuan, audiens, durasi, rasio aspek, dan bahasa.
-- Aset final (bukan tautan sementara) beserta hak pakainya.
-- Folder kerja dengan subfolder aset, proses, dan output.
-- Catatan versi alat/model agar hasil bisa direproduksi.
+- Wajah, pakaian, dan label produk sama di ketiga adegan.
+- Dialog terdengar persis seperti naskah; tidak ada klaim hasil karangan.
+- Presenter adalah AI dan dilabeli begitu — bukan testimoni pelanggan.
 
-## Workflow
+## Jebakan
 
-1. Buka halaman kit, tempel tautan pos asal dan ikuti gerbang follow
-2. Ambil prompt/langkah/PDF yang disediakan
-3. Cek kredit gratis Google Flow/Veo di akun sendiri
-4. Siapkan foto produk dan script UGC sekitar 24 detik
-5. Generate klip kreator AI berbicara ke kamera menunjukkan produk
-6. Edit caption/hook, ekspor vertikal, QA klaim produk
+- Kredit gratis berubah per akun/waktu; angka di atas bukan janji.
+- Isi PDF/prompt persis kit belum terverifikasi (gerbang tidak dibuka).
+- Lisensi kit belum terverifikasi — jangan redistribusi file-nya.
 
-Catatan pelaksanaan:
-
-- Kerjakan contoh terkecil dulu (satu scene/klip/baris) sampai lolos QA.
-- Simpan perintah, prompt, dan parameter persis yang menghasilkan output.
-- Jangan menimpa output bagus; beri versi pada file hasil iterasi.
-- Pisahkan biaya: kredit generate, API, render, dan waktu edit.
-- Bila tahap gagal, catat pesan error persis sebelum mengganti pendekatan.
-
-## Output
-
-- Prompt dan panduan PDF kit
-- Video iklan UGC AI sekitar 24 detik
-
-Standar penyerahan:
-
-- Nama file jelas: proyek, versi, resolusi/durasi bila relevan.
-- Sertakan sumber proyek/prompt agar bisa diedit ulang.
-- Laporkan batasan jujur: bagian belum terverifikasi dan risiko lisensi.
-
-## QA/verifikasi
-
-- Buka/putar output final, bukan hanya pratinjau editor.
-- Cek durasi, resolusi, fps, dan stream audio dengan ffprobe bila video/audio.
-- Periksa awal, tengah, akhir: teks terbaca, tidak terpotong, sinkron.
-- Dengarkan audio penuh untuk pelafalan, jeda, dan level suara.
-- Bandingkan klaim/fakta dalam naskah dengan sumbernya.
-- Pastikan label AI/kredit aset ditambahkan bila diwajibkan platform.
-
-## Jebakan umum
-
-- Kredit gratis berubah; halaman sendiri menyuruh cek akun
-- Karakter AI wajib diberi label sesuai aturan platform/iklan
-- Klaim produk dalam script harus benar dan bisa dibuktikan
-- Isi PDF/prompt lengkap belum terverifikasi sebelum gerbang
-
-## Sumber + catatan lisensi
-
-- URL asli: https://t.co/AeEvwRB8Ph
-- URL tujuan: https://demonugckit.netlify.app/
-- Status HTTP akhir saat dicek: 200
-- Tingkat verifikasi: partial
-- Lisensi: Belum terverifikasi
-
-Ringkasan ini ditulis dengan kata sendiri dari judul/meta/README/LICENSE
-yang terjangkau saat pemeriksaan. Bila lisensi tertulis belum terverifikasi,
-jangan mengklaim hak pakai ulang/redistribusi sebelum membaca syarat resmi
-di sumbernya. Harga, kuota, dan fitur API/kredit dapat berubah; cek ulang
-sebelum produksi berbayar.
+Sumber: https://demonugckit.netlify.app/ (dibuka 2026-12-15) ·
+atribusi @demonugc.

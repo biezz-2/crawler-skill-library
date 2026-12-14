@@ -1,91 +1,80 @@
 ---
 name: openai-fm
-description: Demo web OpenAI Speech API untuk mencoba suara dan gaya penyampaian narasi [LIKELY dari repo pendamping yang menyebut openai.fm demo Speech API].
+description: Demo web resmi OpenAI (openai.fm, repo openai/openai-fm MIT) untuk mencoba model gpt-4o-mini-tts — pilih 1 dari 11 suara, atur gaya lewat instruksi "vibe", dengarkan, lalu salin snippet API-nya. Gunakan untuk memilih suara+gaya narasi sebelum produksi TTS berbayar.
 ---
 
 # openai.fm
 
 ## Kapan dipakai
 
-Demo web OpenAI Speech API untuk mencoba suara dan gaya penyampaian narasi [LIKELY dari repo pendamping yang menyebut openai.fm demo Speech API]. Saat dicek, halaman mengembalikan 429 Vercel Security Checkpoint sehingga isi langsung tidak terverifikasi. Gunakan repo pendamping untuk memahami implementasinya.
+Saat harus memilih suara dan gaya penyampaian untuk narasi/TTS OpenAI sebelum
+menghabiskan kuota API: uji naskah yang sama pada beberapa suara dan instruksi
+gaya, catat kombinasi terbaik, lalu reproduksi persis lewat Speech API.
+Bukti: situs https://openai.fm/ dan repo https://github.com/openai/openai-fm
+(HEAD terverifikasi 2025-12-04) — dossier lengkap `research/openai-fm.md`.
 
-Gunakan skill ini bila pekerjaan memang cocok dengan alat/workflow di atas,
-bukan sekadar karena namanya populer. Contoh konkret: Memilih suara narator video: uji kalimat pembuka yang sama pada beberapa suara sebelum rekam batch.
+## Bahan persis [VERIFIED dari repo]
 
-Pertanyaan penentu sebelum mulai:
-
-- Apakah output akhirnya video, audio, transkrip, atau paket workflow?
-- Apakah alat ini tahap produksi utama atau hanya satu tahap pipeline?
-- Apakah lisensi dan biaya API/kredit sudah jelas untuk pemakaian ini?
-- Apakah ada contoh kecil yang bisa diuji sebelum produksi penuh?
-
-## Input yang dibutuhkan
-
-- Browser dan akses internet
-- Teks contoh dan arahan gaya
-- Akun/kunci API bila lanjut ke produksi
-
-Siapkan juga:
-
-- Brief tertulis: tujuan, audiens, durasi, rasio aspek, dan bahasa.
-- Aset final (bukan tautan sementara) beserta hak pakainya.
-- Folder kerja dengan subfolder aset, proses, dan output.
-- Catatan versi alat/model agar hasil bisa direproduksi.
+- Model: `gpt-4o-mini-tts` via `POST https://api.openai.com/v1/audio/speech`
+  dengan parameter `model`, `voice`, `input`, dan `instructions` (opsional).
+- 11 suara: alloy, ash, ballad, coral (default), echo, fable, onyx, nova,
+  sage, shimmer, verse. Berbintang = ekspresif: ash, ballad, coral, sage, verse.
+- 29 preset "vibe" (Calm, Dramatic, Fitness Instructor, Serene, Robot, Santa,
+  Noir Detective, dll.), masing-masing pasangan naskah contoh + prompt instruksi.
+- Batas: naskah & instruksi dipotong 1000 karakter di API (UI 999).
+- Stack demo: Next.js 15 + React 19 + Tailwind 4 + zustand; lisensi kode MIT
+  (© 2025 OpenAI). API-nya sendiri berbayar per penggunaan, butuh API key.
 
 ## Workflow
 
-1. Buka https://openai.fm/ di browser biasa (checkpoint anti-bot mungkin muncul)
-2. Pilih suara bawaan yang tersedia
-3. Tulis teks contoh pendek dan arahan gaya (nada, tempo, emosi)
-4. Generate dan dengarkan; bandingkan 2-3 suara dengan teks sama
-5. Catat kombinasi suara+gaya terbaik untuk produksi
-6. Reproduksi lewat API/skill speech, bukan mengandalkan demo web
-
-Catatan pelaksanaan:
-
-- Kerjakan contoh terkecil dulu (satu scene/klip/baris) sampai lolos QA.
-- Simpan perintah, prompt, dan parameter persis yang menghasilkan output.
-- Jangan menimpa output bagus; beri versi pada file hasil iterasi.
-- Pisahkan biaya: kredit generate, API, render, dan waktu edit.
-- Bila tahap gagal, catat pesan error persis sebelum mengganti pendekatan.
+1. Buka https://openai.fm/ (checkpoint anti-bot mungkin muncul di fetch
+   otomatis; browser biasa umumnya lolos).
+2. Pilih suara di grid **Voice** (bintang = ekspresif; tombol abu-abu =
+   acak). Mulai dari coral/sage/ash untuk narasi umum.
+3. Pilih preset di **Vibe** atau tulis instruksi sendiri dengan struktur
+   terbukti dari preset resmi:
+   `Voice Affect: … / Tone: … / Pacing: … / Emotion: … / Pronunciation: … /
+   Pauses: …` — sebut kata yang harus ditekankan dan di mana jeda diletakkan.
+4. Tulis naskah di **Script** (≤999 karakter per uji; potong per paragraf
+   untuk naskah panjang). Mengedit naskah tidak ditimpa saat ganti vibe;
+   tombol Reset mengembalikan naskah preset.
+5. **Play** → dengarkan; label berubah Busy → Stop. Bandingkan 2–3 suara
+   dengan naskah + instruksi yang sama persis sebelum memutuskan.
+6. **Download** untuk menyimpan audio contoh (wav di Chrome, mp3 di browser
+   lain; nama `openai-fm-{voice}-{vibe}.{ext}`), **Share** untuk tautan
+   kombinasi terpilih.
+7. Untuk produksi: nyalakan switcher mode developer (kanan atas), salin
+   snippet Python/JavaScript/cURL — snippet sudah berisi model, suara,
+   naskah, dan instruksi yang sedang aktif. Jalankan dengan API key sendiri;
+   jangan mengandalkan demo web untuk batch.
 
 ## Output
 
-- Audio contoh untuk perbandingan suara
-- Catatan suara dan gaya terpilih
-
-Standar penyerahan:
-
-- Nama file jelas: proyek, versi, resolusi/durasi bila relevan.
-- Sertakan sumber proyek/prompt agar bisa diedit ulang.
-- Laporkan batasan jujur: bagian belum terverifikasi dan risiko lisensi.
+- Kombinasi terpilih: suara + instruksi gaya (simpan teksnya verbatim).
+- Audio contoh hasil Download untuk perbandingan/QA.
+- Snippet API siap jalan untuk pipeline produksi.
 
 ## QA/verifikasi
 
-- Buka/putar output final, bukan hanya pratinjau editor.
-- Cek durasi, resolusi, fps, dan stream audio dengan ffprobe bila video/audio.
-- Periksa awal, tengah, akhir: teks terbaca, tidak terpotong, sinkron.
-- Dengarkan audio penuh untuk pelafalan, jeda, dan level suara.
-- Bandingkan klaim/fakta dalam naskah dengan sumbernya.
-- Pastikan label AI/kredit aset ditambahkan bila diwajibkan platform.
+- Dengarkan penuh: pelafalan nama/angka, jeda, dan apakah instruksi benar-
+  benar diikuti (model bisa mengabaikan sebagian instruksi [LIKELY]).
+- Uji kata sulit (nama merek, singkatan, angka) dalam naskah uji terpisah.
+- Cek durasi/format file unduhan (ffprobe) sebelum masuk pipeline video.
+- Catat tanggal uji + suara + instruksi; perilaku model bisa berubah.
 
 ## Jebakan umum
 
-- Status 429 checkpoint bukan bukti situs mati; coba browser interaktif
-- Demo web bukan jaminan ketersediaan/kuota API produksi
-- Jangan masukkan naskah rahasia ke demo publik
-- Lisensi situs demo belum terverifikasi
+- Demo web bukan jaminan kuota/ketersediaan API produksi; biaya deploy
+  publik ditanggung pemilik API key (peringatan README repo).
+- Jangan masukkan naskah rahasia ke demo publik.
+- Instruksi terlalu panjang/bertentangan membuat hasil tidak konsisten —
+  pakai struktur 5–6 baris berlabel seperti preset resmi.
+- Lisensi MIT hanya untuk kode demo, bukan merek/logo OpenAI.
 
-## Sumber + catatan lisensi
+## Sumber + lisensi
 
-- URL asli: https://t.co/RSAVdahVrx
-- URL tujuan: https://openai.fm/
-- Status HTTP akhir saat dicek: 429
-- Tingkat verifikasi: partial
-- Lisensi: Belum terverifikasi
-
-Ringkasan ini ditulis dengan kata sendiri dari judul/meta/README/LICENSE
-yang terjangkau saat pemeriksaan. Bila lisensi tertulis belum terverifikasi,
-jangan mengklaim hak pakai ulang/redistribusi sebelum membaca syarat resmi
-di sumbernya. Harga, kuota, dan fitur API/kredit dapat berubah; cek ulang
-sebelum produksi berbayar.
+- Situs: https://openai.fm/ · Repo: https://github.com/openai/openai-fm (MIT)
+- Docs TTS: https://platform.openai.com/docs/guides/text-to-speech
+- Dossier riset: `research/openai-fm.md` (parameter UI terukur + deviasi demo)
+- Demo katalog ini mereplikasi UI/token/preset aslinya, tetapi audio dibuat
+  prosedural/Web Speech lokal tanpa API key — bukan suara model aslinya.

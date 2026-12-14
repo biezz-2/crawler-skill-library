@@ -76,6 +76,23 @@ Standar penyerahan:
 - Periksa file unduhan sebelum menjalankan skrip apa pun
 - Hak pakai ulang prompt/template belum jelas
 
+## Bahan terbukti (deep dive 2026-12-15)
+
+- Meta situs: kit iklan AI gratis + prompt Claude + sistem traffic berbayar
+  [VERIFIED klaim meta]; gerbang unduhan = tempel tautan pos X asal.
+- Halaman linusscales.com bergantung JavaScript dan tidak menghasilkan teks
+  terbaca pada riset 2026-12-15 [VERIFIED keterbatasan alat]; isi kit, nama
+  file, dan perintah `/linusscales-video` tetap **[GUESS]**/belum terverifikasi.
+- Adaptasi pihak ketiga di Subclip ("3D family moment shorts", sumber
+  linusscales.com, lisensi "Not stated"): satu momen keluarga, style-lock
+  image, klip animasi 3D AI, musik hangat + caption [VERIFIED sebagai adaptasi,
+  bukan isi kit asli]. Konflik iklan-vs-keluarga dicatat di
+  `research/linus-scales-video-workflow.md`; situs mungkin mengganti kit
+  dari waktu ke waktu [LIKELY].
+- Prompt penulis tidak ditemukan publik; tidak ada yang disalin.
+- Yang dibutuhkan untuk membuka: pemilik menempel tautan pos asal di situsnya
+  lewat live browser, lalu inventaris paket sebelum menjalankan apa pun.
+
 ## Sumber + catatan lisensi
 
 - URL asli: https://t.co/OEbFk83CKl

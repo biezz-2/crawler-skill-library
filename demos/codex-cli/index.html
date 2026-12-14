@@ -1,140 +1,306 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Codex CLI — Demo Konsep</title>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex CLI — terminal TUI (replay splash resmi)</title>
 <style>
-:root{--paper:#f5efe3;--ink:#1a1712;--accent:#1d4ed8;--muted:#6b6252;--line:#ddd2ba;--term:#16130e;--green:#7ee2a0;--amber:#f5c86b;--red:#ff9d8a}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{max-width:1180px;margin:auto;padding:26px 28px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.cat{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);margin:4px 0 2px;line-height:1}
-.sub{color:var(--muted);max-width:580px;margin:0}
-.badges{display:flex;gap:8px;flex-wrap:wrap}
-.badge{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff8}
-.badge.warn{border-color:#92400e;color:#92400e;background:#92400e14}
-main{max-width:1180px;margin:auto;padding:18px 28px 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
-.term{background:var(--term);border-radius:16px;overflow:hidden;box-shadow:10px 12px 0 #1a17121c;border:1.5px solid var(--ink)}
-.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#211c14;color:#cbbfa3;font-family:ui-monospace,monospace;font-size:12px}
-.term-bar i{width:11px;height:11px;border-radius:50%;background:#4a4232;display:inline-block}
-.term-bar i:first-child{background:#e06c5a}.term-bar i:nth-child(2){background:#e8b34b}.term-bar i:nth-child(3){background:#6fbf73}
-.status{margin-left:auto;display:flex;align-items:center;gap:7px}
-.dot{width:9px;height:9px;border-radius:50%;background:#8a7f68;transition:.3s}
-.dot.busy{background:var(--amber);animation:pulse 1s infinite}
-.dot.done{background:var(--green)}
-@keyframes pulse{50%{opacity:.35}}
-.screen{padding:20px 22px;min-height:430px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.75;color:#e8dfca;white-space:pre-wrap;word-break:break-word}
-.screen .prompt{color:var(--green)}.screen .cmd{color:#fff;font-weight:700}
-.screen .dim{color:#9a8d70}.screen .ok{color:var(--green)}.screen .warn{color:var(--amber)}
-.screen .add{color:var(--green)}.screen .del{color:var(--red)}
-.cursor{display:inline-block;width:8px;height:16px;background:#e8dfca;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.presets{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.presets button{border:1.5px solid var(--ink);background:#fffdf6;border-radius:999px;padding:9px 15px;font:inherit;font-size:13.5px;cursor:pointer;transition:.2s}
-.presets button:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}
-.presets button:disabled{opacity:.45;cursor:wait}
-.side{display:grid;gap:18px}
-.box{background:#fffdf6;border:1.5px solid var(--ink);border-radius:16px;padding:18px}
-.box h3{font-family:Georgia,serif;margin:0 0 6px;font-size:19px}
-.box p{color:var(--muted);font-size:13.5px;margin:0;line-height:1.55}
-.diff{font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.7;background:var(--term);color:#e8dfca;border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;min-height:120px}
-.diff .add{color:var(--green)}.diff .del{color:var(--red)}.diff .dim{color:#9a8d70}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
-.steps li{display:flex;gap:10px;align-items:baseline;color:var(--muted);transition:.3s}
-.steps li .n{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--line);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;transform:translateY(4px)}
-.steps li.on{color:var(--ink);font-weight:600}.steps li.on .n{border-color:var(--accent);color:var(--accent)}
-.steps li.done{color:var(--ink)}.steps li.done .n{background:var(--accent);border-color:var(--accent);color:#fff}
-.foot{max-width:1180px;margin:auto;padding:0 28px 36px;color:var(--muted);font-size:13px}
-@media(max-width:900px){main{grid-template-columns:1fr}.screen{min-height:340px;font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><div><div class="cat">Web-UI · Agen Koding Terminal</div><h1>Codex CLI</h1>
-<p class="sub">Agen koding ringan yang berjalan di terminal: beri tugas, ia membaca repo, mengusulkan perubahan, dan menunjukkan diff untuk ditinjau sebelum diterapkan.</p></div>
-<div class="badges"><span class="badge warn">Sebagian terverifikasi</span><span class="badge">Demo konsep orisinal</span></div></header>
-<main>
-<div>
-<section class="term"><div class="term-bar"><i></i><i></i><i></i><span>terminal mock — bukan terminal asli</span>
-<span class="status"><span class="dot" id="dot"></span><span id="statusText">agen siaga</span></span></div>
-<div class="screen" id="screen"></div></section>
-<div class="presets" id="presets"></div>
+  /* Warna jendela/band/diff disampel piksel dari .github/codex-cli-splash.png repo openai/codex;
+     aksen #63a8f8 = ChatGPT Blue 200 dari codex-rs/tui/src/style.rs */
+  :root{
+    --outside:#6867af; --win:#10101c; --ink:#e8e8ec; --dim:#8e8e99; --accent:#63a8f8;
+    --band:#363640; --composer:#2c2c37; --del:#4a221d; --add:#223a2b;
+    --green:#7ee2a0; --red:#ff9d8a; --yellow:#e8d28a; --purple:#c792ea; --cyan:#7fd4e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--outside);color:var(--ink);
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+  .page{max-width:1180px;margin:auto;padding:28px 20px 40px}
+  .head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+  .head h1{font-size:22px;margin:0 0 6px;font-weight:700}
+  .head p{margin:0;color:#e6e5f5;font-size:13px;line-height:1.6;max-width:72ch}
+  .head a{color:#fff}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  .controls button{font:inherit;font-size:13px;background:#10101c;color:var(--ink);
+    border:1px solid #ffffff55;border-radius:8px;padding:9px 14px;cursor:pointer}
+  .controls button:hover{border-color:#fff}
+  .controls button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .win{background:var(--win);border:1px solid #00000088;border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .titlebar{display:flex;align-items:center;gap:8px;padding:12px 16px}
+  .titlebar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+  .titlebar i:nth-child(1){background:#ff5f57}.titlebar i:nth-child(2){background:#febc2e}
+  .titlebar i:nth-child(3){background:#28c840}
+  .titlebar span{margin-left:10px;color:#b9b9c4;font-size:14px;font-weight:700}
+  .split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .split>*{min-width:0}
+  .term{padding:10px 22px 18px;font-size:14.5px;line-height:1.55;min-height:560px;
+    display:flex;flex-direction:column}
+  .dim{color:var(--dim)} .accent{color:var(--accent)} .b{font-weight:700}
+  .sess{margin:14px 0 22px}
+  .sess .dir{margin-left:5ch}
+  .band{background:var(--band);margin:0 -22px;padding:14px 22px;white-space:pre-wrap;word-break:break-word}
+  .band .chev{color:var(--dim);margin-right:1ch}
+  .block{margin-top:20px}
+  .diff{margin:6px -22px 0;padding:4px 0;font-size:14px}
+  .diff .row{display:flex;white-space:pre;overflow:hidden}
+  .diff .ln{width:6ch;text-align:right;padding-right:1ch;color:var(--dim);flex:none}
+  .diff .sign{width:2ch;flex:none}
+  .diff .del{background:var(--del)} .diff .add{background:var(--add)}
+  .diff .del .sign{color:var(--red)} .diff .add .sign{color:var(--green)}
+  .kw{color:var(--purple)} .fn{color:var(--accent)} .num{color:var(--yellow)}
+  .str{color:var(--green)} .cm{color:var(--dim)}
+  .hide{color:var(--dim);margin-left:2ch}
+  .out{margin-left:2ch;color:var(--dim)}
+  .link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  .worked{margin-top:22px;color:var(--dim)}
+  .status{margin-top:20px;font-weight:700;min-height:1.55em}
+  .status .meta{color:var(--dim);font-weight:400}
+  .spacer{flex:1}
+  .composer-wrap{position:relative;margin-top:26px}
+  .composer{background:var(--composer);margin:0 -22px;padding:16px 22px;display:flex;gap:1ch;align-items:baseline}
+  .composer .chev{color:var(--dim)}
+  .composer input{flex:1;background:none;border:0;outline:0;color:var(--ink);
+    font:inherit;padding:0;caret-color:var(--ink)}
+  .composer input::placeholder{color:var(--dim)}
+  .popup{position:absolute;left:-6px;right:0;bottom:calc(100% + 8px);background:#1b1b28;
+    border:1px solid #ffffff2a;border-radius:10px;padding:6px;display:none;z-index:5;
+    box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .popup.open{display:block}
+  .popup div{padding:6px 10px;border-radius:6px;font-size:13.5px;display:flex;gap:2ch}
+  .popup div.sel{background:#63a8f833}
+  .popup .cmd{color:var(--accent);min-width:16ch}
+  .popup .desc{color:var(--dim)}
+  .footer{margin-top:10px;font-size:13.5px;line-height:1.6}
+  .footer .model{color:var(--yellow)} .footer .path{color:var(--green)}
+  .editor{border-left:1px solid #ffffff22;padding:6px 22px 18px;font-size:14px;line-height:1.6;
+    opacity:0;transition:opacity .45s ease}
+  .editor.show{opacity:1}
+  .editor .tab{display:inline-block;background:#3a3a48;padding:3px 10px;font-weight:700}
+  .editor .tab .x{color:var(--dim);margin-left:1ch}
+  .editor h2{font-size:15px;color:#f28bab;margin:10px 0 12px;text-decoration:underline;text-underline-offset:4px}
+  .editor h3{font-size:14px;color:#e8a87c;margin:20px 0 8px}
+  .editor p{margin:0 0 10px}
+  .editor .hl{color:#f28bab}
+  .editor table{border-collapse:collapse;margin:8px 0 4px}
+  .editor th{color:var(--yellow);font-weight:700;padding:6px 18px 6px 0;text-align:right}
+  .editor th:first-child{text-align:left}
+  .editor td{padding:6px 18px 6px 0;text-align:right;border-top:1px solid #ffffff26}
+  .editor td:first-child{text-align:left}
+  .editor ul{margin:0;padding-left:2ch}
+  .editor .foot{margin-top:26px;color:var(--dim);font-size:13px}
+  .editor .foot b{color:var(--ink)}
+  .note{margin-top:16px;color:#e6e5f5;font-size:12.5px;line-height:1.7;max-width:96ch}
+  .note code{background:#10101c66;padding:1px 6px;border-radius:5px}
+  @media(max-width:860px){.split{grid-template-columns:1fr}.editor{display:none}.term{min-height:520px}}
+  @media(prefers-reduced-motion:reduce){.editor{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div>
+      <h1>Muse — permukaan terminalnya</h1>
+      <p>Replay teranimasi dari screenshot splash resmi repo
+        <a href="https://github.com/openai/codex">openai/codex</a> (v0.172.0; rilis terbaru
+        saat dicek 2026-12-15: rust-v0.177.4). Teks, urutan blok, dan warna band/diff dari
+        splash itu; aksen <code>#63a8f8</code>, shimmer status 2,0 detik, dan spinner braille
+        100ms dari kode TUI-nya. Ini simulasi browser — tidak ada model atau perintah yang
+        benar-benar dijalankan.</p>
+    </div>
+    <div class="controls">
+      <button id="replay" type="button">Putar ulang</button>
+      <button id="skip" type="button">Lompat ke akhir</button>
+    </div>
+  </div>
+
+  <div class="win" role="img" aria-label="Jendela terminal Codex: header sesi, prompt, diff Edited, perintah Ran, ringkasan, composer, dan panel bench.md">
+    <div class="titlebar"><i></i><i></i><i></i><span>atlas — codex</span></div>
+    <div class="split">
+      <div class="term" id="term">
+        <div class="sess">
+          <div><span class="accent">&gt;_</span> <span class="b">OpenAI Codex</span> <span class="dim">(v0.172.0)</span></div>
+          <div class="dir dim">~/code/atlas</div>
+        </div>
+        <div id="transcript"></div>
+        <div class="spacer"></div>
+        <div class="composer-wrap">
+          <div class="popup" id="popup" role="listbox" aria-label="Perintah slash"></div>
+          <div class="composer">
+            <span class="chev">›</span>
+            <input id="input" type="text" placeholder="Ask Codex to do anything"
+              aria-label="Composer Codex (simulasi). Ketik garis miring untuk popup perintah."
+              autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="footer">
+          <div><span class="model">GPT-6.2-Sol high</span> <span class="dim">·</span> <span class="path">~/code/atlas</span></div>
+          <div class="dim">← for agents · ? for shortcuts</div>
+        </div>
+      </div>
+      <aside class="editor" id="editor" aria-hidden="true">
+        <span class="tab">bench.md<span class="x">×</span></span>
+        <h2># Prefix search</h2>
+        <p>Median lookup time in <span class="hl">microseconds</span> on a sorted index.</p>
+        <table>
+          <tr><th>Names</th><th>Scan</th><th>Bisect</th></tr>
+          <tr><td>1,000</td><td>50.5</td><td>1.3</td></tr>
+          <tr><td>10,000</td><td>450.6</td><td>1.2</td></tr>
+          <tr><td>100,000</td><td>4,369.8</td><td>1.7</td></tr>
+        </table>
+        <h3>## What changed</h3>
+        <ul>
+          <li>Skip to the first candidate.</li>
+          <li>Stop after the last match.</li>
+        </ul>
+        <h3>## Cost per query</h3>
+        <p>From <span style="color:var(--green)">O(n)</span> to
+           <span style="color:var(--green)">O(log n + k)</span> for
+           <span class="hl">k</span> matches.</p>
+        <p>Each timed query returned 10 names.</p>
+        <div class="foot">↑/↓ read · <b>f3</b> find · <b>Tab</b> link …</div>
+      </aside>
+    </div>
+  </div>
+
+  <p class="note">Yang terukur dari kode TUI (<code>codex-rs/tui/src/</code>): header
+    <code>&gt;_ OpenAI Codex (v…)</code> + direktori dim; status
+    <code>Working (Ns • esc to interrupt)</code> dengan shimmer sapuan 2,0s (padding 10
+    karakter, pita ±5, cosinus); spinner <code>⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏</code> per 100ms; blok
+    <code>• Edited file (+5 -1)</code>, <code>• Ran perintah</code> + <code>└ keluaran</code>,
+    <code>Worked for …</code>; placeholder composer dan footer
+    <code>← for agents · ? for shortcuts</code>. Coba: ketik <code>/</code> di composer untuk
+    popup perintah asli (<code>/model</code>, <code>/permissions</code>, <code>/diff</code>, …),
+    tekan Esc saat status Working untuk interupsi. Kecepatan ketik replay adalah pilihan demo.
+    Muse © OpenAI, Apache-2.0; halaman ini reproduksi antarmuka berkredit, bukan afiliasi.
+    Dossier: <code>research/codex-cli.md</code>.</p>
 </div>
-<aside class="side">
-<div class="box"><h3>Tahapan agen</h3><ol class="steps" id="steps">
-<li><span class="n">1</span>Menerima tugas</li>
-<li><span class="n">2</span>Membaca berkas relevan</li>
-<li><span class="n">3</span>Menyusun perubahan</li>
-<li><span class="n">4</span>Menjalankan tes</li>
-<li><span class="n">5</span>Menyerahkan diff untuk ditinjau</li></ol></div>
-<div class="box"><h3>Diff yang diusulkan</h3><div class="diff" id="diff"><span class="dim">Belum ada perubahan. Pilih perintah preset di bawah terminal untuk melihat agen bekerja.</span></div></div>
-<div class="box"><h3>Jujur soal batasnya</h3><p>Ini simulasi tampilan untuk mempelajari alurnya. Tidak ada perintah yang benar-benar dijalankan, tidak ada berkas yang diubah, dan keluaran teksnya ditulis tangan. Repo aslinya terverifikasi via GitHub API (lisensi Apache-2.0); detail perilakunya belum diuji di sini.</p></div>
-</aside></main>
-<p class="foot">Mock orisinal; bukan tangkapan layar Codex CLI. Nama berkas dan kode di dalamnya contoh buatan.</p>
+
 <script>
-const screen=document.getElementById("screen"),diffBox=document.getElementById("diff"),
-dot=document.getElementById("dot"),statusText=document.getElementById("statusText"),
-stepEls=[...document.querySelectorAll("#steps li")],presetBox=document.getElementById("presets");
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let busy=false;
-const JOBS=[
-{label:"Perbaiki bug tombol simpan",cmd:'codex "tombol simpan tidak merespons saat formulir kosong"',
- lines:[["dim","memindai repo… 42 berkas"],['',"membaca src/formulir.js, src/validasi.js"],
- ["warn","ditemukan: handler berhenti diam-diam saat validasi gagal"],
- ['',"menyusun perbaikan: tampilkan pesan galat di bawah kolom"],
- ["dim","menjalankan tes…"],["ok","✓ 18 tes lulus, 0 gagal"],
- ["ok","diff siap ditinjau — belum diterapkan"]],
- diff:`<span class="dim">src/formulir.js</span>
-<span class="del">- if (!valid) return;</span>
-<span class="add">+ if (!valid) { tampilkanGalat(pesan); return; }</span>`},
-{label:"Tambah mode gelap",cmd:'codex "tambahkan mode gelap mengikuti preferensi sistem"',
- lines:[["dim","memindai repo… 42 berkas"],['',"membaca src/tema.css, src/app.js"],
- ['',"menambah variabel warna untuk skema gelap"],
- ['',"menghormati prefers-color-scheme, simpan pilihan pengguna"],
- ["dim","menjalankan tes…"],["ok","✓ 21 tes lulus, 0 gagal"],
- ["ok","diff siap ditinjau — belum diterapkan"]],
- diff:`<span class="dim">src/tema.css</span>
-<span class="add">+ @media (prefers-color-scheme: dark) {</span>
-<span class="add">+   :root { --latar:#16130e; --teks:#f5efe3; }</span>
-<span class="add">+ }</span>`},
-{label:"Tulis tes untuk parser",cmd:'codex "tulis tes unit untuk parser tanggal"',
- lines:[["dim","memindai repo… 42 berkas"],['',"membaca src/tanggal.js"],
- ['',"kasus tepi: tahun kabisat, zona waktu, masukan kosong"],
- ['',"menulis 9 kasus tes baru di tests/tanggal.test.js"],
- ["dim","menjalankan tes…"],["ok","✓ 27 tes lulus, 0 gagal"],
- ["ok","diff siap ditinjau — belum diterapkan"]],
- diff:`<span class="dim">tests/tanggal.test.js (baru)</span>
-<span class="add">+ uji("29 Feb tahun kabisat valid", …)</span>
-<span class="add">+ uji("masukan kosong ditolak", …)</span>
-<span class="add">+ uji("zona waktu digeser benar", …)</span>`}];
-function setStep(n){stepEls.forEach((el,i)=>{el.className=i<n-1?"done":i===n-1?"on":"";
- el.querySelector(".n").textContent=i<n-1?"✓":i+1})}
-function typeCmd(text){return new Promise(res=>{
- const line=document.createElement("div");
- line.innerHTML='<span class="prompt">~/proyek $</span> <span class="cmd"></span><span class="cursor"></span>';
- screen.appendChild(line);
- const cmdEl=line.querySelector(".cmd"),cur=line.querySelector(".cursor");
- if(reduced){cmdEl.textContent=text;cur.remove();return res()}
- let i=0;const t=setInterval(()=>{cmdEl.textContent=text.slice(0,++i);
-  if(i>=text.length){clearInterval(t);cur.remove();res()}},16);
-})}
-const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
-async function run(job){
- if(busy)return;busy=true;
- [...presetBox.children].forEach(b=>b.disabled=true);
- screen.innerHTML="";diffBox.innerHTML='<span class="dim">agen sedang bekerja…</span>';
- dot.className="dot busy";statusText.textContent="agen bekerja";setStep(1);
- await typeCmd(job.cmd);await wait(350);setStep(2);
- for(let i=0;i<job.lines.length;i++){
-   const [cls,text]=job.lines[i];
-   if(i===2)setStep(3);if(i===4)setStep(4);
-   const div=document.createElement("div");if(cls)div.className=cls;
-   div.textContent="  "+text;screen.appendChild(div);
-   screen.scrollTop=screen.scrollHeight;await wait(520);
- }
- setStep(5);stepEls.forEach((el,i)=>{el.className="done";el.querySelector(".n").textContent="✓"});
- diffBox.innerHTML=job.diff;
- dot.className="dot done";statusText.textContent="selesai — menunggu tinjauan Anda";
- busy=false;[...presetBox.children].forEach(b=>b.disabled=false);
+const $=s=>document.querySelector(s);
+const transcript=$('#transcript'), input=$('#input'), popup=$('#popup'), editor=$('#editor');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PROMPT='Speed up prefix search and benchmark it.';
+const COMMANDS=[
+  ['/model','choose model and reasoning effort'],
+  ['/permissions','choose approval and sandbox mode'],
+  ['/review','review current changes'],
+  ['/diff','show git diff'],
+  ['/status','show session status'],
+  ['/compact','compact conversation context'],
+  ['/resume','resume a previous session'],
+  ['/init','create AGENTS.md'],
+  ['/plan','toggle plan mode'],
+  ['/theme','choose TUI theme'],
+  ['/usage','show usage limits'],
+  ['/new','start a new session'],
+];
+let timers=[], raf=0, running=false, interrupted=false;
+const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
+const sleep=ms=>new Promise(r=>later(r,ms));
+function clearAll(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);running=false}
+
+/* Shimmer persis shimmer.rs: sweep 2.0s, padding 10, band half-width 5,
+   t = 0.5*(1+cos(pi*dist/5)), blend maks 0.9 dari base ke highlight. */
+function shimmerHTML(text,start){
+  const chars=[...text], pad=10, period=chars.length+pad*2, sweep=2.0;
+  const pos=((performance.now()-start)/1000%sweep)/sweep*period;
+  return chars.map((ch,i)=>{
+    const dist=Math.abs(i+pad-pos);
+    const t=dist<=5?0.5*(1+Math.cos(Math.PI*dist/5)):0;
+    const base=[128,128,128], hi=[255,255,255], k=t*0.9;
+    const c=base.map((b,j)=>Math.round(b+(hi[j]-b)*k));
+    return `<span style="color:rgb(${c.join(',')})">${ch===' '?'&nbsp;':ch}</span>`;
+  }).join('');
 }
-JOBS.forEach(job=>{const b=document.createElement("button");b.textContent="▶ "+job.label;
- b.onclick=()=>run(job);presetBox.appendChild(b)});
-screen.innerHTML='<span class="dim">Simulasi agen koding terminal. Pilih perintah preset di bawah untuk memulai.\nTidak ada perintah sungguhan yang dijalankan di halaman ini.</span>';
-if(!reduced)setTimeout(()=>run(JOBS[0]),300);
-</script></body></html>
+const FRAMES=['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏']; /* motion.rs, 100ms/frame */
+
+function el(html){const d=document.createElement('div');d.innerHTML=html;return d}
+
+async function run(skip){
+  clearAll(); interrupted=false; running=true;
+  transcript.innerHTML=''; editor.classList.remove('show'); input.value='';
+  const t0=performance.now();
+  if(!skip && !reduced){
+    /* ketik prompt di composer (kecepatan demo ~34ms/karakter) */
+    input.focus({preventScroll:true});
+    for(let i=1;i<=PROMPT.length;i++){ input.value=PROMPT.slice(0,i); await sleep(34); if(!running)return; }
+    await sleep(420); if(!running)return;
+  }
+  input.value='';
+  transcript.appendChild(el(`<div class="band"><span class="chev">›</span>${PROMPT}</div>`));
+  const status=el('<div class="status"></div>'); transcript.appendChild(status);
+  const workStart=performance.now();
+  const tick=()=>{
+    if(!running||interrupted)return;
+    const s=Math.floor((performance.now()-workStart)/1000);
+    const frame=FRAMES[Math.floor((performance.now()-workStart)/100)%10];
+    status.innerHTML=`<span class="accent">${frame}</span> ${reduced?'Working':shimmerHTML('Working',t0)} <span class="meta">(${s}s • esc to interrupt)</span>`;
+    raf=requestAnimationFrame(tick);
+  };
+  tick();
+  await sleep(skip||reduced?60:2600); if(!running)return;
+  if(interrupted){ status.innerHTML='<span class="dim">Interrupted — tekan Putar ulang untuk replay.</span>'; running=false; return; }
+  cancelAnimationFrame(raf); status.remove();
+
+  const diff=el(`<div class="block">
+    <div><span class="dim">•</span> <span class="b">Edited</span> index.py <span class="dim">(</span><span style="color:var(--green)">+5</span> <span style="color:var(--red)">-1</span><span class="dim">)</span></div>
+    <div class="diff">
+      <div class="row"><span class="ln">8</span><span class="sign"></span><span><span class="kw">def</span> <span class="fn">search</span>(keys, p):</span></div>
+      <div class="row del"><span class="ln">9</span><span class="sign">-</span><span>    <span class="kw">return</span> <span class="fn">scan</span>(keys, p)</span></div>
+      <div class="row add"><span class="ln">9</span><span class="sign">+</span><span>    start = <span class="fn">bisect_left</span>(keys, p)</span></div>
+      <div class="row add"><span class="ln">10</span><span class="sign">+</span><span>    i = start</span></div>
+      <div class="row add"><span class="ln">11</span><span class="sign">+</span><span>    <span class="kw">while</span> i &lt; <span class="fn">len</span>(keys) <span class="kw">and</span> keys[i].<span class="fn">startswith</span>(p):</span></div>
+      <div class="row add"><span class="ln">12</span><span class="sign">+</span><span>        i += <span class="num">1</span></span></div>
+      <div class="row add"><span class="ln">13</span><span class="sign">+</span><span>    <span class="kw">return</span> keys[start:i]</span></div>
+      <div class="row"><span class="ln">14</span><span class="sign"></span><span></span></div>
+    </div>
+    <div class="hide">− Hide details</div>
+  </div>`);
+  transcript.appendChild(diff);
+  await sleep(skip||reduced?40:900); if(!running)return;
+  transcript.appendChild(el(`<div class="block">
+    <div><span class="dim">•</span> <span class="b">Ran</span> <span class="accent">python3</span> index.py</div>
+    <div class="out">└ 15 checks passed · wrote bench.md</div>
+  </div>`));
+  editor.classList.add('show');
+  await sleep(skip||reduced?40:800); if(!running)return;
+  transcript.appendChild(el(`<div class="block">
+    <div><span class="dim">•</span> <span class="link">bench.md</span> compares both methods on three index sizes.</div>
+  </div>
+  <div class="worked">Worked for &lt;1s • 4:03 AM</div>`));
+  running=false;
+}
+$('#replay').addEventListener('click',()=>run(false));
+$('#skip').addEventListener('click',()=>run(true));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&running){interrupted=true;}
+});
+
+/* Popup slash: subset perintah asli dari slash_command.rs (urutan popup = urutan enum) */
+let sel=0;
+function renderPopup(){
+  const q=input.value.trim();
+  if(!q.startsWith('/')){popup.classList.remove('open');return;}
+  const list=COMMANDS.filter(c=>c[0].startsWith(q));
+  if(!list.length){popup.classList.remove('open');return;}
+  sel=Math.min(sel,list.length-1);
+  popup.innerHTML=list.map((c,i)=>`<div class="${i===sel?'sel':''}" role="option" aria-selected="${i===sel}"><span class="cmd">${c[0]}</span><span class="desc">${c[1]}</span></div>`).join('');
+  popup.classList.add('open');
+  popup.querySelectorAll('div').forEach((d,i)=>d.addEventListener('mousedown',ev=>{
+    ev.preventDefault(); input.value=list[i][0]+' '; popup.classList.remove('open'); input.focus();
+  }));
+}
+input.addEventListener('input',()=>{sel=0;renderPopup()});
+input.addEventListener('keydown',e=>{
+  if(!popup.classList.contains('open'))return;
+  const list=COMMANDS.filter(c=>c[0].startsWith(input.value.trim()));
+  if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%list.length;renderPopup();}
+  if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+list.length)%list.length;renderPopup();}
+  if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();input.value=list[sel][0]+' ';popup.classList.remove('open');}
+  if(e.key==='Escape'){popup.classList.remove('open');}
+});
+run(false);
+</script>
+</body>
+</html>

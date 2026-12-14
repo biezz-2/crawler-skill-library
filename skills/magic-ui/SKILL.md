@@ -1,71 +1,85 @@
 ---
 name: magic-ui
-description: Situs magicui.
+description: Pustaka 150+ komponen animasi React+TypeScript+Tailwind+Motion (magicui.design, MIT) yang dipasang salin-tempel per komponen lewat shadcn CLI (@magicui/*) — Marquee, Border Beam, Animated Beam, Number Ticker, Magic Card, Shine Border, Animated Shiny Text, Bento Grid. Gunakan untuk aksen animasi landing page di atas fondasi shadcn/ui.
 ---
 
 # Magic UI
 
 ## Kapan dipakai
 
-Saat landing page butuh aksen animasi siap pakai di atas fondasi shadcn/Tailwind.
+Saat landing page React/Tailwind butuh satu aksen animasi yang sudah jadi —
+marquee logo, beam di tepi kartu, angka menghitung naik, spotlight kartu —
+tanpa menulis keyframes/spring sendiri. Komponen disalin ke proyekmu (bukan
+dependensi paket), jadi bebas diubah. Bukti: https://magicui.design/ +
+registry resmi `magicui.design/r/<komponen>.json`; dossier `research/magic-ui.md`.
 
-## Input
+## Bahan persis [VERIFIED]
 
-- Proyek React/Tailwind
-- Pilihan komponen
+- Stack: React + TypeScript + Tailwind CSS + Motion (`motion/react`);
+  pendamping shadcn/ui, instalasi persis proses shadcn.
+- Instalasi: `pnpm dlx shadcn@latest init` (sekali), lalu per komponen
+  `pnpm dlx shadcn@latest add @magicui/marquee` (ganti nama komponen).
+  Hasilnya file di `@/components/ui/<nama>.tsx` + keyframes di tema Tailwind.
+- Lisensi komponen gratis: MIT (repo github.com/magicuidesign/magicui,
+  penulis Dillion Verma). Magic UI Pro (template berbayar) terpisah, bukan MIT.
+
+## Komponen khas + parameter default [VERIFIED registry/dokumentasi]
+
+| Komponen | Gerak | Default penting | Dependensi |
+|---|---|---|---|
+| Marquee | Baris tak berujung | `--duration:40s`, `--gap:1rem`, `repeat:4`, `pauseOnHover/reverse/vertical` | CSS murni |
+| Border Beam | Cahaya mengelilingi tepi | `size:50`, `duration:6`, `#ffaa40→#9c40ff`, `borderWidth:1`, linear infinite | motion |
+| Animated Beam | Cahaya menyusuri jalur antar-node | `duration:5`, `pathColor:gray`, `pathWidth:2`, `pathOpacity:0.2`, gradien sama | motion |
+| Number Ticker | Angka menghitung naik | spring `damping:60, stiffness:100`, mulai saat in-view sekali | motion |
+| Magic Card | Spotlight + border menyala ikut kursor | `gradientSize:200`, `#262626` opacity .8, border `#9E7AFF→#FE8BBB`, transisi .3s | motion |
+| Shine Border | Sorotan berputar di border | `duration:14`, `borderWidth:1`, `shineColor` string/array | CSS |
+| Animated Shiny Text | Kilau menyapu teks (badge) | `shimmerWidth:100`, keyframes 8s infinite | CSS murni |
+| Bento Grid | Layout showcase fitur | kartu + marquee isi | — |
 
 ## Workflow
 
-Instalasi/akses: `Gunakan perintah resmi di halaman komponen magicui.design`
-
-1. Buka magicui.design dan verifikasi katalog komponen terkini.
-2. Pilih satu komponen untuk satu seksi, bukan menumpuk efek.
-3. Ikuti perintah instalasi resmi di halaman komponen tersebut.
-4. Pastikan proyek sudah punya Tailwind dan fondasi shadcn bila diminta.
-5. Sesuaikan warna/durasi dengan identitas merek.
-6. Audit performa dan keterbacaan sebelum rilis.
-
-Catatan pelaksanaan:
-
-- Kerjakan pada proyek uji dulu sebelum produksi.
-- Catat versi, commit, atau tanggal pengambilan sumber.
-- Sesuaikan hasil dengan design token dan identitas merek.
-- Simpan screenshot sebelum dan sesudah.
+1. Pastikan proyek sudah React + Tailwind + fondasi shadcn (`cn` di
+   `@/lib/utils`, token warna). Tanpa itu, `add` akan gagal/tidak rapi.
+2. Pilih **satu** komponen untuk **satu** seksi. Beam + shine + glow + marquee
+   sekaligus = generik dan berat; kekhasan Magic UI justru di dosis kecil.
+3. Pasang dari halaman dokumentasi komponennya (perintah resmi di atas),
+   impor dari `@/components/ui/<nama>`.
+4. Sesuaikan lewat props dulu (durasi, warna gradien, ukuran) sebelum
+   mengedit file komponen; ganti `#ffaa40/#9c40ff` dengan warna merek bila
+   tidak ingin terlihat "template Magic UI".
+5. Periksa keadaan akhir & aksesibilitas: `prefers-reduced-motion` (Marquee
+   sudah `motion-reduce:animate-none`), kontras teks di atas efek, hover
+   pause untuk marquee yang harus dibaca.
+6. Audit performa: beam/spotlight = animasi terus-menerus; batasi jumlahnya
+   per halaman dan cek FPS/CLS di mobile.
 
 ## Output
 
-- Seksi landing page beranimasi
-
-Contoh penggunaan: Marquee logo dan tombol CTA beranimasi di landing page produk.
+- Seksi landing page beranimasi dengan komponen milik proyek sendiri.
+- Catatan komponen + props yang dipakai (untuk reproduksi/upgrade manual).
 
 ## QA/verifikasi
 
-- Verifikasi ulang halaman komponen dan lisensinya sebelum pakai komersial.
-- Cek animasi di mobile dan reduced-motion.
-- Ukur CLS dan FPS saat efek berjalan.
-- Periksa tampilan mobile dan desktop.
-- Pastikan tidak ada regresi fungsi.
+- Buka halaman komponen resmi sebelum pakai komersial (props bisa berubah).
+- Uji mobile + desktop, dark mode (beberapa komponen mengikuti varian `dark`),
+  dan reduced-motion.
+- Pastikan tidak ada layout shift saat ticker/marquee mulai.
 
 ## Jebakan umum
 
-- Meta situs tidak terbaca pada fetch ini, jadi jangan kutip jumlah komponen/lisensi tanpa cek ulang.
-- Efek beam/shimmer berlebihan membuat desain terlihat generik.
-- Komponen salin-tempel tidak ter-update otomatis.
+- Salin-tempel tidak ter-update otomatis — perbaikan upstream harus diambil
+  manual dengan `add` ulang (timpa) atau diff.
+- Komponen berdependensi `motion` menambah bundle; untuk Marquee/Shiny Text
+  tidak perlu Motion sama sekali.
+- Jangan menyalin template/seksi Magic UI Pro seolah MIT — hanya komponen
+  gratis di repo yang MIT.
+- Angka "150+ komponen" adalah klaim situs; verifikasi katalog terkini
+  sebelum mengutip jumlah.
 
 ## Sumber + lisensi
 
-- Sumber awal: https://t.co/znsbNVMGuI
-- URL ter-resolve: https://magicui.design/
-- Status HTTP saat dicek: 200
-- Lisensi: Belum terverifikasi - jangan klaim bebas pakai sebelum verifikasi.
-- Tingkat verifikasi: partial.
-- Ringkasan ditulis ulang; fitur hanya dari meta/API yang terbaca.
-- Periksa ulang sumber sebelum pemakaian komersial.
-
-## Checklist rilis
-
-- [ ] Sumber dan lisensi dicatat.
-- [ ] Diuji mobile dan desktop.
-- [ ] Aksesibilitas dasar lolos.
-- [ ] Performa tidak menurun berarti.
-- [ ] Screenshot final disimpan.
+- Situs/docs: https://magicui.design/ · Instalasi: /docs/installation
+- Repo: https://github.com/magicuidesign/magicui (MIT)
+- Dossier riset: `research/magic-ui.md` (parameter terukur + deviasi demo)
+- Demo katalog ini HTML/CSS/JS mandiri dengan parameter registry persis —
+  visual setara, tetapi bukan API React/Tailwind/Motion aslinya.

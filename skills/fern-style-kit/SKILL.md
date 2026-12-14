@@ -76,6 +76,21 @@ Standar penyerahan:
 - Fakta dokumenter tetap wajib diverifikasi sumber primer
 - Konsistensi figur AI antar-scene mudah pecah
 
+## Bahan terbukti (deep dive 2026-12-15)
+
+- Skill `fern-style` untuk Claude/GPT adalah inti kit [VERIFIED halaman + pos asal
+  Caesar @caesarscales, https://x.com/caesarscales/status/2131510726233935972].
+- Video showcase dikreditkan ke GPT-6.3 Astra + Seedance 2.5, 1920×1080, 85 dtk,
+  klaim biaya "< $2" [VERIFIED sebagai klaim penulis, bukan audit].
+- Angka halaman: 10 video Fern dipelajari, narator 148 wpm, 5 tipe kartu,
+  naskah teruji [VERIFIED klaim halaman]. Nama 5 tipe kartu tidak tampil publik.
+- Prompt penulis tidak dibagikan publik [VERIFIED]; jangan mengarang prompt-nya.
+- Gerbang: tempel tautan pos asal (share → Copy link), bukan email/bayar.
+  Isi kit belum terverifikasi; dossier: `research/fern-style-kit.md`.
+- Tool TTS/video persis di dalam kit belum terbukti (Seedance 2.5 terbukti hanya
+  untuk showcase); jangan menyamakan dengan pos Caesar lain yang memakai
+  Higgsfield MCP/Nano Banana Pro/ElevenLabs [GUESS bila dikaitkan].
+
 ## Sumber + catatan lisensi
 
 - URL asli: https://t.co/Q4KOppgpsF
