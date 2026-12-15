@@ -1,0 +1,208 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terrabanana — lukis layout, terrain 3D terangkat (rekreasi)</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#101812;--panel:#1a241c;--paper:#eef2e4;--mut:#a9b8a2;--acc:#e8c33d;--line:#ffffff26}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.top .badge{background:var(--acc);color:#241d05;border-radius:99px;padding:6px 13px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:18px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--acc);font-style:normal}
+.lede{max-width:54em;line-height:1.55;color:#dde6d2;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);margin-bottom:18px}
+.stat{flex:1 1 15%;min-width:120px;padding:11px 14px;border-right:1px dashed var(--line)}
+.stat:last-child{border-right:0}.stat b{display:block;font-size:21px;color:var(--acc)}
+.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr);gap:16px}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+.view{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#87b5c9}
+.view canvas{display:block;width:100%;height:auto}
+.paintwrap{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#0c120e}
+.paintwrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:18px}.panel p{margin:0;font-size:14px;line-height:1.55;color:#d5dfca}
+.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:700 13px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:#243028;color:var(--paper);cursor:pointer;text-align:left}
+button:hover{border-color:var(--acc)}button.on{border-color:var(--acc);background:#33402f}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0006}
+.row{display:flex;gap:7px;flex-wrap:wrap}.row button{text-align:center}
+label{font-size:13px;color:#d5dfca;display:flex;align-items:center;gap:8px}
+label span{min-width:118px}input[type=range]{accent-color:var(--acc);flex:1}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+.step{border:1.5px solid var(--line);border-radius:12px;padding:13px;background:var(--panel)}
+.step b{color:var(--acc);font:700 11px ui-monospace,monospace;letter-spacing:.14em}
+.step p{font-size:13.5px;line-height:1.5;color:#d5dfca;margin:6px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.card h2{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.card p,.card li{font-size:14px;line-height:1.55;color:#d5dfca}.card ul{margin:6px 0;padding-left:18px}
+code{font-family:ui-monospace,monospace;font-size:12.5px;color:#9fd8a8}
+.note{font-size:13px;color:var(--mut);line-height:1.55;margin-top:18px}
+</style></head><body><div class="wrap">
+<div class="top"><span>Motion &amp; 3D · Browser · three.js di aslinya</span><span class="badge">Rekreasi prosedural</span></div>
+<h1>Lukis layout datar, <em>terrain 3D terangkat</em></h1>
+<p class="lede"><b>Terrabanana</b> oleh xikhar (Shikhar): warna datar dari legenda tetap menyatakan tanah apa di mana, lalu Nano Banana 3 lewat fal mengubahnya jadi citra satelit + depth + normal + masker air, dan browser membangun ulang ketinggian, erosi, dan material PBR. Di demo ini langkah AI diganti pengangkatan prosedural lokal — <b>lukis di peta kecil kanan, terrain kiri berubah</b>; tanpa kunci fal, tanpa server.</p>
+<div class="stats">
+<div class="stat"><b>4</b><span>panggilan fal / generate</span></div>
+<div class="stat"><b>6</b><span>material PBR tileable</span></div>
+<div class="stat"><b>16-bit</b><span>height PNG + .r16</span></div>
+<div class="stat"><b>s.d. 8K</b><span>ekspor height (klaim)</span></div>
+<div class="stat"><b>4</b><span>sampel tanpa kunci</span></div>
+<div class="stat"><b>IndexedDB</b><span>simpan di browser</span></div>
+</div>
+<div class="stage">
+<div class="view"><canvas id="terrain" width="760" height="520" aria-label="Terrain 3D isometrik dari layout"></canvas></div>
+<aside class="panel">
+<div><div class="zone">1 · Paint — layout legenda</div><h2 id="presetName">Lembah Alpen</h2>
+<p>Klik-seret untuk melukis. Warna bukan hiasan: tiap warna legenda = jenis tanah + ketinggian dasar.</p></div>
+<div class="paintwrap"><canvas id="paint" width="384" height="256" aria-label="Kanvas lukis layout"></canvas></div>
+<div class="legend" id="legend"></div>
+<div><div class="zone">Sampel bawaan repo</div><div class="row" id="presets" style="margin-top:7px"></div></div>
+<label><span>Ketinggian ×</span><input type="range" id="exag" min="40" max="240" value="120"><b id="exagVal">1,2×</b></label>
+<label><span>Level air</span><input type="range" id="water" min="0" max="60" value="14"><b id="waterVal">14</b></label>
+<label><span>Garis salju</span><input type="range" id="snow" min="40" max="110" value="88"><b id="snowVal">88</b></label>
+<label><span>Matahari</span><input type="range" id="sun" min="-70" max="70" value="-25"><b id="sunVal">-25°</b></label>
+<div class="row"><button id="erodeBtn">Erosi tetesan + termal</button><button id="spinBtn">Putar kamera</button></div>
+<p id="status">Siap. Di aslinya: <b>Generate terrain</b> = 4 panggilan fal dengan kunci milikmu sendiri; sampel terbuka tanpa kunci.</p>
+</aside></div>
+<div class="steps">
+<div class="step"><b>1 PAINT</b><p>Warna datar legenda tetap: batu, salju, hutan, air, dan seterusnya.</p></div>
+<div class="step"><b>2 GENERATE</b><p>Layout → satelit top-down tanpa bayangan (<code>nano-banana-3/edit</code>), lalu depth + normal + masker air (<code>dense-perception</code>).</p></div>
+<div class="step"><b>3 REBUILD HEIGHT</b><p>Di worker: depth = bentuk besar, normal = relief halus, skala dikalibrasi dari kemiringan normal lalu difusi.</p></div>
+<div class="step"><b>4 ERODE &amp; MEASURE</b><p>Erosi droplet + termal, lalu peta wear, deposit, flow, occlusion.</p></div>
+<div class="step"><b>5 PAINT TERRAIN</b><p>6 material PBR tileable ditempatkan menurut slope, altitude, dan peta tadi; ditinting warna satelit.</p></div>
+<div class="step"><b>6 EXPORT</b><p>Height 16-bit PNG/.r16 s.d. 8K, normal, masker, warna, mesh GLB, screenshot.</p></div>
+</div>
+<div class="cols">
+<div class="card"><h2>Jalankan aslinya</h2><ul>
+<li>Live: xikhar.github.io/terrabanana — 4 sampel tanpa kunci.</li>
+<li>Lokal: <code>npm install</code> lalu <code>npm run dev</code>, buka localhost:5183.</li>
+<li>Generate butuh kunci fal sendiri; kunci di local storage, hanya dikirim ke fal (klaim README).</li>
+<li>Build statis <code>dist/</code>, deploy GitHub Pages tiap push main.</li></ul></div>
+<div class="card"><h2>Struktur repo</h2><ul>
+<li><code>src/fal/</code> klien + prompt tetap + alur generate</li>
+<li><code>src/pipeline/</code> worker: depth, FFT, fusi, erosi, upscale</li>
+<li><code>src/viewer/</code> scene three.js + shader terrain</li>
+<li><code>src/paint/</code> pelukis layout · <code>src/export/</code> PNG/zip/GLB</li>
+<li><code>public/samples/</code> 4 terrain bawaan</li></ul></div>
+<div class="card"><h2>Jebakan</h2><ul>
+<li>Layout asal warna = terrain asal: legenda tetap, bukan lukisan bebas.</li>
+<li>Ketinggian hasil rekonstruksi, bukan survei — jangan dipakai ukur nyata.</li>
+<li>Generate = biaya fal per panggilan; sampel dulu sebelum belanja.</li>
+<li>Repo tanpa berkas LICENSE di root saat dibaca — jangan salin kodenya ke proyek lain tanpa izin.</li></ul></div>
+</div>
+<p class="note">Sumber: <a href="https://github.com/xikhar/terrabanana" style="color:#9fd8a8">github.com/xikhar/terrabanana</a>. Demo: terrain isometrik canvas prosedural (bukan three.js, bukan hasil NB3/fal); legenda, sampel, dan pipeline mengikuti README. Dossier: research/terrabanana.md.</p>
+</div>
+<script>
+const GW=48,GH=32;
+const LEGEND=[
+{id:"snow",name:"Salju & es",col:"#eef2f2",h:96,land:"#f4f7f7"},
+{id:"rock",name:"Batu gunung",col:"#8a8378",h:80,land:"#7d766a"},
+{id:"meadow",name:"Padang alpen",col:"#a8c46a",h:52,land:"#93b45c"},
+{id:"forest",name:"Hutan",col:"#2e6b3e",h:38,land:"#2c5f38"},
+{id:"grass",name:"Padang rumput",col:"#6fae4e",h:26,land:"#67a04a"},
+{id:"sand",name:"Pasir",col:"#e3c98a",h:12,land:"#dec184"},
+{id:"redrock",name:"Batu merah",col:"#b45a38",h:64,land:"#a8512f"},
+{id:"volcanic",name:"Vulkanik",col:"#3d3436",h:88,land:"#463c3e"},
+{id:"water",name:"Danau / laut",col:"#2e7fb8",h:2,land:"#2e7fb8"},
+{id:"river",name:"Sungai",col:"#57b6d9",h:6,land:"#57b6d9"}];
+const byId=Object.fromEntries(LEGEND.map(l=>[l.id,l]));
+let grid=new Array(GW*GH).fill("grass"),brush="forest",eroded=false,spin=false,angle=0;
+const paint=document.getElementById('paint'),pctx=paint.getContext('2d');
+const terr=document.getElementById('terrain'),tctx=terr.getContext('2d');
+function blob(cx,cy,r,id){for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+ const d=Math.hypot((x-cx)/1.35,y-cy)+Math.sin(x*.7+cy)*1.6;if(d<r)grid[y*GW+x]=id}}
+function preset(name){
+ grid.fill(name==="gurun"?"sand":name==="vulkanik"?"water":"grass");
+ if(name==="alpen"){blob(13,9,11,"rock");blob(13,8,6,"snow");blob(36,8,10,"rock");blob(36,7,5,"snow");
+  blob(24,17,9,"meadow");blob(10,22,8,"forest");blob(39,23,8,"forest");blob(24,25,6,"water");
+  for(let i=0;i<14;i++)grid[(12+i)*GW+24+Math.round(Math.sin(i*.6)*2)]="river";}
+ if(name==="dataran"){blob(24,15,15,"meadow");blob(12,10,8,"forest");blob(38,11,8,"forest");
+  blob(24,9,7,"rock");blob(24,8,3.5,"snow");blob(15,25,6,"water");blob(36,25,7,"grass");}
+ if(name==="gurun"){blob(12,10,11,"redrock");blob(37,9,10,"redrock");blob(24,20,8,"redrock");
+  blob(24,14,5,"sand");for(let i=0;i<26;i++)grid[(4+i)*GW+8+Math.round(Math.sin(i*.45)*3)]="river";
+  blob(40,25,5,"grass");}
+ if(name==="vulkanik"){blob(24,16,14,"sand");blob(24,15,10,"forest");blob(24,14,7,"volcanic");
+  blob(24,13,3.6,"rock");grid[13*GW+24]="volcanic";blob(9,25,4,"sand");blob(40,7,4,"sand");}
+ eroded=false;drawPaint();render();
+}
+const PRESETS={alpen:"Lembah Alpen",dataran:"Dataran Tinggi",gurun:"Ngarai Gurun",vulkanik:"Pulau Vulkanik"};
+const presetsEl=document.getElementById('presets');
+Object.entries(PRESETS).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;
+ b.onclick=()=>{document.getElementById('presetName').textContent=n;
+  presetsEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));preset(k);
+  setStatus("Sampel “"+n+"” dibuka — di aslinya tanpa kunci fal.")};presetsEl.append(b)});
+presetsEl.firstChild.classList.add('on');
+const legendEl=document.getElementById('legend');
+LEGEND.forEach(l=>{const b=document.createElement('button');b.dataset.id=l.id;
+ b.innerHTML=`<span class="sw" style="background:${l.col}"></span>${l.name}`;
+ b.onclick=()=>{brush=l.id;syncLegend()};legendEl.append(b)});
+function syncLegend(){legendEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===brush))}
+syncLegend();
+function drawPaint(){const cw=paint.width/GW,ch=paint.height/GH;
+ for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){pctx.fillStyle=byId[grid[y*GW+x]].col;
+  pctx.fillRect(x*cw,y*ch,cw+.5,ch+.5)}
+ pctx.strokeStyle="rgba(0,0,0,.18)";for(let x=0;x<=GW;x+=4){pctx.beginPath();pctx.moveTo(x*cw,0);pctx.lineTo(x*cw,paint.height);pctx.stroke()}}
+let painting=false;
+function paintAt(e){const r=paint.getBoundingClientRect();
+ const x=Math.floor((e.clientX-r.left)/r.width*GW),y=Math.floor((e.clientY-r.top)/r.height*GH);
+ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const gx=x+dx,gy=y+dy;
+  if(gx>=0&&gy>=0&&gx<GW&&gy<GH&&(dx===0||dy===0||Math.random()<.6))grid[gy*GW+gx]=brush}
+ drawPaint();render()}
+paint.addEventListener('pointerdown',e=>{painting=true;paint.setPointerCapture(e.pointerId);paintAt(e)});
+paint.addEventListener('pointermove',e=>{if(painting)paintAt(e)});
+paint.addEventListener('pointerup',()=>painting=false);
+function heights(){let h=grid.map(id=>byId[id].h);
+ for(let pass=0;pass<(eroded?7:4);pass++){const s=h.slice();
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){let sum=0,n=0;
+   for(const[dx,dy]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const gx=x+dx,gy=y+dy;
+    if(gx>=0&&gy>=0&&gx<GW&&gy<GH){sum+=s[gy*GW+gx];n++}}
+   h[y*GW+x]=s[y*GW+x]*.45+sum/n*.55}}
+ return h}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);
+ const r=Math.min(255,((n>>16)&255)*f),g=Math.min(255,((n>>8)&255)*f),b=Math.min(255,(n&255)*f);
+ return `rgb(${r|0},${g|0},${b|0})`}
+function render(){
+ const exag=+document.getElementById('exag').value/100,water=+document.getElementById('water').value,
+ snow=+document.getElementById('snow').value,sun=+document.getElementById('sun').value*Math.PI/180;
+ const h=heights(),W=terr.width,H=terr.height;
+ const sky=tctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#a8cfe0");sky.addColorStop(.55,"#d9e8dd");sky.addColorStop(1,"#e9e4cd");
+ tctx.fillStyle=sky;tctx.fillRect(0,0,W,H);
+ // matahari
+ tctx.fillStyle="#f6d65c";tctx.beginPath();tctx.arc(W/2+Math.sin(sun)*300,86-Math.cos(sun)*30,26,0,7);tctx.fill();
+ const tw=13.2,th=6.6,ox=W/2,oy=118;
+ const px=(x,y)=>ox+(x-y)*tw, py=(x,y,hh)=>oy+(x+y)*th-hh*exag*1.55;
+ // sisi tanah (skirt) belakang-ke-depan
+ for(let s=0;s<GW+GH;s++)for(let y=0;y<GH;y++){const x=s-y;if(x<0||x>=GW)continue;
+  const hh=h[y*GW+x],id=grid[y*GW+x];let col=byId[id].land;
+  if(hh>=snow)col="#f4f7f7"; else if(hh<water+3&&(id==="water"||id==="river"))col="#2e7fb8";
+  const slope=(h[y*GW+Math.min(GW-1,x+1)]-h[y*GW+Math.max(0,x-1)])*.012;
+  const f=Math.max(.55,Math.min(1.25,1+slope*Math.cos(sun)*2.2+(hh>60?.08:0)));
+  const cx=px(x,y),cy=py(x,y,hh);
+  // dinding depan untuk sel tepi bawah
+  if(y===GH-1||x===GW-1){tctx.fillStyle=shade("#6b5138",f*.8);
+   tctx.beginPath();tctx.moveTo(cx-tw,cy);tctx.lineTo(cx,cy+th);tctx.lineTo(cx,cy+th+34);tctx.lineTo(cx-tw,cy+34);tctx.fill();
+   tctx.fillStyle=shade("#59422c",f*.7);tctx.beginPath();tctx.moveTo(cx,cy+th);tctx.lineTo(cx+tw,cy);
+   tctx.lineTo(cx+tw,cy+34);tctx.lineTo(cx,cy+th+34);tctx.fill()}
+  tctx.fillStyle=shade(col.startsWith("#")?col:"#888888",f);
+  tctx.beginPath();tctx.moveTo(cx,cy-th);tctx.lineTo(cx+tw,cy);tctx.lineTo(cx,cy+th);tctx.lineTo(cx-tw,cy);tctx.closePath();tctx.fill();
+  if(id==="forest"&&hh>=water&&(x*7+y*13)%5===0){tctx.fillStyle="#1e4d2a";
+   tctx.beginPath();tctx.moveTo(cx,cy-13);tctx.lineTo(cx+4.5,cy);tctx.lineTo(cx-4.5,cy);tctx.fill()}}
+ tctx.fillStyle="rgba(238,242,228,.88)";tctx.beginPath();tctx.roundRect(12,12,430,28,8);tctx.fill();tctx.fillStyle="#17301f";tctx.font="700 14px ui-monospace,monospace";
+ tctx.fillText(document.getElementById('presetName').textContent+" · ketinggian ×"+exag.toFixed(1).replace(".",",")+" · air "+water+" · salju ≥"+snow,20,30);
+}
+function setStatus(t){document.getElementById('status').textContent=t}
+for(const[id,fmt]of[["exag",v=>(v/100).toFixed(1).replace(".",",")+"×"],["water",v=>v],["snow",v=>v],["sun",v=>v+"°"]]){
+ document.getElementById(id).oninput=e=>{document.getElementById(id+"Val").textContent=fmt(+e.target.value);render()}}
+document.getElementById('erodeBtn').onclick=e=>{eroded=!eroded;e.target.classList.toggle('on',eroded);
+ setStatus(eroded?"Erosi diterapkan: lembah melunak, deposit menumpuk di kaki lereng (simulasi lokal).":"Erosi dimatikan.");render()};
+document.getElementById('spinBtn').onclick=e=>{spin=!spin;e.target.classList.toggle('on',spin);
+ setStatus(spin?"Kamera berputar (di aslinya orbit three.js bebas).":"Kamera berhenti.")};
+setInterval(()=>{if(spin){angle+=.04;const s=document.getElementById('sun');
+ s.value=Math.round(Math.sin(angle)*55);document.getElementById('sunVal').textContent=s.value+"°";render()}},90);
+preset("alpen");
+</script></body></html>

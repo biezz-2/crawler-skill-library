@@ -1,0 +1,95 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antigravity Skills (rominirani) — galeri contoh 4 level</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2efe6;color:#20242a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 40px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6e6656}
+.badge{background:#2a5d8a;color:#fff;padding:6px 12px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.03;margin:18px 0 8px;letter-spacing:-.02em;max-width:17em}h1 em{color:#2a5d8a;font-style:normal}
+.lede{font-size:16.5px;line-height:1.55;max-width:56em;margin:0 0 16px}.lede code{font:600 13.5px ui-monospace,monospace;background:#e0d9c4;padding:1px 6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;border-top:2px solid #20242a;border-bottom:1px solid #c9bfa4;padding:12px 0}
+button{font:700 13px system-ui,sans-serif;padding:9px 14px;border:1.5px solid #20242a;background:#fffdf4;cursor:pointer}
+button:hover,button.on{background:#2a5d8a;color:#fff;border-color:#2a5d8a}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.95fr);gap:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px;align-content:start}
+.card{text-align:left;border:1.5px solid #20242a;background:#fffdf4;padding:15px;cursor:pointer;font:inherit;width:100%}
+.card:hover{box-shadow:5px 5px 0 #cfc5a8}.card.on{box-shadow:5px 5px 0 #2a5d8a;border-color:#2a5d8a;background:#e8eff5;color:#20242a}
+.card .lvl{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#b3402a}
+.card h2{margin:5px 0 3px;font:700 16px ui-monospace,monospace;word-break:break-word}
+.card .konsep{font-weight:700;font-size:13.5px;color:#2a5d8a}
+.card p{margin:7px 0 0;font-size:13.5px;line-height:1.5;color:#4a463c}
+.card .files{margin-top:10px;font:11.5px ui-monospace,monospace;color:#6e6656}
+.panel{background:#20242a;color:#f2efe6;padding:18px;border:2px solid #20242a;align-self:start;position:sticky;top:16px}
+.panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c}
+.panel h2{margin:5px 0 3px;font:700 21px ui-monospace,monospace;word-break:break-word}
+.panel p{line-height:1.55;color:#d8d2c0;font-size:14px}
+.tree{background:#14171c;font:12.5px/1.8 ui-monospace,monospace;padding:12px 14px;white-space:pre-wrap;color:#cfe0ef;margin:12px 0}
+.tree b{color:#e8b64c}
+.panel ol{margin:8px 0;padding-left:20px;line-height:1.65;font-size:13.5px;color:#d8d2c0}
+.panel code{font:12px ui-monospace,monospace;color:#9fd0a8}
+.stairs{display:flex;align-items:flex-end;gap:6px;margin:18px 0 0}
+.stair{flex:1;background:#2a5d8a;color:#fff;padding:8px 10px;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
+.stair:nth-child(1){height:34px;opacity:.55}.stair:nth-child(2){height:52px;opacity:.7}
+.stair:nth-child(3){height:70px;opacity:.85}.stair:nth-child(4){height:88px}
+.stair span{display:block;font-weight:400;letter-spacing:0;font-size:11.5px;margin-top:2px}
+footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6e6656;border-top:1px solid #c9bfa4;padding-top:12px}
+:focus-visible{outline:3px solid #b3402a;outline-offset:2px}
+@media(max-width:880px){.stage{grid-template-columns:1fr}.panel{position:static}.stairs{flex-wrap:wrap}.stair{flex-basis:45%}}
+</style></head><body><div class="wrap">
+<header class="top"><span>rominirani/antigravity-skills · Apache 2.0 (README)</span><span class="badge">Referensi · contoh skill</span></header>
+<h1>Belajar skill Antigravity, <em>satu level</em> dalam satu waktu.</h1>
+<p class="lede">Repo contoh Romin Irani menunjukkan pola “Agentic Command”: permintaan bahasa alami diarahkan ke instruksi, tool, dan konteks khusus. Empat skill tutorial naik bertahap dari routing murni sampai delegasi ke skrip deterministik, ditambah satu skill Gemini CLI. Saring kategorinya, klik kartunya untuk melihat struktur folder aslinya.</p>
+<div class="filters" id="filters" aria-label="Filter kategori skill"></div>
+<div class="stage"><div class="grid" id="grid"></div>
+<aside class="panel" aria-live="polite"><div class="k" id="p-k"></div><h2 id="p-t"></h2><p id="p-d"></p>
+<div class="k">Struktur folder di repo</div><div class="tree" id="p-tree"></div>
+<div class="k">Cara kerja singkat</div><ol id="p-steps"></ol>
+<p id="p-install"></p></aside></div>
+<div class="stairs" aria-hidden="true">
+<div class="stair">LEVEL 1<span>Basic Routing — prompt saja</span></div>
+<div class="stair">LEVEL 2<span>Asset Utilization — baca template</span></div>
+<div class="stair">LEVEL 3<span>Few-Shot — belajar dari contoh</span></div>
+<div class="stair">LEVEL 4<span>Tool Use — skrip deterministik</span></div></div>
+<footer>Cara pakai dari README: clone repo, salin folder skill dari <b>skills_tutorial/</b> ke <code>.agent/skills/</code> workspace atau <code>~/.gemini/antigravity/skills/</code> global, lalu restart sesi agen. Pendampingnya: blog tutorial Medium dan codelab “Getting started with Antigravity Skills” dari Google. Repo tidak memuat berkas LICENSE terpisah; README menyatakan Apache 2.0. Sumber: github.com/rominirani/antigravity-skills.</footer>
+</div>
+<script>
+const SKILLS=[
+{id:'git',name:'git-commit-formatter',lvl:'Level 1 · Basic Routing',cat:'routing',konsep:'Prompt engineering murni',
+d:'Mencegat permintaan “commit” dan memformat pesannya menurut spesifikasi Conventional Commits: <type>[scope]: <description>, delapan tipe yang diizinkan (feat, fix, docs, style, refactor, perf, test, chore), deskripsi imperatif, footer BREAKING CHANGE bila perlu.',
+tree:'skills_tutorial/\n└─ <b>git-commit-formatter/</b>\n   └─ SKILL.md',
+steps:['Analisis perubahan, tentukan type utama.','Tentukan scope bila ada (komponen/file).','Tulis deskripsi imperatif, mis. feat(auth): implement login with google.']},
+{id:'lic',name:'license-header-adder',lvl:'Level 2 · Asset Utilization',cat:'aset',konsep:'Memuat sumber daya statis',
+d:'Menambah header lisensi Apache 2.0 standar ke file sumber baru dengan membaca template dari folder resources/, lalu menyesuaikan sintaks komentarnya per bahasa: /* */ untuk C-style, # untuk Python/Shell/YAML, <!-- --> untuk HTML/XML.',
+tree:'skills_tutorial/\n└─ <b>license-header-adder/</b>\n   ├─ SKILL.md\n   └─ resources/\n      └─ HEADER_TEMPLATE.txt',
+steps:['Baca resources/HEADER_TEMPLATE.txt lebih dulu.','Prepend template ke file target.','Ubah sintaks komentar sesuai bahasa file.']},
+{id:'json',name:'json-to-pydantic',lvl:'Level 3 · Few-Shot Learning',cat:'fewshot',konsep:'Belajar dari contoh emas',
+d:'Mengubah JSON jadi model Pydantic bertipe kuat dengan meniru pasangan contoh input→output di examples/, bukan instruksi rumit. Objek bersarang seperti preferences diekstrak jadi sub-class sendiri; field yang bisa null jadi Optional dengan default None.',
+tree:'skills_tutorial/\n└─ <b>json-to-pydantic/</b>\n   ├─ SKILL.md\n   └─ examples/\n      ├─ input_data.json\n      └─ output_model.py',
+steps:['Analisis objek JSON yang diberikan.','Infer tipe: string→str, number→int/float, boolean→bool, array→List, null→Optional.','Ikuti struktur examples/, class PascalCase.']},
+{id:'db',name:'database-schema-validator',lvl:'Level 4 · Tool Use & Validation',cat:'tool',konsep:'Delegasi ke skrip deterministik',
+d:'Memvalidasi file skema SQL terhadap kebijakan keamanan dan penamaan dengan menjalankan skrip Python — bukan membaca manual, karena aturannya kompleks dan mudah terlewat mata. Kebijakan: tanpa DROP TABLE, nama tabel snake_case, tiap tabel wajib kolom id PRIMARY KEY.',
+tree:'skills_tutorial/\n└─ <b>database-schema-validator/</b>\n   ├─ SKILL.md\n   └─ scripts/\n      └─ validate_schema.py',
+steps:['Jalankan: python scripts/validate_schema.py <file.sql>','Exit code 0 → skema aman, laporkan baik.','Exit code 1 → laporkan pesan error persis + usulan perbaikan.']},
+{id:'gcp',name:'always-verify-gcp',lvl:'Gemini CLI · V3',cat:'gcp',konsep:'Verifikasi sebelum eksekusi',
+d:'Skill alur kerja untuk semua tugas pengelolaan resource Google Cloud: pilih CLI yang tepat (gcloud, bq, gsutil), verifikasi perintah ke dokumentasi resmi terbaru lewat Developer Knowledge MCP Server, tanyakan parameter yang kurang, dry-run bila tersedia, minta persetujuan eksplisit, baru eksekusi.',
+tree:'gemini-cli-skills/\n└─ <b>always-verify-gcp/</b>\n   ├─ SKILL.md\n   ├─ README.md\n   └─ references/\n      ├─ tool_selection_guide.md\n      └─ error_handling_playbook.md',
+steps:['Pilih tool dari references/tool_selection_guide.md.','Verifikasi perintah via MCP search_documents, --help untuk presisi.','Dry-run + tampilkan dampak, minta persetujuan kedua.','Eksekusi, laporkan hasil; error didiagnosis dari playbook.']}];
+const CATS=[['semua','Semua (5)'],['routing','Level 1 · Routing'],['aset','Level 2 · Aset'],['fewshot','Level 3 · Few-shot'],['tool','Level 4 · Tool'],['gcp','Gemini CLI']];
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');let cur='git';
+CATS.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.cat=id;
+if(id==='semua')b.classList.add('on');b.addEventListener('click',()=>{
+document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));render(id)});filters.append(b)});
+function render(cat){grid.innerHTML='';SKILLS.filter(s=>cat==='semua'||s.cat===cat).forEach(s=>{
+const c=document.createElement('button');c.className='card'+(s.id===cur?' on':'');c.dataset.id=s.id;
+c.innerHTML='<span class="lvl">'+s.lvl+'</span><h2>'+s.name+'</h2><span class="konsep">'+s.konsep+'</span><p>'+s.d.split('.')[0]+'.</p><div class="files">SKILL.md'+(s.id==='lic'?' + resources/':s.id==='json'?' + examples/':s.id==='db'?' + scripts/':s.id==='gcp'?' + references/':' saja')+'</div>';
+c.addEventListener('click',()=>select(s.id));grid.append(c)})}
+function select(id){cur=id;const s=SKILLS.find(x=>x.id===id);
+document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
+document.getElementById('p-k').textContent=s.lvl+' · '+s.konsep;
+document.getElementById('p-t').textContent=s.name;
+document.getElementById('p-d').textContent=s.d;
+document.getElementById('p-tree').innerHTML=s.tree;
+document.getElementById('p-steps').innerHTML=s.steps.map(x=>'<li>'+x+'</li>').join('');
+document.getElementById('p-install').innerHTML='Pasang: salin folder ini ke <code>.agent/skills/</code> (workspace) atau <code>~/.gemini/antigravity/skills/</code> (global), lalu restart sesi agen.'}
+render('semua');select('db');
+</script></body></html>

@@ -1,0 +1,134 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Understanding — membaca tulisan dari suara + gerak pena (simulasi)</title>
+<style>
+*{box-sizing:border-box}:root{--bg:#f4f1e8;--paper:#fffdf4;--ink:#23201a;--mut:#6f6a5c;--acc:#c2410c;--teal:#0f766e;--line:#d8d2c0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:24px 20px 44px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.badge{background:var(--acc);color:#fff;border-radius:99px;padding:6px 14px}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.04;margin:20px 0 10px;letter-spacing:-.02em}h1 em{color:var(--acc);font-style:normal}
+.lede{max-width:48em;line-height:1.55;color:#454136;margin:0 0 20px}.lede b{color:var(--teal)}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr);gap:18px}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+.screen{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+canvas{display:block;width:100%;height:auto}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;background:#ece7d8;border-top:1px solid var(--line)}
+button{font:750 14px Inter,system-ui;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 20px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid #b9b29c}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mono{font:700 12px ui-monospace,monospace;color:var(--mut);margin-left:auto}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 6px;font-size:20px}.panel p{color:#55503f;line-height:1.5;font-size:14px;margin:0 0 12px}
+.guess{font:800 40px ui-monospace,monospace;letter-spacing:.14em;margin:6px 0 2px;min-height:52px}
+.guess .dim{color:#c9c2ab}
+.row{display:grid;grid-template-columns:64px 1fr 44px;gap:10px;align-items:center;font:650 13px ui-monospace,monospace;padding:5px 0;border-top:1px dashed var(--line)}
+.meter{height:10px;background:#e7e1cf;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .5s}
+.row.low .meter i{background:var(--acc)}
+.limit{border-top:1px dashed var(--line);padding:10px 0}.limit h3{margin:0 0 3px;font-size:15px;color:var(--acc)}.limit p{margin:0;font-size:13.5px}
+.note{margin-top:16px;border-left:4px solid var(--acc);padding:10px 14px;background:#fff8ec;line-height:1.55;font-size:14px}
+code{font-family:ui-monospace,monospace;color:var(--teal)}
+</style></head><body><div class="wrap">
+<div class="top"><span>Galeri Astra · kandidat gelombang dua · @_wangbooth</span><span class="badge">Simulasi inferensi</span></div>
+<h1>Membaca tulisan yang <em>tidak pernah ditunjukkan</em></h1>
+<p class="lede">Item galeri: penulis merekam diri menulis tanpa memperlihatkan teksnya, lalu mengklaim model menyimpulkan tulisan dari <b>suara gesekan pena + gerak tangan</b>. Di bawah, pena menggambar kata tersembunyi goresan demi goresan; panel kanan menebak huruf per goresan — persis pola inferensinya, tanpa mengklaim ini bukti kemampuan model mana pun.</p>
+<div class="stage">
+<section class="screen" aria-label="Simulasi pena menulis tanpa tinta terlihat">
+<canvas id="cv" width="760" height="470"></canvas>
+<div class="bar">
+<button id="replay">↻ Putar ulang goresan</button>
+<button class="ghost" id="reveal">Ungkap kata asli</button>
+<span class="mono" id="status">goresan 1/5 · mendengar gesekan…</span>
+</div></section>
+<aside class="panel"><h2>Tebakan transkrip</h2>
+<p>Keyakinan naik setelah tiap goresan selesai — dan huruf terakhir sengaja ambigu, seperti di riset aslinya.</p>
+<div class="guess" id="guess"></div>
+<div id="rows"></div>
+<div class="limit"><h3>Benchmark nyata: manusia &gt;80%, model &lt;10%</h3>
+<p>The Unwritten Benchmark (tugas <i>acousto-kinematic word inference</i>): manusia akurat &gt;80% per huruf, GPT-4o/Gemini 2.5-Pro di bawah 10%, dan menggabungkan audio+video sering justru menurunkan performa model.</p></div>
+<div class="limit"><h3>Sensor khusus jauh lebih kuat</h3>
+<p>Pentelligence (CHI 2018): pena bermikrofon+IMU mengenali digit dari suara+gerak, 78,4% lintas penulis, 98,3% setelah dilatih per penulis. Itu sensor di pena — bukan video biasa.</p></div>
+</aside></div>
+<p class="note"><b>Batas verifikasi:</b> klaim @_wangbooth dan model “GPT-6.3 Astra” belum terverifikasi; galeri tidak membagikan prompt, kata yang ditulis, atau transkrip model. Demo ini rekonstruksi konsep dengan kata dan keyakinan yang ditulis tangan di kode — bukan rekaman, bukan hasil model.</p>
+</div>
+<script>
+// Kata tersembunyi: P E N A — tiap huruf daftar goresan (polyline titik)
+const LETTERS=[
+ {ch:'P',conf:.86,alt:'R · F',strokes:[[[0,90],[0,0],[34,0],[44,14],[40,34],[22,44],[0,44]]]},
+ {ch:'E',conf:.78,alt:'F · L',strokes:[[[40,0],[0,0],[0,90],[42,90]],[[0,45],[32,45]]]},
+ {ch:'N',conf:.91,alt:'M · H',strokes:[[[0,90],[0,0],[44,90],[44,0]]]},
+ {ch:'A',conf:.57,alt:'H · 4',strokes:[[[0,90],[24,0],[48,90]],[[11,58],[37,58]]]},
+];
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=760,H=470;
+const OX=90,OY=110,SCALE=1.55,GAP=118;
+let start=performance.now()-5600,revealed=false;
+const flat=[];LETTERS.forEach((L,li)=>L.strokes.forEach(s=>flat.push({li,pts:s})));
+const DUR=1500,GAPMS=420,total=flat.length*(DUR+GAPMS);
+function pt(li,p){return[OX+li*GAP+p[0]*SCALE,OY+p[1]*SCALE]}
+function segLen(a,b){return Math.hypot(b[0]-a[0],b[1]-a[1])}
+function drawStroke(li,pts,frac,style,width){
+ let totalLen=0;for(let i=1;i<pts.length;i++)totalLen+=segLen(pts[i-1],pts[i]);
+ let remain=totalLen*frac;g.strokeStyle=style;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';
+ g.beginPath();let[a,b]=pt(li,pts[0]);g.moveTo(a,b);let tip=[a,b];
+ for(let i=1;i<pts.length&&remain>0;i++){
+  const L=segLen(pts[i-1],pts[i]),f=Math.min(1,remain/L);
+  const x=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,y=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f;
+  tip=pt(li,[x,y]);g.lineTo(tip[0],tip[1]);remain-=L;
+ }
+ g.stroke();return tip;
+}
+function frame(now){
+ const el=Math.min(now-start,total+600);
+ g.fillStyle='#fffdf4';g.fillRect(0,0,W,H);
+ g.strokeStyle='#e3dcc6';g.lineWidth=1;
+ for(let y=70;y<H-90;y+=34){g.beginPath();g.moveTo(40,y);g.lineTo(W-40,y);g.stroke()}
+ g.fillStyle='#8a8271';g.font='700 12px ui-monospace,monospace';
+ g.fillText(revealed?'TINTA DIUNGKAP — KATA ASLI: PENA':'KAMERA: TANGAN + PENA SAJA · TINTA TIDAK TERLIHAT',40,44);
+ let doneStrokes=0,tip=null,curLi=0;
+ flat.forEach((s,i)=>{
+  const t=(el-i*(DUR+GAPMS))/DUR;
+  if(t>=1){doneStrokes++;drawStroke(s.li,s.pts,1,revealed?'#23201a':'#d8d2c0',revealed?5:2)}
+  else if(t>0){curLi=s.li;tip=drawStroke(s.li,s.pts,t,revealed?'#23201a':'#b9b29c',revealed?5:2.5)}
+ });
+ if(tip&&el<total){
+  const[x,y]=tip;
+  g.save();g.translate(x,y);g.rotate(-.6);
+  g.fillStyle='#23201a';g.beginPath();g.moveTo(0,0);g.lineTo(9,-16);g.lineTo(15,-12);g.lineTo(5,3);g.closePath();g.fill();
+  g.fillStyle='#c2410c';g.fillRect(8,-104,13,92);
+  g.fillStyle='#0f766e';g.fillRect(8,-116,13,14);g.restore();
+  g.strokeStyle='#c2410c';g.lineWidth=2;g.beginPath();g.arc(x,y,13+4*Math.sin(now/90),0,7);g.stroke();
+ }
+ // waveform gesekan pena
+ const wy=H-58;g.fillStyle='#ece7d8';g.fillRect(40,wy-26,W-80,52);
+ g.fillStyle='#0f766e';
+ for(let i=0;i<110;i++){
+  const x=48+i*(W-96)/110,active=(i/110)<el/total;
+  const h=4+20*Math.abs(Math.sin(i*1.7)*Math.cos(i*.43))*(active?1:.35);
+  g.fillStyle=active?'#0f766e':'#c9c2ab';g.fillRect(x,wy-h/2,3,h);
+ }
+ g.fillStyle='#8a8271';g.font='700 11px ui-monospace,monospace';
+ g.fillText('AUDIO: GESEKAN PENA DI KERTAS',40,wy-34);
+ updatePanel(doneStrokes,el);
+ requestAnimationFrame(frame);
+}
+let lastDone=-1;
+function updatePanel(done,el){
+ if(done===lastDone&&!revealed)return;lastDone=done;
+ const doneLetters=new Set(flat.slice(0,done).map(s=>s.li));
+ document.getElementById('guess').innerHTML=LETTERS.map((L,i)=>
+  doneLetters.has(i)?L.ch:'<span class="dim">_</span>').join('');
+ document.getElementById('rows').innerHTML=LETTERS.map((L,i)=>{
+  const on=doneLetters.has(i),pct=on?Math.round(L.conf*100):0;
+  return `<div class="row ${on&&L.conf<.65?'low':''}"><span>huruf ${i+1}</span><span class="meter"><i style="width:${pct}%"></i></span><span>${on?pct+'%':'…'}</span></div>
+  <div class="row" style="border:0;padding-top:0;color:#8a8271"><span></span><span>alternatif: ${on?L.alt:'—'}</span><span></span></div>`;
+ }).join('');
+ document.getElementById('status').textContent=el>=total
+  ?'selesai · 5 goresan · transkrip tebakan: PENA (A ambigu)'
+  :`goresan ${Math.min(done+1,5)}/5 · mendengar gesekan…`;
+}
+document.getElementById('replay').onclick=()=>{start=performance.now();lastDone=-1;revealed=false;
+ document.getElementById('reveal').textContent='Ungkap kata asli'};
+document.getElementById('reveal').onclick=e=>{revealed=!revealed;lastDone=-1;
+ e.target.textContent=revealed?'Sembunyikan tinta lagi':'Ungkap kata asli'};
+requestAnimationFrame(frame);
+</script></body></html>

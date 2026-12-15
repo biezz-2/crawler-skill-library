@@ -1,0 +1,217 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NanoBanana PPT Skills — deck + transisi video (rekreasi)</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#070812;--paper:#f5f2ff;--mut:#a7a3c7;--vio:#8b5cf6;--blue:#38bdf8;--coral:#fb7185;--line:#ffffff2b}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#2a1b5e,var(--bg) 58%);color:var(--paper);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:24px 20px 44px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.badge{color:#160a33;background:linear-gradient(90deg,var(--blue),var(--vio),var(--coral));border-radius:99px;padding:6px 14px}
+h1{font-size:clamp(36px,5.6vw,62px);line-height:1.02;margin:20px 0 10px;letter-spacing:-.02em;max-width:15em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--vio),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:17px;line-height:1.55;max-width:47em;color:#d9d5f2;margin:0 0 20px}
+.stats{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);background:#00000040;margin-bottom:20px}
+.stat{flex:1 1 15%;min-width:118px;padding:12px 14px;border-right:1px dashed var(--line)}
+.stat:last-child{border-right:0}.stat b{display:block;font-size:21px;color:var(--blue)}
+.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:18px;align-items:start}
+.deckbox{position:relative}
+.deck{position:relative;aspect-ratio:16/9;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#0b0a1e}
+.slide{position:absolute;inset:0;padding:5.5% 6%;opacity:0;transform:scale(1.06);filter:blur(10px);transition:opacity .55s ease,transform 1.6s cubic-bezier(.22,1,.36,1),filter 1.6s ease;pointer-events:none}
+.slide.on{opacity:1;transform:scale(1);filter:blur(0);pointer-events:auto}
+.slide.leaving{opacity:0;transform:scale(.94) translateX(-3%);filter:blur(8px)}
+/* gaya gradient-glass */
+.glass{background:radial-gradient(70% 90% at 80% 10%,#7c3aed66,transparent 60%),radial-gradient(60% 80% at 10% 90%,#0284c766,transparent 60%),radial-gradient(45% 60% at 60% 110%,#f43f5e55,transparent 65%),#0b0a1e}
+.glass .kicker{font:700 11px ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
+.glass h2{font-size:clamp(28px,4.6vw,52px);line-height:1.05;margin:.25em 0 .3em;letter-spacing:-.02em;max-width:11em}
+.glass p.sub{color:#cfc9ee;font-size:clamp(14px,1.8vw,19px);margin:0;max-width:30em;line-height:1.5}
+.orb{position:absolute;right:7%;top:16%;width:27%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffffd9,#a5b4fc88 34%,#7c3aed66 62%,#1e1b4b00 78%);box-shadow:inset -18px -24px 50px #312e8155,0 30px 60px #00000066;animation:float 5s ease-in-out infinite}
+.capsule{position:absolute;right:16%;bottom:14%;width:20%;height:9%;border-radius:99px;background:linear-gradient(100deg,#38bdf8aa,#8b5cf6aa,#fb7185aa);backdrop-filter:blur(4px);border:1.5px solid #ffffff88;transform:rotate(-18deg);animation:float 6s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+.capsule{--r:-18deg}
+.bento{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:4%}
+.card{background:#ffffff14;border:1.5px solid #ffffff38;border-radius:18px;padding:16px 18px;backdrop-filter:blur(8px)}
+.card b{font-size:clamp(16px,2.2vw,23px);display:block;margin-bottom:5px}
+.card span{color:#cfc9ee;font-size:clamp(12.5px,1.6vw,16px);line-height:1.5}
+.donut{width:min(210px,42%);aspect-ratio:1;border-radius:50%;margin-left:auto;background:conic-gradient(var(--blue) 0 92%,#ffffff26 92% 100%);display:grid;place-items:center;box-shadow:0 0 44px #38bdf866}
+.donut i{width:66%;aspect-ratio:1;border-radius:50%;background:#14122e;display:grid;place-items:center;font:800 clamp(24px,3.6vw,40px) Inter,system-ui;font-style:normal;color:#fff}
+.bars{display:grid;gap:12px;margin-top:6%}
+.bar-row{display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:12px;font-size:15px}
+.bar{height:16px;border-radius:99px;background:#ffffff22;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--vio));transition:width 1s cubic-bezier(.22,1,.36,1)}
+/* gaya vector-illustration */
+.vector{background:#f6ecd9;color:#1d1a14}
+.vector .band{position:absolute;left:0;right:0;top:0;height:31%;border-bottom:3px solid #1d1a14;background:#f3dfba;overflow:hidden}
+.vector h2{position:relative;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5vw,56px);line-height:1.02;margin:19% 0 .18em;max-width:12em}
+.vector .kicker{display:inline-block;background:#e4572e;color:#fff;font:700 11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;position:relative;margin-top:2%}
+.vector p.sub{color:#4c4433;font-size:clamp(14px,1.8vw,19px);line-height:1.5;max-width:32em;position:relative}
+.vector .card{background:#fff8ea;border:3px solid #1d1a14;border-radius:4px;backdrop-filter:none;box-shadow:6px 6px 0 #1d1a14}
+.vector .card span{color:#4c4433}
+.vector .donut{background:conic-gradient(#2a9d8f 0 92%,#e8dcc0 92% 100%);box-shadow:none;border:3px solid #1d1a14}
+.vector .donut i{background:#f6ecd9;color:#1d1a14;border:3px solid #1d1a14}
+.vector .bar{background:#e8dcc0;border:2.5px solid #1d1a14}
+.vector .bar i{background:#e9c46a}
+.vector .orb,.vector .capsule{display:none}
+.band svg{width:100%;height:100%;display:block}
+.glass .band{display:none}
+.hud{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5;transition:opacity .3s}
+.hud.hide{opacity:0;pointer-events:none}
+.pill{background:#070812cc;color:#fff;font:700 11.5px ui-monospace,monospace;letter-spacing:.1em;padding:7px 12px;border-radius:99px;border:1px solid var(--line)}
+.transbar{position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--coral));z-index:6}
+.panel{background:#12102a;border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:20px}.panel p{margin:0;color:#cfc9ee;line-height:1.55;font-size:14.5px}
+.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 14px Inter,system-ui,sans-serif;padding:10px 15px;border:1.5px solid var(--line);border-radius:10px;background:#1c1940;color:var(--paper);cursor:pointer}
+button:hover{border-color:var(--blue)}button.primary{background:linear-gradient(90deg,var(--blue),var(--vio));color:#0b0620;border-color:transparent}
+button.on{background:var(--coral);color:#2b060d;border-color:var(--coral)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+pre{background:#070812;border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.6 ui-monospace,Menlo,monospace;color:#b7f0d8;overflow:auto;margin:0;max-height:190px}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.thumbs button{padding:9px 4px;font:700 11.5px ui-monospace,monospace}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:24px}
+.cols .card{background:#12102a;border:1.5px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:none}
+.cols h2{font-size:12px;font-family:ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.cols ol,.cols ul{margin:0;padding-left:20px;line-height:1.65;font-size:14.5px;color:#d9d5f2}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 0;border-bottom:1px dashed var(--line);color:#d9d5f2}
+td:last-child{text-align:right;font-family:ui-monospace,monospace;color:var(--blue)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.stat{flex-basis:30%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<header class="top"><span>op7418/NanoBanana-PPT-Skills · v2.0.0 · MIT · rekreasi prosedural</span><span class="badge">Video · deck 16:9</span></header>
+<h1>Dokumen jadi deck, deck jadi <em>video</em>.</h1>
+<p class="lede">NanoBanana PPT Skills menganalisis dokumen, men-generate tiap slide sebagai gambar 16:9 utuh dengan Nano Banana Pro, menjembatani antar-slide dengan klip transisi Kling AI, lalu menyajikan pemutar HTML interaktif atau satu MP4 utuh via FFmpeg. Di bawah: deck 5 slide parafrase contoh README repo, dua gaya bawaan repo bisa ditukar, transisi disimulasikan animasi 1,6 detik (asli: klip Kling 5 detik).</p>
+<div class="stats">
+<div class="stat"><b>2752×1536</b><span>2K · 16:9 · ~30 dtk/slide*</span></div>
+<div class="stat"><b>5504×3072</b><span>4K · ~60 dtk/slide*</span></div>
+<div class="stat"><b>5 dtk</b><span>transisi Kling default</span></div>
+<div class="stat"><b>2 dtk</b><span>slide statis di video utuh</span></div>
+<div class="stat"><b>1920×1080</b><span>MP4 · 24 fps · H.264</span></div>
+</div>
+
+<div class="stage">
+<section class="deckbox" aria-label="Pemutar deck">
+<div class="deck glass" id="deck">
+<div class="transbar" id="transbar"></div>
+<!-- slide diisi JS dari rencana -->
+<div class="hud" id="hud"><span class="pill" id="hudLeft">PRATINJAU LOOP · SAMPUL</span><span class="pill">→ transisi · ← kembali · H kontrol</span></div>
+</div>
+<div class="thumbs" id="thumbs"></div>
+</section>
+
+<aside class="panel">
+<div class="zone" id="zone">Pemutar video_index.html</div>
+<h2 id="panelTitle">Sampul: pratinjau loop</h2>
+<p id="panelNote">Slide pertama di repo asli adalah video pratinjau yang berputar. Tekan → atau Berikutnya: transisi diputar dulu, baru slide tujuan tampil. ← kembali langsung tanpa transisi, persis logika pemutar repo.</p>
+<div class="controls">
+<button id="prev" type="button">← Sebelumnya</button>
+<button id="next" type="button" class="primary">Berikutnya →</button>
+<button id="playAll" type="button">▶ Video utuh</button>
+</div>
+<div class="controls" role="group" aria-label="Gaya bawaan repo">
+<button id="styleGlass" type="button" class="on">gradient-glass</button>
+<button id="styleVector" type="button">vector-illustration</button>
+</div>
+<p class="note">Dua gaya bawaan <span style="font-family:ui-monospace,monospace">styles/</span> repo: kaca gradien aurora + bento + objek 3D, atau vektor datar garis hitam krem retro. Ganti gaya = generate ulang gambar di repo asli; di demo ini parameter gayanya digambar ulang prosedural.</p>
+<pre id="planJson" aria-label="slides_plan.json"></pre>
+</aside>
+</div>
+
+<div class="cols">
+<section class="card"><h2>Alur produksi repo</h2><ol>
+<li><b>Analisis dokumen</b> — poin inti diekstrak, struktur deck direncanakan.</li>
+<li><b>slides_plan.json</b> — slide_number, page_type cover/content/data, content.</li>
+<li><b>Generate gambar</b> — Nano Banana Pro (Gemini 3 Pro Image Preview), 2K/4K.</li>
+<li><b>Prompt transisi</b> — pasangan slide dianalisis, gerak antar-slide ditulis.</li>
+<li><b>Transisi Kling</b> — klip 5 detik + pratinjau loop sampul (opsional, kunci Kling).</li>
+<li><b>Pemutar + MP4</b> — video_index.html berkunci keyboard; FFmpeg menyatukan video utuh.</li>
+</ol></section>
+<section class="card"><h2>Parameter README</h2><table>
+<tr><td>Gambar 2K</td><td>2752×1536 · ~2,5 MB</td></tr>
+<tr><td>Gambar 4K</td><td>5504×3072 · ~8 MB</td></tr>
+<tr><td>Transisi</td><td>5 dtk · professional/creative</td></tr>
+<tr><td>Statis per slide</td><td>2 dtk</td></tr>
+<tr><td>Video utuh</td><td>1920×1080 · 24 fps</td></tr>
+<tr><td>Kunci</td><td>GEMINI wajib · KLING opsional</td></tr></table>
+<p class="note">*Kecepatan per slide klaim README repo, belum terverifikasi di library ini. Keluaran bukan .pptx: gambar + HTML + MP4.</p></section>
+<section class="card"><h2>Jebakan</h2><ul>
+<li>Teks lahir di dalam gambar: ejaan/angka wajib diperiksa per slide.</li>
+<li>Transisi tanpa prompt pasangan spesifik jadi morph generik.</li>
+<li>4K semua halaman membengkakkan waktu dan biaya API.</li>
+<li>Mode skill Claude Code: <span style="font-family:ui-monospace,monospace">/ppt-generator-pro</span> setelah pasang ke ~/.claude/skills/ppt-generator.</li>
+</ul></section>
+</div>
+<footer>Rekreasi orisinal untuk crawler-skill-library: slide, transisi, dan teks digambar/ditulis ulang prosedural; prompt gaya dan gambar repo tidak disalin. Fidelitas: 1:1 dengan deviasi tercatat — struktur deck, tipe halaman, dua gaya, dan logika pemutar mengikuti README repo; medium visual bukan hasil Nano Banana/Kling. Dossier: research/nanobanana-ppt-skills.md.</footer>
+</div>
+<script>
+"use strict";
+var SLIDES=[
+{type:"cover",kicker:"Sampul · pratinjau loop",title:"Panduan Desain Produk AI",sub:"Membangun pengalaman cerdas yang berpusat pada manusia — deck 5 slide dari satu dokumen.",note:"Sampul: objek kaca besar di tengah, judul tebal, gelombang aurora. Di repo asli slide ini video pratinjau yang berputar untuk menarik mata."},
+{type:"content",kicker:"Isi · prinsip inti",title:"Tiga prinsip inti",cards:[["Sederhana & intuitif","Pengguna paham tanpa diajari; kompleksitas disembunyikan model, bukan dibebankan ke layar."],["Cepat & responsif","Umpan balik terasa seketika; menunggu tanpa kabar adalah kegagalan desain."],["Transparan & terkendali","Pengguna tahu apa yang dilakukan AI dan bisa membatalkannya kapan pun."]],note:"Slide isi gaya gradient-glass: bento grid kartu kaca buram, ruang kosong besar, ikon 3D di kartu kecil. Gaya vektor: pita ilustrasi di sepertiga atas."},
+{type:"content",kicker:"Isi · proses desain",title:"Proses dalam empat langkah",cards:[["1 · Riset pengguna","Wawancara dan data perilaku menentukan masalah yang layak diselesaikan AI."],["2 · Prototipe cepat","Uji alur dengan model sungguhan sebelum visual dipoles."],["3 · Uji & iterasi","Ukur keberhasilan tugas, bukan sekadar kepuasan sesaat."]],note:"Konten rencana menentukan komposisi: page_type content memilih tata letak isi, bukan sampul atau data."},
+{type:"data",kicker:"Data · kepuasan pengguna",title:"Kepuasan naik 27 poin",bars:[["Sebelum",65],["Sesudah",92]],note:"Slide data: belah layar, teks di kiri, visualisasi menyala besar di kanan. Angka 65 → 92 (+27%) dari contoh rencana README repo."},
+{type:"content",kicker:"Isi · ringkasan",title:"Ringkasan",cards:[["Berpusat pada manusia","Teknologi mengikuti kebutuhan, bukan sebaliknya."],["Data yang bicara","Keputusan desain diuji angka, bukan selera."],["Iterasi terus","Deck berikutnya lahir dari umpan balik deck ini."]],note:"Slide penutup kembali ke tata letak isi. Video utuh berakhir di sini setelah transisi terakhir + statis 2 detik."}
+];
+var idx=0,playing=false,timers=[];
+var $=function(id){return document.getElementById(id)};
+var deck=$("deck"),hud=$("hud");
+function bandSVG(){return '<div class="band"><svg viewBox="0 0 900 190" preserveAspectRatio="none" aria-hidden="true">'
++'<rect width="900" height="190" fill="#f3dfba"/><circle cx="790" cy="52" r="34" fill="#e9c46a" stroke="#1d1a14" stroke-width="4"/>'
++'<g stroke="#1d1a14" stroke-width="4"><rect x="60" y="80" width="90" height="110" fill="#e4572e"/><rect x="170" y="55" width="70" height="135" fill="#2a9d8f"/><rect x="260" y="95" width="110" height="95" fill="#f4f1de"/><polygon points="255,95 315,55 375,95" fill="#bc6c25"/></g>'
++'<g fill="#f4f1de" stroke="#1d1a14" stroke-width="3"><rect x="80" y="100" width="18" height="18"/><rect x="112" y="100" width="18" height="18"/><rect x="80" y="132" width="18" height="18"/><rect x="190" y="80" width="16" height="16"/><rect x="190" y="112" width="16" height="16"/></g>'
++'<g stroke="#1d1a14" stroke-width="4"><path d="M470 190v-52" /><circle cx="470" cy="105" r="36" fill="#2a9d8f"/><path d="M560 190v-40"/><polygon points="560,78 528,150 592,150" fill="#e9c46a"/></g>'
++'<g fill="#fff" stroke="#1d1a14" stroke-width="3.5"><rect x="640" y="42" width="86" height="26" rx="13"/><rect x="120" y="30" width="70" height="22" rx="11"/></g></svg></div>'}
+SLIDES.forEach(function(s,i){
+  var d=document.createElement("section");d.className="slide";d.setAttribute("aria-label","Slide "+(i+1)+": "+s.title);
+  var inner=bandSVG()+'<div class="orb"></div><div class="capsule"></div><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>';
+  if(s.sub)inner+='<p class="sub">'+s.sub+'</p>';
+  if(s.cards)inner+='<div class="bento">'+s.cards.map(function(c){return '<div class="card"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'}).join("")+'</div>';
+  if(s.bars)inner+='<div style="display:flex;gap:24px;align-items:center"><div class="bars" style="flex:1">'+s.bars.map(function(b){return '<div class="bar-row"><span>'+b[0]+'</span><div class="bar"><i data-w="'+b[1]+'" style="width:0"></i></div><b>'+b[1]+'%</b></div>'}).join("")+'</div><div class="donut"><i>+27%</i></div></div>';
+  d.innerHTML=inner;deck.insertBefore(d,hud);
+});
+var slideEls=Array.prototype.slice.call(deck.querySelectorAll(".slide"));
+var thumbs=$("thumbs");
+SLIDES.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.textContent=(i+1)+" · "+s.type;b.addEventListener("click",function(){stopPlay();go(i,i>idx)});thumbs.appendChild(b)});
+$("planJson").textContent=JSON.stringify({title:"Panduan Desain Produk AI",total_slides:5,slides:SLIDES.map(function(s,i){return{slide_number:i+1,page_type:s.type,content:s.title}})},null,1);
+function show(i,animate){
+  slideEls.forEach(function(el,j){el.classList.toggle("on",j===i);if(j!==i)el.classList.remove("leaving")});
+  Array.prototype.forEach.call(thumbs.children,function(b,j){b.classList.toggle("on",j===i)});
+  $("hudLeft").textContent=(i===0?"PRATINJAU LOOP":"SLIDE "+(i+1)+" / 5")+" · "+SLIDES[i].type.toUpperCase();
+  $("panelTitle").textContent="Slide "+(i+1)+": "+SLIDES[i].title;
+  $("panelNote").textContent=SLIDES[i].note;
+  slideEls[i].querySelectorAll(".bar i").forEach(function(el){el.style.width=el.dataset.w+"%"});
+  if(animate){var bar=$("transbar");bar.style.transition="none";bar.style.width="0";requestAnimationFrame(function(){bar.style.transition="width 1.6s cubic-bezier(.22,1,.36,1)";bar.style.width="100%"})}
+}
+function go(i,withTransition){
+  i=Math.max(0,Math.min(SLIDES.length-1,i));
+  if(i===idx){show(i,false);return}
+  if(withTransition&&i>idx){slideEls[idx].classList.add("leaving");idx=i;show(i,true)}
+  else{idx=i;show(i,false)}
+}
+function stopPlay(){playing=false;timers.forEach(clearTimeout);timers=[];$("playAll").textContent="▶ Video utuh"}
+$("next").addEventListener("click",function(){stopPlay();go(idx+1,true)});
+$("prev").addEventListener("click",function(){stopPlay();go(idx-1,false)});
+$("playAll").addEventListener("click",function(){
+  if(playing){stopPlay();return}
+  playing=true;$("playAll").textContent="❚❚ Jeda video";
+  idx=0;show(0,false);
+  var t=2000; /* statis 2 dtk, transisi demo 1,6 dtk */
+  for(var i=1;i<SLIDES.length;i++)(function(i,t){timers.push(setTimeout(function(){go(i,true);if(i===SLIDES.length-1)timers.push(setTimeout(stopPlay,2200))},t))})(i,t),t+=3600;
+});
+function setStyle(v){deck.classList.toggle("vector",v);deck.classList.toggle("glass",!v);$("styleGlass").classList.toggle("on",!v);$("styleVector").classList.toggle("on",v)}
+$("styleGlass").addEventListener("click",function(){setStyle(false)});
+$("styleVector").addEventListener("click",function(){setStyle(true)});
+document.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key==="ArrowDown"){stopPlay();go(idx+1,true)}
+  else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){stopPlay();go(idx-1,false)}
+  else if(e.key==="Home"){stopPlay();go(0,false)}
+  else if(e.key==="End"){stopPlay();go(SLIDES.length-1,true)}
+  else if(e.key==="h"||e.key==="H"){hud.classList.toggle("hide")}
+  else if(e.key===" "){e.preventDefault();$("playAll").click()}
+});
+show(0,false);
+</script></body></html>

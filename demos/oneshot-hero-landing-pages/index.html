@@ -1,0 +1,239 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oneshot Hero Landing Pages — hero parallax satu prompt (rekreasi)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip;background:#08090d;color:#f7f5f0;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 34px;transition:background .35s,padding .35s}
+nav.scrolled{background:rgba(8,9,13,.85);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff14;padding-top:14px;padding-bottom:14px}
+.logo{font-family:Georgia,"Cormorant Garamond",serif;font-size:27px;letter-spacing:.14em}
+.links{display:flex;gap:30px;font-size:14px}
+.links a{color:#f7f5f0;text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+#hero{position:relative;height:320vh}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.layer{position:absolute;inset:-6% -4%;will-change:transform}
+.layer svg{width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),transparent 45%,rgba(0,0,0,.32));pointer-events:none}
+.phase{position:absolute;max-width:620px;pointer-events:none;will-change:opacity,transform}
+.phase .rule{width:54px;height:1px;background:#e8c39a;margin-bottom:18px}
+.phase p{margin:12px 0 0;font-size:17px;line-height:1.6;color:#efe9dd;max-width:30em}
+#phase0{left:34px;bottom:9vh}
+#phase1{right:34px;top:30vh;text-align:right;opacity:0}
+#phase1 .rule{margin-left:auto}
+#phase1 p{margin-left:auto}
+#phase2{left:34px;bottom:11vh;opacity:0}
+h1,h2.phase-h{font-family:Georgia,"Cormorant Garamond",serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}
+h2.phase-h{font-size:clamp(34px,5vw,60px)}
+.scroll-hint{position:absolute;right:34px;bottom:5vh;font:600 12px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#ffffffb8}
+main{max-width:1120px;margin:auto;padding:70px 24px 50px}
+.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#e8c39a}
+main h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.12;margin:14px 0}
+.lede{font-size:17px;line-height:1.65;color:#d8d2c4;max-width:46em}
+.panel{border:1px solid #ffffff22;border-radius:18px;padding:24px;margin:34px 0;background:#0e1016}
+.panel h3{margin:0 0 8px;font-size:21px}
+.panel p{color:#cfc9b8;line-height:1.6;font-size:15px}
+.inputrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+input[type=text]{flex:1;min-width:260px;font:600 16px Inter,system-ui;padding:14px 16px;border:1.5px solid #ffffff33;border-radius:12px;background:#08090d;color:#f7f5f0}
+button{font:700 14.5px Inter,system-ui;padding:13px 20px;border:1.5px solid #ffffff33;border-radius:12px;background:transparent;color:#f7f5f0;cursor:pointer}
+button:hover{border-color:#e8c39a}button.primary{background:#e8c39a;color:#221407;border-color:#e8c39a}
+button.on{background:#f7f5f0;color:#08090d}
+:focus-visible{outline:3px solid #e8c39a;outline-offset:2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{border-top:1px solid #ffffff2b;padding-top:16px}
+.card .num{font-family:Georgia,serif;font-style:italic;color:#e8c39a;font-size:19px}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{margin:0;color:#cfc9b8;line-height:1.6;font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+td{padding:9px 0;border-bottom:1px dashed #ffffff22;color:#d8d2c4;vertical-align:top}
+td:last-child{text-align:right;font-family:ui-monospace,monospace;color:#e8c39a}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
+.rules div{border:1px solid #ffffff1c;border-radius:14px;padding:16px}
+.rules b{display:block;margin-bottom:6px}
+.rules span{color:#cfc9b8;font-size:14px;line-height:1.6}
+footer{border-top:1px solid #ffffff22;margin-top:44px;padding-top:18px;color:#a49c8a;font-size:13.5px;line-height:1.65}
+@media(max-width:700px){.links{display:none}#phase0,#phase2{left:20px;right:20px}#phase1{right:20px;left:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<nav id="nav" aria-label="Navigasi utama">
+<div class="logo" id="logo">LUMINA</div>
+<div class="links"><a href="#prompt">Bengkel</a><a href="#pipeline">Proses</a><a href="#aturan">Aturan desain</a></div>
+</nav>
+
+<section id="hero" aria-label="Hero parallax yang di-scrub scroll">
+<div class="sticky" id="sticky">
+<div class="layer" id="layerSky"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a3a"/><stop offset=".55" stop-color="#7a5a44"/><stop offset="1" stop-color="#e8a56b"/></linearGradient></defs>
+<rect width="1440" height="900" fill="url(#sky)"/><circle cx="1080" cy="300" r="120" fill="#ffd9a0" opacity=".9"/><circle cx="1080" cy="300" r="190" fill="#ffd9a0" opacity=".18"/>
+</svg></div>
+<div class="layer" id="layerFar"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 560 L240 380 L430 520 L640 350 L880 540 L1100 400 L1440 560 V900 H0 Z" fill="#2e4038" opacity=".85"/>
+<g fill="#24352d"><polygon points="120,620 170,470 220,620"/><polygon points="300,640 360,460 420,640"/><polygon points="1180,630 1240,450 1300,630"/><polygon points="1330,650 1380,500 1430,650"/></g>
+</svg></div>
+<div class="layer" id="layerMid"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 700 Q360 610 720 680 T1440 660 V900 H0 Z" fill="#1d2b23"/>
+<g><rect x="180" y="560" width="300" height="170" fill="#4a3421"/><polygon points="155,565 330,470 505,565" fill="#2b1d12"/>
+<rect x="225" y="610" width="70" height="70" fill="#ffca7a"/><rect x="350" y="610" width="70" height="120" fill="#33220f"/>
+<path d="M225 645h70M260 610v70" stroke="#4a3421" stroke-width="6"/></g>
+<g fill="#16221b"><polygon points="620,760 700,540 780,760"/><polygon points="760,780 850,520 940,780"/><polygon points="60,800 130,600 200,800"/></g>
+</svg></div>
+<div class="layer" id="layerNear"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 830 Q480 760 960 820 T1440 800 V900 H0 Z" fill="#0d1712"/>
+<g transform="translate(1055 355) rotate(24) scale(.84)">
+<path d="M0 0 C-95 10 -130 95 -95 165 C-125 235 -70 330 25 330 C120 330 175 235 145 165 C180 95 145 10 50 0 C35 22 15 22 0 0 Z" fill="#b5763a" stroke="#5e3a17" stroke-width="7"/>
+<circle cx="25" cy="150" r="42" fill="#1c1108"/>
+<rect x="8" y="-230" width="34" height="245" fill="#6b4423"/>
+<rect x="-2" y="-300" width="54" height="78" rx="12" fill="#4a2d14"/>
+<g stroke="#f3e2c2" stroke-width="2.5"><path d="M14 -290V300M25 -290V310M36 -290V300"/></g>
+<rect x="-32" y="238" width="114" height="20" rx="6" fill="#33200e"/>
+</g>
+<g fill="#0a120d"><polygon points="-40,900 60,640 160,900"/><polygon points="1280,900 1380,620 1480,900"/></g>
+</svg></div>
+<div class="shade"></div>
+
+<div class="phase" id="phase0"><div class="rule"></div>
+<h1 id="h0">Gitar dari cedar yang pernah jadi hutan.</h1>
+<p id="p0">Lumina — bengkel gitar akustik dari kayu cedar reklamasi Pacific Northwest. Gulir untuk masuk ke bengkelnya.</p></div>
+<div class="phase" id="phase1"><div class="rule"></div>
+<h2 class="phase-h" id="h1">Setiap papan dipilih, diketuk, didengarkan.</h2>
+<p id="p1">Kayu tua menyimpan nada sebelum senar dipasang. Kami hanya meneruskannya.</p></div>
+<div class="phase" id="phase2"><div class="rule"></div>
+<h2 class="phase-h" id="h2">Satu gitar. Satu hutan. Satu tangan.</h2>
+<p id="p2">Pesanan dibuka untuk dua belas instrumen tahun ini.</p></div>
+<div class="scroll-hint" id="hint">Gulir ↓ scrub 10 detik</div>
+</div>
+</section>
+
+<main>
+<div class="kicker">nroadley/Creating-Oneshot-Hero-Landing-Pages · MIT · skill Antigravity</div>
+<h2>Satu prompt, hero yang diputar scroll.</h2>
+<p class="lede">Skill ini merencanakan, mendesain, dan membangun landing page hero parallax dari satu prompt: gambar referensi Nano Banana (<span style="font-family:ui-monospace,monospace">gemini-3.1-flash-image</span>), video Omni 10 detik 16:9 (<span style="font-family:ui-monospace,monospace">gemini-omni-flash-preview</span>), lalu scaffold scrub sticky 400vh dengan tipografi terkunci progres. Hero di atas meniru scrub itu dengan lapisan SVG prosedural (demo offline tanpa video Omni; repo asli mewajibkan elemen video) dan tinggi 320vh agar ringkas — angka opacity fase, lerp 0,15, dan ambang nav 80px sama dengan scaffold repo. Gerakkan juga kursor di atas hero: lapisan bergeser parallax.</p>
+
+<section class="panel" id="prompt">
+<div class="kicker">Panel prompt · simulasi satu prompt</div>
+<h3>Tulis prompt merekmu</h3>
+<p>Di repo asli prompt ini memicu generate referensi + video + halaman. Di demo, merek dan tiga fase teks hero diganti lokal seketika — gulir lagi ke atas untuk melihatnya.</p>
+<div class="inputrow">
+<input type="text" id="promptInput" value="Lumina — bengkel gitar akustik dari cedar reklamasi" aria-label="Prompt merek" maxlength="110">
+<button id="apply" type="button" class="primary">Bangun hero</button>
+</div>
+<div class="presets">
+<button type="button" data-preset="lumina" class="on">Lumina · gitar cedar</button>
+<button type="button" data-preset="nomad">Nomad Foils · hydrofoil</button>
+<button type="button" data-preset="kyoto">Kyoto · keramik matcha</button>
+</div>
+<p id="promptStatus" style="margin-top:14px">Contoh prompt persis pola README repo. Dua preset lain juga contoh README: Nomad Foils dan studio keramik Kyoto.</p>
+</section>
+
+<section id="pipeline">
+<div class="kicker">Pipeline 4 langkah repo</div>
+<div class="grid">
+<div class="card"><span class="num">I</span><h3>Gambar referensi</h3><p>Generate via Nano Banana ke <span style="font-family:ui-monospace,monospace">assets/hero_ref.jpg</span>. Referensi mengunci komposisi dan palet video.</p></div>
+<div class="card"><span class="num">II</span><h3>Video Omni 10 detik</h3><p>REST ke gemini-omni-flash-preview, 16:9 .mp4, prompt gerak + larangan teks/subtitle/overlay di dalam video.</p></div>
+<div class="card"><span class="num">III</span><h3>Scaffold scrub 400vh</h3><p>Sticky 100vh, video full-bleed, preload Blob, lerp 0,15, seek ambang 0,015 detik, teks tiga fase terkunci progres.</p></div>
+<div class="card"><span class="num">IV</span><h3>Verifikasi lokal</h3><p>Server pratinjau port 3000, aset video wajib 200 OK, inspeksi layout dan scrub tiga arah.</p></div>
+</div>
+</section>
+
+<section id="aturan" style="margin-top:44px">
+<div class="kicker">Pedoman desain repo</div>
+<h2 style="font-size:clamp(28px,4vw,42px)">Bersih itu aturan, bukan selera.</h2>
+<div class="rules">
+<div><b>Nav satu komposisi</b><span>Logo + maks 2–4 tautan editorial, atau menu, tagline, satu CTA tenang. Tanpa nomor mekanis 01/02 dan ticker status palsu.</span></div>
+<div><b>Tanpa ikon dekoratif</b><span>Kartu dan judul hidup dari tipografi, ruang kosong, dan video — bukan ikon SVG atau badge ikon.</span></div>
+<div><b>Tanpa toy widget</b><span>Tidak ada simulator, mini-game, confetti, atau tombol audio tak diminta di landing editorial.</span></div>
+<div><b>Tanpa HUD di atas media</b><span>Tidak ada scrub bar, persen progres, atau dial kokpit menutupi video hero.</span></div>
+<div><b>Teks terkunci progres</b><span>Opacity dihitung dari scroll, bukan transisi CSS berbasis waktu yang membuat teks tertinggal.</span></div>
+<div><b>Sticky jangan dipatahkan</b><span>Root overflow-x: clip; overflow-hidden di wrapper membunuh position: sticky dan seluruh efek.</span></div>
+</div>
+<table>
+<tr><td>Fase 0 opacity</td><td>masuk 0–0,05 · keluar 0,20–0,28</td></tr>
+<tr><td>Fase 1 opacity</td><td>masuk 0,28–0,38 · keluar 0,55–0,65</td></tr>
+<tr><td>Fase 2 opacity</td><td>masuk 0,65–0,75 · keluar 0,90–0,98</td></tr>
+<tr><td>Smoothing scrub</td><td>lerp 0,15 / frame rAF</td></tr>
+<tr><td>Palet scaffold</td><td>#08090d · #f7f5f0</td></tr>
+</table>
+</section>
+
+<footer>Rekreasi orisinal untuk crawler-skill-library: adegan, teks, dan kode ditulis ulang; scaffold repo diringkas parameternya, tidak disalin. Fidelitas: 1:1 dengan deviasi tercatat — pipeline, pedoman, dan angka scrub mengikuti SKILL.md repo; medium hero lapisan SVG pengganti video Omni, tinggi scrub 320vh bukan 400vh. Dossier: research/oneshot-hero-landing-pages.md.</footer>
+</main>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var hero=$("hero"),nav=$("nav");
+var phases=[$("phase0"),$("phase1"),$("phase2")];
+var layers=[[$("layerSky"),6,1.02],[$("layerFar"),16,1.05],[$("layerMid"),30,1.09],[$("layerNear"),52,1.16]];
+var target=0,current=0,mx=0,my=0,tmx=0,tmy=0;
+function calcOpacity(p,a,b,c,d){
+  if(p<a||p>d)return 0;
+  if(p<b)return a===0?1:(p-a)/(b-a); /* fase 0 terlihat sejak progres 0 */
+  if(p>c)return Math.max(0,1-(p-c)/(d-c));
+  return 1;
+}
+function updateScroll(){
+  var rect=hero.getBoundingClientRect(),max=rect.height-window.innerHeight;
+  if(max>0)target=Math.max(0,Math.min(1,-rect.top/max));
+  nav.classList.toggle("scrolled",window.scrollY>80);
+}
+window.addEventListener("scroll",updateScroll,{passive:true});
+window.addEventListener("resize",updateScroll);
+$("sticky").addEventListener("pointermove",function(e){
+  tmx=(e.clientX/window.innerWidth-.5)*2;tmy=(e.clientY/window.innerHeight-.5)*2;
+});
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){
+  current+=(target-current)*(reduced?1:0.15);
+  mx+=(tmx-mx)*0.06;my+=(tmy-my)*0.06;
+  layers.forEach(function(L){
+    var zoom=L[2]+current*0.14;
+    L[0].style.transform="translate3d("+(-mx*L[1])+"px,"+(-current*L[1]*2.4-my*L[1]*0.5)+"px,0) scale("+zoom+")";
+  });
+  var ops=[calcOpacity(target,0,0.05,0.20,0.28),calcOpacity(target,0.28,0.38,0.55,0.65),calcOpacity(target,0.65,0.75,0.90,0.98)];
+  phases[0].style.opacity=ops[0].toFixed(3);
+  phases[0].style.transform="translateY("+(-target*40)+"px)";
+  phases[1].style.opacity=ops[1].toFixed(3);
+  phases[1].style.transform="translateY("+((0.45-target)*30)+"px)";
+  phases[2].style.opacity=ops[2].toFixed(3);
+  phases[2].style.transform="translateY("+((0.80-target)*30)+"px)";
+  $("hint").style.opacity=target>0.85?0:1;
+  requestAnimationFrame(loop);
+}
+updateScroll();loop();
+
+var PRESETS={
+ lumina:{logo:"LUMINA",prompt:"Lumina — bengkel gitar akustik dari cedar reklamasi",
+  h:["Gitar dari cedar yang pernah jadi hutan.","Setiap papan dipilih, diketuk, didengarkan.","Satu gitar. Satu hutan. Satu tangan."],
+  p:["Lumina — bengkel gitar akustik dari kayu cedar reklamasi Pacific Northwest. Gulir untuk masuk ke bengkelnya.","Kayu tua menyimpan nada sebelum senar dipasang. Kami hanya meneruskannya.","Pesanan dibuka untuk dua belas instrumen tahun ini."]},
+ nomad:{logo:"NOMAD FOILS",prompt:"Nomad Foils — hydrofoil elektrik serat karbon untuk laut terbuka",
+  h:["Terbang di atas air, tanpa suara mesin.","Serat karbon, baterai senyap, ombak terbuka.","Laut tidak lagi jadi batas."],
+  p:["Nomad Foils — papan hydrofoil elektrik serat karbon untuk berkendara di laut terbuka.","Foil mengangkat papan keluar air; yang tersisa hanya desir dan kecepatan.","Uji coba musim ini dibuka di tiga pantai."]},
+ kyoto:{logo:"KYOTO KILN",prompt:"Studio keramik Kyoto — mangkuk matcha bakar kayu",
+  h:["Mangkuk yang dibakar api dan waktu.","Tanah, abu kayu, dan tangan yang sabar.","Minum matcha seperti upacara kecil."],
+  p:["Studio keramik kecil di Kyoto, mangkuk matcha dan perangkat teh buatan tangan.","Pembakaran kayu memberi setiap mangkuk pola abu yang tak terulang.","Koleksi musim ini: empat puluh mangkuk, tidak lebih."]}
+};
+function applyPreset(key){
+  var pr=PRESETS[key];if(!pr)return;
+  $("logo").textContent=pr.logo;$("promptInput").value=pr.prompt;
+  ["h0","h1","h2"].forEach(function(id,i){$(id).textContent=pr.h[i]});
+  ["p0","p1","p2"].forEach(function(id,i){$(id).textContent=pr.p[i]});
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.classList.toggle("on",b.dataset.preset===key)});
+  $("promptStatus").textContent="Hero dibangun ulang dari prompt: “"+pr.prompt+"”. Di repo asli langkah ini men-generate referensi Nano Banana + video Omni 10 detik; di demo teks fase diganti lokal. Gulir ke atas untuk scrub.";
+}
+document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){applyPreset(b.dataset.preset)})});
+$("apply").addEventListener("click",function(){
+  var v=$("promptInput").value.trim();if(!v)return;
+  var name=v.split(/[—\-–:]/)[0].trim()||"Merek";
+  $("logo").textContent=name.toUpperCase().slice(0,22);
+  $("h0").textContent=v.length>58?v.slice(0,58)+"…":v;
+  $("p0").textContent="Hero satu prompt untuk "+name+". Gulir untuk scrub tiga fase naratifnya.";
+  $("h1").textContent="Dibuat dengan tangan, ditunjukkan dengan gerak.";
+  $("p1").textContent="Referensi Nano Banana mengunci rupa; video Omni menggerakkannya; scroll-mu yang memutarnya.";
+  $("h2").textContent=name+", tanpa perlu banyak kata.";
+  $("p2").textContent="Satu prompt masuk, satu hero keluar.";
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.classList.remove("on")});
+  $("promptStatus").textContent="Prompt kustom diterapkan lokal: “"+v+"”. Gulir ke atas untuk melihat fase hero barunya.";
+});
+</script></body></html>

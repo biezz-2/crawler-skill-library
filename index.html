@@ -3,23 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Perpustakaan skill hasil crawler Maringai: katalog, pencarian, detail alur kerja, dan salin SKILL.md siap pakai.">
+<meta name="description" content="Perpustakaan skill hasil crawler Maringai: katalog, pencarian, detail alur kerja, demo hidup, dan salin SKILL.md siap pakai.">
 <title>Crawler Skill Library — Maringai</title>
+<script>
+/* Tema diterapkan sebelum render agar tidak berkedip. */
+(function () {
+  try {
+    var saved = window.localStorage.getItem("crawler-skill-library.theme.v1");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+})();
+</script>
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/landing-fx.css">
+<link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./demos/three-js/vendor/three.module.js"}}</script>
 </head>
 <body>
-<a class="skip-link" href="#katalog">Lewati ke katalog</a>
+<a class="skip-link" href="#/katalog">Lewati ke katalog</a>
 
-<header class="masthead">
+<!-- Bar ringkas yang menempel saat scroll -->
+<header class="topbar" id="topbar">
+  <a class="topbar-brand" href="#/" aria-label="Crawler Skill Library, kembali ke landing page">
+    <span class="brand-mark" aria-hidden="true">CSL</span>
+    <span class="brand-text">Crawler Skill Library</span>
+  </a>
+  <nav class="topbar-nav" aria-label="Navigasi landing">
+    <button type="button" data-scroll-to="lp-kategori">Kategori</button>
+    <button type="button" data-scroll-to="lp-galeri">Galeri</button>
+    <button type="button" data-scroll-to="lp-cara">Cara pakai</button>
+    <button type="button" data-scroll-to="lp-faq">FAQ</button>
+    <a class="topbar-github" href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub biezz-2">biezz-2 ↗</a>
+  </nav>
+  <div class="topbar-actions">
+    <button type="button" class="search-trigger" id="paletteTrigger" aria-haspopup="dialog" aria-label="Buka pencarian cepat (Ctrl+K)">
+      <span class="search-trigger-label">Cari skill, kategori, aksi…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <a class="btn-pill-dark topbar-cta" href="#/katalog">Buka Library</a>
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Ganti tema terang/gelap" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div id="landingView" aria-label="Landing page Crawler Skill Library"></div>
+
+<header class="masthead" id="catalogMasthead" hidden>
   <div class="masthead-top">
-    <p class="kicker">Arsip kerja &middot; Hasil crawler &middot; Siap dipakai ulang</p>
+    <p class="kicker"><a href="#/">← Landing</a> &middot; Arsip kerja &middot; Hasil crawler &middot; Siap dipakai ulang</p>
     <p class="masthead-meta" id="generatedAt">Katalog dimuat dari data/catalog.json</p>
   </div>
 
   <div class="masthead-main">
     <div class="masthead-title">
       <h1>Crawler<br>Skill <em>Library</em></h1>
-      <p class="lede">Setiap entri adalah satu skill yang sudah ditelusuri sumbernya, diringkas alurnya, dan ditulis ulang sebagai <code>SKILL.md</code> yang bisa langsung disalin ke agen berikutnya.</p>
+      <p class="lede">Setiap entri adalah satu skill yang sudah ditelusuri sumbernya, diringkas alurnya, dan ditulis ulang sebagai <code>SKILL.md</code> yang bisa langsung disalin ke agen berikutnya. Tekan <kbd>Ctrl K</kbd> untuk melompat ke mana pun.</p>
     </div>
 
     <section class="stats" aria-label="Statistik katalog">
@@ -32,6 +76,10 @@
         <span class="stat-label">Terverifikasi</span>
       </div>
       <div class="stat">
+        <span class="stat-number" id="statFavorites">0</span>
+        <span class="stat-label">Favoritmu</span>
+      </div>
+      <div class="stat">
         <span class="stat-number" id="statLocal">0</span>
         <span class="stat-label">Entri lokal</span>
       </div>
@@ -40,17 +88,30 @@
   </div>
 </header>
 
-<main id="katalog">
+<main id="katalog" hidden>
   <!-- ===================== TAMPILAN DAFTAR ===================== -->
   <section id="listView" aria-label="Daftar skill">
+    <section class="recent" id="recentSection" aria-label="Baru dilihat" hidden>
+      <div class="recent-head">
+        <h2>Baru dilihat</h2>
+        <button type="button" class="btn btn-ghost btn-small" id="clearRecentBtn">Bersihkan</button>
+      </div>
+      <div class="recent-row" id="recentRow"></div>
+    </section>
+
     <div class="toolbar" role="search">
       <div class="search-row">
         <label class="search-box">
           <span class="search-label">Cari skill</span>
           <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
-                 placeholder="Judul, deskripsi, atau tag…  ( tekan / atau Ctrl+K )">
+                 placeholder="Judul, deskripsi, atau tag…  ( tekan / )" aria-label="Cari skill">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </label>
         <div class="toolbar-actions">
+          <div class="view-toggle" role="group" aria-label="Mode tampilan">
+            <button type="button" id="viewGridBtn" aria-pressed="true" aria-label="Tampilan grid">▦<span>Grid</span></button>
+            <button type="button" id="viewListBtn" aria-pressed="false" aria-label="Tampilan daftar">☰<span>Daftar</span></button>
+          </div>
           <button type="button" class="btn btn-primary" id="addEntryBtn">+ Tambah entri</button>
           <button type="button" class="btn" id="exportBtn">Export JSON</button>
           <label class="btn btn-file" for="importInput">Import JSON</label>
@@ -60,6 +121,9 @@
 
       <div class="filter-row">
         <div class="chip-group" id="categoryChips" role="group" aria-label="Filter kategori"></div>
+      </div>
+      <div class="filter-row">
+        <div class="chip-group" id="fidelityChips" role="group" aria-label="Filter fidelitas dan favorit"></div>
         <div class="select-group">
           <label>Tag
             <select id="tagSelect"><option value="">Semua tag</option></select>
@@ -78,6 +142,8 @@
               <option value="verified">Terverifikasi dulu</option>
               <option value="title">Judul A–Z</option>
               <option value="category">Kategori</option>
+              <option value="fidelity">Fidelitas tertinggi</option>
+              <option value="favorites">Favorit dulu</option>
             </select>
           </label>
           <button type="button" class="btn btn-ghost" id="resetFilterBtn">Atur ulang</button>
@@ -89,12 +155,16 @@
 
     <div id="stateBox" class="state-box" hidden></div>
 
-    <div class="grid" id="cardGrid"></div>
+    <div class="grid" id="cardGrid" aria-label="Kartu entri"></div>
+    <div class="load-more-row">
+      <button type="button" class="btn" id="loadMoreBtn" hidden>Tampilkan lebih banyak</button>
+    </div>
+    <div id="scrollSentinel" aria-hidden="true"></div>
 
     <div id="emptyState" class="empty-state" hidden>
       <p class="empty-mark" aria-hidden="true">∅</p>
-      <h2>Tidak ada entri yang cocok</h2>
-      <p>Coba longgarkan kata kunci, atau atur ulang filter kategori, tag, dan verifikasi.</p>
+      <h2 id="emptyTitle">Tidak ada entri yang cocok</h2>
+      <p id="emptyText">Coba longgarkan kata kunci, atau atur ulang filter kategori, tag, dan verifikasi.</p>
       <button type="button" class="btn" id="emptyResetBtn">Atur ulang filter</button>
     </div>
   </section>
@@ -103,10 +173,27 @@
   <section id="detailView" aria-label="Detail skill" hidden></section>
 </main>
 
-<footer class="colophon">
-  <p><strong>Crawler Skill Library</strong> milik Maringai. Katalog dibaca dari <code>data/catalog.json</code>; entri lokal tersimpan hanya di peramban ini (<code>localStorage</code>).</p>
-  <p class="colophon-note">Jalankan lokal: <code>python3 -m http.server</code> dari folder repo, lalu buka <code>http://localhost:8000</code>.</p>
+<footer class="colophon" id="catalogColophon" hidden>
+  <p><strong>Crawler Skill Library</strong> milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 di GitHub ↗</a>). Katalog dibaca dari <code>data/catalog.json</code>; favorit, riwayat lihat, tema, dan entri lokal tersimpan hanya di peramban ini (<code>localStorage</code>).</p>
+  <p class="colophon-note">Jalankan lokal: <code>python3 -m http.server</code> dari folder repo, lalu buka <code>http://localhost:8000</code>. Pintasan: <kbd>Ctrl K</kbd> palette, <kbd>/</kbd> cari, <kbd>Esc</kbd> tutup/kembali.</p>
 </footer>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas" hidden>↑</button>
+
+<!-- ===================== COMMAND PALETTE ===================== -->
+<div class="palette-backdrop" id="paletteBackdrop" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+    <div class="palette-input-row">
+      <span class="palette-glyph" aria-hidden="true">⌕</span>
+      <input id="paletteInput" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Ketik judul skill, kategori, atau aksi…" aria-label="Pencarian cepat"
+             role="combobox" aria-expanded="true" aria-controls="paletteResults" aria-activedescendant="">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-results" id="paletteResults" role="listbox" aria-label="Hasil pencarian cepat"></div>
+    <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> navigasi &middot; <kbd>Enter</kbd> buka &middot; <kbd>Esc</kbd> tutup</p>
+  </div>
+</div>
 
 <!-- ===================== FORM TAMBAH ENTRI ===================== -->
 <div class="modal-backdrop" id="formBackdrop" hidden>
@@ -157,8 +244,22 @@
   </div>
 </div>
 
+<!-- ===================== MODAL GALERI LANDING ===================== -->
+<div class="modal-backdrop" id="galleryBackdrop" hidden>
+  <div class="modal lp-modal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-head">
+      <h2 id="galleryModalTitle">Detail karya</h2>
+      <button type="button" class="icon-btn" id="galleryCloseBtn" aria-label="Tutup modal galeri">✕</button>
+    </div>
+    <div id="galleryModalBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/app.js"></script>
+<script src="assets/hero3d.js"></script>
+<script src="assets/landing-fx.js"></script>
+<script src="assets/landing.js"></script>
 </body>
 </html>

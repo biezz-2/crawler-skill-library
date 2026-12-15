@@ -1,0 +1,96 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awesome NanoBanana Pro (ZeroLu) — galeri prompt di samping hasil (rekreasi)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14100a;color:#f3ead8;font-family:Verdana,Geneva,sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:26px 20px 48px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#c8b083}
+.badge{background:#ffd94d;color:#241d0e;border-radius:99px;padding:6px 14px}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5.6vw,58px);line-height:1.02;margin:20px 0 10px;max-width:16em}h1 em{color:#ffd94d}
+.lede{font-size:16px;line-height:1.6;max-width:48em;color:#e2d5b8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{border:1.5px solid #8a6d1f;background:transparent;color:#f3ead8;border-radius:99px;padding:8px 14px;font:700 13px Verdana,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#ffd94d;color:#241d0e;border-color:#ffd94d}
+.chip:focus-visible,button:focus-visible{outline:3px solid #ffd94d;outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid #8a6d1f;background:#1d170e}
+.side{padding:22px}.side+.side{border-left:2px solid #8a6d1f;background:#241c10}
+.k{font:700 10.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#ffd94d}
+h2{font-family:Georgia,serif;font-size:27px;line-height:1.2;margin:8px 0 6px}
+.sub{color:#c8b083;font-style:italic;margin:0 0 14px;line-height:1.5}
+code{display:block;background:#100c06;border:1px dashed #8a6d1f;padding:15px;font:13.5px/1.65 ui-monospace,monospace;white-space:pre-wrap;color:#ffe9a3}
+.src{margin-top:14px;font-size:13.5px;color:#c8b083;line-height:1.55}.src a{color:#ffd94d}
+.side svg{display:block;width:100%;height:auto;border:1.5px solid #8a6d1f}
+.note{font-size:13px;color:#c8b083;line-height:1.55;margin-top:12px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.nav button{background:#ffd94d;color:#241d0e;border:0;border-radius:99px;padding:12px 22px;font:700 14px Verdana,sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:7px}.dot{width:11px;height:11px;border-radius:99px;border:1.5px solid #ffd94d;background:transparent;padding:0;cursor:pointer}
+.dot.on{background:#ffd94d}
+footer{margin-top:28px;font-size:13.5px;line-height:1.65;color:#a8935f}footer a{color:#ffd94d}
+@media(max-width:780px){.pair{grid-template-columns:1fr}.side+.side{border-left:0;border-top:2px solid #8a6d1f}}
+</style></head><body><div class="wrap">
+<div class="top"><span>Referensi · galeri prompt + hasil</span><span class="badge">Rekreasi — pratinjau prosedural sendiri</span></div>
+<h1>Prompt di kiri, <em>hasilnya</em> di kanan.</h1>
+<p class="lede">Repo ZeroLu adalah satu README raksasa: <b>70 entri bernomor</b> dalam 10 kategori, tiap entri = gambar hasil + prompt penuh + sumber X/WeChat asalnya. Format itulah yang direkreasi di sini dengan 8 sampel — prompt diringkas kata sendiri, gambar kanan digambar prosedural, bukan gambar mereka.</p>
+<div class="chips" id="chips"></div>
+<div class="pair" id="pair" aria-live="polite"></div>
+<div class="nav"><button id="prev">← Sebelumnya</button><div class="dots" id="dots"></div><button id="next">Berikutnya →</button></div>
+<footer>Sumber: <a href="https://github.com/ZeroLu/awesome-nanobanana-pro">github.com/ZeroLu/awesome-nanobanana-pro</a>. Berkas LICENSE repo = MIT (© 2025 ZeroLu), tetapi badge README menyatakan CC BY 4.0 — selisih itu dicatat apa adanya di dossier. Prompt asli milik para penulis X/WeChat yang dikreditkan per entri; di sini hanya ringkasan pendek.</footer>
+</div>
+<script>
+const CATS=["Semua","1 Fotorealisme","2 Eksperimen Kreatif","3 Edukasi","4 E-commerce","6 Edit Foto","7 Interior","8 Media Sosial","10 Avatar"];
+const E=[
+{n:"1.1",cat:"1 Fotorealisme",t:"Hyper-Realistic Crowd Composition",sub:"Komposisi kerumunan banyak wajah terkenal, pencahayaan spesifik.",kind:"crowd",
+ p:'Ringkasan: "foto editorial format besar, kerumunan selebritas lintas era di teras atap saat senja, lensa 35mm, rim light emas, detail kulit/pori/serat kain, langit kota di belakang…" (prompt asli beberapa paragraf).',
+ src:'@SebJefferies di X, via README ZeroLu'},
+{n:"1.2",cat:"1 Fotorealisme",t:"2000s Mirror Selfie",sub:"Prompt JSON terstruktur untuk estetika flash kamera awal 2000-an.",kind:"selfie",
+ p:'Ringkasan struktur JSON asli: {subject:{hair, clothing, face.preserve_original}, accessories, photography:{camera_style:"early-2000s digital", lighting:"harsh super-flash"}, background:{elements:[dresser, CD player, poster]}}.',
+ src:'@ZaraIrahh di X, via README ZeroLu'},
+{n:"1.10",cat:"1 Fotorealisme",t:"Chalkboard Anime Art Documentation",sub:"Dokumentasi fotorealistik gambar anime di papan tulis kapur.",kind:"chalk",
+ p:'Ringkasan: "foto dokumentasi papan tulis penuh gambar anime kapur warna, goresan kapur terlihat, cahaya kelas alami…"',
+ src:'Emily (@IamEmily2050) di X, via README ZeroLu'},
+{n:"2.13",cat:"2 Eksperimen Kreatif",t:"3D Isometric Home Office Illustration",sub:"Ruang kerja rumah dilihat isometrik 3D.",kind:"iso",
+ p:'Ringkasan: "ilustrasi isometrik 3D home office: meja, monitor, rak, tanaman, dinding potong dua sisi, palet hangat…"',
+ src:'宝玉 (@dotey) di X, via README ZeroLu'},
+{n:"3.3",cat:"3 Edukasi",t:"Financial Sankey Diagram Visualization",sub:"Diagram Sankey keuangan profesional dari teks.",kind:"sankey",
+ p:'Ringkasan: "diagram Sankey aliran dana: pendapatan → biaya → laba, pita berwarna sebanding nilai, label angka rapi…"',
+ src:'饼干哥哥AGI (@bggg_ai) di X, via README ZeroLu'},
+{n:"4.3",cat:"4 E-commerce",t:"3D Chibi-Style Miniature Brand Store",sub:"Toko miniatur 3D gaya chibi untuk sebuah brand.",kind:"store",
+ p:'Ringkasan: "toko miniatur 3D chibi: etalase mungil, papan nama brand, figur kecil, render C4D lembut…"',
+ src:'宝玉 (@dotey) di X, via README ZeroLu'},
+{n:"6.2",cat:"6 Edit Foto",t:"Smart Crowd Removal",sub:"Menghapus orang tak diinginkan dari latar, mengisi tekstur masuk akal.",kind:"remove",
+ p:'Ringkasan: "hapus semua orang latar dari foto ini, isi ruang kosong dengan tekstur lingkungan yang logis, subjek utama tetap…"',
+ src:'Artikel WeChat, via README ZeroLu'},
+{n:"10.1",cat:"10 Avatar",t:"3D Blind Box Style Avatar",sub:"Potret diubah jadi figur mainan blind-box gaya C4D.",kind:"blind",
+ p:'Ringkasan: "ubah potret jadi karakter mainan blind box: kepala besar, mata glossy, pose berdiri di alas bulat, kemasan kotak di samping…"',
+ src:'Artikel WeChat, via README ZeroLu'}];
+function art(k){
+ const S=(i,bg)=>`<svg viewBox="0 0 440 330" role="img" aria-label="Pratinjau prosedural ${k}"><rect width="440" height="330" fill="${bg}"/>${i}</svg>`;
+ const head=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r*1.25} ${y+r*2.6} q${r*1.25}-${r*1.7} ${r*2.5} 0z" fill="${c}"/>`;
+ switch(k){
+ case"crowd":return S(`<circle cx="368" cy="58" r="30" fill="#f2a03c"/>${[70,140,215,290,360].map((x,i)=>head(x,150+(i%2)*26,30,['#c98a5a','#8a5a3b','#e0aa7a','#6b4630','#d89a6a'][i])).join('')}<rect y="272" width="440" height="58" fill="#3a2c1c"/>`,'#f7cf96');
+ case"selfie":return S(`<rect x="140" y="18" width="160" height="294" rx="18" fill="#22222a"/><rect x="152" y="34" width="136" height="262" fill="#e8d8c8"/>${head(220,140,42,'#a86b8a')}<circle cx="272" cy="58" r="13" fill="#fff"/><rect x="186" y="196" width="68" height="44" rx="8" fill="#333"/>`,'#4a3a4a');
+ case"chalk":return S(`<rect x="26" y="26" width="388" height="278" fill="#2e4038" stroke="#8a6d3b" stroke-width="10"/><circle cx="190" cy="140" r="52" fill="none" stroke="#f4f1e4" stroke-width="3"/><path d="M150 110 q40-56 80 0M168 150 q22 18 44 0" stroke="#ffd94d" fill="none" stroke-width="3"/><path d="M286 84 l70 30M286 130 h84M286 176 l58 44" stroke="#f4c8d8" stroke-width="3"/>`,'#1d170e');
+ case"iso":return S(`<path d="M220 60 L380 150 L220 240 L60 150z" fill="#d8b98a"/><path d="M60 150 L220 60 V20 L60 110z" fill="#b8c8d8"/><path d="M220 60 L380 150 V110 L220 20z" fill="#9ab0c4"/><rect x="176" y="128" width="88" height="14" fill="#7a5230"/><rect x="196" y="84" width="48" height="36" fill="#2a3a4a"/><circle cx="320" cy="150" r="18" fill="#5a8a4a"/>`,'#f0e6d2');
+ case"sankey":return S(`<path d="M40 60 C180 60 260 90 400 84 L400 128 C260 134 180 104 40 104z" fill="#5a9a6b" opacity=".85"/><path d="M40 130 C180 130 260 200 400 196 L400 232 C260 236 180 174 40 174z" fill="#c48a3a" opacity=".85"/><path d="M40 200 C180 200 260 262 400 260 L400 288 C260 288 180 244 40 244z" fill="#7a6ab8" opacity=".85"/><text x="40" y="44" font-size="17" fill="#241d0e">Pendapatan</text><text x="330" y="72" font-size="15" fill="#241d0e">Laba</text>`,'#fffdf4');
+ case"store":return S(`<rect x="110" y="110" width="220" height="170" fill="#f2c8d8"/><path d="M96 110 L220 46 L344 110z" fill="#c44b6b"/><rect x="150" y="180" width="60" height="100" fill="#8a5a3b"/><rect x="236" y="168" width="66" height="58" fill="#bfe3f2" stroke="#fff" stroke-width="5"/><rect x="168" y="84" width="104" height="30" rx="8" fill="#fff"/><text x="186" y="106" font-size="19" fill="#c44b6b">TOKO</text>`,'#fdeef4');
+ case"remove":return S(`<rect width="440" height="330" fill="#bcd4e4"/><rect y="238" width="440" height="92" fill="#8aa87a"/>${head(220,150,44,'#3a5a7a')}${[70,360].map(x=>`<g opacity=".28">${head(x,168,30,'#666')}<path d="M${x-34} 132 l68 84M${x+34} 132 l-68 84" stroke="#c44b3a" stroke-width="5"/></g>`).join('')}`,'#bcd4e4');
+ case"blind":return S(`<rect x="262" y="70" width="118" height="210" fill="#ffd94d"/><text x="292" y="180" font-size="54" fill="#241d0e">?</text><ellipse cx="150" cy="292" rx="76" ry="16" fill="#c8b083"/><circle cx="150" cy="150" r="62" fill="#f2c8a8"/><circle cx="128" cy="142" r="9" fill="#241d0e"/><circle cx="172" cy="142" r="9" fill="#241d0e"/><path d="M132 176 q18 14 36 0" stroke="#b85a6b" fill="none" stroke-width="4"/><path d="M104 262 q46-56 92 0z" fill="#7a6ab8"/>`,'#f4ecfa');
+ }}
+let cat="Semua",idx=0;
+const chips=document.getElementById('chips');
+CATS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.setAttribute('aria-pressed',c===cat);
+ b.onclick=()=>{cat=c;idx=0;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.textContent===c));render()};chips.appendChild(b)});
+const list=()=>E.filter(e=>cat==="Semua"||e.cat===cat);
+function render(){
+ const L=list(),e=L[idx];
+ document.getElementById('pair').innerHTML=
+ `<div class="side"><div class="k">Prompt · entri ${e.n} · ${e.cat}</div><h2>${e.t}</h2><p class="sub">${e.sub}</p><code>${e.p}</code><p class="src">Sumber asli: ${e.src}.<br>Prompt penuh ada di README sumber — ringkasan di sini kata kami.</p></div>
+  <div class="side"><div class="k">Hasil — pratinjau prosedural kami</div><h2 style="font-size:20px">Bukan gambar dari repo</h2>${art(e.kind)}<p class="note">Di repo aslinya posisi ini diisi gambar hasil generate (hosting GitHub user-attachments). Kami menggambar padanan prosedural agar tidak menyalin aset penulis X/WeChat.</p></div>`;
+ document.getElementById('prev').disabled=idx===0;document.getElementById('next').disabled=idx===L.length-1;
+ document.getElementById('dots').innerHTML=L.map((x,i)=>`<button class="dot${i===idx?' on':''}" aria-label="Entri ${x.n} ${x.t}"></button>`).join('');
+ document.querySelectorAll('.dot').forEach((d,i)=>d.onclick=()=>{idx=i;render()})}
+document.getElementById('prev').onclick=()=>{if(idx>0){idx--;render()}};
+document.getElementById('next').onclick=()=>{if(idx<list().length-1){idx++;render()}};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click()});
+render();
+</script></body></html>

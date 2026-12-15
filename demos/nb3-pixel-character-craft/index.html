@@ -1,0 +1,208 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NB3 Pixel Character Craft — sprite 8 arah + walk cycle (rekreasi)</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#171310;--panel:#221c16;--paper:#f3ead9;--mut:#b8a88f;--gold:#e8b33d;--mint:#7fd8b2;--mag:#ff00ff;--line:#ffffff26}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.top .badge{background:var(--gold);color:#241a05;border-radius:99px;padding:6px 13px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.02;margin:18px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--gold);font-style:normal}
+.lede{max-width:52em;line-height:1.55;color:#e6dac4;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);margin-bottom:18px}
+.stat{flex:1 1 15%;min-width:120px;padding:11px 14px;border-right:1px dashed var(--line)}
+.stat:last-child{border-right:0}.stat b{display:block;font-size:21px;color:var(--gold)}
+.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.9fr);gap:16px}
+@media(max-width:820px){.stage{grid-template-columns:1fr}}
+.view{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#0f0d0b}
+.view canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:18px}.panel p{margin:0;font-size:14px;line-height:1.55;color:#ddd0b8}
+.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.compass{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:210px}
+button{font:700 13px Inter,system-ui,sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;background:#2e261d;color:var(--paper);cursor:pointer}
+button:hover{border-color:var(--gold)}button.on{background:var(--gold);color:#241a05;border-color:var(--gold)}
+button.mirror.on{background:var(--mint);border-color:var(--mint)}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+label{font-size:13px;color:#ddd0b8;display:flex;align-items:center;gap:7px}
+input[type=range]{accent-color:var(--gold);flex:1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.strip{margin-top:18px}.strip h2,.cols h2{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.frames{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.frames figure{margin:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#241e17;text-align:center}
+.frames canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+.frames figcaption{font:700 10px ui-monospace,monospace;padding:5px;color:var(--mut)}
+.frames figure.on{border-color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.card p,.card li{font-size:14px;line-height:1.55;color:#ddd0b8}.card ul{margin:6px 0;padding-left:18px}
+code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--mint)}
+.note{font-size:13px;color:var(--mut);line-height:1.55;margin-top:18px}
+</style></head><body><div class="wrap">
+<div class="top"><span>Motion &amp; 3D · Agent Skill · Nano Banana 3</span><span class="badge">Rekreasi prosedural</span></div>
+<h1>Starter → restyle → manekin IK → <em>sprite 8 arah</em></h1>
+<p class="lede">Alur <b>nb3-pixel-character-craft V2</b> oleh cayden970207: pilih 1 dari 12 Style Starter, restyle jadi karaktermu di Nano Banana 3, tempel ke manekin 2-bone IK CC0, lalu ekstrak native-pitch dan rakit sheet siap Godot 4 / Unity / Phaser 3 / RPG Maker. Di bawah ini manekinnya digambar ulang prosedural di canvas — ganti arah, arketipe, dan palet; grid pixelnya tetap jujur terlihat.</p>
+<div class="stats">
+<div class="stat"><b>12</b><span>Style Starter 4×3</span></div>
+<div class="stat"><b>1.184</b><span>frame manekin CC0</span></div>
+<div class="stat"><b>5 + 3</b><span>arah kanonik + cermin</span></div>
+<div class="stat"><b>8 frame</b><span>walk / run / idle</span></div>
+<div class="stat"><b>180 ms</b><span>per frame side2</span></div>
+<div class="stat"><b>CC0 + MIT</b><span>aset + kode</span></div>
+</div>
+<div class="stage">
+<div class="view"><canvas id="main" width="640" height="480" aria-label="Karakter pixel berjalan 8 arah"></canvas></div>
+<aside class="panel">
+<div><div class="zone">Kompas iso8</div><h2 id="dirTitle">Arah S — kanonik (gold)</h2>
+<p id="dirNote">Hanya 5 arah gold yang perlu digenerate NB3. Tiga arah mint dibuat otomatis oleh <code>assemble_sheet.py</code> dengan cermin — hemat 37,5% panggilan (klaim penulis).</p></div>
+<div class="compass" id="compass" role="group" aria-label="Pilih arah"></div>
+<div><div class="zone">Arketipe badan</div><div class="row" id="archs" style="margin-top:7px"></div>
+<p id="archNote" style="margin-top:7px"></p></div>
+<div><div class="zone">Palet restyle</div><div class="row" id="palettes" style="margin-top:7px"></div></div>
+<label>Kecepatan <input type="range" id="speed" min="60" max="320" step="10" value="150"><span id="speedVal">150 ms/f</span></label>
+<div class="row">
+<button id="playBtn" class="on">Jeda jalan</button>
+<button id="gridBtn" class="on">Grid pixel</button>
+<button id="magBtn">Kartu #FF00FF</button>
+</div>
+<p>Mode lain di repo: <code>topdown4</code> (S/E/N digenerate, W cermin, 3 panggilan) dan <code>side2</code> chibi side-scroller (1 panggilan 1×4, L cermin dari R, bounce simetris 1px).</p>
+</aside></div>
+<section class="strip"><h2>Strip 8 frame — Contact · Down · Passing · Up (kurva gait Richard Williams)</h2>
+<div class="frames" id="frames"></div></section>
+<div class="cols">
+<div class="card"><h2>Alur 3 langkah</h2><ul>
+<li><b>Pilih starter</b> — 4 arketipe × 3 gaya (jp_urban, xianxia, western fantasy), kartu 512×512 latar <code>#FF00FF</code>.</li>
+<li><b>Restyle di NB3</b> — satu prompt mengganti rambut/baju/palet, kualitas pixel starter dipertahankan.</li>
+<li><b>Stamp + ekstrak + rakit</b> — kartu 4:3 <code>2×4</code> sekali tembak, extractor <code>--auto-pitch</code>, assembler auto-mirror + QC gait.</li></ul></div>
+<div class="card"><h2>Anggaran panggilan (klaim penulis)</h2><ul>
+<li>Pilot 1 arah: <b>2 panggilan</b></li><li>topdown4 lengkap: <b>3 panggilan</b></li>
+<li>iso8 lengkap: <b>5 panggilan</b></li><li>side2 lengkap: <b>1 panggilan</b> (+1 ref)</li>
+<li>Mode A API agen, Mode B relay web zero-API (Gemini/Flow/AI Studio).</li></ul></div>
+<div class="card"><h2>Jebakan</h2><ul>
+<li>Upscale satu kerangka untuk semua ukuran — tiap arketipe proporsinya sendiri.</li>
+<li>Leak magenta dan head-boil: cek QC, pakai <code>--lock-head</code> bila perlu.</li>
+<li>Pivot <code>foot_y</code> per engine beda; ikuti cheat sheet impor repo.</li>
+<li>Angka leak 0,00% / boil &lt;1% adalah pengukuran penulis, belum diaudit independen.</li></ul></div>
+</div>
+<p class="note">Sumber: <a href="https://github.com/cayden970207/nb3-pixel-character-craft" style="color:var(--mint)">github.com/cayden970207/nb3-pixel-character-craft</a> (V2 v2.0.0). Demo ini menggambar karakter prosedural sendiri, bukan aset starter/manikin repo; parameter arah, arketipe, dan anggaran mengikuti README repo. Dossier: research/nb3-pixel-character-craft.md.</p>
+</div>
+<script>
+const DIRS=[["NW",-1,-1,1],["N",0,-1,0],["NE",1,-1,1],["W",-1,0,1],["S",0,1,0],["E",1,0,0],["SW",-1,1,1],["SE",1,1,0]];
+// urutan kompas visual 3x3: NW N NE / W · E / SW S SE
+const ORDER=["NW","N","NE","W",null,"E","SW","S","SE"];
+const ARCH={chibi_32:{cell:32,h:"22–28px",heads:"~1,8 kepala",ref:"Pokémon GBA/DS, Zelda Minish Cap"},
+cozy_48:{cell:48,h:"33–39px",heads:"~2,2 kepala",ref:"Stardew Valley, Eastward"},
+studio_64:{cell:64,h:"54–59px",heads:"~2,7 kepala",ref:"Witchbrook, Sea of Stars, Chrono Trigger"},
+heroic_128:{cell:128,h:"85–91px",heads:"~3,7 kepala",ref:"Fire Emblem, Octopath HD"}};
+const PALETTES={
+"Urban Tokyo":{hair:"#3a2a4a",hair2:"#5a4470",skin:"#f6cfae",top:"#e8e4da",accent:"#d6455a",bottom:"#33415e",shoe:"#22222a"},
+"Xianxia Putih-Merah":{hair:"#e8e6df",hair2:"#c9c4b8",skin:"#f8dcc0",top:"#f2ede2",accent:"#b3232a",bottom:"#8c1d24",shoe:"#3a2a22"},
+"Cyber Neon":{hair:"#19d3da",hair2:"#0e7c86",skin:"#eec39f",top:"#1c1c28",accent:"#ff2e88",bottom:"#23233a",shoe:"#0d0d14"},
+"Fantasi Barat":{hair:"#7a4a21",hair2:"#9a6530",skin:"#f0c8a0",top:"#5d7a3a",accent:"#c9962e",bottom:"#5a4030",shoe:"#33241a"}};
+let dir="S",arch="studio_64",pal="Urban Tokyo",frame=0,playing=true,grid=true,magenta=false,speed=150,last=0;
+const main=document.getElementById('main'),ctx=main.getContext('2d');
+function dirVec(d){const f=DIRS.find(x=>x[0]===d);return{x:f[1],y:f[2],mirror:f[3]}}
+// gambar karakter di ruang sel 64, origin tengah-bawah; f=frame 0..7
+function drawChar(c,cx,baseY,scale,p,d,f){
+ const v=dirVec(d),P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(cx+x*scale),Math.round(baseY+y*scale),Math.ceil(w*scale),Math.ceil(h*scale))};
+ const bob=[0,1,0,-1,0,1,0,-1][f]; // bob 2px gait
+ const swing=[3,2,0,-2,-3,-2,0,2][f]; // ayunan kaki
+ const side=Math.abs(v.x)===1&&v.y===0, back=v.y===-1, diag=v.x!==0&&v.y!==0;
+ const flip=v.x<0?-1:1, u=scale;
+ // bayangan
+ c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(cx,baseY+2*u,13*u,3.4*u,0,0,7);c.fill();
+ const legY=-16+bob, hipY=-24+bob;
+ // kaki: dua tungkai scissor searah hadap
+ const lx=side?swing*flip:swing*.55, rx=side?-swing*flip:-swing*.55;
+ P(lx-3,legY,5,Math.abs(legY)+0,p.bottom);P(rx-2,legY,5,Math.abs(legY),p.bottom);
+ P(lx-3.6,-3.4,6.4,3.4,p.shoe);P(rx-2.6,-3.4,6.4,3.4,p.shoe);
+ // lengan ayun berlawanan kaki (pendulum santai, siku menekuk)
+ const armSwing=side?-swing*flip:-swing*.4;
+ P(-11+armSwing*.5,hipY-12,4.4,13,p.top);P(6.6-armSwing*.5,hipY-12,4.4,13,p.top);
+ P(-11+armSwing*.5,hipY+1,4.4,4,p.skin);P(6.6-armSwing*.5,hipY+1,4.4,4,p.skin);
+ // badan + aksen
+ P(-8,hipY-14,16,15,p.top);P(-8,hipY-4,16,3,p.accent);
+ if(!back)P(-1.6,hipY-14,3.2,10,p.accent);
+ // kepala
+ const hy=hipY-14-17;
+ P(-8.5,hy,17,17,p.skin);
+ // rambut: belakang menutup penuh, depan poni, samping profil
+ if(back){P(-9.5,hy-1.5,19,21,p.hair);P(-9.5,hy+14,19,3,p.hair2)}
+ else{
+   P(-9.5,hy-2,19,7,p.hair); // poni atas
+   P(-9.5,hy+3,3.4,13,p.hair);P(6.1,hy+3,3.4,13,p.hair); // kunci samping
+   P(-9.5,hy+14,3.4,2.4,p.hair2);P(6.1,hy+14,3.4,2.4,p.hair2);
+   const eyeY=hy+9.5, ex=diag?2.2*flip:0;
+   if(side){P(flip>0?3.4:-6.2,eyeY,2.8,4.4,"#241a20");P(flip>0?4.4:-5.2,eyeY+.6,1.2,1.6,"#fff")}
+   else{P(-5.4+ex,eyeY,2.8,4.4,"#241a20");P(2.6+ex,eyeY,2.8,4.4,"#241a20");
+        P(-4.4+ex,eyeY+.6,1.2,1.6,"#fff");P(3.6+ex,eyeY+.6,1.2,1.6,"#fff");
+        P(-6.6+ex,eyeY+5.4,3,1.8,"#f2a0a0");P(3.6+ex,eyeY+5.4,3,1.8,"#f2a0a0");
+        P(-1.3+ex,eyeY+5.6,2.6,1.4,"#a34a52")}
+ }
+ P(-2,hy-4.4,4,2.6,p.accent); // pita/aksesori atas
+}
+function render(){
+ const W=main.width,H=main.height,p=PALETTES[pal];
+ ctx.fillStyle=magenta?"#ff00ff":"#241e17";ctx.fillRect(0,0,W,H);
+ if(!magenta){ // lantai iso sederhana: ubin belah ketupat
+   for(let r=0;r<6;r++)for(let q=0;q<10;q++){ctx.fillStyle=(r+q)%2?"#2e5d43":"#356b4d";
+     const x=q*72+(r%2)*36-20,y=300+r*32;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+36,y+16);ctx.lineTo(x,y+32);ctx.lineTo(x-36,y+16);ctx.fill()}
+   ctx.fillStyle="#171310";ctx.fillRect(0,0,W,296);
+   ctx.fillStyle="#f3ead9";ctx.font="700 15px ui-monospace,monospace";
+   ctx.fillText(arch+" · sel "+ARCH[arch].cell+"×"+ARCH[arch].cell+" · arah "+dir+" · frame "+(frame+1)+"/8",22,38);
+   ctx.fillStyle="#b8a88f";ctx.font="13px ui-monospace,monospace";
+   ctx.fillText("tinggi "+ARCH[arch].h+" · "+ARCH[arch].heads,22,62);
+ }
+ const cell=ARCH[arch].cell, scale=(magenta?4.9:4.7)*(64/cell)* (cell===128?1.35:cell===32?.78:1);
+ drawChar(ctx,W/2,392,Math.min(scale,5.6),p,dir,frame);
+ if(grid&&!magenta){ctx.strokeStyle="rgba(243,234,217,.13)";ctx.lineWidth=1;
+   const s=Math.min(scale,5.6)*2;for(let x=W/2% s;x<W;x+=s){ctx.beginPath();ctx.moveTo(x,76);ctx.lineTo(x,H);ctx.stroke()}
+   for(let y=76;y<H;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
+ // strip frame
+ document.querySelectorAll('#frames figure').forEach((fig,i)=>{
+   fig.classList.toggle('on',i===frame);
+   const c=fig.querySelector('canvas'),g=c.getContext('2d');
+   g.fillStyle=magenta?"#ff00ff":"#241e17";g.fillRect(0,0,c.width,c.height);
+   drawChar(g,c.width/2,c.height-8,1.55,p,dir,i);});
+}
+const compass=document.getElementById('compass');
+ORDER.forEach(d=>{if(!d){const s=document.createElement('span');s.textContent="·";s.style.cssText="text-align:center;color:#b8a88f;padding:9px";compass.append(s);return}
+ const b=document.createElement('button');b.textContent=d;b.dataset.dir=d;
+ if(dirVec(d).mirror)b.classList.add('mirror');
+ b.title=dirVec(d).mirror?"Cermin otomatis (mint)":"Kanonik digenerate (gold)";
+ b.onclick=()=>{dir=d;sync();render()};compass.append(b)});
+const archs=document.getElementById('archs');
+Object.keys(ARCH).forEach(a=>{const b=document.createElement('button');b.textContent=a;b.dataset.arch=a;
+ b.onclick=()=>{arch=a;sync();render()};archs.append(b)});
+const pals=document.getElementById('palettes');
+Object.keys(PALETTES).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.dataset.pal=n;
+ b.onclick=()=>{pal=n;sync();render()};pals.append(b)});
+const framesEl=document.getElementById('frames');
+["Contact","Down","Passing","Up","Contact","Down","Passing","Up"].forEach((n,i)=>{
+ const fig=document.createElement('figure');fig.innerHTML=`<canvas width="96" height="112"></canvas><figcaption>f${i} ${n}</figcaption>`;
+ fig.onclick=()=>{frame=i;playing=false;sync();render()};framesEl.append(fig)});
+function sync(){
+ document.querySelectorAll('#compass button').forEach(b=>b.classList.toggle('on',b.dataset.dir===dir));
+ document.querySelectorAll('#archs button').forEach(b=>b.classList.toggle('on',b.dataset.arch===arch));
+ document.querySelectorAll('#palettes button').forEach(b=>b.classList.toggle('on',b.dataset.pal===pal));
+ const m=dirVec(dir).mirror;
+ document.getElementById('dirTitle').textContent="Arah "+dir+(m?" — cermin otomatis (mint)":" — kanonik (gold)");
+ document.getElementById('archNote').textContent=arch+": sel "+ARCH[arch].cell+"px, tinggi "+ARCH[arch].h+", "+ARCH[arch].heads+".";
+ document.getElementById('playBtn').textContent=playing?"Jeda jalan":"Jalan lagi";
+ document.getElementById('playBtn').classList.toggle('on',playing);
+ document.getElementById('gridBtn').classList.toggle('on',grid);
+ document.getElementById('magBtn').classList.toggle('on',magenta);
+}
+document.getElementById('playBtn').onclick=e=>{playing=!playing;sync()};
+document.getElementById('gridBtn').onclick=()=>{grid=!grid;sync();render()};
+document.getElementById('magBtn').onclick=()=>{magenta=!magenta;sync();render()};
+document.getElementById('speed').oninput=e=>{speed=+e.target.value;document.getElementById('speedVal').textContent=speed+" ms/f"};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+ const map={w:"N",s:"S",a:"W",d:"E",q:"NW",e:"NE",z:"SW",c:"SE"};
+ if(map[k]){dir=map[k];sync();render()}});
+function loop(t){if(playing&&t-last>speed){frame=(frame+1)%8;last=t;render()}requestAnimationFrame(loop)}
+sync();render();requestAnimationFrame(loop);
+</script></body></html>

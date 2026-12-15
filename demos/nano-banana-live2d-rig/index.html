@@ -1,0 +1,223 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3 Live2D Rig — 25 bagian RGBA beranimasi (rekreasi)</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0d1620;--panel:#16222e;--paper:#eaf2f8;--mut:#9db4c6;--acc:#57b6d9;--pink:#f2a0b5;--line:#ffffff26}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.top .badge{background:var(--acc);color:#07202e;border-radius:99px;padding:6px 13px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:18px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--acc);font-style:normal}
+.lede{max-width:54em;line-height:1.55;color:#d7e5ef;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);margin-bottom:18px}
+.stat{flex:1 1 15%;min-width:120px;padding:11px 14px;border-right:1px dashed var(--line)}
+.stat:last-child{border-right:0}.stat b{display:block;font-size:21px;color:var(--acc)}
+.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:16px}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+.view{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(600px 420px at 50% 30%,#1d3a4d,#0d1620)}
+.view svg{display:block;width:100%;height:auto;cursor:grab}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:18px}.panel p{margin:0;font-size:14px;line-height:1.55;color:#cfdfeb}
+.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+button{font:700 13px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:#1e2f3f;color:var(--paper);cursor:pointer}
+button:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#07202e;border-color:var(--acc)}
+label{font-size:13px;color:#cfdfeb;display:flex;align-items:center;gap:8px}
+label span{min-width:128px}input[type=range]{accent-color:var(--acc);flex:1}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:7px;margin-top:10px}
+.parts button{text-align:left;font-weight:600;font-size:12.5px;padding:8px 10px}
+.parts button.off{opacity:.38;text-decoration:line-through}
+.parts b{color:var(--acc);font-family:ui-monospace,monospace}
+h2.sec{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.card h2{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.card p,.card li{font-size:14px;line-height:1.55;color:#cfdfeb}.card ul{margin:6px 0;padding-left:18px}
+code{font-family:ui-monospace,monospace;font-size:12.5px;color:#9fd8e8}
+.note{font-size:13px;color:var(--mut);line-height:1.55;margin-top:18px}
+</style></head><body><div class="wrap">
+<div class="top"><span>Motion &amp; 3D · WebGL2 di aslinya · MIT</span><span class="badge">Rekreasi prosedural</span></div>
+<h1>Satu potret → <em>25 bagian RGBA</em> → rig hidup</h1>
+<p class="lede"><b>nano-banana-3-live2d-rig</b> oleh fanhhh1103: potret master 2K di Google Flow dibelah in-place oleh Nano Banana 3, diekstrak jadi 25 bagian transparan pixel-locked, lalu dianimasikan viewer WebGL2 zero-dependency (mesh deformable, stencil sklera, fisika spring orde-2). Karakter di bawah digambar prosedural sendiri sebagai 25 lapis SVG — <b>gerakkan kursor di atasnya</b>: kepala menoleh, mata mengikuti, rambut berayun spring, mata berkedip.</p>
+<div class="stats">
+<div class="stat"><b>25</b><span>bagian RGBA pixel-locked</span></div>
+<div class="stat"><b>7</b><span>ekspresi</span></div>
+<div class="stat"><b>6</b><span>motion</span></div>
+<div class="stat"><b>~500</b><span>baris engine WebGL2</span></div>
+<div class="stat"><b>2K</b><span>master Flow, 0 kredit*</span></div>
+<div class="stat"><b>MIT</b><span>lisensi repo</span></div>
+</div>
+<div class="stage">
+<div class="view"><svg id="rig" viewBox="0 0 640 560" role="img" aria-label="Karakter berlapis 25 bagian mengikuti kursor">
+<defs><radialGradient id="halo" cx="50%" cy="38%"><stop offset="0%" stop-color="#2a5a78"/><stop offset="100%" stop-color="#0d1620" stop-opacity="0"/></radialGradient></defs>
+<circle cx="320" cy="270" r="255" fill="url(#halo)"/>
+<g id="root"></g>
+<text x="24" y="532" fill="#9db4c6" font-family="ui-monospace,monospace" font-size="13" id="hud">seret: tatapan + putar kepala 2.5D · klik: lompat · E: layer split · M: mesh</text>
+</svg></div>
+<aside class="panel">
+<div><div class="zone">Ekspresi (7)</div><div class="row" id="exprs" style="margin-top:7px"></div></div>
+<div><div class="zone">Motion (6)</div><div class="row" id="motions" style="margin-top:7px"></div></div>
+<label><span>Layer Split (E)</span><input type="range" id="split" min="0" max="100" value="0"><b id="splitVal">0%</b></label>
+<label><span>Spring rambut</span><input type="range" id="spring" min="20" max="200" value="100"><b id="springVal">1,0×</b></label>
+<div class="row"><button id="meshBtn">Show Mesh (M)</button><button id="resetBtn">Reset View (R)</button><button id="allBtn">Tampilkan semua bagian</button></div>
+<p id="status">Ekspresi Normal. Di aslinya drag kiri = gaze + rotasi kepala, klik = hop, drag kanan/scroll = pan &amp; zoom kamera.</p>
+<p>*Klaim penulis: master dibuat di Google Flow 2K “0 credits”. Kuota Flow berubah; cek akunmu sendiri.</p>
+</aside></div>
+<h2 class="sec">Daftar 25 bagian — klik untuk sembunyi/tampil (urutan kedalaman belakang → depan)</h2>
+<div class="parts" id="parts"></div>
+<div class="cols">
+<div class="card"><h2>Alur 3 langkah</h2><ul>
+<li><b>Master 2K</b> — karakter hadap depan di latar green-screen <code>#00FF00</code>.</li>
+<li><b>Belah in-place</b> — di editor Flow pada gambar yang sama: body, back_hair, whale_tail, front_hair, headdress_ears, head_clean; turunan closed_eyes, open_mouth, blank_skin. Daerah tersembunyi di-inpaint pixel-locked.</li>
+<li><b>Ekstrak + rig</b> — <code>scripts/build_rig_assets.py</code> (PIL+NumPy) → 25 PNG tight-crop despilled + <code>rig_manifest.json</code>; <code>viewer/engine.js</code> + <code>rig.js</code> menggerakkannya.</li></ul></div>
+<div class="card"><h2>Mesin viewer asli</h2><ul>
+<li>Mesh segitiga deformable WebGL2 murni, nol library.</li>
+<li>Stencil buffer untuk clip pupil di sklera.</li>
+<li>Putar wajah silinder 2.5D, paralaks mata/alis/mulut terkunci tengkorak.</li>
+<li>Alis 3 parameter: tinggi, tilt, lengkung kuadratik + kopling kedip.</li>
+<li>Spring-damper orde-2: poni, side lock, rambut belakang, ahoge, telinga sirip, ekor dua sirip, bounce dada/lompat.</li>
+<li>Wireframe mengikuti siluet alpha; exploded view Layer Split.</li></ul></div>
+<div class="card"><h2>Jebakan</h2><ul>
+<li>Karakter contoh repo adalah maskot paus DeepSeek — hak karakternya bukan MIT repo; buat karaktermu sendiri.</li>
+<li>Format rig kustom, bukan <code>.moc3</code> Live2D resmi; jangan janji kompatibel VTube Studio.</li>
+<li>Green-screen bocor ke tepi rambut terang: despill + edge-bleed wajib dicek.</li>
+<li>Jalankan lewat server statis (<code>python3 -m http.server 8000</code>), bukan file://, agar aset termuat.</li></ul></div>
+</div>
+<p class="note">Sumber: <a href="https://github.com/fanhhh1103/nano-banana-3-live2d-rig" style="color:#9fd8e8">github.com/fanhhh1103/nano-banana-3-live2d-rig</a> (MIT). Demo: 25 lapis SVG prosedural + spring sederhana, bukan WebGL2 dan bukan aset karakter repo. Dossier: research/nano-banana-live2d-rig.md.</p>
+</div>
+<script>
+// 25 bagian sesuai rincian README (belakang -> depan), gambar prosedural sendiri
+const PARTS=[
+["whale_tail","Ekor paus dua sirip",`<path d="M320 470 q-120 30 -168 -38 q62 6 84 -34 q10 44 84 52 q74 -8 84 -52 q22 40 84 34 q-48 68 -168 38z" fill="#3d7ea6"/><path d="M320 470 q-60 14 -96 -16 M320 470 q60 14 96 -16" stroke="#2c5f7e" stroke-width="5" fill="none"/>`],
+["back_hair","Rambut belakang bergelombang",`<path d="M212 190 q-34 150 6 268 q26 -34 44 -8 q-8 -120 2 -210zM428 190 q34 150 -6 268 q-26 -34 -44 -8 q8 -120 -2 -210z" fill="#274b63"/>`],
+["body","Gaun maid + badan",`<path d="M258 330 q62 -26 124 0 l34 150 q-96 30 -192 0z" fill="#22303e"/><path d="M282 336 q38 -14 76 0 l14 96 q-52 18 -104 0z" fill="#eef2f4"/><path d="M258 330 q62 -26 124 0 l6 26 q-68 -24 -136 0z" fill="#57b6d9"/><circle cx="320" cy="352" r="10" fill="#f2a0b5"/>`],
+["fin_ear_l","Telinga sirip paus kiri",`<path d="M232 168 q-64 -34 -92 6 q44 26 88 22z" fill="#57b6d9"/><path d="M224 176 q-40 -16 -66 0" stroke="#2c5f7e" stroke-width="4" fill="none"/>`],
+["fin_ear_r","Telinga sirip paus kanan",`<path d="M408 168 q64 -34 92 6 q-44 26 -88 22z" fill="#57b6d9"/><path d="M416 176 q40 -16 66 0" stroke="#2c5f7e" stroke-width="4" fill="none"/>`],
+["headdress","Hiasan kepala maid",`<path d="M252 118 q68 -44 136 0 l-8 30 q-60 -34 -120 0z" fill="#eef2f4"/><circle cx="272" cy="112" r="13" fill="#fff"/><circle cx="320" cy="98" r="15" fill="#fff"/><circle cx="368" cy="112" r="13" fill="#fff"/>`],
+["bow","Pita hiasan",`<path d="M320 128 l-34 -18 q-6 26 8 36zM320 128 l34 -18 q6 26 -8 36z" fill="#f2a0b5"/><circle cx="320" cy="130" r="9" fill="#e57f9c"/>`],
+["face_base","Wajah dasar kulit bersih",`<ellipse cx="320" cy="216" rx="86" ry="96" fill="#f8dcc4"/><ellipse cx="262" cy="262" rx="17" ry="10" fill="#f6b8b0" opacity=".65"/><ellipse cx="378" cy="262" rx="17" ry="10" fill="#f6b8b0" opacity=".65"/>`],
+["sclera_l","Sklera mata kiri",`<ellipse cx="284" cy="228" rx="19" ry="23" fill="#fff"/>`],
+["iris_l","Iris + pupil kiri",`<circle cx="284" cy="230" r="12.5" fill="#2e7fb8"/><circle cx="284" cy="231" r="6" fill="#12242e"/><circle cx="288" cy="224" r="3.6" fill="#fff"/>`],
+["eyelid_l","Kulit kelopak kiri (kedip)",`<path d="M263 228 q21 -26 42 0 q-21 10 -42 0z" fill="#f8dcc4"/>`],
+["lash_l","Bulu mata atas kiri",`<path d="M263 224 q21 -25 42 -2" stroke="#22303e" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+["sclera_r","Sklera mata kanan",`<ellipse cx="356" cy="228" rx="19" ry="23" fill="#fff"/>`],
+["iris_r","Iris + pupil kanan",`<circle cx="356" cy="230" r="12.5" fill="#2e7fb8"/><circle cx="356" cy="231" r="6" fill="#12242e"/><circle cx="360" cy="224" r="3.6" fill="#fff"/>`],
+["eyelid_r","Kulit kelopak kanan (kedip)",`<path d="M335 228 q21 -26 42 0 q-21 10 -42 0z" fill="#f8dcc4"/>`],
+["lash_r","Bulu mata atas kanan",`<path d="M335 224 q21 -25 42 -2" stroke="#22303e" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+["brow_l","Alis kiri melengkung",`<path d="M264 196 q20 -12 40 -3" stroke="#4a3a30" stroke-width="5.5" fill="none" stroke-linecap="round"/>`],
+["brow_r","Alis kanan melengkung",`<path d="M336 193 q20 -9 40 3" stroke="#4a3a30" stroke-width="5.5" fill="none" stroke-linecap="round"/>`],
+["mouth_closed","Mulut tertutup",`<path d="M306 282 q14 10 28 0" stroke="#a34a52" stroke-width="5" fill="none" stroke-linecap="round"/>`],
+["mouth_open","Mulut terbuka",`<ellipse cx="320" cy="288" rx="14" ry="17" fill="#8c3a44"/><ellipse cx="320" cy="297" rx="9" ry="7" fill="#e57f9c"/>`],
+["mouth_pout","Mulut cemberut",`<circle cx="320" cy="288" r="8" fill="none" stroke="#a34a52" stroke-width="5"/>`],
+["mouth_surprised","Mulut terkejut",`<ellipse cx="320" cy="290" rx="10" ry="14" fill="#8c3a44"/>`],
+["front_bangs","Poni depan",`<path d="M232 206 q-6 -92 88 -96 q94 4 88 96 q-22 -44 -44 -18 q-8 -34 -44 -36 q-36 2 -44 36 q-22 -26 -44 18z" fill="#31597a"/>`],
+["side_locks","Kunci rambut samping",`<path d="M236 196 q-16 96 8 168 q20 -70 10 -150zM404 196 q16 96 -8 168 q-20 -70 -10 -150z" fill="#31597a"/>`],
+["ahoge","Ahoge memantul",`<path d="M320 112 q4 -44 44 -52 q-30 16 -30 44" stroke="#31597a" stroke-width="9" fill="none" stroke-linecap="round"/>`]];
+const root=document.getElementById('root'),NS="http://www.w3.org/2000/svg";
+const els={};
+PARTS.forEach(([id,name,svg],i)=>{const g=document.createElementNS(NS,'g');
+ g.dataset.id=id;g.dataset.depth=i;g.innerHTML=svg;root.append(g);els[id]=g});
+const mouths=["mouth_closed","mouth_open","mouth_pout","mouth_surprised"];
+let expr="Normal",motion=null,motionT=0,split=0,mesh=false,springK=1;
+let tx=0,ty=0,hx=0,hy=0,vx=0,vy=0,hop=0,hopV=0,blink=0,nextBlink=1800,talk=0;
+const EXPRS={Normal:{mouth:"mouth_closed",brow:0,blush:.65,eye:1},
+Pout:{mouth:"mouth_pout",brow:5,blush:.8,eye:.85},
+Blush:{mouth:"mouth_closed",brow:-3,blush:1,eye:.7},
+Wink:{mouth:"mouth_open",brow:-4,blush:.9,eye:1,wink:true},
+Surprised:{mouth:"mouth_surprised",brow:-11,blush:.5,eye:1.18},
+Sleepy:{mouth:"mouth_pout",brow:3,blush:.55,eye:.28},
+"Thinking (487s)":{mouth:"mouth_closed",brow:7,blush:.4,eye:.55,think:true}};
+const exprsEl=document.getElementById('exprs');
+Object.keys(EXPRS).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.dataset.n=n;
+ b.onclick=()=>{expr=n;sync();setStatus("Ekspresi "+n+(n.startsWith("Thinking")?" — easter egg DeepSeek di repo asli.":"."))};exprsEl.append(b)});
+const MOTIONS=["Nod","Head Tilt","Talk","Ocean Breeze","Bounce","Tail Wag"];
+const motionsEl=document.getElementById('motions');
+MOTIONS.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.dataset.n=n;
+ b.onclick=()=>{motion=n;motionT=performance.now();sync();setStatus("Motion "+n+" dimainkan.")};motionsEl.append(b)});
+const partsEl=document.getElementById('parts');
+PARTS.forEach(([id,name],i)=>{const b=document.createElement('button');b.dataset.id=id;
+ b.innerHTML=`<b>${String(i+1).padStart(2,"0")}</b> ${name} <span style="color:#9db4c6">${id}</span>`;
+ b.onclick=()=>{els[id].style.display=els[id].style.display==="none"?"":"none";b.classList.toggle('off')};
+ partsEl.append(b)});
+function setStatus(t){document.getElementById('status').textContent=t}
+function sync(){exprsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===expr));
+ motionsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===motion));
+ document.getElementById('meshBtn').classList.toggle('on',mesh)}
+document.getElementById('split').oninput=e=>{split=+e.target.value/100;
+ document.getElementById('splitVal').textContent=e.target.value+"%"};
+document.getElementById('spring').oninput=e=>{springK=+e.target.value/100;
+ document.getElementById('springVal').textContent=springK.toFixed(1).replace(".",",")+"×"};
+document.getElementById('meshBtn').onclick=()=>{mesh=!mesh;sync();
+ setStatus(mesh?"Show Mesh: wireframe mengikuti siluet tiap bagian (di aslinya mesh segitiga WebGL2).":"Mesh dimatikan.")};
+document.getElementById('resetBtn').onclick=()=>{tx=ty=0;split=0;document.getElementById('split').value=0;
+ document.getElementById('splitVal').textContent="0%";expr="Normal";motion=null;sync();setStatus("View direset (R).")};
+document.getElementById('allBtn').onclick=()=>{PARTS.forEach(([id])=>els[id].style.display="");
+ partsEl.querySelectorAll('button').forEach(b=>b.classList.remove('off'))};
+const svg=document.getElementById('rig');
+svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();
+ tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2});
+svg.addEventListener('pointerleave',()=>{tx=0;ty=0});
+svg.addEventListener('click',()=>{hopV=-9;setStatus("Hop! Klik = reaksi lompat, spring ekor & rambut menyusul.")});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+ if(k==="e"){split=split>0?0:1;document.getElementById('split').value=split*100;
+  document.getElementById('splitVal').textContent=(split*100)+"%"}
+ if(k==="m")document.getElementById('meshBtn').click();
+ if(k==="r")document.getElementById('resetBtn').click()});
+let last=performance.now();
+function frame(now){
+ const dt=Math.min(50,now-last)/16.7;last=now;
+ // spring-damper orde-2 menuju target kursor
+ const k=.045*springK,damp=.86;
+ vx=(vx+(tx-hx)*k*dt)*Math.pow(damp,dt);vy=(vy+(ty-hy)*k*dt)*Math.pow(damp,dt);
+ hx+=vx*dt;hy+=vy*dt;
+ hopV+=.55*dt;hop+=hopV*dt;if(hop>0){hop=0;hopV*=-.35;if(Math.abs(hopV)<1)hopV=0}
+ // kedip
+ if(now>nextBlink){blink=1;nextBlink=now+2200+Math.random()*2600}
+ blink=Math.max(0,blink-.14*dt);
+ const blinkCurve=Math.sin(Math.min(1,blink)*Math.PI);
+ const E=EXPRS[expr];let nod=0,tilt=0,breeze=0,bounce=0,wag=0;
+ if(motion){const t=(now-motionT)/1000;
+  if(motion==="Nod")nod=Math.sin(t*7)*Math.exp(-t*1.4)*14;
+  if(motion==="Head Tilt")tilt=Math.sin(Math.min(1,t/1.6)*Math.PI)*13;
+  if(motion==="Talk")talk=t<2.6?1:0;
+  if(motion==="Ocean Breeze")breeze=Math.sin(t*2.2)*Math.min(1,t)*16;
+  if(motion==="Bounce")bounce=-Math.abs(Math.sin(t*6))*Math.exp(-t*1.1)*26;
+  if(motion==="Tail Wag")wag=Math.sin(t*9)*Math.exp(-t*.9)*10;
+  if(t>3.4){motion=null;talk=0;sync()}}
+ const breathe=Math.sin(now/900)*2.2;
+ const headX=hx*17,headY=hy*11+nod,headR=hx*6+tilt;
+ const eyeOpen=Math.max(.06,E.eye*(1-blinkCurve*.94));
+ const mouth=talk?(Math.sin(now/70)>0?"mouth_open":"mouth_closed"):E.mouth;
+ mouths.forEach(m=>{if(els[m].style.display!=="none"||true)
+   els[m].style.opacity=m===mouth?1:0});
+ PARTS.forEach(([id],i)=>{
+  const depth=(i-12)/12; // -1 belakang .. +1 depan
+  let x=depth*split*120,y=-Math.abs(depth)*split*46+breathe*(id==="body"?.5:1)+hop+bounce;
+  let r=0,sx=1,sy=1;
+  const headParts=["fin_ear_l","fin_ear_r","headdress","bow","face_base","sclera_l","iris_l","eyelid_l","lash_l","sclera_r","iris_r","eyelid_r","lash_r","brow_l","brow_r",...mouths,"front_bangs","side_locks","ahoge"];
+  if(headParts.includes(id)){x+=headX*(id.startsWith("iris")?1.25:1);y+=headY;r=headR}
+  if(id==="back_hair"){x+=hx*-9+breeze*.7;r=hx*-3+breeze*.14}
+  if(id==="front_bangs"||id==="side_locks"){x+=vx*-26+breeze;r=vx*-7+breeze*.2}
+  if(id==="ahoge"){r=vx*-22+Math.sin(now/300)*3}
+  if(id==="whale_tail"){r=wag+vx*8;y+=Math.sin(now/700)*2}
+  if(id.startsWith("iris")){x+=hx*6;y+=hy*4}
+  if(id.startsWith("brow"))y+=E.brow;
+  if(id==="eyelid_l"||id==="eyelid_r")sy=.25+blinkCurve*1.5+(1-E.eye)*1.1;
+  if(id==="sclera_r"||id==="iris_r"||id==="lash_r")if(E.wink)sy=.12;
+  if(id.startsWith("sclera")||id.startsWith("iris")||id.startsWith("lash"))sy*=eyeOpen<.3?.35:1;
+  els[id].setAttribute('transform',
+   `translate(${320+x} ${280+y}) rotate(${r}) scale(${sx} ${sy}) translate(-320 -280)`);
+  els[id].style.filter=mesh?"drop-shadow(0 0 1px #57b6d9) saturate(.4)":"";
+  els[id].style.outline=mesh?"1px dashed #57b6d988":"";
+ });
+ document.getElementById('hud').textContent=
+  `ekspresi ${expr} · kepala ${headR.toFixed(1)}° · split ${Math.round(split*100)}% · spring ${springK.toFixed(1).replace(".",",")}×`+
+  (E.think?" · berpikir… 487s":"");
+ requestAnimationFrame(frame);
+}
+sync();requestAnimationFrame(frame);
+</script></body></html>

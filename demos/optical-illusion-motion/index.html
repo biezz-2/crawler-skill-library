@@ -1,0 +1,197 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ilusi Optik Gerak — gambar diam yang terlihat bergerak</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#191922;--mut:#5c5c6e;--paper:#f4f2ea;--acc:#b03a5b;--line:#d9d4c4}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:24px 20px 44px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.top .badge{background:var(--acc);color:#fff;border-radius:99px;padding:6px 14px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;margin:18px 0 10px;letter-spacing:-.02em;max-width:16em}
+h1 em{color:var(--acc);font-style:normal}
+.lede{font-size:16.5px;line-height:1.6;max-width:50em;color:#38384a;margin:0 0 14px}
+.warn{border:1.5px solid var(--acc);background:#fbeef2;padding:10px 14px;font-size:14px;line-height:1.55;margin-bottom:18px;max-width:62em}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px}
+.scene{position:relative;border:2px solid var(--ink);background:#888;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.tag{position:absolute;left:12px;top:12px;background:#191922e6;color:#f4f2ea;font:700 11px ui-monospace,monospace;letter-spacing:.13em;padding:7px 11px;border-radius:99px;text-transform:uppercase}
+.panel{background:#fffdf6;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:22px;line-height:1.2}.panel p{margin:0;font-size:14.5px;line-height:1.62;color:#38384a}
+.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 14px system-ui,sans-serif;padding:10px 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button.on{background:var(--ink);color:#f4f2ea}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{font:700 12px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.timer{font:800 30px ui-monospace,monospace;color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
+.card{border-top:3px solid var(--acc);padding:14px 2px}.card h2{font-size:19px;margin:0 0 10px}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.65;color:#38384a}
+code{font-family:ui-monospace,monospace;font-size:13px;background:#ece7d8;padding:1px 5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+@media(max-width:840px){.stage{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header class="top"><span>Ilusi optik gerak · persepsi · prosedural canvas</span><span class="badge">Motion-3D · diam tapi bergerak</span></header>
+<h1>Gambarnya diam. <em>Yang bergerak sistem visualmu.</em></h1>
+<p class="lede">Item galeri @Elizaveta_ai: “Pause the video. The dog disappears…” — ilusi gerak viral yang di-shot ulang model. Karya penulisnya tidak disalin di sini. Sebagai gantinya tiga mekanisme persepsi klasik digambar prosedural sendiri, lengkap dengan kontrol untuk membuktikan triknya: balik urutan terang, buat simetris, atau bekukan adaptasi.</p>
+<p class="warn"><b>Peringatan fotosensitivitas:</b> pola kontras tinggi berulang dan spiral berputar bisa tidak nyaman bagi sebagian orang (migrain fotosensitif/epilepsi). Berhenti dan alihkan pandangan bila pusing. Ilusi ketiga benar-benar berputar selama adaptasi.</p>
+<div class="stage">
+<div class="scene"><canvas id="cv" width="920" height="560" aria-label="Canvas ilusi optik gerak"></canvas><span class="tag" id="tag">Peripheral drift · gambar diam</span></div>
+<aside class="panel">
+<span class="zone">Pilih ilusi</span>
+<div class="controls" role="group" aria-label="Pilih ilusi">
+<button data-ilusi="drift" class="on">1 · Peripheral drift</button>
+<button data-ilusi="snakes">2 · Cincin 4 nada</button>
+<button data-ilusi="after">3 · Motion aftereffect</button>
+</div>
+<h2 id="title">Peripheral drift: tatap titik tengah</h2>
+<p id="explain">Cincin-cincin ini <b>tidak bergerak sama sekali</b>. Tatap titik merah di tengah: cincin di tepi penglihatan tampak merayap. Gerakkan mata — yang baru saja kamu tatap berhenti, yang lain mulai. Urutan terang yang timpang (lonjakan tajam, pudar perlahan) dibaca detektor gerak sebagai gerakan.</p>
+<div id="driftCtl">
+<label for="kontras">Kontras pola <span id="kontrasVal">100%</span></label>
+<input id="kontras" type="range" min="15" max="100" value="100">
+<div class="controls"><button id="balik">Balik arah urutan</button><button id="simetris">Buat simetris (drift berhenti)</button></div>
+</div>
+<div id="afterCtl" style="display:none">
+<div class="timer" id="timer">15,0 dtk</div>
+<p>Tatap titik tengah spiral berputar selama hitungan, lalu pola uji diam muncul: ia tampak berputar berlawanan arah.</p>
+<div class="controls"><button id="mulaiAfter">Mulai adaptasi 15 detik</button></div>
+</div>
+<p id="bukti"><b>Bukti diam:</b> tidak ada animasi pada ilusi 1–2 — canvas digambar sekali per perubahan kontrol. Screenshot pun “bergerak”.</p>
+</aside></div>
+
+<div class="cols">
+<section class="card"><h2>Kenapa bisa? (ringkas sumber publik)</h2><ul>
+<li><b>Peripheral drift</b> dilaporkan Fraser &amp; Wilcox (1979); Faubert &amp; Herbert (1999) menunjukkan efeknya kuat di luar pusat tatapan dan menamainya.</li>
+<li><b>Urutan 4 nada</b> hitam → abu gelap → putih → abu terang adalah temuan Kitaoka &amp; Ashida (2003), dasar “rotating snakes”. Di sini digambar ulang prosedural dengan susunan sendiri, bukan menyalin karya Kitaoka.</li>
+<li>Penjelasan utama: tingkat terang diproses dengan jeda milidetik berbeda; kedip/gerakan mata kecil (mikrosakade) mengubah jeda itu jadi sinyal gerak palsu (Otero-Millan dkk. 2012).</li>
+<li><b>Motion aftereffect:</b> neuron arah gerak beradaptasi; pola diam sesudahnya tampak bergerak berlawanan (ilusi air terjun).</li></ul></section>
+<section class="card"><h2>Resep membuat ilusi gerak sendiri</h2><ol>
+<li>Pilih mekanisme dulu (drift tepi, urutan nada, adaptasi), bukan “gambar keren”.</li>
+<li>Unit berulang kecil, kontras tinggi, urutan terang <b>timpang</b> — simetris membunuh drift.</li>
+<li>Sediakan titik fiksasi dan instruksi tatap; efek hidup di perifer.</li>
+<li>Sediakan kontrol pembuktian: balik urutan, turunkan kontras, bekukan.</li>
+<li>Uji di ukuran tampil sebenarnya; efek melemah bila terlalu kecil/besar.</li>
+<li>Beri peringatan fotosensitivitas dan jalan keluar (tombol berhenti).</li></ol></section>
+<section class="card"><h2>Batas jujur</h2><ul>
+<li>Deskripsi galeri terpotong (“The dog disappears…”), tanpa prompt, video 14,1 dtk tidak ditonton; teknik persis penulis tidak diketahui.</li>
+<li>Tidak ada anjing, tidak ada frame penulis — tiga mekanisme publik digambar sendiri.</li>
+<li>Efek bergantung mata/ukuran layar tiap orang; sebagian orang tidak melihat drift sama sekali. Itu normal, bukan demo rusak.</li>
+<li>Fidelitas: <b>partial terhalang</b>.</li></ul></section>
+</div>
+<footer>Atribusi: kandidat galeri Astra @Elizaveta_ai (Elizaveta Zabrodskaya), metadata data.json 2026-12-13 dibuka 2026-12-15. Teknik: Fraser &amp; Wilcox 1979; Faubert &amp; Herbert 1999; Kitaoka &amp; Ashida 2003; Backus &amp; Oruç, Journal of Vision 2005 — rincian URL di dossier <code>research/optical-illusion-motion.md</code>.</footer>
+</div>
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),$=id=>document.getElementById(id);
+let ilusi='drift',arah=1,simetris=false,kontras=1,afterState='siap',afterT=0,raf=null,last=0;
+const W=920,H=560;
+function shade(v){ // v 0..1 -> abu dengan kontras diskala
+ const g=Math.round(128+(v*255-128)*kontras);return `rgb(${g},${g},${g})`;}
+function fixation(cx,cy){x.fillStyle='#c23b2e';x.beginPath();x.arc(cx,cy,7,0,7);x.fill();
+ x.strokeStyle='#fff';x.lineWidth=2;x.stroke();}
+function drawDrift(){
+ x.fillStyle=shade(.52);x.fillRect(0,0,W,H);
+ const rings=[[150,150],[460,140],[770,150],[150,410],[460,420],[770,410]];
+ rings.forEach(([cx,cy],ri)=>{
+  for(let ring=0;ring<3;ring++){
+   const r0=26+ring*30,r1=r0+26,seg=28;
+   for(let i=0;i<seg;i++){
+     const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2;
+     // ramp timpang: lonjakan tajam lalu pudar perlahan (sawtooth)
+     const steps=7;
+     for(let s=0;s<steps;s++){
+       const f=s/steps;
+       let v=simetris?Math.abs(f*2-1):(arah>0?f:1-f);
+       if(ri%2)v=1-v; // cincin tetangga berlawanan arah
+       x.fillStyle=shade(v);
+       x.beginPath();
+       x.arc(cx,cy,r1,a0+(a1-a0)*f,a0+(a1-a0)*(f+1/steps)+.01);
+       x.arc(cx,cy,r0,a0+(a1-a0)*(f+1/steps)+.01,a0+(a1-a0)*f,true);
+       x.closePath();x.fill();
+     }
+   }
+  }
+ });
+ fixation(460,280);
+ $('tag').textContent='Peripheral drift · gambar diam'+(simetris?' · simetris':'');
+}
+function drawSnakes(){
+ x.fillStyle='#7a7a7a';x.fillRect(0,0,W,H);
+ const tones=['#111111','#2e4a8a','#ffffff','#f2e39a']; // hitam, biru gelap, putih, kuning terang
+ const discs=[];
+ for(let r=0;r<3;r++)for(let c=0;c<4;c++)discs.push([130+c*220,105+r*175]);
+ discs.forEach(([cx,cy],di)=>{
+  for(let ring=0;ring<3;ring++){
+   const r0=18+ring*24,r1=r0+21,seg=16;
+   for(let i=0;i<seg;i++){
+     const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2;
+     // tiap segmen: 4 nada berurutan; arah bergantian per cincin
+     for(let s=0;s<4;s++){
+       const idx=(di+ring)%2? (3-s):s;
+       x.fillStyle=tones[idx];
+       const f0=s/4,f1=(s+1)/4;
+       x.beginPath();
+       x.arc(cx,cy,r1,a0+(a1-a0)*f0,a0+(a1-a0)*f1+.008);
+       x.arc(cx,cy,r0,a0+(a1-a0)*f1+.008,a0+(a1-a0)*f0,true);
+       x.closePath();x.fill();
+     }
+   }
+  }
+  x.fillStyle='#7a7a7a';x.beginPath();x.arc(cx,cy,15,0,7);x.fill();
+ });
+ fixation(460,280);
+ $('tag').textContent='Cincin 4 nada · gambar diam';
+}
+function drawAfter(rot){
+ x.fillStyle='#20202a';x.fillRect(0,0,W,H);
+ const cx=460,cy=280;
+ for(let ring=0;ring<6;ring++){
+   const r0=34+ring*36,r1=r0+33,seg=24;
+   for(let i=0;i<seg;i++){
+     const a0=rot+i/seg*Math.PI*2+(ring%2?.13:0),a1=rot+(i+1)/seg*Math.PI*2+(ring%2?.13:0);
+     x.fillStyle=i%2?'#e8e4d8':'#3a3a4a';
+     x.beginPath();x.arc(cx,cy,r1,a0,a1+.01);x.arc(cx,cy,r0,a1+.01,a0,true);x.closePath();x.fill();
+   }
+ }
+ fixation(cx,cy);
+ $('tag').textContent=afterState==='adaptasi'?'Adaptasi · spiral berputar nyata':
+   afterState==='uji'?'Pola uji · diam, tampak berputar balik':'Motion aftereffect · siap';
+}
+function draw(){
+ cancelAnimationFrame(raf);
+ if(ilusi==='drift')drawDrift();
+ else if(ilusi==='snakes')drawSnakes();
+ else drawAfter(0);
+}
+const teks={
+ drift:['Peripheral drift: tatap titik tengah','Cincin-cincin ini <b>tidak bergerak sama sekali</b>. Tatap titik merah di tengah: cincin di tepi penglihatan tampak merayap. Gerakkan mata — yang baru saja kamu tatap berhenti, yang lain mulai. Urutan terang yang timpang (lonjakan tajam, pudar perlahan) dibaca detektor gerak sebagai gerakan.'],
+ snakes:['Cincin 4 nada: urutan terang yang mengemudi','Tiap segmen mengulang hitam → biru gelap → putih → kuning terang. Arah putaran semu mengikuti urutan nada itu; warna hanya kendaraan, yang bekerja <b>terangnya</b>. Tatap satu cakram: ia melambat; cakram tetangga berputar. Susunan digambar prosedural sendiri mengikuti prinsip Kitaoka &amp; Ashida (2003).'],
+ after:['Motion aftereffect: adaptasi lalu uji','Berbeda dari dua sebelumnya, spiral ini <b>benar-benar berputar</b> selama 15 detik adaptasi. Neuron arah gerakmu beradaptasi; saat pola uji diam muncul, ia tampak berputar berlawanan. Ini ilusi air terjun dalam bentuk cincin.']};
+document.querySelectorAll('[data-ilusi]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-ilusi]').forEach(o=>o.classList.remove('on'));
+ b.classList.add('on');ilusi=b.dataset.ilusi;afterState='siap';
+ $('title').textContent=teks[ilusi][0];$('explain').innerHTML=teks[ilusi][1];
+ $('driftCtl').style.display=ilusi==='drift'?'block':'none';
+ $('afterCtl').style.display=ilusi==='after'?'block':'none';
+ $('bukti').innerHTML=ilusi==='after'
+   ?'<b>Bukti:</b> fase uji digambar sekali dan diam; gerak balik yang kamu lihat murni adaptasi.'
+   :'<b>Bukti diam:</b> tidak ada animasi pada ilusi 1–2 — canvas digambar sekali per perubahan kontrol. Screenshot pun “bergerak”.';
+ draw();});
+$('kontras').oninput=e=>{kontras=e.target.value/100;$('kontrasVal').textContent=e.target.value+'%';drawDrift();};
+$('balik').onclick=()=>{arah*=-1;simetris=false;$('simetris').classList.remove('on');drawDrift();};
+$('simetris').onclick=e=>{simetris=!simetris;e.target.classList.toggle('on',simetris);drawDrift();};
+$('mulaiAfter').onclick=()=>{
+ afterState='adaptasi';afterT=0;last=performance.now();
+ const step=ts=>{
+   const dt=ts-last;last=ts;afterT+=dt;
+   if(afterState==='adaptasi'){
+     $('timer').textContent=Math.max(0,(15000-afterT)/1000).toFixed(1).replace('.',',')+' dtk';
+     drawAfter(afterT*.0016);
+     if(afterT>=15000){afterState='uji';$('timer').textContent='UJI — diam';
+       drawAfter(afterT*.0016);return;}
+     raf=requestAnimationFrame(step);
+   }};
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(step);};
+draw();
+</script></body></html>

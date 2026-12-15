@@ -1,0 +1,115 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awesome Nano Banana Pro Prompts — penjelajah koleksi (rekreasi)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6efdd;color:#241d0e;font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 48px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#7a6a3f}
+.badge{background:#241d0e;color:#ffd94d;border-radius:99px;padding:6px 14px}
+h1{font-size:clamp(36px,6vw,64px);line-height:.98;margin:20px 0 10px;max-width:15em}h1 em{color:#b8860b;font-style:italic}
+.lede{font-size:17px;line-height:1.55;max-width:47em;margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;border:2px solid #241d0e;background:#fff8e6;margin-bottom:20px}
+.stat{flex:1 1 150px;padding:12px 14px;border-right:1px dashed #b8a678}.stat:last-child{border:0}
+.stat b{display:block;font-size:24px}.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7a6a3f}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input[type=search]{flex:1 1 260px;padding:13px 16px;border:2px solid #241d0e;border-radius:99px;font:16px Georgia,serif;background:#fffdf4}
+.chip{border:1.5px solid #241d0e;background:#fff8e6;border-radius:99px;padding:8px 14px;font:700 13px Georgia,serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#ffd94d}.chip:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.group{border:1.5px solid #c9b98a;background:#fffdf4;padding:14px}
+.group h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.group .chip{margin:0 6px 7px 0;font-size:12.5px;padding:6px 11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border:2px solid #241d0e;background:#fffdf4;text-align:left;padding:0;cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:5px 6px 0 #241d0e}
+.card svg{display:block;width:100%;height:auto;border-bottom:2px solid #241d0e}
+.card .in{padding:13px 15px}.card h3{margin:0 0 7px;font-size:17px;line-height:1.25}
+.meta{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a6d1f}
+.card p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#4a3f24}
+.detail{margin-top:22px;border:2px solid #241d0e;background:#241d0e;color:#f6efdd;padding:20px 22px;display:none}
+.detail.open{display:block}.detail h2{margin:0 0 8px;font-size:26px}
+.detail code{display:block;background:#171208;border:1px dashed #8a6d1f;padding:14px;font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;color:#ffe9a3}
+.detail p{line-height:1.55}.detail a{color:#ffd94d}
+.empty{border:2px dashed #b8a678;padding:26px;text-align:center;font-size:17px;display:none}
+footer{margin-top:26px;font-size:13.5px;line-height:1.6;color:#6b5c33}
+@media(max-width:760px){.groups{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="top"><span>Referensi · koleksi prompt gambar</span><span class="badge">Rekreasi — bukan galeri aslinya</span></div>
+<h1>Perpustakaan prompt <em>Nano Banana Pro</em>, dijelajahi per rak.</h1>
+<p class="lede">Repo YouMind-OpenLab mengklaim <b>15.866 prompt</b> terkumpul dari komunitas (statistik README, 28 Nov 2026 — klaim penulis, tidak kami hitung ulang). README GitHub hanya menampilkan 9 unggulan + 120 pertama; sisanya di galeri youmind.com. Di bawah: 12 kartu sampel berjudul asli dengan pratinjau prosedural buatan kami — bukan gambar mereka.</p>
+<div class="stats">
+<div class="stat"><b>15.866</b><span>Total prompt (klaim README)</span></div>
+<div class="stat"><b>9 + 120</b><span>Unggulan + tampil di README</span></div>
+<div class="stat"><b>41</b><span>Kategori: 10 guna · 16 gaya · 15 subjek</span></div>
+<div class="stat"><b>16</b><span>Bahasa README</span></div>
+<div class="stat"><b>CC BY 4.0</b><span>Lisensi repo</span></div></div>
+
+<div class="bar"><input type="search" id="q" placeholder="Cari judul sampel… mis. peta, ukiyo, avatar" aria-label="Cari prompt sampel">
+<button class="chip" id="reset">Atur ulang filter</button></div>
+<div class="groups" id="groups"></div>
+<p class="meta" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">Tidak ada kartu sampel yang cocok. Koleksi aslinya jauh lebih besar — coba longgarkan filter, atau buka galeri sumbernya.</div>
+
+<section class="detail" id="detail" aria-live="polite"></section>
+<footer>Sumber: <a href="https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts">github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts</a> (CC BY 4.0; prompt dikumpulkan dari komunitas untuk edukasi, kata README). Judul kartu adalah judul asli entri; ringkasan dan pratinjau prosedural dibuat untuk demo ini. Satu kutipan prompt pendek ditampilkan berkredit pada kartu unggulan No. 1.</footer>
+</div>
+<script>
+const GROUPS={
+"Kasus guna":["Profile / Avatar","Social Media Post","Infographic / Edu Visual","YouTube Thumbnail","Comic / Storyboard","Product Marketing","E-commerce Main Image","Game Asset","Poster / Flyer","App / Web Design"],
+"Gaya":["Photography","Cinematic / Film Still","Anime / Manga","Illustration","Sketch / Line Art","Comic / Graphic Novel","3D Render","Chibi / Q-Style","Isometric","Pixel Art","Oil Painting","Watercolor","Ink / Chinese Style","Retro / Vintage","Cyberpunk / Sci-Fi","Minimalism"],
+"Subjek":["Portrait / Selfie","Influencer / Model","Character","Group / Couple","Product","Food / Drink","Fashion Item","Animal / Creature","Vehicle","Architecture / Interior","Landscape / Nature","Cityscape / Street","Diagram / Chart","Text / Typography","Abstract / Background"]};
+const CARDS=[
+{t:"Wide quote card with portrait and Chinese/English customization",no:"Unggulan No. 1",cat:["Social Media Post","Text / Typography","Portrait / Selfie"],kind:"quote",desc:"Kartu kutipan lebar: potret sepertiga, teks serif emas muda dua pertiga, argumen Raycast untuk kutipan + penulis.",credit:"Nicolechan (@stark_nico99), via README repo",prompt:'Sampel pendek (dipotong): "A wide quote card featuring a famous person, with a brown background and a light-gold serif font for the quote: {argument name="famous_quote" default="Stay Hungry, Stay Foolish"} …"'},
+{t:"Premium liquid glass Bento grid product infographic with 8 modules",no:"Unggulan No. 2",cat:["Infographic / Edu Visual","Product Marketing","Diagram / Chart"],kind:"bento",desc:"Infografik produk 8 modul kaca cair dalam kisi bento.",credit:"Judul asli README; ringkasan kami"},
+{t:"Hand-drawn style header image prompt from photo",no:"Unggulan No. 3",cat:["Social Media Post","Sketch / Line Art"],kind:"sketch",desc:"Foto diubah jadi gambar header gaya coretan tangan.",credit:"Judul asli README; ringkasan kami"},
+{t:"Watercolor map of Germany with labeled states",no:"Unggulan No. 4",cat:["Infographic / Edu Visual","Watercolor","Landscape / Nature"],kind:"map",desc:"Peta cat air dengan label tiap negara bagian — uji teks kecil pada model.",credit:"Judul asli README; ringkasan kami"},
+{t:"Vintage Patent Document for an Invention",no:"Unggulan No. 6",cat:["Poster / Flyer","Retro / Vintage","Diagram / Chart"],kind:"patent",desc:"Dokumen paten kuno: gambar teknik bernomor, kertas menua.",credit:"Judul asli README; ringkasan kami"},
+{t:"Chalkboard-style AI news summary",no:"Unggulan No. 7",cat:["Infographic / Edu Visual","Illustration","Text / Typography"],kind:"chalk",desc:"Ringkasan berita AI digambar kapur di papan tulis.",credit:"Judul asli README; ringkasan kami"},
+{t:"Edo-period Ukiyo-e reinterpretation of a modern scene",no:"Unggulan No. 9",cat:["Illustration","Ink / Chinese Style","Cityscape / Street"],kind:"wave",desc:"Adegan modern ditafsir ulang sebagai cetakan kayu ukiyo-e era Edo.",credit:"Judul asli README; ringkasan kami"},
+{t:"Profile / Avatar - Stop-Motion Clay Puppet Portrait",no:"Semua No. 1",cat:["Profile / Avatar","3D Render","Character"],kind:"clay",desc:"Potret avatar sebagai boneka tanah liat stop-motion.",credit:"Judul asli README; ringkasan kami"},
+{t:"Profile / Avatar - Funny Face Pressed Against Glass Prompt",no:"Semua No. 5",cat:["Profile / Avatar","Photography","Portrait / Selfie"],kind:"glass",desc:"Wajah menempel kaca, distorsi lucu untuk avatar.",credit:"Judul asli README; ringkasan kami"},
+{t:"Profile / Avatar - Golden Hour Couple Portrait",no:"Semua No. 10",cat:["Profile / Avatar","Photography","Group / Couple"],kind:"sun",desc:"Potret pasangan cahaya emas menjelang matahari terbenam.",credit:"Judul asli README; ringkasan kami"},
+{t:"Profile / Avatar - Tokyo It-Girl Mirror Selfie Prompt",no:"Semua No. 12",cat:["Profile / Avatar","Photography","Influencer / Model"],kind:"mirror",desc:"Selfie cermin gaya Tokyo, flash langsung.",credit:"Judul asli README; ringkasan kami"},
+{t:"Social Media Post - Train-ad style book advertisement image",no:"Semua No. 20",cat:["Social Media Post","Poster / Flyer","Text / Typography"],kind:"train",desc:"Iklan buku bergaya poster gantung kereta Jepang.",credit:"Judul asli README; ringkasan kami"}];
+function art(k){
+ const S=(inner,bg)=>`<svg viewBox="0 0 400 240" role="img" aria-label="Pratinjau prosedural ${k}"><rect width="400" height="240" fill="${bg}"/>${inner}</svg>`;
+ const person=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="26" fill="${c}"/><path d="M${x-34} 240 q34-70 68 0z" fill="${c}"/>`;
+ switch(k){
+ case"quote":return S(`<text x="30" y="90" font-size="90" fill="#c9a44a" font-family="Georgia">“</text>${person(320,95,'#8a6d3b')}<rect x="36" y="118" width="210" height="9" fill="#e8cf8a"/><rect x="36" y="140" width="170" height="9" fill="#e8cf8a"/><rect x="36" y="172" width="110" height="7" fill="#a8894e"/>`,'#4a3319');
+ case"bento":return S([0,1,2,3].map(i=>`<rect x="${24+i%2*182}" y="${24+Math.floor(i/2)*100}" width="166" height="84" rx="18" fill="${['#bfe3f2','#ffd94d','#f2b8c6','#b8e6c9'][i]}" opacity=".85"/><circle cx="${70+i%2*182}" cy="${66+Math.floor(i/2)*100}" r="20" fill="#fff" opacity=".7"/>`).join(''),'#20303c');
+ case"sketch":return S(`<path d="M40 190 q60-120 130-90 t190-40" stroke="#241d0e" stroke-width="3" fill="none" stroke-dasharray="7 5"/><circle cx="310" cy="60" r="26" fill="none" stroke="#b8860b" stroke-width="3"/><path d="M40 210 h320" stroke="#241d0e" stroke-width="2"/>`,'#fffdf4');
+ case"map":return S(`<path d="M120 30 l90-14 70 44-16 84-70 62-84-30-22-76z" fill="#a8c8a0"/><path d="M120 30 l74 62 70-32M194 92 l0 114M88 116 l106-24 70 52" stroke="#5a7a52" fill="none" stroke-width="2"/><circle cx="194" cy="92" r="5" fill="#8a3b2e"/><text x="206" y="88" font-size="15" fill="#33402c">Berlin</text>`,'#eef3e4');
+ case"patent":return S(`<circle cx="200" cy="105" r="58" fill="none" stroke="#5a4a2a" stroke-width="2"/><circle cx="200" cy="105" r="24" fill="none" stroke="#5a4a2a"/><path d="M200 47v116M142 105h116" stroke="#5a4a2a" stroke-dasharray="4 4"/><text x="262" y="60" font-size="16" fill="#5a4a2a">Fig. 1</text><rect x="60" y="196" width="280" height="6" fill="#b8a678"/>`,'#efe3c2');
+ case"chalk":return S(`<text x="34" y="58" font-size="30" fill="#f4f1e4" font-family="Georgia">Berita AI hari ini</text>${[0,1,2].map(i=>`<rect x="36" y="${86+i*42}" width="${300-i*60}" height="8" fill="#d8d4c2" opacity=".8"/>`).join('')}<circle cx="340" cy="180" r="24" fill="none" stroke="#ffd94d" stroke-width="3"/>`,'#2e4038');
+ case"wave":return S(`<path d="M0 170 q60-90 130-70 q-30 30 10 44 q70-70 140-30 q-24 26 12 40 q60-40 108-6 v92 H0z" fill="#2e5a7a"/><path d="M0 196 q80-36 160-8 t240-4 v56 H0z" fill="#7aa8c4"/><circle cx="322" cy="52" r="24" fill="#c44b3a"/>`,'#f0e6d2');
+ case"clay":return S(`${person(200,92,'#c97b4a')}<circle cx="188" cy="86" r="5" fill="#241d0e"/><circle cx="212" cy="86" r="5" fill="#241d0e"/><path d="M186 108 q14 10 28 0" stroke="#241d0e" fill="none" stroke-width="3"/><circle cx="70" cy="60" r="16" fill="#7aa05a"/><circle cx="336" cy="70" r="12" fill="#b85a6b"/>`,'#f2ddc4');
+ case"glass":return S(`<rect x="90" y="24" width="220" height="192" fill="#cfe6ee" opacity=".65" stroke="#7aa8b8" stroke-width="4"/><ellipse cx="200" cy="112" rx="58" ry="66" fill="#e8b48c"/><circle cx="178" cy="98" r="6" fill="#241d0e"/><circle cx="222" cy="98" r="6" fill="#241d0e"/><ellipse cx="200" cy="142" rx="20" ry="12" fill="#b85a6b"/>`,'#eef6f8');
+ case"sun":return S(`<circle cx="200" cy="150" r="52" fill="#f2a03c"/>${person(150,120,'#5a3a2a')}${person(252,120,'#3a2e4a')}<rect y="206" width="400" height="34" fill="#7a4a2a"/>`,'#f7d9a8');
+ case"mirror":return S(`<rect x="130" y="16" width="140" height="208" rx="14" fill="#2a2a33"/><rect x="142" y="30" width="116" height="180" fill="#d8c8e8"/>${person(200,104,'#8a5a7a')}<circle cx="246" cy="52" r="9" fill="#fff"/>`,'#efe8f4');
+ case"train":return S(`<rect x="70" y="26" width="260" height="150" fill="#fffdf4" stroke="#241d0e" stroke-width="3"/><rect x="70" y="26" width="260" height="42" fill="#c44b3a"/><text x="92" y="56" font-size="24" fill="#fff" font-family="Georgia">Buku baru</text><rect x="92" y="92" width="150" height="10" fill="#241d0e"/><rect x="92" y="114" width="190" height="8" fill="#8a7a52"/><path d="M110 26 V6 M290 26 V6" stroke="#241d0e" stroke-width="4"/>`,'#dfe8ee');
+ }}
+const active=new Set();const grid=document.getElementById('grid'),count=document.getElementById('count'),detail=document.getElementById('detail');
+const gwrap=document.getElementById('groups');
+for(const[g,cats]of Object.entries(GROUPS)){
+ const d=document.createElement('div');d.className='group';d.innerHTML=`<h2>${g}</h2>`;
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{active.has(c)?active.delete(c):active.add(c);b.setAttribute('aria-pressed',active.has(c));render()};d.appendChild(b)});
+ gwrap.appendChild(d)}
+function render(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const list=CARDS.filter(c=>(!q||(c.t+' '+c.desc).toLowerCase().includes(q))&&[...active].every(a=>c.cat.includes(a)));
+ count.textContent=`Menampilkan ${list.length} dari 12 kartu sampel`+(active.size?` · filter: ${[...active].join(' + ')}`:'');
+ document.getElementById('empty').style.display=list.length?'none':'block';
+ grid.innerHTML=list.map((c,i)=>`<button class="card" data-t="${c.t}">${art(c.kind)}<div class="in"><div class="meta">${c.no} · ${c.cat.join(' · ')}</div><h3>${c.t}</h3><p>${c.desc}</p></div></button>`).join('');
+ grid.querySelectorAll('.card').forEach(el=>el.onclick=()=>show(CARDS.find(c=>c.t===el.dataset.t)))}
+function show(c){
+ detail.className='detail open';
+ detail.innerHTML=`<div class="meta" style="color:#ffd94d">${c.no} · ${c.cat.join(' · ')}</div><h2>${c.t}</h2><p>${c.desc}</p>`+
+ (c.prompt?`<code>${c.prompt}</code><p>Kredit: ${c.credit}. Prompt penuh + gambar hasil ada di README/galeri sumber — tidak disalin ke sini.</p>`
+ :`<p>Kredit: ${c.credit}. Prompt penuh dan gambar hasilnya ada di <a href="https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts">repo sumber</a>; demo ini hanya menampilkan judul + ringkasan agar koleksi mereka tidak ikut tersalin.</p>`);
+ detail.scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('reset').onclick=()=>{active.clear();document.getElementById('q').value='';
+ document.querySelectorAll('.chip[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));render()};
+render();
+</script></body></html>

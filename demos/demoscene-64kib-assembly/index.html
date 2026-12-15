@@ -1,0 +1,117 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demoscene 64 KiB Assembly — intro prosedural (rekonstruksi)</title>
+<style>
+*{box-sizing:border-box}:root{--bg:#07090f;--panel:#10141f;--ink:#e8f2ff;--mut:#8fa3bf;--acc:#39ff88;--amber:#ffb02e;--cyan:#35d3ff;--line:#ffffff24}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:24px 20px 44px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.badge{background:var(--acc);color:#04150a;border-radius:99px;padding:6px 14px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.02;margin:20px 0 10px;letter-spacing:-.02em}h1 em{color:var(--acc);font-style:normal;font-family:ui-monospace,monospace}
+.lede{max-width:48em;line-height:1.55;color:#c6d4ea;margin:0 0 20px}.lede b{color:var(--amber)}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.9fr);gap:18px}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+.screen{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;background:var(--panel);border-top:1px solid var(--line)}
+button{font:750 14px Inter,system-ui;background:#1a2233;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
+button.act{background:var(--acc);color:#04150a;border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.mono{font:700 12px ui-monospace,monospace;color:var(--mut);margin-left:auto}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 6px;font-size:20px}.panel p{color:#b9c9e0;line-height:1.5;font-size:14px;margin:0 0 14px}
+.meter{height:22px;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.legend{font:600 12px ui-monospace,monospace;color:var(--mut);line-height:1.9;margin-top:8px}
+.legend b{color:var(--ink)}
+.tech{border-top:1px dashed var(--line);padding:11px 0}
+.tech h3{margin:0 0 3px;font-size:15px;color:var(--cyan)}.tech p{margin:0;font-size:13.5px}
+code{font-family:ui-monospace,monospace;color:var(--acc);font-size:.92em}
+.note{margin-top:16px;border-left:4px solid var(--amber);padding:10px 14px;background:#ffffff08;line-height:1.55;font-size:14px;color:#dbe7f7}
+</style></head><body><div class="wrap">
+<div class="top"><span>Galeri Astra · kandidat gelombang dua · @0x00B1</span><span class="badge">Rekonstruksi konsep</span></div>
+<h1>Seluruh intro dalam <em>65.536 byte</em></h1>
+<p class="lede">Item galeri: demo <b>64 KiB ditulis seluruhnya dalam ARM assembly</b> untuk chip M5 (klaim penulis). Kategori 64k intro demoscene: tidak ada gambar, model, atau musik tersimpan — semuanya <b>dihitung saat jalan</b> dari rumus. Tiga efek klasik di bawah digambar prosedural per piksel, persis prinsipnya.</p>
+<div class="stage">
+<section class="screen" aria-label="Intro demoscene prosedural">
+<canvas id="cv" width="320" height="200"></canvas>
+<div class="bar">
+<button data-fx="plasma" class="act">Plasma</button><button data-fx="tunnel">Tunnel</button><button data-fx="star">Starfield + scroller</button>
+<button id="pause">⏸ Jeda</button><span class="mono" id="fps">320×200 · prosedural</span>
+</div></section>
+<aside class="panel"><h2>Anggaran 64 KiB</h2>
+<p>Satu frame 1080p mentah = 6.220.800 byte, ±95× batasnya. Maka anggaran dihabiskan untuk resep, bukan hasil:</p>
+<div class="meter" aria-label="Meter anggaran ukuran">
+<i style="width:38%;background:#39ff88"></i><i style="width:24%;background:#35d3ff"></i><i style="width:18%;background:#ffb02e"></i><i style="width:12%;background:#ff5d8f"></i><i style="width:8%;background:#5b6b82"></i></div>
+<div class="legend"><b>38%</b> kode efek+shader · <b>24%</b> synth musik+skor<br><b>18%</b> generator tekstur/mesh · <b>12%</b> tabel+data terkompresi<br><b>8%</b> unpacker executable compression</div>
+<div class="tech"><h3>Generate, jangan simpan</h3><p>Tekstur, mesh, animasi, dan musik disintesis saat startup dari parameter kecil — pola fr-08 (.the .product, 2000, tepat 65.536 byte).</p></div>
+<div class="tech"><h3>Tabel sinus</h3><p>Mesin lama terlalu lambat untuk <code>sin()</code> per piksel: hitung 256 nilai sekali, lalu lookup. Plasma/tunnel/scroller di sini semua jumlah gelombang sinus.</p></div>
+<div class="tech"><h3>Executable compression</h3><p>File = data terpaket + unpacker kecil (kkrunchy untuk 64K, Crinkler untuk 4K/1K di Windows).</p></div>
+<div class="tech"><h3>Assembly tangan</h3><p>Instruksi ARM/AArch64 dipilih per byte: konstanta dimuat hemat, loop digabung, register dipakai ulang — disiplin yang sama diklaim item galeri.</p></div>
+</aside></div>
+<p class="note"><b>Batas jujur:</b> video dan klaim “one-shot, assembly lebih baik dari penulisnya” serta model “GPT-6.3 Astra” belum terverifikasi; kode sumber intro @0x00B1 tidak dibagikan di galeri (tanpa prompt). Demo ini canvas JavaScript, bukan ARM assembly dan bukan 64 KiB — ia mendemonstrasikan teknik size-coding komunitas demoscene yang terdokumentasi publik.</p>
+</div>
+<script>
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=320,H=200;
+const img=g.createImageData(W,H),px=img.data;
+const SIN=new Float32Array(1024);for(let i=0;i<1024;i++)SIN[i]=Math.sin(i/1024*Math.PI*2);
+const sin=x=>SIN[(((x*163)|0)%1024+1024)%1024];
+const PAL=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;PAL.push([128+127*Math.sin(a),128+127*Math.sin(a+2.1),128+127*Math.sin(a+4.2)])}
+let fx='plasma',run=true,t0=performance.now(),frames=0,lastFps=t0;
+const stars=Array.from({length:220},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));
+const MSG='GREETINGS DARI GELOMBANG DUA *** 64 KIB = 65536 BYTE *** TIDAK ADA GAMBAR TERSIMPAN, SEMUA DIHITUNG *** PLASMA + TUNNEL + SCROLLER DARI RUMUS SINUS *** ';
+function plasma(t){
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const v=sin(x*.021+t)+sin(y*.027-t*.8)+sin((x+y)*.013+t*.6)+sin(Math.hypot(x-W/2,y-H/2)*.045-t*1.4);
+  const c=PAL[((v*32+t*40)|0)&255],o=(y*W+x)*4;
+  px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=255;
+ }
+}
+function tunnel(t){
+ const cx=W/2+sin(t*.7)*36,cy=H/2+sin(t*.9)*22;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const dx=x-cx,dy=(y-cy)*1.25,r=Math.hypot(dx,dy)+1,a=Math.atan2(dy,dx);
+  const u=((a/Math.PI*64+t*30)|0)&63,v=((900/r+t*90)|0)&63;
+  const chk=((u>>3)^(v>>3))&1,shade=Math.max(0,1-r/260);
+  const c=PAL[(u*4+v)&255],o=(y*W+x)*4,k=chk?shade:shade*.35;
+  px[o]=c[0]*k;px[o+1]=c[1]*k;px[o+2]=c[2]*k;px[o+3]=255;
+ }
+}
+function starfield(t){
+ px.fill(0);for(let i=3;i<px.length;i+=4)px[i]=255;
+ for(const s of stars){
+  s.z-=.006;if(s.z<=.02){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1}
+  const x=(s.x/s.z*.5+.5)*W,y=(s.y/s.z*.5+.5)*H,b=255*(1-s.z);
+  if(x<0||x>=W||y<0||y>=H)continue;
+  const o=((y|0)*W+(x|0))*4;px[o]=b;px[o+1]=b;px[o+2]=255;
+ }
+ g.putImageData(img,0,0);
+ g.font='700 17px ui-monospace,monospace';
+ const off=(t*90)%(MSG.length*10.2);
+ for(let i=0;i<MSG.length;i++){
+  const x=W+((i*10.2-off)%(MSG.length*10.2)+MSG.length*10.2)%(MSG.length*10.2)-MSG.length*10.2;
+  if(x<-20||x>W)continue;
+  const y=H-34+sin(x*.03+t*3)*12;
+  g.fillStyle='#39ff88';g.fillText(MSG[i],x,y);
+ }
+ g.fillStyle='#ffb02e';g.font='800 26px ui-monospace,monospace';
+ g.fillText('64 KiB',18,42);g.font='700 12px ui-monospace,monospace';g.fillStyle='#8fa3bf';
+ g.fillText('ARM ASSEMBLY · REKONSTRUKSI',18,62);
+}
+function frame(now){
+ const t=(now-t0)/1000;
+ if(run){
+  if(fx==='plasma'){plasma(t);g.putImageData(img,0,0)}
+  else if(fx==='tunnel'){tunnel(t);g.putImageData(img,0,0)}
+  else starfield(t);
+  frames++;if(now-lastFps>1000){document.getElementById('fps').textContent=`320×200 · ${frames} fps · prosedural`;frames=0;lastFps=now}
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{
+ fx=b.dataset.fx;document.querySelectorAll('[data-fx]').forEach(x=>x.classList.toggle('act',x===b));
+});
+const pb=document.getElementById('pause');
+pb.onclick=()=>{run=!run;pb.textContent=run?'⏸ Jeda':'▶ Jalan'};
+</script></body></html>

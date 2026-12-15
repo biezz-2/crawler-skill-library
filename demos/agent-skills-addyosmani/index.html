@@ -1,0 +1,111 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Skills (Addy Osmani) — papan alur spec sampai ship</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ece7da;color:#191713;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 40px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6e6656}
+.badge{background:#191713;color:#f2c94c;padding:6px 12px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.03;margin:18px 0 8px;letter-spacing:-.02em;max-width:16em}h1 em{color:#b3402a;font-style:normal}
+.lede{font-size:16.5px;line-height:1.55;max-width:54em;margin:0 0 8px}.lede code{font:600 13.5px ui-monospace,monospace;background:#ddd3ba;padding:1px 6px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:20px 0 0;border:2px solid #191713;background:#f7f3e8}
+.stage{padding:14px 12px 16px;border-right:1.5px solid #191713;cursor:pointer;text-align:left;background:none;font:inherit;position:relative}
+.stage:last-child{border-right:0}.stage:hover{background:#fffdf4}.stage.on{background:#191713;color:#f7f3e8}
+.stage .no{font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:#b3402a}.stage.on .no{color:#f2c94c}
+.stage h2{margin:4px 0 2px;font-size:19px;letter-spacing:.04em}
+.stage .cmd{font:700 13px ui-monospace,monospace;color:#14655a}.stage.on .cmd{color:#8fd0c2}
+.stage p{margin:7px 0 0;font-size:12.5px;line-height:1.45;color:#5c5546}.stage.on p{color:#d8d2c0}
+.stage .arrow{position:absolute;right:-11px;top:34px;z-index:2;background:#ece7da;border:1.5px solid #191713;width:20px;height:20px;border-radius:50%;text-align:center;font-size:12px;line-height:18px;color:#191713}
+.stage:last-child .arrow{display:none}
+.stage .done{position:absolute;top:10px;right:10px;font:700 10px ui-monospace,monospace;color:#14655a;display:none}
+.stage.passed .done{display:block}.stage.on.passed .done{color:#8fd0c2}
+.detail{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:16px;margin-top:16px}
+.panel{background:#f7f3e8;border:2px solid #191713;padding:18px;box-shadow:6px 6px 0 #cfc5a8}
+.panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#b3402a}
+.panel h2{margin:5px 0 4px;font-size:26px}.panel .prinsip{font-size:16px;font-weight:700}
+.panel p{line-height:1.55;color:#44403a;font-size:14.5px}
+.skills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.chip{font:600 12px ui-monospace,monospace;border:1.5px solid #191713;padding:5px 9px;background:#fffdf4}
+.chip b{color:#b3402a}
+.gate{display:flex;gap:9px;align-items:flex-start;border-top:1px dashed #b8ad90;padding-top:12px;font-size:14px;line-height:1.5}
+.gate input{width:18px;height:18px;margin-top:2px;accent-color:#14655a}
+.side{background:#191713;color:#f7f3e8;padding:18px;border:2px solid #191713}
+.side .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#f2c94c}
+.side h3{margin:6px 0;font-size:20px}.side p{line-height:1.55;color:#d8d2c0;font-size:14px}
+.meter{height:12px;border:1.5px solid #f7f3e8;margin:12px 0 6px}.meter i{display:block;height:100%;width:0;background:#f2c94c;transition:width .35s}
+.side code{font:12.5px ui-monospace,monospace;color:#8fd0c2}
+.extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.extra span{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6e6656}
+.extra .chip{background:#e2dbc8}
+footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6e6656;border-top:1px solid #c9bfa4;padding-top:12px}
+:focus-visible{outline:3px solid #b3402a;outline-offset:2px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}.stage{border-bottom:1.5px solid #191713}.detail{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header class="top"><span>addyosmani/agent-skills · v0.6.19 · MIT</span><span class="badge">Referensi · 26 skill</span></header>
+<h1>Skill rekayasa kelas produksi, dari <em>spec</em> sampai <em>ship</em>.</h1>
+<p class="lede">Paket Addy Osmani mengemas alur kerja, gerbang kualitas, dan praktik senior engineer jadi 26 skill Markdown yang diikuti agen secara konsisten di tiap fase. Klik tahapnya — skill di bawah ini nama asli dari repo, bukan karangan. Pasang semua: <code>npx skills add addyosmani/agent-skills</code></p>
+<div class="board" id="board" role="tablist" aria-label="Enam tahap siklus pengembangan"></div>
+<div class="detail">
+<section class="panel" aria-live="polite"><div class="k" id="d-k"></div><h2 id="d-t"></h2>
+<div class="prinsip" id="d-prinsip"></div><p id="d-d"></p>
+<div class="k">Skill di tahap ini (dari repo)</div><div class="skills" id="d-skills"></div>
+<label class="gate"><input type="checkbox" id="gate"><span id="d-gate"></span></label></section>
+<aside class="side"><div class="k">Anatomi tiap skill</div><h3>Proses, bukan prosa.</h3>
+<p>Setiap <code>SKILL.md</code>: frontmatter name+description, Overview, When to Use, Process, tabel anti-rasionalisasi (alasan agen melewati langkah + sanggahannya), Red Flags, dan Verification. “Kelihatannya benar” tidak pernah cukup — harus ada bukti.</p>
+<div class="k">Gerbang lolos</div><div class="meter"><i id="meter"></i></div>
+<p id="meter-t">0 dari 6 tahap ditandai lolos. Centang gerbang di panel kiri setelah buktinya ada.</p>
+<p>Di luar enam tahap: meta-skill <code>using-agent-skills</code> memetakan pekerjaan masuk ke skill yang tepat, 5 persona agen (code-reviewer, test-engineer, security-auditor, web-performance-auditor, accessibility-auditor), dan 7 checklist referensi.</p></aside>
+</div>
+<div class="extra"><span>4 perintah lintas tahap:</span>
+<span class="chip">/constraints — tetapkan standar sekali, tegakkan di mana-mana</span>
+<span class="chip">/webperf — ukur sebelum optimasi</span>
+<span class="chip">/a11y — otomasi itu smoke test</span>
+<span class="chip">/code-simplify — kejelasan di atas kepintaran</span></div>
+<footer>Sepuluh slash command memetakan siklusnya; skill juga aktif otomatis dari konteks (desain API memicu <b>api-and-interface-design</b>, UI memicu <b>frontend-ui-engineering</b>). <b>/build auto</b> menjalankan rencana yang sudah disetujui sekali jalan — tetap TDD dan commit per tugas, berhenti saat gagal atau langkah berisiko. Sumber: github.com/addyosmani/agent-skills (MIT, © 2025 Addy Osmani).</footer>
+</div>
+<script>
+const S=[
+{no:'01 · DEFINE',t:'Define',cmd:'/spec',sub:'Idea Refine → Spec PRD',prinsip:'Spec sebelum kode.',
+d:'Klarifikasi apa yang dibangun sebelum satu baris kode ditulis. Spec adalah sumber kebenaran bersama: tujuan, perintah, struktur, gaya kode, pengujian, dan batasan.',
+skills:['interview-me','idea-refine','spec-driven-development','constraint-driven-development'],
+gate:'Gerbang: spec tertulis dan disetujui manusia sebelum lanjut ke Plan.'},
+{no:'02 · PLAN',t:'Plan',cmd:'/plan',sub:'Spec → tugas atomik',prinsip:'Tugas kecil dan atomik.',
+d:'Pecah spec jadi tugas kecil yang bisa diverifikasi, lengkap dengan kriteria penerimaan dan urutan dependensi. Satu tugas = satu satuan kerja yang bisa dibuktikan selesai.',
+skills:['planning-and-task-breakdown'],
+gate:'Gerbang: tiap tugas punya kriteria penerimaan dan urutan dependensi yang jelas.'},
+{no:'03 · BUILD',t:'Build',cmd:'/build',sub:'Code Impl, irisan vertikal',prinsip:'Satu irisan dalam satu waktu.',
+d:'Bangun bertahap: irisan vertikal tipis, implementasi–uji–verifikasi–commit. Keputusan framework ditambatkan ke dokumentasi resmi, dan keputusan berisiko ditantang dengan tinjauan adversarial konteks segar.',
+skills:['incremental-implementation','test-driven-development','context-engineering','source-driven-development','doubt-driven-development','frontend-ui-engineering','api-and-interface-design'],
+gate:'Gerbang: tiap irisan teruji dan ter-commit sebelum irisan berikutnya.'},
+{no:'04 · VERIFY',t:'Verify',cmd:'/test',sub:'Test Debug, buktikan jalan',prinsip:'Tes adalah bukti.',
+d:'Buktikan ia bekerja: piramida tes 80/15/5, red-green-refactor, data runtime nyata dari Chrome DevTools, dan triase lima langkah saat gagal — reproduksi, lokalisasi, perkecil, perbaiki, jaga.',
+skills:['browser-testing-with-devtools','debugging-and-error-recovery'],
+gate:'Gerbang: tes hijau dengan bukti keluaran, bukan klaim “seharusnya jalan”.'},
+{no:'05 · REVIEW',t:'Review',cmd:'/review',sub:'QA Gate sebelum merge',prinsip:'Tingkatkan kesehatan kode.',
+d:'Gerbang kualitas sebelum merge: review lima sumbu dengan label keparahan Nit/Optional/FYI, penyederhanaan tanpa mengubah perilaku, keamanan OWASP, performa terukur, dan aksesibilitas WCAG 2.2 AA.',
+skills:['code-review-and-quality','code-simplification','security-and-hardening','performance-optimization','accessibility-engineering'],
+gate:'Gerbang: review lima sumbu selesai; temuan wajib sudah ditangani atau dicatat.'},
+{no:'06 · SHIP',t:'Ship',cmd:'/ship',sub:'Go Live, rilis bertahap',prinsip:'Lebih cepat lebih aman.',
+d:'Rilis dengan percaya diri: trunk-based development dan commit atomik, pipeline CI/CD shift-left, migrasi/depresiasi terencana, ADR yang mencatat mengapa, observabilitas sejak dibangun, dan checklist pra-rilis dengan jalur rollback.',
+skills:['git-workflow-and-versioning','ci-cd-and-automation','deprecation-and-migration','documentation-and-adrs','observability-and-instrumentation','shipping-and-launch'],
+gate:'Gerbang: checklist pra-rilis lolos dan rollback siap sebelum go live.'}];
+const board=document.getElementById('board');let cur=0;const passed=new Set();
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='stage';b.setAttribute('role','tab');
+b.innerHTML='<span class="no">'+s.no+'</span><span class="done">✓ LOLOS</span><h2>'+s.t+'</h2><span class="cmd">'+s.cmd+'</span><p>'+s.sub+'</p><span class="arrow">›</span>';
+b.addEventListener('click',()=>show(i));board.append(b)});
+function show(i){cur=i;const s=S[i];
+document.querySelectorAll('.stage').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('passed',passed.has(j))});
+document.getElementById('d-k').textContent=s.no+' · perintah '+s.cmd;
+document.getElementById('d-t').textContent=s.t+' — '+s.sub;
+document.getElementById('d-prinsip').textContent='Prinsip kunci: '+s.prinsip;
+document.getElementById('d-d').textContent=s.d;
+document.getElementById('d-skills').innerHTML=s.skills.map(x=>'<span class="chip"><b>skills/</b>'+x+'</span>').join('');
+document.getElementById('d-gate').textContent=s.gate;
+document.getElementById('gate').checked=passed.has(i)}
+document.getElementById('gate').addEventListener('change',e=>{
+if(e.target.checked)passed.add(cur);else passed.delete(cur);
+document.querySelectorAll('.stage').forEach((b,j)=>b.classList.toggle('passed',passed.has(j)));
+document.getElementById('meter').style.width=(passed.size/6*100)+'%';
+document.getElementById('meter-t').textContent=passed.size+' dari 6 tahap ditandai lolos.'+(passed.size===6?' Semua gerbang lolos — siap ship.':' Centang gerbang di panel kiri setelah buktinya ada.')});
+show(0);
+</script></body></html>

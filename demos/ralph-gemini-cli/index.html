@@ -1,0 +1,110 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ralph (Gemini CLI) — loop agen yang mengoreksi diri</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e4d8;color:#1a1a17;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 40px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6e6656}
+.badge{background:#1a1a17;color:#9be15d;padding:6px 12px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.03;margin:18px 0 8px;letter-spacing:-.02em;max-width:16em}h1 em{color:#3d7a1e;font-style:normal}
+.lede{font-size:16.5px;line-height:1.55;max-width:56em;margin:0 0 16px}.lede code{font:600 13.5px ui-monospace,monospace;background:#d9d0b8;padding:1px 6px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.9fr);gap:16px}
+.term{background:#141613;color:#d7e8c8;border:2px solid #1a1a17;box-shadow:7px 7px 0 #c9bfa4;display:flex;flex-direction:column}
+.term-head{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #ffffff2a;font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9be15d}
+.log{padding:14px 16px;font:13.5px/1.75 ui-monospace,Menlo,monospace;min-height:340px;white-space:pre-wrap;word-break:break-word}
+.log .cmd{color:#fff;font-weight:700}.log .hook{color:#f2c94c}.log .ok{color:#9be15d}.log .dim{color:#8a9484}.log .stop{color:#ff9d7a;font-weight:700}
+.cursor{display:inline-block;width:9px;height:16px;background:#9be15d;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.panel{background:#f7f3e8;border:2px solid #1a1a17;padding:18px}
+.panel h2{margin:0 0 10px;font-size:19px}
+.panel label{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6e6656;margin:14px 0 6px}
+.panel select,.panel input[type=text]{width:100%;font:14px system-ui,sans-serif;padding:9px 10px;border:1.5px solid #1a1a17;background:#fffdf4}
+.panel input[type=range]{width:100%;accent-color:#3d7a1e}
+.val{font:700 13px ui-monospace,monospace;color:#3d7a1e}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+button{font:700 13.5px system-ui,sans-serif;padding:11px 16px;border:1.5px solid #1a1a17;background:#fffdf4;cursor:pointer}
+button.primary{background:#3d7a1e;color:#fff;border-color:#3d7a1e}button:disabled{opacity:.45;cursor:default}
+.state{background:#141613;color:#d7e8c8;font:12.5px/1.7 ui-monospace,monospace;padding:12px 14px;margin-top:16px;white-space:pre-wrap}
+.state b{color:#f2c94c}
+.note{font-size:13px;line-height:1.55;color:#5c5546;margin:12px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.card{border:1.5px solid #1a1a17;background:#f7f3e8;padding:15px}.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:0;line-height:1.55;font-size:14px;color:#44403a}.card code{font:600 12.5px ui-monospace,monospace;background:#e2dbc8;padding:1px 5px}
+footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6e6656;border-top:1px solid #c9bfa4;padding-top:12px}
+:focus-visible{outline:3px solid #3d7a1e;outline-offset:2px}
+@media(max-width:880px){.stage{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style></head><body><div class="wrap">
+<header class="top"><span>gemini-cli-extensions/ralph · v1.0.1 · Apache-2.0</span><span class="badge">Referensi · loop agen</span></header>
+<h1>Satu prompt, diulang sampai <em>benar-benar selesai</em>.</h1>
+<p class="lede">Ralph adalah loop pengembangan self-referential untuk Gemini CLI: hook <code>AfterAgent</code> mencegat akhir tiap turn, membersihkan konteks percakapan, lalu memulai turn baru dengan prompt asli yang sama persis. Agen dipaksa membaca keadaan file saat ini — bukan ingatan chat yang basi. Simulasi di bawah memakai parameter asli repo.</p>
+<div class="stage">
+<div class="term"><div class="term-head"><span>gemini -s -y · sandbox + YOLO</span><span id="iter-label">siap</span></div>
+<div class="log" id="log" aria-live="polite"></div></div>
+<aside class="panel"><h2>Parameter loop</h2>
+<label for="task">Tugas (contoh dari README)</label>
+<select id="task">
+<option value="0">Build a Python CLI task manager with full test coverage.</option>
+<option value="1">Build a REST API for todos, CRUD + tests &gt;80% coverage.</option>
+<option value="2">Refactor the authentication module.</option></select>
+<label for="max">--max-iterations <span class="val" id="max-val">5</span> (bawaan repo: 5)</label>
+<input type="range" id="max" min="1" max="20" value="5">
+<label for="promise">--completion-promise</label>
+<input type="text" id="promise" value="DONE">
+<label for="skenario">Skenario simulasi</label>
+<select id="skenario"><option value="selesai">Agen selesai di iterasi 3</option>
+<option value="gagal">Agen tidak pernah selesai (kena batas)</option></select>
+<div class="btns"><button class="primary" id="run">▶ Jalankan /ralph:loop</button>
+<button id="cancel" disabled>/ralph:cancel</button><button id="reset">Reset</button></div>
+<div class="state" id="state"></div>
+<p class="note">Kondisi berhenti ada tiga: agen mengeluarkan <b>&lt;promise&gt;TEKS&lt;/promise&gt;</b>, iterasi mencapai <b>--max-iterations</b>, atau pengguna menjalankan <b>/ralph:cancel</b>. Selalu pasang batas iterasi sebagai pengaman.</p>
+</aside></div>
+<div class="cols">
+<div class="card"><h3>Konteks stabil, tanpa compaction</h3><p>Prompt tidak pernah berubah antar-iterasi dan konteks turn sebelumnya dibersihkan. Pekerjaan bertahan di file dan riwayat git, bukan di chat.</p></div>
+<div class="card"><h3>Ghost protection</h3><p>Loop terinterupsi lalu tugas baru dimulai? Hook mendeteksi prompt tidak cocok dan membersihkan state diam-diam, tidak membajak percakapan baru.</p></div>
+<div class="card"><h3>Pasang &amp; syarat</h3><p><code>gemini extensions install https://github.com/gemini-cli-extensions/ralph --auto-update</code>, lalu aktifkan <code>hooksConfig.enabled</code> dan <code>context.includeDirectories</code> di <code>~/.gemini/settings.json</code>.</p></div>
+<div class="card"><h3>Keamanan</h3><p>Jalankan di sandbox (<code>gemini -s -y</code>) dan batasi tool: README menyarankan mengecualikan <code>git push</code> dari perintah yang diizinkan selama loop.</p></div>
+</div>
+<footer>Terinspirasi artikel “Ralph” Geoffrey Huntley (“Ralph is a Bash loop”). Perintah lain: <b>/ralph:help</b>. Setelah uninstall, entri <code>includeDirectories</code> wajib dihapus manual dari settings.json, kalau tidak Gemini CLI gagal start. Simulasi ini tidak menjalankan Gemini CLI sungguhan. Sumber: github.com/gemini-cli-extensions/ralph.</footer>
+</div>
+<script>
+const TASKS=[{t:'Build a Python CLI task manager with full test coverage.',steps:['tulis tests/test_tasks.py — 9 tes, semua merah','implementasi tasks.py: add/list/done','7/9 hijau; perbaiki parsing tanggal','9/9 hijau, coverage penuh']},
+{t:'Build a REST API for todos. When all CRUD endpoints are working and all tests pass with >80% coverage, you\'re complete.',steps:['scaffold endpoint /todos + tes CRUD','POST/GET jalan; PUT/DELETE masih 501','CRUD lengkap; coverage 74%','coverage 86%, semua tes hijau']},
+{t:'Attempt to refactor the authentication module.',steps:['petakan pemanggil auth.py, tes karakterisasi','pisahkan token.py dari session.py','tes hijau, duplikasi turun','review mandiri: tidak ada regresi']}];
+const log=document.getElementById('log'),stateEl=document.getElementById('state'),label=document.getElementById('iter-label');
+let timer=null,running=false;
+function state(cur,max,promise,aktif){stateEl.innerHTML='// .gemini/ralph/state.json\n{\n  "current_iteration": <b>'+cur+'</b>,\n  "max_iterations": <b>'+max+'</b>,\n  "completion_promise": <b>'+(promise?'"'+promise+'"':'null')+'</b>,\n  "active": <b>'+aktif+'</b>\n}'}
+function idle(){const max=+document.getElementById('max').value,p=document.getElementById('promise').value.trim();
+log.innerHTML='<span class="dim">$ gemini -s -y\nSiap. Atur parameter lalu jalankan loop.\nPrompt yang sama akan diumpankan ulang tiap turn;\nkonteks percakapan dibersihkan, file tetap.</span> <span class="cursor"></span>';
+label.textContent='siap';state(0,max,p,false)}
+document.getElementById('max').addEventListener('input',e=>{document.getElementById('max-val').textContent=e.target.value;if(!running)idle()});
+document.getElementById('promise').addEventListener('input',()=>{if(!running)idle()});
+function line(html){log.innerHTML+=html+'\n';log.scrollTop=log.scrollHeight}
+function stopButtons(){running=false;document.getElementById('run').disabled=false;document.getElementById('cancel').disabled=true}
+document.getElementById('run').addEventListener('click',()=>{
+const task=TASKS[+document.getElementById('task').value],max=+document.getElementById('max').value;
+const promise=document.getElementById('promise').value.trim()||'DONE';
+const gagal=document.getElementById('skenario').value==='gagal';
+running=true;document.getElementById('run').disabled=true;document.getElementById('cancel').disabled=false;
+log.innerHTML='';line('<span class="cmd">/ralph:loop "'+task.t+'" --max-iterations '+max+' --completion-promise "'+promise+'"</span>');
+line('<span class="dim">setup.sh: state ditulis ke .gemini/ralph/state.json</span>');
+let i=0;const selesaiDi=3;
+function tick(){i++;label.textContent='iterasi '+i+' / '+max;state(i,max,promise,true);
+line('\n<span class="hook">— turn '+i+' · prompt asli diumpankan, konteks lama dibersihkan —</span>');
+line('agen membaca file saat ini… '+(gagal?'mencoba pendekatan lain, tes masih merah':task.steps[Math.min(i-1,task.steps.length-1)]));
+if(!gagal&&i>=selesaiDi){line('<span class="ok">semua kriteria selesai terpenuhi.</span>');
+line('<span class="ok">&lt;promise&gt;'+promise+'&lt;/promise&gt;</span>');
+line('<span class="hook">hook AfterAgent: promise cocok → loop berhenti.</span>');
+label.textContent='selesai · iterasi '+i;state(i,max,promise,false);stopButtons();return}
+if(i>=max){line('<span class="stop">max_iterations ('+max+') tercapai → hook menghentikan loop.</span>');
+line('<span class="dim">Pengaman bekerja: tanpa batas ini loop bisa jalan selamanya.</span>');
+label.textContent='berhenti · batas iterasi';state(i,max,promise,false);stopButtons();return}
+line('<span class="hook">hook AfterAgent mencegat exit → turn baru dimulai.</span>');
+timer=setTimeout(tick,1100)}
+timer=setTimeout(tick,500)});
+document.getElementById('cancel').addEventListener('click',()=>{clearTimeout(timer);
+line('\n<span class="stop">/ralph:cancel — loop dihentikan, state dibersihkan.</span>');
+label.textContent='dibatalkan';const max=+document.getElementById('max').value;
+state(0,max,document.getElementById('promise').value.trim(),false);stopButtons()});
+document.getElementById('reset').addEventListener('click',()=>{clearTimeout(timer);stopButtons();idle()});
+idle();
+</script></body></html>

@@ -1,0 +1,220 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Browser One-Shot Three.js — pola satu prompt, demo sepeda prosedural</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#20301f;--mut:#5f705c;--paper:#f7f3df;--sun:#e8a812;--green:#3e7d32;--red:#c23b2e;--line:#ddd3ae}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:24px 20px 44px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.top .badge{background:var(--green);color:#fff;border-radius:99px;padding:6px 14px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;margin:18px 0 10px;letter-spacing:-.02em;max-width:16em}
+h1 em{color:var(--green);font-style:normal}
+.lede{font-size:16.5px;line-height:1.6;max-width:50em;color:#3a4a38;margin:0 0 18px}
+.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:18px}
+.scene{position:relative;border:2px solid var(--ink);background:#a8d8ea;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.hud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:8px;font:800 14px ui-monospace,monospace;color:#20301f}
+.hud span{background:#f7f3dfd9;border:1.5px solid var(--ink);padding:5px 10px;border-radius:99px}
+.msg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#20301fe8;color:#f7f3df;
+ padding:16px 22px;border-radius:12px;text-align:center;font-weight:700;line-height:1.5;display:none;max-width:86%}
+.panel{background:#fffdf0;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:21px}.panel p{margin:0;font-size:14.5px;line-height:1.6;color:#3a4a38}
+.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+blockquote{margin:0;border-left:4px solid var(--sun);background:#fbf6dd;padding:12px 14px;font-size:14px;line-height:1.6}
+blockquote footer{margin-top:8px;font:700 11px ui-monospace,monospace;color:var(--mut)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 14px system-ui,sans-serif;padding:11px 16px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--green)}button.primary{background:var(--green);border-color:var(--green);color:#fff}
+button.pad{flex:1;font-size:20px;padding:14px 0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
+.card{border-top:3px solid var(--green);padding:14px 2px}.card h2{font-size:19px;margin:0 0 10px}
+.card ol,.card ul{margin:0;padding-left:20px;font-size:14.5px;line-height:1.65;color:#3a4a38}
+code{font-family:ui-monospace,monospace;font-size:13px;background:#efe7c8;padding:1px 5px}
+footer.page{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+@media(max-width:840px){.stage{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="top"><span>Klaster game browser one-shot · Three.js · satu entri pola</span><span class="badge">Playable · prosedural</span></header>
+<h1>Satu paragraf prompt, <em>satu game yang bisa dimainkan</em>.</h1>
+<p class="lede">Galeri Astra penuh klaim “one-shot”: game browser @theo, balap formula Three.js @mindblown_ai, RPG gotik dan dunia sepeda @TokenGremlin, scene Three.js @norio. Entri ini tidak meniru satu pun game itu — ia membuktikan polanya: dunia prosedural tanpa aset, loop jelas, kontrol langsung. Di bawah: bersepeda di jalan tanah berkelok melewati ladang bunga matahari, tiang listrik, dan pulau kastel melayang. Kumpulkan bunga, hindari batu.</p>
+<div class="stage">
+<div class="scene">
+<canvas id="cv" width="920" height="540" aria-label="Game sepeda prosedural: jalan tanah, ladang bunga matahari, kastel melayang"></canvas>
+<div class="hud"><span id="score">Skor 0</span><span id="dist">0 m</span><span id="lives">♥♥♥</span></div>
+<div class="msg" id="msg"></div>
+</div>
+<aside class="panel">
+<span class="zone">Prompt yang dibagikan penulis</span>
+<blockquote>“Build a beautiful third-person 3D cycling game in Three.js, featuring endless sunflower fields, lush rolling green hills, winding dirt paths, towering power lines, and a majestic floating castle island in the sky.”
+<footer>— @TokenGremlin, dari thread-nya (kutipan dipotong; lanjutannya soal estetika, awan, fisika sepeda, jubah merah diringkas di dossier)</footer></blockquote>
+<blockquote>“Build me a granturismo like game, incredible graphics, use blender for all the assets. Your task is not just to reproduce the current state of the art, but to surpass it.”
+<footer>— @skirano (Pietro Schirano), dari thread-nya</footer></blockquote>
+<p><b>Pola promptnya:</b> genre + stack + daftar elemen visual konkret + satu tuntutan mutu. Median prompt di galeri hanya 161 karakter — bukan spesifikasi teknis panjang.</p>
+<div class="controls"><button class="primary" id="start">Mulai / ulang</button><button id="pause">Jeda</button></div>
+<div class="controls"><button class="pad" id="left" aria-label="Ke kiri">◀</button><button class="pad" id="right" aria-label="Ke kanan">▶</button></div>
+<p>Kontrol: <b>← →</b> atau <b>A/D</b>, tombol di atas untuk sentuh. Kecepatan naik tiap 250 m. Tabrakan batu = hilang satu hati.</p>
+</aside></div>
+
+<div class="cols">
+<section class="card"><h2>Resep pola one-shot (yang bisa diulang)</h2><ol>
+<li><b>Satu file, stack disebut di prompt:</b> Three.js via CDN import map versi dipin, atau canvas seperti demo offline ini.</li>
+<li><b>Dunia dari primitif:</b> bukit, tiang, bunga, kastel semua geometri berkode — nol file aset, nol lisensi gambar.</li>
+<li><b>Dunia bergerak, pemain diam:</b> objek didaur ulang (object pool), kecepatan naik perlahan.</li>
+<li><b>Loop 10 detik pertama jelas:</b> kumpulkan X, hindari Y, skor terlihat, kalah mungkin.</li>
+<li><b>Verifikasi dimainkan:</b> buka, main 60 detik, cek tabrakan/skor/game-over — bukan percaya video.</li></ol></section>
+<section class="card"><h2>Klaster sumber (metadata galeri)</h2><ul>
+<li>@theo — “Slopwater: browser game”, 30 dtk, tanpa prompt.</li>
+<li>@mindblown_ai — balap formula Three.js “one-shotted”, playable di browser (tautan di postingan, tidak dibuka).</li>
+<li>@TokenGremlin — RPG gotik Three.js 55,5 dtk + dunia sepeda 50,9 dtk berprompt di atas.</li>
+<li>@norio — scene Three.js “under 40 minutes, one shot”, penulis sendiri mencatat sign terbalik &amp; Z-fighting.</li>
+<li>Klaim waktu/quota/model adalah klaim penulis; belum terverifikasi.</li></ul></section>
+<section class="card"><h2>Batas jujur</h2><ul>
+<li>Game ini orisinal prosedural canvas (offline), <b>bukan</b> game penulis mana pun dan bukan Three.js — stack aslinya dicatat, demo memilih canvas agar satu file tanpa CDN.</li>
+<li>Tidak ada IP pihak ketiga: kastel generik, tanpa merek game balap.</li>
+<li>Fidelitas: <b>partial terhalang</b> — game/video sumber tidak dimainkan/ditonton; yang direkreasi polanya.</li></ul></section>
+</div>
+<footer class="page">Atribusi: metadata galeri Astra (data.json diperbarui 2026-12-13, dibuka 2026-12-15) untuk @theo, @mindblown_ai, @TokenGremlin, @norio, @skirano. Prompt dikutip pendek berkredit sesuai dossier <code>research/oneshot-threejs-browser-game.md</code>; video/game penulis tidak disalin.</footer>
+</div>
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),$=id=>document.getElementById(id);
+let run=false,paused=false,over=false,t=0,dist=0,score=0,lives=3,speed=3.2,px=0,steer=0,items=[],spawn=0,last=0;
+function reset(){dist=0;score=0;lives=3;speed=3.2;px=0;items=[];spawn=0;over=false;paused=false;run=true;$('msg').style.display='none';}
+function roadCenter(z){return 460+Math.sin((dist+z)*0.012)*120+Math.sin((dist+z)*0.004)*60;}
+function draw(){
+ const W=920,H=540,horizon=210;
+ const sky=x.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,'#7ec3e8');sky.addColorStop(1,'#dff2e4');
+ x.fillStyle=sky;x.fillRect(0,0,W,horizon+2);
+ // pulau kastel melayang
+ const cx=690+Math.sin(t*.0004)*8,cy=86+Math.sin(t*.0011)*5;
+ x.fillStyle='#8a7a5c';x.beginPath();x.moveTo(cx-72,cy+34);x.lineTo(cx+72,cy+34);x.lineTo(cx+18,cy+86);x.lineTo(cx-24,cy+86);x.closePath();x.fill();
+ x.fillStyle='#5d8a4a';x.fillRect(cx-78,cy+24,156,14);
+ x.fillStyle='#e8e0cc';x.fillRect(cx-34,cy-34,68,60);x.fillRect(cx-58,cy-14,22,40);x.fillRect(cx+38,cy-20,22,46);
+ x.fillStyle='#7a4a8a';
+ [[-38,76,-34,-66],[-62,30,-14,-36],[34,30,-20,-42]].forEach(r=>{
+   x.beginPath();x.moveTo(cx+r[0],cy+r[2]);x.lineTo(cx+r[0]+r[1]/2,cy+r[3]);
+   x.lineTo(cx+r[0]+r[1],cy+r[2]);x.closePath();x.fill();});
+ x.fillStyle='#3a2f4a';x.fillRect(cx-7,cy+2,14,24);
+ x.fillStyle='rgba(255,255,255,.85)';
+ [[140,64,54],[210,52,38],[420,44,44]].forEach(c=>{x.beginPath();x.ellipse(c[0],c[1],c[2],14,0,0,7);x.fill();});
+ // bukit
+ x.fillStyle='#6fa85c';x.beginPath();x.moveTo(0,horizon);
+ for(let i=0;i<=W;i+=40)x.lineTo(i,horizon-26-Math.sin(i*.011+2)*22-Math.sin(i*.004)*14);
+ x.lineTo(W,horizon);x.closePath();x.fill();
+ x.fillStyle='#87bd6d';x.fillRect(0,horizon,W,H-horizon);
+ // ladang: baris bunga matahari perspektif
+ for(let row=0;row<16;row++){
+   const z=((row*46+(dist*8)%46))/736, yy=horizon+Math.pow(z,1.7)*(H-horizon), sc=.25+z*1.5;
+   const rc=roadCenter(z*520), rw=26+z*250;
+   for(let s=-1;s<=1;s+=2)for(let k=0;k<5;k++){
+     const fx=rc+s*(rw+34+k*(30+z*66)+((row*37+k*53)%23)), fy=yy+((k*29+row*13)%17)-8;
+     if(fx<-20||fx>W+20)continue;
+     x.strokeStyle='#3e7d32';x.lineWidth=2*sc;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx,fy-15*sc);x.stroke();
+     x.fillStyle='#e8a812';for(let p=0;p<8;p++){const a=p/8*6.283;
+       x.beginPath();x.ellipse(fx+Math.cos(a)*6*sc,fy-18*sc+Math.sin(a)*6*sc,4.6*sc,2.6*sc,a,0,7);x.fill();}
+     x.fillStyle='#6b4423';x.beginPath();x.arc(fx,fy-18*sc,4.4*sc,0,7);x.fill();
+   }
+ }
+ // jalan tanah berkelok (strip perspektif)
+ for(let i=24;i>=0;i--){
+   const z0=i/25,z1=(i+1)/25;
+   const y0=horizon+Math.pow(z0,1.7)*(H-horizon),y1=horizon+Math.pow(z1,1.7)*(H-horizon);
+   const c0=roadCenter(z0*520),c1=roadCenter(z1*520),w0=24+z0*248,w1=24+z1*248;
+   x.fillStyle=i%2?'#c9a468':'#bd975c';
+   x.beginPath();x.moveTo(c0-w0,y0);x.lineTo(c0+w0,y0);x.lineTo(c1+w1,y1);x.lineTo(c1-w1,y1);x.closePath();x.fill();
+ }
+ // tiang listrik kanan jalan + kabel
+ x.strokeStyle='#33261a';
+ let prev=null;
+ for(let i=0;i<7;i++){
+   const z=((i*120+(dist*8)%120))/840, yy=horizon+Math.pow(z,1.7)*(H-horizon), sc=.2+z*1.6;
+   const pxp=roadCenter(z*520)+44+z*300, top=yy-118*sc;
+   x.lineWidth=5.5*sc;x.beginPath();x.moveTo(pxp,yy);x.lineTo(pxp,top);x.stroke();
+   x.lineWidth=3*sc;x.beginPath();x.moveTo(pxp-26*sc,top+10*sc);x.lineTo(pxp+26*sc,top+10*sc);x.stroke();
+   if(prev){x.lineWidth=1.4;x.beginPath();
+     x.moveTo(prev[0]-26*prev[2],prev[1]+10*prev[2]);
+     x.quadraticCurveTo((prev[0]+pxp)/2,Math.max(prev[1],top)+26,pxp-26*sc,top+10*sc);x.stroke();
+     x.beginPath();x.moveTo(prev[0]+26*prev[2],prev[1]+10*prev[2]);
+     x.quadraticCurveTo((prev[0]+pxp)/2,Math.max(prev[1],top)+26,pxp+26*sc,top+10*sc);x.stroke();}
+   prev=[pxp,top,sc];
+ }
+ // item: bunga bonus / batu
+ items.forEach(it=>{
+   const z=it.z, yy=horizon+Math.pow(z,1.7)*(H-horizon), sc=.25+z*1.7;
+   const ix=roadCenter(z*520)+it.lane*(16+z*170);
+   if(it.type==='flower'){
+     x.fillStyle='#e8a812';for(let p=0;p<8;p++){const a=p/8*6.283+t*.004;
+       x.beginPath();x.ellipse(ix+Math.cos(a)*11*sc,yy-16*sc+Math.sin(a)*11*sc,8*sc,4.4*sc,a,0,7);x.fill();}
+     x.fillStyle='#6b4423';x.beginPath();x.arc(ix,yy-16*sc,7.5*sc,0,7);x.fill();
+   }else{
+     x.fillStyle='#7d7d78';x.beginPath();
+     x.moveTo(ix-20*sc,yy);x.lineTo(ix-12*sc,yy-20*sc);x.lineTo(ix+6*sc,yy-26*sc);
+     x.lineTo(ix+20*sc,yy-8*sc);x.lineTo(ix+16*sc,yy);x.closePath();x.fill();
+     x.fillStyle='#9a9a94';x.beginPath();x.moveTo(ix-12*sc,yy-20*sc);x.lineTo(ix+6*sc,yy-26*sc);x.lineTo(ix+2*sc,yy-10*sc);x.closePath();x.fill();
+   }
+ });
+ // pesepeda (tampak belakang, jubah merah berkibar)
+ const bx=roadCenter(500)+px*185,by=452,ped=Math.sin(t*.02)*10,lean=steer*10;
+ x.save();x.translate(bx,by);x.scale(1.55,1.55);x.rotate(lean*.004);
+ x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(0,44,44,9,0,0,7);x.fill();
+ x.fillStyle='#c23b2e';x.beginPath();x.moveTo(-6,-58);
+ x.quadraticCurveTo(-52,-28+Math.sin(t*.012)*8,-42,14);x.quadraticCurveTo(-12,-8,-2,-2);
+ x.lineTo(8,-40);x.closePath();x.fill(); // jubah
+ x.strokeStyle='#26303a';x.lineWidth=5;x.lineCap='round';
+ x.beginPath();x.moveTo(0,6);x.lineTo(-13,30+ped*.4);x.stroke(); // kaki kiri
+ x.beginPath();x.moveTo(0,6);x.lineTo(13,30-ped*.4);x.stroke();
+ x.strokeStyle='#8a2f24';x.lineWidth=6;
+ x.beginPath();x.moveTo(0,-52);x.lineTo(-24,-34);x.stroke();
+ x.beginPath();x.moveTo(0,-52);x.lineTo(24,-34);x.stroke(); // lengan ke setang
+ x.strokeStyle='#26303a';x.lineWidth=4;
+ x.beginPath();x.moveTo(-26,-32);x.lineTo(26,-32);x.stroke(); // setang
+ x.fillStyle='#31597a';x.beginPath();x.moveTo(-13,-58);x.lineTo(13,-58);x.lineTo(9,-6);x.lineTo(-9,-6);x.closePath();x.fill(); // badan
+ x.fillStyle='#e8b48a';x.beginPath();x.arc(0,-70,12,0,7);x.fill(); // kepala
+ x.fillStyle='#e8dcc0';x.beginPath();x.ellipse(0,-78,19,6,0,0,7);x.fill(); // topi jerami
+ x.fillRect(-10,-88,20,11);
+ x.strokeStyle='#26303a';x.lineWidth=4;
+ x.beginPath();x.ellipse(-13,36,7,17,0,0,7);x.stroke();
+ x.beginPath();x.ellipse(13,36,7,17,0,0,7);x.stroke();
+ x.lineWidth=3.4;x.beginPath();x.moveTo(-13,36);x.lineTo(0,4);x.lineTo(13,36);x.stroke();
+ x.restore();
+ $('score').textContent='Skor '+score;
+ $('dist').textContent=Math.floor(dist)+' m · '+speed.toFixed(1)+'×';
+ $('lives').textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(3-Math.max(0,lives));
+}
+function step(ts){
+ requestAnimationFrame(step);
+ const dt=Math.min(50,ts-last||16);last=ts;
+ if(run&&!paused&&!over){
+   t+=dt;dist+=speed*dt/90;speed=3.2+Math.floor(dist/250)*.45;
+   px=Math.max(-1,Math.min(1,px+steer*dt*.0022));
+   spawn-=dt;
+   if(spawn<=0){spawn=650+Math.random()*500;
+     items.push({z:0.02,lane:[-0.72,0,0.72][Math.floor(Math.random()*3)],
+       type:Math.random()<.55?'flower':'rock'});}
+   items.forEach(it=>it.z+=dt*.00042*speed);
+   items=items.filter(it=>{
+     if(it.z>0.97){
+       if(Math.abs(it.lane-px)<0.42){
+         if(it.type==='flower')score+=25;
+         else{lives--;if(lives<=0){over=true;
+           const m=$('msg');m.innerHTML='Selesai! Skor '+score+' · '+Math.floor(dist)+' m<br>Klik “Mulai / ulang” untuk main lagi.';
+           m.style.display='block';}}
+       }
+       return false;
+     }return true;});
+ }else if(!run){t+=dt;dist+=dt*.012;} // mode atraksi sebelum mulai
+ draw();
+}
+requestAnimationFrame(step);
+const keys={};
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
+ steer=(keys['arrowright']||keys['d']?1:0)-(keys['arrowleft']||keys['a']?1:0);
+ if(['arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;
+ steer=(keys['arrowright']||keys['d']?1:0)-(keys['arrowleft']||keys['a']?1:0);});
+function hold(id,v){const b=$(id);
+ b.addEventListener('pointerdown',e=>{e.preventDefault();steer=v;});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>steer=0));}
+hold('left',-1);hold('right',1);
+$('start').onclick=reset;
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Lanjut':'Jeda';};
+</script></body></html>

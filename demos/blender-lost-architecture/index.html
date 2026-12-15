@@ -1,0 +1,184 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekonstruksi Arsitektur Hilang di Blender — Crystal Palace prosedural</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#1d2a26;--mut:#5c6d66;--paper:#f3efe4;--acc:#b4552d;--teal:#17635a;--line:#d8d0ba}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 46px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.top .badge{background:var(--teal);color:#fff;border-radius:99px;padding:6px 14px}
+h1{font-size:clamp(36px,5.6vw,64px);line-height:1.02;margin:20px 0 10px;letter-spacing:-.02em;max-width:15em}
+h1 em{color:var(--acc);font-style:italic}
+.lede{font:400 17px/1.6 system-ui,sans-serif;max-width:48em;color:#37463f;margin:0 0 20px}
+.stats{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:18px}
+.stat{flex:1 1 15%;padding:12px 14px 12px 0;min-width:128px}.stat b{display:block;font-size:25px;color:var(--teal)}
+.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:18px}
+.scene{border:1px solid var(--line);background:#dcebe8;position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.tag{position:absolute;left:12px;top:12px;background:#1d2a26e6;color:#f3efe4;font:700 11px ui-monospace,monospace;letter-spacing:.14em;padding:7px 11px;text-transform:uppercase}
+.panel{background:#fffdf4;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:23px;line-height:1.15}.panel p{margin:0;font:400 14.5px/1.6 system-ui,sans-serif;color:#3c4a43}
+.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 14px system-ui,sans-serif;padding:10px 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:#e9e2cb}button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{font:700 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.readout{font:700 14px ui-monospace,monospace;color:var(--teal)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
+.card{border-top:3px solid var(--teal);padding:14px 2px}.card h2{font-size:20px;margin:0 0 10px}
+.card ol,.card ul{margin:0;padding-left:20px;font:400 14.5px/1.65 system-ui,sans-serif;color:#37463f}
+.card b{color:var(--ink)} code{font-family:ui-monospace,monospace;font-size:13px;background:#e9e2cb;padding:1px 5px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font:400 13.5px/1.6 system-ui,sans-serif;color:var(--mut)}
+@media(max-width:840px){.stage{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="top"><span>Blender · rekonstruksi arsitektur hilang · prosedural canvas</span><span class="badge">Motion-3D · 1851</span></header>
+<h1>Bangunan yang hilang, dibangun lagi dari <em>satu modul</em>.</h1>
+<p class="lede">Crystal Palace karya Joseph Paxton di Hyde Park (1851) bukan istana batu: ia kit raksasa besi cor dan kaca — 77 bay memanjang, transept melengkung di tengah menaungi pohon elm yang tidak ditebang, atap <i>ridge-and-furrow</i> bergerigi. Demo ini menggambar ulang logikanya secara prosedural. Geser tahap rekonstruksi, ganti mode, dan seret gambar untuk menggeser sudut pandang.</p>
+<div class="stats">
+<div class="stat"><b>563 m</b><span>panjang · 1.848 kaki</span></div>
+<div class="stat"><b>24 kaki</b><span>modul bay · 7,3 m</span></div>
+<div class="stat"><b>33 m</b><span>tinggi transept</span></div>
+<div class="stat"><b>293.000</b><span>lembar kaca Chance Bros.</span></div>
+<div class="stat"><b>39 minggu</b><span>waktu bangun 1850–51</span></div>
+<div class="stat"><b>1936</b><span>terbakar di Sydenham</span></div>
+</div>
+<div class="stage">
+<div class="scene"><canvas id="cv" width="920" height="520" aria-label="Gambar prosedural Crystal Palace: rangka besi, panel kaca, transept melengkung"></canvas><span class="tag" id="tag">Mode render · tahap 100%</span></div>
+<aside class="panel">
+<span class="zone">Tahap rekonstruksi</span>
+<h2 id="stageTitle">4 · Render kaca &amp; cahaya</h2>
+<p id="stageText">Material kaca transparan, besi dicat, matahari rendah menembus panel. Di Blender tahap ini Cycles/Eevee dengan HDRI — di sini gradien canvas, bukan render penulis.</p>
+<div class="controls" role="group" aria-label="Mode tampilan">
+<button data-mode="ref">Referensi sejarah</button>
+<button data-mode="wire">Wireframe</button>
+<button data-mode="render" class="on">Render</button>
+</div>
+<label for="tahap">Bay terbangun <span class="readout" id="readout">77 / 77 bay</span></label>
+<input id="tahap" type="range" min="0" max="100" value="100" step="1">
+<div class="controls"><button id="play">▶ Putar pembangunan</button><button id="reset">Ulang sudut</button></div>
+<p><b>Seret gambar</b> untuk parallax sudut. Perhatikan: transept hanya muncul setelah bay tengah terbangun — sama seperti urutan modulnya.</p>
+</aside></div>
+
+<div class="cols">
+<section class="card"><h2>Workflow Blender (ringkas, dari sumber publik)</h2><ol>
+<li><b>Kumpulkan referensi:</b> denah, potongan, foto/ukiran publik; catat dimensi yang bertentangan (lebar 408 vs 456 kaki antar-sumber) jangan dirata-rata diam-diam.</li>
+<li><b>Kunci skala:</b> satuan meter, satu bay 7,3 m sebagai jangkar; gambar referensi jadi <i>reference image</i> di tampak depan/samping.</li>
+<li><b>Model satu modul:</b> kolom besi cor, girder, sash bar, satu panel kaca 25×120 cm.</li>
+<li><b>Array + Mirror:</b> modul di-<i>array</i> 77× memanjang, cermin untuk transept; <i>linked duplicate</i> (Alt+D) agar revisi satu bay menyebar.</li>
+<li><b>Atap ridge-and-furrow:</b> prism segitiga 8 kaki diulang; transept dari kurva lengkung + array rusuk.</li>
+<li><b>Material &amp; cahaya:</b> kaca transmisi, besi roughness tinggi, matahari rendah; pohon elm di dalam transept sebagai penanda skala.</li>
+<li><b>Verifikasi:</b> overlay render vs referensi, cek siluet transept dan ritme bay sebelum klaim mirip.</li></ol></section>
+<section class="card"><h2>Kenapa modulnya 24 kaki?</h2><ul>
+<li>Lembar kaca terbesar Chance Brothers saat itu ±10×49 inci.</li>
+<li>Pane jadi sisi miring segitiga atap → alas 4 kaki, dicerminkan jadi gable 8 kaki.</li>
+<li>Tiga unit atap berdampingan = 24 kaki; kubus 24×24 kaki jadi modul struktur.</li>
+<li>Seluruh denah kelipatan modul itu: 77 bay panjang. Bentuk mengikuti batas pabrik — pelajaran utama rekonstruksinya.</li>
+<li>Di Blender artinya: jangan model 563 m sekaligus. Model <i>satu bay yang benar</i>, lalu biarkan modifier bekerja.</li></ul></section>
+<section class="card"><h2>Batas jujur demo ini</h2><ul>
+<li>Gambar prosedural orisinal, <b>bukan</b> scene/render @Dimillian dan bukan tangkapan videonya.</li>
+<li>Item galeri Astra hanya metadata: video 60 dtk, Blender, tanpa prompt. Klaim model “GPT-6.3 Astra” belum terverifikasi.</li>
+<li>Proporsi disederhanakan agar terbaca di 920 px; jumlah panel digambar jauh di bawah 293.000.</li>
+<li>Fidelitas entri: <b>partial terhalang</b> — video sumber tidak ditonton/dibandingkan frame-nya.</li></ul></section>
+</div>
+<footer>Atribusi: kandidat dari galeri Astra — @Dimillian (Thomas Ricouard), “reconstruction of the destroyed Crystal Palace in London”, metadata data.json 2026-12-13, dibuka 2026-12-15. Fakta bangunan dari Britannica/Wikipedia (lihat dossier <code>research/blender-lost-architecture.md</code>). Bangunan aslinya karya Joseph Paxton, 1851; tidak ada aset penulis yang disalin.</footer>
+</div>
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d');
+let mode='render',tahap=100,orbit=0,drag=null,anim=null;
+const $=id=>document.getElementById(id);
+const stages=[
+ [0,'1 · Referensi sejarah','Denah dan ukiran publik dikunci skalanya dulu. Yang tidak diketahui ditandai, bukan dikarang.'],
+ [34,'2 · Wireframe modul','Satu bay 24 kaki: kolom, girder, sash bar. Array mengulanginya 77 kali memanjang.'],
+ [67,'3 · Panel kaca dipasang','293.000 lembar aslinya; di sini panel digambar per bay agar ritmenya terbaca.'],
+ [100,'4 · Render kaca & cahaya','Material kaca transparan, besi dicat, matahari rendah menembus panel. Di Blender tahap ini Cycles/Eevee dengan HDRI — di sini gradien canvas, bukan render penulis.']];
+function pal(){
+ if(mode==='ref')return{sky:'#e8dcc0',sky2:'#d9c69c',glass:'rgba(190,160,105,.28)',iron:'#5a4632',ground:'#b8a071',tree:'#6b6a3d',sun:'#c98f3d',line:'#4a3826'};
+ if(mode==='wire')return{sky:'#10222e',sky2:'#0a1822',glass:'rgba(90,200,230,.06)',iron:'#6fd3e7',ground:'#14303f',tree:'#2e7d6b',sun:'#6fd3e7',line:'#6fd3e7'};
+ return{sky:'#bfe0ea',sky2:'#eaf4ee',glass:'rgba(190,228,238,.55)',iron:'#274b47',ground:'#7fa06a',tree:'#2f6b3a',sun:'#f2b544',line:'#1d3a36'};
+}
+function draw(){
+ const p=pal(),W=920,H=520,bays=Math.round(tahap/100*77);
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,p.sky);g.addColorStop(1,p.sky2);
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle=p.sun;x.beginPath();x.arc(792+orbit*.4,86,34,0,7);x.fill();
+ if(mode!=='wire'){x.fillStyle='rgba(255,255,255,.75)';
+  [[150,70,58],[205,58,40],[650,52,46]].forEach(c=>{x.beginPath();x.ellipse(c[0]+orbit*.25,c[1],c[2],15,0,0,7);x.fill();});}
+ const baseY=438,left=70,right=850,bw=(right-left)/77,depth=orbit; // parallax geser lapisan belakang
+ // lapisan belakang (bay jauh) lebih pucat
+ function building(off,alpha,scaleY){
+  x.save();x.globalAlpha=alpha;x.translate(off,0);
+  const tiers=[[0,262],[10,202],[22,148]]; // [inset bay, y atap]
+  tiers.forEach(([inset,top],ti)=>{
+   const x0=left+inset*bw,x1=right-inset*bw,y0=baseY-(baseY-top)*scaleY;
+   x.fillStyle=p.glass;x.fillRect(x0,y0,x1-x0,baseY-y0);
+   x.strokeStyle=p.iron;x.lineWidth=ti===2?2.4:1.6;
+   // kolom per bay terbangun
+   for(let i=0;i<=77-inset*2;i++){
+     const bayIdx=inset+i; if(bayIdx>=bays&&bayIdx<77-bays) continue;
+     const px=x0+i*bw; x.beginPath();x.moveTo(px,baseY);x.lineTo(px,y0);x.stroke();
+   }
+   // garis lantai + ridge-furrow zigzag di atap
+   [0,.38,.72,1].forEach(f=>{const yy=y0+(baseY-y0)*f;x.beginPath();x.moveTo(x0,yy);x.lineTo(x1,yy);x.stroke();});
+   x.beginPath();
+   for(let px=x0;px<=x1;px+=bw/2){const yy=y0-((px/bw)%1<.5?9:0)*scaleY;px===x0?x.moveTo(px,yy):x.lineTo(px,yy);}
+   x.stroke();
+  });
+  // transept tengah: lengkung + rusuk, muncul bila bay tengah terbangun
+  if(bays>=30){
+   const cx=(left+right)/2,tw=118,th=308*scaleY,ty=baseY-th;
+   x.fillStyle=p.glass;x.beginPath();
+   x.moveTo(cx-tw,baseY);x.lineTo(cx-tw,ty+70);
+   x.quadraticCurveTo(cx-tw,ty,cx,ty);x.quadraticCurveTo(cx+tw,ty,cx+tw,ty+70);
+   x.lineTo(cx+tw,baseY);x.closePath();x.fill();
+   x.strokeStyle=p.iron;x.lineWidth=3;x.stroke();
+   x.lineWidth=1.4;
+   for(let i=-4;i<=4;i++){x.beginPath();x.moveTo(cx+i*tw/4.4,baseY);
+     x.quadraticCurveTo(cx+i*tw/4.4,ty+26,cx,ty+6);x.stroke();}
+   [.25,.5,.75].forEach(f=>{const yy=ty+(baseY-ty)*f;x.beginPath();
+     x.moveTo(cx-tw+8,yy);x.quadraticCurveTo(cx,yy-26*scaleY,cx+tw-8,yy);x.stroke();});
+   // elm di dalam transept
+   x.strokeStyle=p.tree;x.lineWidth=5;x.beginPath();x.moveTo(cx,baseY);x.lineTo(cx,baseY-84*scaleY);x.stroke();
+   x.fillStyle=p.tree;
+   [[-30,-98,17],[-12,-118,20],[14,-122,19],[30,-100,16],[0,-104,18]].forEach(c=>{x.beginPath();
+     x.arc(cx+c[0],baseY+c[1]*scaleY,c[2]*scaleY,0,7);x.fill();});
+  }
+  x.restore();
+ }
+ building(depth*.55,.38,.86);
+ building(0,1,1);
+ // tanah + jalan + figur skala
+ x.fillStyle=p.ground;x.fillRect(0,baseY,W,H-baseY);
+ x.fillStyle=mode==='wire'?'#1d4356':'#c9b98d';
+ x.beginPath();x.moveTo(360,baseY);x.lineTo(560,baseY);x.lineTo(640,H);x.lineTo(280,H);x.closePath();x.fill();
+ x.strokeStyle=p.line;x.lineWidth=1.2;x.beginPath();x.moveTo(0,baseY);x.lineTo(W,baseY);x.stroke();
+ x.fillStyle=p.line;
+ [300,338,596,628].forEach((fx,i)=>{const fy=baseY+26+(i%2)*16;
+   x.beginPath();x.arc(fx,fy-14,4.5,0,7);x.fill();x.fillRect(fx-2.5,fy-10,5,16);});
+ // label dimensi
+ x.fillStyle=p.line;x.font='700 13px ui-monospace,monospace';
+ x.fillText('← 1.848 kaki · 77 bay × 24 kaki →',left,baseY+64);
+ x.fillText('transept 108 kaki →',596,104);
+ x.fillText('elm di dalam transept',596,122);
+ $('readout').textContent=bays+' / 77 bay';
+ $('tag').textContent='Mode '+(mode==='ref'?'referensi sejarah':mode==='wire'?'wireframe':'render')+' · tahap '+tahap+'%';
+ const s=[...stages].reverse().find(s=>tahap>=s[0]- (s[0]===100?1:0))||stages[0];
+ const cur=tahap<34?stages[0]:tahap<67?stages[1]:tahap<100?stages[2]:stages[3];
+ $('stageTitle').textContent=cur[1];$('stageText').textContent=cur[2];
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-mode]').forEach(o=>o.classList.remove('on'));
+ b.classList.add('on');mode=b.dataset.mode;draw();});
+$('tahap').oninput=e=>{tahap=+e.target.value;draw();};
+$('play').onclick=()=>{cancelAnimationFrame(anim);let t=0;
+ const step=()=>{t+=.7;tahap=Math.min(100,Math.round(t));$('tahap').value=tahap;draw();
+  if(t<100)anim=requestAnimationFrame(step);};step();};
+$('reset').onclick=()=>{orbit=0;draw();};
+cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(drag===null)return;
+ orbit=Math.max(-46,Math.min(46,orbit+(e.clientX-drag)*.35));drag=e.clientX;draw();});
+cv.addEventListener('pointerup',()=>drag=null);
+draw();
+</script></body></html>
