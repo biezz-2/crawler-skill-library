@@ -26,9 +26,9 @@ var VERIFICATION = {
 };
 
 var FIDELITY_FILTERS = [
-  { value: "", label: "Semua fidelitas" },
-  { value: "deviasi", label: "1:1 · deviasi tercatat" },
-  { value: "partial", label: "Partial terhalang" }
+  { value: "", label: "Semua" },
+  { value: "deviasi", label: "1:1", title: "1:1 dengan deviasi tercatat" },
+  { value: "partial", label: "Partial", title: "Partial terhalang" }
 ];
 
 var LOCAL_KEY = "crawler-skill-library.local-entries.v1";
@@ -422,7 +422,8 @@ function renderFidelityChips() {
   });
   var favCount = entries.filter(function (e) { return isFavorite(e.slug); }).length;
   var html = FIDELITY_FILTERS.map(function (f) {
-    return "<button type=\"button\" class=\"chip\" data-fid=\"" + f.value + "\" aria-pressed=\"" +
+    return "<button type=\"button\" class=\"chip\" data-fid=\"" + f.value + "\"" +
+      (f.title ? " title=\"" + escapeHtml(f.title) + "\"" : "") + " aria-pressed=\"" +
       (state.filters.fid === f.value) + "\">" + escapeHtml(f.label) +
       " <span class=\"chip-count\">" + counts[f.value] + "</span></button>";
   }).join("");
@@ -504,6 +505,23 @@ function fidelityBadge(entry) {
   return "<span class=\"badge badge-fidelity\">1:1 · deviasi tercatat</span>";
 }
 
+/* Meta kartu dirampingkan: kategori teks, fidelitas ringkas, status di kanan.
+   Badge lengkap tetap dipakai di halaman detail. */
+function cardVerificationHtml(entry) {
+  var v = VERIFICATION[entry.verification] || VERIFICATION.partial;
+  return "<span class=\"card-verif card-verif-" + entry.verification + "\">" +
+    "<span class=\"v-dot\"></span>" + escapeHtml(v.label) + "</span>";
+}
+
+function cardFidelityHtml(entry) {
+  var kind = fidelityKind(entry);
+  if (!kind) return "";
+  if (kind === "partial") {
+    return "<span class=\"card-fidelity card-fidelity-blocked\" title=\"Partial terhalang\">Partial</span>";
+  }
+  return "<span class=\"card-fidelity\" title=\"1:1 dengan deviasi tercatat\">1:1</span>";
+}
+
 function favButtonHtml(entry) {
   var fav = isFavorite(entry.slug);
   return "<button type=\"button\" class=\"fav-btn\" data-fav-slug=\"" + escapeHtml(entry.slug) +
@@ -520,10 +538,10 @@ function cardHtml(entry) {
   var coverHtml = cover
     ? "<img src=\"" + escapeHtml(cover) + "\" alt=\"Screenshot demo " + escapeHtml(entry.title) + "\" loading=\"lazy\">"
     : "<span class=\"card-cover-fallback\" aria-hidden=\"true\">" + escapeHtml(entry.title.charAt(0) || "S") + "</span>";
-  var tags = entry.tags.slice(0, 5).map(function (t) {
-    return "<span class=\"tag\">" + highlight(t, q) + "</span>";
+  var tags = entry.tags.slice(0, 3).map(function (t) {
+    return "<span class=\"tag\" title=\"" + escapeHtml(t) + "\">" + highlight(t, q) + "</span>";
   }).join("");
-  if (entry.tags.length > 5) tags += "<span class=\"tag\">+" + (entry.tags.length - 5) + "</span>";
+  if (entry.tags.length > 3) tags += "<span class=\"tag\">+" + (entry.tags.length - 3) + "</span>";
   var demo = safeUrl(entry.demo);
 
   return "<article class=\"card\" data-category=\"" + entry.category + "\">" +
@@ -533,12 +551,13 @@ function cardHtml(entry) {
       "<span class=\"card-cover\">" + coverHtml + "</span>" +
       "<span class=\"card-body\">" +
         "<span class=\"card-meta\">" +
-          "<span class=\"badge\">" + escapeHtml(cat.label) + "</span>" +
-          verificationBadge(entry) +
-          fidelityBadge(entry) +
+          "<span class=\"card-cat\"><span class=\"dot\" style=\"background:" + cat.color + "\"></span>" +
+            escapeHtml(cat.label) + "</span>" +
+          cardFidelityHtml(entry) +
           (entry._local ? "<span class=\"badge badge-local\">Lokal</span>" : "") +
+          cardVerificationHtml(entry) +
         "</span>" +
-        "<h3 class=\"card-title\">" + highlight(entry.title, q) + "</h3>" +
+        "<h3 class=\"card-title\" title=\"" + escapeHtml(entry.title) + "\">" + highlight(entry.title, q) + "</h3>" +
         "<span class=\"card-desc\">" + highlight(entry.description_id || "Belum ada deskripsi.", q) + "</span>" +
         (tags ? "<span class=\"card-tags\">" + tags + "</span>" : "") +
       "</span>" +
@@ -1450,6 +1469,32 @@ function bindEvents() {
     if (file) importFile(file);
     event.target.value = "";
   });
+
+  /* Menu Kelola: tutup saat item dipilih, klik di luar, atau Esc. */
+  var manageMenu = $("#manageMenu");
+  if (manageMenu) {
+    manageMenu.addEventListener("click", function (event) {
+      if (event.target.closest(".manage-item")) manageMenu.open = false;
+    });
+    document.addEventListener("click", function (event) {
+      if (manageMenu.open && !event.target.closest("#manageMenu")) manageMenu.open = false;
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && manageMenu.open) manageMenu.open = false;
+    });
+  }
+
+  /* Tinggi toolbar sticky dipublikasikan ke CSS agar scroll-padding
+     selalu pas: kartu/anchor tidak pernah tertutup toolbar. */
+  var toolbar = $("#catalogToolbar");
+  if (toolbar && "ResizeObserver" in window) {
+    var syncToolbarHeight = function () {
+      document.documentElement.style.setProperty(
+        "--toolbar-h", Math.ceil(toolbar.getBoundingClientRect().height) + "px");
+    };
+    new ResizeObserver(syncToolbarHeight).observe(toolbar);
+    syncToolbarHeight();
+  }
 
   $("#detailView").addEventListener("click", function (event) {
     var tab = event.target.closest(".tab-btn");
