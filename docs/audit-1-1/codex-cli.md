@@ -93,3 +93,29 @@ ketik pilihan demo. Semua dinyatakan di dossier/demo.
 frame akhir yang dibandingkan.** Teks/urutan blok/warna/shimmer/spinner
 kuat buktinya; screenshot lama + urutan slash + indentasi header adalah
 perbedaan nyata yang harus dibetulkan sebelum klaim 1:1 visual dipakai.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- Keadaan awal = frame akhir splash (`run(true)` saat load: transkrip
+  penuh + editor `bench.md` tampil); replay hanya via tombol Putar ulang.
+- `COMMANDS` diurutkan persis enum dossier + `/fork` dimasukkan:
+  /model /permissions /review /new /resume /fork /init /compact /plan
+  /diff /status /theme /usage (terverifikasi dari kode hasil edit).
+- Indentasi header: `padding-left:2ch` pada `.sess`, direktori total
+  lima spasi.
+- Esc diperiksa di tick Working dan fase mengetik; status interupsi
+  tampil seketika.
+- `role="img"` dilepas dari jendela; region transkrip berlabel;
+  `aria-hidden` editor mengikuti kelas `show`.
+- SKILL.md: ditambah `codex app`/desktop, env
+  `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM`, commit main
+  `c618b1008b55b01f44ffd6f6e836641906725ac6`, urutan slash enum.
+- Cover `skills/codex-cli/example.svg` diganti visual jendela terminal
+  splash (band, diff +5/-1, panel bench.md), bukan template biru generik.
+- Screenshot baru headless Chromium (Playwright shell):
+  `demos/codex-cli/screenshot.png` (frame akhir) =
+  `docs/screenshots/audit-1-1/codex-cli-hasil.png`. Dilihat visual:
+  header berindentasi, diff, Ran, Worked for, composer, bench.md tampil.
+  Frame Working terpisah tidak diambil; splash sumber tidak diunduh
+  ulang sesi ini. Fidelitas tetap **1:1 dengan deviasi tercatat**.
+  Tanpa commit.

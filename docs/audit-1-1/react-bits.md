@@ -126,3 +126,27 @@ saat ini GAGAL layak pajang** (hero kosong di screenshot) dan props
 Aurora tertinggal dari versi kini. Bukan 1:1 terverifikasi penuh.
 Naik kelas hanya setelah upgrade clean-room di atas diterapkan dan
 screenshot akhir + frame tengah dibandingkan dengan sumber resmi.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai, clean-room)
+
+- Aurora (shader orisinal demo, bukan source mereka): tirai sepertiga
+  atas jauh lebih hidup (core/halo/rays dinaikkan, fade bawah),
+  drift halus mengikuti kursor (`mouseInteraction`), kontrol
+  `height`/`glow`/`direction` top-bottom/`paused` sebagai slider &
+  tombol ukur; colorStops tetap `['#5227FF','#7cff67','#5227FF']`.
+  Fallback tanpa WebGL/reduced-motion: poster gradien ungu-hijau-ungu
+  terang, bukan gelap.
+- BlurText: `threshold 0.1` kini IntersectionObserver sungguhan di
+  demo (animasi jalan saat 10% judul terlihat).
+- Klaim dependensi OGL/Motion ditandai ulang belum terverifikasi ke
+  versi kini di demo, `skills/react-bits/SKILL.md`, dan
+  `research/react-bits.md`; daftar props Aurora kini [LIKELY].
+- Screenshot sesudah animasi selesai (judul tajam penuh, Aurora hidup):
+  `demos/react-bits/screenshot.png` +
+  `docs/screenshots/audit-1-1/react-bits-hasil.png`; frame tengah
+  blur→tajam: `docs/screenshots/audit-1-1/react-bits-hasil-tengah.png`.
+  Catatan: screenshot butuh WebGL (SwiftShader); tanpa GPU demo jatuh
+  ke poster fallback terang.
+- Vonis: **1:1 dengan deviasi tercatat** — visual kini layak pajang;
+  bukan terverifikasi penuh (props/default versi kini [LIKELY], tab
+  Code resmi belum terbaca). `catalog.json` tidak diubah.

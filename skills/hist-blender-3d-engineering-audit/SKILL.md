@@ -48,3 +48,15 @@ Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/blender-3d-e
 ## Deep dive 2026-12-15
 
 Bahan persis, parameter terukur, lisensi, dan deviasi: `research/hist-blender-3d-engineering-audit.md` di repo crawler-skill-library. Baca dossier itu sebelum memakai ulang; angka di berkas ini ringkasan katalog.
+
+## Bahan persis kit asli (dari dossier, audit 2026-12-15)
+
+- Kit v1.1.0 (23 Nov 2026): vertikal 1080x1920 30fps 60-75 dtk saja; adegan Blender dari kode (`bpy==5.3.0`, Python 3.13, pillow, numpy).
+- Jalur asli: Cycles+OptiX 64spp+denoise di GPU sewaan Higgsfield L40S (71 kredit/jam); suara ElevenLabs v4 (Cillian EN / Marcus ID, ±0,47 kredit/100 karakter); faster-whisper `words.json`; caption cards Baloo 2 / phrases Inter di 67-70% tinggi; encode H.264 BT.709 -14 LUFS; tanpa musik/SFX.
+- Estimasi video ±70 dtk: 72-84 kredit GPU + 6-12 suara. Gerbang persetujuan batas kredit ±1,6x estimasi wajib sebelum produksi berbayar.
+- Tiga contoh bawaan: septic 66 dtk/48,09 kredit; kolam 68,4 dtk/148,95; CR-V 75,9 dtk/117,34. Harga kredit Nov 2026, belum dicek ulang.
+- Pipeline asli: setup/selftest → gerbang kredit → ElevenLabs + words.json → preview still/contact sheet/motion strip/`scene_check.py` → render Cycles L40S → scan frame → encode -14 LUFS → clean master + laporan kredit vs batas + production record.
+- Risiko keamanan kode zip: pola `exec(open(...).read())`, pipe-to-shell di box sewaan sekali pakai, URL presigned rahasia sementara untuk upload. Jangan jalankan kode zip tanpa audit; jalur lokal menghilangkan risiko presigned.
+- Opsi rencana: A buat ulang contoh kolam renang; B video baru Bahasa Indonesia kulkas (dipilih, lihat entri hist-kulkas-video); C topik dari Maringai.
+- Lisensi folder skill GNU GPL v3; hak kit mengikuti pengirimnya, jangan redistribusi kit dari repo ini.
+- Deviasi adaptasi: Eevee lokal ≠ Cycles sewaan (material transparansi/bayangan beda). Angka hasil job kulkas milik entri hist-kulkas-video, jangan kutip sebagai fakta slug audit ini.

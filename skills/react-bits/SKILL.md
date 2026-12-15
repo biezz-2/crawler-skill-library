@@ -18,9 +18,11 @@ demo clean-room: `demos/react-bits/index.html`.
   Components 48, Micro 34, Backgrounds 63 [VERIFIED repo 2026-12-15].
 - Setiap komponen empat varian: JS/TS × CSS/Tailwind (TW), terpasang sebagai
   source di proyekmu — bukan paket runtime.
-- Dependensi per komponen: BlurText → Motion, Aurora → OGL (WebGL),
-  keluarga SplitText/scroll → GSAP + @gsap/react [LIKELY dari registry];
-  selalu cek tab Code halaman komponennya.
+- Dependensi per komponen belum terverifikasi ulang ke versi kini:
+  BlurText → Motion, Aurora → OGL (WebGL), keluarga SplitText/scroll
+  → GSAP + @gsap/react semuanya [LIKELY dari registry lama; snippet
+  kini mengindikasikan Aurora mungkin WebGL mentah]; selalu cek tab
+  Code halaman komponennya sebelum menyebut dependensi.
 
 ## Instalasi asli
 
@@ -38,7 +40,11 @@ salin manual dari tab Code + pasang dependensi yang tercantum di sana.
 ## Komponen khas + parameter
 
 ### Aurora (Backgrounds)
-Props `colorStops`, `amplitude`, `blend`, `speed`. Default [LIKELY]:
+Props inti `colorStops`, `amplitude`, `blend`, `speed`; versi kini
+juga disebut punya `height`, `glow`, `layers`, `direction`,
+`mouseInteraction` (tirai hanyut mengikuti kursor), `intro`,
+`opacity`, `lightMode`, `paused` [LIKELY — snippet registry, bukan
+tab Code resmi]. Default inti [LIKELY]:
 `colorStops=['#5227FF','#7cff67','#5227FF']`, `amplitude=1.0`, `blend=0.5`,
 `speed=1.0`. Taruh sebagai latar absolut penuh-seksi di belakang konten;
 pastikan kontras teks di atasnya dan sediakan `speed=0`/statis untuk
@@ -46,7 +52,8 @@ reduced-motion (komponennya sendiri tidak mengecek media query [LIKELY]).
 
 ### BlurText (Text Animations)
 Props `text`, `animateBy='words'|'letters'`, `direction='top'|'bottom'`,
-`delay` (ms antar segmen), `stepDuration` (detik/langkah), `threshold=0.1`.
+`delay` (ms antar segmen), `stepDuration` (detik/langkah), `threshold=0.1` (IntersectionObserver;
+demo clean-room entri ini mengimplementasikannya sungguhan).
 Keyframes bawaan [LIKELY]: blur(10px)/opacity 0/y −50px → blur(5px)/0.5/+5px
 → blur(0)/1/0 (direction top; bottom membalik tanda y). Default delay/
 stepDuration berbeda antar versi terindeks (200ms/0.35s vs 50ms/0.06s) —

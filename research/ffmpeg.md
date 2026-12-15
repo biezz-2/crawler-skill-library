@@ -35,10 +35,12 @@ menjalankan FFmpeg di browser).
 Input sintetis `testsrc2` 1920×1080@30 + sine 440 Hz, lalu preset vertikal
 demo persis: hasil `ffprobe` = h264 1080×1920 r_frame_rate 30/1, aac
 48000 Hz, durasi 4.100 s. Preset thumbnail (`-ss 1 -frames:v 1 -q:v 3`)
-menghasilkan JPG 95.429 byte. Preset lain (loudnorm audio saja, bakar
-subtitle, concat) memakai sintaks yang sama keluarga-nya tetapi **belum**
-dijalankan satu-satu di sesi ini [LIKELY benar; tandai di demo sebagai
-template].
+menghasilkan JPG 95.429 byte. Preset lain dijalankan 2026-12-15 (audit 1:1, ffmpeg 8.1.2, input
+sintetis): bakar subtitle h264 640×360 + aac, concat demuxer 2,000 dtk,
+loudnorm audio m4a aac 48000 Hz 2,000 dtk — label demo naik dari
+template ke terverifikasi. Varian vertikal tanpa audio (`-an`) juga
+jalan (1080×1920@30); tanpa `-an`, `-af loudnorm` pada input tanpa
+stream audio diam-diam tidak diterapkan (exit 0, output video saja).
 
 ## Lisensi — nuansa yang menentukan
 - Default: sebagian besar LGPL v2.1+ (sebagian file MIT/X11/BSD); kombinasi
@@ -71,7 +73,7 @@ TP −1.5 dB, LRA 11, fps 24/25/30/60, bitrate AAC 128/192/256k,
 
 ## Tidak terverifikasi
 - Versi rilis stabil terbaru di ffmpeg.org saat ini [GUESS tidak disebut].
-- Preset subtitle/concat/loudnorm-audio belum dijalankan di sesi ini.
+- (Selesai 2026-12-15: preset subtitle/concat/loudnorm-audio dijalankan, lihat di atas.)
 
 Atribusi: FFmpeg project — https://ffmpeg.org · repo mirror
 https://github.com/FFmpeg/FFmpeg (kontribusi ke Forgejo/mailing list,

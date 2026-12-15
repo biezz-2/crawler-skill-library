@@ -1,61 +1,124 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skill Video Code Studio — Demo Histori</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 56px}
-header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
-.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#166534;font-weight:700}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px}
-.lede{max-width:760px;font-size:17px;margin:0 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #1a1712;border-radius:999px;padding:4px 12px;background:#fffdf6}
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 22px 48px}
+header{border-bottom:3px solid #1a1712;padding-bottom:12px;margin-bottom:14px}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.22em;color:#166534;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(28px,4.4vw,44px);line-height:1.02;margin:5px 0 7px}
+.lede{max-width:880px;font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;border:1.5px solid #1a1712;border-radius:999px;padding:3px 11px;background:#fffdf6}
 .chip.badge{background:#166534;color:#f5efe3;border-color:#166534;font-weight:700}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
-.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712}
-.card h2{font-family:Georgia,serif;margin:0 0 12px;font-size:22px}
-button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#f5efe3;color:#1a1712;border-radius:10px;padding:8px 16px;font-weight:600;transition:transform .15s,background .15s}
+.chip.pair{background:#eef6ee;border-color:#166534;color:#14532d}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#fffdf6;color:#1a1712;border-radius:10px;padding:7px 15px;font-weight:600;transition:transform .15s,background .15s}
 button:hover{background:#e7dcc3}button:active{transform:scale(.97)}
-button.primary{background:#166534;color:#f5efe3;border-color:#166534}
-button.on{background:#1a1712;color:#f5efe3}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
-.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
+button:focus-visible{outline:3px solid #166534;outline-offset:2px}
+.tabs button{font-family:ui-monospace,monospace;font-size:13px}
+.tabs button.on{background:#166534;color:#f5efe3;border-color:#166534}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;align-items:start}
+.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:17px;box-shadow:5px 5px 0 #1a1712}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:20px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.note{font-size:13px;color:#4a4234}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.filters button{padding:4px 10px;font-size:12px;border-radius:999px;font-family:ui-monospace,monospace}
+.filters button.on{background:#1a1712;color:#f5efe3}
+.filters button small{opacity:.65;font-weight:400}
+.techgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tech{border:2px solid #d8cdb2;border-radius:12px;padding:10px 11px;cursor:pointer;background:#fff;text-align:left;font-weight:400}
+.tech:hover{border-color:#166534}.tech.sel{border-color:#166534;background:#eef6ee;box-shadow:3px 3px 0 #166534}
+.tech b{display:block;font-size:13.5px;word-break:break-word}
+.tech span{font-size:11px;color:#166534;font-family:ui-monospace,monospace}
+/* storyboard film strip */
+.strip{background:#141a14;border:2px solid #1a1712;border-radius:12px;padding:10px 12px;color:#e8f2e4}
+.strip .shead{display:flex;justify-content:space-between;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:#9fc7a8;margin-bottom:8px}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.frame{border:1px solid #3a4a3a;border-radius:6px;overflow:hidden;background:#1d261d;position:relative}
+.frame svg{display:block;width:100%;height:auto}
+.frame figcaption{font-family:ui-monospace,monospace;font-size:9.5px;padding:3px 5px;color:#cfe3cf;display:flex;justify-content:space-between;gap:4px}
+.frame.playing{outline:2px solid #4ade80}
+.wave{margin-top:10px}
+.wave .whead{font-family:ui-monospace,monospace;font-size:10.5px;color:#9fc7a8;letter-spacing:.1em;margin-bottom:4px}
+.wave svg{display:block;width:100%;height:44px}
+.cmd{display:block;background:#1a1712;color:#b7f0c2;border-radius:10px;padding:11px 13px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-top:11px}
+.cmd .p{color:#8a7f63}
+.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:11px 14px;border-radius:8px;font-size:13.5px;margin-top:13px}
+.flow{margin-top:18px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:13.5px}
 .flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
-.note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.techgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.tech{border:2px solid #d8cdb2;border-radius:12px;padding:12px;cursor:pointer;background:#fff;text-align:left}
-.tech:hover{border-color:#166534}.tech.sel{border-color:#166534;background:#eef6ee}
-.tech b{display:block;font-size:15px}.tech span{font-size:12px;color:#166534;font-family:ui-monospace,monospace}
-.stage2{background:#fffdf6;color:#1a1712;border:2px solid #1a1712;border-radius:14px;min-height:230px;display:grid;place-items:center;overflow:hidden;position:relative;padding:20px;text-align:center}
-.demo{font-family:Georgia,serif;font-size:40px}
-.a-kin span{display:inline-block;animation:kin 1.6s ease-in-out infinite alternate}
-@keyframes kin{from{transform:translateY(14px);opacity:.3}to{transform:none;opacity:1}}
-.a-spin{width:90px;height:90px;border:10px solid #166534;border-top-color:#4ade80;border-radius:50%;animation:sp 1.4s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.a-bars{display:flex;gap:8px;align-items:flex-end;height:110px}.a-bars i{width:26px;background:#22c55e;border-radius:6px 6px 0 0;animation:bar 1.2s ease-in-out infinite alternate}
-@keyframes bar{from{height:20%}to{height:100%}}
-.a-wipe{position:relative;overflow:hidden;padding:10px 22px;border:2px solid #4ade80;border-radius:10px}
-.a-wipe::after{content:'';position:absolute;inset:0;background:#166534;animation:wipe 1.8s ease-in-out infinite alternate}
-@keyframes wipe{from{transform:translateX(-102%)}to{transform:translateX(102%)}}
-.a-wave{display:flex;gap:5px;align-items:center;height:90px}.a-wave i{width:7px;background:#4ade80;border-radius:99px;animation:wv .8s ease-in-out infinite alternate}
-@keyframes wv{from{height:14px}to{height:84px}}
-.a-zoom{animation:zm 2s ease-in-out infinite alternate}@keyframes zm{from{transform:scale(.8);opacity:.5}to{transform:scale(1.15)}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tri figure{margin:0;border:2px solid #1a1712;border-radius:10px;overflow:hidden;background:#141a14}
+.tri svg{display:block;width:100%;height:auto}
+.tri figcaption{font-family:ui-monospace,monospace;font-size:11px;padding:5px 8px;color:#cfe3cf}
+pre.spec{background:#1a1712;color:#e8e2d0;border-radius:12px;padding:14px 16px;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.65;overflow:auto;margin:0}
+pre.spec .h{color:#4ade80}pre.spec .c{color:#8a7f63}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cols2 h3{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.12em;margin:0 0 6px}
+.cols2 ul{margin:0;padding-left:18px;font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{border:2px solid #166534;border-radius:14px;padding:14px;background:#fffdf6;position:relative}
+.step b{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;color:#166534;display:block;margin-bottom:5px}
+.step p{margin:0;font-size:13.5px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.techgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{padding:16px 13px 40px}.techgrid{grid-template-columns:1fr}.frames{grid-template-columns:repeat(2,1fr)}.tri,.cols2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="wrap">
-<header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Video Code Studio</h1>
-<p class="lede">Routing katalog 662 skill video open-source (snapshot 2026-12-11: SAFE 640, CAUTION 22), bedah video referensi menjadi spec remake, dan produksi film code-only sampai ekspor terverifikasi (ffprobe). Kartu di bawah entri katalog asli, bukan teknik karangan.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/video_code_studio · 23 file / 852.758 byte</span></div></header>
+<header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY · ASET LOKAL MARINGAI</div><h1>Skill Video Code Studio</h1>
+<p class="lede">Tiga mode persis SKILL.md aslinya: <b>routing</b> katalog 662 skill video open-source (snapshot 2026-12-11: SAFE 640, CAUTION 22), <b>bedah</b> video referensi menjadi spec remake, dan <b>produksi</b> film code-only sampai ekspor terverifikasi ffprobe. Kartu = entri katalog asli, bukan teknik karangan.</p>
+<div class="chips"><span class="chip badge">SELESAI · snapshot 2026-12-11</span><span class="chip">aset histori lokal · 23 file / 852.758 byte</span><span class="chip pair">dipasangkan: Motion Design Studio</span><span class="chip pair">dipasangkan: D3 Motion Pro</span></div></header>
 
-<div class="grid"><section class="card"><h2>Routing katalog: contoh entri asli (12 dari 662)</h2>
+<nav class="tabs" role="tablist" aria-label="Tiga mode skill">
+<button role="tab" data-mode="routing" class="on">1 · ROUTING katalog</button>
+<button role="tab" data-mode="bedah">2 · BEDAH referensi</button>
+<button role="tab" data-mode="produksi">3 · PRODUKSI code-only</button></nav>
+
+<section class="panel on" id="panel-routing"><div class="grid">
+<div class="card"><h2>Routing: contoh entri asli (16 dari 662, 10/10 kategori)</h2>
 <div class="filters" id="filters"></div><div class="techgrid" id="techgrid"></div>
-<p class="note">Stars/lisensi/grade = snapshot katalog <span class="mono">resources/skills_catalog.json</span> 2026-12-11, bukan live. Query nyata: <span class="mono">python3 scripts/query_skills.py -c promo -q "product launch" --safe-only -n 5</span>. 22 entri CAUTION tidak ditampilkan di sini dan tidak boleh auto-run tanpa persetujuan eksplisit.</p></section>
-<aside class="card"><h2>Detail entri + perintahnya</h2><div class="stage2" id="stage2"></div>
-<h2 style="margin-top:16px" id="dtitle">Pilih entri</h2><p class="note" id="ddesc">Klik kartu untuk melihat kategori, grade, lisensi, dan perintah query yang menemukannya.</p>
-<p class="note">Mode bedah referensi: <span class="mono">python3 scripts/reverse_video_probe.py referensi.mp4 -o out/bedah --scene-threshold 0.30 --min-shot 0.35</span> lalu inspeksi storyboard sendiri, pisahkan bukti teramati vs inferensi. Mode produksi: kunci kontrak, storyboard beat, cek 8–12 keyframe, render, ffprobe.</p></aside></div>
+<p class="note">Stars/lisensi/grade = snapshot <span class="mono">resources/skills_catalog.json</span> 2026-12-11, bukan live. Angka kecil di filter = jumlah entri kategori itu di katalog penuh. Subset 16 contoh; katalog penuh tetap di folder skill.</p>
+<div class="warn"><b>⚠ 22 entri CAUTION</b> tidak ditampilkan sebagai kartu dan tidak pernah dijalankan di demo ini: grade CAUTION = tidak tepercaya sampai direview, jangan auto-run install/remote script tanpa persetujuan eksplisit. Kartu peringatan ini pengganti contoh CAUTION yang sengaja tidak dimuat.</div></div>
+
+<aside class="card"><h2 id="dtitle">Pilih entri</h2>
+<div class="strip"><div class="shead"><span>STORYBOARD KEYFRAME · CEK 8–12 SEBELUM RENDER</span><span id="stripCat">GENERAL</span></div>
+<div class="frames" id="frames"></div>
+<div class="wave"><div class="whead">LOUDNESS / SENYAP ALA KELUARAN PROBE (contoh generik, bukan audio asli)</div><svg id="waveSvg" viewBox="0 0 480 44" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+<p class="note" id="ddesc" style="margin-top:11px"></p>
+<code class="cmd" id="cmd"></code>
+<p class="note">Catatan jujur: tested di JSON = <b>15</b> entri, README/NOTICE menyebut <b>16</b> benchmark — selisih 1 belum dijelaskan di folder skill. Grade SAFE/CAUTION warisan kurasi hulu, belum diaudit per entri; reverse probe belum dijalankan ke video nyata di entri ini.</p></aside>
+</div></section>
+
+<section class="panel" id="panel-bedah"><div class="card">
+<h2>Bedah referensi: probe → storyboard → VIDEO.md</h2>
+<p class="note" style="margin-top:0">Perintah aslinya: <span class="mono">python3 scripts/reverse_video_probe.py referensi.mp4 -o out/bedah --scene-threshold 0.30 --min-shot 0.35</span>. Keluaran: metadata, storyboard.jpg, triptych per shot, deteksi loudness/senyap, kerangka VIDEO.md. Triptych di bawah contoh generik gambar sendiri — bukan frame video siapa pun.</p>
+<div class="tri" id="tri"></div>
+<div class="cols2"><div><h3 style="color:#166534">BUKTI TERAMATI (dari probe + mata sendiri)</h3>
+<ul><li>Batas shot &amp; timecode dari deteksi scene</li><li>Komposisi/gerakan terbaca di triptych</li><li>Rentang senyap vs loudness terukur</li></ul></div>
+<div><h3 style="color:#b45309">INFERENSI (dinyatakan sebagai dugaan)</h3>
+<ul><li>Niat/kesan yang mungkin dikejar pembuat</li><li>Easing &amp; timing persis di antara keyframe</li><li>Stack produksi aslinya</li></ul></div></div>
+<pre class="spec" style="margin-top:14px"><span class="h"># VIDEO.md — kerangka spec remake</span>
+<span class="c">## Kontrak</span>  durasi · rasio · fps · audio
+<span class="c">## Shot list</span> 00:00.0–00:02.4 hook … <span class="c">(timecode dari probe)</span>
+<span class="c">## Bukti vs inferensi</span>  dipisah eksplisit, tidak dicampur
+<span class="c">## Rencana remake</span>  beat → keyframe → render → ffprobe</pre>
+</div></section>
+
+<section class="panel" id="panel-produksi"><div class="card">
+<h2>Produksi code-only: kontrak → storyboard → keyframe → ffprobe</h2>
+<div class="steps">
+<div class="step"><b>1 · KUNCI KONTRAK</b><p>Durasi, rasio, fps, audio, dan definisi selesai dikunci sebelum kode ditulis.</p></div>
+<div class="step"><b>2 · STACK DETERMINISTIK</b><p>Stack dari shortlist SAFE mode routing; tidak ada langkah acak yang tak bisa diulang.</p></div>
+<div class="step"><b>3 · STORYBOARD BEAT</b><p>Tiap beat = satu kalimat/aksi; strip keyframe di tab Routing adalah bentuk ceknya.</p></div>
+<div class="step"><b>4 · CEK 8–12 KEYFRAME</b><p>Frame diperiksa mata sendiri sebelum render penuh; audio diselaraskan ke edit.</p></div>
+<div class="step"><b>5 · RENDER + FFPROBE</b><p>Ekspor diverifikasi, bukan diklaim: codec, resolusi, fps, durasi dibaca balik.</p></div></div>
+<code class="cmd"><span class="p">$</span> ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration final.mp4
+<span class="p"># contoh format keluaran generik:</span>
+codec_name=h264 · width=1080 · height=1920 · r_frame_rate=30/1 · duration=70.267</code>
+<p class="note">LICENSE + NOTICE wajib menyertai skill (metodologi reverse diadaptasi dari rea-video Apache-2.0; katalog dari awesome-claude-video-skills + Agent Skills Hub). Progressive disclosure: baca source-SKILL.md lalu hanya referensi kategori yang dibutuhkan.</p>
+</div></section>
 
 <section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Query katalog: query_skills.py</li><li>Shortlist SAFE beralasan</li><li>Probe referensi: reverse_video_probe.py</li><li>Kunci kontrak delivery</li><li>Storyboard beat, cek 8–12 keyframe, render, ffprobe</li></ol></section>
 </div><script>
@@ -71,19 +134,67 @@ const entries=[
 ['diffusionstudio/lottie','motion',5899,'MIT','tested','Generate animasi Lottie siap produksi.'],
 ['alexgreensh/anidoodle','motion',3063,'Apache-2.0','','Seni dan animasi ditulis sebagai kode, loop interaktif.'],
 ['FireRedTeam/FireRed-OpenStoryline','editing',3805,'Apache-2.0','','Agen editing video AI: footage mentah jadi storyline.'],
-['Agentchengfeng/chengfeng-videocut-skills','editing',3316,'Apache-2.0','','Skill potong video untuk agen coding.']];
-const cats=['semua','general','promo','explainer','shorts','motion','editing'];
-const fbox=document.getElementById('filters'),grid=document.getElementById('techgrid'),stage=document.getElementById('stage2');
-function fmt(n){return n.toLocaleString('id-ID');}
-function render(cat){grid.innerHTML='';entries.filter(e=>cat=='semua'||e[1]==cat).forEach(e=>{
-const b=document.createElement('button');b.className='tech';
-b.innerHTML='<span>'+e[1].toUpperCase()+' · SAFE'+(e[4]?' · TESTED':'')+'</span><b>'+e[0]+'</b><span>★ '+fmt(e[2])+' · '+e[3]+'</span>';
-b.onclick=()=>{grid.querySelectorAll('.tech').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
-stage.innerHTML='<div class="demo a-kin"><span>'+e[1]+'</span></div>';
-document.getElementById('dtitle').textContent=e[0];
-document.getElementById('ddesc').textContent=e[5]+' Grade SAFE, lisensi '+e[3]+', ★ '+fmt(e[2])+' (snapshot 2026-12-11). Ditemukan dengan: query_skills.py -c '+e[1]+' --safe-only. Rekomendasikan hanya dengan alasan yang cocok brief, bukan karena stars.';};
-grid.appendChild(b);});}
-cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c=='semua'?'Semua':c.toUpperCase();if(i==0)b.className='on';
-b.onclick=()=>{fbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(c);};fbox.appendChild(b);});
-render('semua');grid.querySelector('.tech').click();
+['Agentchengfeng/chengfeng-videocut-skills','editing',3316,'Apache-2.0','','Skill potong video untuk agen coding.'],
+['cclank/lanshu-create-ai-presenter-video','avatar',3126,'MIT','','Video presenter AI terverifikasi dari naskah + gambar presenter berizin.'],
+['lemomo-ai/lemo-opuscar','story',28464,'NOASSERTION','','Kotak gaya film berkode untuk Claude Code: 99 gaya siap pakai + gaya sendiri.'],
+['jtydhr88/screenwriting-skills','craft',2323,'MIT','','Skill penulisan skenario, TV, dan dramaturgi untuk agen.'],
+['JohnHeibel/PDoomVideo','music',3081,'—','','Source code video musik Claude Opus 5.5 untuk P(doom).']];
+const CATN={general:122,promo:123,explainer:116,editing:76,shorts:93,avatar:11,story:44,motion:45,craft:10,music:22};
+const cats=['semua',...Object.keys(CATN)];
+const BEATS=['HOOK','SETUP','BEAT','TURN','BUILD','PEAK','PAYOFF','CTA'];
+const HUE={general:140,promo:24,explainer:205,shorts:275,motion:330,editing:48,avatar:175,story:255,craft:95,music:305};
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=(h*1103515245+12345)>>>0;return h/4294967296}}
+function scene(rnd,hue,i){const sun=14+i*10+rnd()*8,kind=i%4;
+ const shapes=[
+ `<circle cx="${sun}" cy="20" r="${7+i}" fill="hsl(${hue},78%,68%)"/><path d="M0 48 Q30 ${34+rnd()*10} 55 44 T100 40 V62 H0Z" fill="hsl(${hue},40%,30%)"/>`,
+ `<g fill="hsl(${hue},65%,55%)">${[0,1,2,3].map(j=>`<rect x="${14+j*20}" y="${52-(j+1)*9-i}" width="12" height="${(j+1)*9+i}" rx="2"/>`).join('')}</g>`,
+ `<rect x="12" y="12" width="${30+i*5}" height="9" rx="3" fill="#f5efe3"/><rect x="12" y="27" width="${20+i*4}" height="6" rx="3" fill="hsl(${hue},70%,65%)"/><circle cx="80" cy="38" r="13" fill="none" stroke="hsl(${hue},78%,68%)" stroke-width="5"/>`,
+ `<path d="M0 54 L38 ${30-i*2} L62 44 L100 ${18+i*2} V62 H0Z" fill="hsl(${hue},45%,32%)"/><circle cx="${sun}" cy="16" r="6" fill="#f5efe3"/>`];
+ return `<svg viewBox="0 0 100 62" aria-hidden="true"><rect width="100" height="62" fill="hsl(${hue},32%,${15+i*2}%)"/>${shapes[kind]}</svg>`}
+function storyboard(e){const rnd=seed(e[0]),hue=HUE[e[1]];
+ document.getElementById('frames').innerHTML=BEATS.map((b,i)=>
+  `<figure class="frame" style="margin:0">${scene(rnd,hue,i)}<figcaption><span>${b}</span><span>0:${String(i*3).padStart(2,'0')}</span></figcaption></figure>`).join('');
+ const w=document.getElementById('waveSvg');let bars='';
+ for(let x=0;x<96;x++){const sil=(x>38&&x<46)||x>82;const h=sil?2:4+rnd()*36;
+  bars+=`<rect x="${x*5}" y="${22-h/2}" width="3" height="${h}" rx="1.5" fill="${sil?'#5a6b5a':'#4ade80'}"/>`}
+ w.innerHTML=bars+`<text x="196" y="10" font-family="monospace" font-size="8" fill="#9fc7a8">senyap</text>`;
+ document.getElementById('stripCat').textContent=e[1].toUpperCase()+' · 8 KEYFRAME';}
+const fbox=document.getElementById('filters'),grid=document.getElementById('techgrid');
+const fmt=n=>n.toLocaleString('id-ID');
+let curCat='semua';
+function queryCmd(cat){return cat==='semua'
+ ?'python3 scripts/query_skills.py --safe-only -n 5'
+ :`python3 scripts/query_skills.py -c ${cat} --safe-only -n 5`}
+function select(e,btn){grid.querySelectorAll('.tech').forEach(x=>x.classList.remove('sel'));
+ if(btn)btn.classList.add('sel');storyboard(e);
+ document.getElementById('dtitle').textContent=e[0];
+ document.getElementById('ddesc').textContent=e[5]+` Grade SAFE${e[4]?' · tested':''}, lisensi ${e[3]}, ★ ${fmt(e[2])} (snapshot 2026-12-11). Rekomendasikan hanya dengan alasan yang cocok brief, bukan karena stars.`;
+ document.getElementById('cmd').innerHTML='<span class="p"># perintah yang menemukan entri ini (filter aktif: '+curCat+')\n$</span> '+queryCmd(curCat)+'\n<span class="p"># bedah referensi:</span> python3 scripts/reverse_video_probe.py referensi.mp4 -o out/bedah --scene-threshold 0.30 --min-shot 0.35';}
+function render(cat){curCat=cat;grid.innerHTML='';
+ entries.filter(e=>cat==='semua'||e[1]===cat).forEach(e=>{
+  const b=document.createElement('button');b.className='tech';
+  b.innerHTML='<span>'+e[1].toUpperCase()+' · SAFE'+(e[4]?' · TESTED':'')+'</span><b>'+e[0]+'</b><span>★ '+fmt(e[2])+' · '+e[3]+'</span>';
+  b.onclick=()=>select(e,b);grid.appendChild(b);});
+ const first=grid.querySelector('.tech');if(first)first.click();}
+cats.forEach((c,i)=>{const b=document.createElement('button');
+ b.innerHTML=(c==='semua'?'SEMUA <small>662</small>':c.toUpperCase()+' <small>'+CATN[c]+'</small>');
+ if(i===0)b.className='on';
+ b.onclick=()=>{fbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(c);};
+ fbox.appendChild(b);});
+render('semua');
+/* triptych generik mode bedah */
+(function(){const rnd=seed('triptych');document.getElementById('tri').innerHTML=
+ ['SHOT 03 · AWAL 0:04.2','SHOT 03 · TENGAH 0:05.1','SHOT 03 · AKHIR 0:06.0'].map((t,i)=>
+ `<figure>${scene(rnd,150,i*2)}<figcaption>${t}</figcaption></figure>`).join('')})();
+/* tab tiga mode + deep-link ?mode=bedah|produksi untuk screenshot bukti */
+const tabs=document.querySelectorAll('.tabs button');
+function setMode(m){tabs.forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+m));}
+tabs.forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+const qm=new URLSearchParams(location.search).get('mode');
+if(qm&&document.getElementById('panel-'+qm))setMode(qm);
+/* playhead storyboard: sorot keyframe bergilir (hormati reduced-motion) */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let pi=0;
+ setInterval(()=>{const f=document.querySelectorAll('.frame');if(!f.length)return;
+  f.forEach((x,i)=>x.classList.toggle('playing',i===pi%f.length));pi++},900);}
 </script></body></html>

@@ -125,3 +125,33 @@ penuh.** Isi teknis dan lisensi cocok dengan sumber resmi yang dibuka
 hari ini; cacatnya UI (teks terpotong, kontrol tak berpengaruh) dan
 kelengkapan kecil. Naik kelas hanya setelah perbaikan diterapkan,
 tiga preset template dijalankan, dan screenshot baru dibandingkan.
+
+## Status diterapkan — 2026-12-15 (persetujuan eksplisit Maringai)
+
+Semua usulan diterapkan ke `demos/ffmpeg/index.html` +
+`skills/ffmpeg/SKILL.md` + `research/ffmpeg.md`:
+
+- `overflow-wrap:anywhere` node; kontrol tak terpakai preset aktif
+  dinonaktifkan + redup + label "Tidak dipakai preset ini"
+  (thumbnail/concat: semua; subtitle: LUFS/FPS/bitrate; audio:
+  CRF/preset/FPS).
+- Teks `-ss` dilunakkan (input seeking akurat format umum); syarat
+  stream audio + varian `-an` di info loudnorm dan skill. Koreksi
+  fakta dari uji: tanpa audio perintah **tidak gagal** di 8.1.2,
+  `-af` diam-diam tidak diterapkan (exit 0, video saja).
+- Rentang demo vs asli dicatat (CRF 14–28 vs 0–51; 4 preset x264 vs
+  ultrafast…placebo); node `ffprobe` di awal pipeline 4 preset;
+  cara membuat `daftar.txt` (printf) di info concat;
+  `aviocat`/`ismindex`/`qt-faststart` di skill + footer demo.
+- Tiga preset template **dijalankan** (ffmpeg 8.1.2, input sintetis):
+  subtitle h264 640×360+aac 3,000 dtk; concat 2,000 dtk; loudnorm
+  m4a aac 48000 Hz 2,000 dtk; vertikal `-an` 1080×1920@30. Label
+  demo naik "✓ terverifikasi" untuk kelima preset.
+- Visual: panah aliran beranimasi (berhingga 8× agar script
+  screenshot virtual-time tidak macet), pratinjau phone 1080×1920
+  prosedural (label fps/CRF + scanline mengikuti CRF), meter LUFS
+  mengikuti slider, verdict lisensi hijau/merah.
+- Screenshot baru 1200×800 `demos/ffmpeg/screenshot.png` =
+  `docs/screenshots/audit-1-1/ffmpeg-hasil.png` (pipeline + perintah
+  satu frame, teks node scale utuh terbungkus). Fidelitas katalog
+  tetap "1:1 dengan deviasi tercatat" (tanpa encode browser).

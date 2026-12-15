@@ -68,6 +68,11 @@ Agent Skills Hub. Angka stars/grade adalah snapshot 2026-12-11, bukan live.
   kartu = entri katalog asli terverifikasi dari JSON (id repo, kategori asli, stars
   snapshot, lisensi, grade SAFE, tanda tested), filter = kategori asli, contoh perintah
   query_skills.py + reverse_video_probe.py persis, peringatan CAUTION 22 entri.
-- Demo menampilkan subset 12 dari 662; katalog penuh tetap di folder skill.
+- Demo menampilkan subset 16 dari 662 (sejak perbaikan audit 2026-12-15: 10/10 kategori
+  terwakili, entri avatar/story/craft/music diambil dari katalog JSON asli teratas SAFE);
+  katalog penuh tetap di folder skill. Tab Routing/Bedah/Produksi, storyboard 8 keyframe
+  prosedural + garis loudness/senyap contoh generik, kartu peringatan CAUTION tanpa
+  memuat entri CAUTION, chip snapshot (bukan "verified"), catatan tested 15 vs 16,
+  pasangan Motion Design Studio + D3 Motion Pro ditampilkan.
 
 Status fidelitas: `1:1 dengan deviasi tercatat`.

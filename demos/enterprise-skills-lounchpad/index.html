@@ -40,6 +40,8 @@ a{color:#7db4ff}button{font:inherit;cursor:pointer}:focus-visible{outline:3px so
 .card h3{margin:0;font-size:18px;letter-spacing:-.02em}
 .ver{margin-left:auto;font:700 12px ui-monospace,monospace;border:1px solid #2c2c3a;border-radius:999px;padding:4px 10px;color:#c9c9d6;flex:none}
 .card p{margin:0;color:#a7a7b5;font-size:14px;flex:1}
+.card .desclbl{font:600 10.5px ui-monospace,monospace;letter-spacing:.06em;color:#77778a;text-transform:uppercase}
+.recon{color:#ffd166;font-weight:700}
 .card .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#9a9aa8;flex-wrap:wrap}
 .connect{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#17171f;border:1px solid #2c2c3a;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800}
 .connect:hover{border-color:#ff7a59}
@@ -64,7 +66,7 @@ footer{color:#77778a;font-size:13px;max-width:860px;margin:44px auto 0;text-alig
   <section class="hero">
     <p class="kick">Katalog premium AI skills · enterprise</p>
     <h1>Skill AI kelas <em>enterprise</em>, siap connect ke Claude.</h1>
-    <p>Rekreasi demo dari temuan browser live 2026-12-15: katalog skill premium dengan tombol “Connect Now” berikon Claude, tanpa harga publik, dan akses yang berhenti di dinding masuk Google.</p>
+    <p><span class="recon">Rekreasi demo — copy hero/logo di halaman ini karangan kami, bukan teks situs.</span> Dari temuan browser live 2026-12-15: katalog skill premium dengan tombol “Connect Now” berikon Claude, tanpa harga publik, dan akses yang berhenti di dinding masuk Google.</p>
     <div class="stats">
       <div><b>300+</b><span>skills — <span class="claim">klaim situs, belum terverifikasi</span></span></div>
       <div><b>38</b><span>kartu tampil saat diamati live</span></div>
@@ -81,7 +83,7 @@ footer{color:#77778a;font-size:13px;max-width:860px;margin:44px auto 0;text-alig
   <section class="grid" id="grid" aria-live="polite"></section>
   <p id="empty" hidden style="color:#a7a7b5">Tidak ada kartu yang cocok dengan pencarian.</p>
 
-  <div class="note"><b>Cara membaca katalog ini:</b> 12 nama + versi di atas tercatat persis dari pengamatan live. Situs menampilkan 38 kartu; kartu yang namanya tidak tercatat ditampilkan sebagai kartu generik berlabel jujur, bukan nama karangan. Angka unduhan di kartu asli adalah <span class="claim">klaim situs, belum terverifikasi</span>, dan nilai persisnya tidak tercatat di temuan — jadi demo tidak mengarang angkanya. “Connect Now” dan “Request Access” di situs asli berhenti di dinding masuk Google; demo meniru dinding itu sebagai modal, tanpa login sungguhan. Deskripsi singkat tiap kartu adalah ringkasan demo dari namanya, bukan teks situs.</div>
+  <div class="note"><b>Cara membaca katalog ini:</b> 12 nama + versi di atas tercatat persis dari pengamatan live. Situs menampilkan 38 kartu dan demo ini kini juga 38 (12 bernama + 26 generik); kartu yang namanya tidak tercatat ditampilkan sebagai kartu generik berlabel jujur, bukan nama karangan. Ikon Claude pada tombol dan logo Google di modal adalah gambar ulang aproksimasi, bukan aset sumber. Pencarian kartu adalah tambahan demo, bukan fitur teramati sumber. Angka unduhan di kartu asli adalah <span class="claim">klaim situs, belum terverifikasi</span>, dan nilai persisnya tidak tercatat di temuan — jadi demo tidak mengarang angkanya. “Connect Now” dan “Request Access” di situs asli berhenti di dinding masuk Google; demo meniru dinding itu sebagai modal, tanpa login sungguhan. Deskripsi singkat tiap kartu adalah ringkasan demo dari namanya, bukan teks situs.</div>
   <footer>Demo rekreasi untuk crawler-skill-library. Bukan situs Lounchpad; tidak ada skill, prompt, atau aset Lounchpad yang disalin. Perhatikan ejaan domain: lounchpad.com.</footer>
 </main>
 
@@ -109,15 +111,16 @@ const SKILLS=[
  ["DesignFlow","HF21","Alur kerja desain dari brief sampai handoff."],
  ["ComputeMax","HS18","Komputasi dan infrastruktur skala enterprise."]
 ];
-const GENERIC=6; /* 38 kartu tampil live; 12 nama tercatat, sisanya generik berlabel jujur */
+const GENERIC=26; /* 38 kartu tampil live; 12 nama tercatat + 26 generik berlabel jujur = 38 total */
 const grid=document.getElementById("grid");
+/* Ikon asterisk coral = gambar ulang aproksimasi ikon Claude teramati, bukan aset sumber. */
 const claudeIcon='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></g></svg>';
 function card(name,ver,desc,i,generic){
  const el=document.createElement("article");el.className="card"+(generic?" generic":"");
  const hue=i%2?18:215;
  el.innerHTML='<div class="row"><span class="glyph" style="background:linear-gradient(135deg,hsl('+hue+' 85% 52%),hsl('+(hue+40)+' 85% 38%))">'+(generic?"?":name[0])+'</span>'
   +'<h3>'+name+'</h3>'+(ver?'<span class="ver">'+ver+'</span>':"")+'</div>'
-  +'<p>'+desc+'</p>'
+  +'<p>'+desc+'</p><span class="desclbl">'+(generic?'label jujur demo':'deskripsi ringkasan demo, bukan teks situs')+'</span>'
   +'<div class="meta"><span>↓ unduhan: angka <span class="claim">klaim situs</span></span>'
   +'<button class="connect" data-access data-skill="'+name+'">'+claudeIcon+'Connect Now</button></div>';
  el.dataset.search=(name+" "+(ver||"")).toLowerCase();
@@ -129,6 +132,9 @@ for(let i=0;i<GENERIC;i++)grid.appendChild(card("Kartu lain di katalog situs",""
 /* reveal blur baris bawah saat scroll, seperti situs asli */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
 [...grid.children].forEach(c=>io.observe(c));
+const params=new URLSearchParams(location.search);
+if(params.has("katalog"))setTimeout(()=>{[...grid.children].forEach(c=>c.classList.add("in"));window.scrollTo(0,0);},60);
+if(params.has("modal"))setTimeout(()=>{document.getElementById("dlgTitle").textContent='Connect “Skill Engineer”';dlg.showModal();},80);
 const q=document.getElementById("q");
 q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();let n=0;
  [...grid.children].forEach(c=>{const show=!v||c.dataset.search.includes(v);c.style.display=show?"":"none";if(show){n++;c.classList.add("in");}});

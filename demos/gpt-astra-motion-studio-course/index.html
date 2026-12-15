@@ -4,9 +4,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d1020;color:#e9e6da;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
-.wrap{max-width:1120px;margin:auto;padding:26px 20px 42px}
+.wrap{max-width:880px;margin:auto;padding:14px 20px 42px}
 .lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#f2c14e}
-h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:6px 0 8px;letter-spacing:-.02em}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.08;margin:6px 0 8px;letter-spacing:-.02em}
 .sub{max-width:82ch;margin:0 0 16px;color:#b9b4a4}.sub b{color:#e9e6da}
 .prinsip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font:700 13px ui-monospace,monospace}
 .prinsip span{border:1.5px solid #3a4066;border-radius:999px;padding:5px 13px;background:#151936}
@@ -16,6 +16,7 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:6px 0 8px;letter-spaci
 .comp{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
  background:linear-gradient(180deg,#070b24 0%,#101736 52%,#2a2350 78%,#4a2c50 100%);font-family:Georgia,"Times New Roman",serif}
 .star{position:absolute;border-radius:50%;background:#fff}
+.comp::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse 90% 75% at 50% 42%,transparent 55%,#02030acc 100%)}
 .moon{position:absolute;left:1230px;top:150px;width:300px;height:300px;border-radius:50%;z-index:3;
  background:radial-gradient(circle at 38% 34%,#fffbe9,#f6e3ae 58%,#e5c87e);
  box-shadow:0 0 90px 34px #f2c14e55,0 0 240px 90px #f2c14e22}
@@ -66,6 +67,7 @@ Model “GPT-6.3 Astra”, lisensi Apache 2.0 HyperFrames, dan angka registry ad
 <p class="s">judul naik dari balik horizon</p></div>
 <svg class="horizon" viewBox="0 0 1920 330" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0,150 C320,60 620,190 960,130 C1300,70 1600,180 1920,110 L1920,330 L0,330 Z" fill="#0a0d24"/>
+<path d="M0,150 C320,60 620,190 960,130 C1300,70 1600,180 1920,110" fill="none" stroke="#f2c14e" stroke-width="3" opacity="0.5"/>
 <path d="M0,230 C380,150 760,260 1150,205 C1460,162 1720,240 1920,200 L1920,330 L0,330 Z" fill="#05070f"/>
 </svg>
 <div class="endcard" id="endcard" data-start="7.5" data-duration="0.7" data-track-index="3">
@@ -82,7 +84,7 @@ Model “GPT-6.3 Astra”, lisensi Apache 2.0 HyperFrames, dan angka registry ad
 </div>
 <p class="spec">bulan: y 330→0 · durasi 2,6 · power3.out · mulai 0,2 &nbsp;|&nbsp;
 judul: y 420→0 + opacity · durasi 2,4 · power4.out · mulai 1,1 &nbsp;|&nbsp;
-fade judul: 0,5 mulai 6,8 &nbsp;|&nbsp; end-card: 0,7 mulai 7,5 &nbsp;|&nbsp; total 10,0</p>
+fade judul: 0,5 mulai 6,8 (easing power1.inOut = pilihan demo) &nbsp;|&nbsp; end-card: 0,7 mulai 7,5 (easing power2.out = pilihan demo) &nbsp;|&nbsp; total 10,0</p>
 
 <div class="grid">
 <section class="panel">
@@ -126,7 +128,7 @@ npx hyperframes add data-chart</pre>
 <p class="note"><b>Deviasi tercatat:</b> teks judul/end-card dan gambar bulan-horizon adalah
 rekonstruksi kami mengikuti parameter terukur kursus (temuan browser tidak memuat teks persis
 komposisi contoh); timing, easing, urutan track, dan perintah di atas persis dari temuan.
-GSAP 3.14.2 dari vendor lokal repo (fallback CDN); bila keduanya gagal, panggung diam di frame awal.</p>
+GSAP 3.14.2 dari vendor lokal repo (<code>demos/hyperframes/vendor/</code>, wajib ikut tersalin; tanpa fallback CDN agar versi tidak meleset); bila gagal dimuat, panggung diam. Easing fade judul/end-card pilihan demo (tidak tercatat di temuan). Frame awal demo = poster 3,5 dtk (judul sudah terbit); tombol Ulang memutar dari 0.</p>
 </div>
 <script src="../hyperframes/vendor/gsap.min.js"></script>
 <script>
@@ -161,19 +163,14 @@ if(window.gsap){
   tl.to({v:0},{v:1,duration:1.8},8.2); /* tahan end-card sampai total 10 dtk */
   window.__timelines=window.__timelines||{};
   window.__timelines["bulan-terbit"]=tl;
-  tl.seek(0);
+  const tAwal=parseFloat(new URLSearchParams(location.search).get('t'));
+  tl.seek(Number.isFinite(tAwal)?Math.min(10,Math.max(0,tAwal)):3.5);
 }else{
   $("time").textContent="GSAP gagal dimuat";
   $("play").disabled=true;$("scrub").disabled=true;
 }
 }
-if(window.gsap){initTimeline();}
-else{ /* fallback CDN bila vendor lokal tidak ikut tersalin */
-  const s=document.createElement("script");
-  s.src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js";
-  s.onload=initTimeline;s.onerror=initTimeline;
-  document.head.appendChild(s);
-}
+initTimeline(); /* vendor lokal wajib; tanpa fallback CDN versi lain */
 $("play").onclick=()=>{
   if(!tl)return;
   if(tl.paused()){ if(tl.time()>=10)tl.seek(0); tl.play(); } else tl.pause();

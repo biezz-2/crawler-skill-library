@@ -121,3 +121,45 @@ kontrol pan/zoom + drag belum 1:1.** Bukan 1:1 terverifikasi penuh.
 Naik kelas setelah upgrade hero utuh + kontrol asli diterapkan dan
 screenshot Normal/Layer Split/motion dibandingkan dengan README
 sumber.
+
+## Perbaikan diterapkan 2026-12-15 (persetujuan eksplisit Maringai)
+
+Maringai menyetujui setelah peringatan keamanan: "Ya, lanjutkan
+terapkan perbaikan audit yang terhalang gerbang keamanan". Diterapkan
+persis rencana upgrade di atas, tanpa commit/push, `catalog.json`
+tidak diubah, aset karakter repo tidak disalin:
+
+- Hero satu frame utuh: karakter prosedural tampil penuh
+  kepala -> gaun -> ekor paus dua sirip (ekor diperlebar/diterangkan
+  agar tidak tertutup rambut belakang), hiasan maid berenda + pita
+  terbaca, telinga sirip diperkecil proporsional. Header/statistik
+  dipadatkan agar stage muat 1200x800.
+- Kontrol sama dengan aslinya: drag kiri = gaze + rotasi kepala
+  (bukan hover), klik tanpa seret = hop, drag kanan = pan, scroll
+  = zoom (0,5-2,5x), R reset (termasuk pan/zoom), M mesh, E layer
+  split; HUD/status menulis kontrol yang benar-benar jalan. Slider
+  layer-split/spring dilabeli tambahan demo.
+- Lapisan mata tertutup per mata terpisah (`closed_eye_l/r`) sesuai
+  README; pemetaan 25 dinyatakan di halaman (headdress+pita satu
+  lapis, poni+side lock satu lapis `front_hair`, total tetap 25 —
+  dihitung: 25 entri PARTS). Iris di-clip ke sklera via clipPath
+  SVG (padanan stencil), alis 3 parameter (tinggi, tilt, lengkung
+  kuadratik + kopling kedip), Show Mesh = outline dashed mengikuti
+  siluet tiap bagian, layer split meledak radial dari pusat bagian.
+- Screenshot baru: `demos/nano-banana-live2d-rig/screenshot.png`
+  1200x800 Normal utuh (sha256
+  `c51b1c6b2f2ce5f3e368c726d463341e59fa9007d4081e991343f8123cb5db7a`)
+  = `docs/screenshots/audit-1-1/nano-banana-live2d-rig-hasil.png`,
+  plus `-split.png` (Layer Split 100%), `-motion.png` (Tail Wag
+  frame beku, ekor miring asimetris vs Normal), `-mesh.png` —
+  ketiganya via parameter `?split/?motion/?mesh&freeze=1`.
+  Dilihat sendiri; klaim "2K, 0 credits" tetap berlabel klaim penulis.
+- Verifikasi: sintaks JS `node --check` OK; `scripts/validate.py`
+  0 error.
+
+Vonis sesudah perbaikan: cacat 1-4 tertutup sebatas padanan SVG;
+**tetap 1:1 dengan deviasi tercatat** (SVG prosedural, bukan mesh
+WebGL2/stencil asli; karakter generik; ekstraktor/audio dijelaskan
+tidak direkreasi; tidak ada perbandingan screenshot vs
+`docs/breakdown.png` sumber demi hak karakter) — bukan
+terverifikasi penuh.

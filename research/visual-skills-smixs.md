@@ -27,7 +27,7 @@
 
 ## Deviasi dari 1:1 + alasan
 - Hanya skill `video` + contoh sosis + sintaks Veo yang direkreasi interaktif; skill `image`, Seedance/Kling, retention, dan Style Roulette diringkas di teks, bukan didemokan.
-- Denah blocking dan pembangun prompt adalah alat buatan kami untuk memperlihatkan aturan repo, bukan keluaran repo.
+- Denah blocking dan pembangun prompt adalah alat buatan kami untuk memperlihatkan aturan repo, bukan keluaran repo. Demo memakai cut keras 1,6/3,4 dtk (push-in hanya di shot 2), slot gaya Veo, dan deteksi kata terlarang termasuk "he is sad" — sesuai sumber (diperbaiki audit 1:1 2026-12-15).
 
 ## Fidelitas
 **1:1 dengan deviasi tercatat** — rumus adegan, hukum detail, Rule of Six, contoh 3 shot, dan sintaks Veo sesuai berkas yang dibuka; cakupan dipersempit ke satu adegan + satu model.

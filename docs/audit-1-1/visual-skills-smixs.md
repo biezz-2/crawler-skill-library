@@ -74,3 +74,25 @@ kerucut kamera, kulkas, dan jam terbaca dalam satu frame; montage
 memakai cut keras 1,6/3,4 dtk sesuai sumber (push-in hanya di shot
 2); Rule of Six dan tiga kartu shot tetap presisi angka; screenshot
 akhir menangkap shot 2/3 yang hidup, bukan denah kosong.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- Montage kini **cut keras** di 1,6 dan 3,4 detik (kamera+aktor
+  melompat); satu-satunya gerak halus adalah push-in kamera di dalam
+  shot 2. Linimasa film di bawah panggung menandai CUT 1,6 / CUT 3,4
+  dengan proporsi 32/36/32% dan lensa 24/50/100mm persis sumber.
+- Panggung blocking ditingkatkan: lantai ubin, jendela malam, busur
+  pintu, jam dinding berjarum, sosis terakhir di rak kulkas, kerucut
+  cahaya kulkas menyala di shot 2 dan mati di gambar akhir shot 3.
+  Montage berputar otomatis sekali (kecuali reduced-motion).
+- Pembangun Veo: field **gaya** ditambah; urutan prompt kini
+  subjek → lingkungan → kamera → cahaya → gaya → dialog → audio →
+  durasi (terverifikasi headless). Deteksi kata terlarang mencakup
+  "he is sad" (terverifikasi: peringatan menyebut cinematic + he is sad).
+- Screenshot shot 2 hidup (cahaya kulkas menyala):
+  `demos/visual-skills-smixs/screenshot.png` +
+  `docs/screenshots/audit-1-1/visual-skills-smixs-hasil.png` dan
+  `-hasil-shot2.png`; gambar akhir shot 3: `-hasil-shot3.png`.
+- Vonis tetap **deviasi-tercatat** (cakupan satu adegan + satu model);
+  tiga perbedaan yang ditemukan audit sudah beres. `catalog.json`
+  tidak diubah.

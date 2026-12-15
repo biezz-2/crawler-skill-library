@@ -100,3 +100,24 @@ Peningkatan wajib, tetap 1:1 parameter sumber (4:5, 1,4 dtk/kartu, 01/16–16/16
    generik; screenshot pajangan menampilkan deck penuh + daftar ringkas.
 4. Label rekonstruksi terminal/kategori tetap terbaca; anti-slop: tanpa
    ornamen yang tidak ada di deskripsi sumber.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- Strip terminal dilabeli di UI: "strip terminal: rekonstruksi tampilan,
+  bukan perintah resmi"; tab+deskripsi kategori dilabeli
+  "TAB + DESKRIPSI KATEGORI = PENGELOMPOKAN KAMI" di dalam deck.
+- Teks status reduced-motion kini mengikuti state Putar/Jeda nyata.
+- Deck dipadatkan: nomor 86px, repo lebih besar, tab satu baris,
+  terminal tidak membungkus pada kartu 03, pratinjau "BERIKUTNYA",
+  transisi potong 180ms mengikuti potongan 1,4 dtk (mati di
+  reduced-motion), segmen 16 terlihat. Parameter sumber tetap:
+  4:5, 1,4 dtk/kartu, 01/16–16/16.
+- Cover `skills/antigravity-nano-banana-3/example.svg` diganti visual
+  deck off-white/merah-oranye (bukan template cokelat generik).
+- Screenshot baru headless Chromium (Playwright shell):
+  `demos/antigravity-nano-banana-3/screenshot.png` (kartu 03/16 ralph,
+  `?card=3&paused`) = `docs/screenshots/audit-1-1/antigravity-nano-banana-3-hasil.png`.
+  Dilihat visual: tab satu baris, label terbaca, terminal satu baris.
+- Belum: frame sumber X tidak diambil ulang (policy domain), jadi
+  warna/tipografi tetap pendekatan; fidelitas tetap **1:1 dengan
+  deviasi tercatat**, tidak naik ke terverifikasi penuh. Tanpa commit.

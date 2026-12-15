@@ -70,3 +70,26 @@ diambil pada momen judul sudah terbit dari balik horizon (bukan frame
 awal kosong), kedalaman langit/bulan/horizon dipertajam tanpa mengubah
 timing/easing/track terukur, kontrol scrub tetap terbaca. Frame
 berurutan 0,2/1,1/3,5/7,5 dtk membuktikan gerak, bukan still saja.
+
+## Status diterapkan — 2026-12-15 (persetujuan eksplisit Maringai)
+
+Kedua usulan + standar visual diterapkan ke
+`demos/gpt-astra-motion-studio-course/index.html` +
+`research/gpt-astra-motion-studio-course.md`:
+
+- Easing fade judul `power1.inOut` dan end-card `power2.out`
+  dilabeli "pilihan demo" di baris spec dan catatan deviasi.
+- Fallback CDN GSAP 3.12.5 dihapus; vendor lokal 3.14.2 dinyatakan
+  wajib (header vendor terverifikasi `GSAP 3.14.2`).
+- Frame awal = poster 3,5 dtk (judul sudah terbit dari balik
+  horizon, bulan penuh); Ulang memutar dari 0; `?t=<detik>` untuk
+  frame tertentu. Timing/easing/track terukur tidak diubah.
+- Kedalaman visual: vignette langit + garis rim-light horizon emas;
+  panggung dipadatkan agar kontrol scrub terbaca di 1200×800.
+- Screenshot baru `demos/gpt-astra-motion-studio-course/screenshot.png`
+  = `docs/screenshots/audit-1-1/gpt-astra-motion-studio-course-hasil.png`
+  (poster 3,5 dtk) + frame berurutan
+  `gpt-astra-motion-studio-course-f0.2/f1.1/f3.5/f7.5.png`
+  (hash berbeda semua — bukti gerak, bukan still). Screenshot sumber
+  X tetap belum ada (domain ditolak fetch teks; tidak dibypass).
+  Fidelitas katalog tetap "1:1 dengan deviasi tercatat".

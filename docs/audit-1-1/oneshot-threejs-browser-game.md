@@ -86,3 +86,26 @@ berkredit; tanpa IP/merek balap. Semua sudah dinyatakan di dossier+demo.
 ulang persis, tetapi tidak ada frame/game sumber yang bisa dibandingkan,
 stack dan gameplay berbeda secara fundamental. Label dossier sudah jujur;
 yang perlu dibetulkan hanya overclaim pool + dua bug kecil di atas.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- Bug label jeda diperbaiki: `reset()` mengembalikan teks tombol ke
+  "Jeda". Terverifikasi headless: jeda → "Lanjut", Mulai/ulang → "Jeda".
+- Mode atraksi dipisah: variabel `attract` untuk menggambar dunia,
+  HUD `dist` tetap "0 m" sebelum mulai (terverifikasi).
+- Klaim pool disamakan dengan implementasi: pool 14 objek item dibuat
+  sekali dan dipakai ulang (bukan push/filter); SKILL.md langkah 4 +
+  parameter acuan diperbarui menyebut pool 14 item demo ini.
+- Visual ditingkatkan tetap identitas prompt sepeda: langit lebih
+  jenuh + matahari berpendar, awan gumpalan bertumpuk berbayangan yang
+  hanyut, bukit dua lapis (jauh berkabut), ladang bunga lebih rapat,
+  kastel berdetail jendela menyala + bendera merah berkibar, jubah
+  merah lebih lebar. `?play` = langsung main (untuk screenshot/QA).
+- QA dimainkan headless nyata 25 detik: skor 25, jarak 600 m,
+  kecepatan naik 3,2×→4,1×, tiga hati hilang, pesan game-over tampil.
+- Screenshot: `demos/oneshot-threejs-browser-game/screenshot.png` +
+  `docs/screenshots/audit-1-1/oneshot-threejs-browser-game-hasil.png`
+  (frame bermain, bukan atraksi).
+- Vonis tetap **partial terhalang**: stack/gameplay pola memang bukan
+  rekreasi game sumber; yang berubah hanya bug + overclaim pool beres.
+  `catalog.json` tidak diubah.

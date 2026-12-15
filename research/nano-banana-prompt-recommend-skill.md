@@ -23,8 +23,8 @@ README menyatakan **MIT © YouMind** dan badge lisensi menaut ke berkas `LICENSE
 - Keberhasilan instalasi clawhub/npx dan generate di youmind.com (tidak dijalankan; tanpa daftar/akun sesuai aturan).
 
 ## Deviasi dari 1:1 + alasan
-- Indeks sampel 12 entri + skor kata kunci eksplisit menggantikan 15.866 prompt JSON dan penilaian agen; gambar sampel wajib diganti catatan eksplisit di kartu (gambar mereka tidak disalin).
-- Step 0 (tarik ulang jaringan) hanya ditampilkan sebagai langkah, tidak dijalankan demo offline.
+- Indeks sampel 12 entri + skor kata kunci eksplisit (dilabeli pengganti penilaian agen di demo) menggantikan 15.866 prompt JSON dan penilaian agen; gambar sampel wajib diganti slot placeholder terdesain berlabel "gambar sampel sumber tidak disalin" + pratinjau prompt ≤100 karakter susunan demo + tautan galeri sampel nonaktif (gambar/prompt mereka tidak disalin).
+- Step 0 (tarik ulang jaringan) hanya ditampilkan sebagai langkah, tidak dijalankan demo offline. Step 0.5 (tempel artikel/skrip), Step 1 (klarifikasi kueri kabur), Step 4 (prompt custom berlabel buatan AI), footer atribusi per respons, dan remix personalisasi (tokoh/setting/mood → prompt Inggris) berfungsi di demo sejak perbaikan audit 2026-12-15. Label kategori `others`/`others.json` sesuai manifest; angka batang manifest persis, tabel README yang dibulatkan (10.000+/3.600+/…) dinyatakan bedanya di demo.
 
 ## Fidelitas
 **1:1 dengan deviasi tercatat** — alur Step 0–5, manifest, batas 3 rekomendasi, kewajiban gambar sampel dan footer atribusi sesuai SKILL.md/README yang dibuka; data diganti sampel.

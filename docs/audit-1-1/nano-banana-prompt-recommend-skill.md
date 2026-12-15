@@ -107,3 +107,49 @@ sistem gagal cek risiko eksekusi, dengan instruksi tidak menjalankan isi
 repo dan tidak membukanya di editor tanpa persetujuan pengguna. Edit
 visual/demo dan screenshot termasuk tindakan itu. Perlu izin eksplisit
 Maringai. `data/catalog.json` tidak disentuh; tidak ada commit.
+
+## Perbaikan diterapkan 2026-12-15 (persetujuan eksplisit Maringai)
+
+Maringai menyetujui setelah peringatan keamanan: "Ya, lanjutkan
+terapkan perbaikan audit yang terhalang gerbang keamanan". Diterapkan
+persis daftar perbaikan di atas, tanpa commit/push, `catalog.json`
+tidak diubah, prompt/gambar komunitas tidak disalin:
+
+- Kartu hasil format Step 3: slot gambar sampel terdesain
+  (visual prosedural per kategori) berlabel "gambar sampel sumber
+  tidak disalin", pratinjau prompt ≤100 karakter susunan demo,
+  tautan galeri sampel nonaktif berlabel, catatan gambar referensi,
+  nama berkas kategori manifest. Keadaan awal = top-3 terpilih +
+  panel remix terbuka (dilabeli contoh keadaan setelah memilih).
+- Footer atribusi tampil di bawah hasil pada setiap respons
+  (hasil, klarifikasi, keadaan kosong, remix).
+- Step 1 berfungsi: kueri kabur ("gambar bagus") membuka panel
+  klarifikasi jenis/topik/audiens dengan chip pilihan. Step 0.5
+  berfungsi: tombol tempel artikel/skrip + deteksi mode ilustrasi.
+  Step 4 berfungsi: tanpa kecocokan menghasilkan prompt custom
+  berlabel "[BUATAN AI — bukan dari perpustakaan YouMind]".
+- Remix diperluas: topik, tokoh (gender), setting, mood ->
+  prompt Inggris siap generate + footer. Skor dilabeli pengganti
+  penilaian agen; label kategori `others`/`others.json`; catatan
+  README (angka dibulatkan) vs manifest (persis) dan ketegangan
+  prompt-persis README vs pratinjau ≤100 SKILL.md tampil di demo.
+- `skills/.../SKILL.md` dilengkapi instalasi manual
+  `npx openskills install`, Windsurf, model
+  `gemini-3-pro-image-preview`, dan ketegangan sumber di atas.
+  Cover `example.svg` kini punya slot sampel berlabel di 3 kartu.
+- Manifest dipindah ke `<details>` di bawah hasil agar screenshot
+  tidak berhenti di manifest. Screenshot baru:
+  `demos/nano-banana-prompt-recommend-skill/screenshot.png`
+  1200x800 top-3 (sha256
+  `5fd231fafd78888079fdaa86949ba891d7133e173c7dd785c8e8b982ad66f3f4`)
+  dan `docs/screenshots/audit-1-1/nano-banana-prompt-recommend-skill-hasil.png`
+  1200x1320 top-3 + footer + remix utuh. Dilihat sendiri.
+  Transisi hanya hover/border, reduced-motion aman.
+- Verifikasi: sintaks JS `node --check` OK; `scripts/validate.py`
+  0 error.
+
+Vonis sesudah perbaikan: cacat 1-8 tertutup sebatas indeks sampel;
+**tetap 1:1 dengan deviasi tercatat** (12 entri sampel + skor kata
+kunci menggantikan 15.866 prompt dan penilaian agen, gambar sampel
+placeholder berlabel, Step 0 jaringan tidak dijalankan) — bukan
+terverifikasi penuh.

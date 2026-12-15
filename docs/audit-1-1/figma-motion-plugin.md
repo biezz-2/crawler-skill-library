@@ -90,3 +90,26 @@ atribusi + Figma Developer Terms di kaki. Semua dinyatakan di dossier/demo.
 dan frame diam awalnya cacat.** Urutan tool, batas 500 node, exact-vs-
 fallback, cohort, dan aturan snippet terverifikasi ulang. Naikkan status
 hanya setelah resting-state + screenshot frame tengah/akhir dibuktikan.
+
+## Status diterapkan — 2026-12-15 (persetujuan eksplisit Maringai)
+
+Semua usulan diterapkan ke `demos/figma-motion-plugin/index.html`:
+
+- Keadaan awal = resting state cohort selesai (1400 ms, langkah
+  pipeline ditandai done); auto-run frame kosong dihapus. Animasi
+  hanya saat Jalankan pipeline/Putar. `?t=<ms>` untuk frame tertentu.
+- `.step code` + teks langkah `overflow-wrap:anywhere` — langkah 3
+  tidak lagi terpotong.
+- Atribut DOM demo diganti `data-node-id` (HTML + selektor JS +
+  dataset layer); node terpilih menampilkan tag id-nya.
+- Pasangan fallback dilabeli contoh buatan demo di inspector dan
+  snippet (pasangan dossier: exact `I4005:6111;30:8005`).
+- Putar = jeda/lanjutkan (bukan selalu dari awal); clock mengikuti
+  `currentTime` animasi termasuk loop/boomerang; ganti loopMode
+  mempertahankan posisi scrub.
+- Screenshot baru 1200×800 `demos/figma-motion-plugin/screenshot.png`
+  = `docs/screenshots/audit-1-1/figma-motion-plugin-hasil.png`
+  (kartu penuh: judul/deskripsi/foto/badge/CTA terlihat) +
+  `figma-motion-plugin-tengah.png` pada 700 ms (badge di tengah pop,
+  CTA belum masuk — bukti gerak). Fidelitas katalog tetap
+  "1:1 dengan deviasi tercatat" (tanpa Figma MCP/screenshot sumber).

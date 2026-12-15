@@ -79,9 +79,11 @@ keputusan komposisi, bukan dekorasi). Demo merekreasi persis tabel ini dalam kom
 
 - Teks judul/end-card dan gambar bulan-horizon demo adalah rekonstruksi kami mengikuti
   parameter terukur; temuan browser tidak memuat teks persis komposisi contoh.
-- Demo memakai GSAP 3.14.2 vendor lokal repo (`../hyperframes/vendor/gsap.min.js`, pola
-  demo lain; batch ini hanya boleh mengubah index.html slug ini) dengan fallback CDN;
-  bila keduanya gagal panggung diam di frame awal.
+- Demo memakai GSAP 3.14.2 vendor lokal repo (`../hyperframes/vendor/gsap.min.js`),
+  wajib ikut tersalin; fallback CDN 3.12.5 dihapus 2026-12-15 (audit 1:1)
+  agar versi tidak meleset. Easing fade judul (power1.inOut) dan end-card
+  (power2.out) adalah pilihan demo, dilabeli di demo. Frame awal demo =
+  poster 3,5 dtk (judul sudah terbit); `?t=<detik>` untuk frame tertentu.
 - Render MP4 HyperFrames tidak dijalankan; demo adalah komposisi HTML interaktifnya.
 
 ## Status fidelitas

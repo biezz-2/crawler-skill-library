@@ -2,23 +2,23 @@
 <title>Graphify — graph pengetahuan codebase yang bisa ditanya</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#1c2226;font-family:Georgia,'Times New Roman',serif}
-.wrap{max-width:1180px;margin:auto;padding:22px 20px 40px}
+.wrap{max-width:1180px;margin:auto;padding:18px 20px 40px}
 .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6b6250}
 .badge{background:#14655a;color:#fff;padding:6px 12px;border-radius:3px}
-h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:18px 0 8px;max-width:15em}h1 em{color:#14655a}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.02;margin:12px 0 8px;max-width:16em}h1 em{color:#14655a}
 .lede{font-size:17px;line-height:1.55;max-width:52em;margin:0 0 16px}.lede code{font:600 14px ui-monospace,monospace;background:#e7e0cd;padding:1px 6px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:2px solid #1c2226;border-bottom:1px solid #c9c0a8;padding:12px 0}
 .bar label{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-input[type=search]{font:15px Georgia,serif;padding:9px 12px;border:1.5px solid #1c2226;background:#fffdf6;min-width:230px}
+input[type=search]{font:15px Georgia,serif;padding:9px 12px;border:1.5px solid #1c2226;background:#fffdf6;min-width:170px}
 button{font:700 13px ui-monospace,monospace;padding:9px 13px;border:1.5px solid #1c2226;background:#fffdf6;cursor:pointer}
 button:hover,button.on{background:#14655a;color:#fff}
 .chk{display:flex;gap:6px;align-items:center;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}
 .stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.9fr);gap:16px;margin-top:16px}
-.graph{background:#fffdf6;border:1.5px solid #1c2226;box-shadow:6px 6px 0 #d8cfb4}
+.graph{background:#fffdf6 radial-gradient(#d8cfb4 1.1px,transparent 1.2px) 0 0/22px 22px;border:1.5px solid #1c2226;box-shadow:6px 6px 0 #14655a33}
 .graph svg{display:block;width:100%;height:auto}
 .legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;border-top:1px dashed #c9c0a8;font:600 12px system-ui,sans-serif}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.panel{background:#1c2226;color:#f4f1e8;padding:18px;border:1.5px solid #1c2226}
+.panel{background:linear-gradient(160deg,#22303a,#1c2226 55%);color:#f4f1e8;padding:18px;border:1.5px solid #1c2226;box-shadow:6px 6px 0 #e8b64c55}
 .panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c}
 .panel h2{margin:6px 0 4px;font-size:26px}.panel p{line-height:1.55;color:#d9d4c4;font-size:14.5px}
 .panel table{width:100%;border-collapse:collapse;font:13px ui-monospace,monospace;margin:10px 0}
@@ -26,9 +26,9 @@ button:hover,button.on{background:#14655a;color:#fff}
 .conn{font:12.5px ui-monospace,monospace;line-height:1.9;color:#cfe3dc;white-space:pre-wrap}
 .tag{font-size:10px;padding:1px 5px;border:1px solid #7fb5a8;color:#a8d8cc}
 .node{cursor:pointer}.node circle{stroke:#1c2226;stroke-width:1.6;transition:r .2s}
-.node text{font:700 12.5px system-ui,sans-serif;fill:#1c2226;text-anchor:middle;pointer-events:none}
+.node text{font:700 12.5px system-ui,sans-serif;fill:#1c2226;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffdf6;stroke-width:4px}
 .node .sub{font:10px ui-monospace,monospace;fill:#6b6250;font-weight:400}
-.node.sel circle{stroke:#b3402a;stroke-width:3.5}.node.dim,.edge.dim{opacity:.13}
+.node.sel circle{stroke:#b3402a;stroke-width:3.5;filter:drop-shadow(0 0 7px #b3402a88)}.node.dim,.edge.dim{opacity:.13}
 .edge line{stroke:#8a7f63;stroke-width:1.6}.edge.inf line{stroke-dasharray:5 4}
 .edge text{font:10px ui-monospace,monospace;fill:#6b6250;text-anchor:middle;paint-order:stroke;stroke:#fffdf6;stroke-width:3px}
 .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
@@ -41,21 +41,21 @@ footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6b6250;border-top:1
 </style></head><body><div class="wrap">
 <header class="top"><span>Graphify-Labs/graphify · v0.9.130 · Apache-2.0</span><span class="badge">Web UI · graph.html</span></header>
 <h1>Codebase jadi graph yang <em>ditanya</em>, bukan di-grep.</h1>
-<p class="lede"><code>/graphify .</code> memetakan kode, dokumen, PDF, gambar, dan video jadi satu knowledge graph. Kode di-parse lokal dengan tree-sitter AST — tanpa LLM, tanpa embedding. Di bawah ini rekreasi <code>graph.html</code>-nya: klik node, saring jenisnya, atau tanya jalurnya.</p>
+<p class="lede"><code>/graphify .</code> memetakan kode, dokumen, PDF, gambar, dan video jadi satu knowledge graph. Kode di-parse lokal dengan tree-sitter AST — tanpa LLM, tanpa embedding. Di bawah ini <b>simulasi bentuk</b> <code>graph.html</code>-nya — 10 node contoh buatan dengan tata letak statis, bukan tampilan force-directed padat aslinya: klik node, saring jenisnya, atau tanya jalurnya.</p>
 <div class="bar">
 <label for="q">Query</label><input id="q" type="search" placeholder="mis. auth, sessions, ADR…">
-<button data-q="auth">apa yang menghubungkan auth ke database?</button>
-<button data-q="path">path APIRouter → tabel sessions</button>
+<button data-q="auth">apa yang menghubungkan auth→database?</button>
+<button data-q="path">path APIRouter → tabel sessions (contoh demo)</button>
 <label class="chk"><input type="checkbox" id="f-kode" checked> Kode</label>
 <label class="chk"><input type="checkbox" id="f-dok" checked> Dokumen</label>
 <label class="chk"><input type="checkbox" id="f-sql" checked> SQL</label>
 </div>
 <div class="stage">
 <div class="graph"><svg id="svg" viewBox="0 0 760 520" role="img" aria-label="Graph pengetahuan contoh: modul kode, dokumen, dan tabel SQL yang saling terhubung"></svg>
-<div class="legend"><span><i class="dot" style="background:#14655a"></i>Komunitas API</span><span><i class="dot" style="background:#b3402a"></i>Komunitas Auth</span><span><i class="dot" style="background:#2a5d8a"></i>Tabel SQL</span><span><i class="dot" style="background:#e8b64c"></i>Dokumen / ADR</span><span>— EXTRACTED (eksplisit di sumber)</span><span>- - INFERRED (hasil resolusi)</span></div></div>
+<div class="legend"><span><i class="dot" style="background:#14655a"></i>Komunitas API</span><span><i class="dot" style="background:#b3402a"></i>Komunitas Auth</span><span><i class="dot" style="background:#0e7490"></i>Komunitas Data (kode)</span><span><i class="dot" style="background:#2a5d8a"></i>Tabel SQL</span><span><i class="dot" style="background:#e8b64c"></i>Dokumen / ADR</span><span>— EXTRACTED (eksplisit di sumber)</span><span>- - INFERRED (hasil resolusi)</span></div></div>
 <aside class="panel" aria-live="polite"><div class="k" id="p-k">graphify explain</div><h2 id="p-t">APIRouter</h2><p id="p-d"></p>
 <table><tr><td>Source</td><td id="p-src"></td></tr><tr><td>Community</td><td id="p-com"></td></tr><tr><td>Degree</td><td id="p-deg"></td></tr></table>
-<div class="k">Connections</div><div class="conn" id="p-conn"></div></aside>
+<div class="k">Connections</div><div class="conn" id="p-conn"></div><p style="font-size:12px;color:#a8d8cc;border-top:1px dashed #ffffff33;padding-top:8px">Angka &amp; query di panel ini contoh demo 10 node. Di README asli: <i>explain "APIRouter"</i> Degree <b>47</b>; <i>path "FastAPI" "ModelField"</i> 3 hops.</p></aside>
 </div>
 <div class="out">
 <div class="card"><h3>graphify-out/graph.html</h3><p>Graph interaktif di browser: klik node, filter, search. Di atas 5.000 node, tampilannya diagregasi per komunitas.</p></div>
@@ -71,7 +71,7 @@ const N=[
 {id:'rate',t:'RateLimiter',sub:'middleware.py',x:590,y:80,r:23,c:'#14655a',kind:'kode',com:'2 · API',d:'Middleware pembatas laju; contoh node yang ditanya lewat graphify explain "RateLimiter" di README.'},
 {id:'user',t:'UserService',sub:'services/user.py',x:250,y:270,r:26,c:'#b3402a',kind:'kode',com:'5 · Auth',d:'Layanan pengguna; contoh ujung query path "UserService" → "DatabasePool" di README.'},
 {id:'auth',t:'AuthMiddleware',sub:'auth/middleware.py',x:480,y:270,r:25,c:'#b3402a',kind:'kode',com:'5 · Auth',d:'Memeriksa token sesi sebelum request diteruskan ke handler.'},
-{id:'pool',t:'DatabasePool',sub:'db/pool.py',x:370,y:400,r:24,c:'#2a5d8a',kind:'kode',com:'7 · Data',d:'Pool koneksi database; semua query SQL melewati node ini.'},
+{id:'pool',t:'DatabasePool',sub:'db/pool.py',x:370,y:400,r:24,c:'#0e7490',kind:'kode',com:'7 · Data',d:'Pool koneksi database; semua query SQL melewati node ini.'},
 {id:'users',t:'tabel users',sub:'schema.sql',x:150,y:430,r:21,c:'#2a5d8a',kind:'sql',com:'7 · Data',d:'Tabel dari ekstraksi skema SQL (extra graphifyy[sql]); relasi foreign key jadi edge.'},
 {id:'sess',t:'tabel sessions',sub:'schema.sql',x:600,y:430,r:21,c:'#2a5d8a',kind:'sql',com:'7 · Data',d:'Tabel sesi login; dirujuk AuthMiddleware lewat query, bukan impor langsung — karena itu edge-nya INFERRED.'},
 {id:'adr',t:'ADR-004 sesi',sub:'docs/adr/004.md',x:640,y:250,r:20,c:'#e8b64c',kind:'dok',com:'5 · Auth',d:'Keputusan arsitektur soal masa berlaku sesi. Komentar NOTE/WHY dan sitasi ADR jadi node kelas satu yang terhubung ke kode.'},
@@ -79,19 +79,23 @@ const N=[
 const E=[['fast','api','imports','EXTRACTED'],['api','rate','uses','INFERRED'],['api','user','calls','EXTRACTED'],['api','auth','uses','EXTRACTED'],['auth','sess','queries','INFERRED'],['user','pool','uses','EXTRACTED'],['pool','users','queries','EXTRACTED'],['pool','sess','queries','EXTRACTED'],['users','sess','FK user_id','EXTRACTED'],['adr','auth','references','EXTRACTED'],['readme','api','references','INFERRED'],['auth','user','calls','INFERRED']];
 const svg=document.getElementById('svg'),byId={};N.forEach(n=>byId[n.id]=n);
 const NS='http://www.w3.org/2000/svg';const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const defs=el('defs',{});defs.innerHTML='<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a7f63"/></marker>';svg.append(defs);
+const OFF={'api>rate':[0,-12],'api>user':[-26,6],'api>auth':[24,2],'user>pool':[-30,14],'auth>sess':[34,-4],'pool>users':[-6,-12],'pool>sess':[6,-12],'users>sess':[0,18],'readme>api':[-8,-12],'adr>auth':[10,-12],'auth>user':[0,-12],'fast>api':[0,-12]};
 E.forEach(([a,b,rel,conf])=>{const A=byId[a],B=byId[b],g=el('g',{class:'edge'+(conf==='INFERRED'?' inf':''),'data-a':a,'data-b':b});
-g.append(el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y}));const t=el('text',{x:(A.x+B.x)/2,y:(A.y+B.y)/2-5});t.textContent=rel;g.append(t);svg.append(g)});
+const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+g.append(el('line',{x1:A.x+ux*(A.r+2),y1:A.y+uy*(A.r+2),x2:B.x-ux*(B.r+5),y2:B.y-uy*(B.r+5),'marker-end':'url(#arr)'}));
+const o=OFF[a+'>'+b]||[0,-5];const t=el('text',{x:(A.x+B.x)/2+o[0],y:(A.y+B.y)/2+o[1]});t.textContent=rel;g.append(t);svg.append(g)});
 N.forEach(n=>{const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':n.t,'data-id':n.id,'data-kind':n.kind});
 g.append(el('circle',{cx:n.x,cy:n.y,r:n.r,fill:n.c,opacity:.88}));
 const t=el('text',{x:n.x,y:n.y+n.r+16});t.textContent=n.t;g.append(t);
 const s=el('text',{x:n.x,y:n.y+n.r+29,class:'sub'});s.textContent=n.sub;g.append(s);
-g.addEventListener('click',()=>select(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')select(n.id)});svg.append(g)});
+g.addEventListener('click',()=>select(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.id)}});svg.append(g)});
 function deg(id){return E.filter(e=>e[0]===id||e[1]===id).length}
 function select(id){const n=byId[id];document.querySelectorAll('.node').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
 document.getElementById('p-k').textContent='graphify explain "'+n.t+'"';
 document.getElementById('p-t').textContent=n.t;document.getElementById('p-d').textContent=n.d;
 document.getElementById('p-src').textContent=n.sub;document.getElementById('p-com').textContent=n.com;
-document.getElementById('p-deg').textContent=deg(id);
+document.getElementById('p-deg').textContent=deg(id)+(id==='api'?' (contoh 10 node; README asli 47)':' (contoh 10 node)');
 document.getElementById('p-conn').innerHTML=E.filter(e=>e[0]===id||e[1]===id).map(e=>{
 const out=e[0]===id,other=byId[out?e[1]:e[0]];
 return (out?'--&gt; ':'&lt;-- ')+other.t+' ['+e[2]+'] <span class="tag">'+e[3]+'</span>'}).join('\n')||'(tidak ada koneksi tampil)'}
@@ -100,8 +104,9 @@ const q=document.getElementById('q').value.trim().toLowerCase();
 document.querySelectorAll('.node').forEach(g=>{const n=byId[g.dataset.id];
 const hit=!q||(n.t+' '+n.sub+' '+n.d).toLowerCase().includes(q);
 g.classList.toggle('dim',!show[n.kind]||!hit)});
+const hit=n=>!q||(n.t+' '+n.sub+' '+n.d).toLowerCase().includes(q);
 document.querySelectorAll('.edge').forEach(g=>{const A=byId[g.dataset.a],B=byId[g.dataset.b];
-g.classList.toggle('dim',!show[A.kind]||!show[B.kind])})}
+g.classList.toggle('dim',!show[A.kind]||!show[B.kind]||!hit(A)||!hit(B))})}
 ['f-kode','f-dok','f-sql'].forEach(id=>document.getElementById(id).addEventListener('change',applyFilter));
 document.getElementById('q').addEventListener('input',applyFilter);
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{

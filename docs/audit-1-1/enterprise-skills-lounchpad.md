@@ -92,3 +92,27 @@ membukanya di editor tanpa persetujuan pengguna. Screenshot katalog/modal
 dan edit visual termasuk tindakan itu. Perlu izin eksplisit Maringai.
 `data/catalog.json` tidak disentuh; tidak ada commit; Lounchpad tidak
 didaftari/dibeli/dilogini.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- `GENERIC=26`: demo kini 38 kartu total (12 bernama persis + 26 generik
+  berlabel jujur), sama jumlah tampil sumber. Terverifikasi dump-DOM
+  headless: 38 elemen kartu.
+- Copy hero dilabeli di hero itu sendiri: "Rekreasi demo — copy
+  hero/logo di halaman ini karangan kami, bukan teks situs."
+- Deskripsi dilabeli per kartu: "DESKRIPSI RINGKASAN DEMO, BUKAN TEKS
+  SITUS" (generik: "label jujur demo"). Catatan bawah grid kini juga
+  menyebut ikon Claude/logo Google gambar ulang aproksimasi dan
+  pencarian sebagai tambahan demo.
+- Cover `skills/enterprise-skills-lounchpad/example.svg` diganti visual
+  katalog hitam/coral (grid kartu + Connect Now + Request Access).
+- Screenshot baru headless Chromium (Playwright shell), dua frame:
+  `demos/enterprise-skills-lounchpad/screenshot.png` (hero + katalog
+  terlihat, `?katalog`) =
+  `docs/screenshots/audit-1-1/enterprise-skills-lounchpad-hasil.png`,
+  dan modal dinding Google
+  `docs/screenshots/audit-1-1/enterprise-skills-lounchpad-modal.png`
+  (`?modal`). Keduanya dilihat visual.
+- Tanpa login/daftar/beli Lounchpad; 26 nama, harga, isi skill tetap
+  tidak terverifikasi. Fidelitas tetap **1:1 dengan deviasi tercatat**.
+  Tanpa commit.

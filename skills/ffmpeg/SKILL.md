@@ -14,7 +14,8 @@ kontribusi lewat Forgejo/mailing list, bukan PR GitHub.
 ## Bahan persis
 - Pustaka: `libavcodec`, `libavformat`, `libavfilter` (graf filter
   terarah), `libavdevice`, `libswresample`, `libswscale`, `libavutil`.
-- Tools: `ffmpeg`, `ffprobe` (inspeksi), `ffplay`.
+- Tools inti: `ffmpeg`, `ffprobe` (inspeksi), `ffplay`. Tool tambahan
+  di repo sumber: `aviocat`, `ismindex`, `qt-faststart`.
 - Sintaks filtergraph: `[label]filter=arg1:arg2[label]`, rantai linear
   dipisah koma, chain dipisah titik koma; `-vf`/`-af` untuk rantai
   tunggal, `-filter_complex` untuk multi-input/multi-output.
@@ -28,6 +29,9 @@ kontribusi lewat Forgejo/mailing list, bukan PR GitHub.
 3. Susun perintah eksplisit. Contoh vertikal 1080×1920 terverifikasi
    jalan di ffmpeg 8.1.2:
    `ffmpeg -i masuk.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p" -af "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000" -c:v libx264 -preset medium -crf 18 -profile:v high -c:a aac -b:a 192k -movflags +faststart keluar.mp4`
+   Syarat contoh ini: input punya stream audio. Tanpa audio, `-af`
+   diam-diam tidak diterapkan (teruji 8.1.2: exit 0, video saja) —
+   pakai varian eksplisit: buang `-af` dan `-c:a`/`-b:a`, tambah `-an`.
 4. Uji potongan dulu (`-t 5`) sebelum proses penuh; simpan log stderr.
 5. Verifikasi output dengan ffprobe + dengar/lihat awal-tengah-akhir.
 
@@ -58,6 +62,8 @@ kontribusi lewat Forgejo/mailing list, bukan PR GitHub.
 - Menimpa input tanpa backup; pakai nama output berversi.
 - Menganggap semua build sama: codec/filter bergantung flag build.
 - Bakar subtitle (`subtitles=…`) butuh libass di build.
+- `-ss` sebelum `-i` (input seeking) di FFmpeg modern akurat untuk
+  format umum dan cepat; bukan sekadar lompat keyframe.
 
 ## Sumber
 - https://github.com/FFmpeg/FFmpeg · https://ffmpeg.org ·

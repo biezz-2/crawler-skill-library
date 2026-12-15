@@ -90,3 +90,21 @@ tag EXTRACTED/INFERRED, tiga keluaran, instalasi) pada commit sumber yang
 sama persis; bukan 1:1 visual graph.html.** Perbedaan paling menyesatkan
 adalah Degree 5 vs 47 di bawah judul explain yang sama — betulkan label
 itu sebelum status dipakai tanpa catatan.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- Klaim dilunakkan: "simulasi bentuk graph.html — 10 node contoh buatan,
+  tata letak statis, bukan force-directed padat aslinya".
+- Degree berlabel "5 (contoh 10 node; README asli 47)"; panel memuat
+  catatan contoh vs README (path asli FastAPI→ModelField 3 hops);
+  tombol path berlabel "(contoh demo)".
+- `applyFilter`: edge ikut pudar bila ujungnya tak cocok search.
+- DatabasePool warna komunitas Data tersendiri (#0e7490, jenis tetap
+  kode) + entri legenda "Komunitas Data (kode)".
+- Panah arah di ujung edge, label edge digeser dari tabrakan, halo
+  label node, Space `preventDefault`, kanvas dot-grid + halo node
+  terpilih.
+- Screenshot baru 1200x800: `demos/graphify/screenshot.png` =
+  `docs/screenshots/audit-1-1/graphify-hasil.png` (dilihat: Degree
+  berlabel, panah terlihat). Fidelitas tetap **1:1 dengan deviasi
+  tercatat** (bukan visual graph.html); catalog.json tidak diubah.

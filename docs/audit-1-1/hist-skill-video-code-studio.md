@@ -120,3 +120,47 @@ mode bedah/produksi secara visual, dan panel detail gagal layak
 pajang.** Bukan 1:1 terverifikasi penuh. Naik kelas setelah upgrade
 storyboard/tiga mode diterapkan, filter kategori dilengkapi atau
 dinyatakan, dan screenshot baru dibandingkan dengan SKILL.md asli.
+
+## Perbaikan diterapkan 2026-12-15 (persetujuan eksplisit Maringai)
+
+Maringai menyetujui setelah peringatan keamanan: "Ya, lanjutkan
+terapkan perbaikan audit yang terhalang gerbang keamanan". Diterapkan
+persis rencana upgrade di atas, tanpa commit/push, `catalog.json`
+tidak diubah (fidelitas tetap 1:1 dengan deviasi tercatat):
+
+- Tab tiga mode Routing / Bedah / Produksi mengikuti SKILL.md asli.
+  Routing: panggung detail kini strip storyboard 8 keyframe
+  prosedural per entri terpilih (beat HOOK..CTA + label waktu,
+  komposisi bervariasi per beat, playhead bergilir) + garis
+  loudness/senyap ala keluaran probe berlabel contoh generik +
+  perintah query yang berubah mengikuti filter aktif.
+- Bedah: triptych shot generik gambar sendiri, kolom bukti
+  teramati vs inferensi, kerangka VIDEO.md. Produksi: alur
+  kontrak -> stack deterministik -> storyboard beat -> cek 8-12
+  keyframe -> render + ffprobe (contoh format keluaran generik).
+- Filter lengkap 10 kategori dengan jumlah katalog penuh; subset
+  naik 12 -> 16 entri (avatar `cclank/lanshu-create-ai-presenter-video`
+  3.126 MIT, story `lemomo-ai/lemo-opuscar` 28.464 NOASSERTION,
+  craft `jtydhr88/screenwriting-skills` 2.323 MIT, music
+  `JohnHeibel/PDoomVideo` 3.081 tanpa lisensi tercatat — semua SAFE
+  teratas kategorinya, diverifikasi programatis dari
+  `skills_catalog.json` asli: 662 entri, safe 640/caution 22,
+  tested 15, hitungan kategori cocok dossier).
+- CSS mati `a-spin/a-bars/a-wipe/a-wave/a-zoom` dihapus; chip
+  diturunkan jadi "SELESAI · snapshot 2026-12-11"; catatan tested
+  15 (JSON) vs 16 (README/NOTICE) tampil; pasangan Motion Design
+  Studio + D3 Motion Pro tampil sebagai chip; path lokal pribadi
+  tidak lagi ditampilkan; kartu peringatan CAUTION 22 tanpa memuat
+  entri CAUTION apa pun.
+- Screenshot baru 1200x800: `demos/hist-skill-video-code-studio/screenshot.png`
+  (sha256 `e8d5dcfa49eb6df7df39be58f5db724556ea47a69f4600c36ccfdbafd913fefd`)
+  = `docs/screenshots/audit-1-1/hist-skill-video-code-studio-hasil.png`,
+  plus `-bedah.png` dan `-produksi.png` (deep-link `?mode=`).
+  Dilihat sendiri: storyboard + waveform terbaca di frame pertama.
+- Verifikasi: sintaks JS `node --check` OK; `scripts/validate.py`
+  0 error (17 peringatan lama slug lain).
+
+Vonis sesudah perbaikan: cacat visual 1-7 di atas tertutup;
+**tetap 1:1 dengan deviasi tercatat** (subset 16/662, storyboard
+prosedural bukan keluaran probe nyata, tidak ada UI sumber publik
+untuk perbandingan pixel-per-pixel) — bukan terverifikasi penuh.

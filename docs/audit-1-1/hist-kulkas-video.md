@@ -75,3 +75,22 @@ viewport pertama, caption cards 1–2 kata kuning `#FFD23F` meniru
 final, diagram siklus jadi pendukung berlabel rapi, screenshot akhir
 menangkap frame + caption pada momen kata kunci. Tanpa musik/SFX dan
 batas pelafalan tetap dinyatakan jujur.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- Judul demo = judul penuh sumber "Kulkasmu Tidak Membuat Dingin — Ia
+  Cuma Memindahkan Panas".
+- Hero viewport pertama: frame asli vertikal S05 format 9:16 besar
+  (dinding teal, label KONDENSOR, caption terbakar asli "ke
+  kondensor" kata kunci kuning) — bukan diagram kertas generik.
+- Caption demo diganti cards 1–2 kata, kata kunci `#FFD23F` (hex
+  `#facc15` dibuang), posisi/gaya meniru pusat 68%; tahap caption
+  awal "memindahkan PANAS", tombol memutar urutan kartu.
+- Diagram siklus turun jadi pendukung berlabel "rekonstruksi
+  penjelas, bukan frame video"; chip angka produksi persis sumber;
+  batas tanpa musik/SFX + pelafalan tetap dinyatakan.
+- Screenshot baru 1200x800: `demos/hist-kulkas-video/screenshot.png`
+  = `docs/screenshots/audit-1-1/hist-kulkas-video-hasil.png` (dilihat:
+  frame + caption kata kunci tertangkap). Fidelitas tetap **deviasi
+  tercatat** (video tidak disalin, demo bukan pemutar 1:1);
+  catalog.json tidak diubah.

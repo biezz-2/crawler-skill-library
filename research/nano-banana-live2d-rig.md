@@ -49,8 +49,10 @@ Jalan: server statis root repo (`python3 -m http.server 8000`), buka `viewer/ind
 ## Parameter terukur
 
 - 25 bagian, 7 ekspresi, 6 motion, master 2K, green-screen `#00FF00`, engine ~500 baris.
-- Daftar 25 bagian demo menamai ulang rincian README menjadi 25 id eksplisit (mata tertutup
-  digabung ke kulit kelopak; side lock jadi bagian tersendiri) — pemetaan dicatat di demo.
+- Daftar 25 bagian demo menamai ulang rincian README menjadi 25 id eksplisit. Sejak
+  perbaikan audit 2026-12-15: mata tertutup per mata terpisah (`closed_eye_l/r`) sesuai
+  README; hiasan kepala + pita satu lapis dan poni + side lock satu lapis `front_hair`
+  agar total tetap 25 — pemetaan dinyatakan di halaman demo.
 
 ## Lisensi
 

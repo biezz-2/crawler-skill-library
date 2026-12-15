@@ -35,15 +35,20 @@ live — screenshot di luar cakupan).
 | React (+ Next.js) | Komponen .tsx/.jsx yang terpasang sebagai source proyek | Situs + repo [VERIFIED] |
 | Tailwind CSS atau CSS polos | Dua varian styling per komponen (TW/CSS) | Instalasi [VERIFIED] |
 | shadcn CLI / jsrepo | Menyalin source komponen + dependensinya ke proyek | Instalasi + README [VERIFIED] |
-| Motion | Dependensi BlurText | [LIKELY — ringkasan registry pihak ketiga] |
-| OGL | WebGL ringan di balik Aurora | [LIKELY — port resmi Vue Bits & ulasan menyebut OGL] |
+| Motion | Dependensi BlurText | [LIKELY, belum terverifikasi ulang ke versi kini — ringkasan registry pihak ketiga] |
+| OGL | WebGL ringan di balik Aurora | [LIKELY, belum terverifikasi ulang; snippet kini mengindikasikan mungkin WebGL mentah] |
 | GSAP + @gsap/react | Dependensi keluarga SplitText/scroll | [LIKELY — ringkasan registry] |
 
 ## Komponen khas + parameter terukur
 
 ### Aurora (Backgrounds)
-- Props: `colorStops`, `amplitude`, `blend`, `speed` (+ `mouseInteraction`,
-  `paused` di versi lebih baru) [LIKELY dari ringkasan props].
+- Props: `colorStops`, `amplitude`, `blend`, `speed` (+ versi kini
+  disebut `height`, `glow`, `layers`, `direction`, `mouseInteraction`
+  — tirai hanyut mengikuti kursor, deskripsi resmi reactbits.dev
+  2026-12-15 — `intro`, `opacity`, `lightMode`, `paused`) [LIKELY
+  daftar props dari snippet registry; source resmi tidak disalin].
+  Demo clean-room mewujudkan height/glow/direction/mouseInteraction/
+  paused sebagai kontrol ukur.
 - Default: colorStops `['#5227FF', '#7cff67', '#5227FF']`, amplitude 1.0,
   blend 0.5, speed 1.0 [LIKELY — konsisten di beberapa ringkasan registry;
   satu port menyebut stop tepi '#171D22', jadi warna tepi bisa berbeda antar
@@ -89,5 +94,6 @@ live — screenshot di luar cakupan).
 ## Yang tidak terverifikasi
 
 - Default persis delay/stepDuration BlurText pada versi registry hari ini,
-  dan apakah Aurora versi terbaru menambah mouseInteraction secara default.
+  daftar/default props Aurora kini, dan dependensi resmi kini
+  (OGL/Motion) — semuanya menunggu tab Code resmi terbaca.
 - Harga/isi React Bits Pro — tidak dikutip.

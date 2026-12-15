@@ -21,7 +21,8 @@ main{max-width:1320px;margin:auto;padding:18px 26px 30px;display:grid;grid-templ
 .step .n{flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;font:700 10.5px ui-monospace,monospace}
 .step.done{color:#ccc}.step.done .n{border-color:#14ae5c;color:#14ae5c}
 .step.act{color:#fff}.step.act .n{border-color:#0d99ff;color:#0d99ff}
-.step code{color:#7cc4ff}
+.step code{color:#7cc4ff;overflow-wrap:anywhere}.step>span:last-child{min-width:0;overflow-wrap:anywhere}
+.node{position:relative}.node.on::after{content:attr(data-node-id);position:absolute;top:-19px;left:0;font:700 10px ui-monospace,monospace;color:#fff;background:#0d99ff;padding:1px 6px;border-radius:4px;pointer-events:none}
 .canvas{background:#242424;background-image:radial-gradient(#3a3a3a 1px,transparent 1px);background-size:22px 22px;
  border-radius:10px;padding:26px;display:grid;place-items:center;min-height:460px}
 .frame{background:#faf6ef;color:#211a12;width:min(360px,100%);border-radius:18px;padding:26px 24px;position:relative;
@@ -72,11 +73,11 @@ error “not a supported API” berarti berhenti, bukan retry. Easing publik <co
 bukan alias invalid <code>EASE_IN_OUT</code>.</div></section>
 <section class="pane"><h2>Canvas — hasil merge (animasi dari snippet)</h2>
 <div class="canvas"><div class="frame" id="frame">
-<h3 class="node" data-id="42-15">Kopi tubruk, diseduh pelan.</h3>
-<p class="node" data-id="42-16">Biji robusta Lampung, sangrai medium, digiling saat dipesan.</p>
-<div class="node foto" data-id="42-17">foto-produk.jpg · 312×150</div>
-<div class="row"><span class="node badge" data-id="42-18">Rp18 rb</span>
-<button class="node cta" data-id="42-19">Pesan sekarang</button></div>
+<h3 class="node" data-node-id="42-15">Kopi tubruk, diseduh pelan.</h3>
+<p class="node" data-node-id="42-16">Biji robusta Lampung, sangrai medium, digiling saat dipesan.</p>
+<div class="node foto" data-node-id="42-17">foto-produk.jpg · 312×150</div>
+<div class="row"><span class="node badge" data-node-id="42-18">Rp18 rb</span>
+<button class="node cta" data-node-id="42-19">Pesan sekarang</button></div>
 </div></div>
 <div class="timeline">
 <div class="bar"><button class="act" id="run">▶ Jalankan pipeline</button>
@@ -122,24 +123,24 @@ const NODES=[
  {id:'42-19',name:'Tombol CTA',type:'INSTANCE',color:'#0d99ff',delay:850,dur:500,ease:[.22,1,.36,1],origin:'center',
   fallback:'4002:3957',
   kf:[{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'translateY(0) scale(1)'}],
-  motion:'// exact nodeId 42-19 ketemu di design context;\n// fallbackNodeId 4002:3957 TIDAK dipakai\n// (fallback hanya bila exact gagal — kalau tidak,\n//  semua instance komponen ikut beranimasi)\ninitial={{ opacity: 0, y: 16, scale: 0.96 }}\nanimate={{ opacity: 1, y: 0, scale: 1 }}\ntransition={{ duration: 0.5, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}',
+  motion:'// exact nodeId 42-19 ketemu di design context;\n// fallbackNodeId 4002:3957 = CONTOH BUATAN demo\n// (pasangan dossier: exact I4005:6111;30:8005) — TIDAK dipakai\n// (fallback hanya bila exact gagal — kalau tidak,\n//  semua instance komponen ikut beranimasi)\ninitial={{ opacity: 0, y: 16, scale: 0.96 }}\nanimate={{ opacity: 1, y: 0, scale: 1 }}\ntransition={{ duration: 0.5, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}',
   css:'@keyframes n42-19 {\n  from { opacity: 0; transform: translateY(16px) scale(.96); }\n  to { opacity: 1; transform: translateY(0) scale(1); }\n}\n[data-node-id="42-19"] {\n  animation: n42-19 .5s cubic-bezier(.22,1,.36,1) .85s both;\n}'}];
 const COHORT=1400,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let sel=NODES[0],tab='motion',loopMode='once',anims=[];
 const $=id=>document.getElementById(id);
 NODES.forEach(n=>{
- const b=document.createElement('button');b.className='layer';b.dataset.id=n.id;
+ const b=document.createElement('button');b.className='layer';b.dataset.nodeId=n.id;
  b.innerHTML='<span class="dot" style="background:'+n.color+'"></span>'+n.name+'<small>'+n.id+'</small>';
  b.onclick=()=>select(n);$('layers').appendChild(b);
  const t=document.createElement('div');t.className='track';
  t.innerHTML='<span>'+n.id+'</span><div class="rail"><div class="clip" style="left:'+(n.delay/COHORT*100)+
    '%;width:'+(n.dur/COHORT*100)+'%;background:'+n.color+'"></div></div>';
  $('tracks').appendChild(t);});
-document.querySelectorAll('.node').forEach(el=>el.onclick=()=>select(NODES.find(n=>n.id===el.dataset.id)));
+document.querySelectorAll('.node').forEach(el=>el.onclick=()=>select(NODES.find(n=>n.id===el.dataset.nodeId)));
 function select(n){sel=n;
- document.querySelectorAll('.layer,.node').forEach(e=>e.classList.toggle('on',e.dataset.id===n.id));
+ document.querySelectorAll('.layer,.node').forEach(e=>e.classList.toggle('on',e.dataset.nodeId===n.id));
  $('insp').innerHTML='nodeId <b>'+n.id+'</b> · '+n.type+'<br>data-node-id <span class="hl">"'+n.id+'"</span> ✓ exact match'+
-  (n.fallback?'<br>fallbackNodeId <b>'+n.fallback+'</b> (tidak dipakai)':'')+
+  (n.fallback?'<br>fallbackNodeId <b>'+n.fallback+'</b> (contoh buatan demo; pasangan dossier exact I4005:6111;30:8005 — tidak dipakai)':'')+
   '<br>delay <b>'+n.delay+' ms</b> · durasi <b>'+n.dur+' ms</b><br>easing <b>cubic-bezier('+n.ease.join(', ')+')</b>'+
   '<br>transformOrigin <b>'+n.origin+'</b><br>sumber nilai: <span class="hl">codeSnippets</span> get_motion_context';
  $('code').textContent=tab==='motion'
@@ -159,7 +160,7 @@ STEPS.forEach((s,i)=>{const d=document.createElement('div');d.className='step';
  d.innerHTML='<span class="n">'+(i+1)+'</span><span>'+s+'</span>';$('steps').appendChild(d)});
 function buildAnims(){
  anims.forEach(a=>a.cancel());anims=[];
- NODES.forEach(n=>{const el=document.querySelector('.node[data-id="'+n.id+'"]');
+ NODES.forEach(n=>{const el=document.querySelector('.node[data-node-id="'+n.id+'"]');
    el.style.transformOrigin=n.origin;
    const a=el.animate(n.kf,{duration:n.dur,delay:n.delay,easing:'cubic-bezier('+n.ease.join(',')+')',
      fill:'both',iterations:loopMode==='once'?1:Infinity,
@@ -168,22 +169,31 @@ function buildAnims(){
 function setTime(ms){anims.forEach(a=>{try{a.currentTime=ms}catch(e){}});
  $('scrub').value=Math.min(ms,COHORT);$('clock').textContent=Math.round(ms)+' / '+COHORT+' ms'}
 $('scrub').oninput=e=>{anims.forEach(a=>a.pause());setTime(+e.target.value)};
+let rafId=0;
+function tickClock(){cancelAnimationFrame(rafId);
+ (function tick(){const ct=anims.length?anims[0].currentTime||0:0;
+   let ms=ct%COHORT;if(loopMode==='boomerang'&&Math.floor(ct/COHORT)%2)ms=COHORT-ms;
+   if(loopMode==='once')ms=Math.min(ct,COHORT);
+   $('clock').textContent=Math.round(ms)+' / '+COHORT+' ms';$('scrub').value=ms;
+   if(anims.some(a=>a.playState==='running'))rafId=requestAnimationFrame(tick);
+   else $('play').textContent='Putar cohort'})();}
 $('play').onclick=()=>{if(RM){setTime(COHORT);return}
- buildAnims();const t0=performance.now();
- anims.forEach(a=>a.play());
- (function tick(){const ms=performance.now()-t0;
-   $('clock').textContent=Math.round(Math.min(ms,COHORT))+' / '+COHORT+' ms';
-   $('scrub').value=Math.min(ms,COHORT);
-   if(ms<COHORT||loopMode!=='once')requestAnimationFrame(tick)})();};
+ if(anims.some(a=>a.playState==='running')){anims.forEach(a=>a.pause());
+   $('play').textContent='Lanjutkan';return}
+ const ct=anims.length?anims[0].currentTime||0:0;
+ if(!anims.length||(loopMode==='once'&&ct>=COHORT)){buildAnims();setTime(0)}
+ anims.forEach(a=>a.play());$('play').textContent='Jeda';tickClock()};
 document.querySelectorAll('[data-loop]').forEach(b=>b.onclick=()=>{
  loopMode=b.dataset.loop;
- document.querySelectorAll('[data-loop]').forEach(x=>x.classList.toggle('on',x===b));buildAnims();setTime(0)});
+ document.querySelectorAll('[data-loop]').forEach(x=>x.classList.toggle('on',x===b));const pos=+$('scrub').value;buildAnims();setTime(pos)});
 $('run').onclick=async()=>{
  const els=[...$('steps').children];els.forEach(e=>e.className='step');
  buildAnims();setTime(0);
  for(const e of els){e.classList.add('act');await new Promise(r=>setTimeout(r,RM?60:520));
    e.classList.remove('act');e.classList.add('done')}
  $('play').click();};
-buildAnims();select(sel);setTime(RM?COHORT:0);
-if(!RM)setTimeout(()=>$('run').click(),500);
+buildAnims();select(sel);
+const tAwal=new URLSearchParams(location.search).get('t');
+setTime(tAwal!==null?Math.min(COHORT,Math.max(0,+tAwal||0)):COHORT);
+[...$('steps').children].forEach(e=>e.classList.add('done'));
 </script></body></html>

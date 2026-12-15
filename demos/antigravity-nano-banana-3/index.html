@@ -14,20 +14,26 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:6px 0 8px;letter-spaci
 .deck{aspect-ratio:4/5;background:#faf6ec;border:2px solid #1c1710;border-radius:18px;box-shadow:10px 12px 0 #1c1710;display:flex;flex-direction:column;overflow:hidden}
 .decktop{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font:700 12px ui-monospace,monospace;letter-spacing:.14em}
 .decktop .brand{color:#c22e12}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
-.tabs button{border:1.5px solid #1c1710;background:transparent;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.tabs{display:flex;flex-wrap:nowrap;gap:5px;padding:12px 18px 0}
+.tabnote{padding:5px 18px 0;text-align:right;font:600 10px ui-monospace,monospace;letter-spacing:.08em;color:#8a7a5f}
+.tabs button{border:1.5px solid #1c1710;background:transparent;border-radius:999px;padding:4px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
 .tabs button[aria-pressed="true"]{background:#c22e12;border-color:#c22e12;color:#fff7ea}
-.card{flex:1;padding:18px;display:flex;flex-direction:column;cursor:pointer}
-.num{font:800 clamp(44px,9vw,64px)/1 ui-monospace,monospace;color:#e4572e;letter-spacing:-.03em}
+.card{flex:1;padding:16px 20px 14px;display:flex;flex-direction:column;cursor:pointer}
+.card.cut{animation:cut .18s ease-out}
+@keyframes cut{from{opacity:.25;transform:translateX(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card.cut{animation:none}}
+.num{font:800 clamp(58px,12vw,86px)/.95 ui-monospace,monospace;color:#e4572e;letter-spacing:-.04em}
 .num small{font-size:.42em;color:#8a7a5f}
 .badge{align-self:flex-start;margin-top:10px;background:#1c1710;color:#ffb03a;font:700 11px ui-monospace,monospace;letter-spacing:.14em;padding:4px 9px;border-radius:4px}
 .badge[hidden]{display:none}
-.repo{font-size:clamp(21px,4.6vw,28px);font-weight:800;letter-spacing:-.01em;margin:12px 0 2px;word-break:break-word}
+.repo{font-size:clamp(23px,5vw,31px);font-weight:800;letter-spacing:-.015em;margin:14px 0 4px;word-break:break-word;line-height:1.12}
 .repo .owner{color:#8a7a5f;font-weight:600}
-.fn{margin:4px 0 0;color:#4c4234;font-size:16px;max-width:34ch}
-.cat{margin-top:auto;padding-top:14px;font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:#c22e12;text-transform:uppercase}
-.term{background:#171310;color:#d8cfc0;font:12.5px/1.6 ui-monospace,SFMono-Regular,monospace;padding:12px 18px;min-height:56px;overflow-wrap:anywhere}
-.catdesc{margin:14px 0 0;color:#8a7a5f;font-size:13.5px;max-width:36ch}
+.fn{margin:4px 0 0;color:#4c4234;font-size:17px;line-height:1.45;max-width:34ch}
+.nextrepo{margin-top:auto;padding-top:16px;color:#8a7a5f;font:600 12px ui-monospace,monospace}
+.cat{margin-top:8px;padding-top:14px;font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:#c22e12;text-transform:uppercase}
+.term{background:#171310;color:#d8cfc0;font:11.5px/1.55 ui-monospace,SFMono-Regular,monospace;padding:11px 18px;overflow-wrap:anywhere}
+.term .recon{display:block;color:#8a7a5f;font-size:10.5px;letter-spacing:.04em;margin-top:2px}
+.catdesc{margin:16px 0 0;color:#6b5d47;font-size:13.5px;max-width:38ch;border-left:3px solid #e4572e;padding-left:10px}
 .term .p{color:#ffb03a}.term .ok{color:#8fce6e}
 .segs{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;padding:12px 18px 16px}
 .segs button{height:6px;border:0;border-radius:3px;background:#ddd2bd;padding:0}
@@ -59,13 +65,15 @@ Saran penulis: mulai dari 3, bukan 16 — <b>graphify, ralph, nb3-pixel-characte
 <div>
 <div class="deck" aria-label="Deck 16 kartu repo">
 <div class="decktop"><span class="brand">ANTIGRAVITY × NB3</span><span id="counter">01 / 16</span></div>
-<div class="tabs" id="tabs" role="group" aria-label="Kategori"></div>
+<div class="tabs" id="tabs" role="group" aria-label="Kategori (pengelompokan kami)"></div>
+<div class="tabnote">TAB + DESKRIPSI KATEGORI = PENGELOMPOKAN KAMI</div>
 <div class="card" id="card" title="Klik untuk kartu berikutnya">
 <div class="num"><span id="num">01</span><small>/16</small></div>
 <div class="badge" id="badge" hidden>★ MULAI DARI SINI — SARAN PENULIS</div>
 <p class="repo"><span class="owner" id="owner"></span><span id="name"></span></p>
 <p class="fn" id="fn"></p>
 <p class="catdesc" id="catdesc"></p>
+<p class="nextrepo" id="nextrepo"></p>
 <p class="cat" id="cat"></p>
 </div>
 <div class="term" id="term"></div>
@@ -139,9 +147,10 @@ function show(n){
   i=(n+REPOS.length)%REPOS.length;const r=REPOS[i];
   $("counter").textContent=pad(i)+" / 16";$("num").textContent=pad(i);
   $("owner").textContent=r[0]+"/";$("name").textContent=r[1];
-  $("fn").textContent=r[2];$("cat").textContent=CATS[r[3]];$("catdesc").textContent=CATDESC[r[3]];
+  $("fn").textContent=r[2];const nx=REPOS[(i+1)%REPOS.length];$("nextrepo").textContent="BERIKUTNYA "+pad((i+1)%REPOS.length)+" · "+nx[0]+"/"+nx[1];$("cat").textContent=CATS[r[3]];$("catdesc").textContent=CATDESC[r[3]];
   $("badge").hidden=!r[4];
-  $("term").innerHTML='<span class="p">$</span> antigravity add '+r[0]+"/"+r[1]+' <span class="ok">✓ siap dinilai</span>';
+  $("term").innerHTML='<span class="p">$</span> antigravity add '+r[0]+"/"+r[1]+' <span class="ok">✓ siap dinilai</span><span class="recon">strip terminal: rekonstruksi tampilan, bukan perintah resmi</span>';
+  const card=$("card");card.classList.remove("cut");void card.offsetWidth;card.classList.add("cut");
   [...$("tabs").children].forEach((b,ci)=>b.setAttribute("aria-pressed",ci===r[3]?"true":"false"));
   [...$("segs").children].forEach((s,n)=>s.className=n<i?"done":n===i?"now":"");
   [...$("list").children].forEach((li,n)=>li.className=n===i?"now":"");
@@ -152,7 +161,7 @@ function hold(){ /* interaksi manual: jeda auto-advance 6 dtk, lalu lanjut bila 
 }
 function setPlaying(p){
   playing=p;$("toggle").textContent=p?"Jeda":"Putar";
-  $("state").textContent=reduced?"reduced-motion: auto-advance mati":p?"auto-advance 1,4 dtk/kartu":"dijeda manual";
+  $("state").textContent=p?"auto-advance 1,4 dtk/kartu"+(reduced?" (dinyalakan manual; reduced-motion aktif)":""):reduced?"reduced-motion: auto-advance mati":"dijeda manual";
   tick();
 }
 $("prev").onclick=()=>{show(i-1);hold();};
@@ -163,5 +172,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"){show(i+1);hold();}
   if(e.key==="ArrowLeft"){show(i-1);hold();}
 });
-show(0);setPlaying(playing);
+const q=new URLSearchParams(location.search);
+show(Math.min(15,Math.max(0,(parseInt(q.get("card")||"1",10)||1)-1)));
+setPlaying(q.has("paused")?false:playing);
 </script></body></html>

@@ -98,3 +98,28 @@ atas repo ini ditandai sistem gagal cek risiko eksekusi, dengan instruksi
 tidak menjalankan isi repo dan tidak membukanya di editor tanpa persetujuan
 pengguna. Edit visual/demo dan screenshot termasuk tindakan itu. Perlu izin
 eksplisit Maringai. `data/catalog.json` tidak disentuh; tidak ada commit.
+
+## Perbaikan diterapkan 2026-12-15 (izin eksplisit Maringai)
+
+- Demo dibangun ulang identitas sumber: hero frame vertikal 9:16
+  terukur (subjek 15–60%, caption 67–70%), dua jalur berdampingan
+  asli Higgsfield/Cycles vs adaptasi lokal Eevee, gerbang kredit
+  ±1,6× sebagai titik berhenti visual.
+- Tab pipeline asli (setup bpy==5.3.0/selftest → gerbang → ElevenLabs
+  + words.json → preview/contact sheet/motion strip/scene_check.py →
+  Cycles L40S → scan/encode −14 LUFS → clean master/laporan) vs
+  adaptasi lokal berlabel tegas.
+- Tabel tiga contoh persis sumber (septic 66/48,09, kolam 68,4/148,95,
+  CR-V 75,9/117,34). Angka job kulkas (0,941 dtk/frame, 2.108 frame,
+  37m31d, 15 baris) dibuang dari slug audit; dirujuk ke entri
+  hist-kulkas-video.
+- Temuan diperluas: keamanan zip (exec(open(...)), pipe-to-shell, URL
+  presigned), dua gaya caption Baloo 2/Inter, deliverable clean
+  master/production record, opsi A/B/C.
+- SKILL.md diperkaya bahan persis dossier (kit v1.1.0, kredit, contoh,
+  GPL v3, Eevee≠Cycles); cover example.svg diganti identitas frame
+  vertikal + gerbang kredit.
+- Screenshot baru 1200x800: `demos/hist-blender-3d-engineering-audit/screenshot.png`
+  = `docs/screenshots/audit-1-1/hist-blender-3d-engineering-audit-hasil.png`
+  (dilihat). Fidelitas tetap **1:1 dengan deviasi tercatat** (sumber
+  dokumen, tanpa perbandingan frame); catalog.json tidak diubah.

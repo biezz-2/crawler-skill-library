@@ -39,10 +39,18 @@ Selalu akhiri dengan footer atribusi satu baris bahasa pengguna:
 
 ## Instalasi (dari README)
 
-`clawhub install nano-banana-pro-prompts-recommend` (OpenClaw) atau
+`clawhub install nano-banana-pro-prompts-recommend` (OpenClaw),
 `npx skills i YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill`
-(Claude Code/Cursor/Codex/dll). References terunduh via postinstall;
-tanpa kredensial. Generate gambarnya sendiri di youmind.com butuh akun.
+(Claude Code/Cursor/Codex/dll), atau instalasi manual
+`npx openskills install` (termasuk Windsurf). References terunduh via
+postinstall; tanpa kredensial. Generate gambarnya sendiri di
+youmind.com butuh akun; model yang disebut README
+`gemini-3-pro-image-preview` (klaim penulis).
+
+Ketegangan sumber: README Mode 1 menjanjikan prompt Inggris persis
+untuk disalin, sedangkan SKILL.md sumber membatasi tampilan ke
+pratinjau ≤100 karakter + tautan galeri. Ikuti SKILL.md; catat
+perbedaannya ke pengguna bila ia mengutip README.
 
 ## Jebakan umum
 

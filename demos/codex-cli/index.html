@@ -37,8 +37,8 @@
   .term{padding:10px 22px 18px;font-size:14.5px;line-height:1.55;min-height:560px;
     display:flex;flex-direction:column}
   .dim{color:var(--dim)} .accent{color:var(--accent)} .b{font-weight:700}
-  .sess{margin:14px 0 22px}
-  .sess .dir{margin-left:5ch}
+  .sess{margin:14px 0 22px;padding-left:2ch} /* dua spasi sebelum >_ persis TUI */
+  .sess .dir{margin-left:3ch} /* total lima spasi */
   .band{background:var(--band);margin:0 -22px;padding:14px 22px;white-space:pre-wrap;word-break:break-word}
   .band .chev{color:var(--dim);margin-right:1ch}
   .block{margin-top:20px}
@@ -114,10 +114,10 @@
     </div>
   </div>
 
-  <div class="win" role="img" aria-label="Jendela terminal Codex: header sesi, prompt, diff Edited, perintah Ran, ringkasan, composer, dan panel bench.md">
+  <div class="win">
     <div class="titlebar"><i></i><i></i><i></i><span>atlas — codex</span></div>
     <div class="split">
-      <div class="term" id="term">
+      <div class="term" id="term" role="region" aria-label="Transkrip terminal Codex: header sesi, prompt, diff Edited, perintah Ran, ringkasan, dan composer">
         <div class="sess">
           <div><span class="accent">&gt;_</span> <span class="b">OpenAI Codex</span> <span class="dim">(v0.172.0)</span></div>
           <div class="dir dim">~/code/atlas</div>
@@ -181,19 +181,22 @@ const $=s=>document.querySelector(s);
 const transcript=$('#transcript'), input=$('#input'), popup=$('#popup'), editor=$('#editor');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PROMPT='Speed up prefix search and benchmark it.';
+/* Urutan persis enum slash_command.rs (dossier): model, permissions, review,
+   new, resume, fork, init, compact, plan, diff, status, theme, usage. */
 const COMMANDS=[
   ['/model','choose model and reasoning effort'],
   ['/permissions','choose approval and sandbox mode'],
   ['/review','review current changes'],
+  ['/new','start a new session'],
+  ['/resume','resume a previous session'],
+  ['/fork','fork the current session'],
+  ['/init','create AGENTS.md'],
+  ['/compact','compact conversation context'],
+  ['/plan','toggle plan mode'],
   ['/diff','show git diff'],
   ['/status','show session status'],
-  ['/compact','compact conversation context'],
-  ['/resume','resume a previous session'],
-  ['/init','create AGENTS.md'],
-  ['/plan','toggle plan mode'],
   ['/theme','choose TUI theme'],
   ['/usage','show usage limits'],
-  ['/new','start a new session'],
 ];
 let timers=[], raf=0, running=false, interrupted=false;
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
@@ -219,12 +222,14 @@ function el(html){const d=document.createElement('div');d.innerHTML=html;return 
 
 async function run(skip){
   clearAll(); interrupted=false; running=true;
-  transcript.innerHTML=''; editor.classList.remove('show'); input.value='';
+  transcript.innerHTML=''; editor.classList.remove('show'); editor.setAttribute('aria-hidden','true'); input.value='';
   const t0=performance.now();
   if(!skip && !reduced){
     /* ketik prompt di composer (kecepatan demo ~34ms/karakter) */
     input.focus({preventScroll:true});
-    for(let i=1;i<=PROMPT.length;i++){ input.value=PROMPT.slice(0,i); await sleep(34); if(!running)return; }
+    for(let i=1;i<=PROMPT.length;i++){ input.value=PROMPT.slice(0,i); await sleep(34);
+      if(!running)return;
+      if(interrupted){ input.value=''; transcript.appendChild(el('<div class="status"><span class="dim">Interrupted — tekan Putar ulang untuk replay.</span></div>')); running=false; return; } }
     await sleep(420); if(!running)return;
   }
   input.value='';
@@ -232,14 +237,15 @@ async function run(skip){
   const status=el('<div class="status"></div>'); transcript.appendChild(status);
   const workStart=performance.now();
   const tick=()=>{
-    if(!running||interrupted)return;
+    if(!running)return;
+    if(interrupted){ status.innerHTML='<span class="dim">Interrupted — tekan Putar ulang untuk replay.</span>'; running=false; return; }
     const s=Math.floor((performance.now()-workStart)/1000);
     const frame=FRAMES[Math.floor((performance.now()-workStart)/100)%10];
     status.innerHTML=`<span class="accent">${frame}</span> ${reduced?'Working':shimmerHTML('Working',t0)} <span class="meta">(${s}s • esc to interrupt)</span>`;
     raf=requestAnimationFrame(tick);
   };
   tick();
-  await sleep(skip||reduced?60:2600); if(!running)return;
+  if(skip)status.remove(); else await sleep(reduced?60:2600); if(!running)return;
   if(interrupted){ status.innerHTML='<span class="dim">Interrupted — tekan Putar ulang untuk replay.</span>'; running=false; return; }
   cancelAnimationFrame(raf); status.remove();
 
@@ -258,13 +264,13 @@ async function run(skip){
     <div class="hide">− Hide details</div>
   </div>`);
   transcript.appendChild(diff);
-  await sleep(skip||reduced?40:900); if(!running)return;
+  await sleep(skip?0:reduced?40:900); if(!running)return;
   transcript.appendChild(el(`<div class="block">
     <div><span class="dim">•</span> <span class="b">Ran</span> <span class="accent">python3</span> index.py</div>
     <div class="out">└ 15 checks passed · wrote bench.md</div>
   </div>`));
-  editor.classList.add('show');
-  await sleep(skip||reduced?40:800); if(!running)return;
+  editor.classList.add('show'); editor.setAttribute('aria-hidden','false');
+  await sleep(skip?0:reduced?40:800); if(!running)return;
   transcript.appendChild(el(`<div class="block">
     <div><span class="dim">•</span> <span class="link">bench.md</span> compares both methods on three index sizes.</div>
   </div>
@@ -300,7 +306,7 @@ input.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();input.value=list[sel][0]+' ';popup.classList.remove('open');}
   if(e.key==='Escape'){popup.classList.remove('open');}
 });
-run(false);
+run(true); /* keadaan awal = frame akhir splash; replay hanya via tombol */
 </script>
 </body>
 </html>
