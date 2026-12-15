@@ -72,7 +72,7 @@
   .car::-webkit-scrollbar{display:none}
   .car:active{cursor:grabbing}
   .car-track{display:flex;gap:16px;align-items:stretch;padding:0 20px;width:max-content}
-  .card{min-width:220px;max-width:220px;width:65vw;user-select:none;display:flex;flex-direction:column;
+  .card{flex:0 0 auto;max-width:220px;width:65vw;user-select:none;display:flex;flex-direction:column;
     scroll-snap-align:center}
   @media(min-width:640px){.card{width:220px}}
   .card img{width:100%;aspect-ratio:1;border-radius:16px;object-fit:cover;
@@ -235,8 +235,9 @@ function syncCar(){
   document.querySelector('#edgeR').classList.toggle('on',car.scrollLeft<max-2);
 }
 car.addEventListener('scroll',syncCar,{passive:true});
-prev.addEventListener('click',()=>car.scrollBy({left:-236,behavior:'smooth'}));
-next.addEventListener('click',()=>car.scrollBy({left:236,behavior:'smooth'}));
+const scrollBehavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+prev.addEventListener('click',()=>car.scrollBy({left:-236,behavior:scrollBehavior}));
+next.addEventListener('click',()=>car.scrollBy({left:236,behavior:scrollBehavior}));
 let drag=null;
 car.addEventListener('pointerdown',e=>{drag={x:e.clientX,l:car.scrollLeft};car.setPointerCapture(e.pointerId)});
 car.addEventListener('pointermove',e=>{if(drag)car.scrollLeft=drag.l-(e.clientX-drag.x)});

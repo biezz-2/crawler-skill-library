@@ -51,8 +51,10 @@ di sana hasilkan studi massa, jangan klaim rekonstruksi.
 
 ## Parameter acuan (Crystal Palace 1851)
 
-- 1.848 kaki (563 m) × 408 kaki (124 m) badan utama; transept
-  tengah 108 kaki (33 m); 77 bay × 24 kaki.
+- 1.848 kaki (563 m) × 456 kaki (139 m) denah grid 77×19 modul
+  (Britannica menyebut lebar badan 408 kaki — catat keduanya);
+  lengkung transept 72 kaki lebar, puncak 168 kaki (51 m);
+  16 rusuk setengah lingkaran transept dipasang terakhir.
 - ±293.000 pane kaca; dibangun ±39 minggu; dibongkar, dibangun
   ulang di Sydenham 1852–54, terbakar 30 Nov 1936.
 - Angka dari Britannica/Wikipedia (dossier); sebagian dimensi

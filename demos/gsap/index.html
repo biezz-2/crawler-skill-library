@@ -107,11 +107,14 @@ else{
    .from(".kartu",{y:28,opacity:0,duration:0.6,stagger:0.09},"-=0.35")
    .from("#ctaBtn",{scale:0.88,opacity:0,duration:0.45,ease:"back.out(1.7)"},"<0.15");
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(reduced)tl.progress(1);else tl.play();
- document.getElementById("playBtn").onclick=()=>tl.timeScale(1).restart();
- document.getElementById("revBtn").onclick=()=>tl.reverse();
+ let touched=false;
+ if(reduced)tl.progress(1);else{tl.play();
+  // rAF bisa ter-throttle (embed/headless): jangan tinggalkan headline setengah tampil
+  setTimeout(()=>{if(!touched&&tl.progress()<0.99)tl.progress(1);},2600);}
+ document.getElementById("playBtn").onclick=()=>{touched=true;tl.timeScale(1).restart();};
+ document.getElementById("revBtn").onclick=()=>{touched=true;tl.reverse();};
  let slow=false;document.getElementById("slowBtn").onclick=e=>{slow=!slow;tl.timeScale(slow?0.35:1);e.target.textContent=slow?"timeScale 1×":"timeScale 0.35×";if(!tl.isActive())tl.play();};
- scrub.addEventListener("input",()=>{tl.pause();tl.progress(scrub.value/1000);});
+ scrub.addEventListener("input",()=>{touched=true;tl.pause();tl.progress(scrub.value/1000);});
  function race(){document.querySelectorAll(".runner").forEach(r=>{
    const track=r.parentElement,dist=track.clientWidth-r.clientWidth-6;
    gsap.fromTo(r,{x:0},{x:dist,duration:1,ease:r.dataset.ease});});}

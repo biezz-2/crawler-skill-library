@@ -60,3 +60,8 @@ adegan; jangan regenerasi membabi buta.
 
 Sumber: https://demonugckit.netlify.app/ (dibuka 2026-12-15) ·
 atribusi @demonugc.
+
+## Audit 1:1 2026-12-15
+
+Lihat `docs/audit-1-1/demon-ugc-kit.md` untuk bukti screenshot sumber vs hasil,
+perbedaan yang diperbaiki, deviasi + sebab, dan vonis fidelitas terbaru.

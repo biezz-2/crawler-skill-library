@@ -1,19 +1,19 @@
 ---
 name: hist-skill-trading-bot-observers
-description: Pakai ulang aset histori "Skill Trading Bot Observers" dari workspace Maringai — kapan dipakai, di mana berkasnya, dan batas jujurnya.
+description: Pakai ulang aset histori "Skill Trading Bot Observers" dari workspace Maringai: kapan dipakai, di mana berkasnya, dan batas jujurnya.
 ---
 
 # Skill Trading Bot Observers
 
 Status: **selesai** · Path lokal: `~/workspace/custom-skills/trading_bot_observers`
 
-Skill asli yang sudah ada: `~/workspace/custom-skills/trading_bot_observers/SKILL.md` — baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang. Dossier deep dive: `research/hist-skill-trading-bot-observers.md`.
+Skill asli yang sudah ada: `~/workspace/custom-skills/trading_bot_observers/SKILL.md`. Baca berkas itu sebagai sumber utama; berkas ini adalah penunjuk + ringkasan pakai ulang. Dossier deep dive: `research/hist-skill-trading-bot-observers.md`.
 
 ## Kapan dipakai
 
 Menyiapkan lima agen observer read-only (decision auditor, missed signal hunter, fill analyst, drift monitor, failure investigator) sebelum bot trading pertama ada, supaya sejak event pertama bisa ditanya kenapa bot masuk, kenapa diam, apa yang rusak, dan apakah usulan perbaikan akan membantu. Hasil strukturisasi prompt on-screen video X (inventaris sumber di SKILL.md).
 
-Isi folder terverifikasi 2026-12-15: 2 file / 20.129 byte — SKILL.md 19.811 (421 baris), skill.yaml 318. Salinan + zip identik di your_files/trading-bot-observers-skill(.zip). Tanpa kode, tanpa LICENSE: ini spesifikasi pembangunan, bot/observer-nya belum dibangun oleh skill ini.
+Isi folder terverifikasi 2026-12-15: 2 file / 20.129 byte. SKILL.md 19.811 (421 baris), skill.yaml 318. Salinan + zip identik di your_files/trading-bot-observers-skill(.zip). Tanpa kode, tanpa LICENSE: ini spesifikasi pembangunan, bot/observer-nya belum dibangun oleh skill ini.
 
 ## Input yang dibutuhkan
 

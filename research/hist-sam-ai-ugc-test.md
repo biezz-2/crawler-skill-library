@@ -149,3 +149,13 @@ garis panel, melanggar syarat kit tanpa border/badan penuh; koreksi warna
 -3/+2/-6 dan uji pace 1,15x tidak diterapkan di edit.sh (trim jeda 1,4 dtk
 dipakai sebagai pengganti perapihan pace); label presenter AI wajib bila
 diposting, sesuai bab 07 kit.
+
+## Audit 1:1 2026-12-15 (sore)
+
+Artefak di-ffprobe ulang: 1080×1920@30fps, 9,967 dtk, 6.201.720 byte,
+SHA256 awalan `35e92dcd` — cocok katalog [VERIFIED]. Frame t=1,5–8,8
+membuktikan Ask→Show (overlay tiga wajah, pita putih crop terlihat)→Return.
+Demo ditulis ulang ruang edit gelap: bingkai ponsel 9:16 berlabel presenter
+AI, caption per beat, chip spesifikasi, timeline Ask/Show/Return 4/3/3
+playhead 9,967 dtk. Laporan: `docs/audit-1-1/hist-sam-ai-ugc-test.md`.
+Vonis: **1:1 dengan deviasi tercatat**.

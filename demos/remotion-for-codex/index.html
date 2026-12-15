@@ -21,16 +21,21 @@ a{color:#5db2f5}button{font:inherit;cursor:pointer}button:focus-visible,input:fo
 .comp button.on{background:#0b84f3;border-color:#0b84f3;color:#fff;font-weight:700}
 .stage{position:relative;aspect-ratio:16/9;background:#f7f9fc;color:#10151d;border-radius:12px;overflow:hidden}
 .safe{position:absolute;inset:7.4% 6.25%;border:1.5px dashed #0b84f355;border-radius:6px;pointer-events:none}
-.safe span{position:absolute;top:4px;right:8px;font:10px ui-monospace,monospace;color:#0b84f3}
-.scene{position:absolute;inset:0;padding:6% 9% 15%;display:flex;flex-direction:column}
-.scene h3{margin:0;font-size:clamp(20px,3.4vw,40px);letter-spacing:-.02em;line-height:1.08}
-.scene p{margin:6px 0 0;color:#5a6878;font-size:clamp(12px,1.5vw,17px)}
-.bars{flex:1;display:flex;align-items:flex-end;gap:4.5%;padding-top:4%}
+.safe span{position:absolute;bottom:4px;left:8px;font:10px ui-monospace,monospace;color:#0b84f3}
+.scene{position:absolute;inset:0;padding:20px 8% 58px;display:flex;flex-direction:column}
+.scene[hidden]{display:none}
+.stage{background:radial-gradient(120% 140% at 15% 0%,#ffffff,#eef4fb 55%,#e2edf9)}
+.stage.capmode{background:radial-gradient(120% 140% at 50% 0%,#1d2735,#0d1219 70%);color:#fff}
+.stage.capmode .scene p{color:#9fb2c8}.stage.capmode .bar span{color:#9fb2c8}
+.scene h3{margin:0;font-size:clamp(18px,2.55vw,31px);letter-spacing:-.02em;line-height:1.08}
+.scene p{margin:4px 0 0;color:#5a6878;font-size:clamp(11px,1.25vw,14px)}
+.bars{flex:1;display:flex;align-items:flex-end;gap:4.5%;padding-top:3%;border-bottom:2px solid #c3d4e6;background:repeating-linear-gradient(to top,transparent 0 24%,#0b84f314 24% calc(24% + 1px))}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bar i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:#0b84f3}
+.bar i{display:block;flex:none;width:100%;min-height:3px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#38a5f8,#0b84f3);box-shadow:0 10px 22px #0b84f333}
 .bar:nth-child(2) i{background:#39b5e5}.bar:nth-child(3) i{background:#0b84f3}.bar:nth-child(4) i{background:#7cc4f7}.bar:nth-child(5) i{background:#064e8f}
 .bar b{font:700 clamp(11px,1.6vw,18px) ui-monospace,monospace}.bar span{font-size:clamp(10px,1.3vw,14px);color:#5a6878}
-.caption{position:absolute;left:0;right:0;bottom:5.5%;text-align:center;font-weight:800;font-size:clamp(16px,2.9vw,34px);letter-spacing:.01em;text-shadow:0 2px 0 #fff,0 -1px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff;white-space:pre-wrap;padding:0 8%}
+.caption{position:absolute;left:50%;transform:translateX(-50%);bottom:3.2%;max-width:88%;text-align:center;font-weight:800;font-size:clamp(14px,1.9vw,22px);line-height:1.25;white-space:nowrap;color:#fff;background:rgba(10,15,22,.86);border-radius:12px;padding:6px 16px;box-shadow:0 12px 30px rgba(10,20,35,.25)}
+.caption:empty{display:none}
 .caption .act{color:#39e508;-webkit-text-stroke:1px #14532d}
 .cta{flex:1;display:grid;place-items:center;text-align:center}
 .cta .btn{background:#e62117;color:#fff;border:0;border-radius:999px;padding:16px 42px;font-size:clamp(18px,3vw,32px);font-weight:800;box-shadow:0 14px 34px #e6211740}
@@ -81,7 +86,7 @@ geser scrubber, tiap nilai dihitung dari nomor frame dengan <code>Easing.bezier(
 <div class="stage" id="stage">
 <div class="scene" id="sceneChart">
 <h3 id="title">Penjualan kopi naik 5 bulan beruntun</h3>
-<p>Komposisi 1280×720 · 30 fps · 180 frame — contoh defaultPrompt plugin: “Create an animated chart with 5 bars”.</p>
+<p>1280×720 · 30 fps · 180 frame · defaultPrompt: “Create an animated chart with 5 bars”</p>
 <div class="bars" id="bars"></div></div>
 <div class="scene" id="sceneCta" hidden><div class="cta"><div>
 <div class="bell" id="bell">🔔</div>
@@ -171,7 +176,7 @@ function draw(){
  $("title").style.translate=`0 ${(1-titleO)*26}px`;
  [...barsEl.children].forEach((el,i)=>{
    const p=interp(frame,18+i*12,58+i*12,0,1);
-   el.querySelector("i").style.height=(DATA[i][1]*p)+"%";
+   el.querySelector("i").style.height=Math.max(3,DATA[i][1]/100*p*Math.max(44,barsEl.clientHeight-48))+"px";
    el.querySelector("b").textContent=Math.round(DATA[i][1]*p);
    el.querySelector("b").style.opacity=p;});
  // CTA: spring-ish scale + bell swing dari frame
@@ -193,7 +198,7 @@ const COMP={chart:["AnimatedChart",false],caption:["CaptionedVideo",false],cta:[
 $("comps").onclick=e=>{const b=e.target.closest("button");if(!b)return;comp=b.dataset.c;
  document.querySelectorAll("#comps button").forEach(x=>x.classList.toggle("on",x===b));
  $("compId").textContent=COMP[comp][0];
- $("sceneChart").hidden=COMP[comp][1];$("sceneCta").hidden=!COMP[comp][1];draw()};
+ $("sceneChart").hidden=COMP[comp][1];$("sceneCta").hidden=!COMP[comp][1];$("stage").classList.toggle("capmode",comp==="caption");draw()};
 const skillsEl=$("skills");
 SKILLS.forEach(([name,desc,code],i)=>{const b=document.createElement("button");b.className="skill";
  b.innerHTML=`${name}<small>${desc}</small>`;
@@ -212,5 +217,5 @@ $("renderBtn").onclick=()=>{const btn=$("renderBtn");btn.disabled=true;let f=0;
    log("$ npx remotion render "+COMP[comp][0]+" out/video.mp4\nRendered 180/180 frame (simulasi)\nout/video.mp4 · 1280×720 · 30fps · 6.0s")}
   else log("$ npx remotion render "+COMP[comp][0]+" out/video.mp4\nRendering frame "+f+"/"+DUR+" …");
   $("meter").style.width=(f/DUR*100)+"%"},90)};
-draw();
+draw();requestAnimationFrame(draw);addEventListener("resize",draw);
 </script></body></html>

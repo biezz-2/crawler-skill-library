@@ -76,3 +76,13 @@ asli (power1–4, back.out(1.7), elastic.out(1,0.3), bounce.out, expo.out, sine.
 none) pada durasi sama 1 detik untuk perbandingan yang adil.
 
 Catatan verifikasi 2026-12-15: CDN jsDelivr HTTP 200 via curl [VERIFIED], tetapi Chromium headless di VM ini tidak bisa autentikasi proxy egress sehingga CDN gagal dimuat headless dan fallback tampil; logika demo diverifikasi dengan salinan berkas CDN yang sama di /tmp (timeline berjalan, ease race bergerak, progress terbaca) [VERIFIED]. Di browser biasa tanpa proxy, CDN termuat normal [LIKELY].
+
+## Audit 1:1 2026-12-15
+Repo sumber di-crawl ulang: commit sama 5e6c35f, README sama (100% gratis,
+CDN gsap@3.15, registerPlugin). Demo ternyata memvendor lokal 3 berkas
+3.15.1 (bukan CDN seperti tertulis di atas): gsap.min.js sha256 3d1bea37…,
+ScrollTrigger b5bb3606…, MotionPath 695284c7…; header versi 3.15.1 utuh.
+Node: gsap.version=3.15.1, default duration 0.5, ease race terukur
+(power3.out 0,5→0,9375; back.out(1.7) 0,5→1,0875 overshoot). Skill
+diperbarui agar tidak lagi mengklaim CDN untuk demo. Visual gsap.com tidak
+dibandingkan (screenshot sumber gagal proxy); adegan demo orisinal.

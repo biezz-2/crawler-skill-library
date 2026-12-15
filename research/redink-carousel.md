@@ -89,3 +89,11 @@ memeriksa kewajiban ShareAlike dan lisensi komersial penulis.
 **1:1 dengan deviasi tercatat** — alur 3 langkah, parameter outline/konkurensi,
 dan fitur copywriting/regenerasi mengikuti README repo yang dibuka; medium
 visual prosedural clean-room, belum terverifikasi penuh.
+
+## Audit 1:1 2026-12-15
+
+Audit slug ini: `docs/audit-1-1/redink-carousel.md` (bukti/perbedaan/perbaikan/
+deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
+redink-carousel-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
+deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
+gap screenshot sumber dan perbaikan yang diterapkan.

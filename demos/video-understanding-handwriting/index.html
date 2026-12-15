@@ -38,7 +38,7 @@ code{font-family:ui-monospace,monospace;color:var(--teal)}
 <div class="bar">
 <button id="replay">↻ Putar ulang goresan</button>
 <button class="ghost" id="reveal">Ungkap kata asli</button>
-<span class="mono" id="status">goresan 1/5 · mendengar gesekan…</span>
+<span class="mono" id="status">goresan 1/6 · mendengar gesekan…</span>
 </div></section>
 <aside class="panel"><h2>Tebakan transkrip</h2>
 <p>Keyakinan naik setelah tiap goresan selesai — dan huruf terakhir sengaja ambigu, seperti di riset aslinya.</p>
@@ -114,7 +114,7 @@ function frame(now){
 let lastDone=-1;
 function updatePanel(done,el){
  if(done===lastDone&&!revealed)return;lastDone=done;
- const doneLetters=new Set(flat.slice(0,done).map(s=>s.li));
+ const doneLetters=new Set(LETTERS.map((L,i)=>i).filter(i=>flat.filter(s=>s.li===i).every(s=>flat.indexOf(s)<done)));
  document.getElementById('guess').innerHTML=LETTERS.map((L,i)=>
   doneLetters.has(i)?L.ch:'<span class="dim">_</span>').join('');
  document.getElementById('rows').innerHTML=LETTERS.map((L,i)=>{
@@ -123,8 +123,8 @@ function updatePanel(done,el){
   <div class="row" style="border:0;padding-top:0;color:#8a8271"><span></span><span>alternatif: ${on?L.alt:'—'}</span><span></span></div>`;
  }).join('');
  document.getElementById('status').textContent=el>=total
-  ?'selesai · 5 goresan · transkrip tebakan: PENA (A ambigu)'
-  :`goresan ${Math.min(done+1,5)}/5 · mendengar gesekan…`;
+  ?'selesai · 6 goresan · transkrip tebakan: PENA (A ambigu)'
+  :`goresan ${Math.min(done+1,6)}/6 · mendengar gesekan…`;
 }
 document.getElementById('replay').onclick=()=>{start=performance.now();lastDone=-1;revealed=false;
  document.getElementById('reveal').textContent='Ungkap kata asli'};

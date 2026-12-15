@@ -20,6 +20,9 @@ Bukan untuk satu gambar lepas atau dokumen panjang.
 
 - Satu kalimat topik (boleh sebut jumlah halaman; default outline 5 halaman
   sejak v1.4.3 repo).
+- Demo library: outline tiap halaman bisa diedit (judul/isi/deskripsi
+  visual), jumlah halaman 3–15, unduh set sebagai Markdown; kartu tetap
+  prosedural clean-room, bukan gambar Nano Banana Pro.
 - Gaya visual pribadi bila ada (referensi sampul lama).
 - Kunci API teks + gambar: Gemini (teks Gemini 3, gambar Nano Banana Pro
   `gemini-3-pro-image-preview`) atau provider kompatibel OpenAI, diatur di

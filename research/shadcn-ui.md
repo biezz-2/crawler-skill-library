@@ -100,3 +100,5 @@ sendiri-sendiri.
    variabel `--font-geist` tetap dinamai sesuai docs.
 3. Ukuran komponen [LIKELY] di atas; token/radius/Typeset [VERIFIED].
 4. Belum perbandingan screenshot live (di luar cakupan).
+
+Audit ulang 2026-12-15 vs scaffold theming yang dibuka ulang: demo kekurangan token sidebar-primary-foreground, sidebar-accent-foreground, sidebar-ring (light+dark) dan radius-3xl/4xl — ditambah persis scaffold; sisa token oklch cocok nilai demi nilai.

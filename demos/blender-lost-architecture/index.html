@@ -40,7 +40,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font:40
 <div class="stats">
 <div class="stat"><b>563 m</b><span>panjang · 1.848 kaki</span></div>
 <div class="stat"><b>24 kaki</b><span>modul bay · 7,3 m</span></div>
-<div class="stat"><b>33 m</b><span>tinggi transept</span></div>
+<div class="stat"><b>51 m</b><span>puncak lengkung transept · 168 kaki</span></div>
 <div class="stat"><b>293.000</b><span>lembar kaca Chance Bros.</span></div>
 <div class="stat"><b>39 minggu</b><span>waktu bangun 1850–51</span></div>
 <div class="stat"><b>1936</b><span>terbakar di Sydenham</span></div>
@@ -59,7 +59,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font:40
 <label for="tahap">Bay terbangun <span class="readout" id="readout">77 / 77 bay</span></label>
 <input id="tahap" type="range" min="0" max="100" value="100" step="1">
 <div class="controls"><button id="play">▶ Putar pembangunan</button><button id="reset">Ulang sudut</button></div>
-<p><b>Seret gambar</b> untuk parallax sudut. Perhatikan: transept hanya muncul setelah bay tengah terbangun — sama seperti urutan modulnya.</p>
+<p><b>Seret gambar</b> untuk parallax sudut. Perhatikan: rusuk lengkung transept dirangkai terakhir — di bangunan aslinya 16 rusuk setengah lingkaran itu komponen struktural besar terakhir yang dipasang.</p>
 </aside></div>
 
 <div class="cols">
@@ -122,13 +122,15 @@ function draw(){
    }
    // garis lantai + ridge-furrow zigzag di atap
    [0,.38,.72,1].forEach(f=>{const yy=y0+(baseY-y0)*f;x.beginPath();x.moveTo(x0,yy);x.lineTo(x1,yy);x.stroke();});
-   x.beginPath();
-   for(let px=x0;px<=x1;px+=bw/2){const yy=y0-((px/bw)%1<.5?9:0)*scaleY;px===x0?x.moveTo(px,yy):x.lineTo(px,yy);}
-   x.stroke();
+   // pita atap ridge-and-furrow: segitiga prism 8 kaki, terang/gelap bergantian
+   for(let px=x0;px<x1-bw/2;px+=bw/2){
+     x.fillStyle=((px/bw)%1<.5)?'rgba(255,255,255,.34)':'rgba(20,50,45,.16)';
+     x.beginPath();x.moveTo(px,y0);x.lineTo(px+bw/4,y0-10*scaleY);x.lineTo(px+bw/2,y0);x.closePath();x.fill();}
+   x.strokeStyle=p.iron;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y0);x.stroke();
   });
   // transept tengah: lengkung + rusuk, muncul bila bay tengah terbangun
-  if(bays>=30){
-   const cx=(left+right)/2,tw=118,th=308*scaleY,ty=baseY-th;
+  if(bays>=62){ const naik=Math.min(1,(bays-62)/15);
+   const cx=(left+right)/2,tw=118,th=308*scaleY*naik,ty=baseY-th;
    x.fillStyle=p.glass;x.beginPath();
    x.moveTo(cx-tw,baseY);x.lineTo(cx-tw,ty+70);
    x.quadraticCurveTo(cx-tw,ty,cx,ty);x.quadraticCurveTo(cx+tw,ty,cx+tw,ty+70);
@@ -149,6 +151,10 @@ function draw(){
  }
  building(depth*.55,.38,.86);
  building(0,1,1);
+ if(mode==='render'){x.save();x.globalAlpha=.16;x.fillStyle='#ffffff';
+  [[150,300],[430,240],[690,320]].forEach(([rx,ry])=>{x.beginPath();
+   x.moveTo(rx,baseY);x.lineTo(rx+90,ry);x.lineTo(rx+150,ry);x.lineTo(rx+60,baseY);x.closePath();x.fill();});
+  x.restore();}
  // tanah + jalan + figur skala
  x.fillStyle=p.ground;x.fillRect(0,baseY,W,H-baseY);
  x.fillStyle=mode==='wire'?'#1d4356':'#c9b98d';
@@ -159,9 +165,11 @@ function draw(){
    x.beginPath();x.arc(fx,fy-14,4.5,0,7);x.fill();x.fillRect(fx-2.5,fy-10,5,16);});
  // label dimensi
  x.fillStyle=p.line;x.font='700 13px ui-monospace,monospace';
- x.fillText('← 1.848 kaki · 77 bay × 24 kaki →',left,baseY+64);
- x.fillText('transept 108 kaki →',596,104);
- x.fillText('elm di dalam transept',596,122);
+ x.strokeStyle=p.line;x.beginPath();x.moveTo(left,baseY+52);x.lineTo(right,baseY+52);
+ x.moveTo(left,baseY+46);x.lineTo(left,baseY+58);x.moveTo(right,baseY+46);x.lineTo(right,baseY+58);x.stroke();
+ x.fillText('1.848 kaki · 77 bay × 24 kaki',left,baseY+72);
+ x.fillText('lengkung transept 72×168 kaki',512,44);
+ x.fillText('elm di dalam transept ↓',512,62);
  $('readout').textContent=bays+' / 77 bay';
  $('tag').textContent='Mode '+(mode==='ref'?'referensi sejarah':mode==='wire'?'wireframe':'render')+' · tahap '+tahap+'%';
  const s=[...stages].reverse().find(s=>tahap>=s[0]- (s[0]===100?1:0))||stages[0];
@@ -172,7 +180,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-mode]').forEach(o=>o.classList.remove('on'));
  b.classList.add('on');mode=b.dataset.mode;draw();});
 $('tahap').oninput=e=>{tahap=+e.target.value;draw();};
-$('play').onclick=()=>{cancelAnimationFrame(anim);let t=0;
+$('play').onclick=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){tahap=100;$('tahap').value=100;draw();return;}cancelAnimationFrame(anim);let t=0;
  const step=()=>{t+=.7;tahap=Math.min(100,Math.round(t));$('tahap').value=tahap;draw();
   if(t<100)anim=requestAnimationFrame(step);};step();};
 $('reset').onclick=()=>{orbit=0;draw();};

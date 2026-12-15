@@ -75,3 +75,13 @@ tidak diuji.
 **1:1 dengan deviasi tercatat** — sistem, 4 prompt inti, parameter render, dan dua format
 contoh mengikuti temuan live browser; belum terverifikasi penuh karena tidak ada
 perbandingan screenshot sumber-vs-demo.
+
+## Audit 1:1 2026-12-15 (sore)
+
+Fetch teks X terblokir policy alat dan subagen tanpa live browser, jadi
+tidak ada screenshot sumber baru; bukti isi tetap temuan live browser
+02:32–02:36 WIB. Demo ditingkatkan: strip **6 still QC** dari fungsi scene
+yang sama, label timecode, glow+grain bingkai, perbaikan bug jeda/resume.
+Frame berurutan membuktikan sosok muncul bertahap, sanity menurun, shot
+hard cut 2→3→4→1. Laporan: `docs/audit-1-1/recreate-animation-page-astra.md`.
+Vonis: **1:1 dengan deviasi tercatat** (bukan terverifikasi penuh).

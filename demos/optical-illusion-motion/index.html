@@ -56,7 +56,8 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-si
 <div id="afterCtl" style="display:none">
 <div class="timer" id="timer">15,0 dtk</div>
 <p>Tatap titik tengah spiral berputar selama hitungan, lalu pola uji diam muncul: ia tampak berputar berlawanan arah.</p>
-<div class="controls"><button id="mulaiAfter">Mulai adaptasi 15 detik</button></div>
+<div class="controls"><button id="mulaiAfter">Mulai adaptasi 15 detik</button><button id="berhentiAfter">Berhenti</button></div>
+<p id="rmNote" hidden><b>prefers-reduced-motion aktif:</b> adaptasi hanya berputar bila kamu menekan Mulai; tombol Berhenti menghentikannya kapan pun.</p>
 </div>
 <p id="bukti"><b>Bukti diam:</b> tidak ada animasi pada ilusi 1–2 — canvas digambar sekali per perubahan kontrol. Screenshot pun “bergerak”.</p>
 </aside></div>
@@ -193,5 +194,7 @@ $('mulaiAfter').onclick=()=>{
      raf=requestAnimationFrame(step);
    }};
  cancelAnimationFrame(raf);raf=requestAnimationFrame(step);};
+$('berhentiAfter').onclick=()=>{cancelAnimationFrame(raf);afterState='siap';afterT=0;$('timer').textContent='15,0 dtk';drawAfter(0);};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('rmNote').hidden=false;
 draw();
 </script></body></html>

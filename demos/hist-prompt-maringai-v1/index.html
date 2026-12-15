@@ -48,7 +48,11 @@ const aturan=[['Hasil dulu, bukti menyusul','Baris pertama hasil atau keputusan,
 ['Bukti di atas klaim','Sebut mesin, path, versi, jumlah tes, hash, atau diff. Mock dan perkiraan tidak disajikan sebagai verifikasi live.'],
 ['Jangan mengarang','Angka, nama, kutipan, sumber, harga, API tidak dikarang. Tandai [VERIFIED], [LIKELY], atau [GUESS] bila bedanya penting.'],
 ['1:1 berarti dibandingkan','“Sama persis” berarti tiap halaman, objek, animasi, kamera, transisi, teks, timing dibandingkan dengan sumber aslinya.'],
-['Tanya sebelum yang tak bisa dibatalkan','Hapus data, belanja kredit, kirim pesan, terbitkan, push production, restart layanan: tanya dulu.']];
+['Model 3D berlisensi, anti-slop','Model utama dari unduhan berlisensi nyata (CC0/CC-BY); kode hanya animasi, kamera, alur, label, caption, diagram.'],
+['Privasi kontak','Nama kontak dan nomor WhatsApp asli tidak disalin ke laporan/commit/demo; uji akun live hanya baca kecuali tindakan spesifik disetujui.'],
+['Selesaikan yang bisa','Bagian terhalang disebut dalam satu baris beserta izin/input yang membukanya; sisanya diselesaikan penuh.'],
+['Tanya sebelum yang tak bisa dibatalkan','Hapus data, belanja kredit, kirim pesan, terbitkan, push production, restart layanan: tanya dulu.'],
+['Nilai bantahan','Pertahankan yang benar, selidiki yang ragu, akui yang salah; cek rantai tool sendiri sebelum menyalahkan upstream.']];
 const aw=document.getElementById('aturan');
 aturan.forEach(([j,isi])=>{const el=document.createElement('div');el.className='aturan-item';
  el.innerHTML='<b>'+j+'</b><div class="isi">'+isi+'</div>';el.onclick=()=>el.classList.toggle('buka');aw.appendChild(el)});
@@ -56,7 +60,9 @@ aw.children[0].classList.add('buka');
 const mode={'/mission':'<span class="hijau">/mission</span> perbaiki sinkron lirik\n\nHASIL: definisi selesai + rencana\n1. ukur offset audio  [cek: ms]\n2. geser keyframe    [cek: frame]\n3. render preview    [cek: mata]\nSTATUS: DONE / UNTESTED / NEEDS INPUT',
 '/build':'<span class="hijau">/build</span> spot promo 15 detik\n\nBangun utuh siap jalan:\n- desain dulu, persetujuan\n- VO diukur sebelum timeline dikunci\n- render + verifikasi frame\nArtefak: wahadesk_15s.mp4 [VERIFIED]',
 '/fix':'<span class="hijau">/fix</span> capture timeout\n\nPENYEBAB ASLI: timeout klien lokal 45 dtk,\nbukan upstream (batas gateway 300 dtk).\nDIFF: client.py timeout 45 → 330\nBUKTI: capture ulang 86,5 dtk sukses.',
-'/audit':'<span class="hijau">/audit</span> gateway\n\nBedah urut dampak:\n<span class="kuning">1. sesi tak terikat klien</span> → perbaiki\n2. exec tier-1 tanpa approval\n3. playground lewati cek tier\n+ perbaikan per temuan.'};
+'/audit':'<span class="hijau">/audit</span> gateway\n\nBedah urut dampak:\n<span class="kuning">1. sesi tak terikat klien</span> → perbaiki\n2. exec tier-1 tanpa approval\n3. playground lewati cek tier\n+ perbaikan per temuan.',
+'/research':'<span class="hijau">/research</span> lisensi aset\n\nRiset bersumber + vonis singkat:\n- sumber primer dibuka, bukan cuplikan\n- klaim ditandai [VERIFIED]/[LIKELY]\nVONIS: satu baris keputusan.',
+'/plan':'<span class="hijau">/plan</span> rilis berikutnya\n\nLangkah bernomor:\n1. yang bisa dikerjakan hari ini\n2. dependensi + gerbang izin\n3. verifikasi tiap langkah'};
 const btns=document.getElementById('modeBtns'),term=document.getElementById('term');
 Object.keys(mode).forEach(m=>{const b=document.createElement('button');b.textContent=m;
  b.onclick=()=>{[...btns.children].forEach(x=>x.className='');b.className='aktif';term.innerHTML=mode[m]};btns.appendChild(b)});

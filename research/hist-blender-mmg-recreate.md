@@ -15,3 +15,12 @@ Render/preview milik Maringai; Poly Haven CC0; musik/lirik referensi milik penci
 ## Tidak terverifikasi / deviasi
 Final MP4 TIDAK ada di VM ini, hanya tercatat FINAL_RENDER_PROGRESS.md — status parsial jujur. Sinkron lirik penilaian telinga Maringai, bukan still. Demo kini memakai sheet render asli v31 kecil, bukan canvas prosedural.
 Status fidelitas: partial terhalang (final di biezz-pc, belum dibandingkan di VM).
+
+## Audit 1:1 2026-12-15
+Artefak lokal diverifikasi ulang: 407 file / 34M, 63 script Python, 113 JPG
+di akar (326 JPG rekursif). Sheet tertanam di demo 900x253 adalah perkecilan
+v31_sheet.jpg asli 1280x360. Klaim demo "preview drift 60 fps terverifikasi
+121 frame" tidak ditemukan buktinya di artefak dan diganti angka final
+tercatat (2.998 frame); lirik canvas dilabeli teks contoh 2 dtk/baris.
+Final MP4 tetap tidak ada di VM; perbandingan frame final-vs-referensi dan
+sinkron lirik tetap terhalang (biezz-pc + telinga Maringai).

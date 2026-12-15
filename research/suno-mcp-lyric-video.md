@@ -91,3 +91,18 @@ pihak ketiga. Atribusi penulis + tautan galeri di demo dan skill.
 **1:1 dengan deviasi tercatat** — sesuai bahan yang dibuka: pembagian
 kerja pipeline item + fakta Suno MCP resmi; sisanya rekonstruksi
 berlabel.
+
+## Audit 1:1 2026-12-15 (sore) — video sumber diaudit frame-nya
+
+Berkas video publik item diunduh ke `/tmp` untuk audit saja (23.111.182
+byte, tidak masuk repo): 1280×720@24fps, 196,833 dtk, AAC 48kHz stereo,
+loudness −16,14 LUFS, TP −3,68 dBTP [VERIFIED]. Identitas visual: diorama
+felt stop-motion vermilion/teal/mustard/krem kertas, kartu judul potongan
+kertas, lirik pill hitam bawah-tengah sapuan kuning per karakter, potongan
+adegan sering. Demo lama ungu neon generik ditulis ulang mengikuti
+identitas itu (adegan SVG per bar, kartu kata kertas, pill karaoke kuning,
+grain + jitter stop-motion); bug penjadwal `beat` bersama yang membekukan
+visual di beat 1 diperbaiki (`schedBeat` terpisah, teruji maju Bar 3 dalam
+±5,2 dtk @112 BPM). Lirik/melodi/adegan tetap orisinal.
+Laporan: `docs/audit-1-1/suno-mcp-lyric-video.md`.
+Vonis: **1:1 dengan deviasi tercatat**.

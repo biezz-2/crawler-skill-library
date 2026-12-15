@@ -1,37 +1,80 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tes Sam AI UGC Kit — Demo Histori</title><style>:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6}
-*{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-.wrap{max-width:1060px;margin:0 auto;padding:26px 22px 60px}
-header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:20px}
+<title>Tes Sam AI UGC Kit — Demo Histori</title><style>
+/* Ruang edit gelap: identitas artefak = video vertikal 1080x1920 + timeline Ask/Show/Return. */
+:root{--bg:#12100d;--panel:#1c1915;--ink:#f3ead9;--mut:#a99e88;--line:#3a332a;
+--aksen:#3fae6a;--kuning:#e8b33c;--teal:#2aa5b8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);line-height:1.55;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:radial-gradient(900px 500px at 85% -8%,#2c2417,transparent 60%),
+radial-gradient(800px 480px at 8% 6%,#14261c,transparent 58%),var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 60px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
 .lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:var(--aksen);font-weight:700}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4.4vw,40px);margin:6px 0 8px;line-height:1.12}
-.badge{display:inline-block;background:var(--aksen);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;vertical-align:middle}
-.badge.parsial{background:#b45309}.badge.proof{background:#0e7490}
-.meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--redup);margin-top:8px;word-break:break-all}
-h2{font-family:Georgia,serif;font-size:22px;margin:30px 0 10px}
-p{max-width:72ch}.redup{color:var(--redup)}
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(26,23,18,.06)}
-button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:7px 16px;font-weight:600;transition:all .2s}
-button:hover{transform:translateY(-1px)}button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:560;font-size:clamp(32px,5vw,54px);margin:8px 0 8px;line-height:1.05;letter-spacing:-.015em}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;
+padding:4px 13px;border-radius:99px;vertical-align:middle;font-family:system-ui}
+.meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--mut);margin-top:8px;word-break:break-all}
+h2{font-family:Georgia,serif;font-weight:560;font-size:27px;margin:34px 0 12px}
+p{max-width:74ch}.redup{color:var(--mut)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 4px}
+.chips span{font:700 12px ui-monospace,monospace;border:1px solid var(--line);border-radius:99px;
+padding:7px 14px;background:rgba(255,255,255,.04);color:#e6dcc4}
+.chips b{color:var(--kuning)}
+.kartu{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;
+box-shadow:0 18px 44px rgba(0,0,0,.35)}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:rgba(255,255,255,.04);
+color:var(--ink);border-radius:99px;padding:9px 18px;font-weight:650;transition:all .2s}
+button:hover{transform:translateY(-1px);border-color:var(--aksen)}
+button.aktif{background:var(--aksen);border-color:var(--aksen);color:#08130c}
 .baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-figure{margin:0}figcaption{font-size:12.5px;color:var(--redup);margin-top:6px;font-family:ui-monospace,Menlo,monospace}
-img.nyata{width:100%;height:auto;border-radius:12px;border:1px solid var(--garis);display:block}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{margin:0}figcaption{font-size:12.5px;color:var(--mut);margin-top:8px;font-family:ui-monospace,monospace}
+img.nyata{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.phone{max-width:400px;margin:auto;background:#000;border-radius:34px;padding:12px;
+border:1px solid #45403a;box-shadow:0 36px 84px rgba(0,0,0,.6),0 0 80px rgba(63,174,106,.14)}
+.phone .scr{position:relative;border-radius:24px;overflow:hidden}
+.phone img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.phone .cap{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);white-space:nowrap;
+background:rgba(0,0,0,.78);color:#fff;font-weight:800;font-size:15px;padding:7px 16px;border-radius:8px}
+.phone .cap b{color:var(--kuning)}
+.phone .ailabel{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.72);color:#fff;
+font:700 10.5px ui-monospace,monospace;letter-spacing:.14em;padding:6px 11px;border-radius:99px}
+.timeline{margin-top:20px;background:#171410;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.timeline .track{position:relative;display:flex;height:44px;border-radius:10px;overflow:hidden}
+.timeline .seg{display:grid;place-items:center;font:800 12.5px ui-monospace,monospace;color:#101008}
+.seg.ask{flex:4;background:#7fc98f}.seg.show{flex:3;background:var(--kuning)}.seg.ret{flex:3;background:#7fd4e0}
+.playhead{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;left:0;
+box-shadow:0 0 12px #fff;animation:play 9.967s linear infinite}
+@keyframes play{from{left:0}to{left:100%}}
+.timeline .ticks{display:flex;justify-content:space-between;font:11px ui-monospace,monospace;color:var(--mut);margin-top:7px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
-@media(max-width:480px){.wrap{padding:18px 14px 44px}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-footer{margin-top:36px;border-top:1px solid var(--garis);padding-top:12px;font-size:13px;color:var(--redup)}
-#beatImg{aspect-ratio:4/5;object-fit:cover}
+@media(max-width:480px){.wrap{padding:18px 14px 44px}.phone .cap{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.playhead{animation:none}}
+footer{margin-top:38px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--mut)}
 </style></head><body><div class="wrap">
 <header><div class="lbl">HISTORI · ARTEFAK MARINGAI</div>
 <h1>Tes Sam AI UGC Kit <span class="badge proof">proof</span></h1>
 <div class="meta">path asli: ~/workspace/your_files/sam-ai-ugc-test</div></header>
 
+<div class="chips"><span>FINAL <b>1080×1920 · 30fps</b></span>
+<span>DURASI <b>9,967 dtk</b></span><span>UKURAN <b>6.201.720 byte</b></span>
+<span>SHA256 <b>35e92dcd…</b></span><span>ALAT <b>generator Muse + FFmpeg</b></span></div>
 <p>Playbook UGC diuji ujung-ke-ujung tanpa Google Flow/CapCut: satu karakter fiktif konsisten menjadi character sheet 6 sudut, dua starting image, klip Question dan Answer, lalu edit Ask/Show/Return vertikal 1080×1920, 9,967 detik. <b>Presenter AI fiktif</b> — wajib label AI bila diposting. Klik beat-nya.</p>
 <div class="baris" id="beatBtns" style="margin:14px 0"></div>
-<div class="grid2"><figure><img class="nyata" id="beatImg" src="" alt="Gambar asli tahap UGC"><figcaption id="beatCap"></figcaption></figure>
-<div class="kartu" id="beatDetail" style="align-self:start"></div></div>
+<div class="grid2"><figure><div class="phone"><div class="scr">
+<img id="beatImg" src="" alt="Gambar asli tahap UGC">
+<span class="ailabel">PRESENTER AI · FIKTIF</span>
+<span class="cap" id="phoneCap">How do you keep the <b>same face</b>?</span>
+</div></div><figcaption id="beatCap" style="text-align:center"></figcaption></figure>
+<div><div class="kartu" id="beatDetail"></div>
+<div class="timeline" aria-label="Timeline edit Ask Show Return">
+<div class="track"><div class="seg ask">ASK · 0–4</div><div class="seg show">SHOW · 4–7</div>
+<div class="seg ret">RETURN · 7–10</div><div class="playhead"></div></div>
+<div class="ticks"><span>0 dtk</span><span>overlay sheet t=5,0–7,3</span><span>9,967 dtk</span></div>
+<p class="redup" style="font-size:13.5px;margin:10px 0 0">Pola edit kit 4/3/3 detik; proof memakai
+overlay crop tiga wajah sheet pada t=5,0–7,3. Playhead berputar sepanjang durasi final.</p>
+</div></div></div>
 <h2>Character sheet asli</h2>
 <figure><img class="nyata" id="sheetImg" alt="Character sheet asli 6 sudut karakter fiktif"><figcaption>Sheet.webp asli · 6 sudut satu karakter agar konsisten antar klip</figcaption></figure>
 <div class="grid2" style="margin-top:16px">
@@ -49,6 +92,7 @@ const beats=[
  ['Question / Answer',START1,'klip Question.mp4 + Answer.mp4 di folder asli','<b>4 · Question → Answer</b><p>Klip tanya lalu jawab diedit Ask/Show/Return: tanya, tunjukkan, kembali ke wajah. Final ai-ugc-test.mp4 9,967 detik.</p>']];
 const btns=document.getElementById('beatBtns'),img=document.getElementById('beatImg'),cap=document.getElementById('beatCap'),det=document.getElementById('beatDetail');
 beats.forEach(([nama,src,caption,html],i)=>{const b=document.createElement('button');b.textContent=nama;
- b.onclick=()=>{[...btns.children].forEach(x=>x.className='');b.className='aktif';img.src=src;cap.textContent=caption;det.innerHTML=html};btns.appendChild(b)});
+ b.onclick=()=>{[...btns.children].forEach(x=>x.className='');b.className='aktif';img.src=src;cap.textContent=caption;det.innerHTML=html;
+ document.getElementById('phoneCap').innerHTML=['How do you keep the <b>same face</b>?','Satu wajah, <b>enam sudut</b>','Pose berubah, <b>wajah tetap</b>','I start with <b>this photo</b>'][i]};btns.appendChild(b)});
 btns.children[0].click();
 </script></body></html>

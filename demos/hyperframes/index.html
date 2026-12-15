@@ -23,9 +23,9 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,44px);ma
 .tag b{color:#f2cc8f}
 .cup{position:absolute;right:9%;bottom:17%;width:15cqw}
 .steam{stroke:#81b29a;stroke-width:5;fill:none;stroke-linecap:round}
-.caption-zone{position:absolute;left:0;right:0;bottom:4.6cqw;height:5.4cqw;text-align:center;pointer-events:none}
-.cg{position:absolute;left:0;right:0;bottom:0;font:800 3.1cqw/1.15 system-ui,sans-serif;color:#3d405b;opacity:0;visibility:hidden}
-.cg .w{opacity:.38}.cg .w.act{opacity:1;color:#c8553d}
+.caption-zone{position:absolute;left:0;right:0;bottom:3.4cqw;height:6.2cqw;text-align:center;pointer-events:none}
+.cg{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:max-content;max-width:92%;font:800 3.1cqw/1.15 system-ui,sans-serif;color:#f4f1de;background:rgba(38,40,58,.88);border-radius:1.4cqw;padding:.7cqw 2cqw;opacity:0;visibility:hidden}
+.cg .w{opacity:.55}
 .transport{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .transport button{background:#e07a5f;color:#241207;border:0;border-radius:9px;padding:9px 18px;font-weight:800}
 .transport button.ghostb{background:transparent;color:#f4f1de;border:1px solid #4a4430;font-weight:600}
@@ -161,12 +161,12 @@ tl.from("#el-title",{y:60,opacity:0,duration:0.6,ease:"power3.out"},0)
   .to("#el-tag",{scale:0.9,opacity:0,duration:0.3,ease:"power2.in"},7.7);
 // Caption: scale-pop masuk, kata aktif menyala, hard-kill di group.end
 GROUPS.forEach((g,gi)=>{const el="#cg-"+gi;
- tl.set(el,{visibility:"visible"},g.start)
-   .fromTo(el,{opacity:0,scale:0.82},{opacity:1,scale:1,duration:0.16,ease:"back.out(1.7)"},g.start);
+ tl.set(el,{visibility:"visible",xPercent:-50},g.start)
+   .fromTo(el,{opacity:0,scale:0.82,xPercent:-50},{opacity:1,scale:1,xPercent:-50,duration:0.16,ease:"back.out(1.7)"},g.start);
  g.words.forEach((w,wi)=>{const sel=`${el} .w:nth-child(${wi+1})`;
-   tl.to(sel,{opacity:1,color:"#c8553d",duration:0.05},w.start)
-     .to(sel,{color:"#3d405b",duration:0.08},w.end)});
- tl.to(el,{opacity:0,scale:0.95,duration:0.12,ease:"power2.in"},g.end-0.12)
+   tl.to(sel,{opacity:1,color:"#f2cc8f",duration:0.05},w.start)
+     .to(sel,{color:"#f4f1de",duration:0.08},w.end)});
+ tl.to(el,{opacity:0,scale:0.95,xPercent:-50,duration:0.12,ease:"power2.in"},g.end-0.12)
    .set(el,{opacity:0,visibility:"hidden"},g.end)});
 // Sampling per frame via tl.call (pola wajib skill)
 for(let f=0;f<AUDIO_DATA.totalFrames;f++){
@@ -175,7 +175,9 @@ window.__timelines["kopi-senja"]=tl;
 // Self-lint caption (pola skill)
 GROUPS.forEach((g,gi)=>{tl.seek(g.end+0.01);const c=getComputedStyle($("cg-"+gi));
  if(c.opacity!=="0"&&c.visibility!=="hidden")console.warn("[caption-lint] grup "+gi+" masih terlihat")});
-tl.seek(2.4);
+const Q=new URLSearchParams(location.search);
+if(Q.get("embed")==="1"){document.querySelectorAll(".lab,h1,.sub,.transport,.grid,footer").forEach(e=>e.style.display="none");document.querySelector(".wrap").style.cssText="max-width:none;padding:0"}
+tl.seek(Math.min(7.99,Math.max(0,Q.has("t")?parseFloat(Q.get("t")):2.4)));
 // ---- Audio prosedural WebAudio (deviasi tercatat) ----
 let actx=null,master=null,muted=false,scheduled=[];
 function ensureAudio(){if(actx)return;actx=new(window.AudioContext||window.webkitAudioContext)();

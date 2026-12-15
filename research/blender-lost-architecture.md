@@ -77,3 +77,15 @@ Wikipedia diringkas faktual dengan atribusi.
 
 **partial terhalang** — sebab persis: sumber hanya metadata galeri,
 video/prompt/file penulis tidak terjangkau untuk dibandingkan.
+
+## Audit 1:1 2026-12-15
+
+Data galeri dibuka ulang: item @Dimillian persis metadata di atas
+(60,0 dtk, 3840×1608, prompt kosong). Wikipedia dibuka ulang:
+denah 1.848×456 kaki = grid 77×19 modul, lengkung transept 72 kaki
+lebar dengan puncak 168 kaki (51 m), 16 rusuk transept komponen
+besar terakhir. Demo lama salah label "tinggi transept 33 m /
+108 kaki" — diperbaiki ke 51 m/168 kaki, rusuk kini dirangkai
+terakhir pada slider, atap ridge-and-furrow digambar pita segitiga
+bukan gerigi. Vonis tetap **partial terhalang**: video penulis
+tidak disalin/ditonton untuk perbandingan frame.

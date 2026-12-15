@@ -139,3 +139,9 @@ CRF 23, yuv420p, faststart) ke 960×540, tanpa audio. Catatan jujur: kata
 caption non-aktif berwarna #3d405b di atas bukit gelap #3d405b sehingga
 tenggelam — itu perilaku demo aslinya, bukan artefak render. Diverifikasi
 ffprobe + ekstrak frame tengah tidak kosong.
+
+## Audit 1:1 (2026-12-15)
+Caption diperbaiki (pill gelap + teks krem/emas; sebelumnya kata non-aktif
+#3d405b tenggelam di bukit #3d405b) dan `example.mp4` dirender ulang dari
+demo hidup: 180 frame embed `?t=<frame/30>&embed=1` 960×540@30, 6,0 dtk,
+237.859 byte. Detail: `docs/audit-1-1/hyperframes.md`.

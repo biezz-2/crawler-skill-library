@@ -24,26 +24,26 @@ button.on{background:#1a1712;color:#f5efe3}
 .note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 @media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bubble,.reply,.bubble .tick{opacity:1!important;transform:none!important}}
 
-.stage{background:#fffdf6;border:2px solid #1a1712;border-radius:14px;min-height:360px;position:relative;overflow:hidden;padding:26px}
-.hook{font-family:Georgia,serif;font-size:clamp(30px,5.4vw,50px);line-height:1.05;max-width:420px}
+.stage{background:#fffdf6;border:2px solid #1a1712;border-radius:14px;min-height:360px;position:relative;overflow:hidden;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:22px;align-items:start}
+.hook{font-family:Georgia,serif;font-size:clamp(28px,4.2vw,44px);line-height:1.08}
 .hook b{color:#166534}
 .hook small{display:block;font-family:system-ui,sans-serif;font-size:16px;margin-top:12px;color:#4a4234}
-.chat{position:absolute;right:26px;top:26px;width:min(300px,62%);background:#ece5d8;border:2px solid #1a1712;border-radius:16px;padding:14px;box-shadow:5px 5px 0 #1a1712}
+.chat{width:100%;background:#ece5d8;border:2px solid #1a1712;border-radius:16px;padding:14px;box-shadow:5px 5px 0 #1a1712}
 .chat .bar2{font-weight:800;border-bottom:1.5px solid #d8cdb2;padding-bottom:8px;margin-bottom:12px}
 .bubble{background:#d9fdd3;border:1.5px solid #1a1712;border-radius:12px 12px 2px 12px;padding:10px 12px;margin-left:44px;opacity:0;transform:translateY(46px) scale(.82);transform-origin:bottom right}
 .bubble .tick{color:#53bdeb;font-weight:900;letter-spacing:-2px;opacity:0}
 .reply{background:#fff;border:1.5px solid #1a1712;border-radius:12px 12px 12px 2px;padding:10px 12px;margin:12px 44px 0 0;opacity:0;transform:translateY(14px)}
 .composer{margin-top:14px;background:#fff;border:1.5px solid #1a1712;border-radius:999px;padding:8px 14px;color:#4a4234}
-.play .bubble{animation:send 1s .9s cubic-bezier(.2,.9,.3,1.15) forwards}
-.play .bubble .tick{animation:fadein .5s 2.1s forwards}
-.play .reply{animation:rise2 .9s 3.4s cubic-bezier(.2,.9,.3,1) forwards}
+.play .bubble{animation:send 1s calc(2.9s - var(--seek,0s)) cubic-bezier(.2,.9,.3,1.15) forwards}
+.play .bubble .tick{animation:fadein .5s calc(4s - var(--seek,0s)) forwards}
+.play .reply{animation:rise2 .9s calc(6s - var(--seek,0s)) cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes send{to{opacity:1;transform:none}}
 @keyframes rise2{to{opacity:1;transform:none}}
 @keyframes fadein{to{opacity:1}}
 .bar{height:8px;background:#e7dcc3;border-radius:99px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#166534}
-.bar.run i{animation:fill 6s linear forwards}@keyframes fill{to{width:100%}}
+.bar.run i{animation:fill 9.4s calc(0s - var(--seek,0s)) linear forwards}@keyframes fill{to{width:100%}}
 .beats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .rule{border:1.5px solid #d8cdb2;border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer;background:#fff}
 .rule:hover{border-color:#166534}.rule.sel{border-color:#166534;background:#eef6ee}
@@ -51,7 +51,7 @@ button.on{background:#1a1712;color:#f5efe3}
 .sync{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 .sync th,.sync td{border:1.5px solid #d8cdb2;padding:6px 8px;text-align:left;vertical-align:top}
 .sync th{background:#f5efe3}
-@media(max-width:640px){.chat{position:static;width:100%;margin-top:18px}.stage{min-height:0}}
+@media(max-width:640px){.stage{grid-template-columns:1fr;min-height:0}}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Motion Design Studio</h1>
@@ -81,11 +81,11 @@ button.on{background:#1a1712;color:#f5efe3}
 </div><script>
 const stage=document.getElementById('stage'),bar=document.getElementById('bar'),info=document.getElementById('beatinfo');
 const beats=['Beat 1 — Hook: satu kalimat penghenti dalam 3 detik pertama, sebelum produk diperkenalkan.','Beat 2 — Terkirim: bubble meluncur dari composer mengikuti lengkung, membesar seiring mendekat, centang biru digambar setelah mendarat. Urutan sebab-akibat tidak terbalik.','Beat 3 — Balasan: indikator lawan bicara lalu balasan masuk; seksi ditahan minimal 2,5 detik supaya mata dan telinga mendarat.'];
-function play(){stage.classList.remove('play');bar.classList.remove('run');void stage.offsetWidth;stage.classList.add('play');bar.classList.add('run');}
-document.getElementById('replay').onclick=play;
-document.querySelectorAll('[data-beat]').forEach(b=>b.onclick=()=>{info.textContent=beats[b.dataset.beat];play();});
+function play(seek){stage.style.setProperty('--seek',(seek||0)+'s');bar.style.setProperty('--seek',(seek||0)+'s');stage.classList.remove('play');bar.classList.remove('run');void stage.offsetWidth;stage.classList.add('play');bar.classList.add('run');}
+document.getElementById('replay').onclick=()=>play(0);
+const seekAt=[0,2.9,6];document.querySelectorAll('[data-beat]').forEach(b=>b.onclick=()=>{info.textContent=beats[b.dataset.beat];play(seekAt[b.dataset.beat]);});
 const rules=[['Desain dulu, produksi belakangan','Analisis referensi frame demi frame, dokumen desain, storyboard statis, persetujuan. Panggung gelap + dot grid + glow + bento = slop.'],['VO diukur sebelum timeline dikunci','Naskah → VO → ukur tiap kalimat → timeline visual dikunci ke batas kalimat. Dilarang memaksa VO masuk timeline jadi.'],['Pacing minimum','Transisi antar-seksi 0,8–1,2 detik; tahan seksi ≥2,5 detik; headline 0,7–1,0 detik per baris; bicara 2,2–2,6 kata/detik.'],['UI asli, bukan gambar ulang generik','Seksi hasil memperlihatkan UI produk aslinya. Gambar ulang hanya elemen animasi di atasnya, warna dan gaya sama persis.'],['Frame = fungsi waktu murni','Teks, angka, logo, kursor layer vektor terpisah; partikel di-seed sekali; render parsial identik dengan ekspor penuh; decode-check + ffprobe + hash.']];
 const box=document.getElementById('rules');
 rules.forEach(([t,d],i)=>{const el=document.createElement('div');el.className='rule'+(i==0?' sel':'');el.innerHTML='<b>'+t+'</b><p>'+d+'</p>';el.onclick=()=>{box.querySelectorAll('.rule').forEach(r=>r.classList.remove('sel'));el.classList.add('sel');};box.appendChild(el);});
-play();
+play(Math.min(9.4,Math.max(0,(new URLSearchParams(location.search).has('t')?parseFloat(new URLSearchParams(location.search).get('t')):0))));
 </script></body></html>

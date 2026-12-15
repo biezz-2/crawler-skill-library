@@ -9,9 +9,8 @@ header,main{max-width:1180px;margin:auto;padding:18px 28px}header{padding-bottom
 h1{font-family:Georgia,serif;font-size:clamp(26px,4vw,42px);margin:6px 0 4px}
 .sub{color:var(--mut);max-width:860px;line-height:1.55;margin:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
-.stage{position:relative;background:#101418;border-radius:14px;overflow:hidden}
-.poster{position:absolute;left:0;top:0;width:100%;height:540px;z-index:0}
-@media(max-width:640px){.poster{height:440px}}
+.stage{position:relative;background:#101418;border-radius:14px;overflow:hidden;height:540px}
+.poster{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0}
 .stage canvas{position:relative;z-index:1;display:block;width:100%;height:540px;outline:none}
 .stage canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
 /* Anggaran HUD resmi: chip objektif kiri-atas, strip status kanan-atas,
@@ -50,7 +49,7 @@ button:focus-visible{outline:3px solid #0F766E66;outline-offset:2px}
 .touch{display:none;gap:8px;margin-top:12px}
 .touch button{flex:1;padding:14px 0;background:#efe6d2;color:var(--ink);border:1.5px solid var(--line)}
 @media(pointer:coarse){.touch{display:flex}}
-@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}.stage canvas{height:440px}.hint{white-space:normal;text-align:center;width:88%}}
+@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}.stage{height:440px}.stage canvas{height:440px}.hint{white-space:normal;text-align:center;width:88%}}
 </style></head><body>
 <header><span class="cat">MOTION &amp; 3D · DEEP DIVE</span><span class="badge">1:1 dengan deviasi tercatat</span>
 <h1>Game Studio: jalur Three.js vanilla, dimainkan</h1>
@@ -204,6 +203,10 @@ for(const p of platforms){
 for(let i=0;i<4;i++){const a=i*Math.PI/2;   // pagar tepi arena
   const wall=new THREE.Mesh(new THREE.BoxGeometry(18,.5,.18),mat('#2c3a44',.8));
   wall.position.set(Math.sin(a)*9,.25,Math.cos(a)*9);wall.rotation.y=a;scene.add(wall);}
+const glow=new THREE.PointLight('#3dd9b8',14,9,1.8);scene.add(glow);
+for(let i=0;i<10;i++){const a=i/10*Math.PI*2,h=2.2+(i%3)*1.3;
+  const pil=new THREE.Mesh(new THREE.BoxGeometry(.7,h,.7),mat('#16202a',.9));
+  pil.position.set(Math.sin(a)*12.5,h/2,Math.cos(a)*12.5);scene.add(pil);}
 const playerMesh=new THREE.Mesh(new THREE.SphereGeometry(.45,40,28),
   new THREE.MeshStandardMaterial({color:'#3dd9b8',roughness:.3,emissive:'#0F766E',emissiveIntensity:.45}));
 playerMesh.castShadow=true;scene.add(playerMesh);
@@ -251,7 +254,7 @@ renderer.setAnimationLoop(now=>{
   const p=sim.player;
   playerMesh.position.set(p.x,p.y,p.z);            // salin translation → mesh
   playerMesh.rotation.x+=p.vz*dt*1.6;playerMesh.rotation.z-=p.vx*dt*1.6;
-  ringMesh.position.set(p.x,p.y,p.z);
+  ringMesh.position.set(p.x,p.y,p.z);glow.position.set(p.x,p.y+1.1,p.z);
   ringMesh.rotation.set(Math.PI/2.6,elapsed*1.8,0);
   sim.cores.forEach((c,i)=>{const g=coreMeshes[i];g.visible=!c.taken;
     g.position.set(c.x,c.y+Math.sin(elapsed*2.2+i)*.12,c.z);
@@ -265,4 +268,9 @@ renderer.setAnimationLoop(now=>{
   renderer.render(scene,camera);
 });
 resize();resetSim();
+setTimeout(()=>$('hint').classList.add('faded'),6000);
+/* Deep-link playtest deterministik: ?jatuh=1 peti jatuh, ?drawer=1 routing terbuka */
+const Q=new URLSearchParams(location.search);
+if(Q.get('drawer')==='1')$('toggleDrawer').click();
+if(Q.get('jatuh')==='1')setTimeout(dropCrates,350);
 </script></body></html>

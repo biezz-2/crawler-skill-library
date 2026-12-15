@@ -34,22 +34,41 @@ button.on{background:#1a1712;color:#f5efe3}
 .pbar i{display:block;height:100%;width:0;background:#166534;transition:width .4s}
 .status{font-family:ui-monospace,monospace;font-weight:900;font-size:26px;letter-spacing:.06em}
 .def{border:2px dashed #166534;border-radius:12px;padding:14px;background:#eef6ee}
+.path{display:flex;align-items:center;gap:0;margin:18px 0 4px;flex-wrap:wrap}
+.path span{background:#1a1712;color:#f5efe3;border-radius:999px;padding:7px 14px;font:700 12px ui-monospace,monospace;letter-spacing:.08em}
+.path span:last-child{background:#166534}
+.path i{flex:1;min-width:18px;height:3px;background:repeating-linear-gradient(90deg,#166534 0 7px,transparent 7px 13px)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.rule{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px}
+.rule b{display:block;margin-bottom:6px}.rule p{margin:0;color:#4a4234;font-size:14px}
+.step input:disabled{opacity:.35}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Mission Lead</h1>
-<p class="lede">Pekerjaan besar dijalankan sebagai misi: definisi selesai, rencana dengan cek per langkah, eksekusi dalam cakupan yang disetujui, verifikasi, lalu laporan status DONE / UNTESTED / NEEDS INPUT.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/mission_lead · 2 file / 3.621 byte</span></div></header>
+<p class="lede">Pekerjaan besar dijalankan sebagai misi: definisi selesai, rencana dengan cek per langkah, eksekusi dalam cakupan yang disetujui, verifikasi, lalu laporan status DONE / UNTESTED / NEEDS INPUT.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/mission_lead · 2 file / 3.621 byte</span></div>
+<div class="path" aria-label="Alur misi"><span>DEFINE DONE</span><i></i><span>PLAN + CEK</span><i></i><span>EXECUTE</span><i></i><span>VERIFY</span><i></i><span>DONE / UNTESTED / NEEDS INPUT</span></div></header>
 
-<div class="grid"><section class="card"><h2>Rencana dengan cek per langkah</h2><div id="steps"></div>
-<p class="note">Centang langkah hanya bila ceknya benar-benar lolos — itulah inti skill ini.</p></section>
+<div class="grid"><section class="card"><h2>Rencana dengan cek per langkah</h2>
+<p class="note"><b>Contoh misi fiktif</b> untuk peragaan; langkah hanya bisa dicentang berurutan sesuai dependensi.</p><div id="steps"></div>
+<p class="note">Centang langkah hanya bila ceknya benar-benar lolos — itulah inti skill ini. Checkbox demo tidak memverifikasi bukti sungguhan.</p></section>
 <aside><section class="card"><h2>Definisi selesai</h2><div class="def">
 <b>Misi contoh:</b> spot WahaDesk 15 detik ter-render dan terverifikasi.<br>
-<span class="note">Bukti pembuktinya: 900 frame / 15,000 dtk, decode bersih, loudness terukur, hash file tercatat.</span></div></section>
+<span class="note">Bukti pembuktinya: 900 frame (15,0 dtk × 60 fps), decode bersih, loudness terukur, hash file tercatat.</span></div></section>
 <section class="card" style="margin-top:20px"><h2>Status misi</h2>
 <div class="pbar"><i id="fill"></i></div><p class="mono" id="pct">0% langkah tercek</p>
 <div class="status" id="status">UNTESTED</div><p class="note" id="hint">Status berubah mengikuti cek: belum ada bukti = UNTESTED, semua lolos = DONE.</p>
 <button id="need">Tandai butuh input operator</button></section></aside></div>
 
 <section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Definisikan done + bukti pembuktinya</li><li>Pecah langkah berurutan + cek masing-masing</li><li>Eksekusi dalam cakupan disetujui</li><li>Verifikasi terhadap kriteria done</li><li>Lapor DONE / UNTESTED / NEEDS INPUT</li></ol></section>
+<section class="rules" aria-label="Aturan misi">
+<div class="rule"><b>Deadline / stopping condition</b><p>Kerja otonom panjang punya batas berhenti dan laporan yang dijanjikan bila batas itu tercapai lebih dulu.</p></div>
+<div class="rule"><b>Bukti tersulit dulu</b><p>Kerjakan bukti paling sulit/berisiko yang bisa mengubah rencana sebelum langkah mudah.</p></div>
+<div class="rule"><b>Serial vs paralel</b><p>Edit repo/mesin/akun/file yang sama diserialkan; riset independen boleh paralel. Perubahan cakupan disebut eksplisit: ditambah, dibuang, di luar.</p></div>
+<div class="rule"><b>Gerbang persetujuan</b><p>Jeda sebelum hapus data, belanja, kirim pesan, terbit, atau push production — juga di tengah run otonom.</p></div>
+<div class="rule"><b>Selesaikan yang tidak terhalang</b><p>Bagian terhalang disebut beserta izin/input persis yang membukanya; asumsi kapasitas/biaya/jadwal tak realistis ditantang sejak awal.</p></div>
+<div class="rule"><b>Laporan + langkah berikut</b><p>Apa dibangun, di mana, cara pakai, yang terbuka, satu baris status, lalu pilihan langkah berikut yang jelas. Pasangan: Operator Briefing.</p></div>
+</section>
+<p class="note" style="margin-top:16px">Sumber: <span class="mono">~/workspace/custom-skills/mission_lead/SKILL.md</span> (3.383 byte) + <span class="mono">skill.yaml</span> (238 byte), tanpa LICENSE. Status di skill asli ditulis kecil (done / untested / needs input); demo memakai huruf besar sesuai mode /mission Maringai.</p>
 </div><script>
 const steps=[
 ['Kunci definisi selesai + bukti pembuktinya','Cek: kriteria tertulis sebelum kerja mulai'],
@@ -59,9 +78,15 @@ const steps=[
 ['Verifikasi ekspor','Cek: decode bersih, loudness, hash SHA256'],
 ['Lapor status + batas jujur','Cek: DONE/UNTESTED/NEEDS INPUT disebut apa adanya']];
 const box=document.getElementById('steps');let needs=false;
-steps.forEach(([t,c])=>{const el=document.createElement('label');el.className='step';
+steps.forEach(([t,c],i)=>{const el=document.createElement('label');el.className='step';
 el.innerHTML='<input type="checkbox"><span><b>'+t+'</b><small>'+c+'</small></span>';
-el.querySelector('input').onchange=e=>{el.classList.toggle('done',e.target.checked);update();};box.appendChild(el);});
+el.querySelector('input').onchange=e=>{
+ const all=[...box.querySelectorAll('input')];
+ if(!e.target.checked)all.slice(i+1).forEach(x=>x.checked=false);
+ all.forEach((x,j)=>{x.disabled=j>0&&!all[j-1].checked;
+  x.closest('.step').classList.toggle('done',x.checked);});
+ update();};box.appendChild(el);});
+box.querySelectorAll('input').forEach((x,j)=>{x.disabled=j>0;});
 function update(){const all=box.querySelectorAll('input'),done=[...all].filter(i=>i.checked).length;
 document.getElementById('fill').style.width=(done/all.length*100)+'%';
 document.getElementById('pct').textContent=done+'/'+all.length+' langkah tercek';

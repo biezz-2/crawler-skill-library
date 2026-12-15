@@ -1,78 +1,175 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ThinkUI — Meja Bukti Keputusan UI</title>
+<title>ThinkUI — UI agenmu berhenti terlihat vibecoded (demo konsep)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#17130c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-a{color:#a83a22}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid #a83a22;outline-offset:2px}
-.mast{border-bottom:3px double #17130c;padding:18px clamp(18px,4vw,52px) 12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
-.mast b{font-family:Georgia,serif;font-size:30px;letter-spacing:.01em}.mast span{font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6d6350}
-.wrap{max-width:1180px;margin:auto;padding:26px clamp(18px,4vw,52px) 48px}
-h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,5.4vw,62px);line-height:1.04;margin:0 0 12px;max-width:16ch}
-h1 em{color:#a83a22}.lead{max-width:66ch;color:#453d2e;font-size:17px}
-.prompt{border:1.5px solid #17130c;background:#fffdf6;padding:14px 18px;margin:24px 0 0;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.prompt code{font:600 14.5px ui-monospace,monospace}
-.seg{display:flex;border:1.5px solid #17130c}.seg button{border:0;background:transparent;padding:9px 18px;font-weight:700}
-.seg button[aria-pressed="true"]{background:#17130c;color:#f7f3ea}
-.stage{display:grid;grid-template-columns:1.65fr 1fr;gap:0;border:1.5px solid #17130c;border-top:0;background:#fffdf6}
-.screen{padding:22px;min-height:380px;border-right:1px solid #d8cfba}
-.notes{padding:22px;background:#f1ead9}.notes h2,.sec h2{font:700 11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#a83a22;margin:0 0 12px}
-.notes li{margin-bottom:10px}.notes ul{padding-left:18px;margin:0}
-/* mock generik: sengaja klise agen tanpa referensi */
-.gen{background:linear-gradient(135deg,#7c6cf0,#b06cf0);color:#fff;border-radius:22px;padding:22px}
-.gen h3{margin:0 0 4px;font-size:24px}.gen p{opacity:.85;margin:0 0 18px}
-.gen .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gen .c{background:#ffffff2b;border-radius:16px;padding:16px}
-.gen .c b{font-size:22px;display:block}.gen .bar{height:90px;display:flex;align-items:flex-end;gap:8px;margin-top:18px}
-.gen .bar i{flex:1;background:#ffffff88;border-radius:8px 8px 0 0}
-/* mock berbasis bukti */
-.ev h3{font-family:Georgia,serif;font-weight:500;font-size:26px;margin:0}.ev .sub{color:#6d6350;margin:2px 0 18px;font-size:14px}
-.ev table{width:100%;border-collapse:collapse;font-size:14.5px}.ev th,.ev td{text-align:left;padding:9px 6px;border-bottom:1px solid #e2d9c4}
-.ev th{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6d6350}
-.ev td.n{font-variant-numeric:tabular-nums;font-weight:700}.up{color:#1e6b3a}.down{color:#a83a22}
-.ev .trial{margin-top:16px;border-left:4px solid #a83a22;padding:10px 14px;background:#faf5e9;font-size:14.5px}
-.sec{margin-top:44px;border-top:3px double #17130c;padding-top:22px}
-.qs{display:flex;flex-wrap:wrap;gap:10px}.qs button{border:1.5px solid #17130c;background:#fffdf6;padding:10px 16px;font-weight:600}
-.qs button[aria-pressed="true"]{background:#a83a22;border-color:#a83a22;color:#fff}
-.result{margin-top:16px;border:1.5px solid #17130c;background:#17130c;color:#f3eddd;padding:20px}
-.result code{color:#f0b429;font:600 14px ui-monospace,monospace;word-break:break-word}
-.result p{margin:10px 0 0;max-width:78ch}.badge{display:inline-block;border:1px solid currentColor;padding:2px 10px;border-radius:999px;font:700 11.5px ui-monospace,monospace;margin-left:10px;vertical-align:2px}
-.badge.mit{color:#8fd6a4}.badge.study{color:#f0b429}
-.bars{display:grid;gap:10px;margin-top:6px}.row{display:grid;grid-template-columns:210px 1fr 90px;gap:12px;align-items:center;font-size:14px}
-.track{height:14px;background:#e7dec9}.fill{height:100%;background:#a83a22;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.row b{text-align:right;font-variant-numeric:tabular-nums}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-pre{background:#17130c;color:#f3eddd;padding:18px;overflow:auto;font:13.5px/1.6 ui-monospace,monospace;margin:0}
-.copy{margin-top:10px;border:1.5px solid #17130c;background:#fffdf6;padding:9px 16px;font-weight:700}
-.price{border-collapse:collapse;width:100%}.price td,.price th{border-bottom:1px solid #d8cfba;padding:10px 6px;text-align:left}
-footer{margin-top:48px;border-top:1px solid #d8cfba;padding-top:16px;color:#6d6350;font-size:13.5px;max-width:90ch}
-@media(max-width:820px){.stage,.cols{grid-template-columns:1fr}.screen{border-right:0;border-bottom:1px solid #d8cfba}.row{grid-template-columns:130px 1fr 70px}.gen .cards{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+/* Identitas terukur thinkui.xyz 2026-12-15: latar #141414, kabut plum/magenta,
+   krem #f0dcc8, Instrument Sans, nav pill kaca, CTA pill krem, display 92px/500. */
+*{box-sizing:border-box}
+:root{--bg:#141414;--ink:#f7f7f7;--soft:#b8b5b0;--mute:#918d87;
+--cream:#f0dcc8;--cream-ink:#2b2725;--line:rgba(255,255,255,.1);--ok:#8fd3ae;--warn:#e8b26a}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:var(--cream)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fog i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.fog i:nth-child(1){width:62vw;height:62vw;left:-24vw;top:-30vw;background:radial-gradient(circle,#8e2a63,#4a1030 62%,transparent 72%);animation:drift 26s ease-in-out infinite alternate}
+.fog i:nth-child(2){width:55vw;height:55vw;right:-20vw;top:-18vw;background:radial-gradient(circle,#7c2458,#3d0f2c 60%,transparent 72%);animation:drift 32s ease-in-out infinite alternate-reverse}
+.fog i:nth-child(3){width:70vw;height:44vw;left:14vw;top:34vw;background:radial-gradient(ellipse,#5c1a44,#2a0a20 62%,transparent 74%);animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vw,2.4vw,0) scale(1.09)}}
+.hero{position:relative;padding:14px clamp(14px,3vw,34px) 0}
+.nav{position:relative;z-index:3;display:flex;align-items:center;gap:26px;padding:12px 22px;
+border:1px solid rgba(255,255,255,.22);border-radius:999px;
+background:linear-gradient(180deg,rgba(70,34,58,.55),rgba(30,16,30,.45));backdrop-filter:blur(14px);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 44px rgba(0,0,0,.4)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:650;font-size:18px;letter-spacing:-.01em}
+.logo svg{width:26px;height:26px}
+.nav nav{display:flex;gap:24px;font-size:15px}.nav nav a{color:var(--ink);text-decoration:none}
+.nav .sp{flex:1}.signin{color:var(--ink);text-decoration:none;font-size:15px}
+.cta{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#f6e7d4,#e9d2ba);
+color:var(--cream-ink);border:1px solid rgba(255,255,255,.5);border-radius:999px;
+padding:13px 26px;font-weight:600;font-size:16px;text-decoration:none;
+box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(0,0,0,.38);transition:transform .18s}
+.cta:hover{transform:translateY(-2px)}
+.cta.ghost{background:rgba(40,18,38,.45);color:var(--ink);border-color:rgba(255,255,255,.34);backdrop-filter:blur(10px)}
+.nav .cta{padding:11px 22px}
+.hero-in{position:relative;z-index:2;text-align:center;padding:clamp(52px,8vw,104px) 12px 0}
+h1{font-size:clamp(44px,7.2vw,92px);font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0 auto;max-width:13.5ch}
+.lead{color:#d8d2cc;font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin:26px auto 0}
+.hero-btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:36px}
+.hero-btns .see{color:var(--cream);text-underline-offset:4px}
+.fine{font:500 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cfc6bd;margin:26px auto 0;max-width:44ch;line-height:1.9}
+.promptline{position:relative;z-index:2;max-width:1220px;margin:52px auto 0;padding:0 6px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.promptline b{font:700 12px ui-monospace,monospace;letter-spacing:.2em;color:var(--cream)}
+.promptline span{color:#e6ded6;font-size:17px}
+.compare{position:relative;z-index:2;max-width:1220px;margin:14px auto 0;border:1px solid rgba(255,255,255,.2);
+border-radius:22px;overflow:hidden;background:#0f0f0f;box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.compare .pane{padding:26px;min-height:392px}
+.compare .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.tag{position:absolute;top:16px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;z-index:4;
+background:rgba(10,10,10,.72);padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.tag.l{left:16px}.tag.r{right:16px;color:var(--cream)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cream);z-index:5;transform:translateX(-1px)}
+.handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
+background:var(--cream);color:var(--cream-ink);display:grid;place-items:center;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.gen{background:linear-gradient(135deg,#7c6cf0,#b06cf0);color:#fff;border-radius:18px;padding:24px;height:100%}
+.gen h3{margin:0 0 4px;font-size:25px}.gen p{opacity:.85;margin:0 0 18px}
+.gen .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gen .c{background:rgba(255,255,255,.17);border-radius:16px;padding:16px}.gen .c b{font-size:23px;display:block}
+.gen .bar{height:104px;display:flex;align-items:flex-end;gap:8px;margin-top:18px}
+.gen .bar i{flex:1;background:rgba(255,255,255,.55);border-radius:8px 8px 0 0}
+.ev{background:#171717;border:1px solid var(--line);border-radius:18px;padding:24px;height:100%}
+.ev h3{font-weight:560;font-size:26px;letter-spacing:-.02em;margin:0}
+.ev .sub{color:var(--mute);margin:2px 0 16px;font-size:14px}
+.ev table{width:100%;border-collapse:collapse;font-size:14.5px;display:block;overflow-x:auto}
+.ev th,.ev td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.ev th{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ev td.n{font-variant-numeric:tabular-nums;font-weight:700}
+.up{color:var(--ok)}.down{color:#f19b8c}
+.ev .trial{margin-top:16px;border-left:4px solid var(--cream);padding:10px 14px;background:rgba(240,220,200,.09);font-size:14.5px}
+.caption{position:relative;z-index:2;text-align:center;color:#d8d2cc;margin:22px auto 0;max-width:70ch;padding:0 16px}
+.caption b{color:var(--ink)}
+.stats{position:relative;z-index:2;max-width:1220px;margin:44px auto 0;padding:0 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(27,27,27,.72);backdrop-filter:blur(8px)}
+.stat b{font-size:clamp(34px,4vw,52px);font-weight:560;letter-spacing:-.03em;color:var(--cream);display:block;line-height:1}
+.stat span{color:var(--soft);font-size:15px}
+.wrap{max-width:1220px;margin:auto;padding:26px clamp(18px,3vw,34px) 52px;position:relative;z-index:2}
+.sec{margin-top:52px}.sec h2{font-size:clamp(28px,3.4vw,42px);font-weight:540;letter-spacing:-.025em;margin:0 0 10px}
+.sec>p{color:var(--soft);max-width:74ch}
+.qs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qs button{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.05);color:var(--ink);
+border-radius:999px;padding:11px 19px;font-weight:600;transition:all .18s}
+.qs button:hover{border-color:var(--cream)}
+.qs button[aria-pressed="true"]{background:var(--cream);color:var(--cream-ink);border-color:var(--cream)}
+.result{margin-top:16px;border:1px solid var(--line);background:#0b0b0b;border-radius:18px;padding:22px}
+.result code{color:var(--cream);font:600 14.5px ui-monospace,monospace;word-break:break-word}
+.result p{margin:10px 0 0;max-width:82ch;color:#e8e2da}
+.badge{display:inline-block;border:1px solid currentColor;padding:2px 11px;border-radius:999px;
+font:700 11.5px ui-monospace,monospace;margin-left:10px;vertical-align:2px}
+.badge.mit{color:var(--ok)}.badge.study{color:var(--warn)}
+.bars{display:grid;gap:12px;margin-top:18px}
+.row{display:grid;grid-template-columns:250px 1fr 90px;gap:14px;align-items:center;font-size:14.5px;color:var(--soft)}
+.track{height:14px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b06a8e,var(--cream));transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.row b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}.cols>*{min-width:0}
+pre{background:#0b0b0b;border:1px solid var(--line);border-radius:18px;color:#f3eddd;
+padding:20px;overflow:auto;font:13.5px/1.65 ui-monospace,monospace;margin:0}
+.copy{margin-top:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--ink);
+border-radius:999px;padding:10px 20px;font-weight:650}
+.copy:hover{border-color:var(--cream);color:var(--cream)}
+.price{border-collapse:collapse;width:100%}.price td,.price th{border-bottom:1px solid var(--line);padding:11px 6px;text-align:left}
+.price th{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.small{font-size:14px;color:var(--soft)}
+footer{margin-top:54px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:13.5px;max-width:96ch}
+@media(max-width:860px){.nav nav{display:none}.stats,.cols{grid-template-columns:1fr}
+.row{grid-template-columns:140px 1fr 70px}.gen .cards{grid-template-columns:1fr}.compare .pane{min-height:560px}.ev table{font-size:12.5px}.gen .c b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.fog i{animation:none}.fill{transition:none}}
 </style></head><body>
-<header class="mast"><b>ThinkUI</b><span>Meja bukti keputusan UI · demo konsep</span></header>
-<main class="wrap">
-<h1>Prompt sama. Agen sama. <em>Buktinya yang beda.</em></h1>
-<p class="lead">ThinkUI adalah server MCP yang memberi agen koding layar, alur, komponen, ikon beranimasi, dan material dari produk nyata — tiap hasil menyebut sumber dan lisensinya. Di bawah ini struktur buktinya dijalankan sebagai meja kerja: bandingkan, rutekan pertanyaan, periksa label lisensi.</p>
-
-<div class="prompt"><code>“Buat dashboard analitik SaaS untuk bisnis langganan.”</code>
-<div class="seg" role="group" aria-label="Mode perbandingan">
-<button id="bTanpa" aria-pressed="true">Tanpa referensi</button>
-<button id="bDengan" aria-pressed="false">Dengan ThinkUI</button></div></div>
-
-<section class="stage" aria-live="polite">
-<div class="screen" id="screen"></div>
-<aside class="notes"><h2 id="notesTitle">Yang terjadi tanpa bukti</h2><ul id="notes"></ul></aside>
+<section class="hero">
+<div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="nav">
+<span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f0dcc8" d="M10 4c3-2 8-2 11 1 4 0 7 3 7 7 0 5-4 8-8 9-1 4-5 7-9 6-4-1-6-5-5-9C3 16 2 12 4 9c1-3 3-4 6-5z"/></svg>ThinkUI</span>
+<nav><a href="#tanya">Contoh</a><a href="#korpus">Korpus</a><a href="#harga">Harga</a><a href="#konfig">Konfigurasi</a></nav>
+<span class="sp"></span><a class="signin" href="#konfig">Masuk</a>
+<a class="cta" href="#harga">Mulai trial gratis</a>
+</header>
+<div class="hero-in">
+<h1>UI agenmu berhenti terlihat vibecoded.</h1>
+<p class="lead">ThinkUI memberi Claude Code, Cursor, dan klien MCP apa pun layar nyata dari
+produk yang hidup untuk dijadikan bahan bangun, lengkap dengan sumbernya.
+Prompt sama, desain yang tidak terlihat generik. <b>Demo konsep berbahasa Indonesia</b> —
+geser pembandingnya.</p>
+<div class="hero-btns">
+<a class="cta" href="#harga">Mulai trial 3 hari <span aria-hidden="true">→</span></a>
+<a class="cta ghost" href="#tanya">Coba gratis, tanpa kartu</a>
+<a class="see" href="#harga">Lihat harga</a>
+</div>
+<p class="fine">Trial 3 hari, batal sebelum hari ke-3 dan tidak ditagih.
+Atau 12 panggilan gratis, tanpa kartu.</p>
+</div>
+<div class="promptline"><b>PROMPT</b><span>“Buat dashboard analitik SaaS untuk bisnis langganan.”</span></div>
+<div class="compare" id="compare">
+<span class="tag l">TANPA REFERENSI</span><span class="tag r">DENGAN THINKUI</span>
+<div class="pane"><div class="gen"><h3>Selamat datang kembali!</h3>
+<p>Berikut ringkasan performa bisnis Anda hari ini.</p>
+<div class="cards"><div class="c"><span>Total Pengguna</span><b>12.483</b><span>+12,5%</span></div>
+<div class="c"><span>Pendapatan</span><b>Rp 84 jt</b><span>+8,2%</span></div>
+<div class="c"><span>Pertumbuhan</span><b>24%</b><span>Naik terus</span></div></div>
+<div class="bar" aria-hidden="true"></div></div></div>
+<div class="pane after" id="afterPane"><div class="ev"><h3>Langganan — Desember</h3>
+<p class="sub">MRR bersih setelah refund · diperbarui 06.00 WIB</p>
+<table><tr><th>Ukuran</th><th>Nilai</th><th>vs Nov</th><th>Keputusan</th></tr>
+<tr><td>MRR</td><td class="n">Rp 412,6 jt</td><td class="up">+6,1%</td><td>—</td></tr>
+<tr><td>Trial → berbayar</td><td class="n">31,4%</td><td class="up">+2,3 pt</td><td>Pertahankan paywall benefit-first</td></tr>
+<tr><td>Churn logo</td><td class="n">2,8%</td><td class="down">+0,4 pt</td><td>Periksa kohort paket tahunan</td></tr>
+<tr><td>Gagal tagih pulih</td><td class="n">68%</td><td class="up">+5 pt</td><td>—</td></tr></table>
+<div class="trial"><b>Trial berakhir 3 hari lagi.</b> Setelah itu Rp 149 rb/bln, batal kapan saja
+sebelum hari ke-3 dan tidak ditagih. <u>Kelola langganan</u></div></div></div>
+<div class="handle" id="handle" aria-hidden="true"><i>⇔</i></div>
+<input type="range" id="cmpRange" min="4" max="96" value="50"
+ aria-label="Geser pembanding tanpa referensi dan dengan ThinkUI">
+</div>
+<p class="caption"><b>Prompt sama. Agen sama. Dengan ThinkUI.</b> Kiri dibangun agen dari tebakan —
+gradien ungu, angka tanpa definisi, tanpa state gagal. Kanan dibangun dari referensi nyata:
+hierarki keputusan, angka berdefinisi, microcopy trial yang menyebut harga dan cara batal.
+Mock digambar sendiri, bukan screenshot produk asli.</p>
+<div class="stats" id="stats"></div>
 </section>
-
-<section class="sec"><h2>Tanya keputusannya, bukan kata kuncinya</h2>
-<p style="max-width:72ch">Korpus terindeks menurut yang didemonstrasikan layar. Pilih pertanyaan — demo menunjukkan tool yang dirutekan agen, contoh query, dan label lisensi yang wajib dibaca sebelum memakai hasil.</p>
+<main class="wrap">
+<section class="sec" id="tanya"><h2>Tanya keputusannya, bukan kata kuncinya</h2>
+<p>Korpus terindeks menurut yang didemonstrasikan layar. Pilih pertanyaan — demo menunjukkan
+tool yang dirutekan agen, contoh query, dan label lisensi yang wajib dibaca sebelum memakai hasil.</p>
 <div class="qs" id="qs"></div>
 <div class="result" id="result" aria-live="polite"></div></section>
-
-<section class="sec"><h2>Isi korpus — corpus_stats saat riset</h2>
+<section class="sec" id="korpus"><h2>Isi korpus — corpus_stats saat riset</h2>
 <div class="bars" id="bars"></div>
-<p style="color:#6d6350;font-size:14px">Angka dari contoh respons resmi (2026-12-15). Di pemakaian nyata, kutip dari <code>corpus_stats</code>, jangan hard-code dari landing page.</p></section>
-
+<p class="small">Angka dari contoh respons resmi (2026-12-15): 1.114 referensi di 73 flow dan
+80 kategori; 1.565 screenshot di 277 produk. Di pemakaian nyata, kutip dari
+<code>corpus_stats</code>, jangan hard-code dari landing page.</p></section>
 <section class="sec cols">
-<div><h2>Satu blok konfigurasi</h2>
+<div id="konfig"><h2>Satu blok konfigurasi</h2>
 <pre id="cfg">{
   "mcpServers": {
     "thinkui": {
@@ -81,43 +178,35 @@ footer{margin-top:48px;border-top:1px solid #d8cfba;padding-top:16px;color:#6d63
     }
   }
 }</pre>
-<button class="copy" id="copyBtn">Salin konfigurasi</button>
-<p style="font-size:14px;color:#453d2e">VS Code memakai kunci atas <code>servers</code>. Klien OAuth-only (ChatGPT, Claude web, OpenCode) masuk lewat sign-in + consent, scope <code>mcp:read</code>. Server menolak literal <code>&lt;YOUR_KEY&gt;</code>.</p></div>
-<div><h2>Harga saat riset</h2>
+<button class="copy" id="copyBtn" type="button">Salin konfigurasi</button>
+<p class="small">VS Code memakai kunci atas <code>servers</code>. Klien OAuth-only (ChatGPT,
+Claude web, OpenCode) masuk lewat sign-in + consent, scope <code>mcp:read</code>.
+Server menolak literal <code>&lt;YOUR_KEY&gt;</code>.</p></div>
+<div id="harga"><h2>Harga saat riset</h2>
 <table class="price"><tr><th>Paket</th><th>Harga</th><th>Isi</th></tr>
 <tr><td>Gratis</td><td>12 panggilan</td><td>Total, tidak reset, tanpa kartu, maks 5/menit</td></tr>
 <tr><td>Monthly</td><td>$7.99/bln</td><td>Unlimited, lima tool, batal kapan saja</td></tr>
 <tr><td>Pro</td><td>$15.99/bln</td><td>+ kode penuh 36 animasi UI</td></tr>
 <tr><td>Lifetime</td><td>$152 sekali</td><td>—</td></tr></table>
-<p style="font-size:14px;color:#453d2e">Trial 3 hari juga tersedia. Cek ulang di situs sebelum membeli.</p></div>
+<p class="small">Trial 3 hari juga tersedia. Cek ulang di situs sebelum membeli.</p></div>
 </section>
-
-<footer>Demo konsep orisinal untuk crawler-skill-library, mengikuti struktur/prinsip ThinkUI; mock dashboard digambar sendiri, bukan screenshot produk asli, dan tidak terhubung ke server ThinkUI. Sumber &amp; atribusi: <a href="https://thinkui.xyz/">thinkui.xyz</a> · <a href="https://thinkui.xyz/docs">docs</a> · <a href="https://thinkui.xyz/examples">examples</a>. Dossier: research/thinkui.md.</footer>
+<footer>Demo konsep orisinal untuk crawler-skill-library. Identitas visual mengikuti token
+terukur thinkui.xyz (audit 2026-12-15: latar #141414, krem #f0dcc8, kabut plum, nav pill kaca);
+mock dashboard digambar sendiri, bukan screenshot produk asli, dan tidak terhubung ke server
+ThinkUI. Sumber &amp; atribusi: <a href="https://thinkui.xyz/">thinkui.xyz</a> ·
+<a href="https://thinkui.xyz/docs">docs</a> · <a href="https://thinkui.xyz/examples">examples</a>.
+Dossier: research/thinkui.md.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const generic=`<div class="gen"><h3>Selamat datang kembali!</h3><p>Berikut ringkasan performa bisnis Anda hari ini.</p>
-<div class="cards"><div class="c"><span>Total Pengguna</span><b>12.483</b><span>+12,5%</span></div>
-<div class="c"><span>Pendapatan</span><b>Rp 84 jt</b><span>+8,2%</span></div>
-<div class="c"><span>Pertumbuhan</span><b>24%</b><span>Naik terus</span></div></div>
-<div class="bar">${[35,55,40,70,52,85,64,95].map(h=>`<i style="height:${h}%"></i>`).join("")}</div></div>`;
-const evidence=`<div class="ev"><h3>Langganan — Desember</h3><p class="sub">MRR bersih setelah refund · diperbarui 06.00 WIB</p>
-<table><tr><th>Ukuran</th><th>Nilai</th><th>vs Nov</th><th>Keputusan</th></tr>
-<tr><td>MRR</td><td class="n">Rp 412,6 jt</td><td class="up">+6,1%</td><td>—</td></tr>
-<tr><td>Trial → berbayar</td><td class="n">31,4%</td><td class="up">+2,3 pt</td><td>Pertahankan paywall benefit-first</td></tr>
-<tr><td>Churn logo</td><td class="n">2,8%</td><td class="down">+0,4 pt</td><td>Periksa kohort paket tahunan</td></tr>
-<tr><td>Gagal tagih pulih</td><td class="n">68%</td><td class="up">+5 pt</td><td>—</td></tr></table>
-<div class="trial"><b>Trial berakhir 3 hari lagi.</b> Setelah itu Rp 149 rb/bln, batal kapan saja sebelum hari ke-3 dan tidak ditagih. <u>Kelola langganan</u></div></div>`;
-const notesTanpa=["Gradien ungu + kartu kaca: palet default agen, bukan identitas produk.","Angka tanpa definisi: “pendapatan” kotor atau bersih? Periode apa?","Grafik batang tanpa sumbu/label — bergerak, tapi tidak memutuskan apa-apa.","Tidak ada state trial, gagal tagih, atau churn: layar bahagia saja."];
-const notesDengan=["Hierarki dari bukti: ukuran yang mengubah keputusan di atas, bukan vanity metric.","Setiap angka berdefinisi + pembanding periode; tabular-nums agar kolom rapi.","Microcopy trial menyebut harga, tanggal, dan cara batal — pola paywall nyata.","Kolom “Keputusan” memaksa dashboard menjawab: lalu apa tindakannya?"];
-function setMode(withRef){
- $("bTanpa").setAttribute("aria-pressed",!withRef);$("bDengan").setAttribute("aria-pressed",withRef);
- $("screen").innerHTML=withRef?evidence:generic;
- $("notesTitle").textContent=withRef?"Yang diubah bukti referensi":"Yang terjadi tanpa bukti";
- $("notes").innerHTML=(withRef?notesDengan:notesTanpa).map(n=>`<li>${n}</li>`).join("");
-}
-$("bTanpa").onclick=()=>setMode(false);$("bDengan").onclick=()=>setMode(true);setMode(false);
-
+document.querySelector(".gen .bar").innerHTML=
+ [35,55,40,70,52,85,64,95].map(h=>`<i style="height:${h}%"></i>`).join("");
+const range=$("cmpRange");
+function setCmp(v){$("afterPane").style.clipPath=`inset(0 0 0 ${v}%)`;$("handle").style.left=v+"%";}
+range.addEventListener("input",()=>setCmp(range.value));setCmp(50);
+const stats=[["1.565","screenshot nyata"],["277","produk tercakup"],["3.802","komponen siap pakai"],
+["1.698","ikon beranimasi"],["1.114","referensi desain tertulis"],["119","font, set ikon, dan sistem"]];
+$("stats").innerHTML=stats.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
 const questions=[
 {q:"Bagaimana paywall membingkai trial gratis?",tool:"find_ui_references",query:'find_ui_references(query="how a paywall frames its free trial")',
  body:"Hasil pertama adalah alur, bukan screenshot: narasi benefit-first, perbandingan gratis vs berbayar, CTA aksen, microcopy perpanjangan otomatis. Hasil kedua bisa saja aplikasi produktivitas — kecocokan terdekat yang dilabeli lemah, supaya bisa didiskon, bukan kebohongan diam-diam.",
@@ -128,19 +217,22 @@ const questions=[
 {q:"Loader yang benar-benar beranimasi",tool:"find_animated_icons",query:'find_animated_icons(query="loading spinner")',
  body:"SVG mandiri dengan animasi SMIL di dalamnya (contoh resmi: spinner EOS Icons, 418 byte, durasi 1 detik, loop tak terbatas). Tanpa runtime JavaScript, tanpa font ikon — tempel apa adanya.",
  lic:"Ikon: MIT — boleh dikirim",cls:"mit"},
-{q:"Typeface untuk alat data padat",tool:"find_ui_materials",query:"find_ui_materials(role=\"dense data tool typeface\")",
+{q:"Typeface untuk alat data padat",tool:"find_ui_materials",query:'find_ui_materials(role="dense data tool typeface")',
  body:"Kandidat font/set ikon/design system untuk peran itu, lengkap dengan status pemeliharaan dan sumbernya — bukan sekadar nama yang diingat model. Parameternya role, bukan query.",
  lic:"Material: per hasil, cek lisensinya",cls:"study"}];
-$("qs").innerHTML=questions.map((x,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${x.q}</button>`).join("");
+$("qs").innerHTML=questions.map((x,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${x.q}</button>`).join("");
 function showQ(i){document.querySelectorAll("#qs button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
  const x=questions[i];$("result").innerHTML=`<code>${x.query}</code><span class="badge ${x.cls}">${x.lic}</span><p><b>Tool:</b> ${x.tool}. ${x.body}</p>`;}
 $("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showQ(+b.dataset.i)});showQ(0);
-
-const corpus=[["Elemen UI HTML+CSS (MIT)",3802],["Ikon beranimasi, 6 set (MIT)",1698],["Screenshot, 277 produk",1565],["Referensi layar/alur/komponen",1114],["Screenshot study-only",1137],["Screenshot permisif",428],["Material font/ikon/sistem",119]];
+const corpus=[["Elemen UI HTML+CSS (MIT)",3802],["Ikon beranimasi, 6 set (MIT)",1698],
+["Screenshot, 277 produk",1565],["Referensi layar/alur/komponen",1114],
+["Screenshot study-only",1137],["Screenshot permisif",428],["Material font/ikon/sistem",119]];
 const max=3802;
 $("bars").innerHTML=corpus.map(([l,v])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill" data-w="${Math.round(v/max*100)}"></div></div><b>${v.toLocaleString("id-ID")}</b></div>`).join("");
-requestAnimationFrame(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
-
-$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("cfg").textContent);$("copyBtn").textContent="Tersalin — ganti <YOUR_KEY>";}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)
+ document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%")}),{threshold:.3});
+io.observe($("bars"));
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("cfg").textContent);
+ $("copyBtn").textContent="Tersalin — ganti <YOUR_KEY>";}
 catch{$("copyBtn").textContent="Salin manual dari blok di atas";}};
 </script></body></html>

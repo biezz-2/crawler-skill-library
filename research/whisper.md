@@ -82,3 +82,7 @@ Playwright) + CDP sederhana — playhead dilangkahkan deterministik per frame
 12,4 dtk, waveform + caption karaoke per kata bergerak sesuai data contoh;
 viewport 1200×675 diskala FFmpeg (libx264, CRF 23, yuv420p, faststart) ke
 960×540. Tanpa audio. Diverifikasi ffprobe + ekstrak frame tengah tidak kosong.
+
+## Audit 1:1 2026-12-15
+
+Sumber dibuka ulang (fetch teks resmi): commit `86098128…` sama, tabel 6 model + `.en`, turbo bukan untuk translate, MIT kode+bobot [VERIFIED]. Demo diperbaiki: tab TXT + JSONL ditambah (sebelumnya hilang), penanda `.en` per kartu, hot-word mengikuti `end` kata (sebelumnya jendela tetap 0,45 dtk), caption awal pratinjau segmen pertama, `≈` menggantikan `~` yang terbaca `-`, reduced-motion + fokus terlihat. Kartu bukti sumber + screenshot hasil: `docs/audit-1-1/whisper.md`.

@@ -34,7 +34,7 @@ dan tidak ada panggilan API berbayar yang dijalankan).
   `video_composer.py`, `video_materials.py`, `transition_prompt_generator.py`,
   `simple_transition_prompt_generator.py`, `prompt_file_reader.py`,
   `install_as_skill.sh`; template `templates/viewer.html` +
-  `templates/video_viewer.html`; `prompts/transition_template.md`;
+  `templates/video_viewer.html`; `prompts/transition_base.md`;
   demo `PPT-Skills-Demo.mp4` di repo (tidak diputar/disalin).
 - Mode Claude Code Skill: pasang ke `~/.claude/skills/ppt-generator`, panggil
   `/ppt-generator-pro` atau bahasa alami; Claude menganalisis dokumen, bertanya
@@ -95,3 +95,14 @@ utuh, hanya diringkas; demo digambar prosedural sendiri.
 **1:1 dengan deviasi tercatat** — struktur deck, tipe halaman, dua gaya,
 parameter resolusi/durasi, dan logika pemutar mengikuti README repo yang
 dibuka; medium visual dan transisi prosedural, belum terverifikasi penuh.
+
+## Audit 1:1 2026-12-15 (tambahan)
+- README repo dibuka ulang live (commit `0c18b9abde04ad42f4f62c7e9ead346b7bb39260`):
+  root juga berisi `API_MANAGEMENT.md`, `ENV_SETUP.md`, `QUICKSTART.md`,
+  `README_VIDEO_EXAMPLES.md`, `SECURITY.md`, `SETUP_COMPLETE.md`, `run.sh`
+  (dossier awal tidak mendaftarnya); nama prompt transisi yang benar
+  `prompts/transition_base.md`. Saran halaman sampai 20–25 ≈ 45–60 menit;
+  PDF lewat cetak browser; prompt transisi wajib dibuat lewat Claude Code.
+- Demo diperbaiki: ESC layar penuh, Spasi jeda/lanjut sungguhan, End/thumbnail
+  lompat langsung, statis slide terakhir, donut 92%, plan JSON berisi konten
+  penuh. Detail: `docs/audit-1-1/nanobanana-ppt-skills.md`.

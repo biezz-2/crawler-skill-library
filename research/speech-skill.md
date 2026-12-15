@@ -67,4 +67,11 @@ bukan salinan references), builder batch JSONL + perintah `speak-batch
   deskripsi suara selain cedar default & marin lebih cerah dari SKILL.md).
 - Harga API per karakter saat ini.
 
+## Audit 1:1 2026-12-15 (tambahan)
+- SKILL.md upstream dibuka ulang live: peta referensi lengkap adalah
+  cli, audio-api, voice-directions, prompting, sample-prompts, narration,
+  voiceover, ivr, accessibility, codex-network (dossier awal hanya menyebut
+  tiga). Dependensi: utamakan `uv pip install openai`, fallback pip.
+- Perbaikan demo/skill audit ini tercatat di `docs/audit-1-1/speech-skill.md`.
+
 Atribusi: OpenAI — https://github.com/openai/skills/tree/main/skills/.curated/speech

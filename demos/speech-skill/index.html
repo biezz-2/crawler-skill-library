@@ -21,7 +21,13 @@ h2{font-size:12px;letter-spacing:.15em;font-family:ui-monospace,monospace;color:
 textarea,input[type=text],select{width:100%;padding:10px;border:1.5px solid #1a1712;border-radius:9px;background:#fff;font:14px/1.55 system-ui}
 textarea{resize:vertical}
 .field{margin-bottom:10px}
-.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.row{display:grid;grid-template-columns:2.3fr .75fr .95fr;gap:12px;margin-top:14px}
+select{font:11.5px ui-monospace,monospace;padding:10px 6px}
+.wave{display:flex;align-items:center;gap:3px;height:64px;margin:18px 0 4px;padding:10px 14px;background:#171310;border-radius:14px;overflow:hidden}
+.wave i{flex:1;background:linear-gradient(180deg,#f0c9a8,#b3402a);border-radius:99px;min-height:4px;animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.wave-lab{font:700 11px ui-monospace,monospace;letter-spacing:.14em;color:#5a5245}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none}}
 input[type=range]{width:100%;accent-color:#b3402a}
 .warn{background:#f7ddd2;border-radius:9px;padding:11px 13px;font-size:13.5px;line-height:1.55;margin-top:14px;display:none}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
@@ -40,6 +46,8 @@ a{color:#b3402a}
 <p class="sub">Susun persis seperti skill resminya: teks verbatim tidak diubah, arahan gaya jadi spec berlabel
 4–8 baris. Keluarannya perintah CLI terbundel + payload <i>--dry-run</i> yang bentuknya terverifikasi
 dijalankan. Demo tidak memutar suara OpenAI dan tidak butuh kunci.</p>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<div class="wave-lab">GELOMBANG ILUSTRASI LOKAL — BUKAN AUDIO OPENAI · MODEL DEFAULT gpt-4o-mini-tts-2025-12-15 · SUARA DEFAULT cedar</div>
 
 <h2>1 · SUARA BAWAAN (13) — CEDAR DEFAULT, MARIN LEBIH CERAH</h2>
 <div class="voices" id="voices"></div>
@@ -77,6 +85,7 @@ dijalankan. Demo tidak memutar suara OpenAI dan tidak butuh kunci.</p>
 <a href="https://github.com/openai/skills/tree/main/skills/.curated/speech">github.com/openai/skills · speech</a>.
 Live butuh <span style="font-family:ui-monospace,monospace">OPENAI_API_KEY</span> (env lokal, jangan tempel di chat)
 dan berbayar; beri disclosure suara AI ke pendengar akhir.
+Referensi resmi: <span style="font-family:ui-monospace,monospace">references/{cli,audio-api,voice-directions,prompting,sample-prompts,narration,voiceover,ivr,accessibility,codex-network}.md</span>.
 Dossier: <span style="font-family:ui-monospace,monospace">research/speech-skill.md</span>.</p>
 </div><script>
 const $=id=>document.getElementById(id);
@@ -92,8 +101,8 @@ const PRESETS={
      "Pronunciation":"Ucapkan “refrigeran” jelas bila muncul."}},
  ivr:{nama:"IVR / telepon",voice:"marin",
   input:"Terima kasih sudah menelepon. Untuk penjualan, tekan satu. Untuk dukungan, tekan dua.",
-  f:{"Tone":"Jelas dan netral.","Pacing":"Lambat, beri jeda antar pilihan.",
-     "Pronunciation":"Angka diucapkan satu-satu, tegas."}},
+  f:{"Voice Affect":"Jernih dan profesional.","Tone":"Jelas dan netral.","Pacing":"Lambat, beri jeda antar pilihan.",
+     "Pronunciation":"Angka diucapkan satu-satu, tegas.","Delivery":"Ritme merata, tanpa drama."}},
  akses:{nama:"Aksesibilitas",voice:"sage",
   input:"Bab tiga. Cara kerja kompresor. Kompresor adalah jantung sistem pendingin.",
   f:{"Voice Affect":"Jernih, tidak dramatis.","Tone":"Netral dan membantu.",
@@ -111,15 +120,17 @@ function instructions(){return FIELDS.map(f=>{const v=$("f-"+f).value.trim();
 function outputs(){
  const input=$("input").value,ins=instructions(),model=$("model").value,
   format=$("format").value,speed=+$("speed").value,legacy=model.startsWith("tts-");
- const payload={input,model,voice,response_format:format,speed};
+ const payload={input};
  if(ins&&!legacy)payload.instructions=ins;
+ Object.assign(payload,{model,response_format:format,speed,voice});
  const cli=`python scripts/text_to_speech.py speak \\\n  --input ${JSON.stringify(input)} \\\n  --voice ${voice} --model ${model} \\\n  --response-format ${format} --speed ${speed.toFixed(2)}`+
   (ins&&!legacy?` \\\n  --instructions ${JSON.stringify(ins)}`:"")+
-  ` \\\n  --out output/speech/narasi.${format==="pcm"?"pcm":format}\n\n# uji tanpa API/kunci: tambahkan --dry-run`;
- const dry=JSON.stringify(payload,null,2)+`\nWould write narasi.${format}`;
+  ` \\\n  --out output/speech/narasi.${format==="pcm"?"pcm":format}\n\n# uji tanpa API/kunci: tambahkan --dry-run\n# --attempts default 3; subperintah lain: speak-batch, list-voices`;
+ const dry=JSON.stringify(payload,null,2)+`\nWould write output/speech/narasi.${format}`;
  const batch=[JSON.stringify({input,voice,response_format:format,out:`baris-01.${format}`,
    ...(ins&&!legacy?{instructions:ins}:{})}),
-  JSON.stringify({input:"Baris kedua narasi di sini.",voice,response_format:format,out:`baris-02.${format}`})].join("\n")+
+  JSON.stringify({input:"Baris kedua narasi di sini.",voice,response_format:format,out:`baris-02.${format}`,
+   ...(ins&&!legacy?{instructions:ins}:{})})].join("\n")+
   `\n\n# simpan sebagai tmp/speech/jobs.jsonl lalu:\npython scripts/text_to_speech.py speak-batch \\\n  --input tmp/speech/jobs.jsonl --out-dir output/speech --rpm 50\n# hapus JSONL sesudahnya`;
  return{cli,dry,batch};
 }
@@ -130,7 +141,7 @@ function render(){
  $("presets").innerHTML=Object.entries(PRESETS).map(([k,p])=>
   `<button data-k="${k}" class="${k===preset?'on':''}">${p.nama}</button>`).join("");
  document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>applyPreset(b.dataset.k));
- const n=$("input").value.length;
+ const n=[...$("input").value].length;
  $("count").textContent=`${n} / 4096`; $("count").style.color=n>4096?"#b3402a":"";
  $("oSpeed").textContent=(+$("speed").value).toFixed(2);
  const legacy=$("model").value.startsWith("tts-"),w=$("warn");
@@ -150,7 +161,11 @@ $("fields").innerHTML=FIELDS.map(f=>`<div class="field"><label>${f}</label>
  <input type="text" id="f-${f}" placeholder="—"></div>`).join("");
 ["input","model","format","speed",...FIELDS.map(f=>"f-"+f)].forEach(id=>
  $(id).addEventListener("input",render));
-$("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(outputs()[tab]);
- $("copyBtn").textContent="Tersalin ✓";setTimeout(()=>$("copyBtn").textContent="Salin",1500)};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(outputs()[tab]);
+ $("copyBtn").textContent="Tersalin ✓"}catch(e){$("copyBtn").textContent="Salin manual dari kotak ini"}
+ setTimeout(()=>$("copyBtn").textContent="Salin",1800)};
+$("wave").innerHTML=Array.from({length:56},(_,i)=>{
+ const h=14+Math.round(38*Math.abs(Math.sin(i*.62))*(0.55+0.45*Math.sin(i*.17+1)));
+ return `<i style="height:${h}px;animation-delay:${(i%14)*0.09}s"></i>`}).join("");
 applyPreset("narasi");
 </script></body></html>

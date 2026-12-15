@@ -7,7 +7,7 @@ generator snippet setia `codeSnippet.ts`; bukan menjalankan Next.js/API).
 ## Sumber yang benar-benar dibuka
 - Clone dangkal `openai/openai-fm` @ `434b7f7622900c7341bfe9f9737858fcfc310e8f`
   (2025-12-04), 2,5 MB [VERIFIED]. README, package.json, LICENSE,
-  .env.example, seluruh pohon `src/` (32 file) dibaca/digrep.
+  .env.example, seluruh pohon `src/` (34 file) dibaca/digrep.
 
 ## Stack persis [VERIFIED package.json]
 Next.js 15.3.6 (`next dev --turbopack`), React 19.0.0, TypeScript 5,
@@ -62,20 +62,23 @@ MIT, Copyright 2025 OpenAI [VERIFIED LICENSE]. Kode bebas dipakai ulang
 dengan atribusi; panggilan Speech API tetap berbayar.
 
 ## Parameter terukur di demo
-Pohon file asli (32 file src + root), peran tiap node, alur
+Pohon file asli (34 file src + root), peran tiap node, alur
 Board→store→/api/generate→OpenAI dan share→Postgres, batas 1000/1000,
 11 suara + 5 ekspresif, 29 vibe, aturan wav/mp3 per engine, generator
 snippet curl/py/js mengikuti pola codeSnippet.ts.
 
 ## Deviasi dari 1:1 + alasan
-- Tidak menjalankan `npm install`/dev server/API (butuh kunci + biaya;
-  demo statis offline). Peta + snippet adalah padanan fungsi yang jujur.
+- Tidak menjalankan `npm install`/dev server/API (butuh kunci + biaya).
+  Demo audit 2026-12-15: Board interaktif meniru identitas/token repo
+  (PLAY simulasi lokal berlabel, teks vibe orisinal) + peta arsitektur +
+  snippet. Bukan audio/API asli.
 - Teks vibe contoh tidak disalin (29 prompt panjang milik OpenAI);
   demo memakai contoh Bahasa Indonesia pendek orisinal.
 
 ## Tidak terverifikasi
-- Perilaku situs live openai.fm saat ini vs commit ini [LIKELY sama
-  keluarga-nya, tidak dibuka].
+- Perilaku situs live openai.fm saat ini vs commit ini: fetch teks live
+  gagal 429 pada audit dan tidak diulang; pembanding visual memakai
+  screenshot resmi repo `public/screenshot.jpg` + halaman GitHub repo.
 - Biaya API per request.
 
 Atribusi: OpenAI — https://github.com/openai/openai-fm · demo live

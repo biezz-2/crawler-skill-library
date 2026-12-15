@@ -1,6 +1,6 @@
 ---
 name: gsap
-description: Timeline animasi web/HTML dengan GSAP 3.15.1 asli (core + ScrollTrigger + MotionPathPlugin + Flip via CDN), ease dan position parameter persis [VERIFIED].
+description: Timeline animasi web/HTML dengan GSAP 3.15.1 asli (core + ScrollTrigger + MotionPathPlugin; demo memvendor lokal, produksi via CDN), ease dan position parameter persis [VERIFIED].
 ---
 
 # GSAP (GreenSock Animation Platform) — bahan asli
@@ -56,5 +56,5 @@ tl.progress(0.5); tl.timeScale(0.5); tl.reverse(); // scrub persis
 
 Plugin tanpa register = diam-diam tidak jalan. Cek state akhir tiap tween,
 scrub timeline bolak-balik, dan fallback bila CDN gagal (konten tetap terbaca).
-Jangan salin berkas dist ke repo publik tanpa membaca lisensi; muat dari CDN.
+Demo library ini memvendor 3 berkas dist 3.15.1 utuh di demos/gsap/vendor/ (header lisensi dipertahankan, NOTICE.md) agar jalan offline; untuk produksi muat dari CDN dan baca lisensi Standard no-charge sebelum redistribusi.
 Dossier: `research/gsap.md`.

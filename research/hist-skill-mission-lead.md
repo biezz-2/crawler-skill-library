@@ -57,3 +57,12 @@ Tidak ada LICENSE; katalog "Milik Maringai / lihat sumber".
   sungguhan, itu memang batas peragaan.
 
 Status fidelitas: `1:1 dengan deviasi tercatat`.
+
+## Audit 1:1 2026-12-15 (tambahan)
+- SKILL.md + skill.yaml sumber dibaca ulang utuh; ukuran terverifikasi ulang
+  3.383 + 238 = 3.621 byte. Bagian “Available connectors” di akhir SKILL.md
+  adalah konteks Muse (Aimcp Biezz, connector/skill search), bukan aturan
+  misi; demo/skill wrapper tidak menampilkannya sebagai alur.
+- Aturan yang sebelumnya hilang dari demo/wrapper (deadline, serial/paralel,
+  perubahan cakupan, selesaikan yang tidak terhalang, langkah berikut)
+  ditambahkan. Detail: `docs/audit-1-1/hist-skill-mission-lead.md`.

@@ -10,8 +10,8 @@ video Omni yang di-generate, tidak ada perbandingan screenshot hasil vs demo).
 
 | Sumber | Tanggal | Hasil |
 |---|---|---|
-| https://github.com/nroadley/Creating-Oneshot-Hero-Landing-Pages (README penuh via browser.open) | 2026-12-15 | Terbuka: commit 83a1abe, 5 commit, 137 bintang, 12 fork (saat crawl), MIT, dibuat 2026-08-14. Root hanya LICENSE, README.md, SKILL.md. |
-| https://github.com/nroadley/Creating-Oneshot-Hero-Landing-Pages/blob/main/SKILL.md (penuh, 509 baris) | 2026-12-15 | Terbuka: pipeline 4 langkah, pedoman desain, generator Python Omni, scaffold scrub 400vh lengkap dengan angka opacity/lerp. Kode tidak disalin ke demo; parameter diringkas. |
+| https://github.com/nroadley/Creating-Oneshot-Hero-Landing-Pages (README penuh via browser.open) | 2026-12-15 | Terbuka: commit 83a1abe, 5 commit, 139 bintang (audit; dossier awal 137), 12 fork (saat crawl), MIT, dibuat 2026-08-14. Root hanya LICENSE, README.md, SKILL.md. |
+| https://github.com/nroadley/Creating-Oneshot-Hero-Landing-Pages/blob/main/SKILL.md (penuh, 285 baris; koreksi audit, dossier awal salah tulis 509) | 2026-12-15 | Terbuka: pipeline 4 langkah, pedoman desain, generator Python Omni, scaffold scrub 400vh lengkap dengan angka opacity/lerp. Kode tidak disalin ke demo; parameter diringkas. |
 | Pos X Lunar via `research/antigravity-nano-banana-3.md` | 2026-12-15 | Repo #11 dari 16: "hero parallax video satu prompt". |
 
 ## Bahan persis penulis
@@ -89,8 +89,11 @@ parameter diringkas kata sendiri, tidak menyalin kode SKILL.md.
   (hutan cedar, bengkel, gitar) yang di-zoom/pan mengikuti progres scroll
   meniru scrub video 10 detik; ini melanggar aturan repo "hero wajib video"
   secara sadar karena tidak ada aset video berlisensi/API — ditandai di UI.
-- Tinggi scrub demo 320vh (asli 400vh) agar halaman demo tetap ringkas;
-  angka opacity fase, lerp 0,15, ambang nav 80px, dan palet scaffold sama.
+- Audit 2026-12-15: tinggi scrub demo kini 400vh sama dengan scaffold;
+  opacity fase (termasuk fase 0 mulai 0 di progres 0), lerp 0,15 untuk
+  lapisan, ambang nav 80px, gradien 60/30, dan font Cormorant Garamond +
+  Plus Jakarta Sans sama. Pointer-parallax dan hint HUD demo lama dihapus
+  karena tidak ada di scaffold / melanggar aturan HUD.
 - Panel prompt mengganti merek/judul/fase secara lokal (simulasi satu prompt),
   bukan generate gambar/video. Bahasa Indonesia.
 

@@ -221,3 +221,8 @@ keamanan repo): landing dibuat jauh lebih dinamis dan smooth.
   biezz-2 tetap 4 tempat, tanpa page error pada jalur 3D nyata.
   Screenshot `docs/screenshots/landing-fx/`. Validator 0 error,
   22 unit test lolos. Data katalog/demos/skills/research tidak diubah.
+
+## Audit 1:1 menyeluruh + julianromli (2026-12-15 sore)
+- 20 subagent paralel mengaudit 84 entri sumber-vs-hasil; laporan docs/audit-1-1/ (67 berkas), screenshot docs/screenshots/audit-1-1/ (171 berkas). Banyak cacat nyata diperbaiki dan visual contoh ditingkatkan. Sebagian kelompok terhalang gerbang risiko eksekusi/rate-limit: perbaikan slug tersebut belum diterapkan, menunggu persetujuan eksplisit Maringai setelah peringatan.
+- 42 skill julianromli/ai-skills ditambahkan: katalog 126 entri, 117 deviasi tercatat, 9 partial, 0 terverifikasi 1:1 penuh.
+- Antigravity CLI biezz agy 1.5.30 login, Gemini mingguan tersisa 10% sesudah satu tugas rencana kecil; keluaran hanya pembuka, tidak diandalkan.

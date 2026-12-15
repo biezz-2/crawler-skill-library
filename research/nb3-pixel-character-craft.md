@@ -85,3 +85,9 @@ apa adanya; demo ini tidak menyalin aset starter/manikin apa pun.
 
 **1:1 dengan deviasi tercatat** — parameter, alur, dan angka mengikuti README + clone yang dibuka;
 visual karakter adalah gambar prosedural kami, bukan perbandingan pixel terhadap aset repo.
+
+## Audit 1:1 (2026-12-15)
+Bug lama: arah NE ditandai cermin (mint) padahal kanonik gold — diperbaiki.
+Arah cermin kini flip sejati kanoniknya; proporsi kepala per arketipe
+(1,8/2,2/2,7/3,7) benar-benar digambar, bukan hanya label. Detail:
+`docs/audit-1-1/nb3-pixel-character-craft.md`.

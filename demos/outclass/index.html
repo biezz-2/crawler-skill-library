@@ -60,12 +60,12 @@ footer{margin-top:48px;border-top:1px solid #cfc3a5;padding-top:16px;color:#6d63
 </style></head><body>
 <header class="mast"><b>Outclass</b><span>Studio mini · demo konsep</span></header>
 <main class="wrap">
-<h1>Rancang aplikasi indah. <em>Dari ide ke nyata.</em></h1>
-<p class="lead">Deskripsikan aplikasi dalam satu kalimat, Outclass merancang seluruh alur layarnya dalam satu design system, kamu refine di editor, lalu setiap layer disalin ke Figma sebagai layer nyata — bukan gambar datar. Di bawah, alurnya dijalankan dengan tiga contoh galeri resminya.</p>
+<h1>AI-mu minta desain. <em>Figma dapat layer nyata.</em></h1>
+<p class="lead">Pasang Outclass sekali sebagai konektor MCP di Claude, ChatGPT, atau Cursor, minta aplikasi dengan kata biasa, dan layarnya kembali tersimpan sebagai proyek siap ditempel ke Figma sebagai layer yang bisa diedit — bukan gambar datar. Di bawah, alurnya disimulasikan dengan tiga contoh lokal.</p>
 
 <div class="ideas" id="ideas"></div>
 <div class="promptbar"><code id="prompt"></code><button id="gen">Generate 3 layar</button></div>
-<div class="stepper" id="stepper"><span class="on">Describe</span><span>Generate</span><span>Refine</span><span>Export</span></div>
+<div class="stepper" id="stepper"><span class="on">Minta</span><span>Desain</span><span>Refine</span><span>Copy to Figma</span></div>
 
 <section class="studio">
 <div class="phones" id="phones"></div>
@@ -80,15 +80,15 @@ footer{margin-top:48px;border-top:1px solid #cfc3a5;padding-top:16px;color:#6d63
 <ul class="layers" id="layers"><li>Generate dulu — layer bernama muncul di sini.</li></ul>
 </aside></section>
 
-<section class="sec"><h2>Ekspor dalam 5 format — tanpa kredit</h2>
+<section class="sec"><h2>Keluar ke Figma, PNG, HTML, share link</h2>
 <div class="exports" id="exports"></div>
 <p id="expNote" aria-live="polite" style="font-weight:700;color:#1e6b3a"></p></section>
 
 <section class="sec"><h2>Angka resminya</h2>
 <div class="facts">
-<div class="fact"><b>3 hari gratis</b><p>Lalu $9/bln. Metode pembayaran wajib (Razorpay); batal sebelum trial habis, tidak ditagih.</p></div>
-<div class="fact"><b>5 kredit trial</b><p>15+ layar plus ekspor Figma tak terbatas. Pro: 100 kredit/bln, 300+ layar, kedaluwarsa akhir bulan.</p></div>
-<div class="fact"><b>±1 menit</b><p>Klaim waktu alur lengkap. Hanya generasi AI memakai kredit; gagal/dihentikan, kredit kembali.</p></div>
+<div class="fact"><b>Tanpa trial</b><p>Pro $9/bln via Razorpay, konektor aktif begitu pembayaran masuk, batal kapan saja. Desain pertama di editor gratis tanpa kartu.</p></div>
+<div class="fact"><b>100 kredit/bln</b><p>Untuk AI editor Outclass sendiri. Desain dari asistenmu (Claude/ChatGPT/Cursor) tidak memakai kredit; Copy to Figma tak terbatas.</p></div>
+<div class="fact"><b>±2 menit setup</b><p>Bayar Pro, tempel satu alamat konektor MCP, lalu minta desain. Tanpa API key; klien: Claude, Claude Code, ChatGPT, Cursor, VS Code.</p></div>
 <div class="fact"><b>Milikmu</b><p>Desain hasil generate milik pengguna, boleh komersial tanpa kredit — sejauh hukum mengizinkan; stok Unsplash/Pexels dan font tetap berlisensi pemiliknya.</p></div>
 </div></section>
 
@@ -97,19 +97,19 @@ footer{margin-top:48px;border-top:1px solid #cfc3a5;padding-top:16px;color:#6d63
 <script>
 const $=id=>document.getElementById(id);
 const IDEAS={
- bioskop:{name:"Klub Bioskop",desc:"Contoh resmi: yang tayang malam ini, halaman film, memilih kursi.",accent:"#7a1f1f",
+ bioskop:{name:"Klub Bioskop",desc:"Contoh simulasi: yang tayang malam ini, halaman film, memilih kursi.",accent:"#7a1f1f",
   prompt:"“Rancang aplikasi bioskop: yang tayang malam ini, halaman film, dan memilih kursi.”",
   screens:[
    {cap:"Now playing",k:"Malam ini · 4 film",t:"Tayang malam ini",s:"Studio 2 mulai 19.30, masih 38 kursi.",items:[["Laut Terakhir","Drama · 112 mnt","19.30"],["Kereta Pagi","Thriller · 98 mnt","20.15"],["Kebun di Atap","Romansa · 104 mnt","21.00"]],cta:"Lihat semua jadwal"},
    {cap:"Film",k:"Drama · 13+",t:"Laut Terakhir",s:"Nelayan tua, satu perahu, dan musim yang berubah.",items:[["Sutradara","R. Mahesa",""],["Durasi","112 menit",""],["Bahasa","Indonesia, takarir EN",""]],cta:"Pilih kursi"},
    {cap:"Seats",k:"Studio 2 · 19.30",t:"Pilih kursi",s:"Baris E–F di tengah masih kosong.",seats:true,cta:"2 kursi · Rp 90 rb"}]},
- kopi:{name:"Klub Kopi",desc:"Contoh galeri: sambutan, menu, sesuaikan pesanan.",accent:"#8a5a1e",
+ kopi:{name:"Klub Kopi",desc:"Contoh simulasi: sambutan, menu, sesuaikan pesanan.",accent:"#8a5a1e",
   prompt:"“Rancang aplikasi kedai kopi: sambutan, menu pagi, dan menyesuaikan pesanan.”",
   screens:[
    {cap:"Welcome",k:"Kopi baik, bersama",t:"Pagi dimulai di sini",s:"Biji sangrai minggu ini dari Gayo dan Toraja.",items:[["Es kopi susu","Gula aren, susu segar","Rp 24 rb"],["Matcha es","Susu oat","Rp 32 rb"]],cta:"Lihat menu"},
    {cap:"Menu",k:"Menu pagi · s.d. 11.00",t:"Menu pagi",s:"Roti panggang gratis untuk kopi pertama.",items:[["Americano","Double shot","Rp 20 rb"],["Latte","Susu segar","Rp 26 rb"],["Croissant","Mentega Prancis","Rp 28 rb"]],cta:"Keranjang · 1 item"},
    {cap:"Customize",k:"Es latte",t:"Sesuaikan",s:"Madu, sirup karamel, atau tanpa gula.",items:[["Es","Sedikit",""],["Susu","Oat +Rp 6 rb",""],["Manis","50%",""]],cta:"Tambah · Rp 32 rb"}]},
- jurnal:{name:"Jurnal Memori",desc:"Contoh galeri: jurnal AI gelap, kenangan, koneksi.",accent:"#274156",
+ jurnal:{name:"Jurnal Memori",desc:"Contoh simulasi: jurnal, kenangan, koneksi.",accent:"#274156",
   prompt:"“Rancang aplikasi jurnal: kenangan hari ini, koneksi antar-catatan, dan menulis.”",
   screens:[
    {cap:"Memories",k:"35 kenangan",t:"Hari ini, tahun lalu",s:"Bunga biru di jendela dapur ibu.",items:[["230 koneksi","Antar-catatan",""],["Rangkaian","Keluarga · 12 catatan",""]],cta:"Buka kenangan"},
@@ -173,7 +173,7 @@ $("chatEdit").onclick=()=>{history.push(JSON.stringify(screens()));
  screens()[selected].s+=" (dirapikan via chat)";renderPhones();
  $("inspNote").textContent="Edit chat diterapkan ke layar terpilih — di produk nyata ini memakai kredit AI.";};
 
-const EXPORTS=[["Figma","Layer bisa diedit, satu klik"],["HTML + CSS","Kode untuk disalin/diunduh"],["PNG","Gambar tajam per layar"],["ZIP","Seluruh proyek satu file"],["Share link","Halaman live untuk siapa pun"]];
+const EXPORTS=[["Figma","Frame, teks asli, ikon vektor, auto layout — tanpa plugin"],["PNG","Gambar per layar"],["HTML","Ekspor HTML"],["Share link","Tautan Copy to Figma berlaku 7 hari untuk siapa pun yang memegangnya"]];
 $("exports").innerHTML=EXPORTS.map(([n,d])=>`<button class="exp" data-n="${n}"><b>${n}</b><span>${d}</span></button>`).join("");
 $("exports").addEventListener("click",e=>{const b=e.target.closest(".exp");if(!b)return;
  if(!generated){$("expNote").textContent="Generate dulu — belum ada layar untuk diekspor.";return;}

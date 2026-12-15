@@ -56,7 +56,8 @@ npx shadcn@latest add @cult-ui/dynamic-island
 - **Dynamic Island**: Provider/Island/Container/Title/Description +
   `useDynamicIslandSize()` (`setSize`, `scheduleAnimation` delay ms,
   `state.isAnimating`); preset default/compact/compactLong/compactMedium/
-  large/long/medium/tall/ultra/massive/minimalLeading/minimalTrailing.
+  large/long/medium/tall/ultra/massive/minimalLeading/minimalTrailing/
+  reset/empty (14 preset docs).
   Satu preset = satu tugas (status/CTA/detail/konfirmasi).
 - **Halo kit**: gradient rim + frosted fill di atas Base UI (button, input,
   switch spring, segmented, tabs, toast Sonner).

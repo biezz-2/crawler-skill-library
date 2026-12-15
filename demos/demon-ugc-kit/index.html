@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--ink:#0e1e25;--mut:#5c6b72;--line:#d9e2e6;--teal:#00c7b7;--red:#c0392b}
-body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+body{margin:0;color:var(--ink);background:radial-gradient(880px 480px at 50% -10%,#e6f4f2,transparent 62%),#fbfcfc;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
 .wrap{max-width:880px;margin:auto;padding:28px 22px 48px;min-height:100svh;display:flex;flex-direction:column}
 .browserbar{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:13px ui-monospace,monospace;color:var(--mut);margin-bottom:34px;word-break:break-all}
 .browserbar .dots{display:flex;gap:6px;flex:none}
@@ -12,7 +12,7 @@ body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,'Segoe 
 .browserbar b{color:var(--ink);font-weight:600}
 .dead{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 0 40px}
 .dead svg{width:92px;height:auto;margin-bottom:26px}
-.dead h1{font-size:clamp(34px,6vw,54px);font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
+.dead h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.03em;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
 .dead p{font-size:17px;line-height:1.6;color:var(--mut);max-width:34em;margin:0 0 8px}
 .dead .host{font:600 14px ui-monospace,monospace;color:var(--ink)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
@@ -36,6 +36,15 @@ button.ghost{background:#fff;color:var(--ink)}
 .hist h3{margin:0 0 10px;font-size:16px}
 .hist ol{margin:0 0 12px;padding-left:22px;font-size:14.5px;line-height:1.65}
 .hist p{font-size:14px;line-height:1.6;color:var(--mut);margin:0}
+.term{margin-top:28px;text-align:left;background:#0e1e25;color:#cfe3e0;border-radius:14px;
+overflow:hidden;box-shadow:0 26px 60px rgba(14,30,37,.28);max-width:640px;width:100%}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#132b35;
+font:600 12px ui-monospace,monospace;color:#8fb3ad}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2c4a55;display:block}
+.term code{display:block;padding:16px 18px;font:13.5px/1.75 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.term .r{color:#ff8a7a}
+.ghost{border:2px dashed #c3d2d8;border-radius:14px;padding:18px;margin-top:18px;color:var(--mut)}
+.ghost b{color:var(--ink)}
 footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13.5px;line-height:1.6;color:var(--mut)}
 footer a{color:var(--ink);font-weight:600}
 @media(max-width:600px){.timeline li{grid-template-columns:1fr;gap:4px}}
@@ -51,7 +60,12 @@ footer a{color:var(--ink);font-weight:600}
 <button id="recheck" type="button">Cek lagi (simulasi lokal)</button>
 <button id="toggle" type="button" class="ghost" aria-expanded="false">Lihat catatan halaman lama</button>
 </div>
-<p class="checked" id="checked">Terakhir terverifikasi mati: 2026-12-15 02:32–02:38 WIB (live browser).</p>
+<p class="checked" id="checked">Terakhir terverifikasi mati: 2026-12-15 16:03 WIB — HTTP 503 dari Netlify.</p>
+<div class="term" role="img" aria-label="Respons HTTP 503 usage exceeded dari Netlify">
+<span class="term-bar"><i></i><i></i><i></i> curl -i demonugckit.netlify.app</span>
+<code><b class="r">HTTP/1.1 503 Service Unavailable</b>
+Server: Netlify · Content-Type: application/json
+{"error":"usage_exceeded","message":"Usage exceeded"}</code></div>
 </section>
 <section class="record">
 <h2>Catatan bukti</h2>
@@ -59,6 +73,7 @@ footer a{color:var(--ink);font-weight:600}
 <ul class="timeline">
 <li><time>2026-12-15<br>fetch teks</time><span><span class="tag ok">Halaman terbaca</span><br>Teks halaman masih terambil: “Free AI UGC Kit”, janji prompt + alat gratis + urutan pakai, gerbang 3 langkah. Kit tidak diunduh saat itu.</span></li>
 <li><time>2026-12-15<br>02:32–02:38 WIB</time><span><span class="tag dead">Situs mati</span><br>Cek live browser: Netlify “Site not available”. Gerbang tempel-tautan + follow tidak bisa lagi diuji.</span></li>
+<li><time>2026-12-15<br>16:03 WIB</time><span><span class="tag dead">Masih mati</span><br>Audit ulang: curl menjawab <b>HTTP 503</b> <code>{"error":"usage_exceeded"}</code> dari Server: Netlify — kuota situs habis, bukan halaman kit. Status tidak berubah.</span></li>
 <li><time>Menunggu</time><span><span class="tag wait">Pembuka</span><br>Situs hidup lagi, atau arsip resmi dari penulis. Sampai itu ada, status tetap <b>partial — terhalang situs mati</b>.</span></li>
 </ul>
 <div class="hist" id="hist">
@@ -68,7 +83,10 @@ footer a{color:var(--ink);font-weight:600}
 <li>Follow @demonugc.</li>
 <li>Ambil kit: prompt, alat gratis, urutan pakainya.</li>
 </ol>
-<p>Meta halaman menyebut iklan ±24 detik dengan Google Flow + Veo 3.1 di atas kredit gratis akun sendiri [LIKELY — meta, bukan isi kit]. Prompt/PDF persis tidak pernah terlihat; jangan mengutipnya seolah sudah diaudit.</p>
+<div class="ghost"><b>Siluet halaman lama (wireframe ingatan teks, bukan tangkapan layar):</b>
+badge FREE → judul “Free AI UGC Kit” → janji prompt + alat gratis → gerbang 3 langkah.
+Warna/font/spacing aslinya tidak pernah terukur; jangan mengutip siluet ini sebagai desain sumber.</div>
+<p style="margin-top:14px">Meta halaman menyebut iklan ±24 detik dengan Google Flow + Veo 3.1 di atas kredit gratis akun sendiri [LIKELY — meta, bukan isi kit]. Prompt/PDF persis tidak pernah terlihat; jangan mengutipnya seolah sudah diaudit.</p>
 </div>
 </section>
 <footer>Status: <b>partial — situs mati</b>. Demo ini catatan jujur, bukan rekreasi kit. Alamat sumber: <a href="https://demonugckit.netlify.app/" rel="noopener">demonugckit.netlify.app</a> (mati saat dicek) · atribusi @demonugc. Dossier: research/demon-ugc-kit.md</footer>

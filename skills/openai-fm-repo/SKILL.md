@@ -36,8 +36,8 @@ zustand 5 + immer, wavesurfer.js 7.9.1, CodeMirror, Radix UI,
 
 ## Setup yang benar
 1. `git clone https://github.com/openai/openai-fm.git`
-2. Buat `.env` berisi `OPENAI_API_KEY=…` — **variabel ini tidak ada di
-   `.env.example`** (isinya hanya `POSTGRES_*`); tambahkan manual.
+2. Buat `.env` berisi `OPENAI_API_KEY=` diikuti kunci Anda. Variabel ini
+   **tidak ada di `.env.example`** (isinya hanya `POSTGRES_*`); tambahkan manual.
 3. `npm install && npm run dev`.
 4. Kunci hanya di server (route handler), jangan pernah ke frontend.
 
@@ -46,6 +46,8 @@ zustand 5 + immer, wavesurfer.js 7.9.1, CodeMirror, Radix UI,
   (peringatan eksplisit di README). Tambah auth + rate-limit sendiri.
 - Batas 1000 karakter repo ini jauh di bawah batas API 4096 — sesuaikan
   bila mengadaptasi untuk narasi panjang.
+- Token visual Board persis repo: latar `#ececec`, teks `#222`, aksen
+  `#ff4a00`, JetBrains Mono, kartu putih taktil + LED oranye untuk pilihan.
 - Lisensi MIT kode tidak menghapus biaya/ketentuan Speech API.
 - Daftar suara repo tertinggal dari API (cedar/marin belum ada).
 

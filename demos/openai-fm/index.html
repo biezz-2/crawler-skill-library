@@ -54,7 +54,7 @@ main{flex:1;display:flex;flex-direction:column;width:100%}
 @media(min-width:1280px){.voice-cell .tile{aspect-ratio:1/1}}
 .tile .name{word-break:break-word;padding-right:4px}
 .led{position:absolute;left:.93rem;bottom:.93rem;display:block;width:7px;height:7px;border-radius:100%;background:rgba(0,0,0,.1);box-shadow:inset 1px 1px 2px #0000001c,0 1px 0 0 #ffffff30;transition:background-color .15s ease}
-.btn[data-selected] .led{background:#ff4a00}
+.btn[data-selected] .led{background:#ff4a00;box-shadow:0 0 6px rgba(255,74,0,.75),inset 1px 1px 2px #0000001c}
 .star{position:absolute;right:13px;bottom:10.5px;width:12px;height:12px}
 .row2{display:flex;flex-direction:column;gap:12px}
 @media(min-width:768px){.row2{flex-direction:row}}
@@ -82,7 +82,7 @@ body[data-scrollable="true"] footer{border-top:1px solid #fff}
 .wave{width:36px;height:16px;position:relative;left:4px;flex:none}
 .wave i{width:2px;background:#fff;transition:all .15s;border-radius:2px;position:absolute;top:50%;transform:translateY(-50%);height:20%}
 .wave.loading i{animation:wave 1.2s cubic-bezier(.37,0,.63,1) infinite}
-@keyframes wave{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes wave{0%,100%{height:18%;opacity:.45}50%{height:88%;opacity:1}}
 .dev{display:none}.dev.on{display:block}.board.off{display:none}
 .tabs{display:flex;gap:16px}.tabs button{background:none;border:0;font:inherit;cursor:pointer;padding:4px 0;color:rgba(34,34,34,.4);transition:color .15s}
 .tabs button[aria-selected="true"]{color:#222}.tabs button:hover{color:rgba(34,34,34,.7)}
@@ -96,7 +96,7 @@ pre{background:#f3f3f3;border-radius:8px;box-shadow:rgba(0,0,0,.15) 0 1px 2px 0 
 <div class="page">
 <header class="wrap"><div class="hgrid">
   <div class="logo" id="logo" title="OpenAI.fm">OpenAI<span>.fm</span></div>
-  <div class="hdesc"><p>Demo interaktif untuk mencoba model text-to-speech terbaru di OpenAI API — rekonstruksi lokal tanpa API key: suara contoh dibuat prosedural di browser, bukan suara model aslinya.</p>
+  <div class="hdesc"><p>Demo interaktif untuk mencoba GPT-4o mini TTS, model text-to-speech terbaru di OpenAI API: pilih suara, atur gaya lewat instruksi vibe, lalu dengarkan. Rekonstruksi lokal tanpa API key — suara contoh dibuat prosedural di browser, bukan suara model aslinya.</p>
   <a href="https://platform.openai.com/docs/guides/audio" target="_blank" rel="noopener">Start building ↗</a></div>
   <div class="hswitch"><div class="switcher"><span class="code-ic" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
   <button class="track" id="devSwitch" role="switch" aria-checked="false" aria-label="Mode developer: lihat kode API"><span class="thumb"></span></button></div></div>
@@ -153,7 +153,7 @@ const LIBRARY=[
 /* Karakter prosedural per suara: nada dasar + formant — pengganti lokal, BUKAN suara model. */
 const TIMBRE={alloy:[150,500],ash:[110,420],ballad:[130,560],coral:[190,700],echo:[100,380],fable:[140,600],onyx:[85,340],nova:[210,780],sage:[125,480],shimmer:[230,850],verse:[165,640]};
 const $=id=>document.getElementById(id);
-const state={voice:"coral",entry:null,set:[],dirty:false,dev:false,lang:"py",playing:false};
+const state={voice:"coral",entry:null,lastEntry:null,set:[],dirty:false,dev:false,lang:"py",playing:false};
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
 function click(){try{const c=click.ctx||(click.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.frequency.value=1800;g.gain.setValueAtTime(.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.05);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.06)}catch(e){}}
@@ -170,18 +170,18 @@ function renderVibes(){
   $("regenVibe").onclick=()=>{state.set=shuffle(LIBRARY).slice(0,5);selectEntry(state.set[0])};
 }
 function selectEntry(entry){
-  state.entry=entry;
+  state.entry=entry;state.lastEntry=entry;
   if(!state.dirty)$("input").value=entry.input;
   $("prompt").value=entry.prompt;stopAudio();syncScript();renderVibes();renderSnippet();
 }
 function syncScript(){
   const v=$("input").value;
-  state.dirty=!!v&&(!state.entry||state.entry.input!==v);
+  const ref=state.entry||state.lastEntry;state.dirty=!!v&&(!ref||ref.input!==v);
   $("resetBtn").hidden=!state.dirty;$("charCount").textContent=v.length;
 }
 $("input").addEventListener("input",()=>{syncScript();renderSnippet()});
 $("prompt").addEventListener("input",()=>{state.entry=null;renderVibes();renderSnippet()});
-$("resetBtn").onclick=()=>{if(state.entry)$("input").value=state.entry.input;state.dirty=false;syncScript();renderSnippet()};
+$("resetBtn").onclick=()=>{const ref=state.entry||state.lastEntry;if(ref)$("input").value=ref.input;state.dirty=false;syncScript();renderSnippet()};
 function vibeParams(){
   const p=$("prompt").value.toLowerCase();let rate=1,pitch=1;
   if(/slow|calm|serene|soothing|gentle|unhurried/.test(p))rate*=.78;
@@ -326,7 +326,7 @@ $("logo").onclick=()=>{if(state.dev)$("devSwitch").click()};
 function onScroll(){document.body.dataset.scrollable=document.documentElement.scrollHeight>innerHeight+4}
 addEventListener("resize",onScroll);
 /* Inisialisasi meniru store.ts: set vibe acak 5, entri pertama terpilih, suara coral. */
-state.set=shuffle(LIBRARY).slice(0,5);state.entry=state.set[0];
+state.set=shuffle(LIBRARY).slice(0,5);state.entry=state.set[0];state.lastEntry=state.entry;
 $("input").value=state.entry.input;$("prompt").value=state.entry.prompt;
 try{
   if(location.hash.length>1){

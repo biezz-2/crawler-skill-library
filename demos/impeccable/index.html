@@ -22,12 +22,12 @@ a{color:var(--patina-ink)}:focus-visible{outline:2px solid var(--patina-deep);ou
 header{border-bottom:1px solid var(--rule);background:var(--paper-raised)}
 .hbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
 .wordmark{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.wordmark i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--kinpaku);margin-right:10px;vertical-align:2px}
-.hmeta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.wordmark i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--kinpaku);margin:0 10px 0 2px;vertical-align:2px}
+.hmeta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:right;flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
 .hmeta b{color:var(--ink)}
 .hero{padding:52px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end}
 h1{font-family:var(--display);font-weight:200;font-size:clamp(52px,7.5vw,104px);line-height:1.02;margin:0;color:var(--ink)}
-h1 strong{font-weight:600}
+h1 strong{font-weight:600;color:var(--kinpaku-deep)}
 .lead{font-size:17px;max-width:52ch;margin:18px 0 0}
 .install{background:var(--ink);color:var(--paper);border-radius:var(--r-panel);padding:18px 20px}
 .install .cap{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-2)}
@@ -45,7 +45,7 @@ h2{font-family:var(--display);font-weight:600;font-size:36px;line-height:1.1;mar
 .panel{background:var(--paper-raised);border:1px solid var(--rule);border-radius:var(--r-card);padding:22px}
 .cmdline{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--paper-deep);border-radius:8px;padding:10px 14px;margin-bottom:18px}
 .cmdline b{color:var(--patina-ink)}
-.specimen{position:relative;border:1px solid var(--rule);border-radius:var(--r-panel);overflow:hidden;min-height:360px;background:var(--paper-raised)}
+.specimen{position:relative;border:1px solid var(--rule);border-radius:var(--r-panel);overflow:hidden;min-height:384px;background:var(--paper-raised)}
 .layer{position:absolute;inset:0;padding:30px 34px}
 .layer.after{opacity:0}
 .slop{background:#f3ead9;border-left:6px solid #c9a86a}
@@ -222,7 +222,8 @@ function setFader(v){
  $("#layerFixed").setAttribute("aria-hidden",v<50);$("#layerSlop").setAttribute("aria-hidden",v>=50);
  $("#faderVal").textContent=v+"% diperbaiki";renderFindings(v);
 }
-fader.addEventListener("input",()=>setFader(+fader.value));setFader(0);
+fader.addEventListener("input",()=>setFader(+fader.value));
+const awal=Math.max(0,Math.min(100,+new URLSearchParams(location.search).get("fader")||0));fader.value=awal;setFader(awal);
 const groups=[
  ["Steer",[["bolder","Amplifikasi desain yang aman"],["quieter","Redam yang berisik, jaga karakternya"],["distill","Hapus yang tak dibutuhkan halaman"],["colorize","Warna untuk aksi, status, karakter"],["typeset","Font, hierarki, ukuran"],["layout","Spacing dan ritme"],["animate","Transisi dan umpan balik interaksi"],["delight","Momen berkepribadian"],["overdrive","Shader, spring physics, scroll-driven"]]],
  ["Review",[["critique","Review UX berskor, urut prioritas"],["audit","Aksesibilitas, performa, tema, responsif · P0–P3"]]],

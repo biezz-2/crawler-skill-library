@@ -92,3 +92,14 @@ adalah mock studio sendiri, bukan klaim meniru outclass.design).
 
 **1:1 dengan deviasi tercatat** untuk struktur, alur, angka, dan kebijakan;
 visual asli tidak terverifikasi dan tidak diklaim.
+
+## Audit 1:1 2026-12-15 — sumber berubah
+Homepage yang di-crawl ulang 2026-12-15 08:56 UTC sudah berbeda dari riset
+pagi itu: posisi kini konektor MCP untuk Claude/ChatGPT/Cursor/Claude Code/
+VS Code, TANPA trial (desain pertama editor gratis tanpa kartu), Pro $9/bln
+Razorpay aktif seketika, desain dari asisten tanpa kredit, 100 kredit/bln
+untuk AI editor, Copy to Figma tak terbatas + PNG/HTML, share link 7 hari,
+setup ±2 menit. Angka trial 3 hari/5 kredit/5 format ekspor/ZIP di atas
+SUPERSEDED. Demo + skill diperbarui; katalog belum (di luar cakupan audit).
+Visual situs/editor tetap tidak terukur (screenshot sumber gagal: proxy
+Chromium ERR_TUNNEL_CONNECTION_FAILED); bukti teks crawl di docs/audit-1-1/outclass.md.

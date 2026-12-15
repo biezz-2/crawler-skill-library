@@ -163,3 +163,9 @@ berpeti jatuh; selesai → keadaan akhir eksplisit + tombol main lagi.
 **1:1 dengan deviasi tercatat** — routing, parameter starter, pola
 bridge fisika, dan anggaran HUD persis sumber; Rapier/GLB/TypeScript
 diganti padanan satu-file yang dinyatakan terbuka.
+
+## Audit 1:1 (2026-12-15)
+Stage demo sebelumnya kolaps (tinggi 0) bila modul Three gagal dimuat
+(file:// CORS / WebGL headless), poster+HUD tak terlihat. Diperbaiki
+tinggi stage eksplisit 540/440px; WebGL asli terverifikasi via HTTP +
+SwiftShader. Detail: `docs/audit-1-1/game-studio-plugin.md`.

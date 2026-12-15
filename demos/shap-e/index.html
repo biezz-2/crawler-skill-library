@@ -39,9 +39,9 @@ progress{width:100%;height:8px;accent-color:var(--acc)}
 <main><div class="panel"><div class="grid">
 <div class="stage" id="stage">
 <svg class="poster" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#14101f"/><g fill="none" stroke-linecap="round"><ellipse cx="400" cy="168" rx="118" ry="128" fill="#2e5d2a"/><ellipse cx="400" cy="168" rx="88" ry="100" fill="#b7d977"/><ellipse cx="400" cy="330" rx="150" ry="52" fill="#2e5d2a"/><ellipse cx="400" cy="318" rx="118" ry="40" fill="#cde69a"/><circle cx="400" cy="306" r="34" fill="#7a4a21"/><path d="M300 368 L282 462 M500 368 L518 462 M348 378 L340 462 M452 378 L460 462" stroke="#8a6238" stroke-width="13"/></g><g fill="#e9e2ff" opacity=".75"><circle cx="292" cy="96" r="3"/><circle cx="352" cy="58" r="2.5"/><circle cx="452" cy="66" r="3"/><circle cx="512" cy="118" r="2.5"/><circle cx="262" cy="300" r="3"/><circle cx="548" cy="322" r="2.5"/><circle cx="330" cy="398" r="2.5"/><circle cx="486" cy="404" r="3"/><circle cx="400" cy="128" r="2.5"/><circle cx="316" cy="210" r="2.5"/><circle cx="492" cy="226" r="2.5"/></g><text x="400" y="500" text-anchor="middle" fill="#9d8fd0" font-family="ui-monospace,monospace" font-size="14">poster statis: &quot;a chair that looks like an avocado&quot; · sampel 1/4</text></svg>
-<div class="hud" id="hud">memuat Three.js lokal…</div>
+<div class="hud" id="hud">memuat point cloud…</div>
 <div class="hint">seret untuk orbit · lepas untuk lanjut pan 20 kamera</div>
-<div id="fallback">Three.js lokal di <code>vendor/</code> tidak termuat — poster prompt pertama di atas; parameter notebook di panel kanan tetap bisa dibaca.</div>
+
 </div>
 <div>
 <label style="margin-top:0">PROMPT — persis samples resmi OpenAI</label>
@@ -64,13 +64,10 @@ progress{width:100%;height:8px;accent-color:var(--acc)}
 <pre id="code" aria-label="Parameter notebook setara"></pre>
 <p class="note">Ekspor berisi titik berwarna yang tampil, bukan mesh segitiga <code>tri_mesh()</code> hasil marching cubes — deviasi format isi, alur sama. Guidance di sini memetakan kekasaran permukaan akhir (guidance rendah = tepi lebih kasar, sesuai peringatan model-card soal lubang/tekstur buram), bukan classifier-free guidance sungguhan.</p>
 </div></div>
-<p class="note">Atribusi: Shap-E oleh <a href="https://github.com/openai/shap-e">OpenAI (github.com/openai/shap-e)</a>, paper <a href="https://arxiv.org/abs/2305.02463">arXiv:2305.02463</a>, lisensi MIT. Prompt contoh dari README/samples.md resmi. Render: Three.js 0.160.0 divendor lokal di <code>vendor/</code> (MIT, lihat <code>vendor/NOTICE.md</code>), tampil tanpa jaringan. Dossier lengkap: <code>research/shap-e.md</code>.</p>
+<p class="note">Atribusi: Shap-E oleh <a href="https://github.com/openai/shap-e">OpenAI (github.com/openai/shap-e)</a>, paper <a href="https://arxiv.org/abs/2305.02463">arXiv:2305.02463</a>, lisensi MIT. Prompt contoh dari README/samples.md resmi. Render: proyeksi point cloud canvas sendiri meniru 20 kamera pan notebook (jarak 4, elevasi dari z=-0,5), tampil tanpa jaringan dan tanpa modul ES — jalan juga dari file://. Dossier lengkap: <code>research/shap-e.md</code>.</p>
 </div></main>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module">
+<script>
 const $=id=>document.getElementById(id);
-let THREE;
-try{ THREE=await import('three'); }catch(e){ $('fallback').style.display='block'; $('hud').textContent=''; throw e; }
 
 /* RNG ber-seed: batch yang sama selalu menghasilkan sampel yang sama */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -184,34 +181,58 @@ function buildPoints(){
   for(let i=0;i<n*3;i++)noise[i]=(nrng()+nrng()+nrng()-1.5)*1.15;  // awan Gaussian awal
 }
 
-/* Three.js: kamera pan persis create_pan_cameras (20 posisi, jarak 4, z=-0.5) */
+/* Renderer canvas: kamera pan persis create_pan_cameras (20 posisi, jarak 4,
+   arah z=[sinθ,cosθ,-0.5] ternormalisasi -> elevasi atan(0.5/1)=26,57°).
+   Tanpa modul ES/Three.js: modul file:// diblokir CORS Chrome, demo lama
+   jatuh ke poster statis. Proyeksi perspektif + painter depth-sort. */
 const stage=$('stage');
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-stage.prepend(renderer.domElement);
-const scene=new THREE.Scene(); scene.background=new THREE.Color('#14101f');
-const camera=new THREE.PerspectiveCamera(42,1,.1,50);
-function softTexture(){const c=document.createElement('canvas');c.width=c.height=64;
-  const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,30);
-  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.55,'rgba(255,255,255,.85)');
-  gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
-  return new THREE.CanvasTexture(c);}
-const geo=new THREE.BufferGeometry();
-const mat=new THREE.PointsMaterial({size:.045,vertexColors:true,map:softTexture(),
-  transparent:true,depthWrite:false,opacity:.96,sizeAttenuation:true});
-const points=new THREE.Points(geo,mat); scene.add(points);
-function resize(){const w=stage.clientWidth,h=520;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+const cv=document.createElement('canvas'); cv.setAttribute('aria-label','Point cloud prosedural, seret untuk orbit');
+stage.prepend(cv);
+const ctx=cv.getContext('2d');
+let W=800,H=520,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=520;
+  cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+'px';}
 addEventListener('resize',resize);
-
-function applyGeometry(){
-  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(target.n*3),3));
-  geo.setAttribute('color',new THREE.BufferAttribute(target.col,3));
-}
+const ELEV=Math.atan2(.5,1), DIST=4;
+let curPos=null;
+function applyGeometry(){curPos=new Float32Array(target.n*3);}
 function updatePositions(){
-  const p=geo.attributes.position.array,t=denoiseT,e=1-Math.pow(1-t,3);
-  for(let i=0;i<target.n*3;i++)p[i]=noise[i]*(1-e)+target.pos[i]*e;
-  geo.attributes.position.needsUpdate=true;
+  const t=denoiseT,e=1-Math.pow(1-t,3);
+  for(let i=0;i<target.n*3;i++)curPos[i]=noise[i]*(1-e)+target.pos[i]*e;
   const step=Math.round(t*64); $('stepVal').textContent=step; $('stepBar').value=step;
+}
+function renderCloud(theta){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const g=ctx.createRadialGradient(W/2,H*.42,60,W/2,H/2,W*.75);
+  g.addColorStop(0,'#221a3d');g.addColorStop(1,'#100c1c');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // grid lantai samar + bayangan kontak
+  ctx.strokeStyle='rgba(157,143,208,.16)';ctx.lineWidth=1;
+  for(let i=-4;i<=4;i++){ctx.beginPath();ctx.moveTo(W/2+i*54,H*.86);ctx.lineTo(W/2+i*110,H);ctx.stroke();}
+  const sh=ctx.createRadialGradient(W/2,H*.87,10,W/2,H*.87,W*.30);
+  sh.addColorStop(0,'rgba(0,0,0,.55)');sh.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=sh;ctx.beginPath();ctx.ellipse(W/2,H*.87,W*.30,26,0,0,7);ctx.fill();
+  if(!curPos)return;
+  const n=target.n,idx=new Uint32Array(n),dep=new Float32Array(n);
+  const ct=Math.cos(theta),st=Math.sin(theta),ce=Math.cos(ELEV),se=Math.sin(ELEV);
+  const proj=new Float32Array(n*3);
+  for(let i=0;i<n;i++){
+    const x=curPos[i*3],y=curPos[i*3+1],z=curPos[i*3+2];
+    const rx=x*ct-z*st, rz=x*st+z*ct;              // azimuth pan
+    const ry=y*ce-rz*se, dz=y*se+rz*ce;            // elevasi kamera
+    const d=DIST-dz, f=(H*.92)/d;
+    proj[i*3]=W/2+rx*f; proj[i*3+1]=H*.52-ry*f; proj[i*3+2]=d;
+    idx[i]=i; dep[i]=d;
+  }
+  idx.sort((a,b)=>dep[b]-dep[a]);                  // jauh dulu (painter)
+  const col=target.col;
+  for(let k=0;k<n;k++){const i=idx[k],d=proj[i*3+2];
+    const fog=Math.max(.35,Math.min(1,1.55-d*.16));
+    const r=Math.max(1.1,(mode==='nerf'?3.4:3.0)*3.6/d);
+    ctx.fillStyle=`rgba(${col[i*3]*255*fog|0},${col[i*3+1]*255*fog|0},${col[i*3+2]*255*fog|0},${mode==='nerf'?.88:1})`;
+    if(mode==='nerf'){ctx.beginPath();ctx.arc(proj[i*3],proj[i*3+1],r,0,7);ctx.fill();}
+    else ctx.fillRect(proj[i*3]-r,proj[i*3+1]-r,r*2,r*2);   // stf: titik kotak keras
+  }
 }
 function codeText(){
   $('code').innerHTML=
@@ -245,8 +266,7 @@ $('resample').onclick=()=>resample(true);
 function setMode(m){mode=m;
   $('modeNerf').setAttribute('aria-pressed',m==='nerf');
   $('modeStf').setAttribute('aria-pressed',m==='stf');
-  mat.map=m==='nerf'?softTexture():null; mat.size=m==='nerf'?.045:.052;
-  mat.transparent=m==='nerf'; mat.opacity=m==='nerf'?.96:1; mat.needsUpdate=true; codeText();}
+  codeText();}
 $('modeNerf').onclick=()=>setMode('nerf'); $('modeStf').onclick=()=>setMode('stf');
 
 function download(name,text){const a=document.createElement('a');
@@ -264,7 +284,6 @@ $('dlObj').onclick=()=>{let out=`# Shap-E demo prosedural: "${prompt}" sampel ${
 
 /* Orbit seret + pan otomatis 20 kamera, 100 ms/frame (gif_widget resmi) */
 let theta=0,dragging=false,lastX=0,lastPan=performance.now(),camIdx=0;
-const cv=renderer.domElement;
 cv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{if(!dragging)return;theta+=(e.clientX-lastX)*.01;lastX=e.clientX;});
 cv.addEventListener('pointerup',()=>{dragging=false;lastPan=performance.now();});
@@ -274,11 +293,9 @@ function frame(now){
   if(denoiseT<1){denoiseT=Math.min(1,(now-denoiseStart)/2300);updatePositions();}
   if(!dragging&&!reduced&&now-lastPan>=100){           // 100 ms/frame persis GIF resmi
     lastPan=now;camIdx=(camIdx+1)%20;theta=camIdx/20*Math.PI*2;}
-  const z=[Math.sin(theta),Math.cos(theta),-.5],l=Math.hypot(...z);
-  camera.position.set(-z[0]/l*4,-z[2]/l*4,z[1]/l*4);   // origin=-z*4, y-up
-  camera.lookAt(0,0,0);
+  // origin=-z*4 dengan z=[sinθ,cosθ,-0.5]: azimuth θ, elevasi atan(0.5)
   $('hud').innerHTML=`prompt <b>"${prompt}"</b><br>sampel <b>${sampleIdx+1}/4</b> · kamera pan <b>${camIdx+1}/20</b> · mode <b>${mode}</b><br>${target?target.n.toLocaleString('id-ID'):0} titik · guidance ${guidance.toFixed(1).replace('.',',')}`;
-  renderer.render(scene,camera);
+  renderCloud(theta);
 }
 resize();resample(!reduced);requestAnimationFrame(frame);
 </script></body></html>

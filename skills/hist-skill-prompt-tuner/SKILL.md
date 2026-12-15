@@ -24,9 +24,16 @@ Isi folder terverifikasi 2026-12-15: 3 file / 5.355 byte — SKILL.md 3.360, ref
 
 1. Tanya empat hal dalam satu pesan; tunggu jawaban + prompt sebelum menulis ulang; placeholder tetap terlihat, jangan diisi karangan.
 2. Tulis ulang bersih di bawah sekitar 3.000 karakter: buang pemicu refusal, pertahankan konteks benar, tiap perubahan satu baris alasan.
-3. Tempatkan di slot permukaan yang benar; cek balasan pertama sesi segar.
+3. Tempatkan di slot permukaan yang benar (custom instructions, agents
+   file, developer message, atau saved skill); effort ringan untuk draf
+   pertama, tinggi untuk audit/keputusan/bangun panjang; cek balasan
+   pertama sesi segar, mismatch = masalah loading dulu.
 4. Buktikan dengan 3 tes nyata: kriteria sebelum tes, skor lengkap/caveat/ditahan/dikarang, perbaiki + changelog sampai 3/3 lolos.
-5. Model berubah: revisit, pensiunkan aturan yang tak dibenarkan tes. Jawaban ditolak/tipis: references/rescue-prompts.md.
+5. Model berubah: revisit dari versi sekarang, pensiunkan aturan yang
+   tak dibenarkan tes. Jawaban ditolak/tipis/tenggelam caveat: tiga
+   rescue prompt di `references/rescue-prompts.md` (konteks sah + sebut
+   bagian melanggar satu kalimat + sisanya penuh; audit yang ditahan;
+   tulis ulang untuk ahli) — bukan untuk mengakali kebijakan.
 
 ## Jebakan umum / batas jujur
 
@@ -42,3 +49,12 @@ Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skill
 
 ## Sumber + lisensi
 
+- Sumber utama: `~/workspace/custom-skills/prompt_tuner/SKILL.md`
+  (3.360 byte, SHA256 `6c8a9d23…96e1`), `references/rescue-prompts.md`
+  (1.730 byte), `skill.yaml` (265 byte, name `prompt_tuner`,
+  include_in_prompt false). Total 3 file / 5.355 byte, terverifikasi
+  ulang audit 2026-12-15.
+- Dossier: `research/hist-skill-prompt-tuner.md`; audit 1:1:
+  `docs/audit-1-1/hist-skill-prompt-tuner.md`.
+- Lisensi: milik Maringai / lihat sumber; tidak ada file LICENSE di
+  folder skill. Jangan redistribusi seolah berlisensi bebas.

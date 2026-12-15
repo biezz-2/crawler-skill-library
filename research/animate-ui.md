@@ -100,3 +100,7 @@ lalu `npx shadcn@latest add tabs` (atau `switch`), lalu
 - Versi paket `@animate-ui/react`/`motion` terbaru dan daftar lengkap
   primitif di luar Tabs/Switch yang dibuka.
 - Redaksi persis LICENSE.md baris-per-baris (ringkasan README yang dibaca).
+
+## Audit 1:1 2026-12-15 (clean-room)
+
+Homepage + docs Tabs/Switch + repo dibuka ulang (fetch teks resmi): tagline "Swap the import…", spring 300/30 & 300/25, panel box-stays, keyboard Base UI panah=fokus Enter/Space=pilih, lisensi MIT + Commons Clause [VERIFIED]. Baru di homepage: skill agen `npx skills add imskyleen/animate-ui`. Demo diperbaiki tanpa menyalin source mereka: blok install `white-space:pre-wrap` (baris sebelumnya menyatu), isi panel kembali ke contoh docs diterjemahkan, animasi hanya isi panel (kotak tetap), keyboard Base UI, stretch Switch menambatkan tepi luar di sisi kanan + `isPressed` keyboard, kartu skill agen. Detail: `docs/audit-1-1/animate-ui.md`.

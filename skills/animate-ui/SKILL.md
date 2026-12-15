@@ -30,6 +30,12 @@ npx @animate-ui/cli@latest animate tabs switch
 npx @animate-ui/cli@latest animate all
 ```
 
+Skill untuk agen AI (homepage resmi, audit 2026-12-15): "Ask for motion in
+plain words" — `npx skills add imskyleen/animate-ui` (juga pnpm/yarn/bun);
+jalan di Claude Code, Cursor, Codex, dan agen pembaca skill lain. Agen
+mencari fondasi tiap komponen, menganimasikannya dengan spring Animate UI,
+lalu memeriksa detailnya.
+
 Atau tukar import manual, sisanya tetap:
 
 ```tsx

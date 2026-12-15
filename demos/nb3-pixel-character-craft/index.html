@@ -54,7 +54,7 @@ code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--mint)}
 <div class="stat"><b>CC0 + MIT</b><span>aset + kode</span></div>
 </div>
 <div class="stage">
-<div class="view"><canvas id="main" width="640" height="480" aria-label="Karakter pixel berjalan 8 arah"></canvas></div>
+<div class="view"><canvas id="main" width="640" height="400" aria-label="Karakter pixel berjalan 8 arah"></canvas></div>
 <aside class="panel">
 <div><div class="zone">Kompas iso8</div><h2 id="dirTitle">Arah S — kanonik (gold)</h2>
 <p id="dirNote">Hanya 5 arah gold yang perlu digenerate NB3. Tiga arah mint dibuat otomatis oleh <code>assemble_sheet.py</code> dengan cermin — hemat 37,5% panggilan (klaim penulis).</p></div>
@@ -68,6 +68,7 @@ code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--mint)}
 <button id="gridBtn" class="on">Grid pixel</button>
 <button id="magBtn">Kartu #FF00FF</button>
 </div>
+<p>Keyboard: <code>W A S D</code> arah mata angin, <code>Q E Z C</code> diagonal — kompas yang sama dengan viewer repo.</p>
 <p>Mode lain di repo: <code>topdown4</code> (S/E/N digenerate, W cermin, 3 panggilan) dan <code>side2</code> chibi side-scroller (1 panggilan 1×4, L cermin dari R, bounce simetris 1px).</p>
 </aside></div>
 <section class="strip"><h2>Strip 8 frame — Contact · Down · Passing · Up (kurva gait Richard Williams)</h2>
@@ -90,13 +91,13 @@ code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--mint)}
 <p class="note">Sumber: <a href="https://github.com/cayden970207/nb3-pixel-character-craft" style="color:var(--mint)">github.com/cayden970207/nb3-pixel-character-craft</a> (V2 v2.0.0). Demo ini menggambar karakter prosedural sendiri, bukan aset starter/manikin repo; parameter arah, arketipe, dan anggaran mengikuti README repo. Dossier: research/nb3-pixel-character-craft.md.</p>
 </div>
 <script>
-const DIRS=[["NW",-1,-1,1],["N",0,-1,0],["NE",1,-1,1],["W",-1,0,1],["S",0,1,0],["E",1,0,0],["SW",-1,1,1],["SE",1,1,0]];
+const DIRS=[["NW",-1,-1,1],["N",0,-1,0],["NE",1,-1,0],["W",-1,0,1],["S",0,1,0],["E",1,0,0],["SW",-1,1,1],["SE",1,1,0]];
 // urutan kompas visual 3x3: NW N NE / W · E / SW S SE
 const ORDER=["NW","N","NE","W",null,"E","SW","S","SE"];
-const ARCH={chibi_32:{cell:32,h:"22–28px",heads:"~1,8 kepala",ref:"Pokémon GBA/DS, Zelda Minish Cap"},
-cozy_48:{cell:48,h:"33–39px",heads:"~2,2 kepala",ref:"Stardew Valley, Eastward"},
-studio_64:{cell:64,h:"54–59px",heads:"~2,7 kepala",ref:"Witchbrook, Sea of Stars, Chrono Trigger"},
-heroic_128:{cell:128,h:"85–91px",heads:"~3,7 kepala",ref:"Fire Emblem, Octopath HD"}};
+const ARCH={chibi_32:{cell:32,headN:1.8,h:"22–28px",heads:"~1,8 kepala",ref:"Pokémon GBA/DS, Zelda Minish Cap"},
+cozy_48:{cell:48,headN:2.2,h:"33–39px",heads:"~2,2 kepala",ref:"Stardew Valley, Eastward"},
+studio_64:{cell:64,headN:2.7,h:"54–59px",heads:"~2,7 kepala",ref:"Witchbrook, Sea of Stars, Chrono Trigger"},
+heroic_128:{cell:128,headN:3.7,h:"85–91px",heads:"~3,7 kepala",ref:"Fire Emblem, Octopath HD"}};
 const PALETTES={
 "Urban Tokyo":{hair:"#3a2a4a",hair2:"#5a4470",skin:"#f6cfae",top:"#e8e4da",accent:"#d6455a",bottom:"#33415e",shoe:"#22222a"},
 "Xianxia Putih-Merah":{hair:"#e8e6df",hair2:"#c9c4b8",skin:"#f8dcc0",top:"#f2ede2",accent:"#b3232a",bottom:"#8c1d24",shoe:"#3a2a22"},
@@ -106,59 +107,90 @@ let dir="S",arch="studio_64",pal="Urban Tokyo",frame=0,playing=true,grid=true,ma
 const main=document.getElementById('main'),ctx=main.getContext('2d');
 function dirVec(d){const f=DIRS.find(x=>x[0]===d);return{x:f[1],y:f[2],mirror:f[3]}}
 // gambar karakter di ruang sel 64, origin tengah-bawah; f=frame 0..7
+// Arah cermin digambar sebagai cermin sejati arah kanoniknya (NW=flip NE,
+// W=flip E, SW=flip SE), persis aturan auto-mirror assemble_sheet.py.
+const MIRROR_OF={NW:"NE",W:"E",SW:"SE"};
 function drawChar(c,cx,baseY,scale,p,d,f){
- const v=dirVec(d),P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(cx+x*scale),Math.round(baseY+y*scale),Math.ceil(w*scale),Math.ceil(h*scale))};
- const bob=[0,1,0,-1,0,1,0,-1][f]; // bob 2px gait
- const swing=[3,2,0,-2,-3,-2,0,2][f]; // ayunan kaki
- const side=Math.abs(v.x)===1&&v.y===0, back=v.y===-1, diag=v.x!==0&&v.y!==0;
- const flip=v.x<0?-1:1, u=scale;
- // bayangan
+ if(MIRROR_OF[d]){c.save();c.translate(cx*2,0);c.scale(-1,1);
+   drawCharInner(c,cx,baseY,scale,p,MIRROR_OF[d],f);c.restore();return}
+ drawCharInner(c,cx,baseY,scale,p,d,f);
+}
+function drawCharInner(c,cx,baseY,scale,p,d,f){
+ const v=dirVec(d),u=scale,OUT="#1c1410";
+ const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(cx+x*u),Math.round(baseY+y*u),Math.max(1,Math.ceil(w*u)),Math.max(1,Math.ceil(h*u)))};
+ const O=(x,y,w,h,col)=>{P(x-.8,y-.8,w+1.6,h+1.6,OUT);P(x,y,w,h,col)};
+ const bob=[0,1,0,-1,0,1,0,-1][f];              // bob 2px gait Williams
+ const swing=[4.8,3.2,0,-3.2,-4.8,-3.2,0,3.2][f];
+ const liftL=[0,2.2,3.4,1.6,0,0,0,0][f],liftR=[0,0,0,0,0,2.2,3.4,1.6][f];
+ const side=Math.abs(v.x)===1&&v.y===0,back=v.y===-1,diag=v.x!==0&&v.y!==0;
+ const flip=v.x<0?-1:1;
+ const total=56,headH=total/ARCH[arch].headN,headW=headH*.94;
+ const legLen=(total-headH)*.44,hipY=-legLen+bob*.7,shY=hipY-(total-headH-legLen)+bob*.3;
+ const hy=shY-headH+1.5;                          // atas kepala
  c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(cx,baseY+2*u,13*u,3.4*u,0,0,7);c.fill();
- const legY=-16+bob, hipY=-24+bob;
- // kaki: dua tungkai scissor searah hadap
- const lx=side?swing*flip:swing*.55, rx=side?-swing*flip:-swing*.55;
- P(lx-3,legY,5,Math.abs(legY)+0,p.bottom);P(rx-2,legY,5,Math.abs(legY),p.bottom);
- P(lx-3.6,-3.4,6.4,3.4,p.shoe);P(rx-2.6,-3.4,6.4,3.4,p.shoe);
- // lengan ayun berlawanan kaki (pendulum santai, siku menekuk)
- const armSwing=side?-swing*flip:-swing*.4;
- P(-11+armSwing*.5,hipY-12,4.4,13,p.top);P(6.6-armSwing*.5,hipY-12,4.4,13,p.top);
- P(-11+armSwing*.5,hipY+1,4.4,4,p.skin);P(6.6-armSwing*.5,hipY+1,4.4,4,p.skin);
- // badan + aksen
- P(-8,hipY-14,16,15,p.top);P(-8,hipY-4,16,3,p.accent);
- if(!back)P(-1.6,hipY-14,3.2,10,p.accent);
- // kepala
- const hy=hipY-14-17;
- P(-8.5,hy,17,17,p.skin);
- // rambut: belakang menutup penuh, depan poni, samping profil
- if(back){P(-9.5,hy-1.5,19,21,p.hair);P(-9.5,hy+14,19,3,p.hair2)}
- else{
-   P(-9.5,hy-2,19,7,p.hair); // poni atas
-   P(-9.5,hy+3,3.4,13,p.hair);P(6.1,hy+3,3.4,13,p.hair); // kunci samping
-   P(-9.5,hy+14,3.4,2.4,p.hair2);P(6.1,hy+14,3.4,2.4,p.hair2);
-   const eyeY=hy+9.5, ex=diag?2.2*flip:0;
-   if(side){P(flip>0?3.4:-6.2,eyeY,2.8,4.4,"#241a20");P(flip>0?4.4:-5.2,eyeY+.6,1.2,1.6,"#fff")}
-   else{P(-5.4+ex,eyeY,2.8,4.4,"#241a20");P(2.6+ex,eyeY,2.8,4.4,"#241a20");
-        P(-4.4+ex,eyeY+.6,1.2,1.6,"#fff");P(3.6+ex,eyeY+.6,1.2,1.6,"#fff");
-        P(-6.6+ex,eyeY+5.4,3,1.8,"#f2a0a0");P(3.6+ex,eyeY+5.4,3,1.8,"#f2a0a0");
-        P(-1.3+ex,eyeY+5.6,2.6,1.4,"#a34a52")}
+ // kaki: scissor + angkat tumit (heel-strike/toe-off), sepatu searah hadap
+ const lx=(side?swing:swing*.55),rx=(side?-swing:-swing*.55);
+ const leg=(x,lift,far)=>{const col=far?p.bottom:p.bottom;
+   O(x-2.4,hipY+2,4.8,legLen-4-lift,col);
+   P(x-2.4,hipY+2,1.6,legLen-4-lift,"rgba(255,255,255,.14)");
+   O(x-3,-3.6-lift,side?7.4:6.2,3.6,p.shoe);
+   P(x-3,-3.6-lift,side?7.4:6.2,1.2,"rgba(255,255,255,.18)")};
+ leg(rx,liftR,true);leg(lx,liftL,false);
+ // lengan: ayun berlawanan kaki, siku menekuk, tangan keluar dari siluet
+ const arm=(sx,sw,far)=>{const col=far?p.top:p.top;
+   O(sx+sw*.45,shY+1,4.6,(hipY-shY)*.62,col);
+   O(sx+sw*.45+(sx<0?-1.2:1.2),shY+(hipY-shY)*.55,4.2,(hipY-shY)*.4,p.skin)};
+ arm(-headW*.46,-swing*.5,true);
+ // badan: bahu menyempit ke pinggang, rok/robe melebar, sabuk aksen
+ const bw=headW*.86;
+ O(-bw/2,shY,bw,hipY-shY+2,p.top);
+ P(-bw/2,shY,bw*.3,hipY-shY+2,"rgba(255,255,255,.16)");
+ P(bw/2-bw*.24,shY,bw*.24,hipY-shY+2,"rgba(0,0,0,.16)");
+ for(let i=0;i<2;i++)P(-bw/2-1.1*i,hipY-1+i*1.7,bw+2.2*i,1.8,i===1?p.accent:p.top);
+ P(-bw/2,hipY-3.4,bw,2.2,p.accent);
+ if(!back){P(-1.5,shY,3,(hipY-shY)*.55,p.accent);P(-3.4,shY,6.8,2,p.accent)}
+ arm(headW*.46-4.6,swing*.5,false);
+ // kepala + outline 1px ala side2 repo
+ const hx=(side?1.6*flip:diag?1.2*flip:0);
+ O(hx-headW/2,hy,headW,headH,p.skin);
+ P(hx-headW/2,hy+headH*.62,headW*.22,headH*.38,"rgba(214,120,90,.18)");
+ if(back){
+   O(hx-headW/2-1,hy-1.4,headW+2,headH+5,p.hair);
+   P(hx-headW/2-1,hy+headH+1.4,headW+2,2.2,p.hair2);
+   P(hx-headW*.28,hy+2,2.4,headH*.7,p.hair2);P(hx+headW*.14,hy+2,2.4,headH*.7,p.hair2);
+ }else{
+   // poni berlapis + highlight + kunci samping panjang
+   O(hx-headW/2-1,hy-1.6,headW+2,headH*.42,p.hair);
+   P(hx-headW/2-1,hy+headH*.3,headW+2,2,p.hair2);
+   P(hx-headW*.34,hy-.6,headW*.2,2.2,p.hair2);P(hx+headW*.08,hy-.6,headW*.26,2.2,p.hair2);
+   O(hx-headW/2-1,hy+headH*.3,3.6,headH*.78,p.hair);
+   O(hx+headW/2-2.6,hy+headH*.3,3.6,headH*.78,p.hair);
+   P(hx-headW/2-1,hy+headH*1.0,3.6,2,p.hair2);P(hx+headW/2-2.6,hy+headH*1.0,3.6,2,p.hair2);
+   const eyeY=hy+headH*.5,ew=Math.max(2.2,headW*.15),eh=headH*.26;
+   const eye=(ex)=>{P(ex,eyeY,ew,eh,"#2a1c26");P(ex+ew*.18,eyeY+eh*.12,ew*.42,eh*.34,"#fff");
+     P(ex+ew*.1,eyeY+eh*.66,ew*.8,eh*.26,p.accent);P(ex-.4,eyeY-1.6,ew+.8,1.1,p.hair)};
+   if(side){eye(hx+headW*.16);P(hx+headW/2-.6,eyeY+eh*.7,1.8,2.4,p.skin)}
+   else{const ex=diag?headW*.07:0;eye(hx-headW*.3+ex);eye(hx+headW*.17+ex);
+     P(hx-headW*.42+ex,eyeY+eh+1.4,3.4,1.8,"#f2a0a0");P(hx+headW*.24+ex,eyeY+eh+1.4,3.4,1.8,"#f2a0a0");
+     P(hx-1.2+ex,eyeY+eh+1.8,2.4,1.3,"#a34a52")}
  }
- P(-2,hy-4.4,4,2.6,p.accent); // pita/aksesori atas
+ P(hx-2.2,hy-4.6,4.4,3,p.accent);P(hx-.8,hy-5.6,1.6,1.4,p.accent); // pita atas
 }
 function render(){
  const W=main.width,H=main.height,p=PALETTES[pal];
  ctx.fillStyle=magenta?"#ff00ff":"#241e17";ctx.fillRect(0,0,W,H);
  if(!magenta){ // lantai iso sederhana: ubin belah ketupat
-   for(let r=0;r<6;r++)for(let q=0;q<10;q++){ctx.fillStyle=(r+q)%2?"#2e5d43":"#356b4d";
-     const x=q*72+(r%2)*36-20,y=300+r*32;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+36,y+16);ctx.lineTo(x,y+32);ctx.lineTo(x-36,y+16);ctx.fill()}
-   ctx.fillStyle="#171310";ctx.fillRect(0,0,W,296);
+   for(let r=0;r<6;r++)for(let q=0;q<10;q++){ctx.fillStyle=(r+q)%2?"#274435":"#2d4f3c";
+     const x=q*72+(r%2)*36-20,y=252+r*30;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+36,y+16);ctx.lineTo(x,y+32);ctx.lineTo(x-36,y+16);ctx.fill()}
+   ctx.fillStyle="#171310";ctx.fillRect(0,0,W,248);
    ctx.fillStyle="#f3ead9";ctx.font="700 15px ui-monospace,monospace";
    ctx.fillText(arch+" · sel "+ARCH[arch].cell+"×"+ARCH[arch].cell+" · arah "+dir+" · frame "+(frame+1)+"/8",22,38);
    ctx.fillStyle="#b8a88f";ctx.font="13px ui-monospace,monospace";
    ctx.fillText("tinggi "+ARCH[arch].h+" · "+ARCH[arch].heads,22,62);
  }
- const cell=ARCH[arch].cell, scale=(magenta?4.9:4.7)*(64/cell)* (cell===128?1.35:cell===32?.78:1);
- drawChar(ctx,W/2,392,Math.min(scale,5.6),p,dir,frame);
- if(grid&&!magenta){ctx.strokeStyle="rgba(243,234,217,.13)";ctx.lineWidth=1;
+ const cell=ARCH[arch].cell, scale=magenta?4.9:4.7;
+ drawChar(ctx,W/2,340,Math.min(scale,5.6),p,dir,frame);
+ if(grid&&!magenta){ctx.strokeStyle="rgba(243,234,217,.07)";ctx.lineWidth=1;
    const s=Math.min(scale,5.6)*2;for(let x=W/2% s;x<W;x+=s){ctx.beginPath();ctx.moveTo(x,76);ctx.lineTo(x,H);ctx.stroke()}
    for(let y=76;y<H;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
  // strip frame
@@ -204,5 +236,10 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  const map={w:"N",s:"S",a:"W",d:"E",q:"NW",e:"NE",z:"SW",c:"SE"};
  if(map[k]){dir=map[k];sync();render()}});
 function loop(t){if(playing&&t-last>speed){frame=(frame+1)%8;last=t;render()}requestAnimationFrame(loop)}
+const Q=new URLSearchParams(location.search);
+if(Q.get('dir')&&dirVec(Q.get('dir')))dir=Q.get('dir');
+if(Q.get('arch')&&ARCH[Q.get('arch')])arch=Q.get('arch');
+if(Q.get('frame')!==null){frame=Math.min(7,Math.max(0,+Q.get('frame')||0));playing=false}
+if(Q.get('magenta')==='1')magenta=true;
 sync();render();requestAnimationFrame(loop);
 </script></body></html>

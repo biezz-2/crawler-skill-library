@@ -18,14 +18,16 @@ website, web app, website.
 - 3 cara mulai: kalimat, screenshot (kembali bisa diedit), rekaman layar.
 - Editor: klik pilih, klik ganda edit teks, seret, inspector
   spacing/warna/tipografi, edit chat; tiap perubahan versi bisa di-undo.
-- 5 ekspor tanpa kredit: Figma (Auto Layout, teks asli, layer bernama, ikon
-  vektor), HTML+CSS, PNG, ZIP, share link.
-- Kredit: trial 3 hari (metode pembayaran wajib, Razorpay) = 5 kredit
-  (15+ layar) + ekspor Figma tak terbatas; Pro $9/bln = 100 kredit/bln
-  (300+ layar), kedaluwarsa akhir bulan, tidak rollover. Hanya generasi AI
-  memakai kredit; gagal/dihentikan kembali otomatis.
+- Keluar: Copy to Figma tak terbatas (frame, teks asli, ikon vektor, auto
+  layout, tanpa plugin), PNG, HTML, share link (tautan Copy to Figma 7 hari).
+- Kredit/harga (homepage 2026-12-15 audit): TANPA trial. Pro $9/bln via
+  Razorpay, konektor MCP aktif begitu pembayaran masuk, batal kapan saja;
+  desain pertama di editor gratis tanpa kartu. 100 kredit/bln hanya untuk AI
+  editor Outclass; desain dari asisten (Claude/ChatGPT/Cursor/Claude Code/
+  VS Code via konektor MCP) tidak memakai kredit.
 - Stok Unsplash/Pexels, logo set ikon publik, font berlisensi sendiri.
-- Klaim: alur lengkap sekitar semenit. Cek ulang harga sebelum trial.
+- Klaim: setup konektor sekitar dua menit (bayar, tempel satu alamat MCP,
+  minta desain; tanpa API key). Cek ulang harga sebelum membayar.
 
 ## Workflow (4 langkah resmi)
 
@@ -47,7 +49,7 @@ walau batal langganan.
 - Semua layar: navigasi konsisten, state kosong/error ada.
 - Teks/angka generate diganti data nyata (konten contoh, bukan fakta).
 - Lisensi stok/logo/font aman komersial; aksesibilitas ditinjau.
-- Layer Figma jadi komponen; trial dibatalkan sebelum hari ke-3 bila tak lanjut.
+- Layer Figma jadi komponen; langganan dibatalkan bila tak lanjut (tanpa trial).
 
 ## Jebakan umum
 
@@ -70,4 +72,4 @@ walau batal langganan.
 
 - [ ] Alur + state ditinjau, konten contoh diganti.
 - [ ] Lisensi stok/logo/font bersih, komponen Figma rapi.
-- [ ] Status trial/kredit jelas.
+- [ ] Status langganan/kredit jelas (tanpa trial).

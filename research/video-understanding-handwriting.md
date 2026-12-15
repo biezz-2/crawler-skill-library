@@ -49,7 +49,7 @@ bukti kemampuan model** mana pun.
 
 ## Parameter terukur (demo)
 
-- Kata simulasi "PENA": 4 huruf, 5 goresan polyline; tiap goresan
+- Kata simulasi "PENA": 4 huruf, 6 goresan polyline (P1+E2+N1+A2; audit 2026-12-15 mengoreksi angka 5 yang salah di demo/dossier); tiap goresan
   1,5 dtk + jeda 0,42 dtk; pena berputar −0,6 rad di ujung goresan;
   tinta digambar abu samar (mode kamera) atau hitam (mode ungkap).
 - Keyakinan per huruf ditulis tangan di kode: P 86%, E 78%, N 91%,
@@ -89,3 +89,11 @@ Video item milik @_wangbooth, tidak disalin. Demo orisinal.
 **1:1 dengan deviasi tercatat** — pola inferensi dan batas buktinya
 sesuai bahan yang dibuka; klaim item tetap belum terverifikasi dan
 demo berlabel simulasi.
+
+## Audit 1:1 2026-12-15
+Galeri sumber di-crawl ulang (halaman utama Astra Gallery terbaca; data.json
+gagal 429 dan tidak diulang). Item @_wangbooth tidak bisa dibandingkan
+frame-per-frame tanpa menyalin video penulis — tidak dilakukan. Bug demo
+diperbaiki: hitungan goresan 5→6 dan panel tebakan kini menunggu huruf utuh
+(E/A dua goresan) sebelum menampilkan huruf+keyakinan. Kata/keyakinan tetap
+karangan berlabel; klaim item tetap belum terverifikasi.

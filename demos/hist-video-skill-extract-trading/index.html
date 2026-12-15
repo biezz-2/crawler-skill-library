@@ -1,67 +1,121 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ekstraksi Skill dari Video Trading Observers — Demo Histori</title><style>:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6}
+<title>Ekstraksi Skill dari Video Trading Observers — Demo Histori</title><style>
+:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--aksen2:#4ade80;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6}
 *{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
 .wrap{max-width:1060px;margin:0 auto;padding:26px 22px 60px}
 header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:20px}
 .lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:var(--aksen);font-weight:700}
 h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4.4vw,40px);margin:6px 0 8px;line-height:1.12}
 .badge{display:inline-block;background:var(--aksen);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;vertical-align:middle}
-.badge.parsial{background:#b45309}.badge.proof{background:#0e7490}
 .meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--redup);margin-top:8px;word-break:break-all}
-h2{font-family:Georgia,serif;font-size:22px;margin:30px 0 10px}
-p{max-width:72ch}.redup{color:var(--redup)}
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(26,23,18,.06)}
-button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:7px 16px;font-weight:600;transition:all .2s}
-button:hover{transform:translateY(-1px)}button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
+h2{font-family:Georgia,serif;font-size:22px;margin:32px 0 10px}
+p{max-width:74ch}.redup{color:var(--redup)}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--tinta);border-bottom:1px solid var(--garis);margin:18px 0 6px}
+.stat{padding:12px 14px 12px 0}.stat b{display:block;font-size:26px;color:var(--aksen);font-family:Georgia,serif}
+.stat span{font:700 10.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--redup)}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:7px 16px;font-weight:600}
+button:hover{background:#efe6cf}button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
+button:focus-visible,.frame:focus-visible,.seksi:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
 .baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-figure{margin:0}figcaption{font-size:12.5px;color:var(--redup);margin-top:6px;font-family:ui-monospace,Menlo,monospace}
-img.nyata{width:100%;height:auto;border-radius:12px;border:1px solid var(--garis);display:block}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}}
-@media(max-width:480px){.wrap{padding:18px 14px 44px}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.timeline{background:#1a1712;border-radius:14px;padding:18px 16px 12px}
+.tl-track{display:flex;gap:5px;align-items:flex-end;height:92px}
+.frame{flex:1;background:linear-gradient(180deg,#453d2e,#2a251c);border:1px solid #5a5040;border-radius:5px 5px 0 0;cursor:pointer;padding:0;min-width:0}
+.frame:hover{background:#1d5c38}.frame.aktif{background:var(--aksen2);border-color:var(--aksen2)}
+.tl-labels{display:flex;gap:5px;margin-top:7px}
+.tl-labels span{flex:1;text-align:center;font:600 10px ui-monospace,monospace;color:#b7ab90;min-width:0}
+.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.obs{background:var(--kartu);border:1px solid var(--garis);border-top:4px solid var(--aksen);border-radius:10px;padding:14px}
+.obs b{display:block;font-size:15px;margin-bottom:5px}.obs p{margin:0;font-size:13.5px;color:#443d30}
+.obs .no{font:700 11px ui-monospace,monospace;color:var(--aksen);letter-spacing:.14em}
+.seksi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.seksi{border:1px solid var(--garis);background:var(--kartu);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13px;text-align:left;border-radius:10px;font-weight:400}
+.seksi:hover{border-color:var(--aksen);background:#fbf6e8}
+.seksi b{font-family:ui-monospace,monospace;color:var(--aksen);font-size:12px}
+.seksi .tag{display:block;font-family:ui-monospace,monospace;font-weight:700;font-size:13.5px;margin:2px 0;word-break:break-all}
+.seksi .grup{color:var(--redup);font-size:11.5px}
+.seksi.sembunyi{display:none}.seksi.terpilih{border-color:var(--aksen);box-shadow:inset 0 0 0 1px var(--aksen)}
+@media(max-width:480px){.wrap{padding:18px 14px 44px}.tl-labels span{font-size:8.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 footer{margin-top:36px;border-top:1px solid var(--garis);padding-top:12px;font-size:13px;color:var(--redup)}
-.timeline{display:flex;gap:4px;align-items:flex-end;height:96px;background:#1a1712;border-radius:14px;padding:14px}
-.frame{flex:1;background:linear-gradient(180deg,#3a352b,#26221b);border-radius:4px;cursor:pointer;position:relative;transition:all .2s;border:1px solid #4a4335}
-.frame:hover{background:#166534}.frame.aktif{background:#4ade80}
-.frame span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--redup);font-family:ui-monospace,monospace}
-.seksi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.seksi{border:1px solid var(--garis);background:var(--kartu);border-radius:10px;padding:9px 11px;cursor:pointer;font-size:13px;transition:all .2s}
-.seksi:hover{transform:translateY(-2px);border-color:var(--aksen)}
-.seksi b{font-family:ui-monospace,monospace;color:var(--aksen)}
-.seksi.sembunyi{display:none}
 </style></head><body><div class="wrap">
 <header><div class="lbl">HISTORI · ARTEFAK MARINGAI</div>
-<h1>Ekstraksi Skill dari Video Trading Observers <span class="badge ">selesai</span></h1>
-<div class="meta">path asli: ~/workspace/video-skill-extract</div></header>
+<h1>Ekstraksi Skill dari Video Trading Observers <span class="badge">selesai</span></h1>
+<div class="meta">path asli: ~/workspace/video-skill-extract · skill hasil: ~/workspace/custom-skills/trading_bot_observers/SKILL.md</div></header>
 
-<p>Video X 117,7 detik yang menggulir prompt “bot-observers” diubah menjadi skill terstruktur: frame resolusi penuh per detik dibaca satu-satu, 40 section bertanda diekstrak, dan audio dibuktikan hanya musik tanpa narasi. Hasilnya skill <span style="font-family:ui-monospace,monospace">trading_bot_observers</span> (3.077 kata, nol em dash). Ini demo pola ekstraksinya, <b>bukan saran finansial</b>.</p>
-<h2>Timeline ekstraksi</h2>
-<div class="timeline" id="tl"></div>
-<p class="redup" id="tlNote">Klik titik waktu pada timeline frame mock.</p>
-<div class="kartu" style="margin:14px 0"><b>🎵 Temuan audio:</b> trek 16 kHz dianalisis, isinya musik bed saja, tidak ada narasi. Seluruh isi skill berasal dari teks yang tergulir di frame, bukan dari suara.</div>
-<h2>40 section terindeks</h2>
+<p>Video X 117,7 detik (1440×2160, 30 fps) menggulir satu dokumen prompt “bot-observers” sambil menyorot tiap section bergantian. Ekstraksinya membaca teks frame resolusi penuh, bukan transkrip suara: audionya terbukti hanya musik bed tanpa narasi. Hasilnya skill <code>trading_bot_observers</code> — lima observer read-only yang tidak pernah trading; strategi tetap milik pengguna. Ini demo pola ekstraksinya, <b>bukan saran finansial</b>, dan frame/video pihak ketiga tidak ditampilkan di sini.</p>
+
+<div class="stats">
+<div class="stat"><b>117,7 dtk</b><span>durasi video sumber</span></div>
+<div class="stat"><b>118</b><span>frame 1 fps</span></div>
+<div class="stat"><b>13</b><span>frame penuh ±10 dtk</span></div>
+<div class="stat"><b>6</b><span>sheet kontak</span></div>
+<div class="stat"><b>41</b><span>tag section tercatat urut</span></div>
+<div class="stat"><b>0</b><span>narasi audio 16 kHz</span></div>
+</div>
+
+<h2>Timeline frame penuh</h2>
+<div class="timeline"><div class="tl-track" id="tl"></div><div class="tl-labels" id="tlLabels"></div></div>
+<p class="redup" id="tlNote">13 titik baca resolusi penuh, kira-kira tiap 10 detik. Klik satu titik. Batang adalah penanda waktu, bukan gambar frame aslinya.</p>
+<div class="kartu"><b>Temuan audio:</b> <code>audio16k.wav</code> (PCM 16 kHz mono, 117,702 dtk) isinya musik bed saja, tidak ada narasi. Seluruh isi skill berasal dari teks yang tergulir di frame, bukan dari suara — jadi ekstraksi yang benar adalah baca frame, bukan speech-to-text.</div>
+
+<h2>Lima observer read-only</h2>
+<div class="obs-grid" id="obs"></div>
+<p class="redup">Batas keras dari skill hasil: observer menonton, merekonstruksi, mengukur, mengusulkan — tidak pernah menempatkan/membatalkan order, tidak meminta seed phrase atau secret, dan setiap perubahan yang diusulkan menunggu persetujuan pengguna. Mode awalnya PREPARE, sebelum bot pertama ada.</p>
+
+<h2>41 tag section, persis urutan video</h2>
+<p>Daftar tag di bawah disalin urut dari inventaris sumber di skill hasil ekstraksi. Tag pertama <code>prompt</code> adalah pembuka dokumen; tag terakhir <code>reference</code> adalah promosi referral di video dan <b>sengaja dikeluarkan</b> dari workflow observer. Jadi 40 section isi di antara keduanya — angka “40 section” katalog berasal dari sini. Saring per fase skill hasil (12 heading, termasuk inventaris sumber).</p>
 <div class="baris" id="filters" style="margin-bottom:12px"></div>
 <div class="seksi-grid" id="seksi"></div>
-<div class="kartu" id="seksiDetail" style="margin-top:14px">Klik satu section untuk melihat ringkasannya. Lima observer read-only asli dari skill: Decision Auditor, Missed Signal Hunter, Fill Analyst, Drift Monitor, Failure Investigator.</div>
+<div class="kartu" id="seksiDetail" style="margin-top:14px" aria-live="polite">Klik satu tag untuk melihat fase skill hasil tempat ia mendarat.</div>
 
-<footer>Demo rekonstruksi interaktif dari artefak nyata di workspace Maringai. Bukan berkas aslinya; buka path di atas untuk artefak penuh.</footer>
+<footer>Demo rekonstruksi interaktif dari artefak nyata di workspace Maringai. Video/frame milik pengunggah X tidak disalin ke repo publik; skill hasil ekstraksi adalah parafrase terstruktur milik Maringai. Dossier: <code>research/hist-video-skill-extract-trading.md</code>.</footer>
 </div><script>
-const tl=document.getElementById('tl'),note=document.getElementById('tlNote');
-[0,15,30,45,60,75,90,105,117].forEach((t,i)=>{const f=document.createElement('div');f.className='frame';
- f.style.height=(46+((i*37)%44))+'px';f.innerHTML='<span>'+t+'d</span>';
- f.onclick=()=>{[...tl.children].forEach(x=>x.className='frame');f.className='frame aktif';
- note.textContent='Detik '+t+': frame resolusi penuh dibaca, section bertanda yang terlihat dicatat dan diurutkan.'};tl.appendChild(f)});
-const DATA=[[1, "Decision Auditor", "peran", "merekonstruksi tiap pilihan dari fakta saat itu"], [2, "Decision Auditor", "batas read-only", "merekonstruksi tiap pilihan dari fakta saat itu"], [3, "Decision Auditor", "input data", "merekonstruksi tiap pilihan dari fakta saat itu"], [4, "Decision Auditor", "jadwal", "merekonstruksi tiap pilihan dari fakta saat itu"], [5, "Decision Auditor", "laporan", "merekonstruksi tiap pilihan dari fakta saat itu"], [6, "Decision Auditor", "ambang", "merekonstruksi tiap pilihan dari fakta saat itu"], [7, "Decision Auditor", "eskalasi", "merekonstruksi tiap pilihan dari fakta saat itu"], [8, "Decision Auditor", "audit", "merekonstruksi tiap pilihan dari fakta saat itu"], [9, "Missed Signal Hunter", "peran", "memeriksa peluang yang tidak diambil bot"], [10, "Missed Signal Hunter", "batas read-only", "memeriksa peluang yang tidak diambil bot"], [11, "Missed Signal Hunter", "input data", "memeriksa peluang yang tidak diambil bot"], [12, "Missed Signal Hunter", "jadwal", "memeriksa peluang yang tidak diambil bot"], [13, "Missed Signal Hunter", "laporan", "memeriksa peluang yang tidak diambil bot"], [14, "Missed Signal Hunter", "ambang", "memeriksa peluang yang tidak diambil bot"], [15, "Missed Signal Hunter", "eskalasi", "memeriksa peluang yang tidak diambil bot"], [16, "Missed Signal Hunter", "audit", "memeriksa peluang yang tidak diambil bot"], [17, "Fill Analyst", "peran", "mengikuti selisih eksekusi dimaksud vs aktual"], [18, "Fill Analyst", "batas read-only", "mengikuti selisih eksekusi dimaksud vs aktual"], [19, "Fill Analyst", "input data", "mengikuti selisih eksekusi dimaksud vs aktual"], [20, "Fill Analyst", "jadwal", "mengikuti selisih eksekusi dimaksud vs aktual"], [21, "Fill Analyst", "laporan", "mengikuti selisih eksekusi dimaksud vs aktual"], [22, "Fill Analyst", "ambang", "mengikuti selisih eksekusi dimaksud vs aktual"], [23, "Fill Analyst", "eskalasi", "mengikuti selisih eksekusi dimaksud vs aktual"], [24, "Fill Analyst", "audit", "mengikuti selisih eksekusi dimaksud vs aktual"], [25, "Drift Monitor", "peran", "mendeteksi perubahan perilaku antar kondisi sebanding"], [26, "Drift Monitor", "batas read-only", "mendeteksi perubahan perilaku antar kondisi sebanding"], [27, "Drift Monitor", "input data", "mendeteksi perubahan perilaku antar kondisi sebanding"], [28, "Drift Monitor", "jadwal", "mendeteksi perubahan perilaku antar kondisi sebanding"], [29, "Drift Monitor", "laporan", "mendeteksi perubahan perilaku antar kondisi sebanding"], [30, "Drift Monitor", "ambang", "mendeteksi perubahan perilaku antar kondisi sebanding"], [31, "Drift Monitor", "eskalasi", "mendeteksi perubahan perilaku antar kondisi sebanding"], [32, "Drift Monitor", "audit", "mendeteksi perubahan perilaku antar kondisi sebanding"], [33, "Failure Investigator", "peran", "menghubungkan kegagalan berulang + uji satu perbaikan"], [34, "Failure Investigator", "batas read-only", "menghubungkan kegagalan berulang + uji satu perbaikan"], [35, "Failure Investigator", "input data", "menghubungkan kegagalan berulang + uji satu perbaikan"], [36, "Failure Investigator", "jadwal", "menghubungkan kegagalan berulang + uji satu perbaikan"], [37, "Failure Investigator", "laporan", "menghubungkan kegagalan berulang + uji satu perbaikan"], [38, "Failure Investigator", "ambang", "menghubungkan kegagalan berulang + uji satu perbaikan"], [39, "Failure Investigator", "eskalasi", "menghubungkan kegagalan berulang + uji satu perbaikan"], [40, "Failure Investigator", "audit", "menghubungkan kegagalan berulang + uji satu perbaikan"]];
+const tl=document.getElementById('tl'),labels=document.getElementById('tlLabels'),note=document.getElementById('tlNote');
+for(let i=0;i<13;i++){const t=Math.min(i*10,117);
+ const f=document.createElement('button');f.className='frame';f.type='button';
+ f.style.height=(38+((i*29)%52))+'px';f.setAttribute('aria-label','Frame penuh sekitar detik '+t);
+ f.onclick=()=>{[...tl.children].forEach(x=>x.classList.remove('aktif'));f.classList.add('aktif');
+  note.textContent='Sekitar detik '+t+': frame resolusi penuh dibaca, tag section yang tersorot dicatat dan diurutkan. Frame aslinya milik pihak ketiga dan tidak ditampilkan.'};
+ tl.appendChild(f);
+ const s=document.createElement('span');s.textContent=t+'d';labels.appendChild(s);}
+const OBS=[
+ ["Decision Auditor","Merekonstruksi tiap pilihan bot dari fakta yang tersedia saat itu, bukan dari hasil akhirnya."],
+ ["Missed Signal Hunter","Memeriksa independen peluang yang tidak pernah diambil bot, termasuk yang akhirnya rugi."],
+ ["Fill Analyst","Mengikuti selisih antara eksekusi yang dimaksud dan fill aktual, per langkah order."],
+ ["Drift Monitor","Mendeteksi perubahan perilaku antar kondisi pasar yang sebanding, dengan baseline per versi."],
+ ["Failure Investigator","Menghubungkan kegagalan berulang dan menguji satu perbaikan melawan bukti aslinya."]];
+document.getElementById('obs').innerHTML=OBS.map(([n,d],i)=>
+ `<div class="obs"><span class="no">OBSERVER ${i+1} / 5 · READ-ONLY</span><b>${n}</b><p>${d}</p></div>`).join('');
+/* Tag persis inventaris sumber skill hasil, urut. Fase = heading skill hasil. */
+const FASE=[
+ ["Persiapan",["prompt","mission","five_observers","before_the_bot","first_session","authority","runtime","local_setup","first_day_demo"]],
+ ["Kontrak data",["event_contract","integration_points","independent_reference"]],
+ ["Decision Auditor",["decision_auditor","decision_trace","loss_example"]],
+ ["Missed Signal Hunter",["missed_signal_hunter","missing_actions","gap_example","missed_outcomes"]],
+ ["Fill Analyst",["fill_analyst","execution_math","execution_context"]],
+ ["Drift Monitor",["drift_monitor","changing_behavior","drift_example"]],
+ ["Failure Investigator",["failure_investigator","root_cause","fix_experiment","regression_check"]],
+ ["Kasus bersama",["shared_case","team_findings","late_data_policy"]],
+ ["Presentasi & alert",["dashboard","daily_review","weekly_review","alerts"]],
+ ["Penutup",["connect_later","acceptance","delivery","start_here","reference"]]];
 const grid=document.getElementById('seksi'),det=document.getElementById('seksiDetail');
-DATA.forEach(([no,obs,kat,nama])=>{const el=document.createElement('div');el.className='seksi';el.dataset.kat=kat;
- el.innerHTML='<b>§'+no+'</b> '+nama+'<div class="redup" style="font-size:11.5px">'+obs+'</div>';
- el.onclick=()=>det.innerHTML='<b>§'+no+' · '+obs+' — '+nama+'</b><p style="margin:6px 0 0">Section hasil ekstraksi frame: aturan '+nama.toLowerCase()+' untuk '+obs.toLowerCase()+', read-only, tanpa eksekusi order. Teks penuh ada di skill trading_bot_observers.</p>';
- grid.appendChild(el)});
-const kats=['semua','peran','batas','data','jadwal','laporan','peringatan','eskalasi','log'];
+let no=0;
+FASE.forEach(([fase,tags])=>tags.forEach(tag=>{no++;
+ const el=document.createElement('button');el.type='button';el.className='seksi';el.dataset.fase=fase;
+ el.innerHTML=`<b>#${no}</b><span class="tag">${tag}</span><span class="grup">${fase}</span>`;
+ el.onclick=()=>{[...grid.children].forEach(x=>x.classList.remove('terpilih'));el.classList.add('terpilih');
+  det.innerHTML=tag==='reference'
+   ?`<b>#${no} · <code>reference</code></b><p style="margin:6px 0 0">Section penutup video adalah promosi referral, bukan instruksi operasi. Di skill hasil ia dicatat di inventaris sumber dan dikeluarkan dari workflow observer; tautannya tidak direproduksi di demo ini.</p>`
+   :tag==='prompt'
+   ?`<b>#1 · <code>prompt</code></b><p style="margin:6px 0 0">Tag pembuka dokumen prompt yang digulir video. Empat puluh section isi sesudahnya yang menjadi bahan skill; inilah asal angka “40 section”.</p>`
+   :`<b>#${no} · <code>${tag}</code></b><p style="margin:6px 0 0">Mendarat di fase “${fase}” pada skill hasil ekstraksi, ditulis ulang sebagai instruksi parafrase — bukan salinan teks frame. Isi penuhnya di <code>trading_bot_observers/SKILL.md</code>.</p>`;};
+ grid.appendChild(el);}));
 const fw=document.getElementById('filters');
-kats.forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k==='semua')b.className='aktif';
- b.onclick=()=>{[...fw.children].forEach(x=>x.className='');b.className='aktif';
-  [...grid.children].forEach(el=>el.classList.toggle('sembunyi',k!=='semua'&&el.dataset.kat!==k))};fw.appendChild(b)});
+['Semua fase',...FASE.map(f=>f[0])].forEach((k,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=k;if(i===0)b.className='aktif';
+ b.onclick=()=>{[...fw.children].forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif');
+  [...grid.children].forEach(el=>el.classList.toggle('sembunyi',i!==0&&el.dataset.fase!==k))};
+ fw.appendChild(b);});
 </script></body></html>

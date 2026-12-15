@@ -65,8 +65,8 @@ background-extraction · style-transfer · compositing · sketch-to-render</labe
 <input type="text" id="req" value="foto produk mug keramik krem untuk hero landing page kedai kopi">
 <label>TEKS VERBATIM DI GAMBAR</label>
 <input type="text" id="verbatim" value="TUBRUK">
-<label id="invlabel" style="display:none">INVARIAN EDIT — ubah hanya latar; mug, label, dan tepinya tetap persis</label>
-<label>UKURAN (parameter CLI: 1024×1024 · 1536×1024 · 1024×1536 · auto)</label>
+<label id="invlabel" style="display:none">INVARIAN EDIT — gambar lokal dimuat dulu dengan view_image; ubah hanya latar, mug/label/tepi tetap persis</label>
+<label>UKURAN KANVAS DEMO (= parameter CLI: 1024×1024 · 1536×1024 · 1024×1536 · auto; batas ukuran built-in tidak dinyatakan SKILL.md)</label>
 <div class="seg" id="size"><button data-v="1024x1024" class="on">1024×1024</button>
 <button data-v="1536x1024">1536×1024</button><button data-v="1024x1536">1024×1536</button></div>
 <h2 style="margin-top:20px">3 · Prompt terstruktur (skema berlabel skill)</h2>
@@ -164,6 +164,8 @@ function prompt(){
   'Style/medium: clean product photography',
   'Composition/framing: wide, mug di tengah, negative space untuk copy',
   'Lighting/mood: soft studio lighting, hangat pagi',
+  'Color palette: krem hangat, cokelat tubruk, aksen glasir '+GLAZE[variant][2],
+  'Materials/textures: keramik glasir '+GLAZE[variant][2]+', meja kayu, biji kopi sangrai',
   'Text (verbatim): "'+($('verbatim').value||'')+'"');
  lines.push(intent==='edit'
   ?'Constraints: change only the background; keep the mug, label, and its edges unchanged; no watermark'

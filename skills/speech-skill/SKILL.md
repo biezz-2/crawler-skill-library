@@ -47,6 +47,17 @@ SKILL.md upstream]. Butuh `OPENAI_API_KEY` untuk panggilan live
 ```
 `python scripts/text_to_speech.py speak-batch --input tmp/speech/jobs.jsonl --out-dir out --rpm 50`
 
+## Dependensi + kunci hilang [VERIFIED SKILL.md upstream]
+- Utamakan `uv`: `uv pip install openai`; bila uv tidak ada:
+  `python3 -m pip install openai`. SDK Python `openai`, bukan raw HTTP.
+- Bila `OPENAI_API_KEY` belum diset: arahkan pengguna membuat kunci di
+  platform OpenAI, menyetelnya sebagai env lokal, dan tawarkan panduan
+  env OS/shell-nya. Jangan pernah minta kunci ditempel di chat.
+- Peta referensi resmi: `references/cli.md`, `audio-api.md`,
+  `voice-directions.md`, `prompting.md`, `sample-prompts.md`,
+  `narration.md`, `voiceover.md`, `ivr.md`, `accessibility.md`,
+  `codex-network.md`.
+
 ## Jebakan umum
 - Kunci API ditempel di chat/log/repo — set sebagai env lokal saja.
 - Akronim/nama salah ucap: beri hint pelafalan ("A-I") atau ejaan fonetik.

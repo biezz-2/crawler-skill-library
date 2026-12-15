@@ -46,3 +46,8 @@ tanpa voice, audio kejadian layar).
 - Monetisasi yang disebut penulis (afiliasi Glitchy + ManyChat DM keyword) adalah klaim
   penulis, bukan rekomendasi; jangan jadikan janji penghasilan.
 - Biaya langganan/model nyata; render penuh hanya setelah 6 still QC lolos.
+
+## Audit 1:1 2026-12-15
+
+Lihat `docs/audit-1-1/recreate-animation-page-astra.md` untuk bukti screenshot sumber vs hasil,
+perbedaan yang diperbaiki, deviasi + sebab, dan vonis fidelitas terbaru.

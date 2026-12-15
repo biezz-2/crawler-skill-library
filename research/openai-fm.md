@@ -155,3 +155,11 @@ memperingatkan deploy publik = tanggung jawab biaya pemilik key) [VERIFIED].
 - Harga/kuota `gpt-4o-mini-tts` saat ini — tidak dicek, jangan kutip angka.
 - Apakah daftar suara API sudah bertambah (mis. marin/cedar) di luar 11 yang
   ada di repo [GUESS tidak diklaim].
+
+## Audit 1:1 2026-12-15
+
+Audit slug ini: `docs/audit-1-1/openai-fm.md` (bukti/perbedaan/perbaikan/
+deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
+openai-fm-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
+deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
+gap screenshot sumber dan perbaikan yang diterapkan.

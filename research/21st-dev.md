@@ -3,13 +3,13 @@
 Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
 (alur galeri + copy prompt + perintah install sesuai situs resmi; kartu demo
 adalah contoh orisinal berlabel jelas, bukan katalog live 12.000+ komponen;
-belum dibandingkan screenshot live karena screenshot di luar cakupan).
+screenshot sumber vs hasil dibandingkan pada audit 2026-12-15, lihat docs/audit-1-1/21st-dev.md).
 
 ## Sumber yang benar-benar dibuka (2026-12-15)
 
 - https://21st.dev/ — H1 "Just copy-paste real designs.", sub "Find
   components, copy prompts, and ship polished UI with your AI agent.",
-  klaim 12.000+ komponen/template/tema, 5.174.794 builders; contoh kode
+  klaim 12.000+ komponen/template/tema, 5.194.947 builders (fetch audit 2026-12-15; dossier awal mencatat 5.174.794 di hari yang sama, angka live berubah); contoh kode
   `shimmer-button.tsx` (cn, rounded-full bg-neutral-950, px-7 py-3 text-sm
   font-medium, hover:scale-105); Number Ticker 12.4k installs, bookmark/
   lists ("Landing v2", "Inspiration"); FAQ alur Copy prompt + shadcn CLI
@@ -70,7 +70,7 @@ berlabel contoh, dengan tautan ke 21st.dev.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Katalog live 12.000+ tidak direplikasi (akun/batas copy); 9 kartu
+1. Katalog live 12.000+ tidak direplikasi (akun/batas copy); 10 kartu
    contoh orisinal mewakili kategori nyata situs.
 2. Nama kreator pada kartu adalah handle contoh (`@contoh-…`), bukan
    kreator asli — menghindari atribusi palsu.
@@ -78,4 +78,4 @@ berlabel contoh, dengan tautan ke 21st.dev.
    situs; isi prompt asli per komponen berada di balik batas akun.
 4. Penghitung "2 copy/hari" disimulasikan lokal untuk menunjukkan batas
    Free; tidak terhubung akun.
-5. Belum perbandingan screenshot live (di luar cakupan).
+5. Perbandingan screenshot live dilakukan audit 2026-12-15: nav Library/Product/Pricing + Search ⌘K, CTA biru, frame aplikasi sidebar Explore + Top today ditiru; isi katalog tetap contoh.

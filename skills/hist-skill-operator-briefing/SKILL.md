@@ -42,3 +42,8 @@ Aset histori milik Maringai dari sesi kerja sebelumnya (~/workspace/custom-skill
 
 ## Sumber + lisensi
 
+- Sumber asli: `~/workspace/custom-skills/operator_briefing/` (4 file / 13.348 byte, diverifikasi ulang audit 1:1 2026-12-15; SHA256 SKILL.md `4b314dd6…f62d`).
+- Mode kata-awal persis sumber: raw, audit, research, build, fix, money, watch, mission (via Mission Lead); selesai ditutup status done/untested/needs input.
+- Lisensi: Milik Maringai / lihat sumber; tidak ada LICENSE di folder. Teks ditulis ulang bahasa polos, bukan salinan artikel Astra; klaim artikel tidak boleh dikutip sebagai fakta.
+- Demo: `demos/hist-skill-operator-briefing/index.html` (contoh kedai kopi fiktif, gerbang persetujuan mock). Dossier: `research/hist-skill-operator-briefing.md`.
+

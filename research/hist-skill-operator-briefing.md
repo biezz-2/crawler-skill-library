@@ -65,3 +65,7 @@ bahasa polos, bukan salinan artikel; klaim artikel tidak boleh dikutip sebagai f
 - Demo tetap mock persetujuan; tidak mengeksekusi tindakan apa pun.
 
 Status fidelitas: `1:1 dengan deviasi tercatat`.
+
+## Audit 1:1 2026-12-15
+
+Folder asli diverifikasi ulang di disk: 4 file / 13.348 byte, SHA256 SKILL.md `4b314dd6…f62d`, zip 15.574 byte — persis dossier [VERIFIED]. Demo diperbaiki: mode kata-awal raw/audit/research/build/fix/money/watch/mission ditambah (sebelumnya hilang), manifest file + judul bagian asli, alur 6 langkah termasuk kerja sensitif sah + status done/untested/needs input, frasa slot diluruskan ke redaksi sumber, klaim bisa dioperasikan keyboard. Wrapper skill: heading "Sumber + lisensi" yang kosong diisi. Detail: `docs/audit-1-1/hist-skill-operator-briefing.md`.

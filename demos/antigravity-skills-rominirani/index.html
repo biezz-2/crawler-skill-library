@@ -13,13 +13,13 @@ button:hover,button.on{background:#2a5d8a;color:#fff;border-color:#2a5d8a}
 .stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.95fr);gap:16px;margin-top:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px;align-content:start}
 .card{text-align:left;border:1.5px solid #20242a;background:#fffdf4;padding:15px;cursor:pointer;font:inherit;width:100%}
-.card:hover{box-shadow:5px 5px 0 #cfc5a8}.card.on{box-shadow:5px 5px 0 #2a5d8a;border-color:#2a5d8a;background:#e8eff5;color:#20242a}
+.card{transition:transform .16s ease,box-shadow .16s ease}.card:hover{box-shadow:5px 5px 0 #cfc5a8;transform:translate(-2px,-2px)}.card.on{box-shadow:5px 5px 0 #2a5d8a;border-color:#2a5d8a;background:#e8eff5;color:#20242a}
 .card .lvl{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#b3402a}
 .card h2{margin:5px 0 3px;font:700 16px ui-monospace,monospace;word-break:break-word}
 .card .konsep{font-weight:700;font-size:13.5px;color:#2a5d8a}
 .card p{margin:7px 0 0;font-size:13.5px;line-height:1.5;color:#4a463c}
 .card .files{margin-top:10px;font:11.5px ui-monospace,monospace;color:#6e6656}
-.panel{background:#20242a;color:#f2efe6;padding:18px;border:2px solid #20242a;align-self:start;position:sticky;top:16px}
+.panel{background:#20242a;color:#f2efe6;padding:18px;border:2px solid #20242a;align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}
 .panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c}
 .panel h2{margin:5px 0 3px;font:700 21px ui-monospace,monospace;word-break:break-word}
 .panel p{line-height:1.55;color:#d8d2c0;font-size:14px}
@@ -27,6 +27,13 @@ button:hover,button.on{background:#2a5d8a;color:#fff;border-color:#2a5d8a}
 .tree b{color:#e8b64c}
 .panel ol{margin:8px 0;padding-left:20px;line-height:1.65;font-size:13.5px;color:#d8d2c0}
 .panel code{font:12px ui-monospace,monospace;color:#9fd0a8}
+.play{margin-top:14px;border-top:1px solid #3a414c;padding-top:12px}
+.play label{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.14em;color:#e8b64c;margin:10px 0 4px}
+.play input,.play select,.play textarea{width:100%;background:#14171c;border:1px solid #3a414c;color:#f2efe6;padding:8px 10px;font:13px ui-monospace,monospace}
+.play .out{background:#0e2a16;border:1px solid #2e6b3e;color:#b9f0c4;font:12.5px/1.7 ui-monospace,monospace;padding:10px 12px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.play .out.err{background:#33150f;border-color:#8a3a26;color:#ffc4ae}
+.play button{margin-top:10px;background:#e8b64c;border-color:#e8b64c;color:#20242a}
+.play button:hover{background:#f2efe6;border-color:#f2efe6;color:#20242a}
 .stairs{display:flex;align-items:flex-end;gap:6px;margin:18px 0 0}
 .stair{flex:1;background:#2a5d8a;color:#fff;padding:8px 10px;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
 .stair:nth-child(1){height:34px;opacity:.55}.stair:nth-child(2){height:52px;opacity:.7}
@@ -44,7 +51,7 @@ footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6e6656;border-top:1
 <aside class="panel" aria-live="polite"><div class="k" id="p-k"></div><h2 id="p-t"></h2><p id="p-d"></p>
 <div class="k">Struktur folder di repo</div><div class="tree" id="p-tree"></div>
 <div class="k">Cara kerja singkat</div><ol id="p-steps"></ol>
-<p id="p-install"></p></aside></div>
+<p id="p-install"></p><div class="play"><div class="k">Coba sendiri · aturan deterministik skill ini</div><div id="p-play"></div></div></aside></div>
 <div class="stairs" aria-hidden="true">
 <div class="stair">LEVEL 1<span>Basic Routing — prompt saja</span></div>
 <div class="stair">LEVEL 2<span>Asset Utilization — baca template</span></div>
@@ -90,6 +97,52 @@ document.getElementById('p-t').textContent=s.name;
 document.getElementById('p-d').textContent=s.d;
 document.getElementById('p-tree').innerHTML=s.tree;
 document.getElementById('p-steps').innerHTML=s.steps.map(x=>'<li>'+x+'</li>').join('');
+playground(id);
 document.getElementById('p-install').innerHTML='Pasang: salin folder ini ke <code>.agent/skills/</code> (workspace) atau <code>~/.gemini/antigravity/skills/</code> (global), lalu restart sesi agen.'}
+
+const escH=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function playground(id){
+ const el=document.getElementById('p-play');
+ if(id==='git'){el.innerHTML=`<label>TYPE (8 tipe diizinkan)</label><select id="pg-type">${['feat','fix','docs','style','refactor','perf','test','chore'].map(t=>`<option>${t}</option>`).join('')}</select>
+ <label>SCOPE (opsional)</label><input id="pg-scope" value="auth">
+ <label>DESKRIPSI IMPERATIF</label><input id="pg-desc" value="implement login with google">
+ <div class="out" id="pg-out"></div>`;
+  const upd=()=>{const ty=el.querySelector('#pg-type').value,sc=el.querySelector('#pg-scope').value.trim(),de=el.querySelector('#pg-desc').value.trim();
+   const bad=/^(added|fixed|changed|updated|implemented)\b/i.test(de);
+   el.querySelector('#pg-out').textContent=ty+(sc?'('+sc+')':'')+': '+(de||'…')+(bad?'\n⚠ deskripsi harus imperatif (add/fix/implement), bukan past tense':'');
+   el.querySelector('#pg-out').className='out'+(bad?' err':'');};
+  el.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',upd));upd();}
+ else if(id==='lic'){el.innerHTML=`<label>BAHASA FILE BARU</label><select id="pg-lang"><option value="c">TypeScript / Java / C</option><option value="hash">Python / Shell / YAML</option><option value="html">HTML / XML</option></select><div class="out" id="pg-out"></div>`;
+  const upd=()=>{const v=el.querySelector('#pg-lang').value;
+   const body=['Copyright 2026 The Authors','Licensed under the Apache License, Version 2.0'];
+   el.querySelector('#pg-out').textContent=v==='c'?'/*\n * '+body.join('\n * ')+'\n */':v==='hash'?body.map(l=>'# '+l).join('\n'):'<!--\n  '+body.join('\n  ')+'\n-->';};
+  el.querySelector('select').addEventListener('input',upd);upd();}
+ else if(id==='json'){el.innerHTML=`<label>JSON MASUKAN</label><textarea id="pg-json" rows="5">{"name":"Rani","age":31,"email":null,"preferences":{"theme":"dark"}}</textarea><div class="out" id="pg-out"></div>`;
+  const upd=()=>{let o;try{o=JSON.parse(el.querySelector('#pg-json').value)}catch(e){el.querySelector('#pg-out').textContent='JSON tidak valid: '+e.message;el.querySelector('#pg-out').className='out err';return}
+   const lines=['from pydantic import BaseModel','from typing import Optional',''];
+   const cls=(name,obj)=>{const sub=[];
+    for(const[k,v]of Object.entries(obj))if(v&&typeof v==='object'&&!Array.isArray(v))sub.push([k[0].toUpperCase()+k.slice(1),v]);
+    sub.forEach(([n,v])=>cls(n,v));
+    lines.push('class '+name+'(BaseModel):');
+    for(const[k,v]of Object.entries(obj)){
+     const ty=v===null?'Optional[str] = None':Array.isArray(v)?'list':typeof v==='object'?k[0].toUpperCase()+k.slice(1):typeof v==='number'?(Number.isInteger(v)?'int':'float'):typeof v==='boolean'?'bool':'str';
+     lines.push('    '+k+': '+ty);}lines.push('');};
+   cls('User',o);el.querySelector('#pg-out').textContent=lines.join('\n').trim();el.querySelector('#pg-out').className='out';};
+  el.querySelector('textarea').addEventListener('input',upd);upd();}
+ else if(id==='db'){el.innerHTML=`<label>SKEMA SQL</label><textarea id="pg-sql" rows="5">CREATE TABLE users (id INT PRIMARY KEY, email TEXT);
+DROP TABLE audit_log;</textarea><button type="button" id="pg-run">Jalankan validate_schema.py (simulasi aturan)</button><div class="out" id="pg-out">belum dijalankan</div>`;
+  el.querySelector('#pg-run').addEventListener('click',()=>{const sql=el.querySelector('#pg-sql').value,errs=[];
+   if(/\bDROP\s+TABLE\b/i.test(sql))errs.push('ERROR: DROP TABLE dilarang kebijakan keamanan');
+   for(const m of sql.matchAll(/CREATE\s+TABLE\s+([A-Za-z0-9_]+)\s*\(([^;]*?)\)/gi)){
+    if(!/^[a-z][a-z0-9_]*$/.test(m[1]))errs.push('ERROR: tabel "'+m[1]+'" bukan snake_case');
+    if(!/\bid\b[^,]*PRIMARY\s+KEY/i.test(m[2]))errs.push('ERROR: tabel "'+m[1]+'" wajib kolom id PRIMARY KEY');}
+   const out=el.querySelector('#pg-out');
+   out.textContent=errs.length?'exit code 1\n'+errs.join('\n'):'exit code 0 — skema aman';
+   out.className='out'+(errs.length?' err':'');});}
+ else{el.innerHTML=`<label>PERMINTAAN GCP</label><input id="pg-gcp" value="hapus bucket lama di project saya"><button type="button" id="pg-run">Jalankan alur always-verify-gcp</button><div class="out" id="pg-out">belum dijalankan</div>`;
+  el.querySelector('#pg-run').addEventListener('click',()=>{const q=el.querySelector('#pg-gcp').value;
+   el.querySelector('#pg-out').textContent='1. Tool: gsutil (dari references/tool_selection_guide.md)\n2. Verifikasi: MCP search_documents + gsutil --help\n3. Parameter kurang → ask_user: nama bucket? project?\n4. Dry-run + tampilkan dampak: "'+q+'"\n5. Persetujuan eksplisit kedua → baru eksekusi';});}
+}
+
 render('semua');select('db');
 </script></body></html>

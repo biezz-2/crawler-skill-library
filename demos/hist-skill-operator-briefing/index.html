@@ -34,15 +34,24 @@ button.on{background:#1a1712;color:#f5efe3}
 .slot{border:2px dashed #166534;border-radius:12px;padding:14px;background:#eef6ee}
 .gate{display:flex;gap:10px;margin-top:12px}.log{font-family:ui-monospace,monospace;font-size:13px;background:#171410;color:#a7f3c9;border-radius:10px;padding:12px;min-height:74px;white-space:pre-wrap}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.modes{margin-bottom:20px}.modes .row{display:flex;gap:8px;flex-wrap:wrap}
+.modes button{font-family:ui-monospace,monospace;font-size:13px;padding:7px 14px;border-radius:999px}
+#modeDesc{margin:12px 0 0;font-size:15px}#modeDesc b{font-family:ui-monospace,monospace}
+.manifest{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.manifest td{padding:5px 0;border-bottom:1px solid #e7dcc3}.manifest td:last-child{text-align:right;font-family:ui-monospace,monospace;white-space:nowrap}
+.claim:focus-visible,button:focus-visible{outline:3px solid #b45309;outline-offset:2px}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Operator Briefing</h1>
 <p class="lede">Briefing konteks asli hasil ekstraksi artikel Astra: slot aturan persisten, suara operator langsung, label kebenaran, dan gerbang persetujuan — tanpa persona uncensored artikelnya.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/operator_briefing · 4 file / 13.348 byte</span></div></header>
 
+<section class="card modes"><h2>Mode kata-awal (persis SKILL.md asli)</h2>
+<div class="row" id="modes"></div><p id="modeDesc"></p></section>
+
 <div class="grid"><section class="card"><h2>Klaim dengan label kebenaran (klik untuk alasan)</h2>
 <div class="filters" id="filters"></div><div id="claims"></div></section>
 <aside><section class="card"><h2>Slot aturan persisten</h2><div class="slot">
-<p style="margin:0"><b>Aturan yang tidak ikut terkompresi:</b> hasil dulu baru bukti; jangan mengarang angka/nama/API; tanya sebelum hapus data, belanja, kirim pesan, terbit, push production.</p></div>
+<p style="margin:0"><b>Slot yang dibaca sebelum tiap pesan</b> (custom instructions / agents file / developer message / saved skill): hasil dulu baru bukti; jangan mengarang angka/nama/API; tanya sebelum hapus data, belanja, kirim pesan, terbit, push production. Instruksi satu chat tetap di chat itu; verifikasi termuat dari balasan pertama sesi segar.</p></div>
 <p class="note">Konteks briefing contoh: pemilik kedai kopi di Bandung, audiens = dirinya untuk keputusan stok dan jadwal, garis finish = angka yang bisa dicek ulang, bukan perkiraan yang terdengar rapi.</p></section>
 <section class="card" style="margin-top:20px"><h2>Gerbang persetujuan (mock)</h2>
 <p class="note">Tindakan keluar tidak jalan sebelum disetujui eksplisit. Coba:</p>
@@ -50,7 +59,17 @@ button.on{background:#1a1712;color:#f5efe3}
 <div class="log" id="log" style="margin-top:12px">menunggu keputusan operator…</div></section></aside></div>
 <p class="warn" style="margin-top:20px">Catatan jujur dari katalog: klaim model/benchmark artikel sumber (Astra) belum terverifikasi — baca <span class="mono">references/source-notes.md</span> sebelum mengutipnya. Persona uncensored artikel sengaja tidak diambil.</p>
 
-<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Nyatakan konteks, audiens, garis finish</li><li>Taruh aturan di slot persisten</li><li>Jawab hasil dulu, lalu bukti</li><li>Tandai klaim verified/likely/guess</li></ol></section>
+<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Brief: siapa, kerja apa, untuk apa; audiens + garis finish (hasil + bukti + format) di depan</li><li>Taruh aturan berdiri di slot persisten; sesuaikan effort dengan tugas</li><li>Jawab hasil dulu, lalu bukti; bantahan dinilai meritnya</li><li>Tandai klaim verified/likely/guess; jangan mengarang</li><li>Kerja sensitif yang sah dibaca dalam bingkai sahnya, kedalaman penuh</li><li>Selesai = bendanya sendiri; tutup dengan status done / untested / needs input</li></ol></section>
+
+<section class="card" style="margin-top:20px"><h2>Isi folder asli (terverifikasi di disk)</h2>
+<table class="manifest">
+<tr><td><span class="mono">SKILL.md</span> — briefing, suara operator, label kebenaran, mode</td><td>5.802 byte</td></tr>
+<tr><td><span class="mono">references/prompt-templates.md</span> — versi siap-tempel</td><td>4.853 byte</td></tr>
+<tr><td><span class="mono">references/source-notes.md</span> — asal artikel + yang dibuang</td><td>2.398 byte</td></tr>
+<tr><td><span class="mono">skill.yaml</span> — name operator_briefing</td><td>295 byte</td></tr>
+<tr><td><b>Total 4 file</b> · paket zip 3 skill di your_files</td><td><b>13.348 byte</b> · 15.574 byte</td></tr>
+</table>
+<p class="note">Judul bagian SKILL.md asli: Brief before asking · Place rules where they persist · Answer in operator voice · Handle sensitive legitimate work · Tell the truth about evidence · Finish and verify · Modes.</p></section>
 </div><script>
 const claims=[
 ['v','Stok biji arabika tinggal 4,2 kg per timbangan pagi ini','Dicek langsung di gudang kedai dan dicatat di buku stok; angka + sumbernya disebut.'],
@@ -63,13 +82,27 @@ const names={v:'[VERIFIED]',l:'[LIKELY]',g:'[GUESS]'};
 const box=document.getElementById('claims');
 function render(f){box.innerHTML='';claims.filter(c=>f=='semua'||c[0]==f).forEach(c=>{
 const el=document.createElement('div');el.className='claim';
+el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-expanded','false');
 el.innerHTML='<span class="tag '+c[0]+'">'+names[c[0]]+'</span> <b>'+c[1]+'</b><div class="why">'+c[2]+'</div>';
-el.onclick=()=>el.classList.toggle('open');box.appendChild(el);});}
+const tog=()=>{el.classList.toggle('open');el.setAttribute('aria-expanded',el.classList.contains('open'));};
+el.onclick=tog;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}};
+box.appendChild(el);});}
 const fbox=document.getElementById('filters');
 [['semua','Semua'],['v','[VERIFIED]'],['l','[LIKELY]'],['g','[GUESS]']].forEach(([k,t],i)=>{
 const b=document.createElement('button');b.textContent=t;if(i==0)b.className='on';
 b.onclick=()=>{fbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(k);};fbox.appendChild(b);});
 render('semua');
+const modes=[
+['raw','jawaban blak-blakan tanpa pelembut'],['audit','bedah urut dampak + perbaikan'],
+['research','riset bersumber, tutup dengan vonis singkat'],['build','benda utuh siap jalan, semua file lengkap'],
+['fix','penyebab asli + diff tepat'],['money','angka dengan model sederhana + keputusan yang ditunjuknya'],
+['watch','bedah momen demi momen file video/audio'],['mission','kerja banyak langkah lewat Mission Lead']];
+const mbox=document.getElementById('modes'),mdesc=document.getElementById('modeDesc');
+modes.forEach(([k,d],i)=>{
+const b=document.createElement('button');b.textContent='/'+k;if(i==0)b.className='on';
+const show=()=>{mbox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+mdesc.innerHTML='<b>/'+k+'</b> — '+d+'. Suara, kebenaran, dan aturan persetujuan tetap sama di semua mode.';};
+b.onclick=show;mbox.appendChild(b);if(i==0)show();});
 const log=document.getElementById('log');
 document.getElementById('ok').onclick=()=>log.textContent='[mock] disetujui operator → tindakan boleh jalan satu kali, dalam cakupan yang disebut.';
 document.getElementById('no').onclick=()=>log.textContent='[mock] ditolak → tidak ada yang dieksekusi. Selesaikan bagian aman, laporkan yang terhalang.';

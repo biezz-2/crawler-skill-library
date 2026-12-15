@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Composition Patterns — demo CSL</title><style>
+:root{--paper:#eaf4f2;--ink:#10262a;--acc:#0e7c86;--acc2:#8fe8dd;--card:#fbffff;--line:#bfe0da;--mut:#4d6a6e;--stage:#062a30;--stageink:#e6fffb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
+.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
+.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
+.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
+.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
+.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
+.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
+.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
+.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.note a{color:var(--acc)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
+input[type=range]{accent-color:var(--acc2);width:190px}
+.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
+.items{display:grid;gap:10px;margin-top:16px}
+.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
+.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
+.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
+.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
+.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
+/* browser scene */
+.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
+.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
+.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
+.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
+.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
+.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+/* sidebar scene */
+.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
+.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
+.shell.mini .side{width:62px}
+.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
+.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
+.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
+.shell.mini .lbl{opacity:0;display:none}
+@starting-style{.shell:not(.mini) .lbl{opacity:0}}
+.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
+.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
+/* film scene */
+.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
+.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
+.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
+.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+/* swatches */
+.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
+.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
+/* morph */
+.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
+.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
+.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
+.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
+.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
+.morph .init{transition:opacity .12s}.morph.open .init{display:none}
+/* plus-lighter */
+.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
+.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
+.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
+/* gutter */
+.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
+.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
+.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
+/* dither */
+.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
+/* grain canvas */
+canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
+/* iso */
+.iso{display:grid;place-items:center;margin-top:10px}
+.iso svg{width:min(430px,90%);height:auto}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
+footer a{color:var(--acc)}
+</style></head><body>
+<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>Composition Patterns</h1><p class="sub">Pola komposisi React yang skalabel dari Vercel: compound components, varian eksplisit menggantikan boolean prop, state lewat context, dan perubahan API React 19. Delapan aturan terprioritas di folder rules/. [VERIFIED frontmatter: author vercel, license MIT]</p></header>
+<main><div class="grid">
+<section class="stage"><div class="kick">React · compound components · React 19</div>
+<h2>Hentikan proliferasi boolean prop</h2>
+
+<div class="items"><div class="item"><span class="n">1</span><div><b>Compound components</b><span>API fleksibel lewat konteks bersama</span></div></div><div class="item"><span class="n">2</span><div><b>Varian eksplisit</b><span>bukan tumpukan boolean yang saling meniadakan</span></div></div><div class="item"><span class="n">3</span><div><b>State diangkat</b><span>provider memegang state, anak membaca</span></div></div><div class="item"><span class="n">4</span><div><b>Children &gt; render props</b><span>komposisi deklaratif yang terbaca</span></div></div><div class="item"><span class="n">5</span><div><b>React 19</b><span>tanpa forwardRef untuk prop ref</span></div></div></div>
+<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+</section>
+<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Identifikasi boolean prop yang berproliferasi</li><li>Pecah jadi compound components dengan context</li><li>Ganti mode boolean dengan varian eksplisit</li><li>Angkat state ke provider, pisahkan implementasi</li><li>Terapkan API React 19 (ref sebagai prop)</li></ol>
+<div class="note"><b>Contoh pakai.</b> Komponen Tabs dengan 6 boolean diubah jadi Tabs.List/Tabs.Panel berbasis context.</div>
+<div class="note"><b>Deviasi demo.</b> Demo merangkum delapan aturan jadi lima kartu keputusan; teks aturan sumber tidak disalin.</div>
+<div class="note"><b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: vercel</div>
+</aside></div></main>
+<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/composition-patterns">github.com/julianromli/ai-skills/skills/composition-patterns</a>
+(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
+identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/composition-patterns.md.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let step=-1,timer=null;
+function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
+ it.forEach((el,k)=>el.classList.toggle('on',k===step));
+ const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
+ const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
+const play=$('#play');
+if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
+ play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
+const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
+const tog=$('#toggle');
+if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
+ tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
+const rng=$('#range');
+if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
+ const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
+ if(window.onRange)window.onRange(+rng.value);});
+</script></body></html>

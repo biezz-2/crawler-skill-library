@@ -79,3 +79,9 @@ source.md sebagai karya sendiri. Demo library memakai contoh orisinal, bukan ase
 
 Status fidelitas: `1:1 dengan deviasi tercatat` (sumber lokal dibuka utuh; demo adalah
 peragaan cara pakai, bukan salinan skill; perbandingan screenshot oleh induk).
+
+## Audit 1:1 (2026-12-15)
+Hook tak lagi tertutup jendela chat (grid dua kolom); timing animasi
+disamakan tabel sinkron (bubble 2,9–3,9, centang 4,0, balasan 6,0–6,9,
+tahan s.d. 9,4 dtk); tombol beat benar-benar seek. Detail:
+`docs/audit-1-1/hist-skill-motion-design-studio.md`.

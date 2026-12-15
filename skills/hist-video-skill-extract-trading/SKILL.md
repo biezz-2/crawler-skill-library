@@ -23,7 +23,10 @@ Contoh penggunaan: Pakai pola ekstraksi frame-resolusi-penuh ini untuk mengubah 
 
 1. Unduh video sumber dan metadata
 2. Ekstrak frame 1 fps dan sheet resolusi penuh
-3. Baca 40 bagian bertanda dari frame
+3. Baca tag section bertanda dari frame (41 tag tercatat urut di
+   inventaris sumber skill hasil: `prompt` pembuka, 40 section isi,
+   `reference` penutup berupa promosi referral yang dikeluarkan
+   dari workflow — jangan reproduksi tautannya)
 4. Cek audio16k.wav: musik, tanpa narasi
 5. Tulis skill terstruktur tanpa em dash
 

@@ -59,33 +59,33 @@ footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6e6656;border-top:1
 <div class="extra"><span>4 perintah lintas tahap:</span>
 <span class="chip">/constraints — tetapkan standar sekali, tegakkan di mana-mana</span>
 <span class="chip">/webperf — ukur sebelum optimasi</span>
-<span class="chip">/a11y — otomasi itu smoke test</span>
+<span class="chip">/a11y — otomasi itu smoke test; verifikasi manual melengkapi audit</span>
 <span class="chip">/code-simplify — kejelasan di atas kepintaran</span></div>
 <footer>Sepuluh slash command memetakan siklusnya; skill juga aktif otomatis dari konteks (desain API memicu <b>api-and-interface-design</b>, UI memicu <b>frontend-ui-engineering</b>). <b>/build auto</b> menjalankan rencana yang sudah disetujui sekali jalan — tetap TDD dan commit per tugas, berhenti saat gagal atau langkah berisiko. Sumber: github.com/addyosmani/agent-skills (MIT, © 2025 Addy Osmani).</footer>
 </div>
 <script>
 const S=[
-{no:'01 · DEFINE',t:'Define',cmd:'/spec',sub:'Idea Refine → Spec PRD',prinsip:'Spec sebelum kode.',
+{no:'01 · DEFINE',t:'Define',cmd:'/spec',sub:'Idea Refine',prinsip:'Spec sebelum kode.',
 d:'Klarifikasi apa yang dibangun sebelum satu baris kode ditulis. Spec adalah sumber kebenaran bersama: tujuan, perintah, struktur, gaya kode, pengujian, dan batasan.',
 skills:['interview-me','idea-refine','spec-driven-development','constraint-driven-development'],
 gate:'Gerbang: spec tertulis dan disetujui manusia sebelum lanjut ke Plan.'},
-{no:'02 · PLAN',t:'Plan',cmd:'/plan',sub:'Spec → tugas atomik',prinsip:'Tugas kecil dan atomik.',
+{no:'02 · PLAN',t:'Plan',cmd:'/plan',sub:'Spec PRD',prinsip:'Tugas kecil dan atomik.',
 d:'Pecah spec jadi tugas kecil yang bisa diverifikasi, lengkap dengan kriteria penerimaan dan urutan dependensi. Satu tugas = satu satuan kerja yang bisa dibuktikan selesai.',
 skills:['planning-and-task-breakdown'],
 gate:'Gerbang: tiap tugas punya kriteria penerimaan dan urutan dependensi yang jelas.'},
-{no:'03 · BUILD',t:'Build',cmd:'/build',sub:'Code Impl, irisan vertikal',prinsip:'Satu irisan dalam satu waktu.',
-d:'Bangun bertahap: irisan vertikal tipis, implementasi–uji–verifikasi–commit. Keputusan framework ditambatkan ke dokumentasi resmi, dan keputusan berisiko ditantang dengan tinjauan adversarial konteks segar.',
+{no:'03 · BUILD',t:'Build',cmd:'/build',sub:'Code Impl',prinsip:'Satu irisan dalam satu waktu.',
+d:'Bangun bertahap: irisan vertikal tipis, implementasi–uji–verifikasi–commit. test-driven-development di tahap ini: red-green-refactor dan piramida tes 80/15/5. Keputusan framework ditambatkan ke dokumentasi resmi, dan keputusan berisiko ditantang dengan tinjauan adversarial konteks segar.',
 skills:['incremental-implementation','test-driven-development','context-engineering','source-driven-development','doubt-driven-development','frontend-ui-engineering','api-and-interface-design'],
 gate:'Gerbang: tiap irisan teruji dan ter-commit sebelum irisan berikutnya.'},
-{no:'04 · VERIFY',t:'Verify',cmd:'/test',sub:'Test Debug, buktikan jalan',prinsip:'Tes adalah bukti.',
-d:'Buktikan ia bekerja: piramida tes 80/15/5, red-green-refactor, data runtime nyata dari Chrome DevTools, dan triase lima langkah saat gagal — reproduksi, lokalisasi, perkecil, perbaiki, jaga.',
+{no:'04 · VERIFY',t:'Verify',cmd:'/test',sub:'Test Debug',prinsip:'Tes adalah bukti.',
+d:'Buktikan ia bekerja: data runtime nyata dari Chrome DevTools (bukan menebak dari kode), dan triase lima langkah saat gagal — reproduksi, lokalisasi, perkecil, perbaiki, jaga.',
 skills:['browser-testing-with-devtools','debugging-and-error-recovery'],
 gate:'Gerbang: tes hijau dengan bukti keluaran, bukan klaim “seharusnya jalan”.'},
-{no:'05 · REVIEW',t:'Review',cmd:'/review',sub:'QA Gate sebelum merge',prinsip:'Tingkatkan kesehatan kode.',
+{no:'05 · REVIEW',t:'Review',cmd:'/review',sub:'QA Gate',prinsip:'Tingkatkan kesehatan kode.',
 d:'Gerbang kualitas sebelum merge: review lima sumbu dengan label keparahan Nit/Optional/FYI, penyederhanaan tanpa mengubah perilaku, keamanan OWASP, performa terukur, dan aksesibilitas WCAG 2.2 AA.',
 skills:['code-review-and-quality','code-simplification','security-and-hardening','performance-optimization','accessibility-engineering'],
 gate:'Gerbang: review lima sumbu selesai; temuan wajib sudah ditangani atau dicatat.'},
-{no:'06 · SHIP',t:'Ship',cmd:'/ship',sub:'Go Live, rilis bertahap',prinsip:'Lebih cepat lebih aman.',
+{no:'06 · SHIP',t:'Ship',cmd:'/ship',sub:'Go Live',prinsip:'Lebih cepat lebih aman.',
 d:'Rilis dengan percaya diri: trunk-based development dan commit atomik, pipeline CI/CD shift-left, migrasi/depresiasi terencana, ADR yang mencatat mengapa, observabilitas sejak dibangun, dan checklist pra-rilis dengan jalur rollback.',
 skills:['git-workflow-and-versioning','ci-cd-and-automation','deprecation-and-migration','documentation-and-adrs','observability-and-instrumentation','shipping-and-launch'],
 gate:'Gerbang: checklist pra-rilis lolos dan rollback siap sebelum go live.'}];

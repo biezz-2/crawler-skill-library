@@ -13,7 +13,7 @@ main{max-width:1240px;margin:auto;padding:18px 28px 40px;display:grid;grid-templ
 .sheetwrap{display:grid;grid-template-columns:118px 1fr;gap:10px}
 .rowlabels{display:grid;grid-template-rows:repeat(9,1fr);font:600 11px ui-monospace,monospace;color:#cbbfa8}
 .rowlabels div{display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px dashed #3a342a;padding:2px 0}
-.rowlabels b{color:#f3ead9;font-size:12px}.rowlabels span{color:#8f8471}
+.rowlabels b{color:#f3ead9;font-size:12px}.rowlabels span{color:#8f8471;font-size:10px;white-space:nowrap}
 canvas#sheet{width:100%;height:auto;display:block;border-radius:10px;background:#2a2721}
 .note{color:#a99c84;font-size:13px;line-height:1.6}
 .preview{display:flex;gap:16px;align-items:center}
@@ -45,14 +45,14 @@ $imagegen (deviasi tercatat di dossier); geometri, jumlah frame, dan durasi tiap
 <div class="preview"><canvas id="big" width="384" height="416"></canvas><div class="meta" id="meta"></div></div>
 <div class="btns" id="states"></div>
 <p class="note" id="rmnote" style="display:none">prefers-reduced-motion aktif: frame pertama <code>idle</code> adalah pet statisnya.</p>
-<div class="btns"><button id="dlAtlas">Unduh spritesheet.png (1536×1872)</button>
+<div class="btns"><button id="dlAtlas">Unduh spritesheet.webp (1536×1872)</button>
 <button id="dlJson">Unduh pet.json</button></div>
 <pre id="petjson"></pre></div>
 <div class="panel" style="margin-top:22px"><h2>Validasi deterministik (padanan validate_atlas.py)</h2>
 <ul class="check">
 <li>Dimensi atlas tepat 1536×1872, grid 8×9, sel 192×208</li>
 <li>Frame per baris: 6 · 8 · 8 · 4 · 5 · 8 · 6 · 6 · 6 (= 57)</li>
-<li>15 sel tak terpakai transparan penuh, tanpa residu RGB</li>
+<li id="valAlpha">15 sel tak terpakai transparan penuh, tanpa residu RGB (menghitung…)</li>
 <li><code>running-left</code> = cermin per-frame <code>running-right</code>, urutan &amp; timing dipertahankan</li>
 <li><code>running</code> = kerja fokus (cakar sibuk), bukan lari kaki</li>
 <li>Tanpa efek lepas: tak ada garis kecepatan, debu, bayangan lantai, tanda gelombang</li>
@@ -79,7 +79,7 @@ function pet(x,cx,cy,s,row,f){
  if(row===0){bob=Math.sin(t)*3;squash=1+Math.sin(t)*.015;eye=(f===2||f===3)?.12:1}
  if(row===1||row===2){bob=-Math.abs(Math.sin(t))*7;lean=.16;legL=Math.sin(t)*16;legR=-Math.sin(t)*16;armL=.5+Math.sin(t)*.7;armR=.5-Math.sin(t)*.7;if(row===2)flip=-1}
  if(row===3){armR=[.5,2.5,2.9,2.5][f];bob=[0,-3,-4,-2][f];headTilt=.08}
- if(row===4){bob=[7,-16,-42,-16,5][f];squash=[.88,1.04,1,.98,.9][f];armL=armR=[.3,1.6,2.2,1.4,.4][f];legL=legR=[0,6,10,5,0][f]}
+ if(row===4){bob=[7,-12,-26,-12,5][f];squash=[.88,1.04,1,.98,.9][f];armL=armR=[.3,1.6,2.2,1.4,.4][f];legL=legR=[0,6,10,5,0][f]}
  if(row===5){bob=Math.min(f,4)*4;squash=1-Math.min(f,4)*.035;ear=.65;eye=.25;mouth=-1;armL=armR=.15;tear=f>=3?1:0;headTilt=.12}
  if(row===6){armL=armR=1.9+Math.sin(t)*.18;bob=Math.sin(t)*2.5;eye=1.15;mouth=.6;headTilt=-.06}
  if(row===7){bob=Math.abs(Math.sin(t*2))*-2.5;armL=.9+Math.sin(t*2)*.55;armR=.9-Math.sin(t*2)*.55;lean=.1;eye=.8}
@@ -129,7 +129,9 @@ function pet(x,cx,cy,s,row,f){
 function drawSheet(x,bg,hlRow,hlFrame){
  x.clearRect(0,0,1536,1872);
  if(bg)for(let r=0;r<9;r++)for(let c=0;c<8;c++){x.fillStyle=(r+c)%2?'#2e2a23':'#27241e';x.fillRect(c*CW,r*CH,CW,CH)}
- ROWS.forEach((R,r)=>{for(let f=0;f<R.n;f++)pet(x,f*CW+CW/2,r*CH+CH/2+6,1,r,f)});
+ ROWS.forEach((R,r)=>{for(let f=0;f<R.n;f++){x.save();x.beginPath();
+  x.rect(f*CW,r*CH,CW,CH);x.clip();
+  pet(x,f*CW+CW/2,r*CH+CH/2+22,.92,r,f);x.restore()}});
  if(hlRow>=0){x.strokeStyle='#ffb454';x.lineWidth=6;x.strokeRect(hlFrame*CW+3,hlRow*CH+3,CW-6,CH-6)}
 }
 const sheet=document.getElementById('sheet').getContext('2d');
@@ -156,9 +158,22 @@ document.getElementById('petjson').textContent=JSON.stringify({id:'tunas',displa
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 document.getElementById('dlAtlas').onclick=()=>{const c=document.createElement('canvas');c.width=1536;c.height=1872;
- drawSheet(c.getContext('2d'),false,-1,0);c.toBlob(b=>dl(b,'spritesheet.png'),'image/png')};
+ drawSheet(c.getContext('2d'),false,-1,0);
+ c.toBlob(b=>{if(b&&b.type==='image/webp')dl(b,'spritesheet.webp');
+  else c.toBlob(p=>dl(p,'spritesheet.png'),'image/png')},'image/webp',.92)};
 document.getElementById('dlJson').onclick=()=>dl(new Blob([document.getElementById('petjson').textContent],
  {type:'application/json'}),'pet.json');
+/* Validasi nyata atas atlas transparan: alpha sel kosong harus 0, sel terpakai non-kosong */
+(function(){const c=document.createElement('canvas');c.width=1536;c.height=1872;
+ const x=c.getContext('2d');drawSheet(x,false,-1,0);
+ const d=x.getImageData(0,0,1536,1872).data;let kosongBersih=0,terpakaiIsi=0;
+ ROWS.forEach((R,r)=>{for(let col=0;col<8;col++){let maks=0;
+  for(let y=r*CH;y<(r+1)*CH;y+=4)for(let px=col*CW;px<(col+1)*CW;px+=4)
+   maks=Math.max(maks,d[(y*1536+px)*4+3]);
+  if(col<R.n){if(maks>0)terpakaiIsi++}else if(maks===0)kosongBersih++}});
+ document.getElementById('valAlpha').textContent=
+  kosongBersih+'/15 sel tak terpakai transparan penuh (alpha maks 0, terhitung), '+
+  terpakaiIsi+'/57 sel terpakai non-kosong';})();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(RM)document.getElementById('rmnote').style.display='block';
 play(RM?0:1);if(RM)clearTimeout(timer);

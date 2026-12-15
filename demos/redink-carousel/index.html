@@ -71,6 +71,13 @@ td{padding:7px 0;border-bottom:1px dashed var(--line);color:#4d4044}
 td:last-child{text-align:right;font-family:ui-monospace,monospace;color:var(--red-d)}
 footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;line-height:1.6;color:var(--mut)}
 @media(max-width:880px){.stage{grid-template-columns:1fr}.carbox{position:static}.stat{flex-basis:30%}.steps{grid-template-columns:1fr}}
+.outline input,.outline textarea{width:100%;font:inherit;border:1px solid transparent;background:transparent;border-radius:8px;padding:3px 6px;color:inherit}
+.outline input{font-weight:700;font-size:15px}.outline textarea{font-size:13.5px;line-height:1.45;resize:vertical;min-height:38px}
+.outline input:hover,.outline textarea:hover,.outline input:focus,.outline textarea:focus{border-color:var(--red);background:#fff;outline:none}
+.outline .desc-in{font-style:italic;color:#a3542f}
+.card::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px);background-size:14px 14px;opacity:.35;pointer-events:none}
+.card>*{position:relative;z-index:2}.card .big,.card svg.scene{z-index:0}.card p{max-width:19em;text-shadow:0 1px 0 rgba(255,255,255,.15)}
+select{font:700 14px Inter,system-ui;padding:11px 10px;border:1.5px solid var(--line);border-radius:11px;background:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap">
 <header class="top"><span>HisMax/RedInk · CC BY-NC-SA 4.0 · rekreasi clean-room</span><span class="badge">Web UI · carousel</span></header>
@@ -88,9 +95,10 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-si
 <section class="panel" aria-label="Alur RedInk">
 <div class="zone">Langkah demi langkah · seperti README repo</div>
 <h2>Satu kalimat topik</h2>
-<p>Contoh bawaan bisa diganti. Outline akan disusun ulang dari kalimatmu; deskripsi visual per halaman (sangat dianjurkan repo) ikut ditampilkan.</p>
+<p>Contoh bawaan sudah termuat dan bisa langsung dijalankan. Outline disusun ulang dari kalimatmu (default 5 halaman v1.4.3, bisa dipilih s.d. 15); tiap halaman bisa diedit langsung — judul, isi, dan deskripsi visual kustom (sangat dianjurkan repo) — dan kartu carousel mengikuti suntinganmu.</p>
 <div class="inputrow">
 <input type="text" id="topic" value="Cara merawat tanaman hias di apartemen sempit" aria-label="Kalimat topik" maxlength="90">
+<select id="count" aria-label="Jumlah halaman outline"><option value="3">3 hal</option><option value="5" selected>5 hal</option><option value="7">7 hal</option><option value="10">10 hal</option><option value="15">15 hal</option></select>
 <button id="run" type="button" class="primary">Buat outline</button>
 </div>
 <div class="steps">
@@ -99,13 +107,14 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-si
 <div class="step" id="step3"><b>3 · Halaman isi massal</b>Konkuren s.d. 15, atau satu per satu bila API terbatas.</div>
 </div>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
-<p class="note" id="status">Siap. Tekan “Buat outline” — repo asli butuh 15–30 detik untuk langkah ini.</p>
+<p class="note" id="status">Contoh bawaan termuat: outline 5 halaman siap diedit. Tekan “Generate sampul”, atau ganti topik lalu “Buat outline” — repo asli butuh 15–30 detik untuk langkah outline.</p>
 <ol class="outline" id="outline"></ol>
 <div class="controls">
-<button id="genCover" type="button" disabled>Generate sampul</button>
+<button id="genCover" type="button">Generate sampul</button>
 <button id="genPages" type="button" disabled>Generate halaman isi</button>
 <button id="conc" type="button" aria-pressed="false">Konkurensi tinggi: mati</button>
 <button id="regen" type="button" disabled>↻ Generate ulang halaman ini</button>
+<button id="dl" type="button">Unduh set (.md)</button>
 </div>
 <p class="note">Generate ulang per halaman di repo asli memakai konteks sampul + outline + input awal supaya gaya tidak drift dari set. Di demo, varian tata letak halaman aktif berganti.</p>
 <div class="copy" id="copyBox" hidden>
@@ -153,24 +162,37 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-si
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var idx=0,pages=[],conc=false,variants={};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function plantSVG(c){return '<svg class="scene" viewBox="0 0 200 190" aria-hidden="true"><g stroke="#1a1517" stroke-width="5" stroke-linecap="round"><path d="M100 118V58" fill="none"/><path d="M100 84C72 84 56 66 54 40c28 0 44 16 46 40" fill="'+c+'"/><path d="M100 70c26 0 42-16 44-40-26 0-42 14-44 36" fill="'+c+'" opacity=".75"/></g><path d="M62 118h76l-9 58H71z" fill="#fff" stroke="#1a1517" stroke-width="5"/><path d="M56 118h88" stroke="#1a1517" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="146" r="9" fill="'+c+'"/></svg>'}
-function buildPages(topic){
+function sceneSVG(i,c){
+  var k=i%5;
+  if(k===0)return plantSVG(c);
+  if(k===1)return '<svg class="scene" viewBox="0 0 200 190" aria-hidden="true"><rect x="45" y="25" width="110" height="130" rx="10" fill="#fff" stroke="#1a1517" stroke-width="5"/><path d="M100 25v130M45 90h110" stroke="#1a1517" stroke-width="4"/><circle cx="72" cy="57" r="15" fill="'+c+'"/><path d="M58 155c14-22 30-30 42-30s28 8 42 30" fill="'+c+'" opacity=".7"/></svg>';
+  if(k===2)return '<svg class="scene" viewBox="0 0 200 190" aria-hidden="true"><circle cx="100" cy="92" r="58" fill="#fff" stroke="#1a1517" stroke-width="5"/><path d="M62 62l76 60M138 62l-76 60" stroke="'+c+'" stroke-width="9" stroke-linecap="round"/></svg>';
+  if(k===3)return '<svg class="scene" viewBox="0 0 200 190" aria-hidden="true"><rect x="42" y="30" width="116" height="130" rx="12" fill="#fff" stroke="#1a1517" stroke-width="5"/><path d="M42 62h116" stroke="#1a1517" stroke-width="4"/><circle cx="62" cy="46" r="5" fill="'+c+'"/><circle cx="82" cy="46" r="5" fill="'+c+'"/><path d="M62 92l12 12 22-24M62 128l12 12 22-24" stroke="'+c+'" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg class="scene" viewBox="0 0 200 190" aria-hidden="true"><rect x="28" y="45" width="64" height="100" rx="10" fill="#fff" stroke="#1a1517" stroke-width="5"/><rect x="108" y="45" width="64" height="100" rx="10" fill="'+c+'" stroke="#1a1517" stroke-width="5"/><path d="M92 95h16m0 0-7-7m7 7-7 7" stroke="#1a1517" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="140" cy="82" r="14" fill="#fff"/></svg>';
+}
+function buildPages(topic,n){
   var t=topic.trim()||"Topik tanpa judul";
   var short=t.length>64?t.slice(0,64).replace(/\s+\S*$/,"")+"…":t;
-  return [
-   {tag:"Sampul",title:short,body:"Simpan dulu, praktikkan pelan-pelan. Lima halaman ini merangkumnya tanpa ribet.",desc:"Sampul merah berani, judul besar terbaca dari thumbnail, satu subjek utama di kanan bawah.",color:"#ffd166"},
-   {tag:"Halaman 2 · Mulai",title:"Mulai dari yang paling mudah",body:"Pilih satu langkah kecil hari ini. Konsistensi mengalahkan niat besar yang berhenti di rencana.",desc:"Ilustrasi subjek utama di dekat jendela, cahaya pagi, ruang kosong untuk teks kiri.",color:"#2a9d8f"},
-   {tag:"Halaman 3 · Kesalahan",title:"Kesalahan yang sering terjadi",body:"Terlalu banyak sekaligus. Ubah satu hal, amati seminggu, baru lanjut ke berikutnya.",desc:"Tanda silang lembut di atas kebiasaan lama, palet sama dengan sampul.",color:"#4361ee"},
-   {tag:"Halaman 4 · Rutinitas",title:"Rutinitas 10 menit",body:"Jadwalkan singkat tapi tetap. Catat hasilnya di satu tempat supaya kemajuan terlihat.",desc:"Kalender mingguan sederhana, centang hijau, subjek utama mengecil di sudut.",color:"#e4572e"},
-   {tag:"Halaman 5 · Penutup",title:"Bagikan hasilmu",body:"Foto sebelum–sesudah dan ceritakan yang berubah. Pengalamanmu membantu orang berikutnya.",desc:"Dua panel sebelum–sesudah, senyum subjek, ajakan simpan dan bagikan.",color:"#bc6c25"}
+  var mid=[
+   {tag:"Mulai",title:"Mulai dari yang paling mudah",body:"Pilih satu langkah kecil hari ini. Konsistensi mengalahkan niat besar yang berhenti di rencana.",desc:"Ilustrasi subjek utama di dekat jendela, cahaya pagi, ruang kosong untuk teks kiri.",color:"#2a9d8f"},
+   {tag:"Kesalahan",title:"Kesalahan yang sering terjadi",body:"Terlalu banyak sekaligus. Ubah satu hal, amati seminggu, baru lanjut ke berikutnya.",desc:"Tanda silang lembut di atas kebiasaan lama, palet sama dengan sampul.",color:"#4361ee"},
+   {tag:"Rutinitas",title:"Rutinitas 10 menit",body:"Jadwalkan singkat tapi tetap. Catat hasilnya di satu tempat supaya kemajuan terlihat.",desc:"Kalender mingguan sederhana, centang hijau, subjek utama mengecil di sudut.",color:"#e4572e"},
+   {tag:"Cek hasil",title:"Cek hasil, bukan perasaan",body:"Bandingkan catatan minggu ini dengan minggu lalu. Angka kecil yang tercatat lebih jujur daripada ingatan.",desc:"Dua panel sebelum–sesudah, garis naik sederhana, palet sampul.",color:"#bc6c25"},
+   {tag:"Tips lanjutan",title:"Naikkan satu tingkat",body:"Bila langkah kecil sudah stabil, tambah satu variasi saja. Jangan ubah semuanya sekaligus.",desc:"Tangga tiga anak tangga, subjek utama di anak kedua, ruang teks di kiri.",color:"#2a9d8f"}
   ];
+  var out=[{tag:"Sampul",title:short,body:"Simpan dulu, praktikkan pelan-pelan. Set halaman ini merangkumnya tanpa ribet.",desc:"Sampul merah berani, judul besar terbaca dari thumbnail, satu subjek utama di kanan bawah.",color:"#ffd166"}];
+  for(var i=1;i<n-1;i++){var m=mid[(i-1)%mid.length];out.push({tag:"Halaman "+(i+1)+" · "+m.tag,title:m.title,body:m.body,desc:m.desc,color:m.color});}
+  if(n>1)out.push({tag:"Halaman "+n+" · Penutup",title:"Bagikan hasilmu",body:"Foto sebelum–sesudah dan ceritakan yang berubah. Pengalamanmu membantu orang berikutnya.",desc:"Dua panel sebelum–sesudah, senyum subjek, ajakan simpan dan bagikan.",color:"#bc6c25"});
+  return out;
 }
 function render(){
   var track=$("track");track.innerHTML="";
   pages.forEach(function(p,i){
     var d=document.createElement("article");
-    d.className="card c"+i+(variants[i]?" variant-b":"");
-    d.innerHTML='<span class="tag">'+p.tag+'</span><h3>'+p.title+'</h3><p>'+p.body+'</p>'+plantSVG(p.color)+'<div class="big">'+(i+1)+'</div><div class="foot"><span>RedInk · rekreasi</span><span>'+(i+1)+' / '+pages.length+'</span></div>';
+    d.className="card c"+(i%5)+(variants[i]?" variant-b":"");
+    d.innerHTML='<span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p>'+sceneSVG(i,p.color)+'<div class="big">'+(i+1)+'</div><div class="foot"><span>RedInk · rekreasi</span><span>'+(i+1)+' / '+pages.length+'</span></div>';
     track.appendChild(d);
   });
   var dots=$("dots");dots.innerHTML="";
@@ -188,14 +210,23 @@ function setStep(n){
   $("bar").style.width=(n/3*100)+"%";
 }
 function outlineRender(){
-  $("outline").innerHTML=pages.map(function(p,i){
-    return '<li><span class="n">'+(i+1)+'</span><div><b>'+p.title+'</b><span>'+p.body+'</span><br><span class="desc">Deskripsi visual: '+p.desc+'</span></div></li>';
-  }).join("");
+  var box=$("outline");box.innerHTML="";
+  pages.forEach(function(p,i){
+    var li=document.createElement("li");
+    li.innerHTML='<span class="n">'+(i+1)+'</span><div style="flex:1;min-width:0">'
+      +'<input data-f="title" value="'+esc(p.title)+'" aria-label="Judul halaman '+(i+1)+'">'
+      +'<textarea data-f="body" aria-label="Isi halaman '+(i+1)+'">'+esc(p.body)+'</textarea>'
+      +'<textarea data-f="desc" class="desc-in" aria-label="Deskripsi visual halaman '+(i+1)+'">'+esc(p.desc)+'</textarea></div>';
+    li.querySelectorAll("[data-f]").forEach(function(el){
+      el.addEventListener("input",function(){pages[i][el.dataset.f]=el.value;render();});
+    });
+    box.appendChild(li);
+  });
 }
 $("run").addEventListener("click",function(){
-  pages=buildPages($("topic").value);variants={};idx=0;
+  pages=buildPages($("topic").value,parseInt($("count").value,10)||5);variants={};idx=0;
   setStep(1);outlineRender();render();
-  $("status").textContent="Outline 5 halaman jadi (demo dipercepat; repo asli 15–30 detik). Sunting seperlunya, lalu generate sampul.";
+  $("status").textContent="Outline "+pages.length+" halaman jadi (demo dipercepat; repo asli 15–30 detik). Sunting judul/isi/deskripsi visual tiap halaman, lalu generate sampul.";
   $("genCover").disabled=false;$("genPages").disabled=true;$("regen").disabled=true;$("copyBox").hidden=true;
 });
 $("genCover").addEventListener("click",function(){
@@ -229,5 +260,12 @@ document.addEventListener("keydown",function(e){
   if(document.activeElement===$("topic"))return;
   if(e.key==="ArrowRight")go(idx+1);else if(e.key==="ArrowLeft")go(idx-1);
 });
-pages=buildPages($("topic").value);outlineRender();render();setStep(1);
+$("dl").addEventListener("click",function(){
+  var lines=["# "+$("topic").value.trim(),"","Set carousel "+pages.length+" halaman (rekreasi clean-room RedInk, outline templat lokal).",""];
+  pages.forEach(function(p,i){lines.push("## "+(i+1)+". "+p.title,"",p.body,"","Deskripsi visual: "+p.desc,"");});
+  if(!$("copyBox").hidden)lines.push("## Copywriting","",$("copyTitle").textContent,"",$("copyBody").textContent,"",$("copyTags").textContent,"");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/markdown"}));
+  a.download="redink-carousel-set.md";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+});
+pages=buildPages($("topic").value,5);outlineRender();render();setStep(1);
 </script></body></html>

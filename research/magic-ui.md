@@ -155,3 +155,14 @@ https://magicui.design/.
   dependencies hanya menyebut nama).
 - Font dan token warna global situs magicui.design (demo memakai netral
   shadcn: putih/#0a0a0a/#e5e5e5 sebagai padanan [LIKELY]).
+
+## Audit 1:1 2026-12-15 (tambahan)
+- Homepage dibuka ulang live: badge kini “🎉 Introducing Dither” (bukan
+  “✨ Introducing Magic UI”, itu contoh docs Animated Shiny Text), H1 dan
+  klaim 150+ sama, showcase berisi 21 entri diulang 4× (demo lama hanya
+  8 nama dengan detail sebagian basi) — demo diperbarui ke 21 entri.
+- Halaman docs Marquee dibuka ulang: props reverse/pauseOnHover/vertical
+  default false, repeat 4, instalasi `@magicui/marquee` [VERIFIED].
+- Registry shine-border/border-beam tidak berhasil dibuka ulang pada audit
+  ini (429 dari layanan fetch); parameter dossier sebelumnya tetap dipakai
+  dan ditandai belum terverifikasi ulang. Detail: `docs/audit-1-1/magic-ui.md`.

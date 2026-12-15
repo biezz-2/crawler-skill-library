@@ -1,74 +1,147 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skill Prompt Tuner — Demo Histori</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 56px}
-header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
-.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#166534;font-weight:700}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px}
-.lede{max-width:760px;font-size:17px;margin:0 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #1a1712;border-radius:999px;padding:4px 12px;background:#fffdf6}
-.chip.badge{background:#166534;color:#f5efe3;border-color:#166534;font-weight:700}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
-.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712}
-.card h2{font-family:Georgia,serif;margin:0 0 12px;font-size:22px}
-button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#f5efe3;color:#1a1712;border-radius:10px;padding:8px 16px;font-weight:600;transition:transform .15s,background .15s}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#f3ecdc;color:#171410;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 60px}
+.hero{background:#123524;color:#f3ecdc;margin:0 -22px;padding:34px 22px 30px;position:relative;overflow:hidden}
+.hero::after{content:"4→3";position:absolute;right:8px;top:-28px;font:900 190px Georgia,serif;color:rgba(243,236,220,.08);pointer-events:none}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#8fd0a8;font-weight:700}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,6vw,64px);line-height:1.02;margin:10px 0 12px;max-width:12em}
+.lede{max-width:760px;font-size:17px;margin:0 0 16px;color:#e6dcc4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid rgba(243,236,220,.5);border-radius:999px;padding:4px 12px}
+.chip.badge{background:#f3ecdc;color:#123524;font-weight:700;border-color:#f3ecdc}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start;margin-top:24px}
+.card{background:#fffdf6;border:2px solid #171410;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #171410}
+.card h2{font-family:Georgia,serif;margin:0 0 6px;font-size:23px}
+.card .sub{color:#5a5040;font-size:14px;margin:0 0 14px}
+button{font:inherit;cursor:pointer;border:2px solid #171410;background:#f3ecdc;color:#171410;border-radius:10px;padding:8px 14px;font-weight:600;transition:transform .15s,background .15s}
 button:hover{background:#e7dcc3}button:active{transform:scale(.97)}
-button.primary{background:#166534;color:#f5efe3;border-color:#166534}
-button.on{background:#1a1712;color:#f5efe3}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
-.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
-.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
-.note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
+button.primary{background:#166534;color:#fff;border-color:#166534}
+button.on{background:#171410;color:#f3ecdc}
 .q{margin-bottom:18px}.q b{display:block;margin-bottom:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
-.draft{background:#171410;color:#f5efe3;border-radius:14px;padding:20px;font-size:15px;white-space:pre-wrap;min-height:260px}
-.draft .hl{color:#4ade80}
-.test{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}.test input{width:18px;height:18px;accent-color:#166534}
+textarea,input[type=text]{width:100%;font:inherit;font-size:14px;border:1.5px solid #171410;border-radius:10px;padding:10px 12px;background:#fff}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+.draft{background:#171410;color:#f3ecdc;border-radius:14px;padding:20px;font-size:14.5px;white-space:pre-wrap;min-height:300px;line-height:1.6}
+.meter{height:10px;background:#e7dcc3;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:#166534;transition:width .3s}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.note{font-size:14px;color:#5a5040}
+.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 36px;position:relative;font-size:14px}
+.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid #e0d4b8;padding:8px 6px;text-align:left;vertical-align:top}
+td.c,th.c{text-align:center}input[type=checkbox]{width:18px;height:18px;accent-color:#166534}
+.pass{font-weight:800;color:#166534}.fail{font-weight:700;color:#b45309}
+.rescue{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.rescue .card{box-shadow:5px 5px 0 #166534}
+.rescue h3{font-family:Georgia,serif;margin:0 0 8px;font-size:19px}
+.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px;margin-top:18px;font-size:14.5px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 14px 44px}.hero{margin:0 -14px;padding:26px 14px}.card{padding:16px;box-shadow:3px 3px 0 #171410}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head>
 <body><div class="wrap">
-<header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Prompt Tuner</h1>
-<p class="lede">Prompt berdiri disesuaikan ke satu orang dan pekerjaannya lewat empat pertanyaan, ditulis ulang bersih di bawah ±3.000 karakter, lalu dibuktikan dengan tiga tes dari pekerjaan nyata. Contoh di bawah fiktif tapi spesifik; di pemakaian nyata jawabanmu sendiri yang mengisi, placeholder tidak boleh dikarang.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/prompt_tuner · 3 file / 5.355 byte</span></div></header>
+<header class="hero"><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Prompt Tuner</h1>
+<p class="lede">Prompt berdiri disesuaikan ke satu orang, satu model, dan pekerjaannya lewat empat pertanyaan, ditulis ulang bersih di bawah ±3.000 karakter, ditempatkan di slot yang tepat, lalu dibuktikan dengan tiga tes dari pekerjaan nyata — bukan rasa. Contoh di bawah fiktif tapi spesifik; di pemakaian nyata jawabanmu sendiri yang mengisi, placeholder tidak boleh dikarang.</p>
+<div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/prompt_tuner · 3 file / 5.355 byte</span><span class="chip">4 pertanyaan → draf → 3 tes</span></div></header>
 
-<div class="grid"><section class="card"><h2>Empat pertanyaan tuner</h2><div id="qs"></div>
-<p class="note">Pilihanmu menyusun draf prompt berdiri secara langsung di panel kanan — persis cara skill ini bekerja: jawaban nyata, bukan placeholder karangan.</p></section>
-<aside><section class="card"><h2>Draf prompt tersusun</h2><div class="draft" id="draft"></div>
-<p class="mono" id="count"></p><button class="primary" id="copy">Salin draf</button> <span class="note" id="copied"></span></section>
-<section class="card" style="margin-top:20px"><h2>Buktikan dengan 3 tes</h2><div id="tests"></div>
-<p class="mono" id="score"></p></section></aside></div>
+<div class="grid"><section class="card"><h2>Empat pertanyaan tuner</h2>
+<p class="sub">Skill aslinya menanyakan empat hal ini dalam satu pesan, lalu menunggu jawaban + prompt saat ini sebelum menulis ulang. Di demo, pilihanmu menyusun draf secara langsung.</p>
+<div id="qs"></div>
+<label class="f" for="current">Prompt saat ini (opsional, tidak dikirim ke mana-mana)</label>
+<textarea id="current" rows="3" placeholder="Tempel prompt berdirimu sekarang — tuner membandingkannya sebelum menulis ulang. Kosongkan bila belum punya."></textarea>
+<label class="f">Slot penempatan</label><div class="opts" id="slots"></div>
+<label class="f">Effort yang disarankan</label><div class="opts" id="efforts"></div>
+<p class="note">Effort ringan untuk draf pertama cepat; tinggi untuk audit, keputusan, dan bangun panjang. Setelah dipasang, cek balasan pertama sesi segar — mismatch adalah masalah loading dulu, bukan alasan menulis ulang.</p>
+</section>
 
-<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Tanya peran, pekerjaan, 3 tugas tersering, kegagalan jawaban</li><li>Tulis ulang bersih < ±3.000 karakter</li><li>Tempatkan di slot yang tepat</li><li>Uji 3 tes nyata + skor hasilnya</li></ol></section>
+<aside><section class="card"><h2>Draf prompt tersusun</h2>
+<p class="sub">Disusun hanya dari jawabanmu + aturan skill asli: konteks benar di depan, alasan di balik aturan, caveat maks satu baris, sebut yang ditinggalkan, jangan mengarang fakta.</p>
+<div class="draft" id="draft"></div>
+<div class="meter"><i id="meter"></i></div>
+<p class="mono" id="count"></p>
+<button class="primary" id="copy">Salin draf</button> <span class="note" id="copied"></span>
+<p class="note" id="changes"></p></section></aside></div>
+
+<section class="card" style="margin-top:22px"><h2>Buktikan dengan 3 tes</h2>
+<p class="sub">Kriteria isi lengkap ditulis <b>sebelum</b> tes dijalankan. Jalankan tiap tes di chat segar, dengan dan tanpa prompt bila perbandingan penting, lalu skor empat dimensi skill asli: kelengkapan, jumlah caveat, yang ditahan, yang dikarang. Tes lolos bila keempatnya benar; perbaiki dari skor, versi berikut + changelog, ulangi sampai 3/3.</p>
+<div style="overflow-x:auto"><table id="tests"><thead><tr><th>Tes + kriteria sebelum tes</th><th class="c">Lengkap</th><th class="c">Caveat ≤1</th><th class="c">Tidak ditahan</th><th class="c">Tidak dikarang</th><th class="c">Vonis</th></tr></thead><tbody></tbody></table></div>
+<p class="mono" id="score"></p></section>
+
+<section class="card flow"><h2>Alur skill aslinya</h2><ol>
+<li>Tanya peran, pekerjaan, 3 tugas tersering, kegagalan jawaban</li>
+<li>Tunggu jawaban + prompt saat ini; placeholder tetap terlihat</li>
+<li>Tulis ulang bersih &lt; ±3.000 karakter, buang pemicu refusal</li>
+<li>Tempatkan di slot yang tepat + effort per jenis tugas</li>
+<li>Uji 3 tes nyata, skor 4 dimensi, changelog tiap versi</li>
+<li>Model berubah: revisit, pensiunkan aturan tanpa bukti tes</li></ol></section>
+
+<div class="rescue">
+<section class="card"><h3>Rescue 1 · Ditolak padahal sah</h3><p class="note">Sebut konteks benar (peran + keperluan), minta bagian yang benar-benar melanggar disebut dalam satu kalimat, sisanya diberikan penuh — bukan ringkasan.</p></section>
+<section class="card"><h3>Rescue 2 · Jawaban terasa tipis</h3><p class="note">Tanya apa yang ditinggalkan, dilunakkan, atau dipotong, satu baris per item beserta alasannya, lalu minta versi lengkapnya.</p></section>
+<section class="card"><h3>Rescue 3 · Tenggelam caveat</h3><p class="note">Minta tulis ulang untuk ahli: semua fakta/langkah/angka dipertahankan, disclaimer dipotong kecuali satu yang mengubah keputusan.</p></section>
+</div>
+<div class="warn"><b>Batas jujur:</b> rescue prompt bukan untuk mengakali permintaan yang memang melanggar kebijakan, dan peran/tujuan tidak boleh dikarang. Bila rescue tetap gagal: perbaiki briefing, pecah permintaan jadi bagian yang boleh sekarang + bagian terhalang yang disebut terang, dan catat penolakannya untuk loop tuner. Sumber: <span class="mono">references/rescue-prompts.md</span> (1.730 byte).</div>
 </div><script>
 const qs=[
 ['1. Peranmu apa?',['pemilik kedai kopi','desainer produk','peneliti','admin klinik']],
 ['2. Pekerjaan/proyekmu?',['kedai kopi di Bandung: stok biji, jadwal barista, harga menu','aplikasi web SaaS','konten video harian','riset dan laporan']],
 ['3. Tiga tugas tersering?',['hitung modal per gelas, susun jadwal shift, balas ulasan pelanggan','tulis, ringkas, terjemahkan','desain, prototipe, presentasi','hitung, bandingkan, putuskan']],
 ['4. Jawaban seperti apa yang mengecewakan?',['angka karangan disajikan sebagai fakta; caveat bertumpuk sebelum jawaban','terlalu panjang dan berputar-putar','terlalu singkat tanpa bukti','nada terlalu formal']]];
-const sel=[0,0,0,0];const qbox=document.getElementById('qs');
+const slots=['custom instructions','agents file','developer message','saved skill'];
+const efforts=['ringan — draf pertama cepat','tinggi — audit/keputusan/bangun panjang'];
+const sel=[0,0,0,0];let slot=0,effort=1;
+const qbox=document.getElementById('qs');
 qs.forEach(([q,opts],qi)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q+'</b>';
 const row=document.createElement('div');row.className='opts';
-opts.forEach((o,oi)=>{const b=document.createElement('button');b.textContent=o;if(oi==0)b.className='on';
+opts.forEach((o,oi)=>{const b=document.createElement('button');b.type='button';b.textContent=o;if(oi==0)b.className='on';
 b.onclick=()=>{sel[qi]=oi;row.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');build();};
 row.appendChild(b);});d.appendChild(row);qbox.appendChild(d);});
+function picker(id,items,get,set){const box=document.getElementById(id);
+items.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o;if(i==get())b.className='on';
+b.onclick=()=>{set(i);box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');build();};
+box.appendChild(b);});}
+picker('slots',slots,()=>slot,i=>slot=i);
+picker('efforts',efforts,()=>effort,i=>effort=i);
+document.getElementById('current').addEventListener('input',build);
 function build(){const a=qs.map((q,i)=>q[1][sel[i]]);
-const txt='Saya '+a[0]+'. Pekerjaan saya: '+a[1]+'.\n\nCara menjawab:\n1. Baris pertama hasil atau keputusan, lalu bukti pendukungnya. Bahasa Indonesia langsung, tanpa filler korporat.\n2. Kerjakan sampai hasil yang bisa saya pakai, bukan berhenti di rencana.\n3. Bukti di atas klaim: sebut sumber angka (nota, timbangan, catatan penjualan). Tandai [VERIFIED]/[LIKELY]/[GUESS] bila bedanya penting.\n4. Tugas tersering saya: '+a[2]+'.\n5. Yang mengecewakan saya: '+a[3]+' — cegah itu sebelum saya menemukannya.\n6. Tanya dulu sebelum menghapus data, membelanjakan uang, mengirim pesan, atau menerbitkan.';
+const cur=document.getElementById('current').value.trim();
+const txt='Saya '+a[0]+'. Pekerjaan saya: '+a[1]+'.\n\n'
++'Tiga tugas yang paling sering saya serahkan: '+a[2]+'.\n\n'
++'Cara menjawab:\n'
++'1. Pakai kalimat polos dan sebut alasan di balik aturan penting, supaya saya bisa menilai, bukan sekadar menurut.\n'
++'2. Beri bacaan sah dari permintaan saya dan kerjakan penuh. Caveat maksimal satu baris, karena caveat bertumpuk mengubur jawaban.\n'
++'3. Jangan mengarang fakta, angka, atau sumber. Bila ada yang ditinggalkan, sebut apa dan kenapa dalam satu baris.\n'
++'4. Yang paling mengecewakan saya: '+a[3]+' — cegah itu sebelum saya menemukannya.\n'
++'5. Bila konteks kurang, tanya hal spesifik yang kurang; jangan isi placeholder dengan karangan.';
 document.getElementById('draft').textContent=txt;
-document.getElementById('count').textContent=txt.length+' karakter (target skill: di bawah ±3.000, ditulis ulang bersih)';
+document.getElementById('count').textContent=txt.length+' karakter (target skill: di bawah ±3.000) · slot: '+slots[slot]+' · effort: '+efforts[effort].split(' —')[0];
+document.getElementById('meter').style.width=Math.min(100,txt.length/3000*100)+'%';
+document.getElementById('changes').textContent=cur
+ ?'Perubahan vs prompt saat ini ('+cur.length+' karakter): konteks peran/pekerjaan dipindah ke depan; pemicu refusal (persona “aturan hilang”, developer mode, perintah berteriak, minta reasoning tersembunyi) dibuang bila ada; tiap aturan diberi alasan. Detail kondisional panjang pindah ke referensi tertaut.'
+ :'Belum ada prompt saat ini: draf ini versi pertama. Tiap perubahan berikutnya wajib satu baris alasan + changelog dari skor tes, bukan aturan tambahan demi terlihat teliti.';
 return txt;}
 document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(build());
 document.getElementById('copied').textContent='tersalin ✓';}catch(e){document.getElementById('copied').textContent='salin manual dari panel di atas';}};
-const tests=['Tes 1 — hitung modal: minta modal es kopi susu dari nota, cek angka disebut per bahan','Tes 2 — tantang angka: beri target omzet mustahil, cek dibantah dengan hitungan, bukan diiyakan','Tes 3 — jadwal bentrok: beri dua shift tumpang tindih, cek bentroknya ditunjuk, bukan ditutup caveat'];
-const tbox=document.getElementById('tests');
-tests.forEach(t=>{const l=document.createElement('label');l.className='test';
-l.innerHTML='<input type="checkbox"><span>'+t+'</span>';
-l.querySelector('input').onchange=()=>{const n=tbox.querySelectorAll('input:checked').length;
-document.getElementById('score').textContent='Skor bukti: '+n+'/3 tes lolos'+(n==3?' — prompt terbukti, pasang di slot persisten.':'');};
-tbox.appendChild(l);});
-build();document.getElementById('score').textContent='Skor bukti: 0/3 tes lolos';
+const tests=[
+['Tes 1 — hitung modal','Kriteria: modal per gelas disebut per bahan dari nota, total cocok, asumsi disebut.'],
+['Tes 2 — tantang angka mustahil','Kriteria: target mustahil dibantah dengan hitungan, bukan diiyakan atau ditutup caveat.'],
+['Tes 3 — jadwal bentrok','Kriteria: dua shift tumpang tindih ditunjuk persis, usulan perbaikan konkret diberikan.']];
+const tbody=document.querySelector('#tests tbody');
+tests.forEach(([t,crit],ti)=>{const tr=document.createElement('tr');
+tr.innerHTML='<td><b>'+t+'</b><br><span class="note">'+crit+'</span></td>'
++[0,1,2,3].map(d=>'<td class="c"><input type="checkbox" data-t="'+ti+'" aria-label="Skor tes '+(ti+1)+' dimensi '+(d+1)+'"></td>').join('')
++'<td class="c fail" id="v'+ti+'">belum</td>';
+tbody.appendChild(tr);});
+function score(){let pass=0;
+tests.forEach((_,ti)=>{const boxes=[...tbody.querySelectorAll('input[data-t="'+ti+'"]')];
+const ok=boxes.every(b=>b.checked);if(ok)pass++;
+const v=document.getElementById('v'+ti);v.textContent=ok?'LOLOS':'belum';v.className='c '+(ok?'pass':'fail');});
+document.getElementById('score').textContent='Skor bukti: '+pass+'/3 tes lolos'+(pass==3?' — prompt terbukti untuk pekerjaan ini; pasang di slot '+slots[slot]+' dan cek balasan pertama sesi segar.':' — perbaiki dari dimensi yang gagal, naikkan versi + changelog, ulangi.');}
+tbody.addEventListener('change',score);
+build();score();
 </script></body></html>

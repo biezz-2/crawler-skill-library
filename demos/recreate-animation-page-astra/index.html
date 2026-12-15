@@ -2,18 +2,33 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recreate Animation Page — Dua Format Vertikal (Bruno)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101014;color:#ece9e2;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:#ece9e2;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+background:radial-gradient(900px 520px at 18% -6%,#3a1420,transparent 60%),
+radial-gradient(900px 520px at 86% 4%,#14263a,transparent 60%),#0c0c10}
 button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #e8b33c;outline-offset:2px}
 .wrap{max-width:1120px;margin:auto;padding:26px 20px 42px}
 .lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#e8b33c}
-h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:6px 0 8px;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.04;margin:8px 0 10px;letter-spacing:-.025em;max-width:20ch}
 .sub{max-width:84ch;margin:0 0 14px;color:#b6b2a6}.sub b{color:#ece9e2}
 .sistem{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font:700 12.5px ui-monospace,monospace}
 .sistem span{border:1.5px solid #34343e;border-radius:999px;padding:5px 12px;background:#17171e}
 .frames{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 @media(max-width:760px){.frames{grid-template-columns:1fr}}
-.frame{position:relative;max-width:420px;margin:auto;width:100%;aspect-ratio:9/16;background:#000;
- border:1px solid #34343e;border-radius:22px;overflow:hidden;box-shadow:0 22px 50px #000a}
+.frame{position:relative;max-width:440px;margin:auto;width:100%;aspect-ratio:9/16;background:#000;
+ border:1px solid #3d3d4a;border-radius:26px;overflow:hidden;
+ box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 6px #17171e,0 0 90px var(--glow,#b3231b33)}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
+ background-image:repeating-conic-gradient(#000 0 .0001turn,#fff .0002turn .0003turn);background-size:3px 3px}
+.tc{position:absolute;top:14px;left:16px;z-index:3;font:700 12px ui-monospace,monospace;letter-spacing:.14em;
+ color:#f4f1e6;background:rgba(5,5,9,.66);padding:6px 11px;border-radius:99px}
+.tc i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:8px;
+ animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.qc{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.qc figure{margin:0}.qc canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:10px;
+ border:1px solid #34343e;background:#000}
+.qc figcaption{max-width:none;margin:6px 0 0;font:11px ui-monospace,monospace;color:#8f8b7e;text-align:center}
+@media(max-width:700px){.qc{grid-template-columns:repeat(3,1fr)}}
 .frame canvas{width:100%;height:100%;display:block}
 figcaption{max-width:420px;margin:12px auto 0;color:#b6b2a6;font-size:14px}
 figcaption b{color:#ece9e2}
@@ -48,7 +63,8 @@ ul.params b{color:#e8b33c}
 
 <div class="frames">
 <figure style="margin:0">
-<div class="frame">
+<div class="frame" style="--glow:#b3231b40">
+<span class="tc" style="left:auto;right:16px;top:150px"><i></i>720×1280 · 30FPS</span>
 <canvas id="horor" width="720" height="1280" aria-label="Format horor vektor datar: kamar gelap, pintu terbuka, notepad aturan, HUD game"></canvas>
 <div class="vote" id="vote">
 <p>Kartu voting — buka pintunya?</p>
@@ -65,7 +81,8 @@ kartu voting interaktif di akhir beat.</figcaption>
 </figure>
 
 <figure style="margin:0">
-<div class="frame">
+<div class="frame" style="--glow:#e8b33c33">
+<span class="tc"><i></i>16:9 DALAM 9:16</span>
 <canvas id="drive" width="720" height="1280" aria-label="Format menyetir malam low-poly: 16 banding 9 dalam frame vertikal, bar hitam caption"></canvas>
 </div>
 <figcaption><b>(b) Menyetir malam low-poly prosedural.</b> Scene 16:9 di dalam frame vertikal,
@@ -74,6 +91,12 @@ tanpa voice — audio hanya kejadian layar (di demo ini: tanpa audio).</figcapti
 </figure>
 </div>
 
+<section class="panel" style="margin-top:26px">
+<h2>6 still QC sebelum render penuh</h2>
+<p>Parameter penulis: periksa enam still dulu, baru render. Strip ini dirender dari fungsi
+scene yang sama pada enam titik waktu — bukan frame asli akun contoh.</p>
+<div class="qc" id="qc"></div>
+</section>
 <div class="controls">
 <button id="toggle" type="button">❚❚ Jeda kedua format</button>
 <span class="state" id="state">720×1280 · 30fps target render · canvas prosedural</span>
@@ -325,7 +348,10 @@ function frame(now){
   drawHoror(cH,t);drawDrive(cD,t);
   if(playing)raf=requestAnimationFrame(frame);
 }
+let elapsed=0;
 function setPlaying(p){
+  if(!p&&playing)elapsed=frozen+(performance.now()-t0)/1000;
+  if(p)frozen=elapsed||frozen;
   playing=p;
   $("toggle").textContent=p?"❚❚ Jeda kedua format":"▶ Putar kedua format";
   $("state").textContent=reduced?"reduced-motion: frame diam, voting tetap bisa diklik":
@@ -346,4 +372,12 @@ document.querySelectorAll("#vote button").forEach(b=>{
       :"Kamu memilih JANGAN · contoh hasil: 38% buka / 62% jangan";
   };
 });
+/* 6 still QC: tiga horor + tiga menyetir dari fungsi scene yang sama */
+(function(){
+ const qc=$("qc"),times=[[drawHoror,1.2,"horor · hook"],[drawHoror,6.5,"horor · sosok"],
+ [drawHoror,11,"horor · kedip"],[drawDrive,1.5,"shot 1"],[drawDrive,7.5,"shot 3"],[drawDrive,10.5,"shot 4"]];
+ qc.innerHTML=times.map((x,i)=>`<figure><canvas width="360" height="640" data-qc="${i}"></canvas><figcaption>${x[2]}</figcaption></figure>`).join("");
+ document.querySelectorAll("[data-qc]").forEach((cv,i)=>{
+   const g=cv.getContext("2d");g.scale(0.5,0.5);times[i][0](g,times[i][1]);});
+})();
 </script></body></html>

@@ -64,6 +64,15 @@ body[data-style="realism"] .frame svg,body[data-style="realism"] .pcard svg{filt
 body[data-style="ink"] .frame svg,body[data-style="ink"] .pcard svg{filter:grayscale(.92) contrast(1.18) sepia(.24)}
 @media(max-width:880px){.stage{grid-template-columns:1fr}.panels{grid-template-columns:repeat(3,1fr)}.stat{flex-basis:30%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.filmstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:22px 0 4px}
+.filmstrip figure{margin:0;aspect-ratio:16/10;border:1.5px solid var(--line);border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(160deg,#1b2a4a,#0a0e18)}
+.filmstrip figure:nth-child(2){background:linear-gradient(160deg,#3a2a12,#14100a)}.filmstrip figure:nth-child(3){background:linear-gradient(160deg,#123a34,#081412)}
+.filmstrip figure:nth-child(4){background:linear-gradient(160deg,#3d1730,#160a12)}.filmstrip figure:nth-child(5){background:linear-gradient(160deg,#2a3a12,#101408)}
+.filmstrip figure:nth-child(6){background:linear-gradient(160deg,#ffb454,#b45f16)}
+.filmstrip figcaption{position:absolute;left:8px;bottom:6px;font:700 10px ui-monospace,monospace;letter-spacing:.1em;color:#fff}
+.filmstrip figure:not(:last-child):after{content:"→";position:absolute;right:6px;top:4px;color:var(--acc);font-weight:800}
+@media(max-width:700px){.filmstrip{grid-template-columns:repeat(3,1fr)}}
 </style></head><body data-style="anime"><div class="wrap">
 <header class="top"><span>0xsline/StoryGen-Atelier · Apache-2.0 · rekreasi prosedural</span><span class="badge">Video · storyboard → film</span></header>
 <h1>Panel diam, dirangkai jadi <em>film</em>.</h1>
@@ -77,7 +86,7 @@ body[data-style="ink"] .frame svg,body[data-style="ink"] .pcard svg{filter:grays
 </div>
 
 <div class="stage">
-<section aria-label="Layar film">
+<div style="grid-column:1/-1"><div class="filmstrip" aria-label="Enam shot storyboard menjadi rantai interpolasi"><figure><svg viewBox="0 0 64 72" style="position:absolute;inset:6px auto auto 50%;transform:translateX(-50%);height:62%" aria-hidden="true"><path d="M8 44 L32 18 L56 44 Z M18 44h28v22H18z" fill="none" stroke="#f6f1e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>SHOT 1 · STASIUN</figcaption></figure><figure><svg viewBox="0 0 64 72" style="position:absolute;inset:6px auto auto 50%;transform:translateX(-50%);height:62%" aria-hidden="true"><path d="M26 14h12M22 22h20v30H22zM32 30v14" fill="none" stroke="#f6f1e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>SHOT 2 · LENTERA</figcaption></figure><figure><svg viewBox="0 0 64 72" style="position:absolute;inset:6px auto auto 50%;transform:translateX(-50%);height:62%" aria-hidden="true"><path d="M10 24h44v24H10zM16 56l6-8M48 56l-6-8" fill="none" stroke="#f6f1e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>SHOT 3 · KERETA</figcaption></figure><figure><svg viewBox="0 0 64 72" style="position:absolute;inset:6px auto auto 50%;transform:translateX(-50%);height:62%" aria-hidden="true"><path d="M8 52h48M14 52V28M50 52V28M14 28h36" fill="none" stroke="#f6f1e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>SHOT 4 · PERON</figcaption></figure><figure><svg viewBox="0 0 64 72" style="position:absolute;inset:6px auto auto 50%;transform:translateX(-50%);height:62%" aria-hidden="true"><path d="M18 16l-4 12M32 14l-4 12M46 16l-4 12M14 44h36" fill="none" stroke="#f6f1e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>SHOT 5 · HUJAN</figcaption></figure><figure><svg viewBox="0 0 64 72" style="position:absolute;inset:6px auto auto 50%;transform:translateX(-50%);height:62%" aria-hidden="true"><path d="M12 50a20 20 0 0 1 40 0M6 58h52" fill="none" stroke="#f6f1e2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>SHOT 6 · FAJAR</figcaption></figure></div><p class="note">5 pasangan A→B dianalisis Gemini, di-generate Veo paralel, shot 6 menutup dengan closing shot — lalu concat <code>-c copy</code> jadi <code>full_story_xxx.mp4</code>.</p></div><section aria-label="Layar film">
 <div class="screen" id="screen">
 <div class="letterbox lb-t"></div><div class="letterbox lb-b"></div>
 <div class="shottag" id="shottag">Shot 1 / 6 · Stasiun terakhir</div>
@@ -132,7 +141,10 @@ body[data-style="ink"] .frame svg,body[data-style="ink"] .pcard svg{filter:grays
 <li>Model preview bisa berubah; uji satu pasangan sebelum paralel penuh.</li>
 </ul></section>
 </div>
-<footer>Rekreasi orisinal untuk crawler-skill-library: panel, cerita, dan transisi digambar/ditulis ulang prosedural; frame dan video contoh repo tidak disalin. Fidelitas: 1:1 dengan deviasi tercatat — interpolation chain, model, dan port mengikuti README repo; medium visual bukan hasil Gemini/Veo, durasi transisi angka demo. Dossier: research/storygen-atelier.md.</footer>
+<section class="card"><h2>Log + galeri (fitur README)</h2><div class="cols" style="margin-top:0">
+<div><h3>Logs Dashboard</h3><ul><li>Log video + log storyboard persisten <b>SQLite</b> (better-sqlite3): lihat, ekspor, hapus.</li><li>Backend Express + fluent-ffmpeg di <code>:3005</code>; frontend React + Vite + Mantine di <code>:5180</code>.</li><li><code>./start_servers.sh</code> cek Node 18+/npm/ffmpeg, install dependensi pertama kali, tunggu kedua port menjawab. macOS: <code>start_macos.command</code>.</li></ul></div>
+<div><h3>Galeri + env</h3><ul><li>Galeri: simpan, muat, hapus storyboard + video hasil.</li><li><code>VERTEX_LOCATION=us-central1</code> · <code>PORT=3005</code> di <code>backend/.env</code>.</li><li>MiniMax opsional: MiniMax-M3 (teks), image-01 (frame), MiniMax-H3 2K (klip); gambar/video otomatis pindah ke MiniMax bila <code>MINIMAX_API_KEY</code> terisi.</li><li>Panduan prompt bawaan: <code>guide/VideoGenerationPromptGuide.md</code>.</li></ul></div></div>
+<p class="note">Panel ini ringkasan fitur README repo (commit 033e0c6) — demo tidak menjalankan Gemini/Veo dan tidak menyimpan log sungguhan.</p></section><footer>Rekreasi orisinal untuk crawler-skill-library: panel, cerita, dan transisi digambar/ditulis ulang prosedural; frame dan video contoh repo tidak disalin. Fidelitas: 1:1 dengan deviasi tercatat — interpolation chain, model, dan port mengikuti README repo; medium visual bukan hasil Gemini/Veo, durasi transisi angka demo. Dossier: research/storygen-atelier.md.</footer>
 </div>
 <script>
 "use strict";

@@ -16,10 +16,13 @@ a{color:inherit}
 .topbar .gh:hover{background:#fafafa}
 main{max-width:1200px;margin:auto;padding:0 24px 64px}
 .hero{text-align:center;padding:72px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:-40px -120px auto;height:420px;pointer-events:none;
+ background:radial-gradient(420px 220px at 28% 0,rgba(255,170,64,.20),transparent 65%),radial-gradient(460px 240px at 74% 0,rgba(156,64,255,.18),transparent 65%)}
+.hero>*{position:relative}
 .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #e5e5e5;border-radius:999px;padding:5px 14px 5px 6px;font-size:13px;background:#fafafa;text-decoration:none}
 .badge b{background:#0a0a0a;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600}
 /* AnimatedShinyText: shimmerWidth=100, animate 8s infinite, keyframes persis registry */
-.shiny{--shiny-width:100px;color:rgba(82,82,82,.7);background-image:linear-gradient(to right,transparent,rgba(0,0,0,.8) 50%,transparent);background-size:var(--shiny-width) 100%;background-position:0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;animation:shiny-text 8s infinite}
+.shiny{--shiny-width:100px;color:rgba(64,64,64,.88);background-image:linear-gradient(to right,transparent,rgba(0,0,0,.8) 50%,transparent);background-size:var(--shiny-width) 100%;background-position:0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;animation:shiny-text 8s infinite;animation-delay:-2.4s}
 @keyframes shiny-text{0%,90%,100%{background-position:calc(-100% - var(--shiny-width)) 0}30%,60%{background-position:calc(100% + var(--shiny-width)) 0}}
 .hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 16px;font-weight:700}
 .hero p.lead{font-size:clamp(16px,2vw,19px);color:#525252;line-height:1.6;max-width:62ch;margin:0 auto 28px}
@@ -38,7 +41,7 @@ main{max-width:1200px;margin:auto;padding:0 24px 64px}
 .beam{pointer-events:none;position:absolute;inset:0;border-radius:inherit;border:1px solid transparent;
  -webkit-mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);-webkit-mask-clip:padding-box,border-box;-webkit-mask-composite:source-in;
  mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);mask-clip:padding-box,border-box;mask-composite:intersect}
-.beam i{position:absolute;width:50px;aspect-ratio:1;background:linear-gradient(to left,#ffaa40,#9c40ff,transparent);offset-path:rect(0 auto auto 0 round 50px);animation:beam 6s linear infinite}
+.beam i{position:absolute;width:50px;aspect-ratio:1;background:linear-gradient(to left,#ffaa40,#9c40ff,transparent);offset-path:rect(0 auto auto 0 round 50px);animation:beam 6s linear infinite;animation-delay:-1.2s}
 .beam i.rev{animation-direction:reverse;animation-delay:-3s}
 @keyframes beam{from{offset-distance:0%}to{offset-distance:100%}}
 .beam-card h3{margin:0 0 6px;font-size:17px}.beam-card p{margin:0;color:#525252;line-height:1.6;font-size:14.5px}
@@ -67,16 +70,16 @@ section.comp{margin-top:72px}
 /* MagicCard gradient: gradientSize=200 gradientColor #262626 opacity .8, border #9E7AFF→#FE8BBB, opacity transition .3s */
 .magic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
 @media(max-width:820px){.magic-grid{grid-template-columns:1fr}}
-.magic{position:relative;overflow:hidden;border-radius:14px;border:1px solid transparent;background:#fff;padding:22px;isolation:isolate}
+.magic{position:relative;overflow:hidden;border-radius:14px;border:1px solid transparent;background:#0a0a0a;color:#fafafa;padding:22px;isolation:isolate}
 .magic::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:1;pointer-events:none;
- background:radial-gradient(200px circle at var(--mx,-200px) var(--my,-200px),#9E7AFF,#FE8BBB,#e5e5e5 100%);
+ background:radial-gradient(200px circle at var(--mx,-200px) var(--my,-200px),#9E7AFF,#FE8BBB,#262626 100%);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .magic::after{content:"";position:absolute;inset:1px;border-radius:inherit;z-index:0;opacity:0;transition:opacity .3s;pointer-events:none;
  background:radial-gradient(200px circle at var(--mx,-200px) var(--my,-200px),#262626,transparent 100%)}
 .magic:hover::after{opacity:.8}
 .magic>*{position:relative;z-index:2}
-.magic h3{margin:0 0 8px;font-size:16px}.magic p{margin:0;color:#525252;font-size:14px;line-height:1.6}
-.magic .ic{width:36px;height:36px;border-radius:9px;background:#0a0a0a;color:#fff;display:grid;place-items:center;margin-bottom:14px;font-size:17px}
+.magic h3{margin:0 0 8px;font-size:16px}.magic p{margin:0;color:#d4d4d4;font-size:14px;line-height:1.6}
+.magic .ic{width:36px;height:36px;border-radius:9px;background:#fafafa;color:#0a0a0a;display:grid;place-items:center;margin-bottom:14px;font-size:17px}
 /* ShineBorder: duration=14 shineColor array, borderWidth=1 — conic berputar di tepi */
 .shine-card{position:relative;border-radius:16px;padding:1px;overflow:hidden;max-width:440px;width:100%;background:#e5e5e5;isolation:isolate}
 .shine-card::before{content:"";position:absolute;inset:-120%;z-index:-1;
@@ -107,7 +110,7 @@ section.comp{margin-top:72px}
 </div></div>
 <main>
   <div class="hero">
-    <a class="badge" href="https://magicui.design/" target="_blank" rel="noopener"><b>Baru</b><span class="shiny">✨ Introducing Magic UI — komponen animasi siap salin-tempel</span><span aria-hidden="true">›</span></a>
+    <a class="badge" href="https://magicui.design/" target="_blank" rel="noopener"><span class="shiny">🎉 Introducing Dither</span><span aria-hidden="true">›</span></a>
     <h1>UI library for<br>Design Engineers</h1>
     <p class="lead"><b>150+</b> komponen dan efek animasi gratis &amp; open-source, dibangun dengan <b>React</b>, <b>TypeScript</b>, <b>Tailwind CSS</b>, dan <b>Motion</b>. Pendamping sempurna untuk <b>shadcn/ui</b> — pasang per komponen lewat registry, bukan paket monolit.</p>
     <div class="cta-row">
@@ -133,7 +136,7 @@ section.comp{margin-top:72px}
   <div class="showcase" id="marquee">
     <h2>Showcase — perusahaan yang memakai Magic UI untuk landing page mereka</h2>
     <div class="marquee" id="marqueeEl" aria-label="Marquee showcase, berhenti saat di-hover"></div>
-    <p class="props"><b>Marquee</b> · --duration:40s · --gap:1rem · repeat:4 · pauseOnHover · keyframes translateX(0 → calc(-100% - var(--gap))) linear infinite</p>
+    <p class="props"><b>Marquee</b> · --duration:40s · --gap:1rem · repeat:4 · pauseOnHover diaktifkan di demo (default komponen: false) · keyframes translateX(0 → calc(-100% - var(--gap))) linear infinite · showcase 21 entri homepage 2026-12-15, chip teks bukan logo SVG asli</p>
   </div>
 
   <section class="comp" id="magic-card">
@@ -152,7 +155,7 @@ section.comp{margin-top:72px}
         <button class="btn dark" type="submit" style="width:100%;justify-content:center">Masuk</button>
       </div></form>
     </div>
-    <p class="props"><b>ShineBorder</b> · duration:14 · borderWidth:1 · shineColor: string | string[] (di sini #ffaa40 + #9c40ff) · <b>AnimatedShinyText</b> di badge hero: shimmerWidth:100 · 8s infinite</p>
+    <p class="props"><b>ShineBorder</b> · duration:14 · borderWidth:1 · shineColor: string | string[] (di sini #ffaa40 + #9c40ff) · <b>AnimatedShinyText</b> di badge hero (teks badge homepage kini “🎉 Introducing Dither”; contoh docs komponen: “✨ Introducing Magic UI”): shimmerWidth:100 · 8s infinite</p>
   </section>
 
   <section class="comp" id="animated-beam">
@@ -180,13 +183,14 @@ section.comp{margin-top:72px}
 <script>
 "use strict";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STATIC=new URLSearchParams(location.search).has("static"); /* QA/screenshot: ticker langsung final */
 const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)};
 document.getElementById("copyInstall").onclick=async()=>{
   try{await navigator.clipboard.writeText(document.getElementById("installCmd").textContent);toast("Perintah instalasi disalin.")}
   catch(e){toast("Clipboard ditolak browser — salin manual dari kotak hitam.")}
 };
 /* Marquee: repeat=4 persis registry; isi = showcase dari homepage aslinya */
-const SHOWCASE=[["anara.com","YC S24","#0a0a0a"],["infisical.com","YC W23 · $2.8M","#f5c518"],["langfuse.com","YC W23 · $4M","#1c3d5a"],["aomni.com","Seed round","#2563eb"],["cognosys.ai","Google Ventures · $2M","#7c3aed"],["million.dev","YC W24","#db2777"],["llm.report","Vercel AI Accelerator 2023","#059669"],["overlayui.vercel.app","Component Library","#ea580c"]];
+const SHOWCASE=[["anara.com","YC S24","#0a0a0a"],["aomni.com","Raised seed round","#2563eb"],["Aryan Karma","Personal Portfolio","#404040"],["cognosys.ai","Backed by Google Ventures, raised $2M","#7c3aed"],["Darshan Paccha","Personal Portfolio","#404040"],["elhussary","Personal Portfolio","#404040"],["guarahooks.com","Open Source Project","#059669"],["infisical.com","YC W23, raised $2.8M","#b45309"],["langfuse.com","YC W23, raised $4M","#1c3d5a"],["llm.report","Vercel AI Accelerator 2023, won $120k","#059669"],["lyra.marqraft.com","Bootstrapped","#db2777"],["imiles.me","Personal Portfolio","#404040"],["million.dev","YC W24","#db2777"],["Overlay UI","Component Library","#ea580c"],["PulpSense.com","n8n Expert Partner","#2563eb"],["querylab.ai","Bootstrapped","#7c3aed"],["robot-toast","Open-source library","#059669"],["trysherpa.bot","Bootstrapped","#b45309"],["undrstnd.dev","StartUp Act Tunisia","#1c3d5a"],["writora.xyz","Open Source Project","#404040"],["shawn","Portfolio site","#404040"]];
 const mq=document.getElementById("marqueeEl");
 for(let r=0;r<4;r++){
   const track=document.createElement("div");track.className="track";if(r>0)track.setAttribute("aria-hidden","true");
@@ -196,11 +200,12 @@ for(let r=0;r<4;r++){
 /* NumberTicker: spring damping=60 stiffness=100 (Motion useSpring), once saat in-view */
 function ticker(el){
   const target=+el.dataset.ticker;
-  if(reduced){el.textContent=target.toLocaleString("en-US");return}
+  if(reduced||STATIC){el.textContent=target.toLocaleString("en-US");return}
   let x=0,v=0,last=performance.now();
   (function step(now){
-    const dt=Math.min(.032,(now-last)/1000);last=now;
-    const F=-100*(x-target)-60*v;v+=F*dt;x+=v*dt;
+    let dt=Math.min(.5,(now-last)/1000);last=now;
+    while(dt>0){const h=Math.min(dt,.008);dt-=h;
+      const F=-100*(x-target)-60*v;v+=F*h;x+=v*h;}
     el.textContent=Math.round(x).toLocaleString("en-US");
     if(Math.abs(x-target)>.05||Math.abs(v)>.05)requestAnimationFrame(step);
     else el.textContent=target.toLocaleString("en-US");
@@ -230,7 +235,7 @@ center.style.left="calc(50% - 32px)";center.style.top="88px";stage.appendChild(c
 if(!reduced){
   document.querySelectorAll(".pulse").forEach((p,i)=>{
     const len=p.getTotalLength();p.style.strokeDasharray=`70 ${len}`;
-    p.animate([{strokeDashoffset:70},{strokeDashoffset:-len}],{duration:5000,iterations:Infinity,delay:i*420,easing:"linear"});
+    p.animate([{strokeDashoffset:70},{strokeDashoffset:-len}],{duration:5000,iterations:Infinity,delay:0,easing:"linear"});
   });
 }
 document.getElementById("loginForm").addEventListener("submit",e=>{

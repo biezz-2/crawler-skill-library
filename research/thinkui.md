@@ -95,3 +95,17 @@ keputusan editorial sendiri, bukan klaim meniru tampilan thinkui.xyz).
 
 **1:1 dengan deviasi tercatat** untuk struktur, prinsip, angka, dan alur;
 visual situs asli tidak terverifikasi dan tidak diklaim.
+
+## Audit 1:1 2026-12-15 (sore) — visual sumber kini terukur
+
+Homepage dibuka ulang (HTTP 200, 79.018 byte; 44 aset diunduh via curl ke
+mirror lokal lalu dirender headless karena browser subagen tidak menembus
+proxy egress). Token CSS asli: `--bg:#141414`, `--cream:#f0dcc8`,
+`--text:#f7f7f7`, Instrument Sans, display clamp(44px,7.2vw,92px);
+computed h1 92px/500. Hero: kabut plum/magenta, nav pill kaca, CTA pill
+krem, slider Without/With, statistik korpus. Demo lama (kertas koran +
+Georgia + merah bata) **salah identitas** dan ditulis ulang mengikuti token
+ini + slider perbandingan seret. Deviasi tersisa: teks Indonesia, font
+stack tanpa bundel berkas, kabut gradien CSS, mock orisinal, Motion Pro
+tidak direkreasi, MCP nyata belum teruji tanpa akun.
+Laporan: `docs/audit-1-1/thinkui.md`. Vonis: **1:1 dengan deviasi tercatat**.

@@ -42,6 +42,8 @@ scroll((p) => { bar.style.transform = `scaleX(${p})`; });
 - Berbasis durasi: `duration` default 0.3s (0.8s banyak keyframe), `bounce`
   default 0.25 rentang -1..1 (0 = tanpa overshoot, negatif = overdamped).
   Keduanya diabaikan bila stiffness/damping/mass diset.
+- Contoh homepage motion.dev [VERIFIED 2026-12-15]: `useSpring`
+  stiffness 200, damping 18, mass 1 untuk mengikuti pointer.
 - Preset rasa [LIKELY pola umum]: snappy 500/30, smooth 300/25, gentle 200/20,
   bouncy 400/15. Tanpa bounce: damping ≥ 2×√stiffness.
 - Spring mewarisi velocity gestur/animasi berjalan — interupsi terasa alami;
@@ -65,3 +67,11 @@ Jangan campur `framer-motion` lama dengan `motion/react`. Spring damping terlalu
 kecil untuk UI serius = memantul berlebihan. Uji gestur di perangkat nyata.
 Fallback bila CDN ESM gagal: konten tetap terbaca. Dossier:
 `research/motion-motiondivision.md`.
+
+## Untuk agen (README repo, dicek 2026-12-15)
+
+`npx motion-ai` memasang skill `/motion` gratis (MIT) + MCP server
+Motion; MCP `https://mcp.motion.dev` gratis tanpa akun. Motion+
+dan Motion Studio berbayar — contoh/API premiumnya jangan disalin.
+Demo library memvendor bundle ESM lokal: sajikan lewat HTTP,
+`file://` memblokir modul ES lokal sehingga fallback tampil.

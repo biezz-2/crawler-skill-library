@@ -86,3 +86,14 @@ parameter persis docs (default 100/10/1 dan preset yang dilabeli), termasuk
 interupsi dan velocity dari gestur.
 
 Catatan verifikasi 2026-12-15: CDN ESM HTTP 200 via curl [VERIFIED], tetapi Chromium headless di VM ini tidak bisa autentikasi proxy egress sehingga import gagal headless dan fallback tampil; logika demo diverifikasi dengan mirror bundle CDN yang sama (motion-dom/motion-utils) di /tmp — spring/inView/scroll terpasang tanpa error [VERIFIED].
+
+## Audit 1:1 2026-12-15
+
+Repo dibuka ulang: HEAD tetap `9d1c2fb`, MIT. Homepage motion.dev:
+contoh spring `useSpring` 200/18/1 — ditambah sebagai preset
+berlabel sumber di demo. Cacat lama: screenshot demo menampilkan
+banner fallback karena diambil lewat `file://` (modul ES lokal
+terblokir); velocity lepas drag digabung `Math.hypot` sehingga
+arah hilang — kini per sumbu x/y/rotate. Reduced-motion kini juga
+mematikan animasi inView. Screenshot audit diambil lewat HTTP
+lokal agar vendor benar-benar termuat.

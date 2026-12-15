@@ -89,3 +89,8 @@ catatan yang tenang dibangun dari pola paywall trial hasil
 - [ ] Keputusan bisa ditunjuk buktinya.
 - [ ] Kunci aman di konfigurasi lokal/env.
 - [ ] Dibandingkan di desktop + mobile.
+
+## Audit 1:1 2026-12-15
+
+Lihat `docs/audit-1-1/thinkui.md` untuk bukti screenshot sumber vs hasil,
+perbedaan yang diperbaiki, deviasi + sebab, dan vonis fidelitas terbaru.

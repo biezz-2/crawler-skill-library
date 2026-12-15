@@ -62,3 +62,8 @@ sheet 4:3 3x2, edit contoh 0-4/4-7/7-10 dtk, warna -3/+2/-6, pace 1,15x,
 ekspor 1080x1920) beserta pemetaan proof vs kit dan deviasinya (tanpa berkas
 Turn, suara antar klip belum terverifikasi, sheet terpotong/bergaris).
 Jangan salin isi/prompt PDF ke repo publik.
+
+## Audit 1:1 2026-12-15
+
+Lihat `docs/audit-1-1/hist-sam-ai-ugc-test.md` untuk bukti screenshot sumber vs hasil,
+perbedaan yang diperbaiki, deviasi + sebab, dan vonis fidelitas terbaru.

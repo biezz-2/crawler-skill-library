@@ -110,3 +110,11 @@ diterapkan ulang dalam HTML/CSS/JS orisinal, atribusi tetap dicantumkan.
 4. Font Geist tidak dimuat; stack sistem — deviasi visual kecil.
 5. Belum perbandingan screenshot live (di luar cakupan) → status bukan
    "1:1 terverifikasi".
+
+## Audit 1:1 2026-12-15
+
+Audit slug ini: `docs/audit-1-1/cult-ui.md` (bukti/perbedaan/perbaikan/
+deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
+cult-ui-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
+deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
+gap screenshot sumber dan perbaikan yang diterapkan.

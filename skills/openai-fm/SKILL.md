@@ -17,8 +17,12 @@ Bukti: situs https://openai.fm/ dan repo https://github.com/openai/openai-fm
 
 - Model: `gpt-4o-mini-tts` via `POST https://api.openai.com/v1/audio/speech`
   dengan parameter `model`, `voice`, `input`, dan `instructions` (opsional).
-- 11 suara: alloy, ash, ballad, coral (default), echo, fable, onyx, nova,
-  sage, shimmer, verse. Berbintang = ekspresif: ash, ballad, coral, sage, verse.
+- 11 suara (repo HEAD 2025-12-04): alloy, ash, ballad, coral (default),
+  echo, fable, onyx, nova, sage, shimmer, verse. Berbintang = ekspresif:
+  ash, ballad, coral, sage, verse. Daftar situs live bisa berubah sesudah
+  HEAD itu — audit 2026-12-15 menemukan klaim pihak ketiga yang saling
+  bertentangan soal suara baru, belum terverifikasi ke situs/repo primer;
+  cek grid Voice live sebelum mengutip daftar ini sebagai daftar hari ini.
 - 29 preset "vibe" (Calm, Dramatic, Fitness Instructor, Serene, Robot, Santa,
   Noir Detective, dll.), masing-masing pasangan naskah contoh + prompt instruksi.
 - Batas: naskah & instruksi dipotong 1000 karakter di API (UI 999).

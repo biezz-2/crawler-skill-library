@@ -63,3 +63,11 @@ ditulis untuk dipakai ulang dengan placeholder konteks benar.
   bukan menjalankan model. Batas peragaan dicatat di demo.
 
 Status fidelitas: `1:1 dengan deviasi tercatat`.
+
+## Audit 1:1 2026-12-15
+
+Audit slug ini: `docs/audit-1-1/hist-skill-prompt-tuner.md` (bukti/perbedaan/perbaikan/
+deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
+hist-skill-prompt-tuner-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
+deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
+gap screenshot sumber dan perbaikan yang diterapkan.

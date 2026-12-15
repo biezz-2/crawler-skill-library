@@ -108,7 +108,7 @@ dari waktu kata narator dikurangi awal kartu):
 Konstanta terukur `cards.py`: 1920×1080, 24 fps, merah (0,84; 0,16; 0,16),
 daratan (0,80; 0,80; 0,78), laut (0,07; 0,07; 0,07), kertas
 (0,91; 0,90; 0,86), selotip hijau (0,66; 0,78; 0,55); proyeksi Mercator;
-pop tag ±0,25 dtk dengan overshoot; kamera kartu zoom 1,0→1,06.
+pop tag ±0,25 dtk dengan overshoot; kamera kartu zoom per tipe 1,0→1,05–1,07 (route/region 1,07, evidence/title 1,06, dots 1,05) [diaudit ulang 2026-12-15 dari `cam()` cards.py].
 
 ### Pacing & suara
 

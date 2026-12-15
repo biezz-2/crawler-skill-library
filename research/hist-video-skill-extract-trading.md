@@ -12,3 +12,16 @@ Video/frame milik pengunggah X — JANGAN salin source.mp4/frame ke repo publik 
 ## Tidak terverifikasi / deviasi
 Klaim "40 section bertanda" dari katalog tidak terverifikasi ulang hitungannya di dossier ini; struktur skill final 12 heading. Demo lama mengarang nama observer (tren/likuiditas/...) — diperbaiki ke 5 peran asli.
 Status fidelitas: 1:1 dengan deviasi tercatat (pola ekstraksi, tanpa frame pihak ketiga).
+
+## Audit 1:1 2026-12-15
+
+Klaim "40 section" kini terverifikasi dari inventaris sumber di
+skill hasil: 41 tag urut (`prompt` … `reference`), 40 section isi
+di antaranya, `reference` adalah promosi referral yang dikeluarkan
+dari workflow. Demo lama mengarang 40 kartu (5 observer × 8 kategori
+berulang, filter tidak cocok dengan data sehingga beberapa filter
+kosong, label timeline terpotong, teks "frame mock") — ditulis
+ulang memakai 41 tag persis, lima peran observer persis, dan
+statistik ekstraksi dossier (118 frame 1 fps, 13 frame penuh,
+6 sheet, audio musik tanpa narasi). Frame/video pihak ketiga
+tetap tidak ditampilkan.

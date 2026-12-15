@@ -113,3 +113,8 @@ Suno MCP: layanan Suno, hak lagu mengikuti plan + Terms of Service Suno
 (cek sebelum komersial). Demo library: lirik/melodi/visual orisinal,
 audio prosedural, tanpa aset penulis. Dossier:
 `research/suno-mcp-lyric-video.md`. Fidelitas: 1:1 dengan deviasi tercatat.
+
+## Audit 1:1 2026-12-15
+
+Lihat `docs/audit-1-1/suno-mcp-lyric-video.md` untuk bukti screenshot sumber vs hasil,
+perbedaan yang diperbaiki, deviasi + sebab, dan vonis fidelitas terbaru.

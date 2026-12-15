@@ -12,7 +12,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 .hbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
 .brand{font-weight:700;color:var(--ink);font-size:16px}
 .brand span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-left:10px}
-.hmeta{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.hmeta{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:0;overflow-wrap:anywhere;text-align:right}
 .hero{padding:44px 0 6px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
 h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0;color:var(--ink)}
 .lead{color:var(--muted);max-width:56ch;margin:16px 0 0;font-size:16px}
@@ -79,7 +79,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 36px;font
 <body>
 <header><div class="wrap hbar">
  <div class="brand">Codex official<span>marketplace: openai-curated</span></div>
- <div class="hmeta">openai/plugins @ 89a096c · 8.779 star · <a href="https://github.com/openai/plugins">github.com/openai/plugins</a></div>
+ <div class="hmeta">data marketplace @ 89a096c · dicek 2026-12-15 · <a href="https://github.com/openai/plugins">github.com/openai/plugins</a></div>
 </div></header>
 <div class="wrap">
  <div class="hero">
@@ -90,7 +90,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 36px;font
   <div class="addbox">
    <span class="cap">Tambahkan marketplace ini ke Codex</span>
    <code>codex plugin marketplace add openai/plugins</code>
-   <p>Lalu pasang plugin dari direktori plugin Codex. 58 dari 65 meminta autentikasi saat instalasi — baca izinnya sebelum menyetujui.</p>
+   <p>Lalu pasang plugin dari direktori plugin Codex (pola perintah marketplace Codex; verifikasi di versi Codex-mu). 58 dari 65 meminta autentikasi saat instalasi — baca izinnya sebelum menyetujui.</p>
    <button id="copyAdd" type="button">Salin perintah</button>
   </div>
  </div>
@@ -192,7 +192,7 @@ function renderDetail(){
  $("#detail").innerHTML=`
   <span class="tile" ${r?`style="background:${r.brand};color:${r.brand==="#1ABCFE"?"#0d0d0d":"#fff"}"`:""}>${initials(p.n)}</span>
   <h2>${r?r.display:p.n}</h2>
-  <p class="short">${r?r.long:"Entri marketplace terverifikasi. Manifest plugin ini belum dibaca dalam deep dive — buka foldernya di repo sebelum memasang."}</p>
+  <p class="short">${r?r.short:"Entri marketplace terverifikasi. Manifest plugin ini belum dibaca dalam deep dive — buka foldernya di repo sebelum memasang."}</p>
   <dl class="kv">
    <dt>Nama</dt><dd><code>${p.n}</code></dd>
    <dt>Folder</dt><dd><code>plugins/${p.n}/</code></dd>
@@ -200,7 +200,7 @@ function renderDetail(){
    <dt>Instalasi</dt><dd><code>AVAILABLE</code></dd>
    <dt>Autentikasi</dt><dd><code>${p.a}</code> ${p.a==="ON_INSTALL"?"— login diminta saat memasang":"— login diminta saat pertama dipakai"}</dd>
    ${p.co?"<dt>Produk</dt><dd><code>CODEX</code></dd>":""}
-   ${r?`<dt>Versi</dt><dd>${r.version}</dd><dt>Penulis</dt><dd>${r.author}</dd>
+   ${r?`<dt>Deskripsi</dt><dd>${r.long}</dd><dt>Versi</dt><dd>${r.version}</dd><dt>Penulis</dt><dd>${r.author}</dd>
    <dt>Lisensi</dt><dd><code>${r.license}</code></dd>
    <dt>Kapabilitas</dt><dd>${r.caps.join(" · ")}</dd>
    <dt>Permukaan</dt><dd>${r.surfaces.map(s=>`<code>${s}</code>`).join(" ")}</dd>`:""}

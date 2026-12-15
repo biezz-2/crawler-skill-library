@@ -19,7 +19,7 @@ diedit per teks, ini bukan alatnya — keluaran gambar + HTML + MP4.
 ## Input yang dibutuhkan
 
 - Dokumen sumber atau isi deck; jumlah halaman (5 ≈ 5 menit, 5–10 ≈ 10–15
-  menit, 10–15 ≈ 20–30 menit menurut repo).
+  menit, 10–15 ≈ 20–30 menit, 20–25 ≈ 45–60 menit menurut repo).
 - Pilihan gaya: `gradient-glass` (kaca gradien aurora, bento, objek 3D;
   teknologi/bisnis/data) atau `vector-illustration` (vektor datar garis
   hitam, krem retro; edukasi/kreatif/merek hangat), atau file gaya kustom.
@@ -40,7 +40,8 @@ diedit per teks, ini bukan alatnya — keluaran gambar + HTML + MP4.
    --resolution 2K`. Periksa tiap slide: teks terbaca dan benar ejaannya,
    angka data persis, gaya konsisten antar-slide. Ulangi slide yang meleset
    sebelum lanjut ke video — transisi mengunci gambar awal/akhirnya.
-3. **Prompt transisi.** Analisis pasangan slide berurutan, tulis
+3. **Prompt transisi (wajib lewat Claude Code menurut README).** Analisis
+   pasangan slide berurutan, tulis
    `transition_prompts.json`: bagaimana elemen visual bergerak dari slide
    ini ke berikutnya (objek membesar jadi latar, kartu meluncur, warna
    bergeser). Transisi yang baik melanjutkan logika isi, bukan efek acak.
@@ -62,8 +63,11 @@ diedit per teks, ini bukan alatnya — keluaran gambar + HTML + MP4.
 - 2K 2752×1536 ~2,5 MB/halaman; 4K 5504×3072 ~8 MB/halaman (klaim repo:
   ~30 dan ~60 detik/halaman — belum terverifikasi di sini).
 - Video 1920×1080 24 fps; statis 2 detik/slide; transisi default 5 detik.
-- `.env` dicari: direktori skrip → naik ke root proyek → `~/` → env sistem.
-  Jangan commit `.env`; jangan tulis kunci ke rencana/log.
+- `.env` dicari: direktori skrip → naik mencari root proyek (`.git`/`.env`)
+  → `~/.env` → env sistem. `.env` ada di `.gitignore` repo; jangan commit
+  `.env`, jangan hardcode/tulis kunci ke rencana/log.
+- PDF: buka pemutar gambar `index.html`, cetak browser (Cmd/Ctrl+P) →
+  simpan PDF. Komersial: ikuti syarat Google AI + Kling.
 
 ## Output
 

@@ -76,9 +76,9 @@ pre{background:#171310;color:#f0c9a8;padding:13px 15px;border-radius:11px;
 <span class="readout" id="readout">frame 0/149 · 0,00 dtk</span>
 </div>
 <div class="tracks"><h2>SEQUENCE — KLIK UNTUK MELOMPAT (FRAME LOKAL = GLOBAL − FROM)</h2>
-<div class="track"><span>&lt;Judul/&gt;</span><div class="lane"><button class="seq" data-from="0" style="left:0%;width:50%;background:#c2410c">from=0</button></div></div>
-<div class="track"><span>&lt;Grafik/&gt;</span><div class="lane"><button class="seq" data-from="30" style="left:20%;width:60%;background:#0F766E">from=30</button></div></div>
-<div class="track"><span>&lt;Penutup/&gt;</span><div class="lane"><button class="seq" data-from="105" style="left:70%;width:30%;background:#6d28d9">from=105</button></div></div>
+<div class="track"><span>&lt;Judul/&gt;</span><div class="lane"><button class="seq" data-from="0" style="left:0%;width:100%;background:#c2410c">from=0 · 150f (sampai akhir)</button></div></div>
+<div class="track"><span>&lt;Grafik/&gt;</span><div class="lane"><button class="seq" data-from="30" style="left:20%;width:80%;background:#0F766E">from=30 · 120f (sampai akhir)</button></div></div>
+<div class="track"><span>&lt;Penutup/&gt;</span><div class="lane"><button class="seq" data-from="105" style="left:70%;width:30%;background:#6d28d9">from=105 · 45f</button></div></div>
 <div class="track"><span>playhead</span><div class="lane"><div id="playhead" style="position:absolute;top:0;width:3px;height:20px;background:#1a1712;left:0%"></div></div></div>
 </div>
 <button class="ghost" id="uji" style="margin-top:12px">Uji determinisme frame 87</button>
@@ -207,7 +207,8 @@ const Promo = ({judul, nilai, warna}) => {
   const masuk = spring({frame, fps});
   // damping 10, mass 1, stiffness 100
   const opacity = interpolate(frame, [0, 15],
-    [0, 1], {extrapolateRight: "clamp"});
+    [0, 1], {extrapolateLeft: "clamp",
+      extrapolateRight: "clamp"});
   return (<AbsoluteFill>
     <Sequence from={0}><Judul ... /></Sequence>
     <Sequence from={30}><Grafik ... /></Sequence>

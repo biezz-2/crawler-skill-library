@@ -27,7 +27,7 @@ registry resmi `magicui.design/r/<komponen>.json`; dossier `research/magic-ui.md
 
 | Komponen | Gerak | Default penting | Dependensi |
 |---|---|---|---|
-| Marquee | Baris tak berujung | `--duration:40s`, `--gap:1rem`, `repeat:4`, `pauseOnHover/reverse/vertical` | CSS murni |
+| Marquee | Baris tak berujung | `--duration:40s`, `--gap:1rem`, `repeat:4`, `pauseOnHover/reverse/vertical` default `false` | CSS murni |
 | Border Beam | Cahaya mengelilingi tepi | `size:50`, `duration:6`, `#ffaa40→#9c40ff`, `borderWidth:1`, linear infinite | motion |
 | Animated Beam | Cahaya menyusuri jalur antar-node | `duration:5`, `pathColor:gray`, `pathWidth:2`, `pathOpacity:0.2`, gradien sama | motion |
 | Number Ticker | Angka menghitung naik | spring `damping:60, stiffness:100`, mulai saat in-view sekali | motion |

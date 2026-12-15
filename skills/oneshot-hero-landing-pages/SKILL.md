@@ -39,7 +39,9 @@ ticker palsu, dan ikon dekoratif; halaman ini pameran editorial.
    gradien gelap bawah/atas, tiga fase teks. Preload video sebagai Blob
    in-memory lalu `load()` (fallback src langsung). Loop rAF: progres scroll
    ternormalisasi, smoothing lerp 0,15, seek bila selisih > 0,015 detik.
-   Opacity fase dari progres — fase 0 masuk 0–0,05 keluar 0,20–0,28; fase 1
+   Opacity fase dari progres target (bukan hasil lerp; lerp hanya untuk
+   seek video) — fase 0 masuk 0–0,05 (opacity 0 tepat di progres 0)
+   keluar 0,20–0,28; fase 1
    0,28–0,38 / 0,55–0,65; fase 2 0,65–0,75 / 0,90–0,98 — plus translateY
    kecil. Tanpa transisi CSS berbasis waktu pada teks hero.
 4. **Verifikasi + hosting lokal.** `python3 -m http.server 3000`, pastikan

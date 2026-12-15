@@ -74,3 +74,7 @@ Demo tidak menyalin kode add-on; panel dan adegan ditulis prosedural sendiri.
 
 **1:1 dengan deviasi tercatat** — parameter model/resolusi/kredit/workflow mengikuti README
 yang dibuka; visual dan antrean adalah simulasi prosedural, bukan keluaran Nanode/Blender.
+
+## Audit 1:1 2026-12-15
+
+Repo dibuka ulang (fetch teks resmi): commit `6dc21df…`, v2.9.5, GPL-3.0, tabel kredit/model, Omni 720p, 100 kredit starter/BYOK [VERIFIED]; tidak daftar/beli. Demo diperbaiki: tabel model dilengkapi Nano Banana 2 + legacy, bug Background Auto/Opaque (highlight ganda) diperbaiki, ganti pass menampilkan pass panduan lagi, antrean job serial (sebelumnya paralel berebut reveal), adegan prosedural ditulis ulang (botol kaca amber, podium silinder, kapsul terkunci di semua pass, tanda kamera), prompt tidak lagi terpotong, reduced-motion untuk reveal. Detail: `docs/audit-1-1/nano-banana-render.md`.

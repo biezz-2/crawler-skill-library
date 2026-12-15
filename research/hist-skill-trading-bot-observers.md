@@ -83,4 +83,6 @@ Caption "leaked prompt" adalah klaim postingan, bukan fakta terverifikasi.
   dilabeli fiktif/kalibrasi.
 - Demo tetap mock observasi; bukan sinyal/saran finansial, tidak terhubung market apa pun.
 
+Audit 2026-12-15: demo lama memuat 5 em dash padahal mengklaim tanpa em dash; demo + wrapper diperbaiki jadi 0 em dash, log tidak lagi auto-jalan berulang dengan jam palsu (jalan sekali, 9 baris, tanpa autoplay).
+
 Status fidelitas: `1:1 dengan deviasi tercatat`.

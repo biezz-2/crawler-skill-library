@@ -54,3 +54,11 @@ Belum terverifikasi; tidak ada syarat lisensi di teks publik. PDF/prompt gerbang
 ## Yang tidak terverifikasi
 
 Semuanya di balik situs mati: isi PDF/prompt persis, apakah struktur 24 dtk sama dengan pola 3×8, angka kredit terkini, lisensi. Pembuka: situs hidup lagi/arsip resmi.
+
+## Audit 1:1 2026-12-15 (sore)
+
+Cek ulang 16:03 WIB: `curl -i https://demonugckit.netlify.app/` → **HTTP
+503**, `Server: Netlify`, body `{"error":"usage_exceeded"}` [VERIFIED].
+Situs masih mati (kuota habis). Demo diperbarui dengan kartu terminal
+respons persis + titik bukti ketiga. Laporan: `docs/audit-1-1/demon-ugc-kit.md`.
+Vonis tetap **partial terhalang**.

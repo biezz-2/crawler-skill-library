@@ -9,7 +9,7 @@ Gemini/Veo, tidak ada perbandingan frame keluaran repo vs demo).
 
 | Sumber | Tanggal | Hasil |
 |---|---|---|
-| https://github.com/0xsline/StoryGen-Atelier (README penuh via browser.open) | 2026-12-15 | Terbuka: commit 033e0c6, 32 commit, 1.053 bintang, 165 fork (saat crawl), Apache-2.0, dibuat 2025-12-03. |
+| https://github.com/0xsline/StoryGen-Atelier (README penuh via browser.open) | 2026-12-15 | Terbuka: commit 033e0c6, 32 commit, 1.055 bintang (audit ulang 2026-12-15; sebelumnya 1.053), 165 fork (saat crawl), Apache-2.0, dibuat 2025-12-03. |
 | Pos X Lunar via `research/antigravity-nano-banana-3.md` | 2026-12-15 | Repo #12 dari 16: "storyboard Gemini → film transisi Veo" (klaim pos, terkonfirmasi README repo). |
 
 ## Bahan persis penulis (dari README repo)
@@ -26,7 +26,7 @@ Gemini/Veo, tidak ada perbandingan frame keluaran repo vs demo).
   (frame contoh di `exampleImg/`, video contoh full_story_*.mp4; tidak
   disalin/diputar).
 - Stack: frontend React + Vite + Mantine UI (port 5180); backend Node.js
-  Express + better-sqlite3 + fluent-ffmpeg (port 3005); `start_servers.sh`
+  Express + better-sqlite3 + fluent-ffmpeg (port 3005); `start_servers.sh` (macOS: `start_macos.command`)
   memeriksa Node 18+/npm/ffmpeg, memasang dependensi saat pertama jalan,
   menunggu kedua port menjawab.
 - Provider opsional MiniMax: `LLM_PROVIDER=minimax` → MiniMax-M3 untuk teks

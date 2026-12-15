@@ -10,8 +10,8 @@
 --accent:oklch(.97 0 0);--accent-foreground:oklch(.205 0 0);--destructive:oklch(.577 .245 27.325);
 --border:oklch(.922 0 0);--input:oklch(.922 0 0);--ring:oklch(.708 0 0);
 --chart-1:oklch(.646 .222 41.116);--chart-2:oklch(.6 .118 184.704);--chart-3:oklch(.398 .07 227.392);--chart-4:oklch(.828 .189 84.429);--chart-5:oklch(.769 .188 70.08);
---sidebar:oklch(.985 0 0);--sidebar-foreground:oklch(.145 0 0);--sidebar-primary:oklch(.205 0 0);--sidebar-accent:oklch(.97 0 0);--sidebar-border:oklch(.922 0 0);
---radius-sm:calc(var(--radius)*.6);--radius-md:calc(var(--radius)*.8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius)*1.4);--radius-2xl:calc(var(--radius)*1.8);
+--sidebar:oklch(.985 0 0);--sidebar-foreground:oklch(.145 0 0);--sidebar-primary:oklch(.205 0 0);--sidebar-accent:oklch(.97 0 0);--sidebar-border:oklch(.922 0 0);--sidebar-primary-foreground:oklch(.985 0 0);--sidebar-accent-foreground:oklch(.205 0 0);--sidebar-ring:oklch(.708 0 0);
+--radius-sm:calc(var(--radius)*.6);--radius-md:calc(var(--radius)*.8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius)*1.4);--radius-2xl:calc(var(--radius)*1.8);--radius-3xl:calc(var(--radius)*2.2);--radius-4xl:calc(var(--radius)*2.6);
 --font-geist:"Geist",ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;--font-geist-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 .dark{--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);
 --popover:oklch(.205 0 0);--popover-foreground:oklch(.985 0 0);--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
@@ -19,7 +19,7 @@
 --accent:oklch(.269 0 0);--accent-foreground:oklch(.985 0 0);--destructive:oklch(.704 .191 22.216);
 --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
 --chart-1:oklch(.488 .243 264.376);--chart-2:oklch(.696 .17 162.48);--chart-3:oklch(.769 .188 70.08);--chart-4:oklch(.627 .265 303.9);--chart-5:oklch(.645 .246 16.439);
---sidebar:oklch(.205 0 0);--sidebar-foreground:oklch(.985 0 0);--sidebar-primary:oklch(.488 .243 264.376);--sidebar-accent:oklch(.269 0 0);--sidebar-border:oklch(1 0 0/10%)}
+--sidebar:oklch(.205 0 0);--sidebar-foreground:oklch(.985 0 0);--sidebar-primary:oklch(.488 .243 264.376);--sidebar-accent:oklch(.269 0 0);--sidebar-border:oklch(1 0 0/10%);--sidebar-primary-foreground:oklch(.985 0 0);--sidebar-accent-foreground:oklch(.985 0 0);--sidebar-ring:oklch(.556 0 0)}
 *{box-sizing:border-box;border-color:var(--border)}
 body{margin:0;background:var(--background);color:var(--foreground);font:400 15px/1.6 var(--font-geist);transition:background .25s,color .25s}
 button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}
@@ -134,6 +134,13 @@ input[type=range]{accent-color:var(--primary);width:220px;max-width:60vw}
 footer{border-top:1px solid var(--border);margin-top:52px;padding:26px 0 42px;color:var(--muted-foreground);font-size:13.5px}
 footer a{font-weight:600;color:var(--foreground)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:920px;margin:34px auto 0;text-align:left}
+.showcase .sc{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-xl);padding:16px;box-shadow:0 12px 32px oklch(0 0 0/.07)}
+.showcase .sc h3{margin:0 0 4px;font-size:15px}.showcase .sc p{margin:0 0 12px;font-size:13px;color:var(--muted-foreground);line-height:1.5}
+.showcase .bar{height:8px;border-radius:99px;background:var(--muted);overflow:hidden}.showcase .bar i{display:block;height:100%;width:68%;background:var(--primary)}
+.showcase .swrow{display:flex;gap:6px}.showcase .sw{flex:1;height:34px;border-radius:var(--radius-md);border:1px solid var(--border)}
+@media(max-width:760px){.showcase{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -157,7 +164,10 @@ footer a{font-weight:600;color:var(--foreground)}
     <span class="cmd">npx shadcn@latest init <button data-copy="npx shadcn@latest init">Salin</button></span>
   </div>
 
-  <section id="komponen">
+  <div class="showcase" aria-label="Pratinjau komponen token shadcn">
+<div class="sc"><h3>Dialog</h3><p>Trigger → Content → Header → Footer. Esc menutup, fokus kembali.</p><button class="btn btn-primary btn-sm" type="button">Buka dialog</button> <button class="btn btn-outline btn-sm" type="button">Batal</button></div>
+<div class="sc"><h3>Token chart-1…5</h3><p>Palet chart ikut berganti di <code>.dark</code>, tanpa class baru.</p><div class="swrow"><span class="sw" style="background:var(--chart-1)"></span><span class="sw" style="background:var(--chart-2)"></span><span class="sw" style="background:var(--chart-3)"></span><span class="sw" style="background:var(--chart-4)"></span><span class="sw" style="background:var(--chart-5)"></span></div></div>
+<div class="sc"><h3>Progress + radius</h3><p>Radius turunan satu token <code>--radius: 0.625rem</code>.</p><div class="bar"><i></i></div><p style="margin-top:10px">sm ×0.6 · md ×0.8 · lg =radius · xl ×1.4 · 2xl ×1.8 · 3xl ×2.2 · 4xl ×2.6</p></div></div><section id="komponen">
     <h2>Komponen yang berfungsi</h2>
     <p class="sec-desc">Dialog, tabs, switch, dan toast di bawah ini benar-benar bekerja — Esc menutup dialog, panah kiri/kanan memindah tab, switch memakai <code>role="switch"</code>. Di proyek asli perilaku itu datang dari primitif Radix/Base UI; nilai token dan ukurannya persis docs.</p>
     <div class="grid">
@@ -218,7 +228,7 @@ footer a{font-weight:600;color:var(--foreground)}
 
   <section id="radius">
     <h2>Radius — satu sumber kebenaran</h2>
-    <p class="sec-desc"><code>--radius: 0.625rem</code> menurunkan seluruh skala: sm ×0,6 · md ×0,8 · lg =radius · xl ×1,4 · 2xl ×1,8. Geser slidernya — semua komponen di halaman ini ikut berubah, persis cara kerja token aslinya.</p>
+    <p class="sec-desc"><code>--radius: 0.625rem</code> menurunkan seluruh skala: sm ×0,6 · md ×0,8 · lg =radius · xl ×1,4 · 2xl ×1,8 · 3xl ×2,2 · 4xl ×2,6. Geser slidernya — semua komponen di halaman ini ikut berubah, persis cara kerja token aslinya.</p>
     <div class="card"><div class="card-c">
       <div class="row" style="margin-bottom:20px"><label class="lbl" for="radiusRange" style="margin:0">--radius</label>
         <input type="range" id="radiusRange" min="0" max="1.5" step="0.125" value="0.625">
@@ -229,7 +239,7 @@ footer a{font-weight:600;color:var(--foreground)}
         <figure><div class="box" style="border-radius:var(--radius-md)"></div><figcaption>radius-md ×0.8</figcaption></figure>
         <figure><div class="box" style="border-radius:var(--radius-lg)"></div><figcaption>radius-lg =radius</figcaption></figure>
         <figure><div class="box" style="border-radius:var(--radius-xl)"></div><figcaption>radius-xl ×1.4</figcaption></figure>
-        <figure><div class="box" style="border-radius:var(--radius-2xl)"></div><figcaption>radius-2xl ×1.8</figcaption></figure>
+        <figure><div class="box" style="border-radius:var(--radius-2xl)"></div><figcaption>radius-2xl ×1.8</figcaption></figure><figure><div class="box" style="border-radius:var(--radius-3xl)"></div><figcaption>radius-3xl ×2.2</figcaption></figure><figure><div class="box" style="border-radius:var(--radius-4xl)"></div><figcaption>radius-4xl ×2.6</figcaption></figure>
         <button class="btn btn-primary">Button ikut berubah</button>
       </div>
     </div></div>

@@ -31,12 +31,16 @@ main{max-width:980px;margin:0 auto;padding:20px clamp(16px,4vw,44px) 28px;displa
 .switch[aria-checked=true]{background:#17171a}
 .thumb{position:absolute;top:0.2px;left:1px;width:16px;height:16px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);will-change:transform,width}
 table{width:100%;border-collapse:collapse;font:12px/1.55 ui-monospace,monospace;color:#44443f}td{padding:3px 0;vertical-align:top}td:first-child{color:#8a8a82;padding-right:10px;white-space:nowrap}
-code{font:12px/1.7 ui-monospace,monospace;background:#17171a;color:#e8f0fe;border-radius:8px;padding:10px 12px;display:block;overflow:auto}
+code{font:12px/1.7 ui-monospace,monospace;background:#17171a;color:#e8f0fe;border-radius:8px;padding:10px 12px;display:block;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.panel .desc{color:#5c5c56;font-size:14px;margin:0 0 8px;line-height:1.55}
+@media(max-width:560px){.tabslist{display:flex;width:100%}.tab{flex:1;padding:2px 6px;font-size:13px}.note{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.tab{transition:none}}
 footer{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 30px;font-size:12.5px;color:#5c5c56;line-height:1.65}footer a{color:#2563eb}
 </style></head><body>
-<header><div><div class="kicker">WEB-UI · DEEP DIVE</div><h1>Animate UI — primitif yang hidup</h1></div>
+<header><div><div class="kicker">WEB-UI · DEEP DIVE · CLEAN-ROOM</div><h1>Animate UI — primitif yang hidup</h1>
+<p style="margin:6px 0 0;font-size:14px;color:#5c5c56">“Swap the import, keep your components, your styles and your API.” — homepage resmi</p></div>
 <p class="note">Tabs &amp; Switch dengan spring persis dari dokumentasi resminya (stiffness/damping di tabel). Lisensi MIT + Commons Clause melarang redistribusi komponennya: demo ini clean-room di React asli yang divendor lokal di vendor/ (MIT), integrator spring ditulis ulang — bukan salinan sumber mereka.</p></header>
-<main><div id="poster" style="grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr;gap:16px" aria-label="Poster statis Tabs dan Switch"><section class="card"><h2>Tabs — indikator spring 300/30</h2><p class="sub">Poster statis adegan pertama; demo interaktif menggantikannya bila React lokal di vendor/ termuat.</p><div class="tabslist"><div class="indicator" style="width:96px"></div><button class="tab" aria-selected="true" type="button">Ringkasan</button><button class="tab" aria-selected="false" type="button">Analitik</button><button class="tab" aria-selected="false" type="button">Laporan</button><button class="tab" aria-selected="false" type="button">Pengaturan</button></div><div class="panel" style="margin-top:12px"><h3>Ringkasan proyek</h3><p>12 proyek aktif dan 3 tugas menunggu. Panel ini masuk dari blur 5px selama 300ms setelah panel lama keluar 150ms — urutan mode="wait" ala AnimatePresence.</p></div></section><section class="card"><h2>Switch — spring 300/25</h2><p class="sub">Tekan dan tahan: thumb meregang 16px → 19px.</p><div class="srow"><div>Mode pesawat<small>Contoh persis dari docs Switch</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Mode pesawat" type="button"><span class="thumb"></span></button></div><div class="srow"><div>Wi-Fi<small>Terhubung ke jaringan studio</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Wi-Fi" type="button"><span class="thumb" style="transform:translateX(14px)"></span></button></div><div class="srow"><div>Notifikasi senyap<small>Bisukan bunyi di luar jam kerja</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Notifikasi senyap" type="button"><span class="thumb"></span></button></div></section></div><div id="root"></div></main>
+<main><div id="poster" style="grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr;gap:16px" aria-label="Poster statis Tabs dan Switch"><section class="card"><h2>Tabs — indikator spring 300/30</h2><p class="sub">Poster statis adegan pertama; demo interaktif menggantikannya bila React lokal di vendor/ termuat.</p><div class="tabslist"><div class="indicator" style="width:96px"></div><button class="tab" aria-selected="true" type="button">Ringkasan</button><button class="tab" aria-selected="false" type="button">Analitik</button><button class="tab" aria-selected="false" type="button">Laporan</button><button class="tab" aria-selected="false" type="button">Pengaturan</button></div><div class="panel" style="margin-top:12px"><h3>Ringkasan</h3><p class="desc">Lihat metrik kunci dan aktivitas proyek terbaru. Pantau progres semua proyek aktifmu.</p><p>12 proyek aktif dan 3 tugas menunggu.</p></div></section><section class="card"><h2>Switch — spring 300/25</h2><p class="sub">Tekan dan tahan: thumb meregang 16px → 19px.</p><div class="srow"><div>Mode pesawat<small>Contoh persis dari docs Switch</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Mode pesawat" type="button"><span class="thumb"></span></button></div><div class="srow"><div>Wi-Fi<small>Terhubung ke jaringan studio</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Wi-Fi" type="button"><span class="thumb" style="transform:translateX(14px)"></span></button></div><div class="srow"><div>Notifikasi senyap<small>Bisukan bunyi di luar jam kerja</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Notifikasi senyap" type="button"><span class="thumb"></span></button></div></section></div><div id="root"></div></main>
 <footer>Atribusi: Animate UI oleh Skyleen (imskyleen) — <a href="https://animate-ui.com/">animate-ui.com</a> · <a href="https://github.com/imskyleen/animate-ui">github.com/imskyleen/animate-ui</a> (MIT + Commons Clause: boleh dipakai di aplikasi/produk komersial, tidak boleh menjual/mendistribusikan ulang komponennya). Di proyek nyata primitifnya membungkus Radix UI / Base UI / React Aria dengan Motion; aksesibilitas keyboard &amp; fokus tetap milik primitif dasarnya. React/ReactDOM 18.3.1 divendor lokal (MIT, lihat vendor/NOTICE.md) agar tampil tanpa jaringan.</footer>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
@@ -61,14 +65,16 @@ function springTo(state,target,k,c,onUpdate){
  };
  state.raf=requestAnimationFrame(tick);
 }
+/* Isi panel = contoh docs Tabs diterjemahkan (angka persis); penjelasan gerak
+   ada di teks di atas tabs, bukan diselipkan ke isi panel sumber. */
 const TABS=[
- {id:'ringkasan',label:'Ringkasan',title:'Ringkasan proyek',body:'12 proyek aktif dan 3 tugas menunggu. Panel ini masuk dari blur 5px selama 300ms setelah panel lama keluar 150ms — urutan mode="wait" ala AnimatePresence.'},
- {id:'analitik',label:'Analitik',title:'Analitik kunjungan',stats:[['Tayangan halaman','+25%'],['Pengunjung','3.240'],['Rasio pentalan','41%'],['Sesi rata-rata','2m 14d']]},
- {id:'laporan',label:'Laporan',title:'Laporan siap unduh',body:'5 laporan selesai dibuat minggu ini. Tinggi panel meluncur 450ms ke tinggi barunya, tidak melompat.'},
- {id:'pengaturan',label:'Pengaturan',title:'Pengaturan ruang kerja',body:'Notifikasi, keamanan, dan tema. Coba tombol panah kiri/kanan, Home, dan End — indikatornya tetap meluncur dengan spring yang sama.'}];
+ {id:'ringkasan',label:'Ringkasan',title:'Ringkasan',desc:'Lihat metrik kunci dan aktivitas proyek terbaru. Pantau progres semua proyek aktifmu.',body:'12 proyek aktif dan 3 tugas menunggu.'},
+ {id:'analitik',label:'Analitik',title:'Analitik',desc:'Pantau performa dan metrik keterlibatan pengguna. Lihat tren dan temukan peluang tumbuh.',stats:[['Tayangan halaman','+25%'],['Pengunjung','3.240'],['Rasio pentalan','41%'],['Sesi rata-rata','2m 14d']]},
+ {id:'laporan',label:'Laporan',title:'Laporan',desc:'5 laporan siap diekspor.'},
+ {id:'pengaturan',label:'Pengaturan',title:'Pengaturan',desc:'Kelola preferensi akun dan opsimu. Sesuaikan pengalaman dengan kebutuhanmu.',body:'Atur notifikasi, keamanan, dan tema.'}];
 function Tabs(){
  const [active,setActive]=useState(0),[shown,setShown]=useState(0);
- const listRef=useRef(null),indRef=useRef(null),panelRef=useRef(null),wrapRef=useRef(null);
+ const listRef=useRef(null),indRef=useRef(null),panelRef=useRef(null),innerRef=useRef(null),wrapRef=useRef(null);
  const indX=useRef({x:0,v:0,raf:0}),indW=useRef({x:0,v:0,raf:0}),first=useRef(true),busy=useRef(false);
  const place=(animate)=>{
   const btn=listRef.current.children[active+1],ind=indRef.current;
@@ -83,10 +89,10 @@ function Tabs(){
  const select=i=>{
   if(i===active||busy.current)return;
   const dir=i>active?1:-1;setActive(i);busy.current=true;
-  const panel=panelRef.current,wrap=wrapRef.current,fromH=panel.offsetHeight;
+  const panel=panelRef.current,inner=innerRef.current,wrap=wrapRef.current,fromH=panel.offsetHeight;
   const finish=()=>{busy.current=false;};
-  if(reduced()){setShown(i);panel.animate([{opacity:0,filter:'blur(5px)'},{opacity:1,filter:'blur(0px)'}],{duration:200,easing:'ease-out'});finish();return;}
-  const out=panel.animate(
+  if(reduced()){setShown(i);inner.animate([{opacity:0,filter:'blur(5px)'},{opacity:1,filter:'blur(0px)'}],{duration:200,easing:'ease-out'});finish();return;}
+  const out=inner.animate(
    [{opacity:1,filter:'blur(0px)',transform:'translateX(0)'},
     {opacity:0,filter:'blur(5px)',transform:'translateX('+(-12*dir)+'px)'}],
    {duration:150,easing:'cubic-bezier(0,0,0.58,1)',fill:'forwards'});
@@ -95,7 +101,7 @@ function Tabs(){
    requestAnimationFrame(()=>{
     const toH=panel.offsetHeight;
     wrap.animate([{height:fromH+'px'},{height:toH+'px'}],{duration:450,easing:'cubic-bezier(0.4,0,0.1,1)'});
-    const inn=panel.animate(
+    const inn=inner.animate(
      [{opacity:0,filter:'blur(5px)',transform:'translateX('+(12*dir)+'px)'},
       {opacity:1,filter:'blur(0px)',transform:'translateX(0)'}],
      {duration:300,easing:'cubic-bezier(0.25,0.1,0.35,1)'});
@@ -103,31 +109,42 @@ function Tabs(){
    });
   };
  };
+ /* Base UI (docs): panah/Home/End memindah fokus, Enter/Space memilih
+    (kecuali activateOnFocus). Indikator meluncur saat pilihan berubah. */
  const onKey=e=>{
+  const cur=[...listRef.current.children].indexOf(document.activeElement)-1;
   let i=null;
-  if(e.key==='ArrowRight')i=(active+1)%TABS.length;
-  if(e.key==='ArrowLeft')i=(active+TABS.length-1)%TABS.length;
+  if(e.key==='ArrowRight')i=((cur<0?active:cur)+1)%TABS.length;
+  if(e.key==='ArrowLeft')i=((cur<0?active:cur)+TABS.length-1)%TABS.length;
   if(e.key==='Home')i=0;if(e.key==='End')i=TABS.length-1;
-  if(i!==null){e.preventDefault();select(i);listRef.current.children[i+1].focus();}
+  if(i!==null){e.preventDefault();listRef.current.children[i+1].focus();return;}
+  if((e.key==='Enter'||e.key===' ')&&cur>=0){e.preventDefault();select(cur);}
  };
  const t=TABS[shown];
  return h('section',{className:'card'},
   h('h2',null,'Tabs — indikator spring 300/30'),
-  h('p',{className:'sub'},'Satu indikator meluncur ke tab aktif; warna tab berubah 200ms ease; panel berganti berurutan, bukan bersamaan.'),
+  h('p',{className:'sub'},'Satu indikator meluncur ke tab aktif (spring 300/30); warna tab 200ms ease; kotak panel tetap di layar, isinya keluar 150ms blur 5px + geser 12px lalu masuk 300ms, tinggi meluncur 450ms — berurutan ala mode="wait". Keyboard Base UI: panah/Home/End pindah fokus, Enter/Space memilih.'),
   h('div',{className:'tabslist',role:'tablist','aria-label':'Contoh tabs',ref:listRef,onKeyDown:onKey},
    h('div',{className:'indicator',ref:indRef,'aria-hidden':true}),
    TABS.map((x,i)=>h('button',{key:x.id,role:'tab',className:'tab',tabIndex:i===active?0:-1,
     'aria-selected':i===active,onClick:()=>select(i)},x.label))),
   h('div',{className:'panelwrap',ref:wrapRef},
    h('div',{className:'panel',role:'tabpanel',ref:panelRef},
-    h('h3',null,t.title),
-    t.body?h('p',null,t.body):h('div',{className:'stats'},t.stats.map(s=>h('div',{key:s[0]},h('span',null,s[0]),h('b',null,s[1])))))));
+    h('div',{ref:innerRef},
+     h('h3',null,t.title),
+     t.desc?h('p',{className:'desc'},t.desc):null,
+     t.body?h('p',null,t.body):null,
+     t.stats?h('div',{className:'stats'},t.stats.map(s=>h('div',{key:s[0]},h('span',null,s[0]),h('b',null,s[1])))):null))));
 }
 function SwitchRow(p){
  const [on,setOn]=useState(!!p.initial),thumbRef=useRef(null);
  const pos=useRef({x:p.initial?14:0,v:0,raf:0}),wid=useRef({x:16,v:0,raf:0});
  const apply=()=>{const el=thumbRef.current;if(!el)return;
-  el.style.transform='translateX('+pos.current.x+'px)';el.style.width=wid.current.x+'px';};
+  /* meregang ke tengah track: tepi luar tetap — di sisi kanan tepi kanan
+     yang diam, jadi x digeser sebesar tambahan lebar (16->19px). */
+  const extra=wid.current.x-16,anchorRight=pos.current.x>7;
+  el.style.transform='translateX('+(pos.current.x-(anchorRight?extra:0))+'px)';
+  el.style.width=wid.current.x+'px';};
  useEffect(apply,[]);
  const press=d=>{
   /* ditekan: thumb meregang 16px -> 19px (+3/16) ke arah tengah track */
@@ -142,6 +159,8 @@ function SwitchRow(p){
   h('div',null,p.label,h('small',null,p.desc)),
   h('button',{className:'switch',role:'switch','aria-checked':on,'aria-label':p.label,
    onPointerDown:()=>press(true),onPointerUp:()=>press(false),onPointerLeave:()=>press(false),
+   onKeyDown:e=>{if(e.key===' '||e.key==='Enter')press(true);},
+   onKeyUp:e=>{if(e.key===' '||e.key==='Enter')press(false);},
    onClick:toggle},
    h('span',{className:'thumb',ref:thumbRef})));
 }
@@ -150,7 +169,10 @@ function App(){
   h('div',null,h(Tabs),
    h('section',{className:'card'},h('h2',null,'Pasang di proyek shadcn/ui kamu'),
     h('code',null,'npm install @animate-ui/react motion\nnpx shadcn@latest add tabs switch\nnpx @animate-ui/cli@latest animate tabs switch\n# semua komponen sekaligus: npx @animate-ui/cli@latest animate all'),
-    h('p',{className:'sub',style:{marginTop:10}},'CLI menukar import primitif (mis. dari radix-ui ke @animate-ui/react/primitives/radix-ui) dan membuang kelas animasi CSS yang digantikan Motion. Komponen, gaya, dan API kamu tetap.'))),
+    h('p',{className:'sub',style:{marginTop:10}},'CLI menukar import primitif (mis. dari radix-ui ke @animate-ui/react/primitives/radix-ui) dan membuang kelas animasi CSS yang digantikan Motion. Komponen, gaya, dan API kamu tetap.')),
+   h('section',{className:'card'},h('h2',null,'Skill untuk agen AI (homepage resmi)'),
+    h('p',{className:'sub'},'“Ask for motion in plain words.” Agen mencari fondasi tiap komponen, menganimasikannya dengan spring Animate UI, lalu memeriksa detailnya. Jalan di Claude Code, Cursor, Codex, dan agen pembaca skill lain.'),
+    h('code',null,'npx skills add imskyleen/animate-ui'))),
   h('div',null,
    h('section',{className:'card'},h('h2',null,'Switch — spring 300/25'),
     h('p',{className:'sub'},'Tekan dan tahan: thumb meregang 16px → 19px. Lepas untuk berpindah sisi; warna track berubah seketika, tanpa fade.'),

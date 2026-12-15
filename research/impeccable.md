@@ -136,3 +136,18 @@ di docs; isinya tidak dibuka].
 
 **1:1 dengan deviasi tercatat** — bahan, token, perintah, dan katalog aturan persis sumber
 resmi per 2026-12-15; penyajian demo orisinal berbahasa Indonesia.
+
+## Audit 1:1 2026-12-15
+
+Situs, docs, dan repo dibuka ulang. Repo HEAD sudah bergerak dari
+`f62fb69` ke `92667ef` (197 rilis); versi paket terbaru tidak
+dinyatakan di demo karena tidak terverifikasi dari sumber primer
+pada audit ini — demo tetap melabeli 4.13.8 sebagai versi dossier.
+Dua taksonomi resmi hidup berdampingan: README mengelompokkan
+Steer/Review/Finish/Iterate live/Plan (23 perintah + `craft`
+deprecated = 24, yang diikuti demo), sedangkan halaman docs
+mengelompokkan Create 2 / Evaluate 2 / Refine 8 / Simplify 3 /
+Harden 4 / System 5. Contoh `typeset` + tiga temuan + empat tells
+persis seperti dossier. Cacat visual lama: meta header terpotong
+di kanan pada 1200 px — diperbaiki; fader kini menerima
+`?fader=0..100` untuk QA/screenshot keadaan bersih.

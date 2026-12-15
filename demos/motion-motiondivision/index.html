@@ -42,7 +42,7 @@ footer a{color:var(--blue)}
 <p class="kicker">MOTION · MOTIONDIVISION · NPM motion@12.43.0 · VENDOR LOKAL ESM (OFFLINE)</p>
 <h1>Pegasnya asli. Tarik saja.</h1>
 <p class="sub">Demo ini memuat Motion sungguhan sebagai modul ES dari <code>vendor/</code> lokal (bundle ESM jsDelivr yang sama, disalin utuh) dan memakai API JavaScript resminya — <code>animate</code>, <code>inView</code>, <code>scroll</code>. Default spring menurut docs: <code>stiffness:100, damping:10, mass:1</code>. Lepas tiketnya dengan lemparan: velocity tanganmu diteruskan ke spring pulang, persis perilaku yang didokumentasikan.</p>
-<div class="fallback" id="fallback">Modul Motion lokal di <code>vendor/</code> gagal dimuat. Tiket, panel spring, dan jadwal di bawah tetap terbaca; periksa folder <code>vendor/</code> lalu muat ulang untuk merasakan spring, inView, dan scroll aslinya.</div>
+<div class="fallback" id="fallback">Modul Motion lokal di <code>vendor/</code> gagal dimuat. Penyebab tersering: halaman dibuka lewat <code>file://</code>, yang memblokir modul ES lokal. Sajikan folder ini lewat HTTP (mis. GitHub Pages atau server lokal) lalu muat ulang. Tiket, panel spring, dan jadwal di bawah tetap terbaca.</div>
 
 <div class="grid">
 <section class="stage" id="stage" aria-label="Panggung tarik tiket">
@@ -55,9 +55,10 @@ footer a{color:var(--blue)}
 </section>
 
 <aside class="panel"><h2>Atur pegasnya</h2>
-<p>Preset pertama adalah default persis docs Motion. Sisanya pola rasa umum [LIKELY]. Geser slider lalu lempar tiket lagi; kurva di bawah disampel dari solver Motion yang sama (<code>animate</code> pada objek 0→100).</p>
+<p>Preset pertama adalah default persis docs Motion, preset kedua contoh spring di homepage motion.dev (200/18/1). Sisanya pola rasa umum [LIKELY], bukan preset resmi. Geser slider lalu lempar tiket lagi; kurva di bawah disampel dari solver Motion yang sama (<code>animate</code> pada objek 0→100).</p>
 <div class="presets" role="group" aria-label="Preset spring">
 <button data-p="100,10,1" aria-pressed="true">Default docs 100/10</button>
+<button data-p="200,18,1" aria-pressed="false">Contoh motion.dev 200/18</button>
 <button data-p="500,30,1" aria-pressed="false">Snappy 500/30</button>
 <button data-p="300,25,1" aria-pressed="false">Smooth 300/25</button>
 <button data-p="200,20,1" aria-pressed="false">Gentle 200/20</button>
@@ -94,10 +95,10 @@ if(M){
   $("#vMass").textContent=(+$("#mass").value/10).toFixed(1);
   const c=cfg();$("#springRead").textContent=`spring { stiffness:${c.stiffness}, damping:${c.damping}, mass:${c.mass} }`;}
  function plot(){const cv=$("#plot"),ctx=cv.getContext("2d");ctx.clearRect(0,0,640,260);
-  ctx.strokeStyle="#d8d4c6";ctx.beginPath();ctx.moveTo(0,40);ctx.lineTo(640,40);ctx.stroke();
+  ctx.strokeStyle="#d8d4c6";ctx.beginPath();ctx.moveTo(0,40);ctx.lineTo(640,40);ctx.stroke();ctx.fillStyle="#646b7a";ctx.font="600 13px ui-monospace,monospace";ctx.fillText("target 100",10,30);ctx.fillText("0 → 2 dtk",548,252);
   ctx.strokeStyle="#0368ff";ctx.lineWidth=3;ctx.beginPath();let started=false;const t0=performance.now();
   const obj={v:0};
-  animate(obj,{v:100},{...cfg(),onUpdate:()=>{const t=(performance.now()-t0)/1600;
+  animate(obj,{v:100},{...cfg(),onUpdate:()=>{const t=(performance.now()-t0)/2000;
    const x=Math.min(t,1)*620+10,y=230-(obj.v/100)*190;
    if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);ctx.stroke();}});}
  ["stiff","damp","mass"].forEach(id=>$("#"+id).addEventListener("input",()=>{readout();}));
@@ -108,7 +109,7 @@ if(M){
   const [s,d,m]=b.dataset.p.split(",").map(Number);
   $("#stiff").value=s;$("#damp").value=d;$("#mass").value=m*10;readout();plot();springHome(0,0);}));
  const tiket=$("#tiket");let drag=null,ox=0,oy=0;
- function springHome(vx,vy){animate(tiket,{x:0,y:0,rotate:0},{...cfg(),velocity:Math.hypot(vx,vy)});ox=0;oy=0;}
+ function springHome(vx,vy){animate(tiket,{x:0},{...cfg(),velocity:vx});animate(tiket,{y:0},{...cfg(),velocity:vy});animate(tiket,{rotate:0},{...cfg(),velocity:vx*0.04});ox=0;oy=0;}
  tiket.addEventListener("pointerdown",e=>{drag={x:e.clientX-ox,y:e.clientY-oy,lx:e.clientX,ly:e.clientY,t:performance.now(),vx:0,vy:0};
   tiket.setPointerCapture(e.pointerId);animate(tiket,{scale:1.04},{type:"spring",stiffness:500,damping:30});});
  tiket.addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now(),dt=Math.max(now-drag.t,1);
@@ -123,7 +124,8 @@ if(M){
   animate(tiket,{x:[0,90,0],rotate:[0,6,0]},{...cfg()});}});
  if(!reduced)animate(tiket,{y:[26,0],rotate:[-3,0]},{type:"spring",stiffness:160,damping:16});
  scroll(p=>{$("#progress").style.transform=`scaleX(${p})`;});
- $$(".baris").forEach((el,i)=>{inView(el,()=>{animate(el,{opacity:[0,1],y:[18,0]},
+ if(reduced){$$(".baris").forEach(el=>el.style.opacity=1);}
+ else $$(".baris").forEach((el,i)=>{inView(el,()=>{animate(el,{opacity:[0,1],y:[18,0]},
    {duration:0.45,delay:i*0.08,ease:[0.22,1,0.36,1]});},{amount:0.6});});
  readout();plot();
 }
