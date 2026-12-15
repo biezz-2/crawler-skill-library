@@ -11,10 +11,9 @@ plus `screenshot.png`-nya), flow, dan status verifikasi yang jujur. Statis, tanp
 
 ## Isi katalog saat ini
 
-84 entri: **video 20 · motion-3d 18 · web-ui 21 · histori 17 · referensi 8**.
-73 `verified`, 11 `partial`, 0 `unreachable` (link-check terakhir: 42/44 URL
-tujuan HTTP 200; openai.fm 429 checkpoint, Apps SDK Examples 403 bot-block
-tetapi repo terverifikasi via GitHub API).
+127 entri: **web-ui 42 · video 23 · referensi 23 · motion-3d 22 · histori 17**.
+113 `verified`, 14 `partial`; fidelitas 117 "1:1 dengan deviasi tercatat",
+10 "partial terhalang", 0 terverifikasi 1:1 penuh.
 
 Catatan hitungan: daftar awal user menyebut 40 tautan; hitungan uniknya **43**
 (15 video + 10 motion/3D + 18 web) karena beberapa baris berisi 2–3 tautan
@@ -22,6 +21,17 @@ Catatan hitungan: daftar awal user menyebut 40 tautan; hitungan uniknya **43**
 referensi Astra Gallery, 17 entri histori, 1 entri kit unggahan (Zack 3D Explainer),
 dan gelombang dua 22 entri (16 repo Antigravity dari pos Lunar + 6 kandidat Astra
 Gallery yang layak) = 84.
+
+## MCP
+
+Server MCP aktif di `https://csl.biezz.my.id/mcp` (Streamable HTTP dual-era
+2026-07-28 + legacy 2025-11-25/2025-06-18, baca publik tanpa akun):
+6 tools (`search_skills`, `get_skill`, `get_skill_md`, `list_categories`,
+`catalog_stats`, `recommend_skills`), resources `csl://catalog`,
+`csl://skill/<slug>[/SKILL.md]`, prompts `use_skill`/`compare_skills`.
+Pasang: `claude mcp add --transport http csl https://csl.biezz.my.id/mcp`.
+Halaman integrasi: `mcp.html`; dokumen: `docs/MCP.md`, `docs/MCP-BUILD.md`,
+benchmark: `docs/BENCH_MCP.md`.
 
 ## Cara jalan lokal
 

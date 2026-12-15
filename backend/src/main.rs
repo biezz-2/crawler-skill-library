@@ -34,6 +34,7 @@ struct App {
     admin_password: String,
     session_secret: String,
     limits: Arc<Mutex<HashMap<String, Vec<Instant>>>>,
+    mcp: csl_backend::mcp::McpState,
 }
 
 #[derive(Serialize)]
@@ -62,6 +63,9 @@ fn env(k: &str) -> String {
 fn rate_ok(app: &App, key: &str, max: usize, window: Duration) -> bool {
     let mut map = app.limits.lock().unwrap();
     let now = Instant::now();
+    if map.len() > 50000 {
+        map.retain(|_, v| v.iter().any(|t| now.duration_since(*t) < Duration::from_secs(3600)));
+    }
     let v = map.entry(key.to_string()).or_default();
     v.retain(|t| now.duration_since(*t) < window);
     if v.len() >= max {
@@ -72,6 +76,9 @@ fn rate_ok(app: &App, key: &str, max: usize, window: Duration) -> bool {
 }
 
 fn client_ip(headers: &HeaderMap, addr: SocketAddr) -> String {
+    if !addr.ip().is_loopback() {
+        return addr.ip().to_string();
+    }
     headers
         .get("cf-connecting-ip")
         .or_else(|| headers.get("x-forwarded-for"))
@@ -481,8 +488,16 @@ async fn reject(State(app): State<App>, headers: HeaderMap, Path(id): Path<Uuid>
     Json(serde_json::json!({"ok": true})).into_response()
 }
 
+async fn reload_catalog(State(app): State<App>, headers: HeaderMap) -> Response {
+    if !is_admin(&app, &headers) { return err(StatusCode::UNAUTHORIZED, "Login dulu."); }
+    match app.mcp.reload() {
+        Ok(n) => Json(serde_json::json!({"ok": true, "entries": n})).into_response(),
+        Err(e) => err(StatusCode::BAD_GATEWAY, &format!("Reload gagal, snapshot lama dipertahankan: {e}")),
+    }
+}
+
 async fn health(State(app): State<App>) -> Response {
-    let db_ok = sqlx::query("SELECT 1").execute(&app.db).await.is_ok();
+    let db_ok = tokio::time::timeout(Duration::from_secs(2), sqlx::query("SELECT 1").execute(&app.db)).await.map(|r| r.is_ok()).unwrap_or(false);
     Json(serde_json::json!({"ok": db_ok, "service": "csl-backend"})).into_response()
 }
 
@@ -490,10 +505,30 @@ async fn health(State(app): State<App>) -> Response {
 async fn main() -> anyhow::Result<()> {
     let port: u16 = std::env::var("PORT").ok().and_then(|v| v.parse().ok()).unwrap_or(8317);
     let static_dir = std::env::var("STATIC_DIR").unwrap_or_else(|_| "site".into());
+    // connect_lazy: MCP + statis tetap hidup walau tunnel DB putus saat start.
     let db = PgPoolOptions::new().max_connections(5)
-        .connect(&env("DATABASE_URL")).await?;
-    sqlx::raw_sql(include_str!("../migrations/001_csl.sql")).execute(&db).await?;
-    sqlx::raw_sql(include_str!("../migrations/002_drive.sql")).execute(&db).await?;
+        .connect_lazy(&env("DATABASE_URL"))?;
+    {
+        let db2 = db.clone();
+        tokio::spawn(async move {
+            for attempt in 1..=30 {
+                let r = async {
+                    sqlx::raw_sql(include_str!("../migrations/001_csl.sql")).execute(&db2).await?;
+                    sqlx::raw_sql(include_str!("../migrations/002_drive.sql")).execute(&db2).await
+                }.await;
+                match r {
+                    Ok(_) => { println!("migrasi DB selesai (percobaan {attempt})"); break; }
+                    Err(e) => {
+                        eprintln!("migrasi DB percobaan {attempt} gagal: {e}");
+                        tokio::time::sleep(Duration::from_secs(10)).await;
+                    }
+                }
+            }
+        });
+    }
+    let mcp = csl_backend::mcp::McpState::load(std::path::Path::new(&static_dir))
+        .map_err(|e| anyhow::anyhow!("snapshot MCP: {e}"))?;
+    mcp.spawn_background();
     let app = App {
         db,
         http: reqwest::Client::builder().timeout(Duration::from_secs(30)).build()?,
@@ -502,6 +537,7 @@ async fn main() -> anyhow::Result<()> {
         admin_password: env("ADMIN_PASSWORD"),
         session_secret: env("SESSION_SECRET"),
         limits: Arc::new(Mutex::new(HashMap::new())),
+        mcp: mcp.clone(),
     };
     // CORS baca publik hanya untuk health + komunitas, supaya halaman status
     // di mirror GitHub Pages bisa memeriksa API utama dari jauh.
@@ -531,7 +567,8 @@ async fn main() -> anyhow::Result<()> {
             )
             .layer(public_cors),
         )
-        .with_state(app);
+        .with_state(app)
+        .merge(csl_backend::mcp::router(mcp));
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     println!("csl-backend dengar di {addr}, static {static_dir}");
     let listener = tokio::net::TcpListener::bind(addr).await?;
