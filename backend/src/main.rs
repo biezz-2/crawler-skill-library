@@ -2,7 +2,7 @@ use axum::{
     extract::{ConnectInfo, Multipart, Path, State},
     http::{header, HeaderMap, StatusCode},
     response::{IntoResponse, Json, Response},
-    routing::{get, post},
+    routing::{get, get_service, post},
     Router,
 };
 use serde::{Deserialize, Serialize};
@@ -15,7 +15,10 @@ use std::{
     sync::{Arc, Mutex},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
-use tower_http::services::ServeDir;
+use tower_http::{
+    cors::{Any, CorsLayer},
+    services::{ServeDir, ServeFile},
+};
 use uuid::Uuid;
 
 const MAX_SKILL: usize = 10 * 1024 * 1024;
@@ -500,10 +503,16 @@ async fn main() -> anyhow::Result<()> {
         session_secret: env("SESSION_SECRET"),
         limits: Arc::new(Mutex::new(HashMap::new())),
     };
+    // CORS baca publik hanya untuk health + komunitas, supaya halaman status
+    // di mirror GitHub Pages bisa memeriksa API utama dari jauh.
+    let public_cors = CorsLayer::new()
+        .allow_origin(Any)
+        .allow_methods([axum::http::Method::GET]);
+    let not_found = std::path::Path::new(&static_dir).join("404.html");
     let router = Router::new()
-        .route("/api/health", get(health))
+        .route("/api/health", get(health).layer(public_cors.clone()))
         .route("/api/upload", post(upload))
-        .route("/api/community", get(list_community))
+        .route("/api/community", get(list_community).layer(public_cors.clone()))
         .route("/api/community/{id}", get(detail))
         .route("/api/community/{id}/download", get(download))
         .route("/api/community/{id}/screenshot", get(screenshot))
@@ -514,7 +523,14 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/admin/{id}/approve", post(approve))
         .route("/api/admin/{id}/reject", post(reject))
         .layer(axum::extract::DefaultBodyLimit::max(MAX_SKILL + MAX_SHOT + 1024 * 1024))
-        .fallback_service(ServeDir::new(&static_dir).append_index_html_on_directories(true))
+        .fallback_service(
+            get_service(
+                ServeDir::new(&static_dir)
+                    .append_index_html_on_directories(true)
+                    .not_found_service(ServeFile::new(not_found)),
+            )
+            .layer(public_cors),
+        )
         .with_state(app);
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     println!("csl-backend dengar di {addr}, static {static_dir}");

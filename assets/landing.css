@@ -21,6 +21,13 @@ html[data-theme="dark"] {
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .btn-pill-dark:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+/* Nav tidak boleh patah label di lebar berapa pun: semua nowrap + flex none,
+   ruang direbut bertahap (brand, label cari, padding) sebelum hamburger. */
+.topbar { flex-wrap: nowrap; }
+.topbar > * { flex: none; }
+.topbar-brand, .brand-text, .search-trigger, .search-trigger-label,
+.search-trigger kbd, .topbar-cta { white-space: nowrap; }
+.search-trigger { flex: none; }
 .topbar-nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; min-width: 0; }
 .topbar-nav > * { white-space: nowrap; flex: none; }
 .topbar-nav button {
@@ -35,8 +42,16 @@ html[data-theme="dark"] {
 .nav-menu-btn { display: none; font-size: 1.15rem; }
 body:not(.landing-mode) .topbar-nav, body:not(.landing-mode) .nav-menu-btn { display: none; }
 body.catalog-mode .topbar-cta, body.detail-mode .topbar-cta { display: none; }
-@media (max-width: 1420px) { .brand-text { display: none; } }
-@media (max-width: 1180px) {
+@media (max-width: 1720px) { .brand-text { display: none; } }
+@media (max-width: 1520px) { .search-trigger-label { display: none; } .search-trigger { padding: 0 12px; } }
+@media (max-width: 1400px) {
+  .topbar { gap: 10px; padding: 0 16px; }
+  .topbar-nav button, .topbar-nav .topbar-github { padding: 9px 8px; font-size: .88rem; }
+  .topbar-cta { padding: 8px 15px; font-size: .92rem; }
+}
+@media (max-width: 1260px) {
+  .brand-text { display: inline; }
+  .search-trigger-label { display: inline; }
   .nav-menu-btn { display: grid; }
   body.landing-mode .topbar-nav {
     display: none; position: absolute; top: calc(var(--topbar-h) + 8px); right: 14px;
@@ -49,12 +64,14 @@ body.catalog-mode .topbar-cta, body.detail-mode .topbar-cta { display: none; }
   .topbar-nav > * { min-height: 46px; display: flex; align-items: center; padding: 10px 14px !important; font-size: 1rem !important; border-radius: 12px; }
   .topbar-nav .nav-sep { width: auto; height: 1px; margin: 6px 4px; min-height: 0; padding: 0 !important; }
 }
+@media (max-width: 900px) { .brand-text { display: none; } .search-trigger-label { display: none; } }
 @media (max-width: 640px) {
-  .topbar { gap: 10px; padding: 0 14px; }
-  .topbar-actions { gap: 8px; }
-  .topbar-cta { padding: 8px 15px; font-size: .92rem; }
-  .search-trigger { min-width: 44px; justify-content: center; }
+  .topbar { gap: 8px; padding: 0 12px; }
+  .topbar-actions { gap: 7px; }
+  .topbar-cta { padding: 8px 13px; font-size: .9rem; }
+  .search-trigger { min-width: 44px; justify-content: center; padding: 0 10px; }
 }
+@media (max-width: 460px) { .search-trigger { display: none; } }
 
 #landingView { overflow-x: clip; }
 .lp-loading { padding: 120px var(--gutter); text-align: center; color: var(--muted); }

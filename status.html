@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status — Crawler Skill Library</title>
+<meta name="description" content="Status layanan Crawler Skill Library: health API, katalog, komunitas, dan latensi, diperiksa langsung dari perambanmu.">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<meta name="theme-color" content="#14101f">
+<style>
+:root{--bg:#f7f2ea;--paper:#fdfaf2;--ink:#1a1712;--muted:#5f543f;--line:#d8c9a8;--violet:#5b3df0;--ok:#166534;--bad:#b91c1c;--warn:#92400e}
+@media(prefers-color-scheme:dark){:root{--bg:#14101d;--paper:#1e1830;--ink:#f3ecdf;--muted:#bcae90;--line:#3a3054;--ok:#7fc98f;--bad:#fca5a5;--warn:#e8b26a}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:28px 22px 80px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-family:Georgia,serif;white-space:nowrap}
+.brand-mark{background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:7px}
+h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,54px);margin:26px 0 8px;line-height:1.05}
+.sub{color:var(--muted);max-width:64ch}
+.overall{border:1.5px solid var(--line);background:var(--paper);border-radius:20px;padding:20px 22px;margin:26px 0;font-size:1.05rem}
+.overall b{font-size:1.25rem}
+.card{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:18px 20px;margin:14px 0;display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:start}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--warn);margin-top:7px}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+.card h2{margin:0;font-size:1.05rem}.card p{margin:4px 0 0;color:var(--muted);font-size:.94rem;overflow-wrap:anywhere}
+.ms{font-family:ui-monospace,monospace;font-size:.9rem;white-space:nowrap;color:var(--muted)}
+button,a.btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+a.btn.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.note{color:var(--muted);font-size:.94rem;max-width:68ch}
+code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><span class="brand-mark">CSL</span><span>Crawler Skill Library</span></a>
+  <h1>Status layanan</h1>
+  <p class="sub">Halaman ini memeriksa layanan CSL langsung dari perambanmu, jadi yang kamu lihat adalah keadaan sebenarnya dari sisi kamu, termasuk bila ada yang error.</p>
+
+  <div class="overall" id="overall" role="status">Memeriksa layanan…</div>
+  <div id="checks"></div>
+
+  <div class="row">
+    <button type="button" id="recheck">Periksa lagi</button>
+    <a class="btn ghost" href="./">Kembali ke library</a>
+    <a class="btn ghost" href="https://biezz-2.github.io/crawler-skill-library/">Mirror GitHub Pages</a>
+  </div>
+
+  <p class="note"><strong>Kalau domain utama mati total</strong> (host atau tunnel down), halaman ini di <code>csl.biezz.my.id</code> ikut tidak bisa disajikan. Cadangannya adalah mirror di GitHub Pages: buka <a href="https://biezz-2.github.io/crawler-skill-library/status.html">status di mirror</a>, katalognya tetap bisa dibaca di sana, dan halaman status mirror tetap bisa memeriksa API utama dari jauh.</p>
+  <p class="note">Terakhir diperiksa: <span id="checkedAt">—</span>. Pemeriksaan ulang otomatis tiap 30 detik.</p>
+</div>
+<script>
+(function () {
+  var API = "https://csl.biezz.my.id";
+  var sameOrigin = location.hostname === "csl.biezz.my.id";
+  var base = sameOrigin ? "" : API;
+  var checks = [
+    { id: "health", name: "Backend + database", desc: "GET /api/health — backend Rust dan database Supabase.",
+      url: base + "/api/health",
+      ok: function (j) { return j && j.ok === true; },
+      detail: function (j) { return "service: " + (j.service || "?") + ", ok: " + j.ok; } },
+    { id: "catalog", name: "Katalog skill", desc: "GET /data/catalog.json — daftar entri yang ditampilkan katalog.",
+      url: base + "/data/catalog.json",
+      ok: function (j) { return j && Array.isArray(j.entries) && j.entries.length > 0; },
+      detail: function (j) { return j.entries.length + " entri terbaca."; } },
+    { id: "community", name: "Entri komunitas", desc: "GET /api/community — upload yang sudah disetujui moderasi.",
+      url: base + "/api/community",
+      ok: function (j) { return Array.isArray(j); },
+      detail: function (j) { return j.length + " entri komunitas tampil."; } },
+    { id: "root", name: "Halaman utama", desc: "GET / — landing page dari domain utama.",
+      url: base + "/", text: true,
+      ok: function (t) { return t.indexOf("Crawler Skill Library") !== -1; },
+      detail: function () { return "HTML landing terbaca."; } }
+  ];
+  var host = document.getElementById("checks");
+  checks.forEach(function (c) {
+    var el = document.createElement("div"); el.className = "card"; el.id = "check-" + c.id;
+    el.innerHTML = '<span class="dot"></span><div><h2></h2><p class="d"></p><p class="r">Menunggu…</p></div><span class="ms">—</span>';
+    el.querySelector("h2").textContent = c.name;
+    el.querySelector(".d").textContent = c.desc;
+    host.appendChild(el); c.el = el;
+  });
+  function run(c) {
+    var dot = c.el.querySelector(".dot"), r = c.el.querySelector(".r"), ms = c.el.querySelector(".ms");
+    dot.className = "dot"; r.textContent = "Memeriksa…";
+    var t0 = performance.now();
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 10000);
+    return fetch(c.url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status + " " + res.statusText + " dari " + c.url);
+        return c.text ? res.text() : res.json();
+      })
+      .then(function (data) {
+        var dt = Math.round(performance.now() - t0);
+        ms.textContent = dt + " ms";
+        if (!c.ok(data)) throw new Error("Respons diterima tapi isinya tidak sehat: " + JSON.stringify(data).slice(0, 160));
+        dot.className = "dot ok"; r.textContent = "Normal. " + c.detail(data);
+        return true;
+      })
+      .catch(function (err) {
+        var dt = Math.round(performance.now() - t0);
+        ms.textContent = dt + " ms";
+        dot.className = "dot bad";
+        var msg = (err && err.name === "AbortError") ? "Timeout 10 detik, server tidak menjawab." : String(err && err.message || err);
+        r.textContent = "Error: " + msg + " Kemungkinan backend sedang restart, tunnel terputus, atau jaringanmu bermasalah. Katalog tetap bisa dibaca di mirror GitHub Pages.";
+        return false;
+      })
+      .then(function (ok) { if (timer) clearTimeout(timer); return ok; });
+  }
+  function runAll() {
+    document.getElementById("overall").innerHTML = "<b>Memeriksa layanan…</b>";
+    Promise.all(checks.map(run)).then(function (res) {
+      var bad = res.filter(function (x) { return !x; }).length;
+      document.getElementById("overall").innerHTML = bad === 0
+        ? "<b>Semua layanan normal.</b><br>Katalog, backend, dan komunitas menjawab dari perambanmu."
+        : "<b>" + bad + " dari " + res.length + " pemeriksaan gagal.</b><br>Detail error-nya ada di kartu di bawah. Selama itu, pakai mirror GitHub Pages untuk membaca katalog.";
+      document.getElementById("checkedAt").textContent = new Date().toLocaleString("id-ID");
+    });
+  }
+  document.getElementById("recheck").addEventListener("click", runAll);
+  runAll();
+  setInterval(runAll, 30000);
+})();
+</script>
+</body>
+</html>
