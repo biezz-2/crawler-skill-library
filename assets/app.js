@@ -1490,6 +1490,25 @@ function bindEvents() {
   });
 
   $("#themeToggle").addEventListener("click", toggleTheme);
+  var navBtn = $("#navMenuBtn"), navPanel = $("#topbarNav");
+  if (navBtn && navPanel) {
+    var setNav = function (open) {
+      navPanel.classList.toggle("is-open", open);
+      navBtn.setAttribute("aria-expanded", String(open));
+      navBtn.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+    };
+    navBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setNav(!navPanel.classList.contains("is-open"));
+    });
+    navPanel.addEventListener("click", function () { setNav(false); });
+    document.addEventListener("click", function (e) {
+      if (!navPanel.contains(e.target)) setNav(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setNav(false);
+    });
+  }
   $("#paletteTrigger").addEventListener("click", openPalette);
   $("#paletteBackdrop").addEventListener("click", function (event) {
     if (event.target === event.currentTarget) closePalette();
