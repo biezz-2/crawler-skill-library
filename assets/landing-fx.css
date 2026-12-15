@@ -38,7 +38,7 @@
   font-variation-settings: "wdth" 100, "wght" 780;
   letter-spacing: -.015em;
 }
-.lp-hero h1 { font-size: clamp(2.9rem, 8vw, 7.2rem); }
+.lp-hero h1 { font-size: clamp(2.9rem, 8vw, 7.2rem); line-height: 1.04; }
 .lp-stretch { cursor: default; }
 .lp-stretch .fx-word { display: inline-block; white-space: nowrap; }
 .lp-stretch .fx-ch {
@@ -47,13 +47,25 @@
   transform-origin: 50% 85%;
   will-change: font-variation-settings;
 }
-.lp-hero h1 em { background: none; color: inherit; }
-.lp-hero h1 em .fx-ch {
+/* Archivo Variable tidak punya wajah italic: oblique sintetis browser
+   memiringkan tiap huruf inline-block sendiri-sendiri sehingga glyph patah.
+   Kemiringan diterapkan sekali ke seluruh baris lewat skew, huruf tetap utuh. */
+.lp-hero h1 em {
+  background: none; color: inherit; font-style: normal;
+  transform: skewX(-5deg);
+  padding: .04em .14em .16em; margin: 0 -.14em -.1em;
+  overflow: visible;
+}
+/* Gradien per kata utuh (bukan per huruf) agar tidak ada sambungan patah
+   di dalam kata saat stretch mengubah lebar huruf. */
+.lp-hero h1 em .fx-word {
   background: var(--lp-grad);
   background-size: var(--fx-bgw, 100%) 100%;
   background-position-x: calc(var(--fx-bgo, 0) * -1px);
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding: 0 .06em; margin: 0 -.06em;
 }
+.lp-hero h1 em .fx-ch { color: transparent; }
 .lp-wordmark { font-size: clamp(2.4rem, 7.6vw, 7.6rem); }
 .lp-wordmark .fx-ch { --fx-wg: 820; }
 

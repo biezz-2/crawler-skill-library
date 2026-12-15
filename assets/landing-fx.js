@@ -57,22 +57,23 @@
     return chars;
   }
 
-  function paintGradientOffsets(el, chars) {
+  function paintGradientOffsets(el) {
     var em = el.querySelector("em");
     if (!em) return;
     var w = em.offsetWidth;
-    chars.forEach(function (c) {
-      if (em.contains(c)) {
-        c.style.setProperty("--fx-bgw", w + "px");
-        c.style.setProperty("--fx-bgo", c.offsetLeft - em.offsetLeft);
-      }
+    em.querySelectorAll(".fx-word").forEach(function (word) {
+      word.style.setProperty("--fx-bgw", w + "px");
+      word.style.setProperty("--fx-bgo", word.offsetLeft - em.offsetLeft);
     });
   }
 
   function stretchify(el, strength) {
     var chars = splitChars(el);
     if (!chars.length) return;
-    paintGradientOffsets(el, chars);
+    paintGradientOffsets(el);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { paintGradientOffsets(el); });
+    }
     if (reduced || !finePointer) return;
     var state = chars.map(function () { return { wd: 100, wg: 780, twd: 100, twg: 780 }; });
     var running = false, inside = false, mx = -9999, my = -9999;
@@ -87,6 +88,7 @@
         c.style.setProperty("--fx-wd", s.wd.toFixed(2));
         c.style.setProperty("--fx-wg", Math.round(s.wg));
       });
+      paintGradientOffsets(el);
       if (moving || inside) raf(frame);
       else running = false;
     }
@@ -106,7 +108,7 @@
     }
     on(el, "pointermove", function (e) { mx = e.clientX; my = e.clientY; inside = true; targets(); kick(); });
     on(el, "pointerleave", function () { inside = false; targets(); kick(); });
-    on(window, "resize", function () { paintGradientOffsets(el, chars); });
+    on(window, "resize", function () { paintGradientOffsets(el); });
   }
 
   /* ---------- Carousel kipas drag ---------- */

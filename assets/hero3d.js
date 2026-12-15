@@ -124,6 +124,73 @@
     }));
     scene.add(points);
 
+    /* Latar aurora selebar hero: aliran gelombang shader violet-lavender-peach
+       mengisi sisi kiri dan belakang teks seperti video background. */
+    var auroraUniforms = {
+      uTime: { value: 0 },
+      uDark: { value: document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0 }
+    };
+    var auroraGeo = new THREE.PlaneGeometry(1, 1);
+    var auroraMat = new THREE.ShaderMaterial({
+      uniforms: auroraUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader:
+        "varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: [
+        "precision highp float;",
+        "varying vec2 vUv;",
+        "uniform float uTime;",
+        "uniform float uDark;",
+        "float wave(vec2 p, float t){",
+        "  float v = 0.0;",
+        "  v += sin(p.x * 2.1 + t * 0.32 + sin(p.y * 3.0 - t * 0.21) * 1.4);",
+        "  v += sin(p.y * 3.4 - t * 0.26 + sin(p.x * 1.7 + t * 0.18) * 1.6);",
+        "  v += sin((p.x + p.y) * 1.9 + t * 0.22);",
+        "  v += sin(length(p - vec2(-0.55, 0.25)) * 4.2 - t * 0.35);",
+        "  return v / 4.0;",
+        "}",
+        "void main(){",
+        "  vec2 p = vec2(vUv.x * 2.4 - 1.2, vUv.y * 1.5 - 0.75);",
+        "  float t = uTime;",
+        "  float n = wave(p, t) * 0.5 + 0.5;",
+        "  float n2 = wave(p * 1.7 + vec2(2.3, -1.1), t * 0.8) * 0.5 + 0.5;",
+        "  vec3 violet = mix(vec3(0.36, 0.24, 0.94), vec3(0.30, 0.18, 0.85), uDark);",
+        "  vec3 lavender = vec3(0.79, 0.61, 0.95);",
+        "  vec3 peach = vec3(0.96, 0.78, 0.66);",
+        "  vec3 col = mix(violet, lavender, smoothstep(0.25, 0.75, n));",
+        "  col = mix(col, peach, smoothstep(0.62, 0.95, n2) * 0.55);",
+        "  float band = pow(0.5 + 0.5 * sin((vUv.y * 2.6 + n * 1.8) * 3.14159 - t * 0.25), 2.0);",
+        "  float leftBoost = mix(1.25, 0.55, smoothstep(0.0, 0.85, vUv.x));",
+        "  float edgeFade = smoothstep(0.0, 0.22, vUv.y) * (1.0 - smoothstep(0.86, 1.0, vUv.y) * 0.55);",
+        "  float a = (0.16 + 0.5 * band * n) * leftBoost * edgeFade;",
+        "  a *= mix(0.5, 0.95, uDark);",
+        "  gl_FragColor = vec4(col, a);",
+        "}"
+      ].join("\n")
+    });
+    var aurora = new THREE.Mesh(auroraGeo, auroraMat);
+    aurora.position.set(0, 0.25, -4.5);
+    aurora.renderOrder = -1;
+    scene.add(aurora);
+
+    /* Debu partikel lebar mengisi seluruh hero, terutama sisi kiri. */
+    var dCount = mobile ? 380 : 850;
+    var dPos = new Float32Array(dCount * 3);
+    for (var di = 0; di < dCount; di++) {
+      dPos[di * 3] = -7.5 + Math.random() * 15;
+      dPos[di * 3 + 1] = -3.6 + Math.random() * 7.2;
+      dPos[di * 3 + 2] = -3.2 + Math.random() * 3.0;
+    }
+    var dGeo = new THREE.BufferGeometry();
+    dGeo.setAttribute("position", new THREE.BufferAttribute(dPos, 3));
+    var dust = new THREE.Points(dGeo, new THREE.PointsMaterial({
+      color: 0xb79bf2, size: 0.018, transparent: true, opacity: 0.38,
+      depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    scene.add(dust);
+    el.dataset.aurora = "1";
+
     var totalTris = triangles(knotGeo) + triangles(coreGeo) + triangles(ringGeo) +
       triangles(satGeo) * 14;
     el.dataset.triangles = String(totalTris);
@@ -135,12 +202,16 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       var wide = w > 980;
-      group.position.x = wide ? 3.15 : 0;
-      group.position.y = wide ? 0.95 : 1.9;
-      var s = wide ? 0.8 : 0.58;
+      /* Knot digeser ke tepi kanan dan diperkecil agar tidak menimpa teks hero. */
+      group.position.x = wide ? 3.95 : 0;
+      group.position.y = wide ? 1.05 : 2.75;
+      var s = wide ? 0.66 : 0.30;
       group.scale.setScalar(s);
       points.position.x = group.position.x;
       points.position.y = group.position.y;
+      var dist = 8.4 + 4.5;
+      var ah = 2 * Math.tan((36 * Math.PI / 180) / 2) * dist;
+      aurora.scale.set(ah * camera.aspect * 1.06, ah * 1.06, 1);
     }
     layout();
 
@@ -159,8 +230,12 @@
       core.rotation.y = -t * 0.3;
       core.rotation.x = t * 0.18;
       ring.rotation.z = t * 0.12;
-      group.position.y = (window.innerWidth > 980 ? 0.95 : 1.9) +
+      group.position.y = (window.innerWidth > 980 ? 1.05 : 2.75) +
         Math.sin(t * 0.8) * 0.09 - Math.min(scrollY, 700) * 0.0009;
+      auroraUniforms.uTime.value = reduced ? 14 : t;
+      dust.rotation.z = Math.sin(t * 0.05) * 0.02;
+      dust.position.x = Math.sin(t * 0.07) * 0.35 + pointer.x * -0.25;
+      dust.position.y = Math.cos(t * 0.06) * 0.18 + pointer.y * -0.15;
       for (var i = 0; i < 14; i++) {
         var a = t * 0.35 + (i / 14) * Math.PI * 2;
         dummy.position.set(Math.cos(a) * 1.78, Math.sin(a * 2) * 0.34, Math.sin(a) * 1.78);
@@ -179,7 +254,7 @@
         if (frameN >= 80) {
           var avg = frameAcc / frameN; frameAcc = 0; frameN = 0;
           if (avg > 42 && degraded === 0) { degraded = 1; renderer.setPixelRatio(1); layout(); }
-          else if (avg > 55 && degraded === 1) { degraded = 2; points.visible = false; }
+          else if (avg > 55 && degraded === 1) { degraded = 2; points.visible = false; dust.visible = false; }
           el.dataset.degraded = String(degraded);
         }
       }
@@ -202,10 +277,14 @@
       var dark = document.documentElement.getAttribute("data-theme") === "dark";
       renderer.toneMappingExposure = dark ? 1.28 : 1.12;
       rim.intensity = dark ? 85 : 60;
+      auroraUniforms.uDark.value = dark ? 1 : 0;
+      dust.material.opacity = dark ? 0.38 : 0.26;
+      if (reduced) renderer.render(scene, camera);
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     if (reduced) {
+      auroraUniforms.uTime.value = 14;
       renderer.render(scene, camera);
       el.classList.add("is-ready");
     } else start();
@@ -216,8 +295,8 @@
         stop();
         io.disconnect(); ro.disconnect(); mo.disconnect();
         document.removeEventListener("visibilitychange", onVis);
-        [knotGeo, coreGeo, ringGeo, satGeo, pGeo].forEach(function (g) { g.dispose(); });
-        [knotMat, coreMat, ring.material, satMat, points.material].forEach(function (m) { m.dispose(); });
+        [knotGeo, coreGeo, ringGeo, satGeo, pGeo, auroraGeo, dGeo].forEach(function (g) { g.dispose(); });
+        [knotMat, coreMat, ring.material, satMat, points.material, auroraMat, dust.material].forEach(function (m) { m.dispose(); });
         if (scene.environment) scene.environment.dispose();
         pmrem.dispose();
         renderer.dispose();
