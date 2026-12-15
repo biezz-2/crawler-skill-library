@@ -1490,7 +1490,7 @@ function bindEvents() {
   });
 
   $("#themeToggle").addEventListener("click", toggleTheme);
-  var navBtn = $("#navMenuBtn"), navPanel = $("#topbarNav");
+  var navBtn = $("#navMenuBtn"), navPanel = $("#topbarMenu");
   if (navBtn && navPanel) {
     var setNav = function (open) {
       navPanel.classList.toggle("is-open", open);

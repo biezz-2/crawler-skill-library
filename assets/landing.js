@@ -287,7 +287,7 @@
         '</div>' +
         '<p class="lp-footer-note">Crawler Skill Library milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer"><strong>biezz-2</strong> di GitHub ↗</a>), publik untuk dipakai orang lain juga. ' +
         'Bahan tiap entri tetap milik penulis aslinya; lisensi dan atribusi tercatat di dossier. ' +
-        '<a href="docs.html"><strong>Dokumentasi</strong></a> &middot; <a href="mcp.html"><strong>MCP (coming soon)</strong></a> &middot; <a href="status.html"><strong>Status layanan</strong></a></p>' +
+        '<a href="docs.html"><strong>Dokumentasi</strong></a> &middot; <a href="mcp.html"><strong>MCP</strong></a> &middot; <a href="status.html"><strong>Status layanan</strong></a></p>' +
         '<p class="lp-wordmark lp-stretch" aria-hidden="true">Crawler Skill Library</p>' +
       '</footer>';
     rendered = true;
@@ -401,7 +401,7 @@
   }
 
   /* Nav atas + modal galeri: diikat sekali, di luar render landing. */
-  document.querySelectorAll(".topbar-nav [data-scroll-to]").forEach(function (btn) {
+  document.querySelectorAll(".topbar [data-scroll-to]").forEach(function (btn) {
     btn.addEventListener("click", function () { scrollToId(btn.getAttribute("data-scroll-to")); });
   });
   var backdrop = document.getElementById("galleryBackdrop");

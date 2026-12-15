@@ -4,33 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dokumentasi — Crawler Skill Library</title>
-<meta name="description" content="Dokumentasi lengkap Crawler Skill Library milik biezz-2: cara memakai katalog 127 entri, mencari dan memfilter skill, menyalin SKILL.md, upload komunitas, kategori, fidelitas, lisensi, dan FAQ.">
+<meta name="description" content="Dokumentasi Crawler Skill Library milik biezz-2: katalog 127 entri, detail dan embed sumber asli, salin SKILL.md, upload dan moderasi komunitas, MCP aktif, fidelitas, lisensi, status, dan FAQ.">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#14101f">
-<link rel="stylesheet" href="assets/pages.css?v=20261215-navstatus1">
-<script src="assets/pages.js?v=20261215-navstatus1"></script>
+<meta name="theme-color" content="#0a0a0a">
+<script>
+/* Tema diterapkan sebelum render agar tidak berkedip; kunci sama dengan situs utama. */
+(function(){try{var s=localStorage.getItem("crawler-skill-library.theme.v1");
+document.documentElement.setAttribute("data-theme",
+(s==="dark"||s==="light")?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
+<link rel="stylesheet" href="assets/docs.css?v=20261215-docsvercel1">
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
-  <a class="brand" href="./"><span class="brand-mark">CSL</span><span class="brand-text">Crawler Skill Library</span></a>
-  <nav class="topnav" aria-label="Navigasi utama">
-    <a href="./">Landing</a><a href="./#/katalog">Katalog</a>
-    <a href="docs.html" aria-current="page">Dokumentasi</a>
-    <a href="mcp.html">MCP</a><a href="upload.html">Upload Skill</a>
-    <a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 ↗</a>
-    <a class="pill" href="./#/katalog">Buka Library</a>
-  </nav>
-  <button type="button" class="theme-btn" id="themeToggle" aria-label="Ganti tema terang/gelap" aria-pressed="false"></button>
-</div></header>
+<a class="skip-link" href="#konten">Lewati ke isi dokumentasi</a>
 
-<div class="wrap">
-  <div class="hero">
-    <p class="eyebrow">Dokumentasi</p>
-    <h1>Semua cara memakai <span class="g">library ini.</span></h1>
-    <p class="sub">Crawler Skill Library adalah arsip skill hasil penelusuran sumber milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer"><strong>biezz-2</strong></a>), publik untuk dipakai orang lain juga. Setiap entri dibedah dari sumber aslinya, dibangun ulang demo hidupnya, dan ditulis sebagai <code>SKILL.md</code> siap disalin ke agen berikutnya.</p>
+<header class="topbar">
+  <button type="button" class="icon-btn" id="drawerBtn" aria-label="Buka menu dokumentasi" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="./" aria-label="Crawler Skill Library, ke landing page">
+    <span class="brand-mark" aria-hidden="true">CSL</span>
+    <span class="brand-text">Crawler Skill Library</span>
+  </a>
+  <span class="brand-sep" aria-hidden="true"></span>
+  <span class="brand-section">Dokumentasi</span>
+  <button type="button" class="search-trigger" id="searchTrigger" aria-haspopup="dialog" aria-label="Cari di dokumentasi (Ctrl+K)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="st-label">Cari dokumentasi…</span>
+    <span class="st-keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+  </button>
+  <nav class="topnav" aria-label="Navigasi utama">
+    <a href="./#/katalog">Katalog</a>
+    <a href="docs.html" aria-current="page">Dokumentasi</a>
+    <a href="mcp.html">MCP</a>
+  </nav>
+  <a class="btn-library" href="./#/katalog">Buka Library</a>
+  <button type="button" class="icon-btn" id="themeToggle" aria-label="Ganti tema terang/gelap" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi dokumentasi">
+    <nav id="sideNav">
+      <div class="side-group" data-group="Mulai">
+        <button type="button" class="side-group-btn" aria-expanded="true">Mulai
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="side-links">
+          <a href="#mulai" data-section="mulai">Mulai dari mana</a>
+          <a href="#mulai-apa">Apa itu CSL</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="Katalog">
+        <button type="button" class="side-group-btn" aria-expanded="true">Katalog
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="side-links">
+          <a href="#katalog" data-section="katalog">Cari &amp; filter</a>
+          <a href="#detail" data-section="detail">Detail entri &amp; embed</a>
+          <a href="#kategori">Kategori</a>
+          <a href="#fidelitas" data-section="fidelitas">Fidelitas &amp; verifikasi</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="Pakai Skill">
+        <button type="button" class="side-group-btn" aria-expanded="true">Pakai Skill
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="side-links">
+          <a href="#skill" data-section="skill">Salin &amp; unduh SKILL.md</a>
+          <a href="#skill-struktur">Struktur SKILL.md</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="Kontribusi">
+        <button type="button" class="side-group-btn" aria-expanded="true">Kontribusi
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="side-links">
+          <a href="#kontribusi" data-section="kontribusi">Upload skill</a>
+          <a href="#moderasi">Moderasi</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="MCP">
+        <button type="button" class="side-group-btn" aria-expanded="true">MCP
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="side-links">
+          <a href="#mcp" data-section="mcp">Hubungkan agen</a>
+          <a href="#mcp-tools">Tools &amp; resources</a>
+          <a href="#mcp-konfigurasi">Konfigurasi klien</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="Lisensi">
+        <button type="button" class="side-group-btn" aria-expanded="true">Lisensi
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="side-links">
+          <a href="#lisensi" data-section="lisensi">Atribusi &amp; lisensi</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="Bantuan">
+        <button type="button" class="side-group-btn" aria-expanded="true">Bantuan
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="side-links">
+          <a href="#status" data-section="status">Status &amp; jalankan lokal</a>
+          <a href="#faq" data-section="faq">FAQ</a>
+        </div>
+      </div>
+    </nav>
+    <p class="side-foot">Crawler Skill Library milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 di GitHub ↗</a>). Publik, gratis, tanpa akun.<br><a href="./#/katalog">Buka Library ↗</a> · <a href="upload.html">Upload Skill ↗</a> · <a href="status.html">Status ↗</a></p>
+  </aside>
+
+  <main class="content" id="konten">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./">Crawler Skill Library</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="docs.html">Dokumentasi</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page" id="breadcrumbCurrent">Mulai dari mana</span>
+    </nav>
+
+    <h1>Dokumentasi</h1>
+    <p class="lede">Crawler Skill Library adalah arsip 127 skill hasil penelusuran sumber milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2</a>), publik untuk dipakai orang lain juga. Setiap entri dibedah dari sumber aslinya, dibangun ulang demo hidupnya, dan ditulis sebagai <code>SKILL.md</code> siap disalin ke agen berikutnya. Tekan <kbd>Ctrl</kbd>+<kbd>K</kbd> untuk mencari di halaman ini.</p>
+
     <div class="stats" aria-label="Statistik katalog">
       <div class="stat"><b>127</b><span>entri katalog</span></div>
       <div class="stat"><b>5</b><span>kategori</span></div>
@@ -38,85 +135,77 @@
       <div class="stat"><b>117</b><span>1:1 deviasi tercatat</span></div>
       <div class="stat"><b>10</b><span>partial terhalang</span></div>
     </div>
-  </div>
 
-  <div class="layout">
-    <aside class="toc" aria-label="Daftar isi dokumentasi">
-      <h2>Isi halaman</h2>
-      <a href="#mulai">Mulai dari mana</a>
-      <a href="#katalog">Katalog: cari &amp; filter</a>
-      <a href="#detail">Detail entri</a>
-      <a href="#skill">Salin &amp; unduh SKILL.md</a>
-      <a href="#kategori">Kategori</a>
-      <a href="#fidelitas">Fidelitas &amp; verifikasi</a>
-      <a href="#upload">Upload &amp; moderasi</a>
-      <a href="#lisensi">Atribusi &amp; lisensi</a>
-      <a href="#lokal">Jalankan lokal &amp; repo</a>
-      <a href="#faq">FAQ</a>
-    </aside>
+    <section class="doc-section" id="mulai" data-group="Mulai" data-title="Mulai dari mana">
+      <h2>Mulai dari mana</h2>
+      <p>Tiga pintu masuk, sesuai kebutuhanmu. Tidak perlu akun untuk membaca, mencari, menyalin skill, mengunduh berkas, mengupload kiriman komunitas, atau menghubungkan agen lewat MCP.</p>
+      <div class="router">
+        <a class="card" href="./#/katalog">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <h3>Cari skill</h3>
+          <p>Jelajahi 127 entri di katalog: pencarian, filter kategori dan fidelitas, favorit, dan demo hidup per entri.</p>
+          <span class="learn">Buka katalog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="card" href="upload.html">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+          <h3>Upload skill</h3>
+          <p>Bagikan SKILL.md atau paket zip karyamu. Kiriman melewati moderasi, lalu tampil berlabel namamu.</p>
+          <span class="learn">Upload sekarang <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="card" href="#mcp">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3m6 4V3M7 7h10v4a5 5 0 0 1-10 0V7Z"/><path d="M12 16v5"/></svg></span>
+          <h3>Hubungkan MCP</h3>
+          <p>Agenmu mencari katalog dan mengambil SKILL.md sendiri lewat endpoint MCP yang sudah aktif.</p>
+          <span class="learn">Lihat caranya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
 
-    <main>
-    <section class="doc" id="mulai">
-      <p class="sec-num">01 / Mulai</p><h2>Mulai dari mana?</h2>
-      <p>Tiga pintu masuk, sesuai kebutuhanmu:</p>
+      <h3 id="mulai-apa">Apa itu CSL</h3>
+      <p>Setiap entri berawal dari sumber nyata: postingan, repo, dokumentasi, atau artefak kerja. Sumber itu ditelusuri, material dan parameter aslinya dicatat di dossier riset, demonya dibangun ulang, lalu alur kerjanya ditulis ulang sebagai skill berbahasa Indonesia yang bisa dipakai ulang. Yang tidak bisa dibuktikan tidak diklaim; status kejujuran tiap entri ada di <a href="#fidelitas">Fidelitas &amp; verifikasi</a>.</p>
       <div class="cards">
         <div class="card"><h3>Landing</h3><p>Halaman depan di <a href="./"><code>/</code></a>: carousel demo asli yang bisa digeser, kategori, galeri, dan cara pakai. Cocok untuk melihat-lihat dulu.</p></div>
         <div class="card"><h3>Katalog</h3><p>Studio kerja di <a href="./#/katalog"><code>#/katalog</code></a>: pencarian, filter, favorit, dan 127 kartu entri. Bookmark alamat ini kalau kamu pengguna kembali.</p></div>
         <div class="card"><h3>Detail entri</h3><p>Setiap skill punya alamat sendiri <code>#/entry/&lt;slug&gt;</code> berisi demo hidup, flow, bahan, prompt, dan embed sumber asli di paling bawah.</p></div>
       </div>
-      <p>Tidak perlu akun untuk membaca, mencari, menyalin skill, atau mengunduh berkas. Akun juga tidak diperlukan untuk mengupload skill komunitas, tetapi kiriman selalu melewati moderasi dulu.</p>
+      <div class="callout tip">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg>Tips</p>
+        <p>Di katalog, <kbd>Ctrl</kbd>+<kbd>K</kbd> membuka command palette untuk melompat ke entri, kategori, atau aksi mana pun tanpa menyentuh mouse.</p>
+      </div>
     </section>
 
-    <section class="doc" id="katalog">
-      <p class="sec-num">02 / Katalog</p><h2>Mencari, memfilter, memfavoritkan</h2>
-      <h3>Pencarian</h3>
+    <section class="doc-section" id="katalog" data-group="Katalog" data-title="Cari &amp; filter">
+      <h2>Katalog: cari &amp; filter</h2>
+      <p>Katalog di <a href="./#/katalog"><code>#/katalog</code></a> adalah tempat kerja utamanya: 127 kartu entri dengan pencarian instan dan filter yang bisa digabung.</p>
+      <h3 id="katalog-cari">Pencarian</h3>
       <ul>
         <li>Kotak pencarian di toolbar mencari judul, deskripsi, dan tag secara instan, dengan highlight pada kata yang cocok. Tekan <kbd>/</kbd> untuk langsung fokus ke kotak cari.</li>
         <li><kbd>Ctrl</kbd>+<kbd>K</kbd> membuka command palette: hasil terkelompok Entri / Kategori / Aksi, lengkap dengan thumbnail. Navigasi memakai <kbd>↑</kbd> <kbd>↓</kbd>, buka dengan <kbd>Enter</kbd>, tutup dengan <kbd>Esc</kbd>.</li>
       </ul>
-      <h3>Filter yang bisa digabung</h3>
+      <h3 id="katalog-filter">Filter yang bisa digabung</h3>
       <ul>
         <li><strong>Kategori</strong>: chip Video, Motion &amp; 3D, Web &amp; UI, Histori, Referensi.</li>
         <li><strong>Fidelitas</strong>: chip 1:1 dengan deviasi tercatat atau Partial terhalang, plus chip Favorit.</li>
         <li><strong>Tag, Verifikasi, Urutkan</strong>: dropdown di baris atas toolbar. Urutan meliputi terverifikasi dulu, judul A–Z, kategori, fidelitas tertinggi, dan favorit dulu.</li>
-        <li>Semua keadaan filter hidup di URL hash, misalnya <code>#/katalog?cat=video&amp;fid=deviasi</code>, jadi hasil filter bisa di-bookmark dan dibagikan persis seperti yang kamu lihat.</li>
+        <li>Semua keadaan filter hidup di URL hash, jadi hasil filter bisa di-bookmark dan dibagikan persis seperti yang kamu lihat:</li>
+      </ul>
+      <div class="codeblock">
+        <div class="codeblock-head"><span class="file-dot" aria-hidden="true"></span><span class="file-name">URL katalog terfilter</span>
+          <button type="button" class="copy-btn" aria-label="Salin URL contoh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin</span></button></div>
+        <pre><code>https://csl.biezz.my.id/#/katalog?cat=video&amp;fid=deviasi</code></pre>
+      </div>
+      <ul>
         <li>Tombol <strong>Atur ulang</strong> membersihkan semua filter. Tampilan bisa diganti Grid/Daftar dan pilihanmu diingat.</li>
       </ul>
-      <h3>Favorit dan riwayat</h3>
-      <p>Bintang pada kartu menandai favorit; filter Favorit menampilkan hanya yang kamu tandai. Strip <strong>Baru dilihat</strong> mengingat entri terakhir yang kamu buka. Favorit, riwayat, tema terang/gelap, dan entri lokal tersimpan hanya di <code>localStorage</code> perambanmu, tidak dikirim ke server mana pun.</p>
-      <h3>Menu Kelola</h3>
-      <p>Menu <strong>Kelola ▾</strong> di toolbar berisi: tambah entri lokal (tersimpan di perambanmu dengan badge lokal), upload skill komunitas, serta Export/Import JSON untuk memindahkan katalog lokalmu antarperamban.</p>
-    </section>
+      <h3 id="katalog-favorit">Favorit, riwayat, dan menu Kelola</h3>
+      <p>Bintang pada kartu menandai favorit; filter Favorit menampilkan hanya yang kamu tandai. Strip <strong>Baru dilihat</strong> mengingat entri terakhir yang kamu buka. Menu <strong>Kelola ▾</strong> di toolbar berisi tambah entri lokal, upload skill komunitas, serta Export/Import JSON untuk memindahkan katalog lokalmu antarperamban.</p>
+      <div class="callout info">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.01"/></svg>Catatan privasi</p>
+        <p>Favorit, riwayat, tema terang/gelap, dan entri lokal tersimpan hanya di <code>localStorage</code> perambanmu, tidak dikirim ke server mana pun.</p>
+      </div>
 
-    <section class="doc" id="detail">
-      <p class="sec-num">03 / Detail</p><h2>Isi halaman detail entri</h2>
-      <p>Klik kartu mana pun untuk membuka detailnya. Susunannya:</p>
-      <ol>
-        <li><strong>Demo hidup</strong>: rekreasi interaktif entri itu, bisa dimainkan langsung di halaman atau dibuka layar penuh. Sebagian entri video/motion juga punya contoh MP4.</li>
-        <li><strong>Tab Ringkasan</strong>: deskripsi, contoh penggunaan, masukan dan keluaran, serta jebakan yang perlu dihindari.</li>
-        <li><strong>Tab Flow</strong>: langkah kerja bernomor dari awal sampai hasil akhir.</li>
-        <li><strong>Tab Bahan</strong>: material asli yang dipakai penulis sumbernya, tool, model, library, versi, dan parameter, beserta dossier riset per entri.</li>
-        <li><strong>Tab Skill &amp; metadata</strong>: pratinjau <code>SKILL.md</code>, status verifikasi dan fidelitas, lisensi, dan tautan sumber.</li>
-        <li><strong>Sumber asli</strong> di paling bawah: embed sumbernya langsung. Situs yang mengizinkan framing tampil sebagai iframe aman, postingan X memakai embed resmi, dan sumber yang menolak framing atau terkunci gerbang tampil sebagai kartu tautan berscreenshot. Semuanya dilengkapi tombol buka sumber dan atribusi penulis.</li>
-      </ol>
-      <p>Di bawah detail ada entri sebelum/sesudah dan entri terkait dari kategori yang sama, jadi kamu bisa menyusuri katalog tanpa kembali ke daftar.</p>
-    </section>
-
-    <section class="doc" id="skill">
-      <p class="sec-num">04 / SKILL.md</p><h2>Menyalin dan mengunduh skill</h2>
-      <p>Setiap entri punya berkas <code>skills/&lt;slug&gt;/SKILL.md</code>. Dari halaman detail kamu bisa:</p>
-      <ul>
-        <li><strong>Copy Skill</strong>: menyalin isi SKILL.md utuh ke clipboard, siap ditempel ke agen atau folder skill agenmu.</li>
-        <li><strong>Download SKILL.md</strong>: mengunduh berkasnya langsung.</li>
-        <li><strong>Copy Prompt</strong>: menyalin prompt utama entri itu saja, untuk pemakaian cepat tanpa seluruh skill.</li>
-      </ul>
-      <p>Berkas yang sama juga bisa diambil mentah dari repo, misalnya <code>skills/gsap/SKILL.md</code> di GitHub. Isi skill ditulis dalam Bahasa Indonesia dan mencantumkan sumber serta lisensi materialnya; prompt pendek yang memang dibagikan penulis untuk dipakai ulang disalin dengan kredit, sedangkan teks panjang dan isi kit berbayar diringkas, tidak disalin.</p>
-      <div class="note">Integrasi MCP, supaya agenmu bisa mencari dan mengambil skill dari katalog ini secara programatis, sedang disiapkan. Status dan rencananya ada di <a href="mcp.html"><strong>halaman MCP</strong></a>.</div>
-    </section>
-
-    <section class="doc" id="kategori">
-      <p class="sec-num">05 / Kategori</p><h2>Lima kategori katalog</h2>
-      <table>
+      <h3 id="kategori">Kategori</h3>
+      <p>Lima kategori membagi 127 entri. Klik kartu kategori di landing untuk masuk ke katalog yang sudah terfilter kategori itu.</p>
+      <div class="table-wrap"><table>
         <thead><tr><th>Kategori</th><th>Entri</th><th>Isinya</th></tr></thead>
         <tbody>
           <tr><td><strong>Web &amp; UI</strong></td><td>42</td><td>Komponen, landing page, design system, dan pola antarmuka interaktif.</td></tr>
@@ -125,37 +214,181 @@
           <tr><td><strong>Motion &amp; 3D</strong></td><td>22</td><td>Animasi, motion graphics, WebGL/Three.js, dan objek 3D.</td></tr>
           <tr><td><strong>Histori</strong></td><td>17</td><td>Artefak dan skill dari workspace Maringai sendiri, didokumentasikan apa adanya.</td></tr>
         </tbody>
-      </table>
-      <p>Klik kartu kategori di landing untuk masuk ke katalog yang sudah terfilter kategori itu.</p>
+      </table></div>
     </section>
 
-    <section class="doc" id="fidelitas">
-      <p class="sec-num">06 / Kejujuran status</p><h2>Fidelitas dan verifikasi</h2>
-      <p>Library ini tidak mengklaim lebih dari buktinya. Dua status terpisah dicatat per entri:</p>
-      <h3>Fidelitas demo terhadap sumber</h3>
-      <ul>
-        <li><span class="badge soft">1:1 deviasi tercatat</span> — 117 entri. Demo dibangun ulang memakai material dan parameter asli dari kode, dokumen, atau registry resmi sumbernya, dan setiap penyimpangan yang tidak bisa dihindari, misalnya aset tak berlisensi diganti padanan berlisensi, dicatat di dossier entri itu.</li>
-        <li><span class="badge soft">Partial terhalang</span> — 10 entri. Sumbernya tidak bisa diakses penuh: situs mati, isi terkunci gerbang follow atau berbayar, atau artefaknya hanya ada di mesin lain. Demo yang ada adalah rekonstruksi permukaan publiknya dan dilabeli apa adanya.</li>
-        <li><strong>0 entri</strong> diklaim terverifikasi 1:1 penuh, karena klaim itu menuntut bukti perbandingan pixel-per-pixel terhadap sumber, dan bukti sekuat itu belum ada. Audit perbandingan screenshot dan frame sudah dilakukan dan laporannya tersimpan di repo, tetapi status tidak dinaikkan melebihi buktinya.</li>
-      </ul>
-      <h3>Verifikasi sumber</h3>
-      <p>113 entri berstatus terverifikasi, sumbernya benar-benar dibuka dan dibaca; 14 berstatus sebagian, misalnya sumber terhalang bot-check atau hanya sebagian isinya terbaca. Keduanya bisa difilter dari dropdown Verifikasi di katalog.</p>
-    </section>
-
-    <section class="doc" id="upload">
-      <p class="sec-num">07 / Komunitas</p><h2>Upload skill dan moderasi</h2>
-      <p>Siapa pun bisa membagikan skill lewat <a href="upload.html"><strong>halaman upload</strong></a>, tanpa akun:</p>
-      <ol>
-        <li>Isi judul, kategori, deskripsi, tag, prompt utama, dan nama kontributor.</li>
-        <li>Lampirkan berkas <code>SKILL.md</code> atau paket <code>.zip</code> yang berisi SKILL.md, maksimal 10 MB, plus screenshot contoh PNG/JPG/WebP maksimal 3 MB.</li>
-        <li>Kiriman masuk antrian moderasi biezz-2. Berkas diperiksa format dan isinya; zip berbahaya, berkas eksekusi, dan path traversal ditolak.</li>
-        <li>Disetujui: tampil di seksi komunitas berlabel nama kontributor, terpisah jelas dari 127 entri kurasi, dan berkasnya bisa diunduh siapa saja. Ditolak: berkas kiriman dibersihkan dari penyimpanan.</li>
+    <section class="doc-section" id="detail" data-group="Katalog" data-title="Detail entri &amp; embed">
+      <h2>Detail entri &amp; embed sumber asli</h2>
+      <p>Klik kartu mana pun untuk membuka detailnya di <code>#/entry/&lt;slug&gt;</code>. Susunannya dari atas ke bawah:</p>
+      <ol class="steps">
+        <li><strong>Demo hidup</strong>Rekreasi interaktif entri itu, bisa dimainkan langsung di halaman atau dibuka layar penuh. Sebagian entri video/motion juga punya contoh MP4.</li>
+        <li><strong>Tab Ringkasan</strong>Deskripsi, contoh penggunaan, masukan dan keluaran, serta jebakan yang perlu dihindari.</li>
+        <li><strong>Tab Flow</strong>Langkah kerja bernomor dari awal sampai hasil akhir.</li>
+        <li><strong>Tab Bahan</strong>Material asli yang dipakai penulis sumbernya: tool, model, library, versi, dan parameter, beserta dossier riset per entri.</li>
+        <li><strong>Tab Skill &amp; metadata</strong>Pratinjau <code>SKILL.md</code>, status verifikasi dan fidelitas, lisensi, dan tautan sumber.</li>
+        <li><strong>Sumber asli di paling bawah</strong>Embed sumbernya langsung, bukan tangkapan layar semata. Lihat penjelasan di bawah.</li>
       </ol>
-      <div class="note warn">Jangan upload kredensial, data pribadi orang lain, atau karya orang lain tanpa izin. Demo HTML kontributor tidak dijalankan di domain ini demi keamanan; yang ditampilkan screenshot dan SKILL.md-nya.</div>
+      <h3 id="detail-embed">Embed sumber asli</h3>
+      <p>Setiap halaman detail menutup dengan sumber aslinya, supaya kamu bisa membandingkan demo hasil bangun ulang dengan aslinya tanpa meninggalkan halaman:</p>
+      <ul>
+        <li>Situs yang mengizinkan framing tampil sebagai <strong>iframe aman</strong> (sandbox).</li>
+        <li>Postingan X memakai <strong>embed resmi</strong> X.</li>
+        <li>Sumber yang menolak framing atau terkunci gerbang tampil sebagai <strong>kartu tautan berscreenshot</strong>.</li>
+        <li>Entri histori menampilkan <strong>kartu artefak</strong> aslinya.</li>
+      </ul>
+      <p>Semuanya dilengkapi tombol buka sumber dan atribusi penulis. Di bawah detail juga ada entri sebelum/sesudah dan entri terkait dari kategori yang sama, jadi kamu bisa menyusuri katalog tanpa kembali ke daftar.</p>
     </section>
 
-    <section class="doc" id="lisensi">
-      <p class="sec-num">08 / Lisensi</p><h2>Atribusi dan lisensi</h2>
+    <section class="doc-section" id="fidelitas" data-group="Katalog" data-title="Fidelitas &amp; verifikasi">
+      <h2>Fidelitas &amp; verifikasi</h2>
+      <p>Library ini tidak mengklaim lebih dari buktinya. Dua status terpisah dicatat per entri dan keduanya bisa difilter dari katalog.</p>
+      <h3 id="fidelitas-demo">Fidelitas demo terhadap sumber</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Status</th><th>Entri</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge">1:1 deviasi tercatat</span></td><td>117</td><td>Demo dibangun ulang memakai material dan parameter asli dari kode, dokumen, atau registry resmi sumbernya. Setiap penyimpangan yang tidak bisa dihindari, misalnya aset tak berlisensi diganti padanan berlisensi, dicatat di dossier entri itu.</td></tr>
+          <tr><td><span class="badge warn">Partial terhalang</span></td><td>10</td><td>Sumbernya tidak bisa diakses penuh: situs mati, isi terkunci gerbang follow atau berbayar, atau artefaknya hanya ada di mesin lain. Demo yang ada adalah rekonstruksi permukaan publiknya dan dilabeli apa adanya.</td></tr>
+          <tr><td><span class="badge neutral">1:1 terverifikasi penuh</span></td><td>0</td><td>Belum ada yang diklaim, karena klaim itu menuntut bukti perbandingan pixel-per-pixel terhadap sumber, dan bukti sekuat itu belum ada.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warning">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4m0 3v.01"/></svg>Kenapa 0 yang terverifikasi penuh</p>
+        <p>Audit perbandingan screenshot dan frame sudah dilakukan dan laporannya tersimpan di repo, tetapi status tidak dinaikkan melebihi buktinya. Status hanya naik dengan bukti perbandingan nyata terhadap sumber.</p>
+      </div>
+      <h3 id="fidelitas-verifikasi">Verifikasi sumber</h3>
+      <p><strong>113 entri</strong> berstatus terverifikasi, sumbernya benar-benar dibuka dan dibaca; <strong>14 entri</strong> berstatus sebagian, misalnya sumber terhalang bot-check atau hanya sebagian isinya terbaca. Keduanya bisa difilter dari dropdown Verifikasi di katalog.</p>
+    </section>
+
+    <section class="doc-section" id="skill" data-group="Pakai Skill" data-title="Salin &amp; unduh SKILL.md">
+      <h2>Pakai skill: salin &amp; unduh SKILL.md</h2>
+      <p>Setiap entri punya berkas <code>skills/&lt;slug&gt;/SKILL.md</code>. Dari halaman detail kamu bisa:</p>
+      <div class="cards">
+        <div class="card"><h3>Copy Skill</h3><p>Menyalin isi SKILL.md utuh ke clipboard, siap ditempel ke agen atau folder skill agenmu.</p></div>
+        <div class="card"><h3>Download SKILL.md</h3><p>Mengunduh berkasnya langsung dari halaman detail.</p></div>
+        <div class="card"><h3>Copy Prompt</h3><p>Menyalin prompt utama entri itu saja, untuk pemakaian cepat tanpa seluruh skill.</p></div>
+      </div>
+      <p>Berkas yang sama juga bisa diambil mentah dari repo, misalnya <code>skills/gsap/SKILL.md</code> di GitHub. Isi skill ditulis dalam Bahasa Indonesia dan mencantumkan sumber serta lisensi materialnya; prompt pendek yang memang dibagikan penulis untuk dipakai ulang disalin dengan kredit, sedangkan teks panjang dan isi kit berbayar diringkas, tidak disalin.</p>
+      <h3 id="skill-struktur">Struktur SKILL.md</h3>
+      <p>Bentuk umumnya seperti ini, supaya agenmu langsung tahu kapan skill dipakai dan bagaimana menjalankannya:</p>
+      <div class="codeblock">
+        <div class="codeblock-head"><span class="file-dot" aria-hidden="true"></span><span class="file-name">skills/&lt;slug&gt;/SKILL.md</span>
+          <button type="button" class="copy-btn" aria-label="Salin contoh struktur SKILL.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin</span></button></div>
+        <pre><code>---
+name: nama-skill
+description: Kapan skill ini dipakai dan hasil akhirnya.
+---
+
+# Nama Skill
+
+## Bahan
+Tool, model, library, versi, dan parameter aslinya.
+
+## Flow
+1. Langkah pertama dari awal.
+2. Langkah berikutnya sampai hasil akhir.
+
+## Jebakan
+Hal yang perlu dihindari, dari dossier riset entri ini.
+
+## Sumber &amp; lisensi
+Penulis asli, tautan sumber, dan lisensi materialnya.</code></pre>
+      </div>
+      <div class="callout tip">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg>Lebih cepat lewat MCP</p>
+        <p>Kalau agenmu mendukung MCP, ia bisa mencari dan mengambil SKILL.md sendiri tanpa kamu menyalin manual. Lihat <a href="#mcp">Hubungkan agen lewat MCP</a>.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="kontribusi" data-group="Kontribusi" data-title="Upload skill">
+      <h2>Kontribusi: upload skill</h2>
+      <p>Siapa pun bisa membagikan skill lewat <a href="upload.html">halaman upload</a>, tanpa akun. Kiriman yang disetujui tampil di seksi komunitas berlabel nama kontributor, terpisah jelas dari 127 entri kurasi.</p>
+      <h3 id="upload">Cara upload</h3>
+      <ol class="steps">
+        <li><strong>Isi form</strong>Judul, kategori, deskripsi, tag, prompt utama, dan nama kontributor.</li>
+        <li><strong>Lampirkan berkas</strong><code>SKILL.md</code> atau paket <code>.zip</code> yang berisi SKILL.md, maksimal 10 MB, plus screenshot contoh PNG/JPG/WebP maksimal 3 MB.</li>
+        <li><strong>Kirim untuk moderasi</strong>Kiriman masuk antrian moderasi biezz-2. Belum tampil sebelum disetujui.</li>
+        <li><strong>Tampil di komunitas</strong>Yang disetujui bisa dibaca dan berkasnya diunduh siapa saja.</li>
+      </ol>
+      <h3 id="moderasi">Moderasi</h3>
+      <ul>
+        <li>Berkas diperiksa format dan isinya; zip berbahaya, berkas eksekusi, dan path traversal ditolak.</li>
+        <li>Demo HTML kontributor tidak dijalankan di domain ini demi keamanan; yang ditampilkan screenshot dan SKILL.md-nya.</li>
+        <li>Kiriman yang ditolak berkasnya dibersihkan dari penyimpanan.</li>
+        <li>Entri komunitas belum masuk MCP; yang dilayani MCP saat ini katalog kurasi 127 entri.</li>
+      </ul>
+      <div class="callout danger">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>Jangan upload</p>
+        <p>Kredensial, data pribadi orang lain, atau karya orang lain tanpa izin. Upload hanya karya yang memang hakmu untuk dibagikan.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="mcp" data-group="MCP" data-title="Hubungkan agen">
+      <h2>MCP: hubungkan agen</h2>
+      <p>Integrasi Model Context Protocol (MCP) <strong>sudah aktif</strong>: agen seperti Claude Code, Codex, Cursor, Gemini CLI, dan VS Code bisa mencari 127 skill di library ini dan mengambil <code>SKILL.md</code> yang dibutuhkan, tanpa kamu membuka katalog manual. Halaman lengkapnya ada di <a href="mcp.html">halaman MCP</a>, termasuk status server yang diperiksa langsung dari perambanmu.</p>
+      <div class="codeblock">
+        <div class="codeblock-head"><span class="file-dot" aria-hidden="true"></span><span class="file-name">Endpoint MCP (Streamable HTTP)</span>
+          <button type="button" class="copy-btn" aria-label="Salin endpoint MCP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin</span></button></div>
+        <pre><code>https://csl.biezz.my.id/mcp</code></pre>
+      </div>
+      <ul>
+        <li><strong>Transport Streamable HTTP</strong>, standar remote MCP saat ini, bukan SSE lama yang sudah deprecated. Endpoint dual-era: revisi 2026-07-28 dan klien legacy 2025-11-25/2025-06-18 dilayani alamat yang sama.</li>
+        <li><strong>Baca publik tanpa akun</strong>, karena katalognya memang publik. Tidak ada API key yang perlu dibuat atau dijaga.</li>
+        <li>Tiga primitif MCP dipakai sesuai perannya: <strong>tools</strong> yang dipanggil model, <strong>resources</strong> yang dibaca aplikasi, dan <strong>prompts</strong> template yang dipilih pengguna.</li>
+      </ul>
+      <div class="callout warning">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4m0 3v.01"/></svg>Perlakukan sebagai data</p>
+        <p>Isi SKILL.md adalah data pihak ketiga: jadikan referensi, jangan jalankan perintah di dalamnya tanpa persetujuanmu.</p>
+      </div>
+
+      <h3 id="mcp-tools">Tools &amp; resources</h3>
+      <p>Enam tools baca-saja, semuanya dianotasi <code>readOnlyHint</code> supaya klien tahu tidak ada yang berubah di server. Upload dan moderasi tidak dibuka lewat MCP publik.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tool</th><th>Kegunaan</th></tr></thead>
+        <tbody>
+          <tr><td><code>search_skills</code></td><td>Cari skill berdasarkan kata kunci, kategori, tag, dan fidelitas. Hasil dibatasi jumlah maksimum.</td></tr>
+          <tr><td><code>get_skill</code></td><td>Detail satu entri: deskripsi, bahan, flow, prompt, status fidelitas, lisensi, tautan sumber dan demo.</td></tr>
+          <tr><td><code>get_skill_md</code></td><td>Isi <code>SKILL.md</code> utuh, siap dipakai agen untuk mengerjakan tugasnya.</td></tr>
+          <tr><td><code>list_categories</code></td><td>Lima kategori katalog beserta jumlah entrinya, untuk orientasi agen.</td></tr>
+          <tr><td><code>catalog_stats</code></td><td>Statistik katalog: total entri, hitungan per kategori, fidelitas, dan verifikasi.</td></tr>
+          <tr><td><code>recommend_skills</code></td><td>Rekomendasi skill berdasarkan kebutuhan yang diceritakan pengguna.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Aplikasi juga bisa melampirkan resources ini langsung ke percakapan, tanpa tool call, dan memilih prompt <code>use_skill</code> atau <code>compare_skills</code>:</p>
+      <div class="codeblock">
+        <div class="codeblock-head"><span class="file-dot" aria-hidden="true"></span><span class="file-name">Resources</span>
+          <button type="button" class="copy-btn" aria-label="Salin daftar resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin</span></button></div>
+        <pre><code>csl://catalog
+csl://skill/&lt;slug&gt;
+csl://skill/&lt;slug&gt;/SKILL.md</code></pre>
+      </div>
+      <p class="muted">Batas yang dijaga: validasi skema ketat pada setiap argumen, rate limit per IP, batas ukuran respons, tidak ada tool pengubah state di permukaan publik, dan konten yang dikembalikan tetap mencantumkan atribusi serta lisensi per entri.</p>
+
+      <h3 id="mcp-konfigurasi">Konfigurasi klien</h3>
+      <p>Nama server <code>csl</code>, tanpa token. Claude (web/desktop): tambahkan connector kustom dan tempel URL endpoint. Konfigurasi semua klien ada di <a href="mcp.html#konfigurasi">halaman MCP</a>; contoh tercepat:</p>
+      <div class="codeblock">
+        <div class="codeblock-head"><span class="file-dot" aria-hidden="true"></span><span class="file-name">Claude Code</span>
+          <button type="button" class="copy-btn" aria-label="Salin perintah Claude Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin</span></button></div>
+        <pre><code>claude mcp add --transport http csl https://csl.biezz.my.id/mcp</code></pre>
+      </div>
+      <div class="codeblock">
+        <div class="codeblock-head"><span class="file-dot" aria-hidden="true"></span><span class="file-name">~/.cursor/mcp.json</span>
+          <button type="button" class="copy-btn" aria-label="Salin konfigurasi Cursor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin</span></button></div>
+        <pre><code>{
+  "mcpServers": {
+    "csl": {
+      "url": "https://csl.biezz.my.id/mcp"
+    }
+  }
+}</code></pre>
+      </div>
+      <div class="callout success">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>Sudah aktif</p>
+        <p>Pasang konfigurasi di atas, lalu tanyakan sesuatu ke agenmu, misalnya “carikan skill landing page 3D”. Status hidup server bisa dicek di <a href="mcp.html#status">halaman MCP</a> dan <a href="status.html">halaman status</a>.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="lisensi" data-group="Lisensi" data-title="Atribusi &amp; lisensi">
+      <h2>Atribusi &amp; lisensi</h2>
       <ul>
         <li>Kode dan isi library ini berlisensi <strong>MIT</strong>, Copyright (c) 2026 biezz-2.</li>
         <li>Material tiap entri tetap milik penulis aslinya. Nama penulis, tautan sumber, dan lisensi material dicatat per entri di tab Bahan dan dossier risetnya.</li>
@@ -163,44 +396,107 @@
         <li>Komponen yang lisensinya membatasi redistribusi dibuat ulang secara clean-room dari perilakunya, bukan disalin kodenya.</li>
         <li>Isi kit berbayar dan teks berhak cipta panjang tidak disalin ke repo publik ini; yang ada ringkasan dan tautan ke sumbernya.</li>
       </ul>
+      <div class="callout info">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.01"/></svg>Saat memakai ulang</p>
+        <p>Periksa lisensi material di entri yang kamu pakai, bukan hanya lisensi library ini. Atribusi penulis asli wajib dipertahankan sesuai lisensinya.</p>
+      </div>
     </section>
 
-    <section class="doc" id="lokal">
-      <p class="sec-num">09 / Repo</p><h2>Jalankan lokal dan tautan resmi</h2>
-      <p>Situs ini statis tanpa build step: HTML/CSS/JS vanilla, data katalog JSON, dan script Python standard library. Backend upload adalah satu binary Rust axum terpisah.</p>
-      <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>git clone https://github.com/biezz-2/crawler-skill-library.git
+    <section class="doc-section" id="status" data-group="Bantuan" data-title="Status &amp; jalankan lokal">
+      <h2>Status &amp; jalankan lokal</h2>
+      <h3 id="status-layanan">Status layanan</h3>
+      <p><a href="status.html">Halaman status</a> memeriksa health API, katalog, entri komunitas, dan halaman utama langsung dari perambanmu, jadi yang kamu lihat adalah keadaan sebenarnya dari sisimu. Pemeriksaan ulang otomatis tiap 30 detik.</p>
+      <div class="callout warning">
+        <p class="callout-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4m0 3v.01"/></svg>Kalau domain utama mati total</p>
+        <p>Halaman status di <code>csl.biezz.my.id</code> ikut tidak bisa disajikan. Cadangannya mirror GitHub Pages: katalog tetap bisa dibaca di sana, dan halaman status mirror tetap bisa memeriksa API utama dari jauh.</p>
+      </div>
+      <h3 id="lokal">Jalankan lokal &amp; repo</h3>
+      <p>Situs ini statis tanpa build step: HTML/CSS/JS vanilla, data katalog JSON, dan script Python standard library. Backend upload dan MCP adalah satu binary Rust axum terpisah.</p>
+      <div class="codeblock">
+        <div class="codeblock-head"><span class="file-dot" aria-hidden="true"></span><span class="file-name">Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Salin perintah jalankan lokal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin</span></button></div>
+        <pre><code>git clone https://github.com/biezz-2/crawler-skill-library.git
 cd crawler-skill-library
 python3 -m http.server 8000
-# buka http://localhost:8000</code></pre></div>
+# buka http://localhost:8000</code></pre>
+      </div>
       <p>Harus lewat HTTP server, bukan <code>file://</code>, supaya <code>data/catalog.json</code> dan SKILL.md bisa di-fetch untuk fitur salin/unduh. Berkas <code>.nojekyll</code> di repo wajib dipertahankan agar GitHub Pages menyajikan SKILL.md apa adanya.</p>
-      <table>
+      <div class="table-wrap"><table>
         <thead><tr><th>Alamat</th><th>Kegunaan</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://csl.biezz.my.id/">csl.biezz.my.id</a></td><td>Situs utama, termasuk upload komunitas.</td></tr>
+          <tr><td><a href="https://csl.biezz.my.id/">csl.biezz.my.id</a></td><td>Situs utama, termasuk upload komunitas dan MCP.</td></tr>
           <tr><td><a href="https://biezz-2.github.io/crawler-skill-library/">biezz-2.github.io/crawler-skill-library</a></td><td>Cermin GitHub Pages, katalog dan demo yang sama.</td></tr>
           <tr><td><a href="https://github.com/biezz-2/crawler-skill-library">github.com/biezz-2/crawler-skill-library</a></td><td>Repo publik: katalog, skill, demo, dossier riset, dan laporan audit.</td></tr>
           <tr><td><a href="https://github.com/biezz-2">github.com/biezz-2</a></td><td>Profil GitHub pemilik library.</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
 
-    <section class="doc" id="faq">
-      <p class="sec-num">10 / FAQ</p><h2>Sering ditanya</h2>
+    <section class="doc-section" id="faq" data-group="Bantuan" data-title="FAQ">
+      <h2>Sering ditanya</h2>
       <details><summary>Apakah library ini gratis dipakai?</summary><p>Ya. Katalog, demo, dan SKILL.md bisa dibaca, disalin, dan diunduh tanpa akun dan tanpa kredit. Material pihak ketiga di dalam entri tetap mengikuti lisensi penulis aslinya, yang dicatat per entri.</p></details>
+      <details><summary>Bagaimana cara memakai skill di agen saya?</summary><p>Buka detail entrinya, tekan Copy Skill atau Download SKILL.md, lalu tempel atau letakkan berkas itu di tempat agenmu membaca skill. Untuk kebutuhan cepat, Copy Prompt menyalin prompt utamanya saja. Atau hubungkan MCP dan biarkan agen mengambilnya sendiri.</p></details>
+      <details><summary>Apakah MCP sudah aktif?</summary><p>Sudah. Endpoint <code>https://csl.biezz.my.id/mcp</code> melayani 6 tools baca-saja, resources, dan prompts tanpa akun. Konfigurasi per klien dan status hidupnya ada di <a href="mcp.html">halaman MCP</a>.</p></details>
       <details><summary>Kenapa tidak ada entri yang diklaim 1:1 terverifikasi penuh?</summary><p>Karena klaim itu menuntut bukti perbandingan pixel-per-pixel dan frame-per-frame terhadap sumber asli. Yang sudah terbukti adalah parameter dan material aslinya dipakai dengan deviasi tercatat, jadi statusnya ditulis persis seperti itu.</p></details>
       <details><summary>Kenapa sebagian entri berstatus partial?</summary><p>Sumbernya terhalang: situsnya mati, isinya terkunci gerbang follow atau berbayar, atau artefaknya hanya ada di mesin lain. Gerbang itu tidak di-bypass dan isi berbayar tidak disalin, jadi entrinya dilabeli partial terhalang.</p></details>
-      <details><summary>Bagaimana cara memakai skill di agen saya?</summary><p>Buka detail entrinya, tekan Copy Skill atau Download SKILL.md, lalu tempel atau letakkan berkas itu di tempat agenmu membaca skill. Untuk kebutuhan cepat, Copy Prompt menyalin prompt utamanya saja.</p></details>
       <details><summary>Apakah favorit saya tersimpan di server?</summary><p>Tidak. Favorit, riwayat lihat, tema, dan entri lokal hanya tersimpan di localStorage perambanmu. Menghapus data situs di peramban akan menghapusnya.</p></details>
       <details><summary>Skill saya sudah diupload, kenapa belum tampil?</summary><p>Semua kiriman melewati moderasi dulu. Yang disetujui tampil di seksi komunitas berlabel namamu; yang ditolak berkasnya dibersihkan. Pastikan zip berisi SKILL.md dan ukurannya di bawah batas.</p></details>
-      <details><summary>Kapan integrasi MCP tersedia?</summary><p>Sedang disiapkan dan belum aktif. Rencana tools, resources, dan contoh konfigurasi per klien ada di <a href="mcp.html">halaman MCP</a> yang ditandai coming soon.</p></details>
+      <details><summary>Situsnya tidak bisa dibuka, bagaimana?</summary><p>Cek <a href="status.html">halaman status</a>. Kalau domain utama mati total, pakai mirror di <a href="https://biezz-2.github.io/crawler-skill-library/">GitHub Pages</a>; katalog dan demo yang sama tetap bisa dibaca di sana.</p></details>
     </section>
-    </main>
-  </div>
 
-  <footer class="footer">
-    <p><strong>Crawler Skill Library</strong> milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 di GitHub ↗</a>).</p>
-    <p><a href="./#/katalog">Katalog</a> · <a href="mcp.html">MCP</a> · <a href="upload.html">Upload Skill</a> · <a href="https://github.com/biezz-2/crawler-skill-library" target="_blank" rel="noopener noreferrer">Repo</a></p>
-  </footer>
+    <nav class="prevnext" aria-label="Jalur belajar: bagian sebelum dan sesudah">
+      <a class="prevnext-card prev is-empty" id="prevCard" href="#mulai">
+        <span class="pn-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Sebelumnya</span>
+        <span class="pn-title" id="prevTitle"></span>
+      </a>
+      <a class="prevnext-card next" id="nextCard" href="#katalog">
+        <span class="pn-label">Berikutnya<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        <span class="pn-title" id="nextTitle">Cari &amp; filter</span>
+      </a>
+    </nav>
+
+    <footer class="doc-footer">
+      <p><strong>Crawler Skill Library</strong> milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 di GitHub ↗</a>).</p>
+      <nav aria-label="Tautan footer">
+        <a href="./#/katalog">Katalog</a>
+        <a href="mcp.html">MCP</a>
+        <a href="upload.html">Upload Skill</a>
+        <a href="status.html">Status</a>
+        <a href="https://github.com/biezz-2/crawler-skill-library" target="_blank" rel="noopener noreferrer">Repo</a>
+      </nav>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="Di bagian ini">
+    <h2>Di bagian ini</h2>
+    <div class="toc-list" id="tocList"></div>
+    <div class="toc-foot">
+      <a href="./#/katalog">Buka katalog ↗</a>
+      <a href="mcp.html">Halaman MCP ↗</a>
+      <a href="status.html">Status layanan ↗</a>
+      <a href="https://github.com/biezz-2/crawler-skill-library" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>
+    </div>
+  </aside>
 </div>
+
+<div class="palette-backdrop" id="paletteBackdrop" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Cari di dokumentasi">
+    <div class="palette-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="paletteInput" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Cari topik dokumentasi…" aria-label="Cari di dokumentasi"
+             role="combobox" aria-expanded="true" aria-controls="paletteResults" aria-activedescendant="">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-results" id="paletteResults" role="listbox" aria-label="Hasil pencarian dokumentasi"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigasi</span>
+      <span><kbd>Enter</kbd> buka</span>
+      <span><kbd>Esc</kbd> tutup</span>
+    </div>
+  </div>
+</div>
+
+<script src="assets/docs.js?v=20261215-docsvercel1"></script>
 </body>
 </html>

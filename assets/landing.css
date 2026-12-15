@@ -28,50 +28,52 @@ html[data-theme="dark"] {
 .topbar-brand, .brand-text, .search-trigger, .search-trigger-label,
 .search-trigger kbd, .topbar-cta { white-space: nowrap; }
 .search-trigger { flex: none; }
-.topbar-nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; min-width: 0; }
+/* Navbar hanya yang terpenting: logo, Katalog, Dokumentasi, MCP, search,
+   Buka Library, tema, hamburger. Sisanya di menu hamburger / footer. */
+.topbar-nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; min-width: 0; margin-left: auto; }
 .topbar-nav > * { white-space: nowrap; flex: none; }
-.topbar-nav button {
-  font: inherit; font-weight: 600; font-size: .92rem; color: var(--ink-soft);
-  background: none; border: 0; border-radius: 999px; padding: 9px 11px; cursor: pointer;
-  min-height: 40px;
-}
-.topbar-nav button:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.topbar-nav .topbar-github { padding: 9px 11px; font-size: .92rem; min-height: 40px; display: inline-flex; align-items: center; }
-.topbar-nav .nav-sep { width: 1px; height: 22px; background: var(--rule-soft); margin: 0 7px; }
+.topbar-nav .topbar-github { padding: 9px 11px; font-size: .92rem; font-weight: 600; min-height: 40px; display: inline-flex; align-items: center; border-radius: 999px; }
 .topbar-cta { min-height: 42px; padding: 8px 19px; white-space: nowrap; }
-.nav-menu-btn { display: none; font-size: 1.15rem; }
-body:not(.landing-mode) .topbar-nav, body:not(.landing-mode) .nav-menu-btn { display: none; }
+.nav-menu-btn { display: grid; font-size: 1.15rem; }
 body.catalog-mode .topbar-cta, body.detail-mode .topbar-cta { display: none; }
-@media (max-width: 1720px) { .brand-text { display: none; } }
-@media (max-width: 1520px) { .search-trigger-label { display: none; } .search-trigger { padding: 0 12px; } }
-@media (max-width: 1400px) {
-  .topbar { gap: 10px; padding: 0 16px; }
-  .topbar-nav button, .topbar-nav .topbar-github { padding: 9px 8px; font-size: .88rem; }
-  .topbar-cta { padding: 8px 15px; font-size: .92rem; }
+.topbar-menu {
+  display: none; position: absolute; top: calc(var(--topbar-h) + 8px); right: 14px;
+  flex-direction: column; align-items: stretch; gap: 2px;
+  min-width: min(280px, calc(100vw - 28px)); padding: 10px;
+  background: var(--card); border: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 18px; box-shadow: var(--shadow-lift); z-index: 60;
 }
-@media (max-width: 1260px) {
-  .brand-text { display: inline; }
-  .search-trigger-label { display: inline; }
-  .nav-menu-btn { display: grid; }
-  body.landing-mode .topbar-nav {
-    display: none; position: absolute; top: calc(var(--topbar-h) + 8px); right: 14px;
-    flex-direction: column; align-items: stretch; gap: 2px;
-    min-width: min(280px, calc(100vw - 28px)); padding: 10px;
-    background: var(--card); border: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent);
-    border-radius: 18px; box-shadow: var(--shadow-lift); z-index: 60;
-  }
-  body.landing-mode .topbar-nav.is-open { display: flex; }
-  .topbar-nav > * { min-height: 46px; display: flex; align-items: center; padding: 10px 14px !important; font-size: 1rem !important; border-radius: 12px; }
-  .topbar-nav .nav-sep { width: auto; height: 1px; margin: 6px 4px; min-height: 0; padding: 0 !important; }
+.topbar-menu.is-open { display: flex; animation: menu-in .16s ease; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.topbar-menu .menu-item {
+  font: inherit; font-weight: 600; font-size: 1rem; color: var(--ink); text-align: left;
+  background: none; border: 0; border-radius: 12px; cursor: pointer; text-decoration: none;
+  min-height: 46px; display: flex; align-items: center; padding: 10px 14px;
+  transition: background-color .15s ease;
 }
-@media (max-width: 900px) { .brand-text { display: none; } .search-trigger-label { display: none; } }
+.topbar-menu .menu-item:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.topbar-menu .menu-sep { height: 1px; background: var(--rule-soft); margin: 6px 4px; }
+.topbar-menu .menu-primary { display: none; }
+@media (prefers-reduced-motion: reduce) { .topbar-menu.is-open { animation: none; } }
+@media (max-width: 1100px) {
+  .search-trigger-label { display: none; }
+  .search-trigger { padding: 0 12px; }
+}
+@media (max-width: 900px) {
+  .brand-text { display: none; }
+  .topbar-nav { display: none; }
+  .topbar-actions { margin-left: auto; }
+  .topbar-menu .menu-primary { display: flex; }
+  .topbar-menu .menu-sep.menu-primary { display: block; }
+}
 @media (max-width: 640px) {
   .topbar { gap: 8px; padding: 0 12px; }
   .topbar-actions { gap: 7px; }
   .topbar-cta { padding: 8px 13px; font-size: .9rem; }
   .search-trigger { min-width: 44px; justify-content: center; padding: 0 10px; }
+  .search-trigger kbd { display: none; }
 }
-@media (max-width: 460px) { .search-trigger { display: none; } }
+@media (max-width: 430px) { .topbar-cta { display: none; } }
 
 #landingView { overflow-x: clip; }
 .lp-loading { padding: 120px var(--gutter); text-align: center; color: var(--muted); }
@@ -397,10 +399,10 @@ html[data-theme="dark"] .lp-wordmark { color: #f5efe3; }
 }
 
 .topbar-github {
-  font-weight: 700; font-size: .94rem; color: var(--lp-violet);
+  font-weight: 600; font-size: .94rem; color: var(--ink-soft); transition: color .15s ease, background-color .15s ease;
   text-decoration: none; border-radius: 999px; padding: 9px 14px;
 }
-.topbar-github:hover { background: color-mix(in srgb, var(--lp-violet) 12%, transparent); }
+.topbar-github:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .lp-hero-eyebrow a, .lp-footer-note a { color: inherit; text-underline-offset: 3px; }
 .lp-hero-eyebrow a:hover, .lp-footer-note a:hover { color: var(--lp-violet-deep); }
 
