@@ -687,6 +687,62 @@ function relatedEntries(entry) {
   }).slice(0, 4);
 }
 
+
+/* Embed sumber asli di dasar detail: iframe sandbox untuk situs yang
+   mengizinkan framing, embed resmi X, kartu kaya untuk GitHub/gated/
+   histori lokal. Tidak membypass gerbang apa pun. */
+function sourceEmbedHtml(entry) {
+  var source = safeUrl(entry.resolved_url || entry.source_url);
+  var shot = "docs/screenshots/audit-1-1/" + entry.slug + "-sumber.png";
+  var fallbackShot = safeUrl(entry.demo_screenshot) || safeUrl(entry.example_path) || "";
+  var img = "<img src=\"" + escapeHtml(shot) + "\" alt=\"Tampilan sumber asli " +
+    escapeHtml(entry.title) + "\" loading=\"lazy\" onerror=\"this.onerror=null;this.src='" +
+    escapeHtml(fallbackShot) + "'\">";
+  var head = "<section class=\"source-embed\" aria-label=\"Sumber asli\">" +
+    "<div class=\"source-embed-head\"><div><p class=\"source-embed-eyebrow\">Di paling bawah · atribusi penulis asli</p>" +
+    "<h2>Sumber asli</h2></div>" +
+    (source ? "<a class=\"btn btn-primary\" href=\"" + escapeHtml(source) +
+      "\" target=\"_blank\" rel=\"noopener noreferrer\">Buka sumber asli ↗</a>" : "") +
+    "</div>";
+  if (!source) {
+    return head + "<div class=\"source-card\">" + img +
+      "<div><h3>Artefak histori Maringai</h3><p>Entri ini berasal dari karya/artefak lokal Maringai, " +
+      "bukan situs publik, jadi tidak ada embed eksternal. Tampilan di samping adalah screenshot demo/artefaknya; " +
+      "bahan dan lisensi tercatat di dossier riset.</p></div></div></section>";
+  }
+  var host = "";
+  try { host = new URL(source).hostname.replace(/^www\./, ""); } catch (e) {}
+  var xId = (source.match(/x\.com\/[^/]+\/status\/(\d+)/) || [])[1];
+  if (xId) {
+    return head + "<div class=\"source-frame-wrap source-frame-x\">" +
+      "<iframe src=\"https://platform.twitter.com/embed/Tweet.html?id=" + xId +
+      "&theme=light\" title=\"Embed resmi X: " + escapeHtml(entry.title) +
+      "\" loading=\"lazy\" sandbox=\"allow-scripts allow-same-origin allow-popups\" " +
+      "referrerpolicy=\"no-referrer\"></iframe></div>" +
+      "<p class=\"source-note\">Embed resmi X dari penulis aslinya. Bila kosong karena jaringan/privasi, " +
+      "pakai tombol Buka sumber asli.</p></section>";
+  }
+  var gated = ["github.com","design.recordmee.com","3d.site.recordmee.com",
+    "skill.lounchpad.com","maxxkit.maxxkit.workers.dev","demonugckit.netlify.app",
+    "simonecanc.com","fernstyle.pages.dev","linusscales.com"];
+  if (gated.indexOf(host) >= 0) {
+    return head + "<div class=\"source-card\">" + img +
+      "<div><h3>" + escapeHtml(host) + "</h3><p>" + escapeHtml(entry.description_id || "") + "</p>" +
+      "<p class=\"source-note\">Situs ini menolak framing (X-Frame-Options/CSP) atau berada di balik " +
+      "gerbang, jadi ditampilkan sebagai kartu tautan dengan screenshot sumber dari audit. " +
+      "Lisensi: " + escapeHtml(entry.license || "tidak diketahui") + ".</p>" +
+      "<a class=\"btn\" href=\"" + escapeHtml(source) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" +
+      "Kunjungi " + escapeHtml(host) + " ↗</a></div></div></section>";
+  }
+  return head + "<div class=\"source-frame-wrap\">" +
+    "<iframe src=\"" + escapeHtml(source) + "\" title=\"Sumber asli: " +
+    escapeHtml(entry.title) + "\" loading=\"lazy\" sandbox=\"allow-scripts allow-popups\" " +
+    "referrerpolicy=\"no-referrer\"></iframe></div>" +
+    "<p class=\"source-note\">Embed langsung " + escapeHtml(host) +
+    " dalam iframe sandbox lazy-load. Bila situs menolak framing sehingga bingkai kosong, " +
+    "pakai tombol Buka sumber asli.</p></section>";
+}
+
 function detailHtml(entry) {
   var cat = CATEGORIES[entry.category];
   var source = safeUrl(entry.resolved_url || entry.source_url);
@@ -883,6 +939,7 @@ function detailHtml(entry) {
         "</nav>"
       : "") +
     relatedHtml +
+    sourceEmbedHtml(entry) +
   "</article>";
 }
 
