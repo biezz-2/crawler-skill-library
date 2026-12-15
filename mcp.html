@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP (Coming Soon) — Crawler Skill Library</title>
+<meta name="description" content="Integrasi MCP Crawler Skill Library sedang disiapkan: agen akan bisa mencari katalog 127 skill dan mengambil SKILL.md lewat endpoint Streamable HTTP. Halaman ini pratinjau rencana, endpoint belum aktif.">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#14101f">
+<link rel="stylesheet" href="assets/pages.css">
+<script src="assets/pages.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="./"><span class="brand-mark">CSL</span><span class="brand-text">Crawler Skill Library</span></a>
+  <nav class="topnav" aria-label="Navigasi utama">
+    <a href="./">Landing</a><a href="./#/katalog">Katalog</a>
+    <a href="docs.html">Dokumentasi</a>
+    <a href="mcp.html" aria-current="page">MCP</a><a href="upload.html">Upload Skill</a>
+    <a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 ↗</a>
+    <a class="pill" href="./#/katalog">Buka Library</a>
+  </nav>
+  <button type="button" class="theme-btn" id="themeToggle" aria-label="Ganti tema terang/gelap" aria-pressed="false"></button>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="soon"><i aria-hidden="true"></i> Coming Soon</p>
+    <h1 style="margin-top:22px">Katalog ini, langsung di <span class="g">agen kamu.</span></h1>
+    <p class="sub">Integrasi Model Context Protocol (MCP) sedang disiapkan supaya agen seperti Claude Code, Codex, Cursor, Gemini CLI, dan VS Code bisa mencari 127 skill di library ini dan mengambil <code>SKILL.md</code> yang dibutuhkan, tanpa kamu membuka katalog manual.</p>
+    <div class="note warn"><strong>Belum aktif.</strong> Endpoint di halaman ini adalah rencana yang sedang dibangun, bukan alamat yang sudah bisa dipanggil. Jangan pasang konfigurasi di bawah ke klienmu dulu; halaman ini akan diperbarui begitu servernya benar-benar hidup dan teruji dari klien MCP nyata.</div>
+    <div class="stats" aria-label="Ringkasan rencana">
+      <div class="stat"><b>6</b><span>tools direncanakan</span></div>
+      <div class="stat"><b>3</b><span>resources</span></div>
+      <div class="stat"><b>127</b><span>skill bisa dicari</span></div>
+      <div class="stat"><b>0</b><span>akun dibutuhkan</span></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Daftar isi halaman MCP">
+      <h2>Isi halaman</h2>
+      <a href="#rencana">Rencana endpoint</a>
+      <a href="#tools">Tools</a>
+      <a href="#resources">Resources &amp; prompts</a>
+      <a href="#keamanan">Keamanan &amp; batas</a>
+      <a href="#konfigurasi">Pratinjau konfigurasi</a>
+      <a href="#contoh">Contoh pemakaian</a>
+      <a href="#status">Status &amp; tahapan</a>
+    </aside>
+
+    <main>
+    <section class="doc" id="rencana">
+      <p class="sec-num">01 / Rencana</p><h2>Satu endpoint, transport modern</h2>
+      <p>Server MCP akan tinggal di backend Rust yang sudah melayani situs ini, tanpa proses tambahan yang boros resource:</p>
+      <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>https://csl.biezz.my.id/mcp</code></pre></div>
+      <ul>
+        <li><strong>Transport Streamable HTTP</strong>, standar remote MCP saat ini, bukan SSE lama yang sudah deprecated.</li>
+        <li><strong>Baca publik tanpa akun</strong>, karena katalognya memang publik. Tidak ada API key yang perlu dibuat atau dijaga.</li>
+        <li>Tiga primitif MCP dipakai sesuai perannya: <strong>tools</strong> yang dipanggil model, <strong>resources</strong> yang dibaca aplikasi, dan <strong>prompts</strong> template yang dipilih pengguna.</li>
+      </ul>
+    </section>
+
+    <section class="doc" id="tools">
+      <p class="sec-num">02 / Tools</p><h2>Enam tools baca-saja</h2>
+      <table>
+        <thead><tr><th>Tool</th><th>Kegunaan</th></tr></thead>
+        <tbody>
+          <tr><td><code>search_skills</code></td><td>Cari skill berdasarkan kata kunci, kategori, tag, dan fidelitas. Hasil dibatasi jumlah maksimum supaya satu panggilan tidak menguras seluruh katalog.</td></tr>
+          <tr><td><code>get_skill</code></td><td>Detail satu entri: deskripsi, bahan, flow, prompt, status fidelitas, lisensi, tautan sumber dan demo.</td></tr>
+          <tr><td><code>get_skill_md</code></td><td>Isi <code>SKILL.md</code> utuh, siap dipakai agen untuk mengerjakan tugasnya.</td></tr>
+          <tr><td><code>list_categories</code></td><td>Lima kategori katalog beserta jumlah entrinya, untuk orientasi agen.</td></tr>
+          <tr><td><code>catalog_stats</code></td><td>Statistik katalog: total entri, hitungan per kategori, fidelitas, dan verifikasi.</td></tr>
+          <tr><td><code>recommend_skills</code></td><td>Rekomendasi skill berdasarkan kebutuhan yang diceritakan pengguna, misalnya "landing page 3D" atau "video explainer".</td></tr>
+        </tbody>
+      </table>
+      <p>Semua tool bersifat baca-saja dan akan dianotasi <code>readOnlyHint</code> supaya klien tahu tidak ada yang berubah di server. Upload dan moderasi <strong>tidak</strong> dibuka lewat MCP publik; itu tetap lewat <a href="upload.html">halaman upload</a> dan admin.</p>
+    </section>
+
+    <section class="doc" id="resources">
+      <p class="sec-num">03 / Resources</p><h2>Resources dan prompts</h2>
+      <h3>Resources</h3>
+      <p>Aplikasi bisa melampirkan konteks ini langsung ke percakapan, tanpa tool call:</p>
+      <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>csl://catalog
+csl://skill/&lt;slug&gt;
+csl://skill/&lt;slug&gt;/SKILL.md</code></pre></div>
+      <h3>Prompts</h3>
+      <p>Template siap pilih dari menu klien, misalnya "pakai skill ini untuk proyek saya" dan "bandingkan dua skill untuk kebutuhan saya". Prompt dipilih pengguna, bukan ditebak model.</p>
+    </section>
+
+    <section class="doc" id="keamanan">
+      <p class="sec-num">04 / Keamanan</p><h2>Batas yang dijaga sejak awal</h2>
+      <ul>
+        <li><strong>Validasi skema ketat</strong> pada setiap argumen tool; masukan tidak valid dikembalikan sebagai error yang bisa dibaca model dan diperbaiki sendiri.</li>
+        <li><strong>Rate limit per IP</strong> dan batas ukuran respons, supaya endpoint publik ini tidak bisa dipakai menguras katalog atau membebani backend kecilnya.</li>
+        <li><strong>Tidak ada tool pengubah state</strong> di permukaan publik. Bila nanti ada fitur akun, autentikasi OAuth 2.1 dengan scope sempit disiapkan sebagai fase berikutnya, bukan ditempel belakangan tanpa desain.</li>
+        <li><strong>Log panggilan</strong> untuk memantau tool yang error atau disalahgunakan, tanpa mencatat isi percakapan pengguna.</li>
+        <li>Konten yang dikembalikan tetap mencantumkan atribusi dan lisensi per entri, sama seperti di katalog web.</li>
+      </ul>
+    </section>
+
+    <section class="doc" id="konfigurasi">
+      <p class="sec-num">05 / Pratinjau</p><h2>Konfigurasi per klien <span class="badge">Coming soon</span></h2>
+      <p>Beginilah bentuk pemasangannya nanti, mengikuti cara tiap klien mendaftarkan server MCP remote. <strong>Pratinjau saja</strong>, endpoint-nya belum hidup.</p>
+      <div data-tabs>
+        <div class="tabs" role="tablist" aria-label="Pilih klien MCP">
+          <button type="button" role="tab" aria-selected="true" aria-controls="tab-claude">Claude Code</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tab-codex">Codex</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tab-cursor">Cursor</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tab-gemini">Gemini CLI</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tab-vscode">VS Code</button>
+        </div>
+        <div class="tab-panel" id="tab-claude" role="tabpanel">
+          <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>claude mcp add --transport http crawler-skill-library https://csl.biezz.my.id/mcp</code></pre></div>
+          <p>Tanpa header token, karena aksesnya baca publik.</p>
+        </div>
+        <div class="tab-panel" id="tab-codex" role="tabpanel" hidden>
+          <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>codex mcp add crawler-skill-library --url https://csl.biezz.my.id/mcp</code></pre></div>
+          <p>Atau tulis langsung di <code>~/.codex/config.toml</code> sebagai tabel <code>[mcp_servers.crawler-skill-library]</code> dengan <code>url</code> yang sama.</p>
+        </div>
+        <div class="tab-panel" id="tab-cursor" role="tabpanel" hidden>
+          <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>{
+  "mcpServers": {
+    "crawler-skill-library": {
+      "url": "https://csl.biezz.my.id/mcp"
+    }
+  }
+}</code></pre></div>
+          <p>Simpan di <code>~/.cursor/mcp.json</code> untuk semua proyek, atau <code>.cursor/mcp.json</code> untuk satu proyek.</p>
+        </div>
+        <div class="tab-panel" id="tab-gemini" role="tabpanel" hidden>
+          <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>gemini mcp add --transport http crawler-skill-library https://csl.biezz.my.id/mcp</code></pre></div>
+          <p>Atau atur <code>httpUrl</code> server ini di <code>settings.json</code> Gemini CLI.</p>
+        </div>
+        <div class="tab-panel" id="tab-vscode" role="tabpanel" hidden>
+          <div class="codebox"><button type="button" class="copy-btn">Salin</button><pre><code>{
+  "servers": {
+    "crawler-skill-library": {
+      "type": "http",
+      "url": "https://csl.biezz.my.id/mcp"
+    }
+  }
+}</code></pre></div>
+          <p>Simpan di <code>.vscode/mcp.json</code> dalam workspace.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc" id="contoh">
+      <p class="sec-num">06 / Contoh</p><h2>Seperti apa rasanya nanti</h2>
+      <div class="cards">
+        <div class="card"><h3>"Carikan skill landing page 3D"</h3><p>Agen memanggil <code>search_skills</code> kategori web-ui, lalu <code>get_skill_md</code> untuk entri terbaiknya, dan mengerjakan landing-mu dengan flow dari skill itu.</p></div>
+        <div class="card"><h3>"Bandingkan GSAP vs Motion"</h3><p>Agen mengambil detail dua entri lewat <code>get_skill</code>, termasuk bahan dan deviasi fidelitasnya, lalu menyimpulkan mana yang cocok untuk proyekmu.</p></div>
+        <div class="card"><h3>"Buat video explainer gaya ini"</h3><p><code>recommend_skills</code> menyaring entri video yang relevan, dan SKILL.md pilihannya langsung jadi panduan kerja agen.</p></div>
+      </div>
+      <p>Sampai MCP-nya hidup, cara yang sama bisa dilakukan manual dari <a href="./#/katalog">katalog</a>: cari, buka detail, Copy Skill. Langkah lengkapnya di <a href="docs.html#skill">dokumentasi</a>.</p>
+    </section>
+
+    <section class="doc" id="status">
+      <p class="sec-num">07 / Status</p><h2>Tahapan menuju aktif</h2>
+      <ol>
+        <li><strong>Rencana dan halaman ini</strong> — selesai, kamu sedang membacanya.</li>
+        <li><strong>Server MCP di backend Rust</strong> — tools, resources, prompts, rate limit, dan log.</li>
+        <li><strong>Uji protokol dan klien nyata</strong> — tools/list dan tools/call langsung, lalu dari klien MCP sungguhan.</li>
+        <li><strong>Aktif</strong> — tanda coming soon dicabut dari halaman ini dan konfigurasi di atas resmi bisa dipasang.</li>
+      </ol>
+      <p>Perkembangan katalog dan library ini bisa diikuti di <a href="https://github.com/biezz-2/crawler-skill-library" target="_blank" rel="noopener noreferrer">repo GitHub-nya</a>.</p>
+    </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p><strong>Crawler Skill Library</strong> milik Maringai (<a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 di GitHub ↗</a>). MCP: coming soon, belum aktif.</p>
+    <p><a href="./#/katalog">Katalog</a> · <a href="docs.html">Dokumentasi</a> · <a href="upload.html">Upload Skill</a> · <a href="https://github.com/biezz-2/crawler-skill-library" target="_blank" rel="noopener noreferrer">Repo</a></p>
+  </footer>
+</div>
+</body>
+</html>
