@@ -5,18 +5,53 @@
    FAQ dua kolom, footer wordmark raksasa) dengan copy, gambar demo, dan merek
    library sendiri. Semua angka dibaca dari data katalog saat runtime. */
 (function () {
-  var FAN = ["fern-style-kit", "terrabanana", "hyperframes", "gsap",
-             "gpt-astra-motion-studio-course", "oneshot-hero-landing-pages",
-             "demoscene-64kib-assembly", "linus-scales-video-workflow",
-             "three-js", "uizze", "graphify", "nb3-pixel-character-craft",
-             "redink-carousel", "storygen-atelier", "taste-skill-leonxlnx",
-             "hatch-pet-skill", "suno-mcp-lyric-video", "remotion",
-             "zack-3d-explainer-reel"];
-  var COMPARE = ["gpt-astra-motion-studio-course", "hyperframes", "three-js",
-                 "zack-3d-explainer-reel"];
-  var GALLERY = ["gsap", "uizze", "graphify", "nb3-pixel-character-craft",
-                 "redink-carousel", "storygen-atelier", "taste-skill-leonxlnx",
-                 "hatch-pet-skill", "suno-mcp-lyric-video"];
+  /* Pilihan carousel/compare/galeri TIDAK hardcoded: dihitung runtime dari
+     data/catalog.json (field fidelity, verification, example_video,
+     materials, tags, category, demo, demo_screenshot). Mengubah katalog
+     mengubah tampilan tanpa edit kode. Web & UI diberi bobot kecil karena
+     42 entrinya baru tuntas dibangun ulang gelombang 1-7. */
+  var CAROUSEL_N = 19;
+  function scoreEntry(e) {
+    return (window.CSL.fidelityKind(e) === "deviasi" ? 40 : 0) +
+      (e.verification === "verified" ? 20 : 0) +
+      (e.example_video ? 10 : 0) +
+      Math.min((e.materials || []).length, 8) +
+      Math.min((e.tags || []).length, 6) +
+      (e.category === "web-ui" ? 6 : 0);
+  }
+  function rankedPool() {
+    return entries().filter(function (e) {
+      return e.demo && (e.demo_screenshot || e.example_path);
+    }).sort(function (a, b) {
+      return scoreEntry(b) - scoreEntry(a) ||
+        String(a.title).localeCompare(String(b.title));
+    });
+  }
+  /* Round-robin antar kategori (web-ui dulu) dari antrean terurut skor,
+     supaya carousel beragam kategori, bukan satu rak saja. */
+  function diversePick(n) {
+    var order = ["web-ui", "motion-3d", "video", "referensi", "histori"];
+    var queues = {};
+    rankedPool().forEach(function (e) {
+      (queues[e.category] = queues[e.category] || []).push(e);
+    });
+    var picks = [], round = 0;
+    while (picks.length < n) {
+      var added = false;
+      for (var i = 0; i < order.length && picks.length < n; i++) {
+        var q = queues[order[i]] || [];
+        if (q[round]) { picks.push(q[round]); added = true; }
+      }
+      if (!added) break;
+      round++;
+    }
+    return picks;
+  }
+  function comparePicks() {
+    return rankedPool().filter(function (e) {
+      return e.example_path && e.demo_screenshot && e.example_path !== e.demo_screenshot;
+    }).slice(0, 4);
+  }
   var CAT_COPY = {
     "video": "Remotion, HyperFrames, kit UGC, dan alur render yang bisa diulang dari parameter, bukan dari tebakan.",
     "motion-3d": "GSAP, three.js, rig karakter, terrain, dan animasi yang ditulis sebagai kode lalu diperiksa frame-nya.",
@@ -39,7 +74,7 @@
      "Bisa. Di katalog ada tombol Tambah entri; entri lokal tersimpan di peramban ini dan bisa diekspor sebagai JSON. Untuk entri permanen, jalankan pipeline ingest di repo agar dossier, skill, dan demo-nya ikut terbuat."]
   ];
 
-  var compareSlug = COMPARE[0];
+  var compareSlug = null;
   var calc = { cat: "", need: "demo" };
   var rendered = false;
   var lastFocused = null;
@@ -62,9 +97,14 @@
   }
 
   function fanHtml() {
-    var cards = FAN.map(function (slug, i) {
-      var e = entry(slug);
-      if (!e) return "";
+    var picks = diversePick(CAROUSEL_N);
+    if (!picks.length) {
+      return '<div class="lp-carousel-wrap"><p class="lp-car-hint">Katalog belum ' +
+        'memuat demo untuk carousel. <a href="#/katalog">Buka katalog</a> atau ' +
+        '<a href="status.html">cek status layanan</a>.</p></div>';
+    }
+    var cards = picks.map(function (e, i) {
+      var slug = e.slug;
       return '<a class="lp-car-card" href="#/entry/' + encodeURIComponent(slug) +
         '" aria-label="Buka detail ' + esc(e.title) + '" draggable="false">' +
         '<img src="' + esc(shot(e)) + '" alt="Screenshot demo ' + esc(e.title) +
@@ -72,8 +112,7 @@
         '<span class="lp-car-meta"><span class="lp-car-cat">' + esc(catLabel(e)) +
         '</span><span class="lp-car-title">' + esc(e.title) + '</span></span></a>';
     }).join("");
-    var dots = FAN.map(function (slug, i) {
-      var e = entry(slug);
+    var dots = picks.map(function (e, i) {
       return '<button type="button" class="lp-car-dot" aria-label="Ke kartu ' + (i + 1) +
         (e ? ": " + esc(e.title) : "") + '"></button>';
     }).join("");
@@ -103,11 +142,12 @@
   }
 
   function compareHtml() {
-    var e = entry(compareSlug) || entries()[0];
+    var picks = comparePicks();
+    var e = (compareSlug && entry(compareSlug)) || picks[0] || entries()[0];
     if (!e) return "";
-    var thumbs = COMPARE.map(function (slug) {
-      var t = entry(slug);
-      if (!t) return "";
+    compareSlug = e.slug;
+    var thumbs = picks.map(function (t) {
+      var slug = t.slug;
       var sel = slug === compareSlug;
       return '<button type="button" class="lp-thumb' + (sel ? " is-selected" : "") +
         '" data-compare="' + esc(slug) + '" aria-pressed="' + sel +
@@ -139,13 +179,13 @@
   }
 
   function galleryHtml() {
+    var picks = diversePick(CAROUSEL_N).filter(function (_, i) { return i % 2 === 1; }).slice(0, 9);
     var cols = [[], [], []];
-    GALLERY.forEach(function (slug, i) { cols[i % 3].push(slug); });
+    picks.forEach(function (e, i) { cols[i % 3].push(e); });
     return cols.map(function (col, ci) {
       return '<div class="lp-gallery-col' + (ci === 1 ? " is-offset" : "") + '">' +
-        col.map(function (slug) {
-          var e = entry(slug);
-          if (!e) return "";
+        col.map(function (e) {
+          var slug = e.slug;
           return '<button type="button" class="lp-gallery-card" data-gallery="' + esc(slug) +
             '" aria-label="Lihat ' + esc(e.title) + ' dan prompt-nya">' +
             '<img src="' + esc(shot(e)) + '" alt="Screenshot demo ' + esc(e.title) + '" loading="lazy">' +
@@ -225,6 +265,16 @@
       if (!rendered) root.innerHTML = '<div class="lp-loading"><p>Memuat katalog…</p></div>';
       return;
     }
+    if (window.CSL.loadError && window.CSL.loadError()) {
+      root.innerHTML = '<section class="lp-section"><p class="lp-eyebrow">Katalog gagal dimuat</p>' +
+        '<h2 class="lp-stretch">Datanya belum sampai.</h2>' +
+        '<p class="lp-section-sub">data/catalog.json tidak bisa dibaca dari peramban ini. ' +
+        'Coba muat ulang, atau periksa <a href="status.html">status layanan</a> dan ' +
+        '<a href="https://biezz-2.github.io/crawler-skill-library/">mirror GitHub Pages</a>.</p>' +
+        '<p><button type="button" class="btn-pill-dark" onclick="location.reload()">Muat ulang</button></p></section>';
+      rendered = true;
+      return;
+    }
     var st = stats();
     root.innerHTML =
       '<section class="lp-hero">' +
@@ -290,6 +340,7 @@
         '<p class="lp-wordmark lp-stretch" aria-hidden="true">Crawler Skill Library</p>' +
       '</footer>';
     rendered = true;
+    root.dataset.carouselSlugs = diversePick(CAROUSEL_N).map(function (e) { return e.slug; }).join(",");
     bindLanding(root);
     if (window.LandingFX) window.LandingFX.init(root);
   }
