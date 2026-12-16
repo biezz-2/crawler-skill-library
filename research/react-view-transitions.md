@@ -64,3 +64,35 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 4 (2026-12-16) — demo hidup View Transitions nyata
+
+Sumber ditarik ulang via raw.githubusercontent.com branch main (HEAD repo `328d3d9`):
+SKILL.md (12.504 byte), metadata.json, references/css-recipes.md, references/patterns.md,
+references/implementation.md, references/nextjs.md. Lisensi MIT eksplisit di frontmatter,
+author vercel, nama skill sumber `vercel-react-view-transitions` v1.0.0 [VERIFIED].
+
+Parameter resep yang kini dijalankan demo (bukan sekadar disebut):
+`--duration-exit:150ms`, `--duration-enter:210ms`, `--duration-move:400ms`, offset slide
+direksional 60px, blur fade/via-blur 3px (via-blur di 30%), timing interaksi morph
+300–500ms, dukungan Chromium 111+ / Firefox 144+ / Safari 18.2+.
+
+Demo dibangun ulang total (`demos/react-view-transitions/index.html`, satu berkas mandiri):
+empat pola prioritas sumber dijalankan dengan `document.startViewTransition` nyata —
+(1) shared element galeri→detail (`name item-${id}` kelas `morph`, judul `title-${id}`
+kelas `text-morph`), (2) reorder daftar per-item, (3) enter/exit panel + Suspense
+skeleton→konten, (4) sekuens direksional dengan transition type `nav-forward`/`nav-back`
+(`:active-view-transition-type`). Kontrol: slider durasi morph, easing, kelas share
+dengan/tanpa via-blur, simulasi reduced-motion; log `ready`/`finished` tiap transisi.
+Fallback jujur: tanpa API, DOM berubah seketika dan dilabeli di lencana + log.
+
+Verifikasi: Chromium headless shell 160 via CDP — klik kartu menghasilkan morph nyata
+(frame tengah + detail), kembali ke galeri, reorder, reveal, dan nav-forward tercatat di
+log (`selesai dalam 962ms` pada durasi uji 900ms). Bukti banding:
+`docs/screenshots/motion-gelombang4/react-view-transitions/` + `BANDING.md`.
+
+Deviasi tersisa: pemicu memakai API browser langsung, bukan komponen React
+`<ViewTransition>`/`startTransition`/`addTransitionType` (padanannya ditampilkan sebagai
+cuplikan); integrasi Next.js dan pola useDeferredValue/useOptimistic/events tidak
+dijalankan. Vonis lama "demo memetakan konsep; transisi sungguhan butuh React" gugur —
+mesin transisinya sama, yang diganti hanya lapisan pemicu React-nya.

@@ -65,3 +65,35 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 4 (2026-12-16) — demo dibangun ulang
+
+Sumber diambil ulang: raw `SKILL.md` via raw.githubusercontent.com branch `main`
+(11.881 byte / 1.383 kata); inventaris folder via API GitHub terkonfirmasi hanya
+`SKILL.md`, tanpa berkas pendukung [VERIFIED]. Isi sumber sama dengan dossier awal,
+ditambah detail yang belum tercatat: pohon keputusan kapan melewatkan morph (menu
+frekuensi tinggi 100+/hari atau tanpa Motion di proyek → popover biasa, jangan pasang
+Motion hanya untuk satu menu), tujuh aturan implementasi (borderRadius inline 9999→20,
+lebar konten dikunci 260 px + overflow-hidden, jangkar sudut pemicu, `initial={false}`,
+tutup yang bisa diinterupsi dengan timer ~100 ms, reduced motion selalu), dan checklist
+aksesibilitas (target 40–44 px, Esc + fokus kembali, klik luar, truncate nama/email).
+
+Vonis demo lama: templat generik — lingkaran di tengah panggung, inisial hilang saat
+terbuka (avatar tidak ikut bermorf), tanpa jangkar/exit konten-dulu/spring bersama,
+tombol urutan mati, sisa CSS scene templat lain. Diganti demo hidup satu berkas:
+panggung aplikasi dengan avatar kanan-atas yang bermorf jadi kartu 260 px, avatar tetap
+lingkaran dan meluncur ke header kartu, satu spring integrator JS untuk keduanya
+(preset persis sumber: ekspresif 0,5/0,25 dan enterprise 0,35/0; terverifikasi numerik
+lebar 85% pada 180 ms, overshoot 5,7%, settle 0,86 dtk), fade konten delay 180 ms/
+200 ms easeOut, exit konten 120 ms easeIn lalu kartu menyusut setelah ~100 ms dan bisa
+diinterupsi, instans kedua ber-id unik, telemetri + diagram koreografi, mode salah
+berlabel (tanpa delay / spring avatar beda / stagger), toggle reduced motion dan
+jangkar kiri. Label jujur di demo: simulasi vanilla JS, pemetaan bounce→redaman
+aproksimasi, bukan React + Motion.
+
+Bukti banding: `docs/screenshots/motion-gelombang4/morphing-avatar-menu/`
+(`tertutup-1440x900.png`, `tengah-morf-1440x900.png`, `terbuka-1440x900.png`,
+`terbuka-mobile-390x844.png`, `BANDING.md` berisi tabel banding + deviasi).
+Screenshot demo `demos/morphing-avatar-menu/screenshot.png` kini keadaan terbuka
+1440×900. Status fidelitas tetap **1:1 dengan deviasi tercatat**; deviasi baru yang
+dicatat: proyeksi FLIP ditiru manual dan kurva bounce adalah aproksimasi.

@@ -1,126 +1,438 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skeleton Dither — demo CSL</title><style>
-:root{--paper:#eaf4f2;--ink:#10262a;--acc:#0e7c86;--acc2:#8fe8dd;--card:#fbffff;--line:#bfe0da;--mut:#4d6a6e;--stage:#062a30;--stageink:#e6fffb}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>Skeleton Dither — demo CSL</title>
+<style>
+:root{--bg:#f6f6f7;--ink:#141416;--mut:#5c5c63;--card:#fff;--line:#e2e2e6;--acc:#2456d6;--term:#0a7d4f;
+--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+header,main,footer{max-width:1180px;margin:auto;padding:22px 28px}
+header{padding-bottom:4px}
+.cat{font:700 11px var(--mono);letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.badge{font:600 11px var(--mono);border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-size:clamp(30px,4.4vw,48px);margin:8px 0 6px;letter-spacing:-.02em;line-height:1.02}
+h1 .g{font-family:var(--mono);font-weight:400;color:#9a9aa2;font-size:.42em;vertical-align:.55em;letter-spacing:-.08em}
+.sub{color:var(--mut);max-width:920px;line-height:1.55;margin:0}
+.controls{display:flex;gap:14px 22px;flex-wrap:wrap;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px}
+.ctl label{display:block;font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{font:600 13px var(--sans);padding:7px 13px;border:0;background:transparent;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.reload{font:700 14px var(--sans);padding:10px 20px;border-radius:99px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.reload:hover{filter:brightness(1.12)}
+.chk{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--mut);padding-bottom:9px;cursor:pointer}
+#status{font:600 12px var(--mono);color:var(--mut);padding-bottom:10px}
+.grid{display:grid;grid-template-columns:1.58fr 1fr;gap:20px;padding-top:18px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+#panggung{position:relative;display:grid;gap:18px}
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(20,20,22,.06)}
+.sampul{width:100%;height:168px;object-fit:cover;display:block}
+.isi{padding:0 24px 22px}
+.avatar{width:76px;height:76px;border-radius:50%;border:4px solid #fff;margin-top:-38px;position:relative;display:block;object-fit:cover;background:#dfe7ea}
+.nama{font-size:25px;font-weight:750;letter-spacing:-.01em;margin:10px 0 2px}
+.peran{color:var(--acc);font-weight:600;margin:0 0 8px;font-size:14px}
+.bio{color:var(--mut);line-height:1.55;margin:0;max-width:56ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font:600 12px var(--mono);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.cta{margin-top:16px;font:700 14px var(--sans);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 20px;cursor:pointer}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px 24px 6px}
+.stat b{font-size:30px;letter-spacing:-.02em;display:block}
+.stat span{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.lagu{padding:14px 24px 22px;border-top:1px solid var(--line);margin-top:14px}
+.lagu b{display:block}.lagu span{color:var(--mut);font-size:13px}
+.bar{height:6px;border-radius:99px;background:#ececf0;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:64%;background:var(--acc);border-radius:99px}
+.hint{font:600 12px var(--mono);color:var(--mut)}
+/* ---- kerangka dither: 3 lapis span, CSS murni (parameter sumber) ---- */
+.lapis{position:absolute;inset:0;background:var(--card);padding:0 0 22px;display:none;z-index:3}
+body.muat .lapis{display:block}
+body.muat .nyata{opacity:0}
+.sd{display:block;font-family:var(--mono);font-weight:600;color:var(--ink);user-select:none;pointer-events:none;--b:.3;--w:.9;--band:45%;--speed:1.8s}
+.sd-line,.sd-block{position:relative;display:block;overflow:hidden;white-space:pre;line-height:1.3;contain:inline-size}
+.sd-line+.sd-line{margin-top:.55em}
+.sd-block{line-height:1;border-radius:8px;overflow:hidden;background:color-mix(in srgb,currentColor 6%,transparent)}
+.sd-lingkaran{border-radius:50%}
+.sd-base{display:block;opacity:var(--b)}
+.sd-wave{position:absolute;inset:0;display:block;opacity:var(--w);
+ -webkit-mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent) -120% 0/var(--band) 100% no-repeat;
+ mask:linear-gradient(90deg,transparent,#000 45%,#000 55%,transparent) -120% 0/var(--band) 100% no-repeat;
+ animation:sd-sapu var(--speed) cubic-bezier(.45,.05,.55,.95) infinite var(--d,0s),sd-a .24s steps(1,end) infinite}
+.sd-wave+.sd-wave{animation-name:sd-sapu,sd-b}
+@keyframes sd-sapu{to{-webkit-mask-position:220% 0;mask-position:220% 0}}
+@keyframes sd-a{50%{visibility:hidden}}
+@keyframes sd-b{0%,50%{visibility:hidden}51%,100%{visibility:visible}}
+.sd-dither{--b:.22;--w:.75;--band:55%}.sd-dither .sd-line{line-height:1;letter-spacing:-.02em}
+.sd-scan{--b:.28;--w:.95;--band:38%}
+.sd-braille{--b:.35;--w:1;--band:40%}
+.sd-terminal{--b:.16;--w:1;--band:35%;--speed:1.5s;color:var(--term)}
+body.gerak-kurang .sd-wave{display:none}
+@media(prefers-reduced-motion:reduce){.sd-wave{display:none}.biasa i{animation:none}}
+.sembunyi-teks{-webkit-text-fill-color:transparent!important;color:transparent!important}
+canvas.overlay{position:absolute;inset:0;pointer-events:none;z-index:5}
+/* ---- panel kanan ---- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.panel h3{margin:0 0 12px;font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.banding{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.banding h4{margin:0 0 8px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.biasa i{display:block;height:13px;border-radius:6px;background:#e3e3e8;margin:9px 0;animation:denyut 1.4s ease-in-out infinite}
+.biasa .ling{width:44px;height:44px;border-radius:50%}
+@keyframes denyut{50%{opacity:.45}}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap;padding-right:12px}
+td .mono{font-family:var(--mono);word-break:break-all}
+ol.flow{margin:0;padding-left:20px;line-height:1.55;color:var(--mut)}ol.flow li{margin:6px 0}ol.flow b{color:var(--ink)}
+.note{font-size:13px;line-height:1.6;color:var(--mut);border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.note a,footer a{color:var(--acc)}
+footer{color:var(--mut);font-size:13px;line-height:1.65;padding-top:2px}
 </style></head><body>
 <header><span class="cat">motion-3d · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Skeleton Dither</h1><p class="sub">Loading skeleton dan reveal konten/gambar bergaya ASCII/dither: glyph ░▒▓█ berkilau yang ter-decode menjadi teks dan gambar asli, untuk kartu, profil, dashboard, dan hero. Berbasis ascii-reveal oleh Quan Hoang (MIT). [VERIFIED frontmatter sumber]</p></header>
+<h1>Skeleton Dither <span class="g">░▒▓█</span></h1>
+<p class="sub">Dua fase satu gerakan: kerangka glyph <span style="font-family:var(--mono)">░▒▓█</span> berkilau (CSS murni, tampil di frame pertama) lalu
+<strong>decode reveal</strong> — tiap karakter mengacak masuk dan gambar mengurai dari sel glyph kasar ke piksel asli,
+bergerak sebagai satu gelombang radial. Berbasis ascii-reveal oleh Quan Hoang (MIT).</p>
+<div class="controls">
+ <div class="ctl"><label>Varian kerangka</label><div class="seg" id="segVarian"></div></div>
+ <div class="ctl"><label>Preset reveal</label><div class="seg" id="segPreset"></div></div>
+ <div class="ctl"><label>Kecepatan</label><div class="seg" id="segCepat"></div></div>
+ <div class="ctl"><label>Asal gelombang</label><div class="seg" id="segAsal"></div></div>
+ <button class="reload" id="muatUlang" type="button">↻ Muat ulang</button>
+ <label class="chk"><input type="checkbox" id="gerakKurang"> kurangi gerak</label>
+ <span id="status" aria-live="polite">memuat…</span>
+</div></header>
 <main><div class="grid">
-<section class="stage"><div class="kick">ASCII ░▒▓█ · decode reveal · ascii-reveal MIT</div>
-<h2>Skeleton yang ter-decode jadi konten</h2>
-
-<div class="dith" id="target"></div><script>const teks="Memuat profil pengguna\u2026\nNama tampil setelah glyph selesai menari.\nKartu, dashboard, dan hero terasa hidup.";const glyph="░▒▓█";let t=0;const el=document.getElementById("target");function frame(){t=Math.min(1,t+0.012);let out="";const n=Math.floor(teks.length*t);for(let i=0;i<teks.length;i++){out+= i<n?teks[i]:(teks[i]===" "||teks[i]==="\n"?" ":glyph[(i*7+Math.floor(t*40))%4]);}el.textContent=out;if(t<1)requestAnimationFrame(frame);}frame();window.onRange=v=>{t=v/100;frame();};</script>
-<div class="controls"><label class="readout">Progres decode <input id="range" type="range" min="0" max="100" value="0" data-label="Progres decode" data-unit="%"></label><span class="readout" id="readout"></span></div>
+<section>
+ <div id="panggung" aria-busy="true">
+  <article class="kartu" id="kartuProfil">
+   <div class="nyata">
+    <img class="sampul" id="sampul" data-img alt="Sampul gradien gunung dan matahari">
+    <div class="isi">
+     <img class="avatar" id="avatar" data-img alt="Avatar abstrak">
+     <p class="nama" data-t>Rara Prameswari</p>
+     <p class="peran" data-t>Desainer antarmuka · Bandung</p>
+     <p class="bio" data-t>Membangun dasbor yang terasa hidup: status muat yang jujur, gerak yang punya alasan, dan tipografi mono untuk angka yang harus dibaca cepat.</p>
+     <div class="chips"><span class="chip" data-fade>motion</span><span class="chip" data-fade>design system</span><span class="chip" data-fade>prototipe</span></div>
+     <button class="cta" type="button" data-fade>Lihat portofolio</button>
+    </div>
+   </div>
+   <div class="lapis" id="lapisProfil" aria-hidden="true"></div>
+  </article>
+  <article class="kartu" id="kartuStat">
+   <div class="nyata">
+    <div class="stat">
+     <div><b data-t>1.284</b><span data-t>Pengikut</span></div>
+     <div><b data-t>96%</b><span data-t>Tepat waktu</span></div>
+     <div><b data-t>37</b><span data-t>Proyek rilis</span></div>
+    </div>
+    <div class="lagu"><b data-t>Sedang diputar — Pagi di Cikole</b><span data-t>Ansambel Kabut · album Lereng (2026)</span>
+     <div class="bar" data-fade><i></i></div></div>
+   </div>
+   <div class="lapis" id="lapisStat" aria-hidden="true" style="padding:20px 24px"></div>
+  </article>
+  <canvas class="overlay" id="overlay" aria-hidden="true"></canvas>
+ </div>
+ <p class="hint" style="margin-top:12px">Mode asal “klik”: klik di mana pun pada kartu untuk memutar ulang decode dari titik klik. Teks asli tetap di DOM selama reveal — pembaca layar membacanya terus.</p>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Tentukan area skeleton (kartu/profil/hero)</li><li>Isi glyph ░▒▓█ berkilau selama memuat</li><li>Decode progresif menjadi teks/gambar asli</li><li>Atur parameter tertala dari aslinya</li><li>Cek performa dan aksesibilitas (reduced-motion)</li></ol>
-<div class="note"><b>Contoh pakai.</b> Kartu profil memuat: avatar dan nama muncul dari hujan glyph yang ter-decode.</div>
-<div class="note"><b>Deviasi demo.</b> Efek decode demo ditulis ulang sendiri; berkas JS dan gambar demo sumber tidak disalin.</div>
-<div class="note"><b>Lisensi.</b> Berbasis ascii-reveal oleh Quan Hoang (MIT) [VERIFIED frontmatter]; lisensi skill ini sendiri tidak dinyatakan — ringkasan orisinal</div>
+<aside>
+ <div class="panel"><h3>Perbandingan kerangka</h3>
+  <div class="banding">
+   <div><h4>Biasa (abu berdenyut)</h4><div class="biasa"><i class="ling"></i><i style="width:72%"></i><i style="width:92%"></i><i style="width:58%"></i></div></div>
+   <div><h4>Dither (varian aktif)</h4><div id="bandingDither"></div></div>
+  </div>
+  <div class="note">Yang biasa hanya memberi tahu “tunggu”. Yang dither sudah membawa tekstur mereknya — dan glyph yang sama menjadi bahan decode saat data tiba.</div>
+ </div>
+ <div class="panel"><h3>Parameter aktif (dari sumber)</h3><table id="tabelParam"></table></div>
+ <div class="panel"><h3>Alur dua fase</h3>
+  <ol class="flow">
+   <li><b>Kerangka CSS murni.</b> Tiap baris 3 span bertumpuk: base redup + dua wave rapat bergantian tiap 120&nbsp;ms; pita mask menyapu diagonal (delay 0,09&nbsp;dtk/baris).</li>
+   <li><b>Data tiba, DOM asli dipasang</b> di posisi akhirnya — tidak ada lompatan layout. Teks disembunyikan transparan, gambar lewat opacity.</li>
+   <li><b>Decode radial di satu canvas overlay.</b> Target mulai menurut jarak dari asal; karakter mengental lewat ramp lalu mengacak, gambar mengurai sel kasar→halus.</li>
+   <li><b>Kunci &amp; bersih.</b> Karakter asli terkunci satu-satu; selesai, overlay dibuang dan DOM dibuka.</li>
+  </ol>
+  <div class="note"><b>Jebakan:</b> banyak kartu sekaligus membebani CPU (satu canvas per reveal, DPR maks 2, glyph ±30&nbsp;fps); abaikan <span class="mono">prefers-reduced-motion</span> dan pengguna sensitif gerak yang menanggung; kerangka tanpa batas waktu terasa menggantung — konten harus terbaca ±400&nbsp;ms setelah data tiba (fast).</div>
+  <div class="note"><b>Deviasi:</b> implementasi ditulis ulang orisinal di satu berkas; JS/gambar demo sumber tidak disalin. Sampul &amp; avatar adalah SVG buatan demo ini. Font Geist tidak dimuat — jatuh ke system-ui/mono lokal.</div>
+  <div class="note"><b>Lisensi:</b> berbasis ascii-reveal oleh Quan Hoang (MIT); lisensi skill koleksi ini sendiri tidak dinyatakan — ringkasan orisinal + atribusi.</div>
+ </div>
 </aside></div></main>
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/skeleton-dither">github.com/julianromli/ai-skills/skills/skeleton-dither</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/skeleton-dither.md.</footer>
+· asli: <a href="https://github.com/quanhoangindex/ascii-reveal">quanhoangindex/ascii-reveal</a> (MIT).
+Demo implementasi orisinal perpustakaan; parameter faktual dipakai persis. Dossier: research/skeleton-dither.md.</footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const easeInOut=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+/* hash deterministik sendiri: glyph sama untuk (indeks, seed) yang sama, SSR = klien */
+function hash(a,b,c){let h=Math.imul(a|0,2654435761)^Math.imul((b|0)+40503,2246822519)^Math.imul((c|0)+3266489917,668265263);
+ h^=h>>>13;h=Math.imul(h,1274126177);h^=h>>>16;return(h>>>0)/4294967296}
+
+/* ---------- parameter faktual dari sumber ---------- */
+const VARIAN={
+ dither:{base:'░░░░▒',wave:'▒▓▓█▓▒',b:.22,w:.75,band:'55%',cat:'line-height 1 · letter-spacing −.02em'},
+ scan:{base:'··:·:-',wave:'+=*#%@&$',b:.28,w:.95,band:'38%',cat:'celah 8%'},
+ braille:{base:'⠢⠔⠑⠊⠡⠌⠒⠤⠕⠪',wave:'⣿⣷⣯⣟⡿⢿⣻⣽⣾⣶',b:.35,w:1,band:'40%',cat:'braille penuh'},
+ terminal:{base:'01',wave:'01',b:.16,w:1,band:'35%',cat:'sapu 1,5 dtk · warna aksen'}};
+const PRESET={
+ decode:{ramp:' .:-=+*#%@',acak:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=?/',sel:[24,16,11,8,6],tick:60,warna:'warna teks'},
+ dither:{ramp:' ░▒▓█',acak:'░▒▓█',sel:[20,14,10,7,5],tick:85,warna:'piksel sumber'},
+ terminal:{ramp:' .-:=+*#',acak:'01<>/\\{}[]|_=+-;:',sel:[22,15,10,7,6],tick:40,warna:'warna teks · kursor █ memimpin'},
+ blueprint:{ramp:' ·-+=x#',acak:'+-/|x·',sel:[26,18,13,9,7],tick:95,warna:'aksen'}};
+const TEMPO={
+ fast:{vel:3.2,maxWave:220,spread:n=>Math.min(200,40+4*n),perChar:[90,110],media:450,fade:220,label:'fast — terbaca ±400 ms'},
+ cinematic:{vel:1.15,maxWave:Infinity,spread:n=>Math.min(720,90+13*n),perChar:[200,240],media:1150,fade:420,label:'cinematic — hero'}};
+const state={varian:'dither',preset:'decode',tempo:'fast',asal:'tengah',gerakKurang:matchMedia('(prefers-reduced-motion: reduce)').matches,klik:null};
+const params=new URLSearchParams(location.search);
+
+/* ---------- gambar SVG buatan demo (sampul + avatar) ---------- */
+function pasangGambar(){
+ const sampul=`<svg xmlns="http://www.w3.org/2000/svg" width="880" height="336" viewBox="0 0 880 336">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a34e"/><stop offset=".55" stop-color="#c6532e"/><stop offset="1" stop-color="#5b2340"/></linearGradient></defs>
+ <rect width="880" height="336" fill="url(#g)"/><circle cx="640" cy="118" r="58" fill="#fff3d6"/>
+ <path d="M0 336 L210 150 L360 268 L520 120 L700 262 L880 160 L880 336 Z" fill="#40264d"/>
+ <path d="M0 336 L150 226 L330 316 L560 208 L760 312 L880 250 L880 336 Z" fill="#1d1430"/></svg>`;
+ const avatar=`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+ <rect width="240" height="240" fill="#0e7c86"/><circle cx="120" cy="94" r="46" fill="#f2c49b"/>
+ <path d="M74 92 a46 46 0 0 1 92 0 l0 -14 a46 40 0 0 0 -92 0 Z" fill="#26303a"/>
+ <path d="M34 240 C44 178 82 156 120 156 C158 156 196 178 206 240 Z" fill="#f4f1e8"/></svg>`;
+ $('#sampul').src='data:image/svg+xml;utf8,'+encodeURIComponent(sampul);
+ $('#avatar').src='data:image/svg+xml;utf8,'+encodeURIComponent(avatar);
+}
+
+/* ---------- fase 1: kerangka glyph (HTML+CSS, tanpa JS saat jalan) ---------- */
+function barisGlyph(seed,i,n,set){
+ const buat=(chars,lapis)=>{let s='';for(let k=0;k<n;k++){const r=hash(k,seed*31+i*7,lapis);
+   s+=chars[Math.min(chars.length-1,Math.floor(Math.pow(r,0.72)*chars.length))]}return s};
+ return `<span class="sd-line" style="--d:${(i*0.09).toFixed(2)}s"><span class="sd-base">${buat(set.base,0)}</span><span class="sd-wave">${buat(set.wave,1)}</span><span class="sd-wave">${buat(set.wave,2)}</span></span>`;
+}
+function kerangka({lines=3,widths=['100%','94%','72%','88%','60%'],rows,seed=1,circle=false,height}={}){
+ const set=VARIAN[state.varian];
+ if(rows){let inner='';for(let i=0;i<rows;i++)inner+=barisGlyph(seed,i,120,set);
+  return `<span class="sd sd-${state.varian}" aria-hidden="true"><span class="sd-block${circle?' sd-lingkaran':''}" style="${height?`height:${height}px;`:''}">${inner}</span></span>`}
+ let inner='';for(let i=0;i<lines;i++){const w=widths[i%widths.length];
+  const b=barisGlyph(seed,i,160,set).replace('class="sd-line"',`class="sd-line" style="width:${w};--d:${(i*0.09).toFixed(2)}s"`).replace(/style="--d:[^"]*"/,'');
+  inner+=b}
+ return `<span class="sd sd-${state.varian}" aria-hidden="true">${inner}</span>`;
+}
+function gambarKerangka(){
+ $('#lapisProfil').innerHTML=
+  `<div style="font-size:14px">${kerangka({rows:12,seed:3,height:168})}</div>
+   <div style="padding:0 24px"><div style="width:76px;margin-top:-38px;position:relative"><span style="font-size:13px;display:block">${kerangka({rows:6,seed:5,circle:true,height:76})}</span></div>
+   <div style="margin-top:14px;font-size:25px">${kerangka({lines:1,widths:['46%'],seed:7})}</div>
+   <div style="margin-top:10px;font-size:14px">${kerangka({lines:1,widths:['38%'],seed:8})}</div>
+   <div style="margin-top:12px;font-size:15px">${kerangka({lines:2,widths:['96%','78%'],seed:9})}</div>
+   <div style="margin-top:16px;font-size:13px">${kerangka({lines:1,widths:['52%'],seed:10})}</div></div>`;
+ $('#lapisStat').innerHTML=
+  `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    ${[11,12,13].map(s=>`<div><div style="font-size:30px">${kerangka({lines:1,widths:['62%'],seed:s})}</div><div style="margin-top:8px;font-size:11px">${kerangka({lines:1,widths:['80%'],seed:s+20})}</div></div>`).join('')}
+   </div><div style="margin-top:26px;font-size:15px">${kerangka({lines:2,widths:['58%','44%'],seed:14})}</div>`;
+ $('#bandingDither').innerHTML=`<div style="font-size:14px">${kerangka({lines:4,widths:['52%','88%','70%','44%'],seed:21})}</div>`;
+}
+
+/* ---------- fase 2: decode reveal di satu canvas overlay ---------- */
+const panggung=$('#panggung'), overlay=$('#overlay'), statusEl=$('#status');
+let raf=null, tMulai=0;
+function asalTitik(rect){
+ if(state.asal==='kiri-atas')return{x:0,y:0};
+ if(state.asal==='klik'&&state.klik)return state.klik;
+ return{x:rect.width/2,y:rect.height/2};
+}
+function siapkanTarget(rect,origin){
+ const T=TEMPO[state.tempo], targets=[];
+ const offsetUntuk=(cx,cy)=>Math.min(Math.hypot(cx-origin.x,cy-origin.y)/T.vel,T.maxWave);
+ $$('#panggung [data-t]').forEach((el,ti)=>{
+  const node=el.firstChild, teks=el.textContent, cs=getComputedStyle(el);
+  const chars=[];const range=document.createRange();
+  for(let i=0;i<teks.length;i++){range.setStart(node,i);range.setEnd(node,i+1);
+   const r=range.getBoundingClientRect();
+   chars.push({ch:teks[i],x:r.left-rect.left,y:r.top-rect.top,w:r.width,h:r.height})}
+  const r=el.getBoundingClientRect(), n=teks.length, spread=T.spread(n);
+  chars.forEach((c,k)=>{c.s0=(n>1?k/(n-1):0)*spread*0.72+hash(k,ti,99)*spread*0.28;
+   c.dur=T.perChar[0]+hash(k,ti,55)*T.perChar[1]});
+  const numerik=/^[\d.,%+]+$/.test(teks.trim());
+  targets.push({jenis:'teks',el,chars,offset:offsetUntuk(r.left-rect.left+r.width/2,r.top-rect.top+r.height/2),
+   dur:spread+T.perChar[0]+T.perChar[1],ukuran:parseFloat(cs.fontSize),bobot:cs.fontWeight,
+   keluarga:cs.fontFamily,warna:cs.color,numerik,seed:ti});
+ });
+ $$('#panggung [data-img]').forEach((el,ti)=>{
+  const r=el.getBoundingClientRect(), w=r.width,h=r.height;
+  const off=document.createElement('canvas');off.width=Math.max(2,Math.round(w));off.height=Math.max(2,Math.round(h));
+  const octx=off.getContext('2d',{willReadFrequently:true});
+  /* gambar object-fit:cover ke ukuran tampil */
+  const skala=Math.max(w/el.naturalWidth,h/el.naturalHeight), dw=el.naturalWidth*skala, dh=el.naturalHeight*skala;
+  octx.drawImage(el,(w-dw)/2,(h-dh)/2,dw,dh);
+  let piksel=null;try{piksel=octx.getImageData(0,0,off.width,off.height)}catch(e){}
+  targets.push({jenis:'gambar',el,x:r.left-rect.left,y:r.top-rect.top,w,h,piksel,
+   offset:offsetUntuk(r.left-rect.left+w/2,r.top-rect.top+h/2),dur:T.media,seed:40+ti});
+ });
+ $$('#panggung [data-fade]').forEach(el=>{
+  const r=el.getBoundingClientRect();
+  targets.push({jenis:'fade',el,offset:offsetUntuk(r.left-rect.left+r.width/2,r.top-rect.top+r.height/2),dur:T.fade});
+ });
+ return targets;
+}
+function gambarFrame(ctx,targets,t,rect,origin){
+ const P=PRESET[state.preset], T=TEMPO[state.tempo], tickKe=Math.floor(t/P.tick);
+ ctx.clearRect(0,0,rect.width,rect.height);
+ let selesai=true;
+ for(const tg of targets){
+  const lt=t-tg.offset;
+  if(lt<tg.dur)selesai=false;
+  if(tg.jenis==='fade'){tg.el.style.opacity=lt<=0?0:easeOut(lt/T.fade);continue}
+  if(tg.jenis==='teks'){
+   let kursor=null;
+   tg.chars.forEach((c,k)=>{
+    if(c.ch===' ')return;
+    const ct=lt-c.s0; if(ct<0)return;
+    const dasar=c.y+c.h*0.82;
+    if(ct>=c.dur){ctx.globalAlpha=1;ctx.fillStyle=tg.warna;
+     ctx.font=`${tg.bobot} ${tg.ukuran}px ${tg.keluarga}`;ctx.fillText(c.ch,c.x,dasar);return}
+    const p=ct/c.dur; let glyph;
+    if(tg.numerik){glyph=String(Math.floor(hash(k,tickKe,tg.seed)*10))}
+    else if(p<0.7){let idx=Math.floor(p/0.7*(P.ramp.length-1));
+     if(hash(k,tickKe,7)<0.35)idx+=hash(k,tickKe,8)<0.5?-1:1;
+     glyph=P.ramp[clamp(idx,0,P.ramp.length-1)]}
+    else{const set=P.acak;glyph=set[Math.floor(hash(k,tickKe,tg.seed)*set.length)]}
+    ctx.globalAlpha=0.5;
+    ctx.fillStyle=state.preset==='blueprint'?'#2456d6':tg.warna;
+    ctx.font=`400 ${tg.ukuran}px "Geist Mono",ui-monospace,monospace`;
+    ctx.fillText(glyph,c.x,dasar);
+    if(state.preset==='terminal'&&!kursor)kursor={x:c.x,y:dasar,ukuran:tg.ukuran};
+   });
+   if(kursor){ctx.globalAlpha=0.95;ctx.fillStyle='#0a7d4f';
+    ctx.font=`400 ${kursor.ukuran}px "Geist Mono",ui-monospace,monospace`;
+    ctx.fillText('█',kursor.x,kursor.y)}
+   ctx.globalAlpha=1;continue;
+  }
+  /* gambar: sel glyph kasar → halus */
+  const q=clamp(lt/T.media);
+  tg.el.style.opacity=q<0.68?0:easeInOut((q-0.68)/0.32);
+  if(lt<0||q>=1||!tg.piksel)continue;
+  const langkah=Math.min(P.sel.length-1,Math.floor(q*P.sel.length));
+  const skalaSel=clamp(tg.w/230,0.45,1), selH=P.sel[langkah]*skalaSel, selW=selH*0.62;
+  const alfaGlyph=q<0.74?1:1-(q-0.74)/0.26;
+  const data=tg.piksel.data, pw=tg.piksel.width, ph=tg.piksel.height;
+  ctx.font=`400 ${selH}px "Geist Mono",ui-monospace,monospace`;
+  for(let gy=0;gy<tg.h;gy+=selH)for(let gx=0;gx<tg.w;gx+=selW){
+   const nx=gx/tg.w, ny=gy/tg.h;
+   const jarak=Math.hypot(tg.x+gx-origin.x,tg.y+gy-origin.y)/Math.max(rect.width,rect.height);
+   const gate=0.5*hash(Math.round(gx),Math.round(gy),tg.seed)+0.5*clamp(jarak*1.6);
+   if(gate>=q*2.3)continue;
+   /* sampel terkuat dari 5 titik dalam sel */
+   let best=null,bestInk=-1;
+   for(const[fx,fy]of[[.5,.5],[.2,.2],[.8,.2],[.2,.8],[.8,.8]]){
+    const px=Math.min(pw-1,Math.floor(gx+fx*selW)), py=Math.min(ph-1,Math.floor(gy+fy*selH));
+    const i=(py*pw+px)*4, lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
+    const ink=Math.abs(lum-0.97)/Math.max(0.97,0.03);
+    if(ink>bestInk){bestInk=ink;best=[data[i],data[i+1],data[i+2]]}
+   }
+   let ink=bestInk;
+   if(hash(Math.round(gx*3),Math.round(gy*3),tickKe)<0.16)ink=clamp(ink+(hash(Math.round(gx),tickKe,3)<0.5?-0.175:0.175));
+   const glyph=P.ramp[Math.min(P.ramp.length-1,Math.floor(ink*P.ramp.length))];
+   if(glyph===' ')continue;
+   ctx.globalAlpha=alfaGlyph;
+   ctx.fillStyle=state.preset==='dither'?`rgb(${best[0]},${best[1]},${best[2]})`
+     :state.preset==='blueprint'?'#2456d6':'#141416';
+   ctx.fillText(glyph,tg.x+gx,tg.y+gy+selH*0.85);
+  }
+  ctx.globalAlpha=1;
+ }
+ return selesai;
+}
+function bersihkanReveal(){
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const ctx=overlay.getContext('2d');ctx&&ctx.clearRect(0,0,overlay.width,overlay.height);
+ $$('#panggung [data-t]').forEach(el=>el.classList.remove('sembunyi-teks'));
+ $$('#panggung [data-img],#panggung [data-fade]').forEach(el=>el.style.opacity='');
+ panggung.setAttribute('aria-busy','false');
+}
+async function reveal(bekuMs=null){
+ await document.fonts.ready;
+ await Promise.all($$('#panggung [data-img]').map(im=>im.decode().catch(()=>{})));
+ const rect=panggung.getBoundingClientRect(), origin=asalTitik(rect);
+ const dpr=Math.min(devicePixelRatio||1,2);
+ overlay.width=rect.width*dpr;overlay.height=rect.height*dpr;
+ overlay.style.width=rect.width+'px';overlay.style.height=rect.height+'px';
+ const ctx=overlay.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const targets=siapkanTarget(rect,origin);
+ $$('#panggung [data-t]').forEach(el=>el.classList.add('sembunyi-teks'));
+ $$('#panggung [data-img],#panggung [data-fade]').forEach(el=>el.style.opacity=0);
+ if(state.gerakKurang&&bekuMs===null){
+  $$('#panggung .nyata').forEach(el=>{el.style.transition='opacity 220ms';el.style.opacity=0});
+  requestAnimationFrame(()=>$$('#panggung .nyata').forEach(el=>el.style.opacity=1));
+  setTimeout(()=>{bersihkanReveal();$$('#panggung .nyata').forEach(el=>{el.style.transition='';el.style.opacity=''});
+   statusEl.textContent='siap — gerak dikurangi: fade 220 ms saja'},240);
+  return;
+ }
+ if(bekuMs!==null){gambarFrame(ctx,targets,bekuMs,rect,origin);
+  statusEl.textContent=`decode dibekukan di ${bekuMs} ms (bukti banding)`;return}
+ const t0=performance.now()+16; let catTerakhir=0;
+ statusEl.textContent=`data tiba — decode radial dari ${state.asal} · preset ${state.preset}`;
+ const frame=now=>{
+  const t=now-t0;
+  if(now-catTerakhir>=30||t<40){catTerakhir=now;
+   if(gambarFrame(ctx,targets,t,rect,origin)){
+    const total=((performance.now()-tMulai)/1000).toFixed(1).replace('.',',');
+    bersihkanReveal();
+    statusEl.textContent=`siap dalam ${total} dtk · preset ${state.preset} · ${state.tempo}`;
+    return}}
+  raf=requestAnimationFrame(frame);
+ };
+ raf=requestAnimationFrame(frame);
+}
+let timerMuat=null;
+function muat(durasiSkeleton=1300){
+ bersihkanReveal();clearTimeout(timerMuat);
+ gambarKerangka();tMulai=performance.now();
+ document.body.classList.add('muat');panggung.setAttribute('aria-busy','true');
+ statusEl.textContent=`memuat… kerangka ${state.varian} (CSS murni, frame pertama)`;
+ timerMuat=setTimeout(()=>{document.body.classList.remove('muat');reveal()},durasiSkeleton);
+}
+
+/* ---------- kontrol + tabel parameter ---------- */
+function seg(el,opsi,ambil,pasang){
+ el.innerHTML=opsi.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${ambil()===v}">${l}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  pasang(b.dataset.v);
+  [...el.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ambil()));
+  tabel();});
+}
+function tabel(){
+ const v=VARIAN[state.varian],p=PRESET[state.preset],t=TEMPO[state.tempo];
+ $('#tabelParam').innerHTML=`
+ <tr><td>Kerangka</td><td><span class="mono">${state.varian}</span> · base <span class="mono">${v.base}</span> op ${String(v.b).replace('.',',')} · wave <span class="mono">${v.wave}</span> op ${String(v.w).replace('.',',')} · pita ${v.band} · ${v.cat}</td></tr>
+ <tr><td>Sapu</td><td>mask −120% → 220% · 1,8 dtk <span class="mono">cubic-bezier(.45,.05,.55,.95)</span> · wave bergantian 120 ms <span class="mono">steps(1)</span> · delay 0,09 dtk/baris · baris 160 glyph</td></tr>
+ <tr><td>Preset</td><td><span class="mono">${state.preset}</span> · ramp <span class="mono">"${p.ramp}"</span> · acak <span class="mono">${p.acak}</span></td></tr>
+ <tr><td>Sel gambar</td><td><span class="mono">${p.sel.join(', ')}</span> px kasar→halus · lebar sel 0,62×tinggi · tick ${p.tick} ms · warna ${p.warna}</td></tr>
+ <tr><td>Tempo</td><td>${t.label} · gelombang ${String(t.vel).replace('.',',')} px/ms${t.maxWave===Infinity?'':' (maks '+t.maxWave+' ms)'} · media ${t.media} ms · fade ${t.fade} ms · per karakter ${t.perChar[0]}+${t.perChar[1]}·r ms</td></tr>
+ <tr><td>Karakter</td><td>70% pertama mengental lewat ramp (±1 jitter 35%), lalu acak · glyph alpha 50% · angka mengacak digit saja</td></tr>`;
+}
+seg($('#segVarian'),Object.keys(VARIAN).map(v=>[v,v]),()=>state.varian,v=>{state.varian=v;gambarKerangka()});
+seg($('#segPreset'),Object.keys(PRESET).map(v=>[v,v]),()=>state.preset,v=>{state.preset=v;if(!document.body.classList.contains('muat'))muat(500)});
+seg($('#segCepat'),[['fast','fast'],['cinematic','cinematic']],()=>state.tempo,v=>state.tempo=v);
+seg($('#segAsal'),[['tengah','tengah'],['kiri-atas','kiri-atas'],['klik','klik']],()=>state.asal,v=>state.asal=v);
+$('#muatUlang').addEventListener('click',()=>muat());
+$('#gerakKurang').checked=state.gerakKurang;
+document.body.classList.toggle('gerak-kurang',state.gerakKurang);
+$('#gerakKurang').addEventListener('change',e=>{state.gerakKurang=e.target.checked;
+ document.body.classList.toggle('gerak-kurang',state.gerakKurang)});
+panggung.addEventListener('click',e=>{
+ if(state.asal!=='klik')return;
+ const r=panggung.getBoundingClientRect();
+ state.klik={x:e.clientX-r.left,y:e.clientY-r.top};muat(450);
+});
+
+/* ---------- mulai ---------- */
+pasangGambar();gambarKerangka();tabel();
+if(params.get('varian')&&VARIAN[params.get('varian')]){state.varian=params.get('varian');gambarKerangka()}
+if(params.get('preset')&&PRESET[params.get('preset')])state.preset=params.get('preset');
+if(params.get('tempo')&&TEMPO[params.get('tempo')])state.tempo=params.get('tempo');
+tabel();
+for(const [id,val] of [['#segVarian',state.varian],['#segPreset',state.preset],['#segCepat',state.tempo]])
+ [...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===val));
+const fase=params.get('fase');
+if(fase==='skeleton'){document.body.classList.add('muat');statusEl.textContent=`memuat… kerangka ${state.varian} (CSS murni, frame pertama)`}
+else if(fase==='done'){panggung.setAttribute('aria-busy','false');statusEl.textContent='siap · preset '+state.preset}
+else if(params.has('beku')){tMulai=performance.now();reveal(+params.get('beku'))}
+else muat();
 </script></body></html>

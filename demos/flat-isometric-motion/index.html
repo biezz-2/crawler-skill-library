@@ -1,126 +1,592 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flat Isometric Motion — demo CSL</title><style>
-:root{--paper:#f8f1e2;--ink:#2a1e0c;--acc:#b45309;--acc2:#f5c86b;--card:#fffdf6;--line:#e6d5b4;--mut:#77644a;--stage:#241505;--stageink:#fff3da}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">motion-3d · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Flat Isometric Motion</h1><p class="sub">Ilustrasi SVG flat-isometric playful yang beranimasi langsung di halaman: pose 3D diproyeksikan ulang ke path 2D tiap frame, Echo motion blur berskala kecepatan, dukungan reduced-motion, anggaran 60 rAF, ekspor MP4 60fps opsional. Terinspirasi @desdivj. [VERIFIED frontmatter + README sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">SVG isometrik · Echo motion blur · 60 rAF</div>
-<h2>Pose 3D diproyeksikan ulang tiap frame</h2>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flat Isometric Motion — demo hidup CSL</title>
+<style>
+  /* Token cat faktual dari sumber: halaman #e6e5ea, panel #fff, tinta #0a0a0a,
+     muka atas paper, depan g1 #e4e4e4, kanan g2 #ccc, dinding dalam g3 #a5a5a5, bayangan cast #646464. */
+  :root{
+    --page:#e6e5ea; --paper:#ffffff; --ink:#0a0a0a;
+    --g1:#e4e4e4; --g2:#cccccc; --g3:#a5a5a5; --cast:#646464;
+    --mut:#5c5a63; --line:#cfccd6; --k:1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);
+       font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  header,main,footer{max-width:1180px;margin:auto;padding:18px 28px}
+  header{padding-bottom:0}
+  .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:clamp(24px,3.4vw,38px);margin:6px 0 4px;line-height:1.08;letter-spacing:-.01em}
+  .sub{color:var(--mut);max-width:920px;line-height:1.55;margin:0;font-size:15px}
+  .sub b{color:var(--ink)}
+  main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:22px;align-items:start}
+  @media(max-width:920px){main{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
 
-<div class="iso"><svg viewBox="0 0 520 300" role="img" aria-label="Balok isometrik melompat"><g class="" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"><polygon points="44,127.0 90,150 90,196 44,173.0" fill="#d99a2b"/><polygon points="90,150 136,127.0 136,173.0 90,196" fill="#b45309"/><polygon points="90,104 136,127.0 90,150 44,127.0" fill="#f5c86b"/></g><g class="hop" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"><polygon points="149,93.0 195,116 195,162 149,139.0" fill="#2aa198"/><polygon points="195,116 241,93.0 241,139.0 195,162" fill="#0e7c86"/><polygon points="195,70 241,93.0 195,116 149,93.0" fill="#8fe8dd"/></g><g class="" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"><polygon points="254,127.0 300,150 300,196 254,173.0" fill="#e4572e"/><polygon points="300,150 346,127.0 346,173.0 300,196" fill="#b3402a"/><polygon points="300,104 346,127.0 300,150 254,127.0" fill="#ffb59d"/></g><g class="" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"><polygon points="359,93.0 405,116 405,162 359,139.0" fill="#8b5cf6"/><polygon points="405,116 451,93.0 451,139.0 405,162" fill="#6d3fd4"/><polygon points="405,70 451,93.0 405,116 359,93.0" fill="#c4a8ff"/></g></svg></div><div class="items cols2"><div class="item"><span class="n">1</span><div><b>Outline tebal, isi flat</b><span>objek playful: balok, dompet, keyboard, koin</span></div></div><div class="item"><span class="n">2</span><div><b>Echo blur</b><span>salinan terproyeksi ulang, ambang diam 0,5px</span></div></div><div class="item"><span class="n">3</span><div><b>plus-lighter</b><span>opacity dibagi per 255-an, menyala bukan keruh</span></div></div><div class="item"><span class="n">4</span><div><b>Reduced-motion</b><span>loop berhenti menghormati preferensi</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Setup halaman + mesin iso</li><li>Gambar objek: outline tebal, isi flat, urutan cat benar</li><li>Gerakkan pose 3D, proyeksikan ulang tiap frame</li><li>Echo blur mengikuti kecepatan (shutter model)</li><li>QA: stroke, proyeksi, reduced-motion; ekspor MP4 bila perlu</li></ol>
-<div class="note"><b>Contoh pakai.</b> Balok isometrik melompat di hero landing page dengan blur gerak yang mengikuti kecepatannya.</div>
-<div class="note"><b>Deviasi demo.</b> Mesin iso sumber tidak disalin; balok demo digambar ulang dengan proyeksi isometrik 2:1 dan animasi CSS sendiri.</div>
-<div class="note"><b>Lisensi.</b> MIT © 2026 Faiz Intifada (LICENSE) [VERIFIED]; Echo dari @web-kits/motion-blur Raphael Salaja (MIT, THIRD_PARTY.md); GSAP lisensi standar no-charge, tidak dibundel</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/flat-isometric-motion">github.com/julianromli/ai-skills/skills/flat-isometric-motion</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/flat-isometric-motion.md.</footer>
+  /* Panel adegan: persegi, putih, sudut 24px (pola panel sumber). --k = px panel / 380,
+     jadi zoom viewBox tidak pernah menggemukkan outline. */
+  figure{margin:0;background:var(--paper);border-radius:24px;overflow:hidden;
+         box-shadow:0 18px 44px rgba(20,18,28,.16);aspect-ratio:1;--k:1}
+  figure svg{display:block;width:100%;height:100%}
+  /* Kelas stroke wajib menjangkau semua tag bentuk, bukan hanya path/line. */
+  svg path,svg line,svg polyline,svg polygon,svg rect,svg circle,svg ellipse{
+    vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+  .o   {stroke:var(--ink);stroke-width:calc(3px * var(--k))}                 /* outline utama */
+  .d   {stroke:var(--ink);stroke-width:calc(2px * var(--k));fill:none}      /* detail */
+  .kk  {stroke:var(--ink);stroke-width:calc(2px * var(--k))}                /* bagian kecil terisi */
+  .dash{stroke:var(--ink);stroke-width:calc(1.6px * var(--k));fill:none;
+        stroke-linecap:butt;stroke-dasharray:5 4}                            /* jahitan */
+  .ink{fill:var(--ink)} .paper{fill:var(--paper)}
+  .g1{fill:var(--g1)} .g2{fill:var(--g2)} .g3{fill:var(--g3)} .cast{fill:var(--cast)}
+  .spark{stroke:var(--ink);stroke-width:calc(2.4px * var(--k));fill:none}
+
+  .side{display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .card h2{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;
+           text-transform:uppercase;color:var(--mut)}
+  .row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+  .row label{flex:0 0 148px;color:var(--mut)}
+  .row output{font:700 13px ui-monospace,monospace;min-width:64px;text-align:right}
+  input[type=range]{flex:1;accent-color:var(--ink);min-width:0}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+  button{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:99px;
+         border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink)}
+  button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  button.ghost[aria-pressed="false"]{background:transparent;color:var(--ink)}
+  .seg{display:flex;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden}
+  .seg button{border:0;border-radius:0;background:transparent;color:var(--ink);flex:1}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13.5px}
+  .readout div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+  .readout span{color:var(--mut)} .readout b{font-family:ui-monospace,monospace;font-size:13px}
+  ul.qa{margin:0;padding-left:18px;line-height:1.6;font-size:13.5px;color:var(--mut)}
+  ul.qa b{color:var(--ink)}
+  .note{font-size:13px;line-height:1.6;color:var(--mut)}
+  .note a{color:var(--ink)}
+  footer{padding-top:0}
+  code{font-family:ui-monospace,monospace;font-size:.92em}
+</style>
+</head>
+<body>
+<header>
+  <div class="cat">Crawler Skill Library · motion-3d · gelombang 4</div>
+  <h1>Flat Isometric Motion</h1>
+  <p class="sub">Ilustrasi SVG flat-isometric yang hidup di halaman: pose 3D balok dan koin
+  <b>diproyeksikan ulang ke path 2D tiap frame</b> (bukan transform HTML), lalu blur gerak
+  <b>Echo</b> menggambar salinan re-proyeksi mengikuti kecepatan — shutter 90°, spacing 1,5,
+  ambang diam 0,5px. Loop 2,0 detik. Implementasi orisinal dari resep skill sumber;
+  parameter teknis faktualnya dipertahankan, kodenya ditulis sendiri.</p>
+</header>
+
+<main>
+  <figure id="panel">
+    <svg id="s" viewBox="0 0 380 380" role="img"
+         aria-label="Balok isometrik melompat bolak-balik di atas pad sementara koin berputar terbang antar nampan, dengan blur gerak Echo"></svg>
+  </figure>
+
+  <div class="side">
+    <section class="card" aria-label="Kontrol shutter Echo">
+      <h2>Shutter Echo</h2>
+      <div class="row"><label for="shutter">Sudut shutter</label>
+        <input id="shutter" type="range" min="0" max="360" step="5" value="90">
+        <output id="shutterOut">90°</output></div>
+      <div class="row"><label for="spacing">Spacing salinan</label>
+        <input id="spacing" type="range" min="0.5" max="6" step="0.5" value="1.5">
+        <output id="spacingOut">1,5 px</output></div>
+      <div class="btns">
+        <button id="presetDefault" class="ghost" aria-pressed="true">Default 90° / 1,5</button>
+        <button id="preset180" class="ghost" aria-pressed="false">Paket 180°</button>
+        <button id="presetBurst" class="ghost" aria-pressed="false">Burst 240° / 4</button>
+      </div>
+      <div class="btns">
+        <button id="echoToggle" aria-pressed="true">Echo: nyala</button>
+        <button id="rmToggle" class="ghost" aria-pressed="false">Simulasi reduced-motion</button>
+      </div>
+      <p class="note">180° adalah default paket aslinya dan mengoles objek tengah-terbang yang harus
+      tetap terbaca; resep sumber memakai 90° untuk gerak biasa dan 240°/spacing 4 hanya untuk
+      burst yang harus terbaca sebagai ghost diskret. Di bawah streak 0,5px: satu salinan tajam,
+      tanpa blend — diam tetap jernih.</p>
+    </section>
+
+    <section class="card" aria-label="Kontrol gerak dan proyeksi">
+      <h2>Gerak &amp; proyeksi</h2>
+      <div class="row"><label for="hop">Tinggi lompat H</label>
+        <input id="hop" type="range" min="8" max="120" step="1" value="42">
+        <output id="hopOut">42 u</output></div>
+      <div class="row"><label for="speed">Kecepatan loop</label>
+        <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
+        <output id="speedOut">1×</output></div>
+      <div class="row"><label>Proyeksi</label>
+        <div class="seg" role="group" aria-label="Jenis proyeksi isometrik" style="flex:1">
+          <button id="projDim" aria-pressed="true">2:1 dimetric</button>
+          <button id="projIso" aria-pressed="false">Klasik 30°</button>
+        </div></div>
+      <div class="row"><label for="scrub">Scrub loop 2,0 dtk</label>
+        <input id="scrub" type="range" min="0" max="2" step="0.01" value="0">
+        <output id="scrubOut">0,00 dtk</output></div>
+      <div class="btns">
+        <button id="playToggle" aria-pressed="true">Jeda</button>
+      </div>
+      <p class="note">Arc balistik: x linear terhadap p, <code>z = lerp + 4H·p(1−p)</code>.
+      Untuk travel jauh sumber menyarankan mulai H=120 unit dunia (72 terbaca melayang);
+      lompat pendek di pad ini mulai 42 — geser ke 120 untuk melihat bedanya.
+      Basis 2:1: ex=(0,894; 0,447), ey=(0,894; −0,447). Klasik 30°: ex=(0,866; 0,5), ey=(0,766; −0,643).</p>
+    </section>
+
+    <section class="card" aria-label="Pembacaan langsung">
+      <h2>Pembacaan langsung</h2>
+      <div class="readout">
+        <div><span>waktu loop t</span><b id="rT">0,00 dtk</b></div>
+        <div><span>streak balok</span><b id="rStreakB">0,0 px</b></div>
+        <div><span>salinan Echo balok</span><b id="rCopiesB">1</b></div>
+        <div><span>streak koin</span><b id="rStreakC">0,0 px</b></div>
+        <div><span>salinan Echo koin</span><b id="rCopiesC">1</b></div>
+        <div><span>outline 3px × k</span><b id="rK">k = 1,00</b></div>
+        <div><span>rAF</span><b id="rFps">—</b></div>
+        <div><span>reduced-motion</span><b id="rRM">mati</b></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="QA resep sumber">
+      <h2>QA yang dijaga demo ini</h2>
+      <ul class="qa">
+        <li><b>Stroke seragam saat berputar</b> — outline tetap 3px × k karena pose diproyeksikan ulang; transform scale/rotate pada outline akan meregangkan stroke dan berbohong soal siluet.</li>
+        <li><b>Blur hanya di frame cepat</b> — saat diam/mendarat salinan = 1, tanpa <code>plus-lighter</code>; jejak mengikuti lintasan, bukan gumpalan Gaussian. CSS <code>blur()</code> tidak pernah dipakai.</li>
+        <li><b>Urutan cat</b> — bayangan tanah dulu, lalu pad, nampan jalur belakang, koin, balok jalur depan; muka digambar hanya bila <code>dot(normal, V) &gt; 0</code> (atas, depan −y, kanan +x).</li>
+        <li><b>Seam loop</b> — hero tidak pernah di-fade untuk menyembunyikan sambungan; pose(t) murni dan dibungkus modulo loop, termasuk sampel shutter sebelum t=0.</li>
+        <li><b>Reduced-motion</b> — Echo dimatikan total dan loop berhenti di satu pose diam; shutter 0 saja tidak cukup.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p class="note"><b>Sumber &amp; lisensi.</b> Skill <code>flat-isometric-motion</code> dari
+  <a href="https://github.com/julianromli/ai-skills/tree/main/skills/flat-isometric-motion">julianromli/ai-skills</a>,
+  MIT © 2026 Faiz Intifada; terinspirasi @desdivj (“Money in motion”). Teknik Echo adalah port dari
+  <code>@web-kits/motion-blur</code> karya Raphael Salaja (MIT) — model shutter, ambang 0,5px, hitungan
+  salinan, pembagian opasitas per-255, dan <code>plus-lighter</code> berasal dari paket itu.
+  Demo ini implementasi orisinal satu berkas: mesin iso sumber dan GSAP tidak disalin/dibundel
+  (easing power2.inOut &amp; sine.out ditulis sebagai rumus sendiri), ekspor MP4 60fps tidak disertakan.
+  Angka parameter di atas adalah parameter faktual resep sumber.</p>
+</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+(() => {
+  'use strict';
+  const svg = document.getElementById('s');
+  const panel = document.getElementById('panel');
+  const NS = 'http://www.w3.org/2000/svg';
+  const LOOP = 2.0;                       // loop 2,0 detik (resep sumber)
+
+  /* ---------- keadaan kontrol ---------- */
+  const state = {
+    shutter: 90, spacing: 1.5,          // default resep: 90° / 1.5 (bukan 180° paket)
+    echoOn: true, reducedMotion: false,
+    hopH: 42, speed: 1, playing: true,
+    proj: 'dim',                        // 'dim' 2:1 dimetric | 'iso' klasik 30°
+  };
+  const sysRM = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- proyeksi ----------
+     P(x,y,z) = origin + x·ex + y·ey − (0,z); z ke atas di layar.
+     V = norm(cross([ex.x, ey.x, 0], [ex.y, ey.y, −1])), dibalik agar V.z > 0. */
+  const BASES = {
+    dim: { ex: [0.894, 0.447], ey: [0.894, -0.447] },   // 2:1 dimetric (default sumber)
+    iso: { ex: [0.866, 0.5],   ey: [0.766, -0.643] },   // klasik 30°
+  };
+  const ORIGIN = [52, 205];
+  const SCALE = 1.45;   // dunia -> unit viewBox; stroke tidak ikut membesar (--k tetap px/380)
+  let ex, ey, V;
+  function setBasis() {
+    ({ ex, ey } = BASES[state.proj]);
+    const a = [ex[0], ey[0], 0], b = [ex[1], ey[1], -1];
+    V = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    if (V[2] < 0) V = V.map(v => -v);
+    const m = Math.hypot(...V); V = V.map(v => v / m);
+  }
+  const P = ([x, y, z]) => [ORIGIN[0] + SCALE * (x*ex[0] + y*ey[0]),
+                            ORIGIN[1] + SCALE * (x*ex[1] + y*ey[1] - z)];
+  const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+
+  /* ---------- util SVG ---------- */
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  const pathOf = pts => 'M' + pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z';
+  const wrapT = t => ((t % LOOP) + LOOP) % LOOP;   // pose(t ± win/2) boleh < 0 di awal loop
+
+  /* Hull cembung (monotone chain) untuk siluet cakram koin. */
+  function hull(pts) {
+    const s = [...pts].sort((a, b) => a[0]-b[0] || a[1]-b[1]);
+    if (s.length < 3) return s;
+    const cross = (o, a, b) => (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0]);
+    const lower = [], upper = [];
+    for (const p of s) {
+      while (lower.length >= 2 && cross(lower.at(-2), lower.at(-1), p) <= 0) lower.pop();
+      lower.push(p);
+    }
+    for (let i = s.length - 1; i >= 0; i--) {
+      const p = s[i];
+      while (upper.length >= 2 && cross(upper.at(-2), upper.at(-1), p) <= 0) upper.pop();
+      upper.push(p);
+    }
+    lower.pop(); upper.pop();
+    return lower.concat(upper);
+  }
+
+  /* ---------- geometri statis: pad + nampan ----------
+     Urutan cat: bayangan tanah (salinan footprint tinta pekat, offset −9,+10 px layar,
+     digambar pertama) → nampan belakang → koin → pad → balok. */
+  const gGround = el('g', {}, svg);
+  const gPad    = el('g', {}, svg);
+  const gTrays  = el('g', {}, svg);       // nampan di jalur belakang pad (y lebih besar = lebih jauh)
+  const gCoinFx = el('g', {}, svg);       // host Echo koin (isolation di-set mesin Echo)
+  const gShadow = el('g', {}, svg);       // bayangan cast bergerak (alpha normal, bukan plus-lighter)
+  const gBlockFx = el('g', {}, svg);      // host Echo balok
+  const gSpark  = el('g', {}, svg);       // sprite 2D: transform CSS, tidak pernah di-Echo
+
+  const PAD = { x0:0, y0:0, z0:0, x1:150, y1:70, z1:8 };
+  const TRAYS = [{ x:30, y:52 }, { x:120, y:52 }];
+  const TRAY_R = 16, TRAY_H = 6;
+
+  /* Muka balok yang terlihat saja: dot(normal, V) > 0, dihitung ulang tiap gambar
+     (untuk balok statis hasilnya atas paper / depan g1 / kanan g2). */
+  function boxFaces(x0, y0, z0, x1, y1, z1) {
+    return [
+      { n:[0,0,1],  cls:'paper', q:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]] },
+      { n:[0,-1,0], cls:'g1',    q:[[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0]] },
+      { n:[1,0,0],  cls:'g2',    q:[[x1,y0,z1],[x1,y1,z1],[x1,y1,z0],[x1,y0,z0]] },
+      { n:[0,1,0],  cls:'g3',    q:[[x1,y1,z1],[x0,y1,z1],[x0,y1,z0],[x1,y1,z0]] },
+      { n:[-1,0,0], cls:'g3',    q:[[x0,y1,z1],[x0,y0,z1],[x0,y0,z0],[x0,y1,z0]] },
+    ].filter(F => dot(F.n, V) > 0);
+  }
+  /* Cakram datar (nampan): dua ring 36 titik → hull = siluet, ring menghadap = muka. */
+  function discPaths(cx, cy, cz, r, h, basis) {
+    const { a, b, n } = basis;   // a,b bidang cakram; n normal
+    const ring = (rr, off) => Array.from({ length: 36 }, (_, i) => {
+      const t = i / 36 * Math.PI * 2, c = Math.cos(t) * rr, s = Math.sin(t) * rr;
+      return [cx + c*a[0] + s*b[0] + off*n[0],
+              cy + c*a[1] + s*b[1] + off*n[1],
+              cz + c*a[2] + s*b[2] + off*n[2]];
+    });
+    const top = ring(r, h/2), bot = ring(r, -h/2);
+    const facing = dot(n, V) >= 0 ? top : bot;
+    return {
+      sil: pathOf(hull([...top, ...bot].map(P))),
+      face: pathOf(facing.map(P)),
+      inner: pathOf(ring(r * 0.58, (dot(n, V) >= 0 ? 1 : -1) * h/2).map(P)),
+      rim: Array.from({ length: 8 }, (_, i) => {
+        const t = i / 8 * Math.PI * 2;
+        return P([cx + Math.cos(t)*r*a[0] + Math.sin(t)*r*b[0],
+                  cy + Math.cos(t)*r*a[1] + Math.sin(t)*r*b[1],
+                  cz + Math.cos(t)*r*a[2] + Math.sin(t)*r*b[2]]);
+      }),
+    };
+  }
+  const FLAT = { a:[1,0,0], b:[0,1,0], n:[0,0,1] };
+
+  let staticNodes = [];
+  function drawStatic() {
+    staticNodes.forEach(n => n.remove()); staticNodes = [];
+    const keep = n => { staticNodes.push(n); return n; };
+    /* bayangan tanah pad: footprint tinta, offset (−9, +10) px layar */
+    keep(el('path', { class:'ink', d: pathOf(
+      [[PAD.x0,PAD.y0,0],[PAD.x1,PAD.y0,0],[PAD.x1,PAD.y1,0],[PAD.x0,PAD.y1,0]]
+        .map(P).map(p => [p[0]-9, p[1]+10])) }, gGround));
+    /* bayangan tanah nampan: cast 0,32 agar bayangan hero (0,38) tetap tergelap */
+    for (const tr of TRAYS) {
+      const off = pathOf(hull([[tr.x-TRAY_R,tr.y,PAD.z1],[tr.x+TRAY_R,tr.y,PAD.z1],
+                               [tr.x,tr.y-TRAY_R,PAD.z1],[tr.x,tr.y+TRAY_R,PAD.z1]].map(P))
+                         .map(p => [p[0]-6, p[1]+7]));
+      keep(el('path', { class:'cast', opacity:'0.32', d: off }, gTrays));
+      const td = discPaths(tr.x, tr.y, PAD.z1 + TRAY_H/2, TRAY_R, TRAY_H, FLAT);
+      keep(el('path', { class:'o g2', d: td.sil }, gTrays));
+      keep(el('path', { class:'o g1', d: td.face }, gTrays));   // permukaan tumpuan satu tingkat lebih gelap dari hero
+      keep(el('path', { class:'dash', d: td.inner }, gTrays));
+    }
+    for (const F of boxFaces(PAD.x0,PAD.y0,PAD.z0,PAD.x1,PAD.y1,PAD.z1))
+      keep(el('path', { class:'o ' + (F.cls === 'paper' ? 'g1' : F.cls), d: pathOf(F.q.map(P)) }, gPad));
+  }
+
+  /* ---------- pose(t): fungsi murni waktu loop ---------- */
+  const power2InOut = p => p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+  const sineOut = p => Math.sin(p * Math.PI / 2);
+  const lerp = (a, b, p) => a + (b - a) * p;
+
+  const BLK = { s:28, h:20, y:6, xA:16, xB:104 };       // balok 28×28×20 di atas pad
+  function blockPose(t) {
+    const p = wrapT(t) / LOOP;
+    const leg = p < 0.5 ? p * 2 : 2 - p * 2;              // pergi-pulang dalam satu loop
+    const e = power2InOut(leg);
+    return {
+      x: lerp(BLK.xA, BLK.xB, e), y: BLK.y,
+      z: PAD.z1 + 4 * state.hopH * leg * (1 - leg),       // arc balistik 4H·p(1−p)
+      leg,
+    };
+  }
+  const COIN = { r:14, h:4, arcH:58 };
+  function coinPose(t) {
+    const p = wrapT(t) / LOOP;
+    const leg = p < 0.5 ? p * 2 : 2 - p * 2;
+    const dir = p < 0.5 ? 1 : -1;
+    /* Koin mendarat: spin melambat masuk nampan (sine.out), dua putaran penuh
+       sehingga orientasi akhir = awal dan fase berikut menyambung. */
+    const theta = dir * Math.PI * 4 * sineOut(leg);
+    return {
+      x: lerp(TRAYS[0].x, TRAYS[1].x, leg),               // x linear: gravitasi nyata
+      y: TRAYS[0].y,
+      z: PAD.z1 + TRAY_H + COIN.h/2 + 4 * COIN.arcH * leg * (1 - leg),
+      theta, leg,
+    };
+  }
+  function coinBasis(theta) {
+    /* Flip mengelilingi sumbu x dunia: normal berputar di bidang y–z. */
+    return { a:[1,0,0],
+             b:[0, Math.cos(theta), Math.sin(theta)],
+             n:[0, -Math.sin(theta), Math.cos(theta)] };
+  }
+
+  /* ---------- mesin Echo (implementasi sendiri dari model shutter faktual) ----------
+     shutter terbuka shutter/360 dari waktu frame; streak = perjalanan terjauh titik
+     kunci selama shutter terbuka, dalam px layar (× px-per-unit). streak ≤ 0,5px →
+     satu salinan tajam tanpa blend. Selain itu count = min(16, max(2, ceil(streak/spacing)))
+     salinan di u = i/(count−1) − 0,5, opasitas per-255 utuh berjumlah 255,
+     mix-blend-mode plus-lighter di dalam host isolation:isolate. */
+  function makeEcho(host, buildCopy) {
+    host.style.isolation = 'isolate';
+    const layers = [];
+    function layer(i) {
+      if (!layers[i]) {
+        const g = el('g', {}, host);
+        layers[i] = { g, ...buildCopy(g) };
+      }
+      return layers[i];
+    }
+    return {
+      open: () => (state.echoOn && !state.reducedMotion) ? Math.max(0, state.shutter) / 360 : 0,
+      paint(drawAt, streak) {
+        if (!state.echoOn || state.reducedMotion || !(streak > 0.5)) {
+          layers.forEach((L, i) => { if (i > 0) L.g.style.display = 'none'; });
+          const L0 = layer(0);
+          L0.g.style.display = ''; L0.g.style.opacity = '1'; L0.g.style.mixBlendMode = '';
+          drawAt(L0, 0);
+          return 1;
+        }
+        const count = Math.min(16, Math.max(2, Math.ceil(streak / state.spacing)));
+        for (let i = 0; i < count; i++) {
+          const L = layer(i);
+          const share = Math.round((i+1) * 255 / count) - Math.round(i * 255 / count);
+          L.g.style.display = '';
+          L.g.style.opacity = String(share / 255);
+          L.g.style.mixBlendMode = 'plus-lighter';
+          drawAt(L, i / (count - 1) - 0.5);
+        }
+        layers.forEach((L, i) => { if (i >= count) L.g.style.display = 'none'; });
+        return count;
+      },
+    };
+  }
+  const travel = (a, b, pxPerUnit) =>
+    Math.max(...a.map((p, i) => Math.hypot(p[0]-b[i][0], p[1]-b[i][1]))) * pxPerUnit;
+
+  const blockFx = makeEcho(gBlockFx, g => ({
+    faces: [0,1,2].map(() => el('path', { class:'o' }, g)),
+  }));
+  const coinFx = makeEcho(gCoinFx, g => ({
+    sil: el('path', { class:'o g2' }, g),
+    face: el('path', { class:'o paper' }, g),
+    inner: el('path', { class:'d' }, g),
+  }));
+
+  function drawBlock(L, s) {
+    const faces = boxFaces(s.x, s.y, s.z, s.x+BLK.s, s.y+BLK.s, s.z+BLK.h);
+    L.faces.forEach((path, i) => {
+      const F = faces[i];
+      path.style.display = F ? '' : 'none';
+      if (F) { path.setAttribute('d', pathOf(F.q.map(P)));
+               path.setAttribute('class', 'o ' + F.cls); }
+    });
+  }
+  function drawCoin(L, s) {
+    const d = discPaths(s.x, s.y, s.z, COIN.r, COIN.h, coinBasis(s.theta));
+    L.sil.setAttribute('d', d.sil);
+    L.face.setAttribute('d', d.face);
+    L.inner.setAttribute('d', d.inner);
+  }
+  const blockCorners = s => [[s.x,s.y,s.z],[s.x+BLK.s,s.y,s.z],
+                             [s.x,s.y+BLK.s,s.z+BLK.h],[s.x+BLK.s,s.y+BLK.s,s.z+BLK.h]].map(P);
+  const coinRim = s => discPaths(s.x, s.y, s.z, COIN.r, COIN.h, coinBasis(s.theta)).rim;
+
+  /* Bayangan cast bergerak: sampel shutter yang sama dengan hero, alpha normal
+     (plus-lighter akan mencuci bayangan translusen di panel putih):
+     count salinan, opasitas 0,38 / count^0,62; saat diam satu salinan 0,38. */
+  const shadowPool = Array.from({ length: 16 }, () =>
+    el('path', { class:'cast', style:'display:none' }, gShadow));
+  function paintShadow(footprintAt, count) {
+    shadowPool.forEach((path, i) => {
+      if (i >= count) { path.style.display = 'none'; return; }
+      const u = count === 1 ? 0 : i / (count - 1) - 0.5;
+      path.style.display = '';
+      path.setAttribute('opacity', String(0.38 / Math.pow(count, 0.62)));
+      path.setAttribute('d', footprintAt(u));
+    });
+  }
+  const blockFoot = s => pathOf(
+    [[s.x,s.y,PAD.z1],[s.x+BLK.s,s.y,PAD.z1],[s.x+BLK.s,s.y+BLK.s,PAD.z1],[s.x,s.y+BLK.s,PAD.z1]].map(P));
+
+  /* Sparkle dampak: sprite 2D rigid (transform + opasitas), tidak pernah di-Echo.
+     Jangkar di titik kontak yang dihitung pose, bukan pusat objek. */
+  const sparks = [0, 1].map(() => {
+    const g = el('g', {}, gSpark);
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2 + Math.PI / 4;
+      el('line', { class:'spark',
+        x1: Math.cos(a)*5, y1: Math.sin(a)*5, x2: Math.cos(a)*11, y2: Math.sin(a)*11 }, g);
+    }
+    return g;
+  });
+  function paintSparks(t) {
+    const p = wrapT(t) / LOOP;
+    /* mendarat di p≈0 (kiri), 0,5 (kanan), 1 (kiri lagi) */
+    const spots = [
+      { at: 0,   pt: P([BLK.xA + BLK.s/2, BLK.y + BLK.s/2, PAD.z1]) },
+      { at: 0.5, pt: P([BLK.xB + BLK.s/2, BLK.y + BLK.s/2, PAD.z1]) },
+    ];
+    sparks.forEach((g, i) => {
+      const d = Math.min(Math.abs(p - spots[i].at), 1 - Math.abs(p - spots[i].at));
+      const a = Math.max(0, 1 - d / 0.045);
+      g.style.opacity = state.reducedMotion ? '0' : String(a);
+      const s = 0.7 + 0.5 * (1 - a);
+      g.setAttribute('transform',
+        `translate(${spots[i].pt[0]} ${spots[i].pt[1] - 6}) scale(${s})`);
+    });
+  }
+
+  /* ---------- fit: --k = px panel / 380; pxPerUnit untuk streak layar ---------- */
+  let pxPerUnit = 1;
+  function fit() {
+    const w = panel.clientWidth;
+    panel.style.setProperty('--k', String(w / 380));
+    pxPerUnit = w / 380;
+    document.getElementById('rK').textContent = 'k = ' + (w/380).toFixed(2).replace('.', ',');
+  }
+  new ResizeObserver(fit).observe(panel);
+
+  /* ---------- render satu frame ---------- */
+  const fmt = (n, d=1) => n.toFixed(d).replace('.', ',');
+  function render(t, dt) {
+    const winB = blockFx.open() * dt, winC = coinFx.open() * dt;
+    const streakB = winB ? travel(blockCorners(blockPose(t - winB/2)),
+                                  blockCorners(blockPose(t + winB/2)), pxPerUnit) : 0;
+    const streakC = winC ? travel(coinRim(coinPose(t - winC/2)),
+                                  coinRim(coinPose(t + winC/2)), pxPerUnit) : 0;
+    const copiesB = blockFx.paint((L, u) => drawBlock(L, blockPose(t + u * winB)), streakB);
+    const copiesC = coinFx.paint((L, u) => drawCoin(L, coinPose(t + u * winC)), streakC);
+    paintShadow(u => blockFoot(blockPose(t + u * winB)), copiesB);
+    paintSparks(t);
+    document.getElementById('rT').textContent = fmt(wrapT(t), 2) + ' dtk';
+    document.getElementById('rStreakB').textContent = fmt(streakB) + ' px';
+    document.getElementById('rCopiesB').textContent = copiesB;
+    document.getElementById('rStreakC').textContent = fmt(streakC) + ' px';
+    document.getElementById('rCopiesC').textContent = copiesC;
+    const scrub = document.getElementById('scrub');
+    if (document.activeElement !== scrub) {
+      scrub.value = wrapT(t);
+      document.getElementById('scrubOut').textContent = fmt(wrapT(t), 2) + ' dtk';
+    }
+  }
+
+  /* ---------- jam: dt tampilan dijepit [1/240, 1/24]; anggaran 60 rAF ---------- */
+  let tNow = 0, last = performance.now(), frames = 0, fpsAt = performance.now();
+  const params = new URLSearchParams(location.search);
+  if (params.has('t')) { tNow = parseFloat(params.get('t')) || 0; state.playing = false; }
+  function frame(now) {
+    const rawDt = (now - last) / 1000; last = now;
+    const dt = Math.min(1/24, Math.max(1/240, rawDt));
+    if (state.playing && !state.reducedMotion) tNow += rawDt * state.speed;
+    render(tNow, dt);
+    frames++;
+    if (now - fpsAt >= 500) {
+      document.getElementById('rFps').textContent =
+        Math.round(frames * 1000 / (now - fpsAt)) + ' /dtk';
+      frames = 0; fpsAt = now;
+    }
+  }
+
+  /* ---------- kontrol ---------- */
+  const $ = id => document.getElementById(id);
+  function setShutter(deg, spacing, presetBtn) {
+    state.shutter = deg; state.spacing = spacing;
+    $('shutter').value = deg; $('spacing').value = spacing;
+    $('shutterOut').textContent = deg + '°';
+    $('spacingOut').textContent = fmt(spacing) + ' px';
+    for (const id of ['presetDefault','preset180','presetBurst'])
+      $(id).setAttribute('aria-pressed', String($(id) === presetBtn));
+  }
+  $('shutter').addEventListener('input', e => setShutter(+e.target.value, state.spacing, null));
+  $('spacing').addEventListener('input', e => setShutter(state.shutter, +e.target.value, null));
+  $('presetDefault').addEventListener('click', e => setShutter(90, 1.5, e.currentTarget));
+  $('preset180').addEventListener('click', e => setShutter(180, 1.5, e.currentTarget));
+  $('presetBurst').addEventListener('click', e => setShutter(240, 4, e.currentTarget));
+
+  $('echoToggle').addEventListener('click', e => {
+    state.echoOn = !state.echoOn;
+    e.currentTarget.textContent = 'Echo: ' + (state.echoOn ? 'nyala' : 'mati');
+    e.currentTarget.setAttribute('aria-pressed', String(state.echoOn));
+  });
+  function applyReducedMotion(on, fromSystem) {
+    state.reducedMotion = on;
+    $('rmToggle').setAttribute('aria-pressed', String(on));
+    $('rRM').textContent = on ? (fromSystem ? 'sistem' : 'simulasi') : 'mati';
+    if (on) tNow = 0.3;    // berhenti di satu pose diam
+  }
+  $('rmToggle').addEventListener('click', () => applyReducedMotion(!state.reducedMotion, false));
+  sysRM.addEventListener?.('change', e => applyReducedMotion(e.matches, true));
+
+  $('hop').addEventListener('input', e => {
+    state.hopH = +e.target.value; $('hopOut').textContent = state.hopH + ' u';
+  });
+  $('speed').addEventListener('input', e => {
+    state.speed = +e.target.value; $('speedOut').textContent = fmt(state.speed, 2).replace(/,?0+$/, '') + '×';
+  });
+  function setProj(kind) {
+    state.proj = kind; setBasis(); drawStatic();
+    $('projDim').setAttribute('aria-pressed', String(kind === 'dim'));
+    $('projIso').setAttribute('aria-pressed', String(kind === 'iso'));
+  }
+  $('projDim').addEventListener('click', () => setProj('dim'));
+  $('projIso').addEventListener('click', () => setProj('iso'));
+  $('scrub').addEventListener('input', e => {
+    tNow = +e.target.value;
+    $('scrubOut').textContent = fmt(tNow, 2) + ' dtk';
+  });
+  $('playToggle').addEventListener('click', e => {
+    state.playing = !state.playing;
+    e.currentTarget.textContent = state.playing ? 'Jeda' : 'Putar';
+    e.currentTarget.setAttribute('aria-pressed', String(state.playing));
+  });
+  if (!state.playing) { $('playToggle').textContent = 'Putar';
+                        $('playToggle').setAttribute('aria-pressed', 'false'); }
+
+  /* Jeda adegan di luar layar (IntersectionObserver, resep perf sumber). */
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(panel);
+  function gatedFrame(now) {
+    if (visible) frame(now); else last = now;
+    requestAnimationFrame(gatedFrame);
+  }
+
+  setBasis(); drawStatic(); fit();
+  if (sysRM.matches) applyReducedMotion(true, true);
+  render(tNow, 1/60);
+  requestAnimationFrame(gatedFrame);
+})();
+</script>
+</body>
+</html>

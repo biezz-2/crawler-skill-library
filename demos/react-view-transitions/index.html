@@ -1,126 +1,433 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>React View Transitions — demo CSL</title><style>
-:root{--paper:#f1eef8;--ink:#221a38;--acc:#6d3fd4;--acc2:#c4a8ff;--card:#fdfcff;--line:#d6cdee;--mut:#625a7d;--stage:#1b1035;--stageink:#f0eaff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+<title>React View Transitions — demo hidup CSL</title>
+<style>
+:root{
+  --paper:#f2eff9;--ink:#211936;--mut:#655c82;--acc:#6d3fd4;--acc2:#c9aaff;
+  --card:#fdfcff;--line:#d8cff0;--stage:#180f33;--stageink:#f1eaff;
+  /* parameter resep sumber (css-recipes) */
+  --duration-exit:150ms;--duration-enter:210ms;--duration-move:400ms;
+  --vt-ease:ease-in-out;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1180px;margin:auto;padding:20px 28px}
+header{padding-bottom:4px}
 .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
+.badge{display:inline-block;font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+.badge.ok{background:#e7f7ec;border-color:#2e8b57;color:#1d6b40}
+.badge.no{background:#fdecec;border-color:#b23a3a;color:#8f2626}
+h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,42px);margin:8px 0 6px;line-height:1.05}
+.sub{color:var(--mut);max-width:940px;line-height:1.55;margin:0}
+.sub code,code{font-family:ui-monospace,monospace;font-size:.92em}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;padding-top:14px}
+@media(max-width:920px){.badge{margin:8px 0 0}.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:20px;min-height:560px;box-shadow:0 18px 44px rgba(24,15,51,.28)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.modes button{font:600 13px system-ui;padding:8px 14px;border-radius:99px;border:1.5px solid rgba(201,170,255,.55);background:transparent;color:var(--stageink);cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--acc2);color:#1c1038;border-color:var(--acc2)}
+.hint{font-size:13px;opacity:.8;margin:0 0 14px;line-height:1.5}
+/* galeri / detail */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.pcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.pcard:hover{border-color:var(--acc2)}
+.art{border-radius:10px;height:104px;display:grid;place-items:center;font:800 40px Georgia,serif;color:rgba(255,255,255,.92);
+  view-transition-class:morph}
+.ptitle{font-weight:700;margin-top:10px;font-size:15px;view-transition-class:text-morph}
+.pmeta{font-size:12.5px;opacity:.75;margin-top:2px}
+.detail{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+@media(max-width:560px){.detail{grid-template-columns:1fr}}
+.detail .art{height:300px;font-size:110px;border-radius:16px}
+.detail h2{font-family:Georgia,serif;font-size:34px;margin:2px 0 8px;view-transition-class:text-morph}
+.detail p{line-height:1.6;opacity:.88}
+.back{font:600 14px system-ui;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#1c1038;cursor:pointer;margin-top:8px}
+.tag{display:inline-block;font:700 11px ui-monospace,monospace;border:1px solid rgba(201,170,255,.6);border-radius:99px;padding:2px 9px;margin:0 6px 6px 0}
+/* reorder */
+.rows{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;view-transition-class:morph}
+.row .dot{width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:grid;place-items:center;font:800 15px Georgia,serif;color:#fff}
+.row b{flex:1}.row span{font:12px ui-monospace,monospace;opacity:.75}
+/* enter/exit + suspense */
+.panelbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:20px;view-transition-class:fadebox}
+.skel{height:14px;border-radius:7px;background:rgba(255,255,255,.18);margin:10px 0}
+.skel.w60{width:60%}.skel.w80{width:80%}
+/* sekuens direksional */
+.seq{display:grid;place-items:center;min-height:330px}
+.seqart{width:min(460px,92%);height:290px;border-radius:18px;display:grid;place-items:center;text-align:center;color:#fff;view-transition-class:morph}
+.seqart .big{font:800 84px Georgia,serif;line-height:1}
+.seqart .cap{font:700 13px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.controls button{font:600 14px system-ui;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#1c1038;cursor:pointer}
+.controls button.ghost{background:transparent;color:var(--stageink)}
+.readout{font:700 12px ui-monospace,monospace;letter-spacing:.04em;opacity:.9}
+/* panel kanan */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
+.panel h3{margin:0 0 12px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.ctl{margin-bottom:16px}
+.ctl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.ctl label output{font-family:ui-monospace,monospace;color:var(--acc)}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.ctl select{width:100%;padding:9px;border-radius:9px;border:1.5px solid var(--line);font:14px system-ui;background:#fff}
+.ctl .why{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:5px}
+.switch{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;cursor:pointer}
+.switch input{margin-top:2px;accent-color:var(--acc);width:16px;height:16px}
+table.params{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 14px}
+table.params td{padding:6px 4px;border-bottom:1px solid var(--line)}
+table.params td:last-child{text-align:right;font-family:ui-monospace,monospace;font-weight:700;color:var(--acc)}
+pre.code{background:#180f33;color:#e9e1ff;border-radius:12px;padding:14px;font:12px/1.6 ui-monospace,monospace;overflow-x:auto;margin:0 0 14px;white-space:pre-wrap}
+.log{font:12px/1.7 ui-monospace,monospace;background:#f6f3fd;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:74px;max-height:150px;overflow:auto}
+.log div b{color:var(--acc)}
 .note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
+footer{color:var(--mut);font-size:13px;line-height:1.6;padding-top:2px}
 footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">motion-3d · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>React View Transitions</h1><p class="sub">Panduan animasi native-feeling dengan View Transition API React: komponen &lt;ViewTransition&gt;, addTransitionType, dan pseudo-element CSS, untuk transisi halaman, shared element, enter/exit, reorder list, dan navigasi direksional di Next.js. [VERIFIED frontmatter: author vercel, license MIT]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">&lt;ViewTransition&gt; · addTransitionType · CSS pseudo</div>
-<h2>Deklarasikan apa, picu kapan, atur bagaimana</h2>
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Kapan beranimasi</b><span>pilih gaya: shared element, enter/exit, reorder</span></div></div><div class="item"><span class="n">2</span><div><b>Komponen</b><span>&lt;ViewTransition&gt; membungkus yang berubah</span></div></div><div class="item"><span class="n">3</span><div><b>Pemicu</b><span>startTransition / useDeferredValue / Suspense</span></div></div><div class="item"><span class="n">4</span><div><b>Kelas CSS</b><span>pseudo-element view transition untuk gaya</span></div></div><div class="item"><span class="n">5</span><div><b>Fallback</b><span>browser tak mendukung melewati animasi mulus</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+/* ===== View Transition: resep diadaptasi dari css-recipes sumber (MIT) ===== */
+::view-transition-group(.morph),
+::view-transition-group(.text-morph){
+  animation-duration:var(--duration-move);
+  animation-timing-function:var(--vt-ease);
+}
+::view-transition-image-pair(.morph){animation-name:via-blur;animation-duration:var(--duration-move)}
+@keyframes via-blur{30%{filter:blur(3px)}}
+html[data-resep="tanpa-blur"]::view-transition-image-pair(.morph){animation-name:none}
+/* text-morph: sembunyikan snapshot lama agar teks tidak ter-scale raster */
+::view-transition-old(.text-morph){display:none}
+::view-transition-new(.text-morph){animation:none;object-fit:none;object-position:left top}
+/* fade enter/exit */
+@keyframes vt-fade{from{filter:blur(3px);opacity:0}to{filter:blur(0);opacity:1}}
+::view-transition-old(.fadebox){animation:var(--duration-exit) ease-in vt-fade reverse}
+::view-transition-new(.fadebox){animation:var(--duration-enter) ease-out var(--duration-exit) both vt-fade}
+/* root: cross-fade bawaan dipercepat sesuai resep */
+::view-transition-old(root){animation:var(--duration-exit) ease-in vt-fade reverse}
+::view-transition-new(root){animation:var(--duration-enter) ease-out var(--duration-exit) both vt-fade}
+/* direksional: geser 60px, hanya untuk navigasi hierarkis/sekuens */
+@keyframes vt-slide{from{translate:var(--slide-offset)}to{translate:0}}
+:active-view-transition-type(nav-forward)::view-transition-old(root){
+  --slide-offset:-60px;
+  animation:var(--duration-exit) ease-in both vt-fade reverse,var(--duration-move) ease-in-out both vt-slide reverse}
+:active-view-transition-type(nav-forward)::view-transition-new(root){
+  --slide-offset:60px;
+  animation:var(--duration-enter) ease-out var(--duration-exit) both vt-fade,var(--duration-move) ease-in-out both vt-slide}
+:active-view-transition-type(nav-back)::view-transition-old(root){
+  --slide-offset:60px;
+  animation:var(--duration-exit) ease-in both vt-fade reverse,var(--duration-move) ease-in-out both vt-slide reverse}
+:active-view-transition-type(nav-back)::view-transition-new(root){
+  --slide-offset:-60px;
+  animation:var(--duration-enter) ease-out var(--duration-exit) both vt-fade,var(--duration-move) ease-in-out both vt-slide}
+/* nav persisten diisolasi dari snapshot halaman */
+.modes{view-transition-name:persistent-nav}
+::view-transition-group(persistent-nav){animation:none;z-index:100}
+::view-transition-old(persistent-nav){display:none}
+::view-transition-new(persistent-nav){animation:none}
+/* aksesibilitas: resep reduced-motion sumber */
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){
+    animation-duration:0s !important;animation-delay:0s !important}
+}
+html[data-reduced="1"]::view-transition-old(*),
+html[data-reduced="1"]::view-transition-new(*),
+html[data-reduced="1"]::view-transition-group(*){
+  animation-duration:0s !important;animation-delay:0s !important}
+</style></head><body>
+<header>
+<span class="cat">motion-3d · julianromli/ai-skills</span><span class="badge" id="support">memeriksa dukungan…</span>
+<h1>React View Transitions</h1>
+<p class="sub">Deklarasikan <b>apa</b> dengan <code>&lt;ViewTransition&gt;</code>, picu <b>kapan</b> dengan
+<code>startTransition</code>/<code>Suspense</code>, atur <b>bagaimana</b> dengan kelas CSS. Demo ini menjalankan
+mesin yang sama persis di baliknya — <code>document.startViewTransition</code> nyata di browser kamu —
+dengan pola dan parameter resep skill sumber. Klik kartu: gambar dan judulnya <i>morph</i> jadi halaman detail.</p>
+</header>
+<main><div class="grid">
+<section class="stage" aria-label="Panggung demo">
+  <nav class="modes" id="modes" aria-label="Pola transisi">
+    <button type="button" data-mode="shared" aria-pressed="true">1 · Shared element</button>
+    <button type="button" data-mode="reorder" aria-pressed="false">2 · Urut ulang daftar</button>
+    <button type="button" data-mode="enter" aria-pressed="false">3 · Enter/exit + Suspense</button>
+    <button type="button" data-mode="seq" aria-pressed="false">4 · Navigasi direksional</button>
+  </nav>
+  <p class="hint" id="hint"></p>
+  <div id="view"></div>
+  <div class="controls" id="controls"></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Putuskan kapan animasi memang membantu</li><li>Bungkus elemen dengan &lt;ViewTransition&gt;</li><li>Picu lewat startTransition/Suspense</li><li>Gayakan dengan kelas dan pseudo-element CSS</li><li>Pakai default=&quot;none&quot; secara liberal; cek fallback</li></ol>
-<div class="note"><b>Contoh pakai.</b> Kartu produk membesar jadi halaman detail sebagai shared element transition.</div>
-<div class="note"><b>Deviasi demo.</b> Demo memetakan konsepnya; transisi sungguhan butuh aplikasi React.</div>
-<div class="note"><b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: vercel</div>
-</aside></div></main>
+
+<aside class="panel">
+  <h3>Kontrol resep</h3>
+  <div class="ctl">
+    <label for="dur"><span>Durasi morph (<code>--duration-move</code>)</span><output id="durOut">400ms</output></label>
+    <input type="range" id="dur" min="100" max="900" step="10" value="400">
+    <div class="why">Resep sumber: shared element morph 300–500ms. Di luar itu terasa lambat atau kaget.</div>
+  </div>
+  <div class="ctl">
+    <label for="ease">Easing grup transisi</label>
+    <select id="ease">
+      <option value="ease-in-out" selected>ease-in-out (resep slide/morph)</option>
+      <option value="ease-out">ease-out (resep enter)</option>
+      <option value="ease-in">ease-in (resep exit)</option>
+      <option value="cubic-bezier(.34,1.3,.4,1)">cubic-bezier(.34,1.3,.4,1) — overshoot</option>
+      <option value="linear">linear</option>
+    </select>
+  </div>
+  <div class="ctl">
+    <label for="resep"><span>Kelas <code>share</code> pada elemen bersama</span></label>
+    <select id="resep">
+      <option value="morph" selected>morph — via-blur 3px di 30%</option>
+      <option value="tanpa-blur">morph tanpa blur (bandingkan ghosting)</option>
+    </select>
+    <div class="why">Judul selalu memakai <code>text-morph</code>: snapshot lama disembunyikan agar teks tidak ter-scale raster.</div>
+  </div>
+  <div class="ctl">
+    <label class="switch"><input type="checkbox" id="reduced">
+    <span>Simulasikan <code>prefers-reduced-motion</code> — semua durasi pseudo-element jadi 0s (resep aksesibilitas sumber)</span></label>
+  </div>
+
+  <h3>Parameter resep sumber</h3>
+  <table class="params">
+    <tr><td><code>--duration-exit</code></td><td>150ms</td></tr>
+    <tr><td><code>--duration-enter</code></td><td>210ms</td></tr>
+    <tr><td><code>--duration-move</code></td><td id="paramMove">400ms</td></tr>
+    <tr><td>offset slide direksional</td><td>60px</td></tr>
+    <tr><td>blur fade / via-blur</td><td>3px</td></tr>
+    <tr><td>dukungan browser (sumber)</td><td>Chromium 111+ · Firefox 144+ · Safari 18.2+</td></tr>
+  </table>
+
+  <h3>Padanan React-nya</h3>
+  <pre class="code" id="snippet"></pre>
+
+  <h3>Log transisi nyata</h3>
+  <div class="log" id="log" aria-live="polite"></div>
+
+  <div class="note"><b>Fallback jujur.</b> Bila <code>document.startViewTransition</code> tidak ada,
+  DOM tetap berubah seketika tanpa animasi — persis degradasi mulus yang dijanjikan skill.
+  Status browser kamu ada di lencana atas; setiap perpindahan tercatat di log.</div>
+  <div class="note"><b>Aturan penempatan.</b> Di React, <code>&lt;ViewTransition&gt;</code> harus muncul
+  sebelum node DOM apa pun; dibungkus <code>&lt;div&gt;</code> membuat enter/exit mati diam-diam.
+  Pakai <code>default="none"</code> secara liberal agar cross-fade tidak menyala di setiap transisi.</div>
+</aside>
+</div></main>
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/react-view-transitions">github.com/julianromli/ai-skills/skills/react-view-transitions</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/react-view-transitions.md.</footer>
+— skill <code>vercel-react-view-transitions</code> v1.0.0, author vercel, lisensi MIT (frontmatter SKILL.md).
+Demo orisinal satu berkas: pola, nama kelas, dan angka parameter mengikuti resep sumber; teks dan kode UI ditulis ulang.
+Di React asli kamu tidak memanggil <code>startViewTransition</code> sendiri — komponen yang melakukannya.
+Dossier: research/react-view-transitions.md.</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const $=s=>document.querySelector(s);
+const supported = typeof document.startViewTransition === 'function';
+const badge=$('#support');
+badge.textContent = supported ? '✓ document.startViewTransition aktif di browser ini'
+                              : '✗ API tidak ada — fallback tanpa animasi';
+badge.className = 'badge ' + (supported ? 'ok' : 'no');
+
+const logEl=$('#log'); let logN=0;
+function log(html){ const d=document.createElement('div');
+  d.innerHTML='<b>#'+(++logN)+'</b> '+html; logEl.prepend(d);
+  while(logEl.children.length>8) logEl.lastChild.remove(); }
+
+/* Inti: satu-satunya jalur perpindahan tampilan.
+   types = padanan addTransitionType('nav-forward'|'nav-back'). */
+function transition(update, types, label){
+  if(!supported){
+    update();
+    log(label+' — <b>fallback</b>: API absen, DOM berubah seketika tanpa animasi.');
+    return;
+  }
+  let vt;
+  try{ vt = types && types.length
+        ? document.startViewTransition({update, types})
+        : document.startViewTransition(update); }
+  catch(e){ vt = document.startViewTransition(update); }
+  const t0=performance.now();
+  vt.ready.then(()=>log(label+' — snapshot lama→baru siap'
+    +(types&&types.length?' · type <code>'+types.join(', ')+'</code>':'')
+    +' · move '+getComputedStyle(document.documentElement).getPropertyValue('--duration-move').trim()))
+    .catch(()=>log(label+' — transisi dilewati browser (skip), DOM tetap benar.'));
+  vt.finished.then(()=>log(label+' — selesai dalam '+Math.round(performance.now()-t0)+'ms.'))
+    .catch(()=>{});
+}
+
+/* ---------- data orisinal ---------- */
+const ITEMS=[
+ {id:'senja', nama:'Senja di Pelabuhan', meta:'Lukisan digital · 2026', huruf:'S',
+  grad:'linear-gradient(135deg,#f59e0b,#dc2626 60%,#7c2d12)',
+  teks:'Kartu ini dan halaman detailnya berbagi nama transisi yang sama, jadi browser menganggapnya benda yang sama yang membesar — bukan dua halaman yang saling mengganti. Itulah pesan shared element: "benda yang sama, masuk lebih dalam".'},
+ {id:'hutan', nama:'Kabut Hutan Pinus', meta:'Fotografi · 2025', huruf:'H',
+  grad:'linear-gradient(135deg,#34d399,#065f46 65%,#022c22)',
+  teks:'Judul memakai kelas text-morph terpisah dari gambar. Snapshot teks lama disembunyikan dan teks baru tampil resolusi penuh, menghindari artefak ghosting saat h3 membesar jadi h2.'},
+ {id:'laut', nama:'Arus Biru Dalam', meta:'Ilustrasi · 2026', huruf:'L',
+  grad:'linear-gradient(135deg,#38bdf8,#1d4ed8 60%,#172554)',
+  teks:'Nama harus unik global: pola sumbernya photo-${id}. Dua elemen bernama sama yang terpasang bersamaan — misalnya di modal dan halaman — memutus morph-nya.'},
+ {id:'gurun', nama:'Garis Punggung Gurun', meta:'Fotografi · 2024', huruf:'G',
+  grad:'linear-gradient(135deg,#fde68a,#d97706 60%,#78350f)',
+  teks:'Kelas share="morph" memberi blur 3px di titik 30% perjalanan (via-blur) untuk menyamarkan pergantian snapshot raster di tengah morph.'},
+ {id:'kota', nama:'Neon Gang Sempit', meta:'Lukisan digital · 2026', huruf:'K',
+  grad:'linear-gradient(135deg,#e879f9,#7c3aed 60%,#2e1065)',
+  teks:'share mengalahkan enter/exit. Bila pasangan nama tidak terbentuk di tujuan, enter/exit yang menyala — pikirkan animasi cadangannya untuk jalur itu.'},
+ {id:'salju', nama:'Pagi di Puncak Salju', meta:'Ilustrasi · 2025', huruf:'P',
+  grad:'linear-gradient(135deg,#e0f2fe,#64748b 65%,#1e293b)',
+  teks:'Jangan pakai exit fade-out pada halaman bermorph bersama; sumber menyarankan slide direksional agar arah navigasi tetap terbaca.'},
+];
+const view=$('#view'), controls=$('#controls'), hint=$('#hint'), snippet=$('#snippet');
+let mode='shared', detailId=null, seqIdx=0, panelOn=true, suspenseState='konten';
+let rows=[...ITEMS];
+
+const SNIPPETS={
+shared:`// daftar
+<ViewTransition name={\`item-\${id}\`} share="morph">
+  <img … />
+</ViewTransition>
+
+// detail — nama sama = morph
+<ViewTransition name={\`item-\${id}\`} share="morph">
+  <img … />
+</ViewTransition>`,
+reorder:`{items.map(item => (
+  <ViewTransition key={item.id}>
+    <ItemCard item={item} />
+  </ViewTransition>
+))}
+// picu di dalam startTransition(...)`,
+enter:`{show && (
+  <ViewTransition enter="fade-in" exit="fade-out">
+    <Panel />
+  </ViewTransition>
+)}
+
+<ViewTransition>
+  <Suspense fallback={<Skeleton />}>
+    <Content />
+  </ViewTransition>
+</ViewTransition>`,
+seq:`startTransition(() => {
+  addTransitionType('nav-forward');
+  router.push('/foto/2');
+});
+
+<ViewTransition
+  enter={{ 'nav-forward':'nav-forward',
+           'nav-back':'nav-back',
+           default:'none' }}
+  default="none">
+  <Page />
+</ViewTransition>`};
+
+const HINTS={
+shared:'Prioritas 1 sumber: shared element. Klik kartu — gambar (name item-…) dan judul (name title-…) morph ke detail; tombol kembali membaliknya.',
+reorder:'Prioritas 3 sumber: identitas daftar. Tiap baris bernama sendiri; urut ulang di dalam transisi membuat baris meluncur ke posisi baru, bukan berkedip.',
+enter:'Prioritas 2+4 sumber: Suspense reveal dan enter/exit. Skeleton berganti konten dengan fade+blur; panel masuk/keluar dengan kelas fade-in/fade-out.',
+seq:'Navigasi hierarkis/sekuens memakai slide direksional 60px lewat transition type nav-forward/nav-back. Tab lateral jangan diberi slide — itu menyiratkan kedalaman palsu.'};
+
+function artHTML(it,cls){return `<div class="art ${cls||''}" style="background:${it.grad};view-transition-name:item-${it.id}">${it.huruf}</div>`}
+
+function renderShared(){
+  if(detailId){
+    const it=ITEMS.find(x=>x.id===detailId);
+    view.innerHTML=`<div class="detail"><div>${artHTML(it)}</div><div>
+      <span class="tag">name="item-${it.id}"</span><span class="tag">share="morph"</span>
+      <h2 style="view-transition-name:title-${it.id}">${it.nama}</h2>
+      <p class="pmeta" style="color:inherit;opacity:.75">${it.meta}</p><p>${it.teks}</p>
+      <button class="back" id="backBtn" type="button">← Kembali ke galeri</button></div></div>`;
+    controls.innerHTML='<span class="readout">type: nav-back saat kembali</span>';
+    $('#backBtn').onclick=()=>transition(()=>{detailId=null;renderShared();},['nav-back'],'detail → galeri ('+it.id+')');
+  }else{
+    view.innerHTML='<div class="gallery">'+ITEMS.map(it=>
+      `<button class="pcard" type="button" data-id="${it.id}" aria-label="Buka ${it.nama}">
+        ${artHTML(it)}
+        <div class="ptitle" style="view-transition-name:title-${it.id}">${it.nama}</div>
+        <div class="pmeta">${it.meta}</div></button>`).join('')+'</div>';
+    controls.innerHTML='<span class="readout">6 kartu · 12 nama transisi unik (item-* + title-*)</span>';
+    view.querySelectorAll('.pcard').forEach(c=>c.onclick=()=>{
+      const id=c.dataset.id;
+      transition(()=>{detailId=id;renderShared();},['nav-forward'],'galeri → detail ('+id+')');
+    });
+  }
+}
+function renderReorder(){
+  view.innerHTML='<div class="rows">'+rows.map((it,i)=>
+    `<div class="row" style="view-transition-name:row-${it.id}">
+       <span class="dot" style="background:${it.grad}">${it.huruf}</span>
+       <b>${it.nama}</b><span>key=${it.id} · #${i+1}</span></div>`).join('')+'</div>';
+  controls.innerHTML=`<button type="button" id="shuffle">Acak urutan</button>
+    <button type="button" class="ghost" id="sortBtn">Urutkan A–Z</button>
+    <span class="readout">identitas per-item, bukan posisi</span>`;
+  $('#shuffle').onclick=()=>transition(()=>{
+    rows=[...rows].sort(()=>Math.random()-.5);renderReorder();},null,'reorder acak');
+  $('#sortBtn').onclick=()=>transition(()=>{
+    rows=[...rows].sort((a,b)=>a.nama.localeCompare(b.nama));renderReorder();},null,'reorder A–Z');
+}
+function renderEnter(){
+  const panel = panelOn
+    ? `<div class="panelbox" style="view-transition-name:panel-box">
+         <b>Panel enter/exit</b>
+         <p style="line-height:1.6;opacity:.88;margin:8px 0 0">Masuk dengan <code>enter="fade-in"</code>
+         (210ms ease-out, delay 150ms), keluar dengan <code>exit="fade-out"</code> (150ms ease-in).
+         Enter dan exit tidak wajib simetris.</p></div>`
+    : `<div class="panelbox" style="opacity:.55"><b>Panel tertutup</b>
+         <p style="margin:8px 0 0">Tekan tombol untuk memunculkannya lagi.</p></div>`;
+  const susp = suspenseState==='skeleton'
+    ? `<div class="panelbox" style="view-transition-name:suspense-box;margin-top:14px">
+         <b>Memuat… (fallback Suspense)</b><div class="skel w80"></div><div class="skel"></div><div class="skel w60"></div></div>`
+    : `<div class="panelbox" style="view-transition-name:suspense-box;margin-top:14px">
+         <b>Konten tiba</b><p style="line-height:1.6;opacity:.88;margin:8px 0 0">
+         Reveal Suspense adalah transisi terpisah tanpa type — pakai prop string sederhana,
+         bukan peta type. Skeleton dan konten berbagi nama agar cross-fade-nya mulus.</p></div>`;
+  view.innerHTML=panel+susp;
+  controls.innerHTML=`<button type="button" id="togglePanel">${panelOn?'Tutup panel':'Buka panel'}</button>
+    <button type="button" class="ghost" id="reload">Muat ulang data (skeleton → konten)</button>`;
+  $('#togglePanel').onclick=()=>transition(()=>{panelOn=!panelOn;renderEnter();},null,
+    panelOn?'panel exit':'panel enter');
+  $('#reload').onclick=()=>{
+    transition(()=>{suspenseState='skeleton';renderEnter();},null,'konten → skeleton');
+    setTimeout(()=>transition(()=>{suspenseState='konten';renderEnter();},null,'skeleton → konten (reveal)'),850);
+  };
+}
+function renderSeq(){
+  const it=ITEMS[seqIdx];
+  view.innerHTML=`<div class="seq"><div class="seqart" style="background:${it.grad};view-transition-name:seq-hero">
+    <div><div class="big">${it.huruf}</div><div class="cap">${it.nama} · ${seqIdx+1}/${ITEMS.length}</div></div>
+  </div></div>`;
+  controls.innerHTML=`<button type="button" class="ghost" id="prev">← Sebelumnya</button>
+    <button type="button" id="next">Berikutnya →</button>
+    <span class="readout">type nav-back / nav-forward · slide 60px</span>`;
+  $('#next').onclick=()=>transition(()=>{seqIdx=(seqIdx+1)%ITEMS.length;renderSeq();},
+    ['nav-forward'],'sekuens maju');
+  $('#prev').onclick=()=>transition(()=>{seqIdx=(seqIdx-1+ITEMS.length)%ITEMS.length;renderSeq();},
+    ['nav-back'],'sekuens mundur');
+}
+const RENDER={shared:renderShared,reorder:renderReorder,enter:renderEnter,seq:renderSeq};
+function setMode(m,animate){
+  const apply=()=>{ mode=m; detailId=null;
+    document.querySelectorAll('#modes button').forEach(b=>
+      b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+    hint.textContent=HINTS[m]; snippet.textContent=SNIPPETS[m]; RENDER[m](); };
+  if(animate) transition(apply,null,'ganti pola → '+m); else apply();
+}
+document.querySelectorAll('#modes button').forEach(b=>
+  b.onclick=()=>{ if(b.dataset.mode!==mode) setMode(b.dataset.mode,true); });
+
+/* kontrol resep */
+const dur=$('#dur');
+dur.addEventListener('input',()=>{
+  document.documentElement.style.setProperty('--duration-move',dur.value+'ms');
+  $('#durOut').textContent=dur.value+'ms';
+  $('#paramMove').textContent=dur.value+'ms';
+});
+$('#ease').addEventListener('change',e=>{
+  document.documentElement.style.setProperty('--vt-ease',e.target.value);
+  log('easing grup → <code>'+e.target.value+'</code>');
+});
+$('#resep').addEventListener('change',e=>{
+  document.documentElement.dataset.resep=e.target.value;
+  log('kelas share → <code>'+e.target.value+'</code>');
+});
+$('#reduced').addEventListener('change',e=>{
+  document.documentElement.dataset.reduced=e.target.checked?'1':'0';
+  log('reduced-motion simulasi '+(e.target.checked?'aktif (durasi 0s)':'mati'));
+});
+
+setMode('shared',false);
+log(supported?'API terdeteksi — klik kartu untuk morph nyata.'
+             :'API absen di browser ini — semua perpindahan memakai fallback berlabel.');
 </script></body></html>

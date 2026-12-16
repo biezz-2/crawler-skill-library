@@ -65,3 +65,34 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 4 (2026-12-16)
+
+Sumber dibuka ulang via raw.githubusercontent.com branch `main`:
+`SKILL.md` 11.583 B, `skeleton-dither.js` 19.073 B, `demo/index.html`,
+`demo/verify.py` [VERIFIED curl]. Koreksi asumsi: resepnya bukan
+Bayer/ordered dither, melainkan glyph dither `░▒▓█` + ramp ASCII per
+preset. Demo lama hanya mengacak 3 baris teks, jadi vonis lama
+"1:1 dengan deviasi tercatat" belum terbukti di demo.
+
+Demo dibangun ulang satu berkas orisinal yang menjalankan kedua fase
+persis parameter sumber: kerangka CSS 3 lapis (base op 0,22 + wave
+op 0,75 bergantian 120 ms `steps(1)`, pita mask 55% menyapu
+−120%→220% 1,8 dtk `cubic-bezier(.45,.05,.55,.95)`, delay
+0,09 dtk/baris, 160 glyph/baris) dengan 4 varian (dither/scan/braille/
+terminal), lalu decode radial di satu canvas overlay (offset
+`min(jarak/3,2, 220 ms)` fast; teks mengental lewat ramp 70% lalu acak,
+angka digit saja; gambar sel kasar→halus per preset, gate radial,
+flicker 16%, cross-fade q 0,68/0,74) dengan 4 preset
+(decode/dither/terminal/blueprint) dan tempo fast/cinematic, asal
+tengah/kiri-atas/klik, perbandingan kerangka biasa vs dither, simulasi
+muat penuh, dan jalur reduced-motion (fade 220 ms).
+
+Bukti: `docs/screenshots/motion-gelombang4/skeleton-dither/`
+(00 sebelum, 01 kerangka, 02 decode beku 260 ms, 03 preset dither
+300 ms, 04 selesai, 05 mobile 390) + `BANDING.md`. Uji CDP real-time:
+siap 1,9 dtk, `aria-busy` lepas, tanpa exception. Deviasi: implementasi
+orisinal (JS sumber tidak disalin), sampul/avatar SVG buatan demo,
+Geist tidak dimuat, watchdog/IntersectionObserver/canvas kedua sumber
+tidak direplikasi, wrapper React tidak didemokan. Status tetap
+**1:1 dengan deviasi tercatat**, kini terbukti di demo.
