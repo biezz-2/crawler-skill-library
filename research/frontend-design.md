@@ -64,3 +64,48 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 5 (2026-12-16): demo dibangun ulang
+
+Demo lama ironisnya melanggar skillnya sendiri: ungu generik (`#6d3fd4`),
+kartu seragam beradius besar, lima keputusan sebagai daftar — bukan bukti
+arah desain. Dibangun ulang satu berkas
+(`demos/frontend-design/index.html`, implementasi orisinal):
+
+- Satu halaman produk fiktif utuh, "Tungku-04" tungku arang meja besi cor
+  (nav, hero, ilustrasi garis SVG beranotasi, angka kunci, tiga alasan
+  bentuk, tabel spesifikasi, catatan bengkel, footer) dengan copy spesifik
+  berbahasa Indonesia; CTA menambah keranjang sungguhan.
+- Pemilih tiga arah desain atas brief yang sama, satu DOM: **Editorial
+  Cetak** (Fraunces 900 + italic + drop cap, kertas krem/merah bata,
+  grid asimetris 7:5, hairline, rise 650 ms), **Brutalis Industri**
+  (Archivo 900 uppercase + baris outline, putih/hitam/kuning hazard,
+  border 3px + bayangan keras, marquee label, gerak snap `steps()`),
+  **Deco Malam** (Poiret One berjarak, hijau botol/emas/krem, simetri
+  tengah, garis ganda, ornamen kipas matahari berputar 90 dtk, fade 1 dtk).
+  Tipografi, warna, gerak, dan layout berubah koheren per arah;
+  `?arah=brutal|deco` memilih arah awal.
+- Panel design thinking di samping halaman berganti isi per arah: tujuan/
+  audiens/nada, tipografi, warna, layout, gerak, yang sengaja dihindari,
+  plus cek pola generik (gradien ungu-biru, kartu seragam, font aman,
+  gerak dekoratif — semua ditolak).
+- Font Google Fonts (Fraunces, Archivo, IBM Plex Mono, Poiret One, Jost)
+  dengan fallback stack; `prefers-reduced-motion` dihormati.
+
+Bukti: screenshot Chromium headless dilihat —
+`docs/screenshots/web-ui-gelombang5/frontend-design-desktop.png`
+(1440×1000), `frontend-design-mobile.png` (390×844), arah Brutalis dan
+Deco pada 1440×1400, halaman penuh Editorial 1440×2700; screenshot demo
+1200×800 diperbarui; `node --check` atas skrip demo lolos. Cacat yang
+ditemukan dari screenshot dan diperbaiki: drop cap menyisakan "ungku-04"
+(copy diganti) dan tampil sans (font `::first-letter` dieksplisitkan),
+caption "skala 1 : 4" patah, anotasi laci abu tidak sejajar laci, badge
+dan frame-tag mobile patah/terpotong, huruf pertama lede ikut bold 900 di
+arah Brutalis/Deco, baris emas Deco kena synthetic-bold (Poiret One hanya
+400), figur Brutalis raksasa (dibatasi 740 px).
+
+Deviasi gelombang 5: tidak ada antarmuka klien yang direplikasi (skill
+sumber memang panduan, bukan alat); produk, merek, harga, dan ilustrasi
+fiktif orisinal dan dinyatakan fiktif di halaman; tiga arah adalah contoh
+keputusan demo, bukan daftar arah dari sumber. Status fidelitas tetap
+**1:1 dengan deviasi tercatat**.

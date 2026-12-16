@@ -46,12 +46,60 @@ sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
 selalu terlihat. Screenshot `demos/composition-patterns/screenshot.png` (1200×800)
 diambil dari demo lokal dengan Chromium headless.
 
+### Gelombang 5 (2026-12-16) — playground refactor interaktif
+
+Demo dibangun ulang jadi alat interaktif nyata bernuansa dev-tool
+monokrom (Vercel/Geist), bukan lagi lima kartu statis:
+
+- **Playground refactor Tabs**: lima switch langkah (compound
+  components → varian eksplisit → state lewat context → children di
+  atas render props → React 19 ref sebagai prop). Kode "sesudah"
+  digenerate live dari kombinasi switch yang menyala (baris hasil
+  refactor ditandai hijau, sisa pola lama merah), berdampingan dengan
+  kode "sebelum" berenam boolean; tombol Salin menyalin kode hasil.
+- **Pratinjau hidup**: Tabs sungguhan yang bisa diklik. Selama langkah
+  varian mati, mode boolean tampil konflik (`isPill` + `isBordered`
+  menyala bersamaan, ditandai amber) dan pemilih variant terkunci;
+  sesudahnya variant `"underline" | "pill" | "boxed"` mengubah gaya
+  tab seketika. Chip status menunjukkan props drilling vs
+  `TabsContext { active, variant }`; tombol fokus-via-ref baru aktif
+  setelah langkah React 19.
+- **Metrik kombinasi**: boolean tersisa, kombinasi mungkin (2⁶ = 64
+  turun ke 2⁰ = 1), dan status kombinasi invalid berubah mengikuti
+  langkah, lengkap dengan vonis per tahap dan tombol terapkan-semua /
+  ulang.
+- **Penjelajah 8 rules**: kartu P1–P8 berkelompok Arsitektur (2),
+  State (3), Pola (2), React 19 (1) dengan filter kategori, nama
+  berkas `rules/…` persis inventaris sumber, panel detail
+  masalah/solusi + contoh kode orisinal, dan tombol "Terapkan di
+  playground" yang menyalakan langkah terkait. Kartu menandai aturan
+  yang langkahnya sudah diterapkan.
+- Screenshot: `demos/composition-patterns/screenshot.png` dan
+  `docs/screenshots/web-ui-gelombang5/composition-desktop.png`
+  (1440×1000), `composition-mobile.png` (390×844), diambil Chromium
+  headless lokal dan dilihat visual; keadaan akhir (5/5 langkah,
+  variant boxed/underline, tab berganti, filter State) diuji lewat
+  salinan uji + dump DOM, sintaks JS lolos `node --check`.
+
 ## Deviasi dari 1:1 + alasan
 
-1. Demo merangkum delapan aturan jadi lima kartu keputusan; teks aturan sumber tidak disalin.
-2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
+1. (Gelombang 5) Kedelapan aturan kini tampil semua, tetapi urutan
+   prioritas P1–P8 dan pengelompokannya disusun demo dari nama berkas
+   dan kategori `rules/` pada inventaris clone; teks prioritas persis
+   sumber (bagian "Rule Categories by Priority") tidak dibaca ulang
+   dan tidak disalin, jadi urutan ini rekonstruksi, bukan kutipan.
+   Tiga aturan State (lift-state, context-interface,
+   decouple-implementation) dipetakan ke satu switch langkah context
+   yang sama.
+2. (Gelombang 5) Contoh Tabs, seluruh kode sebelum/sesudah, metrik
+   kombinasi (enam boolean contoh dari SKILL.md perpustakaan), dan
+   penjelasan masalah/solusi adalah tulisan orisinal demo; bukan
+   contoh dari berkas rules sumber. Angka boolean tersisa per langkah
+   adalah model pengajaran demo, bukan parameter sumber.
+3. Demo lama merangkum delapan aturan jadi lima kartu keputusan; teks aturan sumber tidak disalin. (Digantikan gelombang 5 di atas.)
+4. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
-3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
+5. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
    perpustakaan; tautan sumber di atas adalah rujukan resminya.
 
 ## Yang tidak terverifikasi

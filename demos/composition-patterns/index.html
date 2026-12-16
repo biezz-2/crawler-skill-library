@@ -1,126 +1,762 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Composition Patterns — demo CSL</title><style>
-:root{--paper:#eaf4f2;--ink:#10262a;--acc:#0e7c86;--acc2:#8fe8dd;--card:#fbffff;--line:#bfe0da;--mut:#4d6a6e;--stage:#062a30;--stageink:#e6fffb}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Composition Patterns</h1><p class="sub">Pola komposisi React yang skalabel dari Vercel: compound components, varian eksplisit menggantikan boolean prop, state lewat context, dan perubahan API React 19. Delapan aturan terprioritas di folder rules/. [VERIFIED frontmatter: author vercel, license MIT]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">React · compound components · React 19</div>
-<h2>Hentikan proliferasi boolean prop</h2>
+<title>Composition Patterns — Playground Refactor · CSL</title>
+<meta name="description" content="Playground interaktif pola komposisi React Vercel: boolean props menjadi compound components, varian eksplisit, state context, dan ref React 19.">
+<style>
+:root{
+  --bg:#000;--bg2:#0a0a0a;--panel:#0a0a0a;--panel2:#111;--line:#262626;--line2:#333;
+  --ink:#ededed;--mut:#a1a1a1;--dim:#666;--acc:#fff;--blue:#52a8ff;--green:#62c073;
+  --amber:#f5a623;--red:#f2555a;--violet:#bf7af0;--cyan:#50e3c2;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:8px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Compound components</b><span>API fleksibel lewat konteks bersama</span></div></div><div class="item"><span class="n">2</span><div><b>Varian eksplisit</b><span>bukan tumpukan boolean yang saling meniadakan</span></div></div><div class="item"><span class="n">3</span><div><b>State diangkat</b><span>provider memegang state, anak membaca</span></div></div><div class="item"><span class="n">4</span><div><b>Children &gt; render props</b><span>komposisi deklaratif yang terbaca</span></div></div><div class="item"><span class="n">5</span><div><b>React 19</b><span>tanpa forwardRef untuk prop ref</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Identifikasi boolean prop yang berproliferasi</li><li>Pecah jadi compound components dengan context</li><li>Ganti mode boolean dengan varian eksplisit</li><li>Angkat state ke provider, pisahkan implementasi</li><li>Terapkan API React 19 (ref sebagai prop)</li></ol>
-<div class="note"><b>Contoh pakai.</b> Komponen Tabs dengan 6 boolean diubah jadi Tabs.List/Tabs.Panel berbasis context.</div>
-<div class="note"><b>Deviasi demo.</b> Demo merangkum delapan aturan jadi lima kartu keputusan; teks aturan sumber tidak disalin.</div>
-<div class="note"><b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: vercel</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/composition-patterns">github.com/julianromli/ai-skills/skills/composition-patterns</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/composition-patterns.md.</footer>
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:54px;
+  padding:0 22px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.82);backdrop-filter:blur(12px)}
+.tri{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:17px solid #fff;flex:0 0 auto}
+.crumb{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.crumb .sep{margin:0 8px;color:var(--dim)}
+.topbar .sp{flex:1}
+.pill{font:500 12px var(--mono);color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.pill b{color:var(--ink);font-weight:600}
+.srcbtn{font-size:13px;font-weight:500;color:#000;background:#fff;border:1px solid #fff;border-radius:6px;
+  padding:7px 14px;text-decoration:none;white-space:nowrap}
+.srcbtn:hover{background:#ccc;border-color:#ccc}
+
+.wrap{max-width:1400px;margin:0 auto;padding:0 22px}
+
+/* ---------- hero ---------- */
+.hero{display:flex;align-items:flex-end;gap:32px;padding:30px 0 22px;border-bottom:1px solid var(--line)}
+.hero .grow{flex:1;min-width:0}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin:12px 0 12px}
+h1 .grey{color:var(--dim)}
+.sub{color:var(--mut);font-size:15.5px;line-height:1.6;max-width:760px;margin:0}
+.sub code{font:13px var(--mono);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.stats{display:flex;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;flex:0 0 auto}
+.stat{padding:14px 20px;background:var(--panel)}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat .v{font:600 24px var(--mono);letter-spacing:-.02em}
+.stat .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-top:3px}
+
+/* ---------- playground layout ---------- */
+.play{display:grid;grid-template-columns:318px 1fr;gap:18px;padding:22px 0 8px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line);
+  font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.card-h .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.card-h .right{margin-left:auto;letter-spacing:0;text-transform:none;font-size:12px;color:var(--dim)}
+
+/* steps */
+.step{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:13px 16px;color:var(--ink);align-items:flex-start;transition:background .15s}
+.step:hover{background:var(--panel2)}
+.step .num{font:600 11px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:50%;
+  width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;margin-top:1px}
+.step.on .num{color:#000;background:#fff;border-color:#fff}
+.step .tx{flex:1;min-width:0}
+.step b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.step span{display:block;font-size:12.5px;color:var(--mut);line-height:1.45;margin-top:3px}
+.step code{font:11.5px var(--mono);color:var(--cyan)}
+.sw{flex:0 0 auto;width:36px;height:20px;border-radius:99px;background:#2a2a2a;border:1px solid var(--line2);
+  position:relative;margin-top:2px;transition:background .18s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:#888;transition:transform .18s,background .18s}
+.step.on .sw{background:#fff;border-color:#fff}
+.step.on .sw::after{transform:translateX(16px);background:#000}
+
+/* variant picker */
+.vbox{padding:15px 16px;border-bottom:1px solid var(--line)}
+.vbox .lbl{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.seg{display:flex;background:#161616;border:1px solid var(--line);border-radius:7px;padding:3px;gap:2px}
+.seg button{flex:1;background:none;border:0;color:var(--mut);font:500 12.5px var(--mono);
+  padding:7px 4px;border-radius:5px;transition:all .15s}
+.seg button.on{background:#fff;color:#000;font-weight:600}
+.seg button:disabled{opacity:.32;cursor:not-allowed}
+.vhint{font-size:12px;color:var(--dim);line-height:1.5;margin-top:9px}
+.vhint code{font:11.5px var(--mono);color:var(--mut)}
+
+/* metrics */
+.mets{padding:15px 16px}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:13px;color:var(--mut)}
+.mrow b{font:600 15px var(--mono);color:var(--ink)}
+.mrow b.bad{color:var(--red)} .mrow b.good{color:var(--green)} .mrow b.warn{color:var(--amber)}
+.bar{height:6px;background:#1c1c1c;border-radius:99px;overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.verdict{font-size:12.5px;line-height:1.55;color:var(--mut)}
+.verdict b{color:var(--ink)}
+.reset{width:100%;margin-top:13px;background:none;border:1px solid var(--line2);color:var(--ink);
+  border-radius:7px;padding:9px;font-size:13px;font-weight:500}
+.reset:hover{border-color:#555;background:var(--panel2)}
+.applyall{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.applyall:hover{background:#ccc;border-color:#ccc}
+
+/* preview */
+.rightcol{display:grid;gap:18px;min-width:0}
+.stage{padding:22px 22px 18px;background:
+  radial-gradient(560px 240px at 50% -60px,rgba(255,255,255,.07),transparent 70%),var(--panel)}
+.tabshell{max-width:640px;margin:0 auto;background:#0f0f0f;border:1px solid var(--line2);border-radius:12px;padding:18px}
+.tablist{display:flex;gap:4px}
+.tablist button{font-size:14px;font-weight:500;color:var(--mut);background:none;border:1px solid transparent;
+  padding:8px 16px;transition:all .18s}
+.tablist button:hover{color:var(--ink)}
+/* variant: underline */
+.v-underline .tablist{border-bottom:1px solid var(--line2);gap:20px}
+.v-underline .tablist button{border-radius:0;padding:9px 2px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.v-underline .tablist button[aria-selected="true"]{color:var(--ink);border-bottom-color:#fff}
+/* variant: pill */
+.v-pill .tablist{background:#1a1a1a;border:1px solid var(--line);border-radius:99px;padding:4px;width:fit-content}
+.v-pill .tablist button{border-radius:99px;padding:7px 18px}
+.v-pill .tablist button[aria-selected="true"]{background:#fff;color:#000}
+/* variant: boxed */
+.v-boxed .tablist{gap:0}
+.v-boxed .tablist button{border:1px solid var(--line2);border-radius:0;margin-left:-1px;background:#141414}
+.v-boxed .tablist button:first-child{border-radius:7px 0 0 0;margin-left:0}
+.v-boxed .tablist button:last-child{border-radius:0 7px 0 0}
+.v-boxed .tablist button[aria-selected="true"]{background:#fff;color:#000;border-color:#fff}
+/* conflict: isPill + isBordered sekaligus */
+.v-conflict .tablist{background:#1a1a1a;border:1.5px solid var(--amber);border-radius:99px;padding:4px;width:fit-content}
+.v-conflict .tablist button{border-radius:99px;border:1px dashed #555;padding:6px 16px}
+.v-conflict .tablist button[aria-selected="true"]{background:#fff;color:#000;border-style:solid}
+.tabpanel{padding:18px 4px 6px;min-height:104px}
+.tabpanel h3{margin:0 0 7px;font-size:16px;letter-spacing:-.01em}
+.tabpanel p{margin:0;color:var(--mut);font-size:14px;line-height:1.6;max-width:520px}
+.skelrow{display:flex;gap:8px;margin-top:15px}
+.skelrow i{display:block;height:8px;border-radius:99px;background:#222}
+.readout{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:640px;margin:16px auto 0}
+.chip{font:12px var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#0d0d0d}
+.chip b{color:var(--cyan);font-weight:600}
+.chip.warnchip{color:var(--amber);border-color:rgba(245,166,35,.45)}
+.chip.okchip{color:var(--green);border-color:rgba(98,192,115,.4)}
+.focusbtn{margin-left:auto;font-size:12.5px;font-weight:500;background:none;border:1px solid var(--line2);
+  color:var(--ink);border-radius:6px;padding:7px 13px}
+.focusbtn:hover{border-color:#555;background:var(--panel2)}
+.focusbtn:disabled{opacity:.35;cursor:not-allowed}
+
+/* code panes */
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.codecard{min-width:0}
+.codecard .fname{font:500 12.5px var(--mono);color:var(--ink);letter-spacing:0;text-transform:none}
+.tag{font:600 10px var(--mono);letter-spacing:.12em;padding:3px 8px;border-radius:99px;text-transform:uppercase}
+.tag.before{color:var(--red);border:1px solid rgba(242,85,90,.45)}
+.tag.after{color:var(--green);border:1px solid rgba(98,192,115,.45)}
+.copybtn{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--mut);
+  font:500 12px var(--mono);border-radius:6px;padding:5px 11px;letter-spacing:0;text-transform:none}
+.copybtn:hover{color:var(--ink);border-color:#555}
+pre{margin:0;padding:16px 10px;overflow-x:auto;font:12.5px/1.72 var(--mono);color:#d4d4d4}
+pre .ln{display:block;white-space:pre;padding:0 6px}
+pre .ln.add{background:rgba(98,192,115,.07);box-shadow:inset 2px 0 0 var(--green)}
+pre .ln.del{background:rgba(242,85,90,.06);box-shadow:inset 2px 0 0 var(--red)}
+.tk-k{color:var(--violet)} .tk-s{color:var(--cyan)} .tk-c{color:#5c5c5c;font-style:italic}
+.tk-t{color:var(--blue)} .tk-p{color:#9ecbff} .tk-b{color:var(--amber)}
+
+/* ---------- rules ---------- */
+.rules{padding:40px 0 10px}
+.rules h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:10px 0 10px}
+.rules .sub{margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{background:none;border:1px solid var(--line2);color:var(--mut);border-radius:99px;
+  padding:7px 16px;font-size:13px;font-weight:500;transition:all .15s}
+.filters button:hover{color:var(--ink);border-color:#555}
+.filters button.on{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.rulegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rule{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px;color:var(--ink);display:flex;flex-direction:column;gap:9px;transition:border-color .15s,background .15s;min-height:178px}
+.rule:hover{border-color:#444;background:var(--panel2)}
+.rule.sel{border-color:#fff}
+.rule .top{display:flex;align-items:center;gap:9px}
+.rule .prio{font:600 11px var(--mono);color:#000;background:#fff;border-radius:5px;padding:2px 7px}
+.rule .cat{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rule .applied{margin-left:auto;font:600 10px var(--mono);color:var(--green);letter-spacing:.08em}
+.rule h3{margin:0;font-size:16px;letter-spacing:-.015em;line-height:1.3}
+.rule p{margin:0;font-size:13px;color:var(--mut);line-height:1.55;flex:1}
+.rule .file{font:11px var(--mono);color:var(--dim);word-break:break-all}
+.detail{margin-top:16px;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden}
+.detail .dtext{padding:24px}
+.detail h3{margin:8px 0 10px;font-size:22px;letter-spacing:-.02em}
+.detail p{color:var(--mut);line-height:1.65;font-size:14.5px;margin:0 0 12px}
+.detail p b{color:var(--ink)}
+.detail .dcode{border-left:1px solid var(--line);background:#080808;display:flex;flex-direction:column}
+.detail pre{min-height:0;flex:1;font-size:12px}
+.applybtn{background:#fff;color:#000;border:1px solid #fff;border-radius:7px;padding:10px 18px;
+  font-size:13.5px;font-weight:600;margin-top:6px}
+.applybtn:hover{background:#ccc}
+.applybtn.done{background:none;color:var(--green);border-color:rgba(98,192,115,.5)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px;color:var(--dim);font-size:13px;line-height:1.7}
+footer a{color:var(--mut)}
+footer .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
+
+@media(max-width:1080px){
+  .play{grid-template-columns:1fr}
+  .codes{grid-template-columns:1fr}
+  .rulegrid{grid-template-columns:repeat(2,1fr)}
+  .hero{flex-direction:column;align-items:flex-start}
+  .detail{grid-template-columns:1fr}
+  .detail .dcode{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:640px){
+  .wrap{padding:0 15px}.topbar{padding:0 15px}
+  .pill{display:none}
+  .crumb-root{display:none}
+  .stats{width:100%}.stat{flex:1;padding:12px 14px}
+  .rulegrid{grid-template-columns:1fr}
+  .stage{padding:16px 13px 14px}
+  .tabshell{padding:14px}
+  .tablist button{padding:8px 11px;font-size:13px}
+  .v-pill .tablist,.v-conflict .tablist{width:100%}
+  .v-pill .tablist button,.v-conflict .tablist button{flex:1;padding:7px 4px}
+  pre{font-size:11.5px;padding:13px;min-height:0}
+  footer .cols{grid-template-columns:1fr}
+  .focusbtn{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="tri" aria-hidden="true"></span>
+  <span class="crumb"><span class="crumb-root">crawler-skill-library<span class="sep">/</span></span><b>composition-patterns</b></span>
+  <span class="sp"></span>
+  <span class="pill">author <b>vercel</b></span>
+  <span class="pill">lisensi <b>MIT</b></span>
+  <a class="srcbtn" href="https://github.com/julianromli/ai-skills/tree/main/skills/composition-patterns">Sumber skill</a>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="grow">
+      <div class="eyebrow">React · Compound Components · React 19</div>
+      <h1>Hentikan proliferasi<br><span class="grey">boolean prop.</span></h1>
+      <p class="sub">Playground refactor komponen <code>Tabs</code> yang membengkak oleh enam boolean
+      menjadi API komposisi yang skalabel. Nyalakan langkah refactor di kiri — kode sesudah,
+      pratinjau hidup, dan metrik kombinasi berubah seketika. Delapan aturan terprioritas
+      bisa dijelajahi di bawah.</p>
+    </div>
+    <div class="stats" aria-label="Ringkasan skill">
+      <div class="stat"><div class="v">8</div><div class="k">Rules</div></div>
+      <div class="stat"><div class="v">4</div><div class="k">Kategori</div></div>
+      <div class="stat"><div class="v">v1.0.0</div><div class="k">Metadata</div></div>
+    </div>
+  </section>
+
+  <section class="play" id="playground">
+    <!-- ===== controls ===== -->
+    <div class="card" aria-label="Langkah refactor">
+      <div class="card-h"><span class="dot"></span>Langkah refactor<span class="right" id="stepCount">0 / 5 diterapkan</span></div>
+
+      <button class="step" type="button" data-step="compound" role="switch" aria-checked="false">
+        <span class="num">1</span>
+        <span class="tx"><b>Compound components</b>
+        <span>Pecah <code>&lt;Tabs tabs={…} /&gt;</code> jadi <code>Tabs.List</code>, <code>Tabs.Trigger</code>, <code>Tabs.Panel</code> yang disusun pemanggil.</span></span>
+        <span class="sw" aria-hidden="true"></span>
+      </button>
+
+      <button class="step" type="button" data-step="variants" role="switch" aria-checked="false">
+        <span class="num">2</span>
+        <span class="tx"><b>Varian eksplisit</b>
+        <span>Ganti <code>isPill</code> + <code>isBordered</code> yang bisa konflik dengan satu <code>variant</code> yang saling eksklusif.</span></span>
+        <span class="sw" aria-hidden="true"></span>
+      </button>
+
+      <button class="step" type="button" data-step="context" role="switch" aria-checked="false">
+        <span class="num">3</span>
+        <span class="tx"><b>State lewat context</b>
+        <span>Angkat state aktif ke provider; anak membaca lewat antarmuka context, bukan props drilling.</span></span>
+        <span class="sw" aria-hidden="true"></span>
+      </button>
+
+      <button class="step" type="button" data-step="children" role="switch" aria-checked="false">
+        <span class="num">4</span>
+        <span class="tx"><b>Children, bukan render props</b>
+        <span>Ganti <code>renderPanel={(active) =&gt; …}</code> dengan komposisi deklaratif sebagai children.</span></span>
+        <span class="sw" aria-hidden="true"></span>
+      </button>
+
+      <button class="step" type="button" data-step="ref19" role="switch" aria-checked="false">
+        <span class="num">5</span>
+        <span class="tx"><b>React 19: ref sebagai prop</b>
+        <span>Buang <code>forwardRef</code>; terima <code>ref</code> langsung sebagai prop biasa.</span></span>
+        <span class="sw" aria-hidden="true"></span>
+      </button>
+
+      <div class="vbox">
+        <div class="lbl">variant =</div>
+        <div class="seg" role="group" aria-label="Pilihan varian eksplisit">
+          <button type="button" data-variant="underline" disabled>"underline"</button>
+          <button type="button" data-variant="pill" class="on" disabled>"pill"</button>
+          <button type="button" data-variant="boxed" disabled>"boxed"</button>
+        </div>
+        <p class="vhint" id="variantHint">Terkunci: selama mode masih boolean, <code>isPill</code> dan
+        <code>isBordered</code> bisa menyala bersamaan. Nyalakan langkah 2 untuk memilih satu varian.</p>
+      </div>
+
+      <div class="mets">
+        <div class="mrow"><span>Boolean prop tersisa</span><b id="mBool" class="bad">6</b></div>
+        <div class="mrow"><span>Kombinasi yang mungkin</span><b id="mCombo" class="bad">2⁶ = 64</b></div>
+        <div class="mrow"><span>Kombinasi invalid</span><b id="mInvalid" class="bad">ada</b></div>
+        <div class="bar" aria-hidden="true"><i id="scoreBar"></i></div>
+        <p class="verdict" id="verdict"></p>
+        <button class="reset applyall" type="button" id="applyAll">Terapkan semua langkah</button>
+        <button class="reset" type="button" id="resetAll">Ulang dari komponen lama</button>
+      </div>
+    </div>
+
+    <!-- ===== preview + code ===== -->
+    <div class="rightcol">
+      <div class="card">
+        <div class="card-h"><span class="dot"></span>Pratinjau hidup — klik tab-nya
+          <span class="right" id="previewMode">mode boolean</span></div>
+        <div class="stage">
+          <div class="tabshell v-conflict" id="tabshell">
+            <div class="tablist" role="tablist" aria-label="Contoh Tabs">
+              <button type="button" role="tab" data-tab="ringkasan" aria-selected="true">Ringkasan</button>
+              <button type="button" role="tab" data-tab="aktivitas" aria-selected="false">Aktivitas</button>
+              <button type="button" role="tab" data-tab="pengaturan" aria-selected="false">Pengaturan</button>
+            </div>
+            <div class="tabpanel" role="tabpanel">
+              <h3 id="panelTitle">Ringkasan proyek</h3>
+              <p id="panelBody"></p>
+              <div class="skelrow" aria-hidden="true"><i style="width:34%"></i><i style="width:22%"></i><i style="width:16%"></i></div>
+            </div>
+          </div>
+          <div class="readout">
+            <span class="chip" id="stateChip"></span>
+            <span class="chip warnchip" id="conflictChip">konflik: isPill + isBordered menyala bersamaan</span>
+            <button class="focusbtn" type="button" id="focusBtn" disabled>Fokuskan tab aktif via ref</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="codes">
+        <div class="card codecard">
+          <div class="card-h"><span class="tag before">Sebelum</span><span class="fname">Tabs.tsx — lama</span></div>
+          <pre id="codeBefore" aria-label="Kode sebelum refactor"></pre>
+        </div>
+        <div class="card codecard">
+          <div class="card-h"><span class="tag after">Sesudah</span><span class="fname">Tabs.tsx — hasil refactor</span>
+            <button class="copybtn" type="button" id="copyBtn">Salin</button></div>
+          <pre id="codeAfter" aria-label="Kode sesudah refactor"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== rules explorer ===== -->
+  <section class="rules" id="rules">
+    <div class="eyebrow">rules/ · terprioritas per kategori</div>
+    <h2>Delapan aturan, bisa dijelajahi</h2>
+    <p class="sub">Klik kartu untuk membaca masalah dan solusinya, lalu terapkan aturan itu
+    langsung ke playground di atas. Nama berkas mengikuti folder <code>rules/</code> sumber;
+    penjelasan di sini ringkasan orisinal berbahasa Indonesia.</p>
+
+    <div class="filters" role="group" aria-label="Filter kategori aturan">
+      <button type="button" data-filter="semua" class="on">Semua · 8</button>
+      <button type="button" data-filter="Arsitektur">Arsitektur · 2</button>
+      <button type="button" data-filter="State">State · 3</button>
+      <button type="button" data-filter="Pola">Pola · 2</button>
+      <button type="button" data-filter="React 19">React 19 · 1</button>
+    </div>
+
+    <div class="rulegrid" id="ruleGrid"></div>
+    <div class="card detail" id="ruleDetail"></div>
+  </section>
+
+  <footer>
+    <div class="cols">
+      <div><b>Sumber + lisensi</b>
+        Skill <span style="font-family:var(--mono)">composition-patterns</span> dari koleksi
+        <a href="https://github.com/julianromli/ai-skills/tree/main/skills/composition-patterns">julianromli/ai-skills</a>
+        (HEAD b5f7deb, dibaca 2026-12-15). Author: vercel, lisensi MIT, metadata v1.0.0.</div>
+      <div><b>Deviasi demo</b>
+        Demo ini implementasi orisinal perpustakaan: contoh Tabs, kode, dan penjelasan ditulis
+        sendiri untuk menunjukkan alur skill. Teks aturan sumber tidak disalin; urutan prioritas
+        disusun dari nama berkas dan kategori <span style="font-family:var(--mono)">rules/</span>.</div>
+      <div><b>Dossier</b>
+        Rincian riset, bahan, dan status fidelitas ada di
+        <span style="font-family:var(--mono)">research/composition-patterns.md</span>.
+        Status: 1:1 dengan deviasi tercatat.</div>
+    </div>
+  </footer>
+</div>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ================= state ================= */
+const steps={compound:false,variants:false,context:false,children:false,ref19:false};
+let variant="pill", activeTab="ringkasan", selectedRule=0, filter="semua";
+
+const PANELS={
+  ringkasan:{t:"Ringkasan proyek",b:"Tiga tab, satu nilai aktif. Klik tab lain: panel berganti, dan chip status di bawah menunjukkan dari mana nilai aktif itu dibaca."},
+  aktivitas:{t:"Aktivitas terakhir",b:"Aktivitas terakhir proyek tampil di sini. Perhatikan chip status: sebelum langkah 3 nilai aktif diteruskan manual ke tiap bagian, sesudahnya dibaca dari satu context."},
+  pengaturan:{t:"Pengaturan tampilan",b:"Mode tampilan tab ini yang sedang kamu refactor. Selama masih boolean, pill dan bordered menyala bersamaan; setelah langkah 2, pilih satu variant di kiri."}
+};
+
+/* ================= syntax highlight (kecil, deterministik) ================= */
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function hl(line){
+  // satu pass: span hasil sisipan tidak pernah dipindai ulang
+  const re=/(\/\/.*$)|("[^"]*")|\b(const|let|function|return|export|import|from|new)\b|\b(isPill|isBordered|isCompact|isVertical|hideIcons|isLoading)\b|(&lt;\/?)([A-Z][\w.]*)|\b(TabsContext|useTabs|useState|forwardRef|createContext|TabsVariant)\b|([\w-]+)(=)(?!=)/g;
+  return esc(line).replace(re,(m,com,str,kw,bool,tagOpen,tagName,type,prop,eq)=>{
+    if(com)return `<span class="tk-c">${com}</span>`;
+    if(str)return `<span class="tk-s">${str}</span>`;
+    if(kw)return `<span class="tk-k">${kw}</span>`;
+    if(bool)return `<span class="tk-b">${bool}</span>`;
+    if(tagName)return `${tagOpen}<span class="tk-t">${tagName}</span>`;
+    if(type)return `<span class="tk-t">${type}</span>`;
+    if(prop)return `<span class="tk-p">${prop}</span>${eq}`;
+    return m;
+  });
+}
+function renderCode(el,lines){
+  el.innerHTML=lines.map(l=>{
+    const cls=l.startsWith("+")?"add":l.startsWith("-")?"del":"";
+    const txt=(cls?l.slice(1):l)||" ";
+    return `<span class="ln ${cls}">${hl(txt)}</span>`;
+  }).join("");
+}
+
+/* ================= kode sebelum ================= */
+const BEFORE=[
+"const Tabs = forwardRef(function Tabs(props, ref) {",
+"  const { tabs, activeTab, onChange, isPill,",
+"    isBordered, isCompact, isVertical,",
+"    hideIcons, isLoading, renderPanel } = props;",
+"  // 6 boolean = 64 kombinasi, sebagian invalid:",
+"  // isPill + isBordered? isVertical + isCompact?",
+"  return (",
+"    <div ref={ref} className={cx(",
+"      isPill && \"pill\", isBordered && \"boxed\",",
+"      isCompact && \"compact\", isVertical && \"col\")}>",
+"      {tabs.map(t => (",
+"        <button key={t.value}",
+"          onClick={() => onChange(t.value)}>",
+"          {!hideIcons && t.icon}{t.label}",
+"        </button>))}",
+"      {isLoading ? <Spinner />",
+"        : renderPanel(activeTab)}",
+"    </div>",
+"  );",
+"});",
+"",
+"<Tabs tabs={items} activeTab={tab} onChange={setTab}",
+"  isPill isBordered hideIcons",
+"  renderPanel={a => <Panel value={a} />} />"
+];
+
+/* ================= kode sesudah: digenerate dari pilihan ================= */
+function afterCode(){
+  const s=steps, L=[];
+  if(!s.compound && !s.variants && !s.context && !s.children && !s.ref19){
+    return ["// Belum ada langkah diterapkan.",
+            "// Nyalakan switch di kiri — kode ini",
+            "// berubah mengikuti pilihanmu, baris",
+            "// hijau adalah hasil refactor-nya.",
+            "",
+            "<Tabs tabs={items} activeTab={tab}",
+            "  onChange={setTab} isPill isBordered",
+            "  hideIcons",
+            "  renderPanel={a => <Panel value={a} />} />"];
+  }
+  // --- definisi ---
+  if(s.ref19) L.push('+function Tabs({ children, '+(s.variants?'variant = "'+variant+'", ':'')+'ref }) {');
+  else if(s.compound) L.push("+const Tabs = forwardRef(function Tabs(",
+                             "+  { children"+(s.variants?', variant = "'+variant+'"':"")+" }, ref) {");
+  else L.push("const Tabs = forwardRef(function Tabs(props, ref) {");
+
+  if(s.context){
+    L.push('+  const [active, setActive] = useState("ringkasan");');
+    L.push('+  const ctx = { active, setActive'+(s.variants?", variant":"")+" };");
+    L.push('+  return <TabsContext value={ctx}>');
+    L.push("+    <div ref={ref}>{children}</div>");
+    L.push("+  </TabsContext>;");
+  } else if(s.compound){
+    L.push("  // state masih di pemanggil, diteruskan");
+    L.push("  // manual ke tiap Trigger dan Panel");
+    L.push("  return <div ref={ref}>{children}</div>;");
+  } else {
+    L.push("  const { tabs, activeTab, onChange,");
+    L.push("    "+(s.variants?'variant = "'+variant+'"':"isPill, isBordered")+", hideIcons } = props;");
+    L.push("  return <div ref={ref}>{/* daftar + panel */}</div>;");
+  }
+  L.push(s.ref19||s.compound ? "+}" : "});");
+  if(s.compound){
+    L.push("");
+    L.push("+Tabs.List = function List({ children }) { … };");
+    L.push(s.context
+      ? "+Tabs.Trigger = ({ value, children }) => {"
+      : "+Tabs.Trigger = ({ value, active, onSelect, children }) => {");
+    L.push(s.context
+      ? '+  const { active, setActive } = useTabs();'
+      : "  // menerima active + onSelect dari atas");
+    L.push("+  return <button aria-selected={active === value}");
+    L.push("+    onClick={() => "+(s.context?"setActive":"onSelect")+"(value)}>{children}</button>;");
+    L.push("+};");
+    L.push("+Tabs.Panel = ({ value, children }) =>");
+    L.push(s.context
+      ? "+  useTabs().active === value ? children : null;"
+      : "+  active === value ? children : null;");
+  }
+  // --- pemakaian ---
+  L.push("");
+  if(s.compound){
+    const drill=s.context?"":" active={tab} onSelect={setTab}";
+    L.push("+<Tabs"+(s.variants?' variant="'+variant+'"':" isPill isBordered")+(s.ref19?" ref={tabsRef}":"")+">");
+    L.push("+  <Tabs.List>");
+    L.push('+    <Tabs.Trigger value="ringkasan"'+drill+">Ringkasan</Tabs.Trigger>");
+    L.push('+    <Tabs.Trigger value="aktivitas"'+drill+">Aktivitas</Tabs.Trigger>");
+    L.push("+  </Tabs.List>");
+    if(s.children){
+      L.push('+  <Tabs.Panel value="ringkasan">…</Tabs.Panel>');
+      L.push('+  <Tabs.Panel value="aktivitas">…</Tabs.Panel>');
+    } else {
+      L.push("-  {renderPanel(active)}  // render prop lama");
+    }
+    L.push("+</Tabs>");
+  } else {
+    L.push("<Tabs tabs={items} activeTab={tab} onChange={setTab}");
+    L.push(s.variants?'  variant="'+variant+'" hideIcons':'  isPill isBordered hideIcons');
+    L.push(s.children?"  >{/* panel sebagai children */}</Tabs>"
+                      :"  renderPanel={a => <Panel value={a} />} />");
+  }
+  return L;
+}
+
+/* ================= metrik + verdict ================= */
+const BOOL_LEFT={compound:2,variants:2,context:1,children:1,ref19:0};
+function metrics(){
+  const done=Object.values(steps).filter(Boolean).length;
+  const left=6-Object.entries(steps).reduce((a,[k,v])=>a+(v?BOOL_LEFT[k]:0),0);
+  return {done,left,combos:Math.pow(2,left)};
+}
+const VERDICTS=[
+  "<b>Komponen lama.</b> Enam boolean berarti 64 kombinasi yang harus dipikirkan, termasuk yang tidak masuk akal. Mulai dari langkah 1.",
+  "<b>Struktur mulai longgar.</b> Pemanggil kini menyusun bagian komponen sendiri, tapi mode dan state masih rapuh.",
+  "<b>Mode tidak bisa konflik lagi.</b> Satu variant eksplisit menggantikan boolean yang saling meniadakan.",
+  "<b>State punya satu rumah.</b> Provider memegang nilai aktif; anak cukup membaca antarmuka context.",
+  "<b>Komposisi deklaratif.</b> Isi panel ditulis sebagai children, terbaca seperti struktur halamannya.",
+  "<b>Selesai.</b> Nol boolean mode, satu variant, state di context, children deklaratif, ref sebagai prop React 19. API ini tumbuh dengan menambah bagian, bukan menambah boolean."
+];
+function render(){
+  const {done,left,combos}=metrics();
+  $("#stepCount").textContent=done+" / 5 diterapkan";
+  $$(".step").forEach(b=>{
+    const on=steps[b.dataset.step];
+    b.classList.toggle("on",on); b.setAttribute("aria-checked",on);
+  });
+  // variant picker
+  $$(".seg button").forEach(b=>{
+    b.disabled=!steps.variants;
+    b.classList.toggle("on",b.dataset.variant===variant);
+  });
+  $("#variantHint").innerHTML=steps.variants
+    ? 'Satu nilai, saling eksklusif: <code>variant="'+variant+'"</code>. Tidak ada kombinasi invalid yang bisa ditulis pemanggil.'
+    : 'Terkunci: selama mode masih boolean, <code>isPill</code> dan <code>isBordered</code> bisa menyala bersamaan. Nyalakan langkah 2 untuk memilih satu varian.';
+  // metrik
+  const mb=$("#mBool"); mb.textContent=left; mb.className=left===0?"good":left<=2?"warn":"bad";
+  const mc=$("#mCombo"); mc.textContent="2"+["⁰","¹","²","³","⁴","⁵","⁶"][left]+" = "+combos;
+  mc.className=left===0?"good":left<=2?"warn":"bad";
+  const mi=$("#mInvalid");
+  mi.textContent=steps.variants?"mustahil ditulis":"ada";
+  mi.className=steps.variants?"good":"bad";
+  $("#scoreBar").style.width=(done/5*100)+"%";
+  $("#verdict").innerHTML=VERDICTS[done];
+  // preview
+  const shell=$("#tabshell");
+  shell.className="tabshell "+(steps.variants?"v-"+variant:"v-conflict");
+  $("#previewMode").textContent=steps.variants?'variant="'+variant+'"':"mode boolean";
+  $$(".tablist button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===activeTab));
+  $("#panelTitle").textContent=PANELS[activeTab].t;
+  $("#panelBody").textContent=PANELS[activeTab].b;
+  $("#stateChip").innerHTML=steps.context
+    ? 'TabsContext { active: <b>"'+activeTab+'"</b>'+(steps.variants?', variant: <b>"'+variant+'"</b>':"")+" }"
+    : 'props drilling: activeTab="<b>'+activeTab+'</b>" diteruskan ke 3 Trigger + 3 Panel';
+  const cc=$("#conflictChip");
+  cc.textContent=steps.variants?"tidak ada konflik mode yang bisa ditulis":"konflik: isPill + isBordered menyala bersamaan";
+  cc.className="chip "+(steps.variants?"okchip":"warnchip");
+  const fb=$("#focusBtn");
+  fb.disabled=!steps.ref19;
+  fb.textContent=steps.ref19?"Fokuskan tab aktif via ref":"ref terkunci di forwardRef (langkah 5)";
+  renderCode($("#codeAfter"),afterCode());
+  renderRules(); renderDetail();
+}
+
+/* ================= interaksi playground ================= */
+$$(".step").forEach(b=>b.addEventListener("click",()=>{
+  steps[b.dataset.step]=!steps[b.dataset.step]; render();
+}));
+$$(".seg button").forEach(b=>b.addEventListener("click",()=>{variant=b.dataset.variant;render();}));
+$$(".tablist button").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;render();}));
+$("#applyAll").addEventListener("click",()=>{Object.keys(steps).forEach(k=>steps[k]=true);render();});
+$("#resetAll").addEventListener("click",()=>{Object.keys(steps).forEach(k=>steps[k]=false);render();});
+$("#focusBtn").addEventListener("click",()=>{
+  const btn=document.querySelector('.tablist button[data-tab="'+activeTab+'"]');
+  if(btn)btn.focus();
+});
+$("#copyBtn").addEventListener("click",async e=>{
+  const text=afterCode().map(l=>(l[0]==="+"||l[0]==="-")?l.slice(1):l).join("\n");
+  try{await navigator.clipboard.writeText(text);e.target.textContent="Tersalin";}
+  catch(_){e.target.textContent="Gagal menyalin";}
+  setTimeout(()=>e.target.textContent="Salin",1600);
+});
+
+/* ================= 8 rules ================= */
+const RULES=[
+ {cat:"Arsitektur",file:"rules/architecture-avoid-boolean-props.md",step:"variants",
+  title:"Hindari boolean props",
+  short:"Setiap boolean menggandakan kombinasi yang harus diuji, termasuk yang invalid.",
+  problem:"Boolean terlihat murah satu per satu, tapi <b>kombinasinya tumbuh eksponensial</b>: enam boolean berarti 64 keadaan, dan sebagian — seperti <b>isPill + isBordered</b> — tidak punya arti. Komponen dipaksa menebak mana yang menang.",
+  solution:"Ganti kelompok boolean yang saling terkait dengan <b>satu nilai eksplisit</b> atau pecah perilakunya jadi bagian komposisi. Keadaan invalid jadi tidak bisa ditulis sama sekali.",
+  code:["// sebelum: dua boolean, empat kombinasi,",
+        "// satu di antaranya tidak masuk akal",
+        "<Tabs isPill isBordered />",
+        "",
+        "// sesudah: satu nilai, tiga pilihan sah",
+        '<Tabs variant="pill" />']},
+ {cat:"Arsitektur",file:"rules/architecture-compound-components.md",step:"compound",
+  title:"Compound components",
+  short:"Pecah komponen monolit jadi bagian-bagian yang disusun pemanggil.",
+  problem:"Komponen yang menerima <b>array data + segudang opsi</b> memaksa semua pemanggil menerima struktur yang sama. Kebutuhan tampilan baru selalu berarti prop baru.",
+  solution:"Ekspos bagian-bagiannya sebagai <b>subkomponen</b> — Tabs.List, Tabs.Trigger, Tabs.Panel — dan biarkan pemanggil menyusun urutan serta isinya. Fleksibilitas datang dari komposisi, bukan konfigurasi.",
+  code:["<Tabs>",
+        "  <Tabs.List>",
+        '    <Tabs.Trigger value="a">A</Tabs.Trigger>',
+        "  </Tabs.List>",
+        '  <Tabs.Panel value="a">…</Tabs.Panel>',
+        "</Tabs>"]},
+ {cat:"State",file:"rules/state-lift-state.md",step:"context",
+  title:"Angkat state ke provider",
+  short:"State bersama tinggal di komponen induk, bukan tersebar di anak.",
+  problem:"Kalau tiap anak menyimpan salinan state-nya sendiri, <b>Trigger dan Panel bisa tidak sinkron</b> dan tidak ada satu tempat pun yang tahu nilai sebenarnya.",
+  solution:"<b>Angkat state ke provider</b> di akar compound component. Anak membaca dan mengubahnya lewat satu sumber kebenaran yang sama.",
+  code:["function Tabs({ children }) {",
+        '  const [active, setActive] =',
+        '    useState("ringkasan");',
+        "  return <TabsContext",
+        "    value={{ active, setActive }}>",
+        "    {children}</TabsContext>;",
+        "}"]},
+ {cat:"State",file:"rules/state-context-interface.md",step:"context",
+  title:"Antarmuka context yang jelas",
+  short:"Context adalah kontrak: nilai, aksi, dan meta dipisah tegas.",
+  problem:"Context yang isinya campur aduk — data, setter mentah, dan detail internal — membuat anak <b>terikat pada implementasi</b> dan sulit diubah tanpa merusak semuanya.",
+  solution:"Definisikan <b>antarmuka context yang eksplisit</b>: apa yang bisa dibaca anak, aksi apa yang boleh dipanggil, dan sembunyikan sisanya di balik hook seperti useTabs().",
+  code:["// kontrak yang dilihat anak:",
+        "const { active, setActive, variant }",
+        "  = useTabs();",
+        "",
+        "// bukan setter mentah, bukan state",
+        "// internal provider"]},
+ {cat:"State",file:"rules/state-decouple-implementation.md",step:"context",
+  title:"Pisahkan implementasi dari antarmuka",
+  short:"Provider memegang logika; komponen UI hanya mengonsumsi.",
+  problem:"Kalau logika state menempel di komponen tampilan, <b>mengganti tampilan berarti menulis ulang logika</b> — dan sebaliknya.",
+  solution:"Provider memiliki <b>implementasi</b> (state, transisi, aturan), sedangkan List/Trigger/Panel hanya <b>mengonsumsi antarmuka</b>. Keduanya bisa berubah sendiri-sendiri.",
+  code:["// provider: logika tinggal di sini",
+        "function TabsProvider({ children }) { … }",
+        "",
+        "// UI: hanya membaca kontrak",
+        "function Trigger({ value, children }) {",
+        "  const { active, setActive } = useTabs();",
+        "  …",
+        "}"]},
+ {cat:"Pola",file:"rules/patterns-explicit-variants.md",step:"variants",
+  title:"Varian eksplisit",
+  short:"Mode yang saling eksklusif ditulis sebagai satu variant bernama.",
+  problem:"Mode tampilan yang ditulis sebagai boolean terpisah <b>menyembunyikan bahwa pilihan-pilihannya saling eksklusif</b> — pembaca kode harus menebak kombinasi mana yang sah.",
+  solution:"Beri nama pada tiap mode dan jadikan <b>satu prop variant</b>: \"underline\" | \"pill\" | \"boxed\". Editor dan type checker ikut menjaga, bukan sekadar konvensi.",
+  code:["type TabsVariant =",
+        '  "underline" | "pill" | "boxed";',
+        "",
+        '<Tabs variant="boxed">…</Tabs>']},
+ {cat:"Pola",file:"rules/patterns-children-over-render-props.md",step:"children",
+  title:"Children di atas render props",
+  short:"Komposisi deklaratif lebih terbaca daripada fungsi render.",
+  problem:"Render prop seperti <b>renderPanel={(active) =&gt; …}</b> membalik struktur halaman jadi callback: sulit dibaca, sulit disusun ulang, dan memaksa pemanggil tahu detail internal.",
+  solution:"Terima <b>children</b> dan biarkan bagian-bagian compound component memutuskan sendiri kapan tampil. Struktur JSX kembali menyerupai hasil akhirnya.",
+  code:["// sebelum",
+        "<Tabs renderPanel={a =>",
+        "  <Panel value={a} />} />",
+        "",
+        "// sesudah",
+        "<Tabs>",
+        '  <Tabs.Panel value="a">…</Tabs.Panel>',
+        "</Tabs>"]},
+ {cat:"React 19",file:"rules/react19-no-forwardref.md",step:"ref19",
+  title:"React 19: tanpa forwardRef",
+  short:"ref kini prop biasa; bungkus forwardRef tidak diperlukan lagi.",
+  problem:"Di React versi lama, meneruskan ref memaksa komponen dibungkus <b>forwardRef</b> dengan tanda tangan (props, ref) yang berbeda dari komponen biasa.",
+  solution:"Di <b>React 19, ref adalah prop biasa</b>: terima langsung di destructuring props dan teruskan ke elemen DOM. Satu pola untuk semua prop.",
+  code:["// React 19",
+        "function Tabs({ children, ref }) {",
+        "  return <div ref={ref}>{children}</div>;",
+        "}",
+        "",
+        "<Tabs ref={tabsRef}>…</Tabs>"]}
+];
+const STEP_LABEL={compound:"langkah 1 · compound",variants:"langkah 2 · varian eksplisit",
+  context:"langkah 3 · state context",children:"langkah 4 · children",ref19:"langkah 5 · ref React 19"};
+
+function renderRules(){
+  $("#ruleGrid").innerHTML=RULES.map((r,i)=>{
+    if(filter!=="semua"&&r.cat!==filter)return "";
+    return `<button type="button" class="rule ${i===selectedRule?"sel":""}" data-rule="${i}" aria-pressed="${i===selectedRule}">
+      <span class="top"><span class="prio">P${i+1}</span><span class="cat">${r.cat}</span>
+      ${steps[r.step]?'<span class="applied">● diterapkan</span>':""}</span>
+      <h3>${r.title}</h3><p>${r.short}</p>
+      <span class="file">${r.file}</span></button>`;
+  }).join("");
+  $$(".rule").forEach(b=>b.addEventListener("click",()=>{
+    selectedRule=+b.dataset.rule; renderRules(); renderDetail();
+  }));
+}
+function renderDetail(){
+  const r=RULES[selectedRule], applied=steps[r.step];
+  $("#ruleDetail").innerHTML=`
+    <div class="dtext">
+      <div class="eyebrow">P${selectedRule+1} · ${r.cat} · ${r.file}</div>
+      <h3>${r.title}</h3>
+      <p><b>Masalahnya.</b> ${r.problem}</p>
+      <p><b>Solusinya.</b> ${r.solution}</p>
+      <button type="button" class="applybtn ${applied?"done":""}" id="applyRule">
+        ${applied?"✓ Sudah diterapkan di playground":"Terapkan di playground — "+STEP_LABEL[r.step]}</button>
+    </div>
+    <div class="dcode"><div class="card-h"><span class="fname">contoh orisinal</span></div>
+      <pre id="ruleCode"></pre></div>`;
+  renderCode($("#ruleCode"),r.code);
+  $("#applyRule").addEventListener("click",()=>{
+    steps[r.step]=true; render();
+    document.getElementById("playground").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+$$(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.filter;
+  $$(".filters button").forEach(x=>x.classList.toggle("on",x===b));
+  const first=RULES.findIndex(r=>filter==="semua"||r.cat===filter);
+  if(first>=0)selectedRule=first;
+  renderRules(); renderDetail();
+}));
+
+renderCode($("#codeBefore"),BEFORE);
+render();
+</script>
+</body>
+</html>

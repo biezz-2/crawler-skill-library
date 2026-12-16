@@ -1,126 +1,1139 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id" data-theme="light" data-mode="build">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Design System from Codebase — demo CSL</title><style>
-:root{--paper:#eef2f5;--ink:#14202b;--acc:#1d6fb8;--acc2:#7fd1f0;--card:#ffffff;--line:#c9d6e0;--mut:#54687a;--stage:#0a1f33;--stageink:#eaf4fc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Design System from Codebase</h1><p class="sub">Membangun situs design system publik dari codebase aplikasi yang ada (mode build) atau memperbaruinya setelah aplikasi berubah (mode maintain): audit kode, ekstrak token dan komponen, kirim tiap perubahan lewat satu PR tereview. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Build / maintain · satu PR tereview</div>
-<h2>Situs design system dari kode yang hidup</h2>
+<title>Nara Design System — diekstrak dari codebase · demo CSL</title>
+<meta name="description" content="Demo skill design-system-from-codebase: situs design system hidup hasil ekstraksi token dan komponen dari codebase contoh, mode build dan maintain, satu PR tereview.">
+<style>
+:root{
+  --bg:#fcfcfd;--surface:#ffffff;--surface2:#f4f4f6;--surface3:#ececf0;
+  --border:#e3e3e8;--border2:#d4d4dc;
+  --text:#17171c;--muted:#64646f;--faint:#9a9aa6;
+  --primary:#5b5bd6;--primary-h:#4a4ac4;--primary-fg:#ffffff;--primary-soft:#eeeefc;
+  --accent:#0e9f8a;--success:#178a4c;--warning:#b45309;--danger:#d92d20;--info:#2563eb;
+  --code-bg:#141419;--code-fg:#e6e6ee;
+  --ring:rgba(91,91,214,.35);
+  --shadow:0 1px 2px rgba(23,23,28,.05),0 8px 24px -12px rgba(23,23,28,.12);
+  --radius:10px;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#101014;--surface:#17171d;--surface2:#1e1e26;--surface3:#26262f;
+  --border:#26262f;--border2:#33333f;
+  --text:#f2f2f6;--muted:#a3a3b0;--faint:#6e6e7c;
+  --primary:#7c7ce8;--primary-h:#8f8fee;--primary-fg:#12121a;--primary-soft:#23233d;
+  --accent:#2dd4bf;--success:#4ade80;--warning:#fbbf24;--danger:#f87171;--info:#60a5fa;
+  --code-bg:#0b0b0f;--code-fg:#e6e6ee;--ring:rgba(124,124,232,.45);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+::selection{background:var(--primary);color:#fff}
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Intake</b><span>tanya hanya yang belum diketahui</span></div></div><div class="item"><span class="n">2</span><div><b>Audit read-only</b><span>ekstrak token + komponen dari codebase</span></div></div><div class="item"><span class="n">3</span><div><b>Scaffold situs</b><span>token aplikasi menang atas default</span></div></div><div class="item"><span class="n">4</span><div><b>Review sebelum PR</b><span>polish publik diperiksa manusia</span></div></div><div class="item"><span class="n">5</span><div><b>Ship / maintain</b><span>satu PR; sinkron saat aplikasi berubah</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Pilih mode build atau maintain</li><li>Intake: tanya hanya yang kurang</li><li>Audit codebase secara read-only</li><li>Scaffold situs dengan token asli aplikasi</li><li>Review, lalu kirim satu PR</li></ol>
-<div class="note"><b>Contoh pakai.</b> Token warna dan komponen tombol di aplikasi diekstrak jadi halaman design system publik yang selalu sinkron.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada codebase yang diaudit; demo memetakan alur build/maintain-nya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/design-system-from-codebase">github.com/julianromli/ai-skills/skills/design-system-from-codebase</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/design-system-from-codebase.md.</footer>
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;height:57px;display:flex;align-items:center;gap:18px;
+  padding:0 20px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.logo .mark{width:26px;height:26px;border-radius:7px;background:var(--primary);display:grid;place-items:center;color:#fff;flex:0 0 26px}
+.logo small{font:500 11px var(--mono);color:var(--faint);border:1px solid var(--border);border-radius:99px;padding:2px 8px}
+.topnav{display:flex;gap:4px;margin-left:8px}
+.topnav a{padding:6px 11px;border-radius:8px;font-size:14px;color:var(--muted);font-weight:500}
+.topnav a:hover{color:var(--text);background:var(--surface2)}
+.topnav a.on{color:var(--text)}
+.topbar .sp{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:9px;padding:6px 10px;color:var(--faint);font-size:13px;min-width:190px}
+.search input{border:0;background:transparent;outline:0;color:var(--text);font:inherit;width:100%}
+.search kbd{font:500 11px var(--mono);border:1px solid var(--border2);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--muted)}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;
+  padding:5px 13px;border-radius:7px;transition:all .15s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);
+  display:grid;place-items:center;color:var(--muted)}
+.iconbtn:hover{color:var(--text);border-color:var(--border2)}
+.syncchip{display:flex;align-items:center;gap:7px;font:500 12px var(--mono);color:var(--muted);white-space:nowrap}
+.syncchip .dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 22%,transparent)}
+html[data-mode="maintain"] .syncchip .dot{background:var(--warning);box-shadow:0 0 0 3px color-mix(in srgb,var(--warning) 22%,transparent)}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1440px;margin:0 auto}
+aside{position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;padding:26px 14px 40px 20px;
+  border-right:1px solid var(--border);scrollbar-width:thin}
+aside h4{margin:22px 10px 8px;font:600 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+aside h4:first-child{margin-top:0}
+aside a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;font-size:14px;color:var(--muted);font-weight:500}
+aside a:hover{color:var(--text);background:var(--surface2)}
+aside a.on{color:var(--primary);background:var(--primary-soft)}
+aside a .n{margin-left:auto;font:500 11px var(--mono);color:var(--faint)}
+aside a .pill{margin-left:auto;font:600 10px var(--mono);background:color-mix(in srgb,var(--warning) 16%,transparent);color:var(--warning);border-radius:99px;padding:1px 7px}
+main{padding:38px 48px 70px;max-width:1040px;min-width:0}
+.crumb{font:500 12.5px var(--mono);color:var(--faint);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.crumb b{color:var(--muted);font-weight:600}
+h1{font-size:42px;line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:12px 0 12px}
+.lede{font-size:17px;line-height:1.65;color:var(--muted);max-width:720px;margin:0}
+.lede b{color:var(--text);font-weight:600}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);color:var(--muted);
+  border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:4px 11px}
+.chip svg{color:var(--faint)}
+.chip b{color:var(--text);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:14px;color:var(--faint);font-weight:500}
+.stat .k{font-size:12.5px;color:var(--muted);margin-top:3px}
+.stat .d{font:500 11.5px var(--mono);margin-top:7px;color:var(--success)}
+.stat .d.warn{color:var(--warning)}
+
+.modebanner{margin-top:22px;border:1px solid var(--border);border-left:3px solid var(--primary);
+  background:var(--primary-soft);border-radius:12px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start}
+.modebanner .ic{color:var(--primary);margin-top:2px;flex:0 0 auto}
+.modebanner b{display:block;font-size:14.5px}
+.modebanner p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.modebanner code{font:500 12px var(--mono);background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:var(--text)}
+
+section{margin-top:56px;scroll-margin-top:80px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h2{font-size:26px;letter-spacing:-.02em;font-weight:700;margin:0}
+.sec-head .src{font:500 12px var(--mono);color:var(--faint)}
+.sec-desc{color:var(--muted);max-width:700px;margin:8px 0 0;font-size:15px}
+.sec-desc code, p code{font:500 12.5px var(--mono);background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:var(--text)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);margin-top:20px;overflow:hidden}
+.panel-bar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+.panel-bar .t{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.panel-bar .sp{flex:1}
+.tabs{display:flex;gap:2px;background:var(--surface2);border-radius:8px;padding:2px}
+.tabs button{border:0;background:transparent;font-size:12.5px;font-weight:600;color:var(--muted);padding:4px 12px;border-radius:6px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.preview{padding:28px;background-image:radial-gradient(var(--border2) 1px,transparent 1px);background-size:18px 18px;background-position:center}
+.preview.plain{background-image:none}
+.codeblock{background:var(--code-bg);color:var(--code-fg);font:13px/1.75 var(--mono);padding:18px 20px;overflow-x:auto;white-space:pre}
+.codeblock .c{color:#8b8b9e}.codeblock .p{color:#a5b4fc}.codeblock .s{color:#6ee7b7}.codeblock .k{color:#f9a8d4}.codeblock .n{color:#fcd34d}
+.copybtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);
+  color:var(--muted);font-size:12.5px;font-weight:600;border-radius:8px;padding:5px 11px}
+.copybtn:hover{color:var(--text);border-color:var(--border2)}
+
+/* extraction source */
+.extract{display:grid;grid-template-columns:300px minmax(0,1fr)}
+.tree{padding:18px 8px;border-right:1px solid var(--border);font:13px/1 var(--mono)}
+.tree .row{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:7px;color:var(--muted);white-space:nowrap}
+.tree .row:hover{background:var(--surface2)}
+.tree .row.hot{color:var(--text);background:var(--primary-soft);font-weight:600}
+.tree .row .tag{margin-left:auto;font-size:10.5px;color:var(--primary);font-weight:600}
+.tree .ind{padding-left:28px}.tree .ind2{padding-left:46px}
+.extract .codeblock{border-radius:0;min-height:100%}
+.hl{background:rgba(124,124,232,.18);border-radius:4px;padding:0 2px}
+
+/* color tokens */
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.toolbar .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin-top:16px}
+.swatch{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .15s,border-color .15s;color:var(--text)}
+.swatch:hover{transform:translateY(-2px);border-color:var(--border2)}
+.swatch .fill{height:74px;position:relative}
+.swatch .fill .copyhint{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 12px var(--mono);
+  background:rgba(0,0,0,.32);opacity:0;transition:opacity .15s}
+.swatch:hover .copyhint{opacity:1}
+.swatch .info{padding:11px 14px 13px}
+.swatch .name{font:600 13px var(--mono);display:flex;justify-content:space-between;gap:8px}
+.swatch .name .use{color:var(--faint);font-weight:500}
+.swatch .hex{font:500 12px var(--mono);color:var(--muted);margin-top:2px}
+.swatch .from{font:400 11px var(--mono);color:var(--faint);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scale{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:16px}
+.scale button{flex:1;height:58px;border:0;position:relative;color:transparent;font:600 10.5px var(--mono);transition:flex .2s}
+.scale button:hover{flex:1.7;color:#fff}
+.scale button span{position:absolute;left:0;right:0;bottom:6px;text-align:center}
+
+/* typography + spacing */
+.typerows{margin-top:8px}
+.typerow{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:20px;align-items:baseline;
+  padding:16px 4px;border-bottom:1px solid var(--border)}
+.typerow:last-child{border-bottom:0}
+.typerow .spec{font:500 12px var(--mono);color:var(--muted);line-height:1.7}
+.typerow .spec b{color:var(--text);display:block;font-size:12.5px}
+.typerow .sample{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.spacerows{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.spacerow{display:grid;grid-template-columns:118px 1fr auto;gap:14px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--border)}
+.spacerow .nm{font:600 12.5px var(--mono)}
+.spacerow .bar{height:14px;background:var(--primary);border-radius:4px;opacity:.85;min-width:2px}
+.spacerow .val{font:500 12px var(--mono);color:var(--muted)}
+.radiusrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.radiusbox{width:122px;text-align:center}
+.radiusbox .box{height:64px;background:var(--primary-soft);border:1.5px solid var(--primary)}
+.radiusbox .nm{font:600 11.5px var(--mono);margin-top:8px;white-space:nowrap}
+.radiusbox .val{font:500 11.5px var(--mono);color:var(--muted)}
+
+/* ---------- components (the extracted system itself) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;border:1px solid transparent;
+  font-weight:600;font-size:14px;line-height:1;padding:0 16px;height:38px;transition:all .13s;white-space:nowrap;background:transparent;color:var(--text)}
+.btn svg{flex:0 0 auto}
+.btn-primary{background:var(--primary);color:var(--primary-fg)}
+.btn-primary:hover,.btn-primary.is-hover{background:var(--primary-h)}
+.btn-secondary{background:var(--surface3);color:var(--text)}
+.btn-secondary:hover,.btn-secondary.is-hover{background:var(--border2)}
+.btn-outline{border-color:var(--border2);background:var(--surface)}
+.btn-outline:hover,.btn-outline.is-hover{background:var(--surface2)}
+.btn-ghost{color:var(--muted)}
+.btn-ghost:hover,.btn-ghost.is-hover{background:var(--surface2);color:var(--text)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover,.btn-danger.is-hover{filter:brightness(.92)}
+.btn.is-focus{box-shadow:0 0 0 3px var(--ring);border-color:var(--primary)}
+.btn.is-active{transform:translateY(1px);filter:brightness(.94)}
+.btn:disabled,.btn.is-disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn-lg{height:44px;padding:0 22px;font-size:15px;border-radius:10px}
+.spinner{width:15px;height:15px;border-radius:50%;border:2px solid color-mix(in srgb,currentColor 30%,transparent);
+  border-top-color:currentColor;animation:spin .7s linear infinite;flex:0 0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stategrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.statecell{background:var(--surface);border:1px dashed var(--border2);border-radius:12px;padding:18px 12px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:14px}
+.statecell .cap{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+.field .hint{font-size:12.5px;color:var(--muted);margin-top:7px}
+.field .err{font-size:12.5px;color:var(--danger);margin-top:7px;display:none;align-items:center;gap:6px;font-weight:500}
+.input{width:100%;height:40px;border:1px solid var(--border2);border-radius:9px;background:var(--surface);
+  padding:0 13px;font:400 14.5px var(--sans);color:var(--text);transition:border-color .13s,box-shadow .13s}
+.input::placeholder{color:var(--faint)}
+.input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+.input.is-error{border-color:var(--danger)}
+.input.is-error:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 22%,transparent)}
+.input:disabled{background:var(--surface2);color:var(--faint);cursor:not-allowed}
+.inputwrap{position:relative}
+.inputwrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.inputwrap .input{padding-left:38px}
+.field.invalid .err{display:flex}
+.field.invalid .hint{display:none}
+.field.valid .input{border-color:var(--success)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);
+  transition:border-color .15s,transform .15s,box-shadow .15s;text-align:left;width:100%;color:var(--text)}
+.card:hover{transform:translateY(-2px)}
+.card[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+.card h5{margin:0;font-size:16px;letter-spacing:-.01em}
+.card p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.card .price{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:14px}
+.card .price small{font-size:13px;color:var(--faint);font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:99px;
+  padding:3px 11px;border:1px solid transparent;line-height:1.5}
+.badge .bdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-solid{background:var(--primary);color:var(--primary-fg)}
+.badge-soft{background:var(--primary-soft);color:var(--primary)}
+.badge-outline{border-color:var(--border2);color:var(--muted);background:var(--surface)}
+.badge-success{background:color-mix(in srgb,var(--success) 13%,transparent);color:var(--success)}
+.badge-warning{background:color-mix(in srgb,var(--warning) 14%,transparent);color:var(--warning)}
+.badge-danger{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+.badge button{border:0;background:transparent;color:inherit;padding:0;display:grid;place-items:center;opacity:.65}
+.badge button:hover{opacity:1}
+.props{width:100%;border-collapse:collapse;font-size:13.5px}
+.props th{text-align:left;font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);
+  padding:12px 18px;border-bottom:1px solid var(--border)}
+.props td{padding:11px 18px;border-bottom:1px solid var(--border);vertical-align:top}
+.props tr:last-child td{border-bottom:0}
+.props td:first-child{font:600 12.5px var(--mono);white-space:nowrap}
+.props td .tp{font:500 12px var(--mono);color:var(--primary)}
+.props td .df{font:500 12px var(--mono);color:var(--muted)}
+.compgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.compgrid .panel{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:900px){.grid2,.compgrid,.spacerows{grid-template-columns:1fr}}
+
+/* diff */
+.diffhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.diffstat{font:600 12.5px var(--mono)}
+.diffstat .add{color:var(--success)}.diffstat .del{color:var(--danger)}.diffstat .chg{color:var(--warning)}
+table.diff{width:100%;border-collapse:collapse;font-size:13.5px}
+table.diff th{text-align:left;font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);
+  padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface2)}
+table.diff td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+table.diff tr:last-child td{border-bottom:0}
+table.diff tr.decided{opacity:.55}
+.tok{font:600 12.5px var(--mono)}
+.tokfrom{font:400 11px var(--mono);color:var(--faint);display:block;margin-top:2px}
+.valcell{font:500 12.5px var(--mono);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.valcell .sw{width:18px;height:18px;border-radius:5px;border:1px solid var(--border2);flex:0 0 18px}
+.valcell .old{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--danger)}
+.valcell .arr{color:var(--faint)}
+.kind{font:600 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.kind-changed{background:color-mix(in srgb,var(--warning) 14%,transparent);color:var(--warning)}
+.kind-added{background:color-mix(in srgb,var(--success) 13%,transparent);color:var(--success)}
+.kind-removed{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+.decide{display:flex;gap:6px}
+.decide button{border:1px solid var(--border2);background:var(--surface);border-radius:8px;padding:5px 11px;
+  font-size:12px;font-weight:600;color:var(--muted)}
+.decide button:hover{color:var(--text)}
+.decide button.acc[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.decide button.rej[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
+.manifest{font:13px/1 var(--mono)}
+.manifest .row{display:flex;gap:10px;align-items:center;padding:9px 18px;border-bottom:1px solid var(--border);color:var(--muted)}
+.manifest .row:last-child{border-bottom:0}
+.manifest .row b{color:var(--text);font-weight:600}
+.manifest .row .st{margin-left:auto;font-size:11px;color:var(--success);font-weight:600}
+.manifest .row .plus{color:var(--success);font-weight:700}
+
+/* flow */
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:22px;position:relative}
+.stepper::before{content:"";position:absolute;top:19px;left:10%;right:10%;height:2px;background:var(--border2)}
+.stepper .fill{position:absolute;top:19px;left:10%;height:2px;background:var(--primary);transition:width .5s cubic-bezier(.2,.8,.2,1);width:0}
+.step{position:relative;background:none;border:0;padding:0 6px;text-align:center;color:var(--muted)}
+.step .n{width:38px;height:38px;border-radius:50%;border:2px solid var(--border2);background:var(--surface);
+  display:grid;place-items:center;margin:0 auto;font:700 14px var(--mono);position:relative;z-index:1;transition:all .2s;color:var(--muted)}
+.step b{display:block;margin-top:10px;font-size:13.5px;color:var(--text)}
+.step span{font-size:12px;line-height:1.45;display:block;margin-top:2px}
+.step.on .n{border-color:var(--primary);background:var(--primary);color:#fff;box-shadow:0 0 0 5px var(--ring)}
+.step.done .n{border-color:var(--success);background:var(--success);color:#fff}
+.flowgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.flowgrid .panel{margin-top:0}
+.log{background:var(--code-bg);color:#c9c9d6;font:12.5px/1.85 var(--mono);padding:16px 18px;height:262px;overflow-y:auto;white-space:pre-wrap}
+.log .ok{color:#4ade80}.log .dim{color:#77778a}.log .hl2{color:#a5b4fc}.log .warn{color:#fbbf24}
+.progress{height:6px;background:var(--surface3);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--primary);border-radius:99px;transition:width .4s}
+.check{display:flex;gap:11px;align-items:flex-start;padding:10px 18px;border-bottom:1px solid var(--border);font-size:14px}
+.check:last-of-type{border-bottom:0}
+.check .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border2);flex:0 0 20px;display:grid;place-items:center;color:#fff;margin-top:1px;transition:all .2s}
+.check.done .box{background:var(--success);border-color:var(--success)}
+.check small{display:block;color:var(--muted);font-size:12.5px}
+.check .who{margin-left:auto;font:500 11px var(--mono);color:var(--faint);white-space:nowrap;padding-top:3px}
+.prmeta{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--border)}
+.hardrules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.rule{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.rule .ic{width:34px;height:34px;border-radius:9px;background:color-mix(in srgb,var(--danger) 11%,transparent);
+  color:var(--danger);display:grid;place-items:center;margin-bottom:12px}
+.rule b{font-size:14.5px;display:block}
+.rule p{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+footer{border-top:1px solid var(--border);margin-top:70px;padding:28px 48px 40px;color:var(--muted);font-size:13px;line-height:1.7;max-width:1040px}
+footer a{color:var(--primary);font-weight:600}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--text);color:var(--bg);
+  font:600 13px var(--mono);padding:11px 18px;border-radius:11px;box-shadow:0 12px 32px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:all .22s;z-index:99;display:flex;gap:9px;align-items:center;max-width:92vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+
+@media(max-width:1080px){.topnav,.search{display:none}}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);
+    display:flex;gap:6px;overflow-x:auto;padding:12px 16px;align-items:center}
+  aside h4{display:none}
+  aside a{white-space:nowrap;border:1px solid var(--border);background:var(--surface)}
+  aside a .n,aside a .pill{display:none}
+  main{padding:26px 18px 50px}
+  footer{padding:24px 18px 36px}
+  h1{font-size:32px}
+  .stats{grid-template-columns:1fr 1fr}
+  .extract{grid-template-columns:1fr}
+  .tree{border-right:0;border-bottom:1px solid var(--border)}
+  .flowgrid{grid-template-columns:1fr}
+  .hardrules{grid-template-columns:1fr}
+  .stepper{grid-template-columns:repeat(5,1fr)}
+  .step span{display:none}
+  .step b{font-size:11.5px}
+  .typerow{grid-template-columns:1fr;gap:4px}
+  .typerow .copybtn{justify-self:start}
+  .syncchip{display:none}
+  .logo small{display:none}
+  table.diff th:nth-child(3),table.diff td:nth-child(3){display:none}
+  .preview{padding:20px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#atas">
+    <span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V6a2 2 0 0 1 2-2h13"/><path d="M4 20h16"/><circle cx="15" cy="13" r="4"/></svg></span>
+    Nara UI <small>design system</small>
+  </a>
+  <nav class="topnav">
+    <a href="#token" class="on">Token</a><a href="#komponen">Komponen</a><a href="#diff">Diff</a><a href="#alur">Alur PR</a>
+  </nav>
+  <div class="sp"></div>
+  <span class="syncchip"><span class="dot"></span><span id="syncText">sinkron · nara-app@a3f9c21</span></span>
+  <label class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="navSearch" type="search" placeholder="Cari token / komponen…" aria-label="Cari token atau komponen">
+    <kbd>⌘K</kbd>
+  </label>
+  <div class="seg" role="group" aria-label="Mode skill">
+    <button id="modeBuild" aria-pressed="true">Build</button>
+    <button id="modeMaintain" aria-pressed="false">Maintain</button>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+  </button>
+</header>
+
+<div class="shell">
+<aside id="sidenav" aria-label="Navigasi dokumentasi">
+  <h4>Mulai</h4>
+  <a href="#atas" class="on">Ringkasan</a>
+  <a href="#sumber">Sumber ekstraksi<span class="n">read-only</span></a>
+  <h4>Token</h4>
+  <a href="#token">Warna<span class="n">14</span></a>
+  <a href="#tipografi">Tipografi<span class="n">8</span></a>
+  <a href="#spacing">Spacing &amp; radius<span class="n">12</span></a>
+  <h4>Komponen</h4>
+  <a href="#komponen">Button<span class="n">5 varian</span></a>
+  <a href="#input">Input</a>
+  <a href="#card">Card</a>
+  <a href="#badge">Badge</a>
+  <h4>Sinkronisasi</h4>
+  <a href="#diff"><span id="diffNavLabel">Manifest scaffold</span><span class="pill hidden" id="diffPill">6 drift</span></a>
+  <a href="#alur">Audit → PR<span class="n">5 langkah</span></a>
+  <a href="#aturan">Aturan keras</a>
+</aside>
+
+<main id="atas">
+  <div class="crumb"><span>web-ui · julianromli/ai-skills</span><span>/</span><b>design-system-from-codebase</b><span class="badge badge-soft" style="margin-left:6px">1:1 dengan deviasi tercatat</span></div>
+  <h1>Nara Design System</h1>
+  <p class="lede">Situs design system publik yang <b>diekstrak dari codebase aplikasi yang hidup</b> — bukan dikarang dari nol.
+  Token dan komponen di halaman ini dibaca dari kode <b>nara-app</b> (codebase contoh), lalu setiap perubahan
+  dikirim lewat <b>satu PR tereview</b>.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>repo <b>nara-app</b></span>
+    <span class="chip">commit <b>a3f9c21</b></span>
+    <span class="chip">audit <b>read-only</b></span>
+    <span class="chip">token dikarang <b>0</b></span>
+    <span class="chip">mode <b id="modeChip">build</b></span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">14</div><div class="k">token warna semantik</div><div class="d" data-build="↑ diekstrak dari tokens.css" data-maintain="1 berubah sejak sinkron terakhir">↑ diekstrak dari tokens.css</div></div>
+    <div class="stat"><div class="v">8 <small>skala</small></div><div class="k">tipografi · 12–40px</div><div class="d" data-build="↑ dari typography.css" data-maintain="tetap sinkron">↑ dari typography.css</div></div>
+    <div class="stat"><div class="v">4</div><div class="k">komponen terdokumentasi</div><div class="d" data-build="↑ Button·Input·Card·Badge" data-maintain="1 varian baru terdeteksi">↑ Button·Input·Card·Badge</div></div>
+    <div class="stat"><div class="v" id="driftVal">0</div><div class="k">drift belum direview</div><div class="d" id="driftNote" data-build="situs = kode, persis" data-maintain="menunggu keputusan di diff ↓">situs = kode, persis</div></div>
+  </div>
+
+  <div class="modebanner" role="status">
+    <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span>
+    <div>
+      <b id="modeTitle">Mode build — scaffold pertama dari codebase yang sudah jalan</b>
+      <p id="modeDesc">Belum ada situs design system. Skill mengaudit <code>nara-app</code> secara read-only, mengekstrak token + komponen apa adanya,
+      lalu men-scaffold situs ini. Token aplikasi selalu menang atas default polish.</p>
+    </div>
+  </div>
+
+  <!-- ============ SUMBER EKSTRAKSI ============ -->
+  <section id="sumber">
+    <div class="sec-head"><h2>Sumber ekstraksi</h2><span class="src">langkah 1 · audit read-only</span></div>
+    <p class="sec-desc">Audit tidak mengubah aplikasi. Yang dibaca hanya berkas token dan komponen;
+    setiap nilai di situs ini menunjuk balik ke baris asalnya, jadi tidak ada token karangan.</p>
+    <div class="panel">
+      <div class="panel-bar"><span class="t">nara-app/ — yang diaudit</span><span class="sp"></span>
+        <span class="chip" style="border:0;background:var(--surface2)">izin: <b>read-only</b></span></div>
+      <div class="extract">
+        <div class="tree" aria-label="Pohon berkas codebase contoh">
+          <div class="row">▸ src/</div>
+          <div class="row ind">▾ styles/</div>
+          <div class="row ind2 hot">tokens.css<span class="tag">14 token</span></div>
+          <div class="row ind2 hot">typography.css<span class="tag">8 skala</span></div>
+          <div class="row ind2">reset.css</div>
+          <div class="row ind">▾ components/</div>
+          <div class="row ind2 hot">Button.tsx<span class="tag">5 varian</span></div>
+          <div class="row ind2 hot">Input.tsx</div>
+          <div class="row ind2 hot">Card.tsx</div>
+          <div class="row ind2 hot">Badge.tsx</div>
+          <div class="row ind">pages/ <span style="color:var(--faint)">(dilewati)</span></div>
+          <div class="row">package.json</div>
+        </div>
+        <div class="codeblock"><span class="c">/* src/styles/tokens.css — dibaca, tidak diubah */</span>
+<span class="k">:root</span> {
+  <span class="p">--color-primary</span>: <span class="hl"><span class="s">#5b5bd6</span></span>;   <span class="c">/* 47 pemakaian */</span>
+  <span class="p">--color-primary-hover</span>: <span class="s">#4a4ac4</span>;
+  <span class="p">--color-surface</span>: <span class="s">#ffffff</span>;
+  <span class="p">--color-border</span>: <span class="s">#e3e3e8</span>;
+  <span class="p">--color-text</span>: <span class="s">#17171c</span>;
+  <span class="p">--radius-md</span>: <span class="n">10px</span>;
+  <span class="p">--space-4</span>: <span class="n">16px</span>;
+}
+<span class="c">/* → tiap baris jadi satu kartu token di bawah,
+     lengkap dengan asal barisnya. */</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOKEN WARNA ============ -->
+  <section id="token">
+    <div class="sec-head"><h2>Token warna</h2><span class="src">src/styles/tokens.css</span></div>
+    <p class="sec-desc">Klik kartu untuk menyalin. Nilai mengikuti tema yang aktif — ganti tema di kanan atas
+    dan hex yang disalin ikut berubah, persis seperti token di aplikasi.</p>
+    <div class="toolbar">
+      <span class="lbl">Salin sebagai</span>
+      <div class="seg" role="group" aria-label="Format salin">
+        <button class="fmt" data-fmt="var" aria-pressed="true">var(--…)</button>
+        <button class="fmt" data-fmt="hex" aria-pressed="false">hex</button>
+        <button class="fmt" data-fmt="token" aria-pressed="false">nama token</button>
+      </div>
+      <span class="lbl" id="copyHint" style="font-family:var(--mono);font-size:12px">→ var(--color-primary)</span>
+    </div>
+    <div class="swatches" id="swatches"></div>
+    <div class="panel">
+      <div class="panel-bar"><span class="t">Skala primary · 100–900</span><span class="sp"></span><span class="src" style="font:500 12px var(--mono);color:var(--faint)">hover untuk hex · klik untuk salin</span></div>
+      <div style="padding:18px"><div class="scale" id="scale" style="margin-top:0"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ TIPOGRAFI ============ -->
+  <section id="tipografi">
+    <div class="sec-head"><h2>Tipografi</h2><span class="src">src/styles/typography.css · Inter / system</span></div>
+    <p class="sec-desc">Skala nyata dari aplikasi, dirender pada ukuran aslinya. Salin nama kelasnya untuk dipakai.</p>
+    <div class="panel"><div style="padding:6px 24px"><div class="typerows" id="typerows"></div></div></div>
+  </section>
+
+  <!-- ============ SPACING ============ -->
+  <section id="spacing">
+    <div class="sec-head"><h2>Spacing &amp; radius</h2><span class="src">basis 4px · tokens.css</span></div>
+    <p class="sec-desc">Kelipatan 4px dari <code>--space-1</code> sampai <code>--space-12</code>, plus empat radius yang benar-benar dipakai komponen.</p>
+    <div class="panel"><div style="padding:14px 24px 20px">
+      <div class="spacerows" id="spacerows"></div>
+      <div class="radiusrow" id="radiusrow"></div>
+    </div></div>
+  </section>
+
+  <!-- ============ BUTTON ============ -->
+  <section id="komponen">
+    <div class="sec-head"><h2>Button</h2><span class="src">src/components/Button.tsx · 5 varian × 3 ukuran</span></div>
+    <p class="sec-desc">Komponen hidup, bukan gambar: arahkan, klik, dan tab ke tombolnya. Matriks state di bawah
+    memaksa tiap keadaan tampil bersamaan untuk review visual.</p>
+    <div class="panel">
+      <div class="panel-bar">
+        <div class="tabs" role="tablist" aria-label="Tampilan Button">
+          <button role="tab" aria-selected="true" data-tab="btn-preview">Pratinjau</button>
+          <button role="tab" aria-selected="false" data-tab="btn-code">Kode</button>
+        </div>
+        <span class="sp"></span>
+        <span class="src" style="font:500 12px var(--mono);color:var(--faint)" id="clickCount">klik terhitung: 0</span>
+      </div>
+      <div id="btn-preview" class="preview">
+        <div class="btnrow" id="liveButtons">
+          <button class="btn btn-primary">Simpan perubahan</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn btn-danger">Hapus</button>
+        </div>
+        <div class="btnrow" style="margin-top:18px">
+          <button class="btn btn-primary btn-sm">Kecil · sm</button>
+          <button class="btn btn-primary">Sedang · md</button>
+          <button class="btn btn-primary btn-lg">Besar · lg</button>
+          <button class="btn btn-outline" id="loadingBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+            Unduh laporan
+          </button>
+        </div>
+      </div>
+      <div id="btn-code" class="hidden">
+        <div class="codeblock"><span class="c">// pemakaian persis seperti di nara-app</span>
+<span class="k">import</span> { Button } <span class="k">from</span> <span class="s">"@/components/Button"</span>;
+
+&lt;<span class="p">Button</span> variant=<span class="s">"primary"</span> size=<span class="s">"md"</span>&gt;Simpan perubahan&lt;/<span class="p">Button</span>&gt;
+&lt;<span class="p">Button</span> variant=<span class="s">"outline"</span> loading&gt;Unduh laporan&lt;/<span class="p">Button</span>&gt;
+&lt;<span class="p">Button</span> variant=<span class="s">"danger"</span> disabled&gt;Hapus&lt;/<span class="p">Button</span>&gt;</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-bar"><span class="t">Matriks state · primary</span><span class="sp"></span>
+        <button class="copybtn" id="stateToggle" aria-pressed="false">Paksa semua state: mati</button></div>
+      <div class="preview plain" style="background:var(--surface2)">
+        <div class="stategrid" id="stateGrid">
+          <div class="statecell"><button class="btn btn-primary">Default</button><span class="cap">default</span></div>
+          <div class="statecell"><button class="btn btn-primary" data-state="is-hover">Hover</button><span class="cap">hover</span></div>
+          <div class="statecell"><button class="btn btn-primary" data-state="is-focus">Focus</button><span class="cap">focus-visible</span></div>
+          <div class="statecell"><button class="btn btn-primary" data-state="is-active">Active</button><span class="cap">active</span></div>
+          <div class="statecell"><button class="btn btn-primary" disabled>Disabled</button><span class="cap">disabled</span></div>
+          <div class="statecell"><button class="btn btn-primary" disabled><span class="spinner"></span>Memuat</button><span class="cap">loading</span></div>
+        </div>
+      </div>
+      <table class="props">
+        <tr><th>Prop</th><th>Tipe</th><th>Default</th><th>Catatan dari kode</th></tr>
+        <tr><td>variant</td><td><span class="tp">"primary" | "secondary" | "outline" | "ghost" | "danger"</span></td><td><span class="df">"primary"</span></td><td>danger hanya untuk aksi destruktif</td></tr>
+        <tr><td>size</td><td><span class="tp">"sm" | "md" | "lg"</span></td><td><span class="df">"md"</span></td><td>tinggi 32 / 38 / 44px</td></tr>
+        <tr><td>loading</td><td><span class="tp">boolean</span></td><td><span class="df">false</span></td><td>spinner + nonaktifkan klik</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ INPUT / CARD / BADGE ============ -->
+  <section id="input">
+    <div class="sec-head"><h2>Input, Card &amp; Badge</h2><span class="src">Input.tsx · Card.tsx · Badge.tsx</span></div>
+    <p class="sec-desc">Validasi, pilihan, dan chip yang benar-benar bekerja — state error dan terpilih
+    diambil dari perilaku komponen aslinya.</p>
+    <div class="compgrid" style="margin-top:20px">
+      <div class="panel">
+        <div class="panel-bar"><span class="t">Input · validasi langsung</span></div>
+        <div class="preview plain" style="display:grid;gap:20px">
+          <div class="field" id="emailField">
+            <label for="email">Email kerja</label>
+            <div class="inputwrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <input class="input" id="email" type="email" placeholder="nama@perusahaan.id" autocomplete="off">
+            </div>
+            <p class="hint">Ketik email — validasi jalan saat itu juga.</p>
+            <p class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span id="emailErr">Format email belum benar.</span></p>
+          </div>
+          <div class="field">
+            <label for="nama">Nama tim</label>
+            <input class="input" id="nama" type="text" value="Tim Produk" >
+            <p class="hint">State terisi, siap diedit.</p>
+          </div>
+          <div class="field">
+            <label for="kunci">Kunci API <span class="badge badge-outline" style="margin-left:4px">hanya baca</span></label>
+            <input class="input" id="kunci" type="text" value="nara_live_••••••••4f2a" disabled>
+            <p class="hint">Disabled: tidak bisa difokus maupun diedit.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="panel" id="card">
+          <div class="panel-bar"><span class="t">Card · klik untuk memilih paket</span><span class="sp"></span>
+            <span class="src" style="font:500 12px var(--mono);color:var(--faint)" id="planNote">terpilih: Tim</span></div>
+          <div class="preview plain" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <button class="card plan" aria-pressed="false" data-plan="Dasar">
+              <span class="badge badge-soft">Dasar</span>
+              <div class="price">Rp0<small> /bln</small></div>
+              <p>3 proyek, token dasar, riwayat 30 hari.</p>
+            </button>
+            <button class="card plan" aria-pressed="true" data-plan="Tim">
+              <span class="badge badge-solid">Tim · populer</span>
+              <div class="price">Rp149rb<small> /bln</small></div>
+              <p>Proyek tak terbatas, diff maintain, review PR.</p>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="badge">
+          <div class="panel-bar"><span class="t">Badge · varian &amp; chip yang bisa dihapus</span></div>
+          <div class="preview plain">
+            <div class="btnrow" style="gap:9px">
+              <span class="badge badge-solid">Solid</span>
+              <span class="badge badge-soft">Soft</span>
+              <span class="badge badge-outline">Outline</span>
+              <span class="badge badge-success"><span class="bdot"></span>Sinkron</span>
+              <span class="badge badge-warning"><span class="bdot"></span>Drift</span>
+              <span class="badge badge-danger"><span class="bdot"></span>Gagal audit</span>
+            </div>
+            <div class="btnrow" style="gap:9px;margin-top:16px" id="chips">
+              <span class="badge badge-soft">token<input type="hidden"><button aria-label="Hapus filter token"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+              <span class="badge badge-soft">komponen<button aria-label="Hapus filter komponen"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+              <span class="badge badge-soft">maintain<button aria-label="Hapus filter maintain"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+              <button class="copybtn" id="chipReset">Atur ulang chip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIFF / MANIFEST ============ -->
+  <section id="diff">
+    <div class="sec-head"><h2 id="diffTitle">Manifest scaffold</h2><span class="src" id="diffSrc">mode build · berkas yang dibuat skill</span></div>
+    <p class="sec-desc" id="diffDesc">Scaffold pertama membuat situs dari nol di repo terpisah — aplikasi tidak disentuh.
+    Ganti ke mode <b>Maintain</b> di kanan atas untuk melihat apa yang terjadi saat aplikasi berubah setelahnya.</p>
+
+    <div class="panel" id="manifestPanel">
+      <div class="panel-bar"><span class="t">design-system/ — hasil scaffold</span><span class="sp"></span>
+        <span class="diffstat"><span class="add">+9 berkas</span> · <span style="color:var(--muted)">0 berkas aplikasi diubah</span></span></div>
+      <div class="manifest">
+        <div class="row"><span class="plus">+</span><b>tokens/warna.md</b> 14 token + asal baris<span class="st">dari tokens.css</span></div>
+        <div class="row"><span class="plus">+</span><b>tokens/tipografi.md</b> 8 skala<span class="st">dari typography.css</span></div>
+        <div class="row"><span class="plus">+</span><b>tokens/spacing.md</b> 8 spacing + 4 radius<span class="st">dari tokens.css</span></div>
+        <div class="row"><span class="plus">+</span><b>komponen/button.md</b> 5 varian, matriks state<span class="st">dari Button.tsx</span></div>
+        <div class="row"><span class="plus">+</span><b>komponen/input.md</b> validasi + error<span class="st">dari Input.tsx</span></div>
+        <div class="row"><span class="plus">+</span><b>komponen/card.md</b> state terpilih<span class="st">dari Card.tsx</span></div>
+        <div class="row"><span class="plus">+</span><b>komponen/badge.md</b> 6 varian<span class="st">dari Badge.tsx</span></div>
+        <div class="row"><span class="plus">+</span><b>sinkron.json</b> commit sumber a3f9c21<span class="st">penanda drift</span></div>
+        <div class="row"><span class="plus">+</span><b>README.md</b> cara maintain + aturan PR<span class="st">baru</span></div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="diffPanel">
+      <div class="panel-bar">
+        <span class="t">Diff maintain · a3f9c21 → b71e04d</span><span class="sp"></span>
+        <span class="diffstat"><span class="add">+2 baru</span> · <span class="chg">~3 berubah</span> · <span class="del">−1 dihapus</span></span>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="diff">
+        <thead><tr><th>Token / komponen</th><th>Perubahan di aplikasi</th><th>Dampak</th><th>Keputusan</th></tr></thead>
+        <tbody id="diffBody"></tbody>
+      </table>
+      </div>
+      <div style="padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--border)">
+        <span style="font-size:13.5px;color:var(--muted)" id="diffSummary">0 dari 6 drift diputuskan.</span>
+        <span style="flex:1"></span>
+        <button class="btn btn-outline btn-sm" id="acceptAll">Terima semua</button>
+        <button class="btn btn-primary btn-sm" id="toPr" disabled>Susun satu PR ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ALUR ============ -->
+  <section id="alur">
+    <div class="sec-head"><h2>Audit → scaffold → review PR</h2><span class="src">alur skill · 5 langkah</span></div>
+    <p class="sec-desc">Klik langkah untuk melihat detailnya, atau jalankan simulasinya. Ujungnya selalu sama:
+    <b>satu PR</b> yang direview manusia sebelum situs publik berubah.</p>
+
+    <div class="stepper" id="stepper">
+      <div class="fill" id="stepFill"></div>
+      <button class="step on" data-step="0"><span class="n">1</span><b>Intake</b><span>tanya hanya yang kurang</span></button>
+      <button class="step" data-step="1"><span class="n">2</span><b>Audit</b><span>read-only, ekstrak token</span></button>
+      <button class="step" data-step="2"><span class="n">3</span><b>Scaffold</b><span>token aplikasi menang</span></button>
+      <button class="step" data-step="3"><span class="n">4</span><b>Review</b><span>polish publik diperiksa</span></button>
+      <button class="step" data-step="4"><span class="n">5</span><b>Ship PR</b><span>satu PR tereview</span></button>
+    </div>
+
+    <div class="flowgrid">
+      <div class="panel">
+        <div class="panel-bar"><span class="t" id="stepTitle">1 · Intake</span><span class="sp"></span>
+          <button class="btn btn-primary btn-sm" id="runFlow">Jalankan simulasi</button></div>
+        <div style="padding:18px">
+          <p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.65" id="stepDesc"></p>
+          <div class="progress" style="margin-top:16px"><i id="flowProgress"></i></div>
+        </div>
+        <div class="log" id="flowLog" aria-live="polite"><span class="dim">$ design-system-from-codebase --mode build</span>
+<span class="dim">menunggu dijalankan… klik langkah atau "Jalankan simulasi".</span></div>
+      </div>
+
+      <div class="panel" id="prCard">
+        <div class="panel-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6M18 15v-3a3 3 0 0 0-3-3h-4"/></svg>
+          <span style="font-weight:650;font-size:14px" id="prTitle">feat(ds): scaffold design system dari nara-app</span>
+          <span class="sp"></span><span class="badge badge-success" id="prState">Open</span>
+        </div>
+        <div class="prmeta">
+          <span class="chip">branch <b>ds/scaffold-a3f9c21</b></span>
+          <span class="chip" id="prFiles"><b>+9</b> berkas</span>
+          <span class="chip">aplikasi diubah <b>0</b></span>
+        </div>
+        <div id="prChecks"></div>
+        <div style="padding:16px 18px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border)">
+          <button class="btn btn-outline" id="approveBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Approve sebagai reviewer</button>
+          <button class="btn btn-primary" id="mergeBtn" disabled>Merge PR</button>
+          <span style="font-size:12.5px;color:var(--faint);align-self:center" id="mergeHint">merge terkunci sampai semua cek lolos + approve</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATURAN KERAS ============ -->
+  <section id="aturan">
+    <div class="sec-head"><h2>Aturan keras</h2><span class="src">jebakan yang dicegah skill</span></div>
+    <div class="hardrules">
+      <div class="rule">
+        <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></span>
+        <b>Jangan mengarang token</b>
+        <p>Nilai yang tidak ada di kode tidak boleh muncul di situs. Setiap token menunjuk baris asalnya; yang tidak ketemu dilaporkan, bukan diisi tebakan.</p>
+      </div>
+      <div class="rule">
+        <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <b>Audit itu read-only</b>
+        <p>Codebase aplikasi tidak diubah selama ekstraksi. Situs design system hidup di repo/branch sendiri dan berubah hanya lewat PR.</p>
+      </div>
+      <div class="rule">
+        <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5"/></svg></span>
+        <b>Satu perubahan, satu PR</b>
+        <p>Bukan banyak PR kecil tanpa review menyeluruh. Drift maintain dikumpulkan, diputuskan per baris, lalu dikirim sebagai satu PR tereview.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b style="color:var(--text)">Tentang demo ini.</b> Implementasi orisinal perpustakaan untuk skill
+    <a href="https://github.com/julianromli/ai-skills/tree/main/skills/design-system-from-codebase">design-system-from-codebase</a>
+    dari koleksi julianromli/ai-skills (HEAD b5f7deb, dibaca 2026-12-15). Tidak ada lisensi eksplisit di sumber —
+    entri ini ringkasan + demo sendiri, teks/kode sumber tidak disalin.<br>
+    <b style="color:var(--text)">Deviasi:</b> “nara-app” adalah codebase contoh fiktif yang dibuat untuk demo ini;
+    tidak ada codebase nyata yang diaudit, dan PR di atas simulasi lokal. Alur, mode build/maintain, dan aturan
+    kerasnya mengikuti skill sumber. Dossier: <span style="font-family:var(--mono);font-size:12px">research/design-system-from-codebase.md</span>.
+  </footer>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- toast + copy ---------- */
+let toastTimer;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+async function copyText(text,label){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  toast('Disalin: '+(label||text));
+}
+
+/* ---------- data token (hasil "ekstraksi" nara-app) ---------- */
+const TOKENS=[
+ {name:'color-primary',       light:'#5b5bd6',dark:'#7c7ce8',use:47,src:'tokens.css:3', desc:'Aksi utama'},
+ {name:'color-primary-hover', light:'#4a4ac4',dark:'#8f8fee',use:12,src:'tokens.css:4', desc:'Hover primary'},
+ {name:'color-accent',        light:'#0e9f8a',dark:'#2dd4bf',use:9, src:'tokens.css:5', desc:'Aksen grafik'},
+ {name:'color-background',    light:'#fcfcfd',dark:'#101014',use:31,src:'tokens.css:6', desc:'Latar halaman'},
+ {name:'color-surface',       light:'#ffffff',dark:'#17171d',use:58,src:'tokens.css:7', desc:'Kartu & panel'},
+ {name:'color-surface-muted', light:'#f4f4f6',dark:'#1e1e26',use:26,src:'tokens.css:8', desc:'Latar sekunder'},
+ {name:'color-border',        light:'#e3e3e8',dark:'#26262f',use:64,src:'tokens.css:9', desc:'Garis pemisah'},
+ {name:'color-text',          light:'#17171c',dark:'#f2f2f6',use:112,src:'tokens.css:10',desc:'Teks utama'},
+ {name:'color-text-muted',    light:'#64646f',dark:'#a3a3b0',use:73,src:'tokens.css:11',desc:'Teks sekunder'},
+ {name:'color-success',       light:'#178a4c',dark:'#4ade80',use:14,src:'tokens.css:12',desc:'Berhasil / sinkron'},
+ {name:'color-warning',       light:'#b45309',dark:'#fbbf24',use:8, src:'tokens.css:13',desc:'Drift / peringatan'},
+ {name:'color-danger',        light:'#d92d20',dark:'#f87171',use:11,src:'tokens.css:14',desc:'Destruktif / error'},
+ {name:'color-info',          light:'#2563eb',dark:'#60a5fa',use:6, src:'tokens.css:15',desc:'Informasi'},
+ {name:'color-ring',          light:'#b9b9f2',dark:'#45457a',use:19,src:'tokens.css:16',desc:'Cincin fokus'},
+];
+const SCALE=[['100','#e6e6fb'],['200','#c9c9f5'],['300','#a3a3ec'],['400','#7c7ce8'],['500','#5b5bd6'],['600','#4a4ac4'],['700','#3b3ba3'],['800','#2e2e7d'],['900','#21215c']];
+const TYPE=[
+ ['text-display','40px / 1.1 · 700',40,700,'Design system dari kode'],
+ ['text-title','30px / 1.2 · 700',30,700,'Token yang hidup di aplikasi'],
+ ['text-heading','22px / 1.3 · 650',22,650,'Komponen terdokumentasi'],
+ ['text-subhead','17px / 1.45 · 600',17,600,'Satu PR untuk setiap perubahan'],
+ ['text-body','15px / 1.6 · 400',15,400,'Audit read-only, ekstrak apa adanya, review sebelum publik.'],
+ ['text-small','13px / 1.55 · 400',13,400,'Catatan kaki dan teks pendukung antarmuka.'],
+ ['text-caption','12px / 1.5 · 500',12,500,'LABEL · META · TIMESTAMP'],
+ ['text-mono','12.5px mono · 500',13,500,'--color-primary: #5b5bd6;'],
+];
+const SPACING=[1,2,3,4,5,6,8,12].map(n=>[n,n*4]);
+const RADII=[['radius-sm',6],['radius-md',10],['radius-lg',16],['radius-full',999]];
+
+let copyFmt='var';
+function fmtValue(tok){
+  const theme=document.documentElement.dataset.theme;
+  if(copyFmt==='hex') return tok[theme];
+  if(copyFmt==='token') return tok.name;
+  return 'var(--'+tok.name+')';
+}
+function renderSwatches(){
+  const theme=document.documentElement.dataset.theme;
+  $('#swatches').innerHTML=TOKENS.map((t,i)=>{
+    const hex=t[theme];
+    const lightFill=['#ffffff','#fcfcfd','#f4f4f6','#e3e3e8','#b9b9f2'].includes(hex.toLowerCase());
+    return `<button class="swatch" data-i="${i}" data-search="${t.name} ${t.desc}" aria-label="Salin token ${t.name}">
+      <span class="fill" style="background:${hex};${lightFill?'box-shadow:inset 0 0 0 1px var(--border2)':''};display:block">
+        <span class="copyhint">klik untuk salin</span></span>
+      <span class="info" style="display:block">
+        <span class="name">--${t.name}<span class="use">${t.use}×</span></span>
+        <span class="hex" style="display:block"><span style="text-transform:uppercase">${hex}</span> · ${t.desc}</span>
+        <span class="from" style="display:block">← src/styles/${t.src}</span>
+      </span></button>`;
+  }).join('');
+  $$('#swatches .swatch').forEach(el=>el.addEventListener('click',()=>{
+    const t=TOKENS[+el.dataset.i]; copyText(fmtValue(t));
+  }));
+}
+function renderScale(){
+  $('#scale').innerHTML=SCALE.map(([n,hex])=>
+    `<button style="background:${hex}" data-hex="${hex}" data-n="${n}" aria-label="Salin primary ${n} ${hex}"><span>${n}<br>${hex}</span></button>`).join('');
+  $$('#scale button').forEach(b=>b.addEventListener('click',()=>{
+    copyText(copyFmt==='hex'?b.dataset.hex:'var(--color-primary-'+b.dataset.n+')');
+  }));
+}
+function renderType(){
+  $('#typerows').innerHTML=TYPE.map(([cls,spec,size,weight,sample])=>`
+    <div class="typerow" data-search="${cls}">
+      <div class="spec"><b>.${cls}</b>${spec}</div>
+      <div class="sample" style="font-size:${size}px;font-weight:${weight};${cls==='text-mono'?'font-family:var(--mono)':''}">${sample}</div>
+      <button class="copybtn" data-copy="${cls}">Salin kelas</button>
+    </div>`).join('');
+  $$('#typerows [data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy)));
+}
+function renderSpacing(){
+  $('#spacerows').innerHTML=SPACING.map(([n,px])=>`
+    <button class="spacerow" data-copy="var(--space-${n})" style="background:none;border:0;border-bottom:1px solid var(--border);width:100%;text-align:left;color:var(--text)" data-search="space-${n}">
+      <span class="nm">--space-${n}</span>
+      <span class="bar" style="width:${px*2.4}px"></span>
+      <span class="val">${px}px</span>
+    </button>`).join('');
+  $('#radiusrow').innerHTML=RADII.map(([name,px])=>`
+    <button class="radiusbox" data-copy="var(--${name})" style="background:none;border:0;color:var(--text)" data-search="${name}">
+      <span class="box" style="display:block;border-radius:${px}px"></span>
+      <span class="nm" style="display:block">--${name}</span>
+      <span class="val" style="display:block">${px===999?'999px (pill)':px+'px'}</span>
+    </button>`).join('');
+  $$('#spacing [data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy)));
+}
+renderSwatches(); renderScale(); renderType(); renderSpacing();
+
+$$('.fmt').forEach(b=>b.addEventListener('click',()=>{
+  copyFmt=b.dataset.fmt;
+  $$('.fmt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#copyHint').textContent='→ '+fmtValue(TOKENS[0]);
+}));
+
+/* ---------- tema ---------- */
+$('#themeBtn').addEventListener('click',()=>{
+  const h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';
+  renderSwatches();
+  $('#copyHint').textContent='→ '+fmtValue(TOKENS[0]);
+  toast('Tema '+h.dataset.theme+' — nilai token ikut berganti');
+});
+</script>
+<script>
+/* ---------- komponen hidup ---------- */
+let clicks=0;
+$$('#liveButtons .btn').forEach(b=>b.addEventListener('click',()=>{
+  clicks++; $('#clickCount').textContent='klik terhitung: '+clicks;
+  toast('Button "'+b.textContent.trim()+'" diklik');
+}));
+$('#loadingBtn').addEventListener('click',function(){
+  if(this.disabled) return;
+  const orig=this.innerHTML;
+  this.disabled=true; this.innerHTML='<span class="spinner"></span>Mengunduh…';
+  setTimeout(()=>{ this.disabled=false; this.innerHTML=orig; toast('Laporan selesai diunduh (simulasi)'); },1600);
+});
+$$('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+  $$('[data-tab]').forEach(t=>t.setAttribute('aria-selected',t===tab));
+  $('#btn-preview').classList.toggle('hidden',tab.dataset.tab!=='btn-preview');
+  $('#btn-code').classList.toggle('hidden',tab.dataset.tab!=='btn-code');
+}));
+let forceStates=false;
+$('#stateToggle').addEventListener('click',function(){
+  forceStates=!forceStates;
+  this.setAttribute('aria-pressed',forceStates);
+  this.textContent='Paksa semua state: '+(forceStates?'nyala':'mati');
+  $$('#stateGrid [data-state]').forEach(b=>b.classList.toggle(b.dataset.state,forceStates));
+});
+const email=$('#email'), emailField=$('#emailField');
+email.addEventListener('input',()=>{
+  const v=email.value.trim();
+  emailField.classList.remove('invalid','valid'); email.classList.remove('is-error');
+  if(!v) return;
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ emailField.classList.add('valid'); }
+  else{ emailField.classList.add('invalid'); email.classList.add('is-error'); }
+});
+$$('.plan').forEach(card=>card.addEventListener('click',()=>{
+  $$('.plan').forEach(c=>c.setAttribute('aria-pressed',c===card));
+  $('#planNote').textContent='terpilih: '+card.dataset.plan;
+  toast('Paket '+card.dataset.plan+' terpilih');
+}));
+function bindChips(){
+  $$('#chips .badge button').forEach(b=>b.addEventListener('click',()=>{
+    const chip=b.closest('.badge'); const name=chip.textContent.trim();
+    chip.remove(); toast('Filter "'+name+'" dihapus');
+  }));
+}
+const chipsHTML=$('#chips').innerHTML;
+bindChips();
+$('#chips').addEventListener('click',e=>{
+  if(e.target.closest('#chipReset')){
+    $('#chips').innerHTML=chipsHTML; bindChips(); toast('Chip diatur ulang');
+  }
+});
+
+/* ---------- diff maintain ---------- */
+const DIFF=[
+ {kind:'changed',tok:'--color-primary',from:'tokens.css:3',old:'#5b5bd6',new:'#6d4bd8',oldSw:'#5b5bd6',newSw:'#6d4bd8',impact:'47 pemakaian · semua CTA'},
+ {kind:'changed',tok:'--radius-md',from:'tokens.css:18',old:'10px',new:'12px',impact:'Button, Input, Card'},
+ {kind:'changed',tok:'Button · tinggi md',from:'Button.tsx:22',old:'38px',new:'40px',impact:'target sentuh lebih lega'},
+ {kind:'added',tok:'--color-primary-soft',from:'tokens.css:5 (baru)',old:'—',new:'#efeafd',newSw:'#efeafd',impact:'latar badge soft'},
+ {kind:'added',tok:'Badge varian "soft"',from:'Badge.tsx:14 (baru)',old:'—',new:'soft',impact:'sudah dipakai 6 halaman'},
+ {kind:'removed',tok:'--color-info-legacy',from:'tokens.css:15 (dihapus)',old:'#7aa5f8',new:'—',oldSw:'#7aa5f8',impact:'0 pemakaian tersisa'},
+];
+const decisions=new Array(DIFF.length).fill(null);
+function renderDiff(){
+  $('#diffBody').innerHTML=DIFF.map((d,i)=>`
+   <tr class="${decisions[i]?'decided':''}" data-search="${d.tok}">
+     <td><span class="tok">${d.tok}</span><span class="tokfrom">${d.from}</span></td>
+     <td><div class="valcell">
+       ${d.oldSw?`<span class="sw" style="background:${d.oldSw}"></span>`:''}<span class="old">${d.old}</span>
+       <span class="arr">→</span>
+       ${d.newSw?`<span class="sw" style="background:${d.newSw}"></span>`:''}<b>${d.new}</b>
+       <span class="kind kind-${d.kind}">${{changed:'berubah',added:'baru',removed:'dihapus'}[d.kind]}</span>
+     </div></td>
+     <td style="color:var(--muted)">${d.impact}</td>
+     <td><div class="decide">
+       <button class="acc" data-i="${i}" data-v="accept" aria-pressed="${decisions[i]==='accept'}">Terima</button>
+       <button class="rej" data-i="${i}" data-v="reject" aria-pressed="${decisions[i]==='reject'}">Tolak</button>
+     </div></td>
+   </tr>`).join('');
+  $$('#diffBody .decide button').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;
+    decisions[i]=decisions[i]===b.dataset.v?null:b.dataset.v;
+    renderDiff(); updateDiffSummary();
+  }));
+}
+function decidedCount(){ return decisions.filter(Boolean).length; }
+function updateDiffSummary(){
+  const n=decidedCount(), acc=decisions.filter(d=>d==='accept').length;
+  $('#diffSummary').textContent=n+' dari '+DIFF.length+' drift diputuskan · '+acc+' diterima masuk PR.';
+  $('#toPr').disabled=n<DIFF.length;
+  if(document.documentElement.dataset.mode==='maintain') $('#driftVal').textContent=DIFF.length-n;
+  updatePrChecks();
+}
+renderDiff();
+$('#acceptAll').addEventListener('click',()=>{
+  decisions.fill('accept'); renderDiff(); updateDiffSummary();
+  toast('Semua drift diterima — siap disusun jadi satu PR');
+});
+$('#toPr').addEventListener('click',()=>{
+  document.querySelector('#alur').scrollIntoView({behavior:'smooth'});
+  setStep(3); toast('Satu PR disusun dari '+decisions.filter(d=>d==='accept').length+' perubahan diterima');
+});
+
+/* ---------- mode build / maintain ---------- */
+const MODE_TEXT={
+ build:{title:'Mode build — scaffold pertama dari codebase yang sudah jalan',
+   desc:'Belum ada situs design system. Skill mengaudit <code>nara-app</code> secara read-only, mengekstrak token + komponen apa adanya, lalu men-scaffold situs ini. Token aplikasi selalu menang atas default polish.',
+   sync:'sinkron · nara-app@a3f9c21',drift:'0'},
+ maintain:{title:'Mode maintain — aplikasi berubah, situs harus mengejar',
+   desc:'Sejak sinkron terakhir (<code>a3f9c21</code>) aplikasi bergerak ke <code>b71e04d</code>. Skill mengaudit ulang, menghitung drift, dan mengajukan tiap perubahan untuk diputuskan — lalu satu PR. Lihat tabel diff di bawah.',
+   sync:'drift terdeteksi · b71e04d',drift:String(DIFF.length-decidedCount())}
+};
+function setMode(mode){
+  const h=document.documentElement; h.dataset.mode=mode;
+  $('#modeBuild').setAttribute('aria-pressed',mode==='build');
+  $('#modeMaintain').setAttribute('aria-pressed',mode==='maintain');
+  $('#modeChip').textContent=mode;
+  $('#modeTitle').textContent=MODE_TEXT[mode].title;
+  $('#modeDesc').innerHTML=MODE_TEXT[mode].desc;
+  $('#syncText').textContent=MODE_TEXT[mode].sync;
+  $$('[data-build]').forEach(el=>el.textContent=el.dataset[mode]);
+  $('#driftVal').textContent=mode==='build'?'0':(DIFF.length-decidedCount());
+  $('#manifestPanel').classList.toggle('hidden',mode!=='build');
+  $('#diffPanel').classList.toggle('hidden',mode!=='maintain');
+  $('#diffTitle').textContent=mode==='build'?'Manifest scaffold':'Diff maintain';
+  $('#diffSrc').textContent=mode==='build'?'mode build · berkas yang dibuat skill':'mode maintain · a3f9c21 → b71e04d';
+  $('#diffDesc').innerHTML=mode==='build'
+    ? 'Scaffold pertama membuat situs dari nol di repo terpisah — aplikasi tidak disentuh. Ganti ke mode <b>Maintain</b> di kanan atas untuk melihat apa yang terjadi saat aplikasi berubah setelahnya.'
+    : 'Enam drift terdeteksi antara situs dan kode terbaru. Putuskan per baris — yang ditolak tidak masuk PR dan dicatat sebagai deviasi sadar, bukan hilang diam-diam.';
+  $('#diffNavLabel').textContent=mode==='build'?'Manifest scaffold':'Diff maintain';
+  $('#diffPill').classList.toggle('hidden',mode!=='maintain');
+  $('#prTitle').textContent=mode==='build'
+    ? 'feat(ds): scaffold design system dari nara-app'
+    : 'feat(ds): sinkronkan token & komponen ke b71e04d';
+  $('#prFiles').innerHTML=mode==='build'?'<b>+9</b> berkas':'<b>~4</b> berkas docs';
+  updatePrChecks();
+}
+$('#modeBuild').addEventListener('click',()=>setMode('build'));
+$('#modeMaintain').addEventListener('click',()=>{ setMode('maintain');
+  toast('Mode maintain: 6 drift menunggu keputusan di bagian Diff'); });
+
+/* ---------- alur + PR ---------- */
+const STEPS=[
+ {t:'1 · Intake',d:'Tanya hanya yang belum diketahui: repo mana, situsnya publik atau internal, dan siapa reviewer-nya. Sisanya dibaca dari kode, bukan ditanyakan.',
+  log:['<span class="hl2">intake</span> repo=nara-app publik=ya reviewer=@tim-produk','<span class="ok">✓</span> 3 pertanyaan, sisanya dari kode']},
+ {t:'2 · Audit read-only',d:'Pindai berkas token dan komponen tanpa mengubah apa pun. Hitung pemakaian tiap token supaya yang mati tidak ikut terdokumentasi.',
+  log:['<span class="hl2">audit</span> membaca src/styles/tokens.css … 14 token','<span class="hl2">audit</span> membaca src/components/ … 4 komponen, 0 berkas diubah','<span class="ok">✓</span> 0 token dikarang · semua berjejak baris']},
+ {t:'3 · Scaffold',d:'Bangun situs docs dari token asli aplikasi. Default polish (tipografi docs, layout) hanya mengisi celah — token aplikasi selalu menang.',
+  log:['<span class="hl2">scaffold</span> tokens/warna.md … 14 kartu','<span class="hl2">scaffold</span> komponen/button.md … matriks state','<span class="ok">✓</span> 9 berkas dibuat di repo design-system/']},
+ {t:'4 · Review sebelum PR',d:'Manusia memeriksa polish publik: kontras, contoh pakai, dan apakah ada nilai internal yang tidak boleh tampil. Di mode maintain, keputusan diff dicek di sini.',
+  log:['<span class="hl2">review</span> kontras teks/latar … lolos AA','<span class="warn">!</span> 1 token internal disembunyikan dari publik','<span class="ok">✓</span> siap diajukan sebagai satu PR']},
+ {t:'5 · Ship satu PR',d:'Semua perubahan masuk satu PR tereview. Setelah merge, penanda sinkron diperbarui ke commit terbaru supaya drift berikutnya terdeteksi.',
+  log:['<span class="hl2">pr</span> feat(ds): scaffold design system dari nara-app','<span class="ok">✓</span> merged · sinkron.json → a3f9c21']},
+];
+let curStep=0, approved=false, merged=false, running=false;
+function setStep(i){
+  curStep=i;
+  $$('#stepper .step').forEach((s,k)=>{
+    s.classList.toggle('on',k===i);
+    s.classList.toggle('done',k<i);
+    s.querySelector('.n').textContent=k<i?'✓':String(k+1);
+  });
+  $('#stepFill').style.width=(i/(STEPS.length-1)*80)+'%';
+  $('#stepTitle').textContent=STEPS[i].t;
+  $('#stepDesc').textContent=STEPS[i].d;
+  $('#flowProgress').style.width=((i+1)/STEPS.length*100)+'%';
+}
+$$('#stepper .step').forEach(s=>s.addEventListener('click',()=>{
+  const i=+s.dataset.step; setStep(i);
+  $('#flowLog').innerHTML=STEPS[i].log.join('\n');
+}));
+setStep(0);
+$('#flowLog').innerHTML=STEPS[0].log.join('\n');
+
+$('#runFlow').addEventListener('click',async function(){
+  if(running) return; running=true; this.disabled=true; this.textContent='Berjalan…';
+  const log=$('#flowLog'); log.innerHTML='<span class="dim">$ design-system-from-codebase --mode '+document.documentElement.dataset.mode+'</span>';
+  for(let i=0;i<STEPS.length;i++){
+    setStep(i);
+    for(const line of STEPS[i].log){
+      await new Promise(r=>setTimeout(r,340));
+      log.innerHTML+='\n'+line; log.scrollTop=log.scrollHeight;
+    }
+    await new Promise(r=>setTimeout(r,260));
+  }
+  log.innerHTML+='\n<span class="ok">selesai — satu PR menunggu review manusia di kanan.</span>';
+  log.scrollTop=log.scrollHeight;
+  running=false; this.disabled=false; this.textContent='Jalankan lagi';
+  toast('Simulasi selesai: audit → scaffold → satu PR');
+});
+
+function prCheckData(){
+  const mode=document.documentElement.dataset.mode;
+  return [
+   {label:'Audit read-only — aplikasi tidak diubah',sub:'0 berkas nara-app tersentuh',done:true,who:'skill'},
+   {label:mode==='build'?'Semua token berjejak ke baris asal':'Semua drift diputuskan per baris',
+    sub:mode==='build'?'14 token · 0 dikarang':decidedCount()+'/'+DIFF.length+' diputuskan',
+    done:mode==='build'||decidedCount()===DIFF.length,who:'skill'},
+   {label:'Polish publik diperiksa manusia',sub:'kontras AA · token internal disembunyikan',done:approved,who:'reviewer'},
+   {label:'Satu PR, bukan banyak PR kecil',sub:mode==='build'?'9 berkas dalam 1 PR':'perubahan diterima dalam 1 PR',done:true,who:'skill'},
+  ];
+}
+function updatePrChecks(){
+  const checks=prCheckData();
+  $('#prChecks').innerHTML=checks.map(c=>`
+    <div class="check ${c.done?'done':''}">
+      <span class="box">${c.done?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':''}</span>
+      <div>${c.label}<small>${c.sub}</small></div>
+      <span class="who">${c.who}</span>
+    </div>`).join('');
+  const allDone=checks.every(c=>c.done);
+  $('#mergeBtn').disabled=!(allDone&&approved&&!merged);
+  $('#mergeHint').textContent=merged?'sudah merge · penanda sinkron diperbarui'
+    : allDone&&approved?'semua cek lolos — siap merge'
+    : 'merge terkunci sampai semua cek lolos + approve';
+}
+$('#approveBtn').addEventListener('click',function(){
+  approved=!approved;
+  this.innerHTML=approved?'✓ Approved — klik untuk batalkan':'Approve sebagai reviewer';
+  updatePrChecks();
+  toast(approved?'PR di-approve reviewer':'Approval dibatalkan');
+});
+$('#mergeBtn').addEventListener('click',function(){
+  merged=true; this.disabled=true; this.textContent='Merged ✓';
+  const st=$('#prState'); st.textContent='Merged'; st.className='badge badge-soft';
+  $('#syncText').textContent='sinkron · nara-app@'+(document.documentElement.dataset.mode==='build'?'a3f9c21':'b71e04d');
+  setStep(4); updatePrChecks();
+  toast('PR merge — situs design system kini sinkron dengan kode');
+});
+updatePrChecks(); updateDiffSummary();
+
+/* ---------- pencarian nav + scrollspy ---------- */
+$('#navSearch').addEventListener('input',function(){
+  const q=this.value.trim().toLowerCase();
+  $$('[data-search]').forEach(el=>{
+    el.style.display=!q||el.dataset.search.toLowerCase().includes(q)?'':'none';
+  });
+  if(q) document.querySelector('#token').scrollIntoView({behavior:'smooth'});
+});
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); $('#navSearch').focus(); }
+});
+const spy=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      $$('#sidenav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px'});
+$$('main section[id], main#atas').forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>

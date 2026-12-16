@@ -1,126 +1,595 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Design Engineer Router — demo CSL</title><style>
-:root{--paper:#f8f1e2;--ink:#2a1e0c;--acc:#b45309;--acc2:#f5c86b;--card:#fffdf6;--line:#e6d5b4;--mut:#77644a;--stage:#241505;--stageink:#fff3da}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">partial terhalang</span>
-<h1>Design Engineer Router</h1><p class="sub">Router yang berjalan di awal setiap tugas desain/UI/motion/copy: memilih skill emil-* (paket design engineering Emil Kowalski) yang relevan dan menjalankan pemeriksaannya tanpa diminta; skill Jakub Krehel jadi opini kedua. Paket emil-* sendiri tidak termasuk repo. [VERIFIED frontmatter + README sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Router skill emil-* · proaktif tanpa diminta</div>
-<h2>Pilih skill desain yang tepat di awal tugas</h2>
+<title>Design Engineer Router — demo CSL</title>
+<style>
+:root{
+  --paper:#fafafa;--card:#fff;--ink:#171717;--mut:#666;--faint:#999;
+  --line:#eaeaea;--line2:#dcdcdc;--acc:#0070f3;--acc-soft:#e8f1fe;
+  --ok:#067647;--ok-soft:#e6f4ec;--warn:#b54708;--warn-soft:#fdf0e2;
+  --dark:#0a0a0a;--ease:cubic-bezier(.23,1,.32,1);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#fff}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Peta emil-*</b><span>skill Emil Kowalski dipetakan per jenis tugas UI</span></div></div><div class="item"><span class="n">2</span><div><b>Pass proaktif</b><span>pemeriksaan selalu jalan tanpa diminta</span></div></div><div class="item"><span class="n">3</span><div><b>Opini kedua</b><span>skill Jakub Krehel sebagai pembanding</span></div></div><div class="item"><span class="n">4</span><div><b>Delegasi</b><span>router ikut terbawa saat tugas didelegasikan</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+/* ---------- header ---------- */
+header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);
+  backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.hwrap{max-width:1320px;margin:auto;padding:14px 32px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--dark);color:#fff;
+  display:grid;place-items:center;font:700 13px ui-monospace,monospace;flex:0 0 28px}
+.cat{font:600 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid #f0c9a0;background:var(--warn-soft);
+  color:var(--warn);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.hwrap .sp{flex:1}
+.hlink{font-size:13px;color:var(--mut);text-decoration:none}
+.hlink:hover{color:var(--ink)}
+
+.hero{max-width:1320px;margin:auto;padding:34px 32px 6px}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.05;margin:0 0 10px;font-weight:700}
+h1 .thin{color:var(--faint);font-weight:500}
+.sub{color:var(--mut);max-width:820px;margin:0;font-size:16px}
+.honest{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:var(--warn-soft);
+  border:1px solid #f0c9a0;border-radius:12px;padding:13px 16px;max-width:920px;font-size:13.5px;color:#7a3a06}
+.honest b{white-space:nowrap}
+.honest .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-top:6px}
+
+/* ---------- layout ---------- */
+main{max-width:1320px;margin:auto;padding:22px 32px 10px;
+  display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:1fr}.hero,main{padding-left:16px;padding-right:16px}.hwrap{padding:12px 16px}}
+.col-in{position:sticky;top:78px;display:grid;gap:16px}
+@media(max-width:980px){.col-in{position:static}}
+.col-out{display:grid;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+.card h2{margin:0 0 4px;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.card h2 .step{font:700 11px ui-monospace,monospace;color:#fff;background:var(--dark);
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:0 0 20px}
+.card .hint{color:var(--mut);font-size:13px;margin:0 0 14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ---------- input ---------- */
+textarea{width:100%;min-height:86px;resize:vertical;border:1px solid var(--line2);border-radius:12px;
+  padding:12px 14px;font:inherit;font-size:14.5px;background:#fff;transition:border-color .16s,box-shadow .16s}
+textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+textarea::placeholder{color:var(--faint)}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.preset{font-size:12.5px;font-weight:550;border:1px solid var(--line2);background:#fff;color:var(--mut);
+  border-radius:99px;padding:6px 12px;transition:all .16s var(--ease)}
+.preset:hover{border-color:var(--ink);color:var(--ink)}
+.preset:active{transform:scale(.97)}
+.detect{font-size:12px;color:var(--acc);margin-top:10px;font-weight:550}
+.detect:empty{display:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:#fff;
+  border-radius:99px;padding:8px 14px 8px 11px;font-size:13.5px;font-weight:550;color:var(--mut);
+  transition:all .18s var(--ease);user-select:none}
+.chip .g{font-size:13px;width:16px;text-align:center;opacity:.75}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.chip[aria-pressed="true"] .g{opacity:1}
+.chip .auto{font:700 9px ui-monospace,monospace;letter-spacing:.08em;background:var(--acc);
+  color:#fff;border-radius:4px;padding:2px 5px;display:none}
+.chip.auto-on .auto{display:inline-block}
+
+/* switches */
+.switchrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.switchrow:first-of-type{border-top:none;padding-top:2px}
+.switchrow .tx{flex:1;min-width:0}
+.switchrow b{display:block;font-size:14px;font-weight:600}
+.switchrow span{font-size:12.5px;color:var(--mut);display:block;line-height:1.4}
+.sw{flex:0 0 44px;width:44px;height:26px;border-radius:99px;border:none;background:#d4d4d4;
+  position:relative;transition:background .2s var(--ease);padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s var(--ease)}
+.sw[aria-checked="true"]{background:var(--dark)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.sw:active::after{width:24px}
+.sw[aria-checked="true"]:active::after{transform:translateX(14px)}
+
+/* ---------- route diagram ---------- */
+.route{display:flex;align-items:center;gap:0;overflow-x:auto;padding:6px 2px 2px;scrollbar-width:none}
+.route::-webkit-scrollbar{display:none}
+.node{flex:0 1 88px;text-align:center;min-width:70px}
+.node .ic{width:42px;height:42px;margin:0 auto 6px;border-radius:12px;border:1px solid var(--line2);
+  background:#fff;display:grid;place-items:center;font-size:17px;color:var(--faint);
+  transition:all .3s var(--ease)}
+.node b{display:block;font-size:12px;font-weight:600;color:var(--faint);transition:color .3s}
+.node small{display:block;font:600 10px ui-monospace,monospace;color:var(--faint);letter-spacing:.04em}
+.node.on .ic{border-color:var(--dark);background:var(--dark);color:#fff;transform:translateY(-2px);
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.node.on b{color:var(--ink)}
+.node.blocked .ic{border-color:#f0c9a0;background:var(--warn-soft);color:var(--warn)}
+.wire{flex:1 1 16px;min-width:14px;height:2px;background:var(--line2);position:relative;top:-16px;border-radius:2px;overflow:hidden}
+.wire i{position:absolute;inset:0;background:var(--dark);transform:scaleX(0);transform-origin:left;
+  transition:transform .45s var(--ease)}
+.wire.on i{transform:scaleX(1)}
+.wire .pulse{position:absolute;top:0;left:0;width:14px;height:100%;background:var(--acc);
+  opacity:0;border-radius:2px}
+.wire.on .pulse{opacity:1;animation:travel 1.6s var(--ease) infinite}
+@keyframes travel{0%{left:-14px}70%,100%{left:100%}}
+
+/* ---------- skill map ---------- */
+.empty{border:1.5px dashed var(--line2);border-radius:12px;padding:26px 20px;text-align:center;color:var(--mut)}
+.empty .big{font-size:26px;display:block;margin-bottom:6px;color:var(--faint)}
+.empty b{color:var(--ink)}
+.skills{display:grid;gap:10px}
+.skill{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
+  padding:15px 16px;background:#fff;animation:rise .38s var(--ease) both}
+.skill.primary{border-color:var(--dark);box-shadow:0 10px 26px -16px rgba(0,0,0,.35)}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.skill .rank{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font:700 13px ui-monospace,monospace;background:#f2f2f2;color:var(--mut)}
+.skill.primary .rank{background:var(--dark);color:#fff}
+.skill .body{flex:1;min-width:0}
+.skill .name{font:650 14.5px ui-monospace,monospace;letter-spacing:-.01em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font:700 9.5px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;
+  border-radius:5px;padding:2.5px 6px}
+.tag.pri{background:var(--dark);color:#fff}
+.tag.sup{background:#f2f2f2;color:var(--mut)}
+.tag.slot{background:var(--acc-soft);color:var(--acc)}
+.skill .why{color:var(--mut);font-size:13.5px;margin-top:3px}
+.skill .check{font-size:13px;margin-top:8px;color:var(--ink)}
+.skill .check::before{content:"→ ";color:var(--acc);font-weight:700}
+.mapnote{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:11px;line-height:1.55}
+
+/* ---------- passes ---------- */
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar{flex:1;height:7px;border-radius:99px;background:#eee;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;
+  transition:width .45s var(--ease)}
+.progress .pct{font:700 13px ui-monospace,monospace;min-width:76px;text-align:right}
+.passes{display:grid;gap:2px}
+.pass{display:flex;gap:12px;align-items:flex-start;padding:10px 11px;border-radius:11px;
+  cursor:pointer;transition:background .15s;animation:rise .35s var(--ease) both}
+.pass:hover{background:#f7f7f7}
+.pass input{appearance:none;flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--line2);
+  border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:all .18s var(--ease)}
+.pass input:checked{background:var(--ok);border-color:var(--ok)}
+.pass input:checked::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.pass input:active{transform:scale(.9)}
+.pass .tx{flex:1;min-width:0}
+.pass b{font-size:14px;font-weight:600;display:block;transition:color .2s}
+.pass span{font-size:12.5px;color:var(--mut);display:block;line-height:1.45}
+.pass.done b{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
+.pass .src{flex:0 0 auto;font:700 9.5px ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;
+  border-radius:5px;padding:3px 6px;margin-top:2px}
+.src.always{background:var(--warn-soft);color:var(--warn)}
+.src.cat{background:#f2f2f2;color:var(--mut)}
+.alldone{display:none;margin-top:12px;background:var(--ok-soft);color:var(--ok);border-radius:11px;
+  padding:11px 14px;font-size:13.5px;font-weight:600}
+.alldone.show{display:block;animation:rise .35s var(--ease) both}
+
+/* ---------- second opinion / delegation ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+.verdict{display:inline-flex;align-items:center;gap:7px;font:700 11px ui-monospace,monospace;
+  letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:5px 11px;margin-bottom:11px}
+.verdict.must{background:var(--dark);color:#fff}
+.verdict.opt{background:#f2f2f2;color:var(--mut)}
+.duo p{color:var(--mut);font-size:13.5px;margin:0 0 9px;line-height:1.6}
+.duo p b{color:var(--ink)}
+.duo ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:1.65}
+.brief{background:var(--dark);color:#e8e8e8;border-radius:12px;padding:15px 16px;
+  font:12.5px/1.65 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;
+  overflow:auto}
+.brief .k{color:#7cc4ff}.brief .c{color:#8a8a8a}
+.copybtn{margin-top:11px;background:var(--dark);color:#fff;border:none;border-radius:99px;
+  padding:9px 18px;font-size:13.5px;font-weight:600;transition:all .18s var(--ease)}
+.copybtn:hover{background:#333}.copybtn:active{transform:scale(.97)}
+.copybtn.copied{background:var(--ok)}
+
+/* blocked state */
+.blocked-box{display:none;background:var(--warn-soft);border:1px solid #f0c9a0;border-radius:14px;
+  padding:18px 20px;color:#7a3a06;font-size:14px;line-height:1.6}
+.blocked-box.show{display:block;animation:rise .35s var(--ease) both}
+.blocked-box b{font-size:15px}
+.dimmed{opacity:.38;pointer-events:none;filter:saturate(.4);transition:opacity .3s}
+
+footer{max-width:1320px;margin:auto;padding:14px 32px 36px;color:var(--mut);font-size:13px;line-height:1.65}
+footer a{color:var(--acc);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:980px){footer{padding-left:16px;padding-right:16px}}
+@media(max-width:520px){.cat{display:none}.hero{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style></head><body>
+
+<header><div class="hwrap">
+  <span class="logo">⇄</span>
+  <span class="cat">web-ui · julianromli/ai-skills</span>
+  <span class="badge">partial terhalang</span>
+  <span class="sp"></span>
+  <a class="hlink" href="https://github.com/julianromli/ai-skills/tree/main/skills/design-engineer-router">Sumber ↗</a>
+</div></header>
+
+<section class="hero">
+  <h1>Design Engineer Router <span class="thin">— skill tepat, sebelum kode ditulis.</span></h1>
+  <p class="sub">Router yang berjalan di awal setiap tugas desain/UI/motion/copy: memilih skill
+  <span class="mono">emil-*</span> (paket design engineering Emil Kowalski) yang relevan dan menjalankan
+  pemeriksaannya tanpa diminta; skill Jakub Krehel jadi opini kedua. Coba rutekan tugasmu di bawah.</p>
+  <div class="honest"><span class="dot"></span><div><b>Jujur soal batasnya:</b>
+  paket <span class="mono">emil-*</span> sendiri <b>tidak termasuk repo sumber</b> (dinyatakan README-nya),
+  jadi nama skill persisnya tidak bisa diverifikasi di sini. Demo ini memetakan <b>slot fungsional</b> —
+  nama aslinya mengikuti paket yang terpasang di mesinmu. Matikan sakelar “paket terpasang” untuk melihat
+  router kosong, jebakan nomor satu skill ini.</div></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Deteksi tugas desain/UI/motion/copy</li><li>Petakan ke skill emil-* yang relevan</li><li>Jalankan pass proaktif yang selalu wajib</li><li>Ambil opini kedua dari skill Jakub Krehel</li><li>Teruskan router saat mendelegasikan</li></ol>
-<div class="note"><b>Contoh pakai.</b> Meminta tombol baru: router otomatis menjalankan pemeriksaan motion dan permukaan sebelum kode ditulis.</div>
-<div class="note"><b>Deviasi demo.</b> Paket emil-* tidak termasuk repo sumber (dinyatakan README), jadi inti yang dirutekan tidak bisa diverifikasi di sini.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/design-engineer-router">github.com/julianromli/ai-skills/skills/design-engineer-router</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/design-engineer-router.md.</footer>
+
+<main>
+  <!-- ============ INPUT ============ -->
+  <div class="col-in">
+    <section class="card">
+      <h2><span class="step">1</span> Tugasnya apa?</h2>
+      <p class="hint">Tulis bebas — router mendeteksi sinyalnya, atau pilih jenis tugas manual.</p>
+      <textarea id="task" placeholder="cth. Buat tombol checkout baru, modalnya terasa kaku, labelnya juga belum enak dibaca…"></textarea>
+      <div class="detect" id="detect" aria-live="polite"></div>
+      <div class="presets" id="presets"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Jenis tugas</h2>
+      <p class="hint">Bisa lebih dari satu. Urutan pilihan = urutan prioritas rute.</p>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span> Konteks</h2>
+      <p class="hint">Requirements &amp; kondisi yang mengubah rute.</p>
+      <div id="switches"></div>
+    </section>
+  </div>
+
+  <!-- ============ OUTPUT ============ -->
+  <div class="col-out">
+    <section class="card" aria-label="Diagram rute">
+      <div class="route" id="route"></div>
+    </section>
+
+    <div class="blocked-box" id="blocked" role="alert">
+      <b>Router kosong — paket emil-* belum terpasang.</b><br>
+      Inilah jebakan yang dicatat skill sumber: router berjalan, tapi tidak ada skill yang bisa dipilih,
+      jadi pemeriksaan proaktif tidak pernah terjadi dan tugas lanjut tanpa standar design-engineering.
+      Pasang paket <span class="mono">emil-*</span> (di luar repo ini) lalu rutekan ulang.
+    </div>
+
+    <section class="card" id="mapcard">
+      <h2><span class="step">4</span> Peta skill terpilih</h2>
+      <p class="hint">How to pick: satu skill utama memimpin, sisanya pendukung — bukan semua sekaligus.</p>
+      <div id="map"></div>
+      <p class="mapnote">Label <span class="tag slot">slot emil-*</span> adalah slot fungsional orisinal demo ini.
+      Repo sumber hanya memuat router-nya (satu berkas <span class="mono">SKILL.md</span>, 554 kata);
+      daftar nama skill <span class="mono">emil-*</span> ada di paket terpasang, bukan di repo — karena itu
+      status entri ini <b>partial terhalang</b>, bukan 1:1.</p>
+    </section>
+
+    <section class="card" id="passcard">
+      <h2><span class="step">5</span> Proactive passes — selalu, tanpa diminta</h2>
+      <p class="hint">Pemeriksaan yang wajib jalan di setiap tugas, ditambah pass khusus jenis tugas terpilih.
+      Centang saat selesai diperiksa.</p>
+      <div class="progress"><div class="bar"><i id="barfill"></i></div>
+        <span class="pct" id="pct">0 / 0 pass</span></div>
+      <div class="passes" id="passes"></div>
+      <div class="alldone" id="alldone">Semua pass selesai — tugas boleh lanjut ke implementasi / review.</div>
+    </section>
+
+    <div class="duo">
+      <section class="card" id="secondcard">
+        <h2><span class="step">6</span> Second opinion</h2>
+        <p class="hint">Skill Jakub Krehel sebagai pembanding independen.</p>
+        <div id="second"></div>
+      </section>
+
+      <section class="card" id="delegcard">
+        <h2><span class="step">7</span> Saat mendelegasikan</h2>
+        <p class="hint">Router ikut terbawa — tempel brief ini ke tugas subagent/kolaborator.</p>
+        <div class="brief" id="brief"></div>
+        <button class="copybtn" id="copy" type="button">Salin brief delegasi</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/design-engineer-router">github.com/julianromli/ai-skills/skills/design-engineer-router</a>
+  (HEAD b5f7deb, dibaca 2026-12-15). Struktur SKILL.md sumber: Requirements · How to pick · Map of the emil skills ·
+  Proactive passes (always, unasked) · Second opinion · When delegating.<br>
+  Lisensi: tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan
+  orisinal + atribusi; teks sumber tidak disalin. Demo implementasi orisinal perpustakaan.
+  Dossier: <span class="mono">research/design-engineer-router.md</span>.
+</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+const $=s=>document.querySelector(s);
+
+/* ---- data: slot fungsional (bukan nama skill asli — paket tidak di repo) ---- */
+const CATS=[
+ {id:"komponen",g:"▦",label:"Komponen UI baru",slot:"komponen & permukaan",
+  why:"Tugas membangun elemen baru: standar permukaan, state, dan detail mikro ditentukan di sini dulu.",
+  check:"Definisikan semua state sebelum styling: default, hover, active, focus, disabled, loading.",
+  kw:["tombol","button","komponen","card","kartu","badge","chip","avatar","input baru","elemen baru","widget"],
+  passes:[["Radius & bayangan konsisten","Samakan radius sudut dan elevasi dengan komponen sekelas di sistem yang ada."],
+          ["Target sentuh ≥ 44px","Area klik/sentuh minimum, termasuk ikon kecil di dalam komponen."]]},
+ {id:"motion",g:"∿",label:"Motion / animasi",slot:"motion & animasi",
+  why:"Gerakan adalah rasa kualitas paling cepat terasa — durasi dan easing dipilih sadar, bukan default.",
+  check:"Animasi hanya transform/opacity; durasi UI 150–300ms; easing keluar cepat, bukan linear.",
+  kw:["animasi","motion","transisi","kaku","bergerak","hover effect","easing","spring","fade","slide","muncul","hilang"],
+  passes:[["Reduced-motion dihormati","prefers-reduced-motion mematikan/menyederhanakan gerakan non-esensial."],
+          ["Tidak menganimasikan layout","Hindari animasi width/height/top; pakai transform agar 60fps."],
+          ["Interupsi mulus","Animasi bisa dibalik di tengah jalan tanpa lompat (transisi, bukan keyframe kaku)."]]},
+ {id:"layout",g:"▤",label:"Layout & spacing",slot:"layout & spacing",
+  why:"Jarak dan ritme menentukan apakah halaman terasa rapi atau acak sebelum warna dibaca.",
+  check:"Pakai skala spacing yang sama di semua arah; kelompokkan dengan jarak, bukan garis.",
+  kw:["layout","spacing","jarak","margin","padding","grid","rapi","berantakan","alignment","sejajar","halaman"],
+  passes:[["Skala spacing tunggal","Semua jarak kelipatan basis yang sama (mis. 4/8px), tanpa angka ajaib."],
+          ["Ritme vertikal","Jarak antar-seksi > jarak di dalam seksi, konsisten sampai bawah halaman."]]},
+ {id:"tipografi",g:"Aa",label:"Tipografi",slot:"tipografi",
+  why:"Teks adalah antarmuka: hierarki ukuran/berat memandu mata sebelum konten dibaca.",
+  check:"Hierarki jelas dalam 3 tingkat; line-height longgar untuk body, rapat untuk judul besar.",
+  kw:["font","tipografi","teks","judul","heading","ukuran huruf","line-height","dibaca","keterbacaan"],
+  passes:[["Kontras & ukuran minimum","Body ≥ 14px di UI padat; kontras lolos WCAG AA untuk teks kecil."],
+          ["Panjang baris terkendali","45–75 karakter per baris untuk paragraf; jangan full-width membentang."]]},
+ {id:"warna",g:"◐",label:"Warna & permukaan",slot:"warna, bayangan & permukaan",
+  why:"Permukaan (border, bayangan, latar) memberi kedalaman tanpa dekorasi berlebih.",
+  check:"Satu aksen utama; border hairline + bayangan lembut, bukan keduanya keras.",
+  kw:["warna","color","bayangan","shadow","border","gelap","terang","dark mode","tema","gradien","permukaan"],
+  passes:[["Mode gelap diperiksa","Permukaan dan bayangan diuji di tema gelap, bukan sekadar invert."],
+          ["Warna bukan satu-satunya sinyal","Status error/sukses juga dibedakan ikon/teks, bukan merah-hijau saja."]]},
+ {id:"copy",g:"¶",label:"Copy / microcopy",slot:"copy & microcopy",
+  why:"Label tombol dan pesan error adalah desain: kata yang tepat mengurangi ragu pengguna.",
+  check:"Label aksi menyebut hasil (“Simpan perubahan”), bukan generik (“OK” / “Submit”).",
+  kw:["copy","label","tulisan","kata","microcopy","pesan error","placeholder","cta","headline","kalimat"],
+  passes:[["Pesan error membantu","Sebut apa yang salah + cara memperbaikinya, tanpa menyalahkan pengguna."],
+          ["Nada konsisten","Satu suara di semua label; hindari campuran formal-santai dalam satu alur."]]},
+ {id:"form",g:"☑",label:"Form & interaksi",slot:"form & state interaksi",
+  why:"Form adalah tempat kepercayaan diuji: validasi, fokus, dan umpan balik harus terasa adil.",
+  check:"Validasi saat blur/submit, bukan tiap ketikan; fokus pindah ke error pertama.",
+  kw:["form","formulir","validasi","login","daftar","checkout","dropdown","select","checkbox","isian"],
+  passes:[["Keyboard penuh","Seluruh alur bisa diselesaikan tanpa mouse; urutan Tab masuk akal."],
+          ["State sibuk jelas","Tombol submit menunjukkan proses dan mencegah kirim ganda."]]},
+ {id:"navigasi",g:"☰",label:"Navigasi / menu",slot:"navigasi & menu",
+  why:"Navigasi yang baik tidak disadari: pengguna selalu tahu di mana dan bisa ke mana.",
+  check:"Lokasi aktif selalu terlihat; menu bisa ditutup Esc dan klik di luar.",
+  kw:["navigasi","menu","sidebar","navbar","tab","breadcrumb","drawer","modal","dialog","popup","overlay"],
+  passes:[["Fokus terkelola","Modal/drawer menangkap fokus dan mengembalikannya ke pemicu saat tutup."],
+          ["Label bisa dipindai","Nama menu memakai kata pengguna, bukan istilah internal tim."]]},
+ {id:"state",g:"◌",label:"Loading / empty / error",slot:"state kosong & umpan balik",
+  why:"State tepi adalah kesan pertama saat data belum ada — dan yang paling sering dilupakan.",
+  check:"Skeleton menyerupai bentuk konten akhir; empty state menawarkan langkah berikutnya.",
+  kw:["loading","kosong","empty","error state","skeleton","spinner","gagal","tidak ada data"],
+  passes:[["Tanpa lompatan layout","Ruang state dicadangkan agar konten tidak menggeser halaman (CLS)."],
+          ["Jalan keluar selalu ada","Setiap error/kosong punya aksi pemulihan yang jelas."]]},
+ {id:"review",g:"◎",label:"Review / polish UI",slot:"review & polish",
+  why:"Tugas menilai UI yang sudah ada: router mengarahkan audit, bukan membangun ulang.",
+  check:"Audit per permukaan: spacing, state, motion, copy — catat temuan sebelum mengubah.",
+  kw:["review","audit","polish","perbaiki tampilan","cek ui","evaluasi","kritik","terasa kurang","jelek"],
+  passes:[["Bandingkan sebelum–sesudah","Screenshot pasangan di viewport sama; perubahan dinilai dari bukti visual."],
+          ["Prioritas dampak","Perbaiki yang paling terasa pengguna dulu, bukan yang paling mudah."]]},
+];
+const ALWAYS=[
+ ["Konsistensi dengan sistem existing","Spacing, radius, dan warna mengikuti pola yang sudah ada — jangan ciptakan dialek baru."],
+ ["State lengkap","Hover, focus-visible, active, disabled, dan loading didefinisikan, bukan hanya default."],
+ ["Aksesibilitas dasar","Fokus keyboard terlihat, target sentuh cukup, kontras teks lolos AA."],
+ ["Gerakan seperlunya","Setiap animasi punya alasan (orientasi/umpan balik) dan menghormati reduced-motion."],
+ ["Copy spesifik","Label menyebut aksi/hasil persis; tidak ada “OK”, “Submit”, “Klik di sini”."],
+];
+const PRESETS=[
+ ["Tombol checkout baru","Buat tombol checkout baru untuk halaman pembayaran, labelnya harus meyakinkan.",["komponen","copy"]],
+ ["Modal terasa kaku","Modal konfirmasi terasa kaku saat muncul dan hilang, transisinya perlu diperhalus.",["navigasi","motion"]],
+ ["Landing belum rapi","Landing page terasa berantakan: jarak antar-seksi acak dan judul sulit dibaca.",["layout","tipografi"]],
+ ["Review dashboard","Review dashboard yang sudah jalan, cari yang terasa kurang polish sebelum rilis.",["review"]],
+ ["Form pendaftaran","Form pendaftaran dengan validasi email dan pesan error yang membantu.",["form","copy"]],
+];
+const SWITCHES=[
+ {id:"installed",label:"Paket emil-* terpasang",desc:"Requirement router. Tanpa paket, router kosong.",on:true},
+ {id:"existing",label:"Ada UI/kode existing",desc:"Pass konsistensi membandingkan ke pola yang sudah jalan.",on:true},
+ {id:"delegate",label:"Akan didelegasikan",desc:"Brief delegasi wajib menyertakan router ini.",on:false},
+ {id:"visible",label:"Permukaan sangat terlihat",desc:"Landing/hero/fitur unggulan — opini kedua jadi wajib.",on:false},
+];
+
+/* ---- state ---- */
+const selected=[];            // urutan prioritas
+const autoOn=new Set();       // terdeteksi dari teks
+const manualOff=new Set();    // dimatikan manual, jangan dihidupkan deteksi
+const ctx={}; SWITCHES.forEach(s=>ctx[s.id]=s.on);
+const donePass=new Set();
+
+/* ---- build controls ---- */
+const chipsEl=$("#chips");
+CATS.forEach(c=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="chip";b.dataset.id=c.id;b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<span class="g" aria-hidden="true">${c.g}</span>${c.label}<span class="auto">AUTO</span>`;
+  b.addEventListener("click",()=>{
+    if(selected.includes(c.id)){selected.splice(selected.indexOf(c.id),1);manualOff.add(c.id);autoOn.delete(c.id);}
+    else{selected.push(c.id);manualOff.delete(c.id);}
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+const presetsEl=$("#presets");
+PRESETS.forEach(([label,text,cats])=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="preset";b.textContent=label;
+  b.addEventListener("click",()=>{
+    $("#task").value=text;manualOff.clear();autoOn.clear();
+    selected.length=0;cats.forEach(id=>selected.push(id));
+    if(cats.includes("review"))ctx.visible=true,syncSwitches();
+    detect(false);render();
+  });
+  presetsEl.appendChild(b);
+});
+const swEl=$("#switches");
+function syncSwitches(){
+  swEl.querySelectorAll(".sw").forEach(el=>el.setAttribute("aria-checked",String(ctx[el.dataset.id])));
+}
+SWITCHES.forEach(s=>{
+  const row=document.createElement("div");row.className="switchrow";
+  row.innerHTML=`<div class="tx"><b>${s.label}</b><span>${s.desc}</span></div>
+    <button type="button" class="sw" role="switch" data-id="${s.id}"
+      aria-checked="${s.on}" aria-label="${s.label}"></button>`;
+  row.querySelector(".sw").addEventListener("click",e=>{
+    ctx[s.id]=!ctx[s.id];e.currentTarget.setAttribute("aria-checked",String(ctx[s.id]));render();
+  });
+  swEl.appendChild(row);
+});
+
+/* ---- keyword detection ---- */
+function detect(announce=true){
+  const text=$("#task").value.toLowerCase();
+  const found=[];
+  CATS.forEach(c=>{
+    if(c.kw.some(k=>text.includes(k))){
+      found.push(c.label);
+      if(!selected.includes(c.id)&&!manualOff.has(c.id)){selected.push(c.id);autoOn.add(c.id);}
+    }else if(autoOn.has(c.id)){
+      autoOn.delete(c.id);
+      const i=selected.indexOf(c.id);if(i>-1)selected.splice(i,1);
+    }
+  });
+  $("#detect").textContent=announce&&found.length
+    ?"Terdeteksi dari teks: "+found.join(" · "):"";
+}
+let deb=null;
+$("#task").addEventListener("input",()=>{clearTimeout(deb);deb=setTimeout(()=>{detect();render();},220);});
+
+/* ---- route diagram ---- */
+const NODES=[
+ ["✎","Tugas","input"],["⇄","Router","awal tugas"],["▦","Skill emil-*","terpilih"],
+ ["✓","Pass proaktif","tanpa diminta"],["◎","Opini kedua","Jakub Krehel"],["⤴","Delegasi","router ikut"],
+];
+const routeEl=$("#route");
+NODES.forEach(([ic,b,small],i)=>{
+  if(i)routeEl.insertAdjacentHTML("beforeend",'<div class="wire"><i></i><span class="pulse"></span></div>');
+  routeEl.insertAdjacentHTML("beforeend",
+    `<div class="node"><div class="ic">${ic}</div><b>${b}</b><small>${small}</small></div>`);
+});
+
+/* ---- render ---- */
+function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+function passList(){
+  const list=ALWAYS.map(([t,d])=>({t,d,src:"always"}));
+  selected.forEach(id=>{
+    const c=CATS.find(x=>x.id===id);
+    c.passes.forEach(([t,d])=>list.push({t,d,src:"cat",cat:c.label}));
+  });
+  return list;
+}
+function render(){
+  const has=selected.length>0, blocked=!ctx.installed;
+  /* chips */
+  chipsEl.querySelectorAll(".chip").forEach(el=>{
+    el.setAttribute("aria-pressed",String(selected.includes(el.dataset.id)));
+    el.classList.toggle("auto-on",autoOn.has(el.dataset.id)&&selected.includes(el.dataset.id));
+  });
+  /* route */
+  const secondMust=has&&(ctx.visible||selected.includes("review")||selected.includes("motion"));
+  const nodeOn=[has||$("#task").value.trim().length>0,true,has&&!blocked,has&&!blocked,
+                has&&!blocked,has&&ctx.delegate];
+  routeEl.querySelectorAll(".node").forEach((n,i)=>{
+    n.classList.toggle("on",!!nodeOn[i]&&!(blocked&&i>=2));
+    n.classList.toggle("blocked",blocked&&i>=2&&i<=4&&has);
+  });
+  routeEl.querySelectorAll(".wire").forEach((w,i)=>w.classList.toggle("on",!!nodeOn[i+1]&&!blocked));
+  /* blocked */
+  $("#blocked").classList.toggle("show",blocked&&has);
+  ["#mapcard","#passcard","#secondcard","#delegcard"].forEach(s=>
+    $(s).classList.toggle("dimmed",blocked&&has));
+  /* map */
+  const map=$("#map");
+  if(!has){
+    map.innerHTML=`<div class="empty"><span class="big">⇄</span>
+      <b>Belum ada rute.</b><br>Tulis tugasnya atau pilih jenis tugas — router memilih skill
+      <em>sebelum</em> pekerjaan dimulai, bukan sesudahnya.</div>`;
+  }else{
+    map.innerHTML='<div class="skills">'+selected.map((id,i)=>{
+      const c=CATS.find(x=>x.id===id);
+      return `<article class="skill ${i===0?"primary":""}" style="animation-delay:${i*70}ms">
+        <span class="rank">${i+1}</span><div class="body">
+        <div class="name">emil-* · ${esc(c.slot)}
+          <span class="tag slot">slot</span>
+          <span class="tag ${i===0?"pri":"sup"}">${i===0?"utama":"pendukung"}</span></div>
+        <div class="why">${esc(c.why)}</div>
+        <div class="check">${esc(c.check)}</div></div></article>`;
+    }).join("")+"</div>";
+  }
+  /* passes */
+  const list=passList(), passesEl=$("#passes");
+  passesEl.innerHTML=list.map((p,i)=>`
+    <label class="pass ${donePass.has(p.t)?"done":""}" style="animation-delay:${Math.min(i,10)*40}ms">
+      <input type="checkbox" data-t="${esc(p.t)}" ${donePass.has(p.t)?"checked":""}>
+      <span class="tx"><b>${esc(p.t)}</b><span>${esc(p.d)}</span></span>
+      <span class="src ${p.src}">${p.src==="always"?"selalu":esc(p.cat)}</span>
+    </label>`).join("");
+  passesEl.querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{
+    inp.checked?donePass.add(inp.dataset.t):donePass.delete(inp.dataset.t);
+    inp.closest(".pass").classList.toggle("done",inp.checked);updateProgress(list);
+  }));
+  updateProgress(list);
+  /* second opinion */
+  $("#second").innerHTML=!has
+    ?`<span class="verdict opt">menunggu rute</span>
+      <p>Opini kedua dinilai setelah jenis tugas diketahui.</p>`
+    :secondMust
+    ?`<span class="verdict must">wajib untuk tugas ini</span>
+      <p>${ctx.visible?"Permukaan sangat terlihat":selected.includes("review")
+        ?"Tugas review/polish":"Tugas motion"} — minta skill <b>Jakub Krehel</b> menilai hasil
+        yang sama secara independen sebelum dianggap selesai.</p>
+      <ul><li>Bandingkan temuan, bukan sekadar kumpulkan dua daftar.</li>
+      <li>Selisih pendapat diputuskan dengan bukti visual (screenshot/frame), bukan selera.</li>
+      <li>Catat keputusan akhir + alasannya di hasil tugas.</li></ul>`
+    :`<span class="verdict opt">opsional, disarankan</span>
+      <p>Untuk tugas ini opini kedua skill <b>Jakub Krehel</b> tidak wajib, tapi tetap jalur
+      tercepat menangkap detail permukaan yang terlewat skill utama.</p>
+      <ul><li>Wajib bila: permukaan sangat terlihat, review/polish, atau motion.</li>
+      <li>Naikkan jadi wajib bila hasil terasa “kurang” tapi sulit dijelaskan.</li></ul>`;
+  /* delegation brief */
+  const taskText=$("#task").value.trim()||"(tugas belum ditulis)";
+  const skillLines=has?selected.map((id,i)=>{
+      const c=CATS.find(x=>x.id===id);
+      return `  ${i+1}. emil-* · ${c.slot}${i===0?" (utama)":""}`;}).join("\n")
+    :"  (belum ada — rutekan dulu)";
+  $("#brief").innerHTML=
+`<span class="c"># brief delegasi — router ikut terbawa</span>
+<span class="k">tugas:</span> ${esc(taskText)}
+<span class="k">sebelum_mulai:</span> jalankan design-engineer-router
+<span class="k">skill_terpilih:</span>
+${esc(skillLines)}
+<span class="k">pass_proaktif:</span> ${list.length} pemeriksaan, selalu tanpa diminta
+<span class="k">opini_kedua:</span> skill Jakub Krehel — ${secondMust?"WAJIB":"opsional"}
+<span class="k">paket_emil:</span> ${ctx.installed?"terpasang di mesin tujuan":"BELUM terpasang — router akan kosong"}
+<span class="k">konteks_existing:</span> ${ctx.existing?"ikuti pola UI yang sudah ada":"permukaan baru"}
+<span class="c"># jangan lewati pass proaktif hanya karena tidak diminta</span>`;
+}
+function updateProgress(list){
+  const done=list.filter(p=>donePass.has(p.t)).length;
+  $("#barfill").style.width=(list.length?done/list.length*100:0)+"%";
+  $("#pct").textContent=`${done} / ${list.length} pass`;
+  $("#alldone").classList.toggle("show",list.length>0&&done===list.length);
+}
+$("#copy").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{await navigator.clipboard.writeText($("#brief").innerText);}
+  catch{const r=document.createRange();r.selectNodeContents($("#brief"));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");}
+  btn.textContent="Tersalin ✓";btn.classList.add("copied");
+  setTimeout(()=>{btn.textContent="Salin brief delegasi";btn.classList.remove("copied");},1800);
+});
+
+/* ---- initial state: contoh dari SKILL.md (tombol baru) ---- */
+$("#task").value="Buat tombol baru untuk aksi utama, sekalian labelnya dibuat lebih jelas.";
+selected.push("komponen","motion","copy");
+detect(false);render();
 </script></body></html>

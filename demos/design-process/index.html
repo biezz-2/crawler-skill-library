@@ -1,126 +1,1238 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Design Process — demo CSL</title><style>
-:root{--paper:#edf4ee;--ink:#16241b;--acc:#1e7a4c;--acc2:#8fe3b4;--card:#fbfffc;--line:#c4dccb;--mut:#50665a;--stage:#0d2818;--stageink:#eafff2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Design Process</h1><p class="sub">Proses desain 5 langkah first-principles sebelum UI/kode: kunci masalah dan JTBD, audit layar nyata di kanvas, benchmark konvensi (Mobbin/web), eksplorasi 3 arah struktur, lalu terapkan design system. Dua gerbang berhenti manusia; bekerja dengan kanvas AI apa pun (Paper, Wonder, pen.dev, Figma MCP). [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">5 langkah first-principles · 2 gerbang manusia</div>
-<h2>Kenapa dulu, baru layar</h2>
+<title>Design Process — studio proses desain · demo CSL</title>
+<style>
+:root{
+ --ink:#1c1b18;--mut:#6a665c;--line:#ddd8ca;--paper:#f7f5ef;--panel:#fffdf8;
+ --chrome:#211f1b;--chrome2:#2b2924;--chrome-ink:#f0ecdf;--chrome-mut:#a49d8c;
+ --canvas:#e9e6dd;--acc:#177245;--acc-d:#0f5734;--acc-soft:#e2efe6;
+ --amber:#a35b06;--amber-soft:#f7ead2;--red:#b3261e;--red-soft:#f9e3e0;
+ --blue:#2456a6;--radius:12px;
+ --shadow:0 1px 2px rgba(28,27,24,.08),0 10px 30px rgba(28,27,24,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>1 · Tanya kenapa</b><span>wawancara kunci masalah + JTBD — GERBANG 1</span></div></div><div class="item"><span class="n">2</span><div><b>2 · Audit nyata</b><span>layar + codebase di kanvas desain</span></div></div><div class="item"><span class="n">3</span><div><b>3 · Benchmark</b><span>konvensi Mobbin/web ditempel di kanvas</span></div></div><div class="item"><span class="n">4</span><div><b>4 · 3 arah struktur</b><span>trade-off eksplisit — GERBANG 2</span></div></div><div class="item"><span class="n">5</span><div><b>5 · Eksekusi</b><span>design system diterapkan, gap dicatat</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Deteksi alat kanvas yang dibawa pengguna</li><li>Wawancara kenapa; berhenti di Gerbang 1</li><li>Audit aplikasi apa adanya di kanvas + codebase</li><li>Benchmark konvensi, tempel referensi di kanvas</li><li>3 arah + trade-off; berhenti di Gerbang 2; eksekusi</li></ol>
-<div class="note"><b>Contoh pakai.</b> Redesain onboarding: masalah dikunci dulu, tiga arah struktur dibandingkan di kanvas sebelum satu pun layar final dibuat.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada kanvas/Mobbin yang diakses; demo menampilkan lima langkah dan dua gerbangnya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/design-process">github.com/julianromli/ai-skills/skills/design-process</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/design-process.md.</footer>
+/* ---------- topbar ---------- */
+.topbar{height:54px;background:var(--chrome);color:var(--chrome-ink);display:flex;align-items:center;gap:14px;padding:0 14px;position:relative;z-index:30}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo .mark{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font:800 13px ui-monospace,monospace}
+.logo b{font-size:14px;letter-spacing:.01em;white-space:nowrap}
+.logo span{display:block;font-size:11px;color:var(--chrome-mut);white-space:nowrap}
+.proj{display:flex;align-items:center;gap:8px;background:var(--chrome2);border:1px solid #3d3a32;border-radius:9px;padding:5px 10px;min-width:0}
+.proj label{font:700 10px ui-monospace,monospace;letter-spacing:.14em;color:var(--chrome-mut);text-transform:uppercase}
+.proj input{background:transparent;border:0;color:var(--chrome-ink);font-weight:600;font-size:13.5px;width:170px;padding:2px 0}
+.proj input:focus{outline:none}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{font:700 11px ui-monospace,monospace;letter-spacing:.04em;border:1px solid #454138;color:var(--chrome-mut);border-radius:99px;padding:5px 11px;white-space:nowrap;background:transparent}
+.pill.on{color:#9fe3bb;border-color:#2e6b47;background:#1d3325}
+.pill.gate-ok{color:#ffd9a0;border-color:#7a5518;background:#3a2c10}
+button.pill:hover{color:var(--chrome-ink)}
+@media(max-width:980px){.pill.gatepill{display:none}.proj input{width:110px}.logo span{display:none}}
+
+/* ---------- workspace frame ---------- */
+.workspace{display:grid;grid-template-columns:212px 1fr 356px;height:calc(100dvh - 54px);min-height:620px}
+@media(max-width:1100px){.workspace{grid-template-columns:184px 1fr 318px}}
+
+/* rail */
+.rail{background:var(--chrome);color:var(--chrome-ink);padding:16px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.rail h2{font:700 10.5px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--chrome-mut);margin:2px 8px 10px}
+.stepbtn{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:transparent;border:1px solid transparent;border-radius:10px;color:var(--chrome-ink);padding:9px 10px}
+.stepbtn:hover:not(:disabled){background:var(--chrome2)}
+.stepbtn.cur{background:#33302a;border-color:#4a463c}
+.stepbtn:disabled{opacity:.42;cursor:not-allowed}
+.stepbtn .num{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:1.5px solid #5a564b;display:grid;place-items:center;font:800 11px ui-monospace,monospace;color:var(--chrome-mut);margin-top:1px}
+.stepbtn.cur .num{border-color:#9fe3bb;color:#9fe3bb}
+.stepbtn.done .num{background:var(--acc);border-color:var(--acc);color:#fff}
+.stepbtn b{display:block;font-size:13.5px;line-height:1.25}
+.stepbtn small{display:block;font-size:11.5px;color:var(--chrome-mut);line-height:1.35;margin-top:2px}
+.gatemark{display:flex;align-items:center;gap:8px;margin:5px 10px 5px 20px;font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#d8a94e}
+.gatemark::before{content:"";width:9px;height:9px;background:transparent;border:1.8px solid #d8a94e;transform:rotate(45deg);flex:0 0 9px}
+.gatemark.ok{color:#9fe3bb}.gatemark.ok::before{background:var(--acc);border-color:#9fe3bb}
+.rail .spacer{flex:1}
+.quickbtn{border:1px dashed #6b6555;background:transparent;color:var(--chrome-ink);border-radius:10px;padding:10px 12px;text-align:left}
+.quickbtn:hover{background:var(--chrome2)}
+.quickbtn.cur{border-color:#d8a94e;background:#332b18}
+.quickbtn b{font-size:13.5px}.quickbtn small{display:block;color:var(--chrome-mut);font-size:11.5px;margin-top:2px;line-height:1.35}
+.progress{margin:14px 8px 2px}
+.progress .bar{height:6px;border-radius:99px;background:#3a372f;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:#43b273;border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.progress p{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;color:var(--chrome-mut);margin:7px 0 0;text-transform:uppercase}
+
+/* canvas */
+.canvaswrap{position:relative;overflow:hidden;background:var(--canvas);
+ background-image:radial-gradient(#c6c1b2 1.1px,transparent 1.1px);background-size:22px 22px;cursor:grab}
+.canvaswrap.dragging{cursor:grabbing}
+.board{position:absolute;left:0;top:0;transform-origin:0 0;padding:56px 48px 80px;width:max-content;max-width:none}
+.zoombar{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:3px}
+.zoombar button{border:0;background:transparent;width:30px;height:28px;border-radius:7px;font-weight:700}
+.zoombar button:hover{background:var(--acc-soft)}
+.zoombar span{font:700 11.5px ui-monospace,monospace;min-width:44px;text-align:center}
+.canvas-hint{position:absolute;left:14px;bottom:14px;z-index:5;font:600 11px ui-monospace,monospace;color:var(--mut);background:rgba(255,253,248,.85);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.frame{position:relative;background:var(--panel);border:1px solid #cfc9b8;border-radius:6px;box-shadow:var(--shadow)}
+.frame-label{position:absolute;top:-24px;left:2px;font:600 11.5px ui-monospace,monospace;color:#7c7663;white-space:nowrap}
+.frame-label b{color:#4c483d}
+.boardrow{display:flex;gap:56px;align-items:flex-start}
+.boardcol{display:flex;flex-direction:column;gap:64px}
+
+/* process map (step 0) */
+.mapframe{width:760px;padding:30px 30px 26px}
+.mapframe h3{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.mapframe .lede{color:var(--mut);font-size:13.5px;margin:0 0 22px;max-width:600px}
+.mapflow{display:flex;align-items:stretch;gap:0}
+.mapnode{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px 12px 10px;background:#fff;position:relative}
+.mapnode .n{font:800 11px ui-monospace,monospace;color:var(--acc);letter-spacing:.1em}
+.mapnode b{display:block;font-size:14px;margin:3px 0 2px;line-height:1.25}
+.mapnode span{font-size:11.5px;color:var(--mut);line-height:1.4;display:block}
+.mapnode.done{border-color:var(--acc);background:var(--acc-soft)}
+.mapnode.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.maparrow{align-self:center;flex:0 0 26px;text-align:center;color:#a39c88;font-weight:800}
+.mapgate{align-self:center;flex:0 0 34px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mapgate i{width:15px;height:15px;border:2px solid var(--amber);transform:rotate(45deg);background:var(--amber-soft)}
+.mapgate.ok i{background:var(--acc);border-color:var(--acc-d)}
+.mapgate small{font:800 9px ui-monospace,monospace;letter-spacing:.08em;color:var(--amber);text-transform:uppercase}
+.mapgate.ok small{color:var(--acc-d)}
+.detectframe{width:760px;padding:26px 30px;border-style:dashed;border-width:1.8px;background:rgba(255,253,248,.72)}
+.detectframe .scan{display:flex;gap:16px;align-items:center}
+.scanring{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:2px dashed #b7b09c;display:grid;place-items:center;font:800 18px ui-monospace,monospace;color:var(--mut)}
+.detectframe.ok{border-style:solid;border-color:var(--acc)}
+.detectframe.ok .scanring{border:2px solid var(--acc);background:var(--acc-soft);color:var(--acc-d)}
+.detectframe h4{margin:0;font-size:16px}
+.detectframe p{margin:3px 0 0;color:var(--mut);font-size:13px;max-width:560px}
+.caplist{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.cap{font:600 11.5px ui-monospace,monospace;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;color:var(--mut)}
+.cap.on{border-color:var(--acc);color:var(--acc-d);background:var(--acc-soft)}
+
+/* sticky / statement cards (step 1) */
+.sticky{width:330px;padding:22px 24px 20px}
+.sticky .tag{font:800 10.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.sticky h3{margin:8px 0 6px;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.sticky p{margin:0;color:var(--mut);font-size:13.5px}
+.sticky .empty{color:#b3ac97;font-style:italic}
+.jtbd{width:450px;padding:22px 24px}
+.jtbd .tag{font:800 10.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.jtbd p{font-size:17.5px;line-height:1.55;margin:10px 0 0}
+.jtbd p b{background:var(--amber-soft);padding:0 5px;border-radius:4px;font-weight:650}
+.jtbd .empty{color:#b3ac97}
+.metriccard{width:215px;padding:18px 20px}
+.metriccard .big{font:800 30px/1.1 ui-monospace,monospace;color:var(--acc-d);letter-spacing:-.02em}
+.metriccard .tag{font:800 10.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.metriccard p{margin:6px 0 0;color:var(--mut);font-size:13px}
+.nongoal{width:215px;padding:18px 24px}
+.nongoal li{margin:4px 0;font-size:14px}
+.nongoal ul{margin:8px 0 0;padding-left:18px}
+.nongoal .tag{font:800 10.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+
+/* phone mock */
+.phone{width:288px;border-radius:34px;background:#191813;padding:10px;box-shadow:0 22px 44px rgba(28,27,24,.28)}
+.screen{background:#fdfcf9;border-radius:26px;overflow:hidden;min-height:540px;display:flex;flex-direction:column;position:relative}
+.notch{height:24px;display:flex;justify-content:center;align-items:center}
+.notch i{width:82px;height:16px;background:#191813;border-radius:99px}
+.appbar{padding:8px 18px 4px;display:flex;justify-content:space-between;align-items:center;font:700 11px ui-monospace,monospace;color:var(--mut)}
+.appbody{padding:10px 18px 18px;flex:1;display:flex;flex-direction:column}
+.appbody h4{margin:4px 0 4px;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.appbody .sub{color:var(--mut);font-size:12.5px;margin:0 0 12px;line-height:1.45}
+.mockfield{margin:7px 0;position:relative}
+.mockfield label{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.mockfield .box{border:1.5px solid #d8d2c2;border-radius:10px;padding:9px 11px;font-size:13px;background:#fff;color:#8a8574;min-height:38px}
+.mockfield .box.filled{color:var(--ink)}
+.mockbtn{margin-top:12px;border:0;width:100%;padding:12px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:14px}
+.mockbtn.ghostb{background:transparent;color:var(--mut);border:1.5px solid #d8d2c2}
+.mockbtn.social{background:#fff;color:var(--ink);border:1.5px solid #d8d2c2;display:flex;align-items:center;justify-content:center;gap:9px}
+.mockbtn.social i{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font:800 10px ui-monospace,monospace;color:#fff;font-style:normal}
+.stepdots{display:flex;gap:6px;margin:8px 0 4px}
+.stepdots i{height:6px;flex:1;border-radius:99px;background:#e3ddcc}
+.stepdots i.on{background:var(--acc)}
+.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.45;margin:6px 0}
+.bubble.bot{background:#efead9;border-bottom-left-radius:5px;align-self:flex-start}
+.bubble.me{background:var(--acc);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chips span{border:1.5px solid #d8d2c2;border-radius:99px;padding:6px 12px;font-size:12.5px;background:#fff}
+.chips span.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-d);font-weight:650}
+.checkrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eee8d8;font-size:13.5px}
+.checkrow .tick{width:21px;height:21px;flex:0 0 21px;border-radius:50%;border:1.8px solid #cfc9b8;display:grid;place-items:center;font-size:11px;color:#fff}
+.checkrow.done .tick{background:var(--acc);border-color:var(--acc)}
+.checkrow.done{color:var(--mut)}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);font:800 12px ui-monospace,monospace;display:grid;place-items:center;z-index:4;padding:0}
+.pin.med{background:var(--amber)}
+.pin.off{background:#b9b29c}
+.pin:hover{transform:scale(1.14)}
+.region{position:relative;border-radius:12px;transition:box-shadow .2s}
+.region.hot{box-shadow:0 0 0 2px var(--red),0 0 0 6px rgba(179,38,30,.14)}
+.region.hot.med{box-shadow:0 0 0 2px var(--amber),0 0 0 6px rgba(163,91,6,.14)}
+
+/* findings / board lists */
+.sideframe{width:392px;padding:22px 24px}
+.sideframe h3{margin:0 0 4px;font-size:17px}
+.sideframe .lede{color:var(--mut);font-size:13px;margin:0 0 14px}
+.finding{display:flex;gap:11px;padding:11px 0;border-top:1px solid #eee8d8;align-items:flex-start}
+.finding .pn{width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 11px ui-monospace,monospace;margin-top:1px}
+.finding.med .pn{background:var(--amber)}
+.finding.off{opacity:.45}.finding.off .pn{background:#b9b29c}
+.finding b{font-size:14px;display:block;line-height:1.3}
+.finding span{font-size:12.5px;color:var(--mut);line-height:1.45;display:block;margin-top:2px}
+.sev{display:inline-block;font:800 9.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:99px;vertical-align:2px;margin-left:6px}
+.sev.high{background:var(--red-soft);color:var(--red)}
+.sev.med{background:var(--amber-soft);color:var(--amber)}
+.sev.low{background:var(--acc-soft);color:var(--acc-d)}
+.countrow{display:flex;gap:8px;margin-top:14px}
+.countrow div{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 4px;background:#fff}
+.countrow b{font:800 19px ui-monospace,monospace;display:block}
+.countrow span{font:700 9.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+
+/* benchmark board */
+.refboard{width:760px;padding:26px 28px}
+.refboard h3{margin:0 0 4px;font-size:19px}
+.refboard .lede{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+.refgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.refcard{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;text-align:left;width:100%}
+.refcard:hover{border-color:#a89f85}
+.refcard.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset;background:#fbfefc}
+.refcard .wire{height:104px;border:1px solid #e7e1cf;border-radius:10px;background:#fdfcf9;padding:10px;display:flex;flex-direction:column;gap:6px;margin-bottom:11px;overflow:hidden}
+.wbar{height:9px;border-radius:99px;background:#ddd6c2}
+.wbar.acc{background:var(--acc)}
+.wbar.dark{background:#4c483d}
+.wbtn{margin-top:auto;height:24px;border-radius:8px;background:var(--acc)}
+.wbtn.line{background:#fff;border:1.8px solid #cfc9b8}
+.wrow{display:flex;gap:6px;align-items:flex-start}.wrow .wbar{flex:1;height:9px}
+.wcheck{display:flex;gap:7px;align-items:center}
+.wcheck i{width:14px;height:14px;border-radius:50%;border:1.8px solid #cfc9b8;flex:0 0 14px}
+.wcheck.done i{background:var(--acc);border-color:var(--acc)}
+.wbubble{height:22px;border-radius:11px;background:#efead9;width:78%}
+.wbubble.me{background:var(--acc);align-self:flex-end;width:56%}
+.refcard b{font-size:14px;display:block;line-height:1.3}
+.refcard span{font-size:12px;color:var(--mut);line-height:1.45;display:block;margin-top:3px}
+.refcard .picked{font:800 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-d);margin-top:9px;display:none}
+.refcard.on .picked{display:block}
+
+/* directions */
+.dirframe{width:308px;padding:20px 20px 18px;cursor:pointer}
+.dirframe:hover{border-color:#a89f85}
+.dirframe.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),var(--shadow)}
+.dirframe .dtag{display:flex;justify-content:space-between;align-items:center}
+.dirframe .dtag .letter{font:800 12px ui-monospace,monospace;letter-spacing:.12em;color:var(--acc)}
+.recobadge{font:800 9.5px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);border-radius:99px;padding:3px 9px}
+.pickbadge{font:800 9.5px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;background:var(--acc);color:#fff;border-radius:99px;padding:3px 9px}
+.dirframe h3{margin:6px 0 3px;font-size:18px}
+.dirframe .dsub{color:var(--mut);font-size:12.5px;margin:0 0 14px;line-height:1.45}
+.dirphone{border:1.5px solid #e0dac9;border-radius:22px;padding:14px 15px;background:#fdfcf9;min-height:268px;display:flex;flex-direction:column}
+.dirphone h5{margin:2px 0 3px;font-size:15.5px;line-height:1.3}
+.dirphone .sub{color:var(--mut);font-size:11.5px;margin:0 0 8px}
+.tradeoff{margin-top:15px;border-top:1px solid #eee8d8;padding-top:12px}
+.tradeoff h6{margin:0 0 6px;font:800 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tradeoff ul{margin:0 0 10px;padding-left:17px;font-size:12.5px;line-height:1.5}
+.tradeoff .pro li::marker{color:var(--acc)}
+.tradeoff .con li::marker{color:var(--red)}
+.scorebar{display:grid;grid-template-columns:104px 1fr 30px;gap:9px;align-items:center;font-size:11.5px;color:var(--mut);margin:5px 0}
+.scorebar .track{height:7px;border-radius:99px;background:#e9e3d2;overflow:hidden}
+.scorebar .track i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.scorebar b{font:800 12px ui-monospace,monospace;color:var(--ink);text-align:right}
+.totalscore{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:11px;padding-top:10px}
+.totalscore span{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.totalscore b{font:800 22px ui-monospace,monospace;color:var(--acc-d)}
+
+/* execute / tokens */
+.tokenframe{width:380px;padding:22px 24px}
+.tokenframe h3{margin:0 0 14px;font-size:17px}
+.swrow{display:flex;gap:10px;margin-bottom:16px}
+.swatch{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:8px;background:#fff;text-align:left}
+.swatch i{display:block;height:38px;border-radius:8px;margin-bottom:7px}
+.swatch b{font-size:12px;display:block}
+.swatch span{font:600 10.5px ui-monospace,monospace;color:var(--mut)}
+.swatch.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.tokline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #eee8d8;font-size:13px}
+.tokline code{font:600 12px ui-monospace,monospace;color:var(--acc-d)}
+.gapframe{width:380px;padding:22px 24px}
+.gapframe h3{margin:0 0 4px;font-size:17px}
+.gapframe .lede{color:var(--mut);font-size:13px;margin:0 0 12px}
+.gapitem{display:flex;gap:10px;padding:10px 0;border-top:1px solid #eee8d8;font-size:13.5px;align-items:flex-start}
+.gapitem .gtag{font:800 9.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 8px;flex:0 0 auto;margin-top:1px}
+.gtag.new{background:var(--amber-soft);color:var(--amber)}
+.gtag.reuse{background:var(--acc-soft);color:var(--acc-d)}
+
+/* quick exit board */
+.quickframe{width:700px;padding:28px 30px}
+.quickframe h3{margin:0 0 6px;font-size:21px}
+.quickframe .lede{color:var(--mut);font-size:13.5px;margin:0 0 20px;max-width:560px}
+.verdict{border-radius:14px;padding:18px 20px;border:1.8px solid var(--line);background:#fff}
+.verdict.fast{border-color:var(--acc);background:var(--acc-soft)}
+.verdict.full{border-color:var(--amber);background:#fdf6e7}
+.verdict b{font-size:17px;display:block}
+.verdict p{margin:5px 0 0;color:var(--mut);font-size:13.5px}
+.verdict ol{margin:12px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6}
+
+/* ---------- inspector ---------- */
+.inspector{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.insp-scroll{overflow-y:auto;padding:20px 20px 16px;flex:1}
+.insp-kick{font:800 10.5px ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--acc)}
+.insp-scroll h2{margin:6px 0 6px;font-size:21px;letter-spacing:-.01em;line-height:1.2}
+.insp-lede{color:var(--mut);font-size:13.5px;margin:0 0 18px;line-height:1.55}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}
+.field label small{color:var(--mut);font-weight:400}
+.field input[type=text],.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;font-size:14px}
+.field textarea{resize:vertical;min-height:58px;line-height:1.45}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--acc-soft)}
+.field .hint{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.45}
+.toolgrid{display:grid;gap:9px}
+.toolcard{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 14px;width:100%}
+.toolcard:hover{border-color:#a89f85}
+.toolcard.on{border-color:var(--acc);background:#fbfefc;box-shadow:0 0 0 1.5px var(--acc) inset}
+.toolcard .tlogo{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 15px ui-monospace,monospace}
+.toolcard b{font-size:14.5px;display:block}
+.toolcard span{font-size:12px;color:var(--mut);display:block;line-height:1.4}
+.toolcard .tick{margin-left:auto;color:var(--acc);font-weight:800;visibility:hidden}
+.toolcard.on .tick{visibility:visible}
+.checkitem{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;margin-bottom:8px;cursor:pointer;width:100%;text-align:left}
+.checkitem:hover{border-color:#a89f85}
+.checkitem .box{width:20px;height:20px;flex:0 0 20px;border-radius:6px;border:1.8px solid #c4bda6;display:grid;place-items:center;color:#fff;font-size:12px;margin-top:1px}
+.checkitem.on{border-color:var(--acc);background:#fbfefc}
+.checkitem.on .box{background:var(--acc);border-color:var(--acc)}
+.checkitem b{font-size:13.5px;display:block;line-height:1.35}
+.checkitem span{font-size:12px;color:var(--mut);display:block;line-height:1.4;margin-top:1px}
+.seg{display:flex;background:#efead9;border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 4px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(28,27,24,.14)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.sliderrow{margin-bottom:13px}
+.sliderrow .slabel{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:3px}
+.sliderrow .slabel output{font:800 12.5px ui-monospace,monospace;color:var(--acc-d)}
+.gatebox{border:1.8px solid var(--amber);background:#fdf6e7;border-radius:14px;padding:15px 16px;margin-top:20px}
+.gatebox.ok{border-color:var(--acc);background:var(--acc-soft)}
+.gatebox h4{margin:0 0 4px;font-size:14.5px;display:flex;align-items:center;gap:9px}
+.gatebox h4 i{width:12px;height:12px;border:2px solid var(--amber);transform:rotate(45deg);flex:0 0 12px;background:var(--amber-soft)}
+.gatebox.ok h4 i{background:var(--acc);border-color:var(--acc-d)}
+.gatebox p{margin:0 0 11px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.gatecheck{list-style:none;margin:0 0 13px;padding:0;font-size:13px}
+.gatecheck li{display:flex;gap:8px;padding:3px 0;color:var(--mut)}
+.gatecheck li::before{content:"○";font-weight:800}
+.gatecheck li.ok{color:var(--ink)}
+.gatecheck li.ok::before{content:"✓";color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:11px 18px;font-weight:700;font-size:14px;border:1.5px solid transparent}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover:not(:disabled){background:#000}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.acc:hover:not(:disabled){background:var(--acc-d)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover:not(:disabled){border-color:#a89f85}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.block{width:100%}
+.insp-foot{border-top:1px solid var(--line);padding:13px 20px;display:flex;gap:10px;align-items:center;background:var(--panel)}
+.insp-foot .btn.primary{flex:1}
+.foot-note{font-size:11.5px;color:var(--mut);text-align:center;padding:0 20px 12px;margin:0}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;font-size:13.5px;min-width:0}
+.addrow input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--acc-soft)}
+.minilist{margin:10px 0 0;padding:0;list-style:none}
+.minilist li{display:flex;gap:9px;align-items:flex-start;font-size:13px;padding:8px 0;border-top:1px solid #eee8d8}
+.minilist .del{margin-left:auto;border:0;background:transparent;color:var(--red);font-weight:800;padding:0 2px}
+.notice{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--mut);margin-bottom:15px}
+.notice b{color:var(--ink)}
+
+/* modal */
+.modalwrap{position:fixed;inset:0;background:rgba(28,27,24,.55);display:none;place-items:center;z-index:60;padding:18px}
+.modalwrap.open{display:grid}
+.modal{background:var(--panel);border-radius:18px;max-width:640px;width:100%;max-height:88dvh;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal header{padding:20px 24px 0}
+.modal h3{margin:0;font-size:19px}
+.modal .sub{color:var(--mut);font-size:13px;margin:5px 0 0}
+.modal pre{margin:16px 24px;background:var(--chrome);color:#e9e4d2;border-radius:12px;padding:16px;font:12.5px/1.6 ui-monospace,monospace;overflow:auto;white-space:pre-wrap;flex:1}
+.modal footer{padding:0 24px 20px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* page footer */
+.pagefoot{max-width:1180px;margin:auto;padding:26px 28px 34px;color:var(--mut);font-size:13px;line-height:1.65}
+.pagefoot a{color:var(--acc-d)}
+.pagefoot h2{font-size:15px;color:var(--ink);margin:0 0 8px}
+.footgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:820px){.footgrid{grid-template-columns:1fr}}
+
+/* mobile */
+@media(max-width:860px){
+ .workspace{display:flex;flex-direction:column;height:auto;min-height:0}
+ .rail{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:10px;gap:7px;align-items:stretch}
+ .rail h2,.rail .spacer,.rail .progress,.gatemark{display:none}
+ .stepbtn{flex:0 0 auto;width:auto;padding:8px 11px}
+ .stepbtn small{display:none}
+ .stepbtn b{font-size:12.5px;white-space:nowrap}
+ .quickbtn{flex:0 0 auto;padding:8px 11px}
+ .quickbtn small{display:none}
+ .canvaswrap{height:520px;flex:0 0 520px}
+ .board{padding:44px 22px 70px}
+ .inspector{border-left:0;border-top:1px solid var(--line)}
+ .insp-scroll{overflow:visible}
+ .topbar{gap:8px;padding:0 10px}
+ .proj label{display:none}
+ .proj input{width:112px}
+ .logo>div{display:none}
+ #toolPill{display:none}
+ .canvas-hint{display:none}
+ .pill{padding:5px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="topbar">
+ <div class="logo"><span class="mark" aria-hidden="true">DP</span>
+  <div><b>Design Process</b><span>studio proses desain · demo CSL</span></div></div>
+ <div class="proj"><label for="projName">Proyek</label>
+  <input id="projName" type="text" value="Redesain onboarding" aria-label="Nama proyek"></div>
+ <div class="top-right">
+  <span class="pill" id="toolPill">kanvas: belum terdeteksi</span>
+  <span class="pill gatepill" id="gate1Pill">◆ Gerbang 1</span>
+  <span class="pill gatepill" id="gate2Pill">◆ Gerbang 2</span>
+  <button class="pill" id="briefBtn" type="button">Brief</button>
+  <button class="pill" id="resetBtn" type="button">Ulangi</button>
+ </div>
+</header>
+
+<div class="workspace">
+ <nav class="rail" id="rail" aria-label="Langkah proses"></nav>
+ <section class="canvaswrap" id="canvasWrap" aria-label="Kanvas kerja">
+  <div class="board" id="board"></div>
+  <div class="canvas-hint">seret untuk geser · roda tetikus + Ctrl untuk zoom</div>
+  <div class="zoombar" role="group" aria-label="Zoom kanvas">
+   <button id="zoomOut" type="button" aria-label="Perkecil">−</button>
+   <span id="zoomLabel">100%</span>
+   <button id="zoomIn" type="button" aria-label="Perbesar">+</button>
+   <button id="zoomFit" type="button" aria-label="Pas ke layar" title="Pas ke layar">⛶</button>
+  </div>
+ </section>
+ <aside class="inspector" id="inspector" aria-label="Panel langkah"></aside>
+</div>
+
+<footer class="pagefoot">
+ <div class="footgrid">
+  <div><h2>Apa ini</h2>
+   <p>Workspace interaktif untuk skill <b>design-process</b>: lima langkah
+   first-principles sebelum UI/kode — deteksi kanvas, wawancara kenapa,
+   audit aplikasi nyata, benchmark konvensi, tiga arah dengan trade-off,
+   lalu eksekusi design system. Dua gerbang berhenti manusia mengunci
+   langkah berikutnya sampai disetujui. Contoh bawaan: redesain onboarding;
+   semua isian bisa diubah.</p></div>
+  <div><h2>Deviasi demo</h2>
+   <p>Tidak ada kanvas AI (Paper/Wonder/pen.dev/Figma MCP) atau Mobbin yang
+   benar-benar diakses; deteksi alat, layar audit, dan referensi benchmark
+   adalah mock orisinal di dalam halaman ini. Alur, gerbang, dan jalur
+   keluar cepat mengikuti ringkasan skill.</p></div>
+  <div><h2>Sumber + lisensi</h2>
+   <p>Skill <a href="https://github.com/julianromli/ai-skills/tree/main/skills/design-process">design-process</a>
+   dari koleksi julianromli/ai-skills (HEAD b5f7deb, dibaca 2026-12-15).
+   Tidak ada lisensi eksplisit di sumber — entri ini ringkasan orisinal
+   berbahasa Indonesia + demo implementasi sendiri; teks/kode/aset sumber
+   tidak disalin. Dossier: research/design-process.md.</p></div>
+ </div>
+</footer>
+
+<div class="modalwrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <header><h3 id="modalTitle">Brief proses desain</h3>
+   <p class="sub">Ringkasan keputusan dari workspace ini, siap ditempel ke dokumen atau tiket.</p></header>
+  <pre id="briefText"></pre>
+  <footer>
+   <button class="btn acc" id="copyBrief" type="button">Salin brief</button>
+   <button class="btn ghost" id="downloadBrief" type="button">Unduh .md</button>
+   <button class="btn ghost" id="closeModal" type="button">Tutup</button>
+  </footer>
+ </div>
+</div>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------------- data ---------------- */
+const TOOLS=[
+ {id:"paper",name:"Paper",logo:"P",color:"#1c1b18",desc:"Kanvas AI-native; frame dibaca & ditulis agent lewat MCP.",caps:["baca frame","tulis frame","komentar","ekspor PNG"]},
+ {id:"wonder",name:"Wonder",logo:"W",color:"#7a3b12",desc:"Kanvas eksplorasi visual dengan generasi di dalam frame.",caps:["baca frame","tulis frame","variasi visual"]},
+ {id:"pendev",name:"pen.dev",logo:"✎",color:"#2456a6",desc:"Desain sebagai kode; file .pen hidup di repo.",caps:["baca frame","tulis frame","diff di git","token sinkron"]},
+ {id:"figma",name:"Figma MCP",logo:"F",color:"#0f5734",desc:"File Figma tim lewat server MCP resmi.",caps:["baca frame","variabel/token","komentar","komponen library"]},
+ {id:"none",name:"Tidak bawa kanvas",logo:"—",color:"#8a8574",desc:"Proses tetap jalan di board demo ini; risiko: keputusan tidak menempel di alat tim.",caps:["board demo saja"]},
+];
+const FINDINGS=[
+ {id:"f1",sev:"high",title:"9 field dalam satu layar",desc:"Nama, email, sandi, telepon, kota, tanggal lahir, referral — semua diminta sebelum nilai produk terasa.",pin:[86,34]},
+ {id:"f2",sev:"high",title:"CTA tenggelam di bawah lipatan",desc:"Tombol “Buat akun” baru terlihat setelah scroll; tidak ada aksi utama yang menetap.",pin:[86,88]},
+ {id:"f3",sev:"med",title:"Tanpa indikator progres",desc:"Pengguna tidak tahu sisa langkah; tombol kembali tidak ada, jalan keluarnya menutup aplikasi.",pin:[90,12]},
+ {id:"f4",sev:"med",title:"Error baru muncul setelah submit",desc:"Validasi menunggu tombol ditekan, lalu semua kesalahan tampil sekaligus tanpa penanda field.",pin:[12,62]},
+];
+const REFS=[
+ {id:"r1",name:"Satu pertanyaan per layar",src:"konvensi fintech & health",desc:"Beban kognitif turun; progres terasa bergerak tiap ketukan.",wire:"oneq"},
+ {id:"r2",name:"Checklist progres",src:"konvensi SaaS B2B",desc:"Tugas terlihat utuh, boleh dikerjakan tidak berurutan, bisa dilanjut nanti.",wire:"check"},
+ {id:"r3",name:"Login sosial di depan",src:"konvensi consumer app",desc:"Satu ketuk untuk mulai; data profil terisi dari penyedia.",wire:"social"},
+ {id:"r4",name:"Lewati dulu, lengkapi nanti",src:"konvensi marketplace",desc:"Nilai produk dulu, data pelengkap diminta saat benar-benar dibutuhkan.",wire:"skip"},
+ {id:"r5",name:"Verifikasi di akhir",src:"konvensi perbankan digital",desc:"OTP/KYC setelah pengguna paham manfaatnya, bukan di pintu masuk.",wire:"verify"},
+ {id:"r6",name:"Personalisasi 3 ketuk",src:"konvensi media & belajar",desc:"Pilihan visual singkat membuat layar pertama terasa milik pengguna.",wire:"perso"},
+];
+const DIRS=[
+ {id:"a",letter:"A",name:"Wizard bertahap",sub:"Satu pertanyaan per layar, progres jelas, validasi per langkah.",
+  pro:["Fokus penuh per keputusan; error ketahuan di tempat","Progres terlihat — rasa bergerak menurunkan drop-off","Komponen Input & Button yang ada bisa dipakai ulang"],
+  con:["Layar lebih banyak untuk dibangun & diuji","Pengguna mahir merasa diperlambat"],
+  score:{clarity:9,speed:6,risk:8}},
+ {id:"b",letter:"B",name:"Satu layar ringkas",sub:"Form dipangkas ke 3 field inti, sisanya menyusul di dalam produk.",
+  pro:["Paling cepat dibangun; satu layar, satu state","Pengguna melihat seluruh beban di muka"],
+  con:["Tetap terasa seperti formulir; progres tidak terasa","Field tambahan nanti butuh titik minta baru yang belum dirancang"],
+  score:{clarity:6,speed:9,risk:6}},
+ {id:"c",letter:"c",name:"Alur percakapan",sub:"Onboarding sebagai chat terpandu dengan chip jawaban cepat.",
+  pro:["Terasa ringan & personal; cocok untuk audiens non-teknis","Chip jawaban mengurangi ketikan bebas"],
+  con:["Paling mahal: state percakapan, animasi, aksesibilitas","Sulit dipindai ulang; koreksi jawaban sebelumnya canggung"],
+  score:{clarity:8,speed:4,risk:5}},
+];
+const ACCENTS=[
+ {id:"hijau",name:"Hijau hutan",hex:"#177245"},
+ {id:"biru",name:"Biru tinta",hex:"#2456a6"},
+ {id:"bata",name:"Merah bata",hex:"#b23a1e"},
+ {id:"arang",name:"Arang",hex:"#2b2924"},
+];
+const QUICK=[
+ {id:"q1",title:"Perubahannya kecil & bisa dibatalkan",desc:"Satu layar/komponen, tanpa migrasi data, mudah di-rollback."},
+ {id:"q2",title:"Pola & komponennya sudah ada",desc:"Design system sudah punya pola untuk masalah ini; tinggal pakai."},
+ {id:"q3",title:"Tidak mengubah alur / arsitektur informasi",desc:"Urutan langkah dan struktur navigasi tetap sama."},
+ {id:"q4",title:"Risiko & dampaknya rendah",desc:"Bukan pembayaran, keamanan, atau jalur kritis pengguna."},
+ {id:"q5",title:"Masalahnya sudah jelas dari data",desc:"Ada bukti (analitik/keluhan) — bukan dugaan yang perlu diwawancara."},
+];
+const STEPS=[
+ {n:"0",title:"Deteksi kanvas",sub:"Alat yang dibawa pengguna"},
+ {n:"1",title:"Tanya kenapa",sub:"Masalah + JTBD terkunci"},
+ {n:"2",title:"Audit nyata",sub:"Layar + codebase apa adanya"},
+ {n:"3",title:"Benchmark",sub:"Konvensi ditempel di kanvas"},
+ {n:"4",title:"3 arah struktur",sub:"Trade-off eksplisit"},
+ {n:"5",title:"Eksekusi",sub:"Design system + log gap"},
+];
+
+const DEFAULTS={
+ step:0,view:"step",returnStep:0,maxReached:0,project:"Redesain onboarding",
+ tool:null,
+ why:{problem:"62% pendaftar berhenti di layar formulir pertama; tim mengira masalahnya di harga, padahal belum ada yang sampai melihat harga.",
+      who:"Pengguna baru dari iklan, mayoritas di HP Android kelas menengah, koneksi tidak stabil.",
+      when:"baru mengunduh aplikasi dari iklan",want:"mencoba fitur inti dalam waktu kurang dari dua menit",
+      so:"saya tahu aplikasi ini layak diteruskan sebelum diminta data pribadi",
+      metric:"Aktivasi D0",metricTarget:"18% → 30% dalam 6 minggu",
+      nongoals:"Tidak mengubah harga/paket\nTidak mendesain ulang beranda"},
+ gate1:false,
+ findings:{f1:true,f2:true,f3:false,f4:false},
+ customFindings:[],
+ codebase:"Komponen ada: Button, Input, Card. Belum ada: Stepper, OTP input. Token warna sudah sinkron dari Figma.",
+ refs:["r1","r2"],refNote:"Dua pola ini langsung menjawab temuan audit: beban per layar turun dan progres terlihat.",
+ weights:{clarity:8,speed:5,risk:6},
+ direction:null,rationale:"",
+ gate2:false,
+ accent:"hijau",radius:12,density:"nyaman",typeface:"sistem",
+ gaps:[{tag:"new",text:"Stepper progres belum ada di library — buat baru dari token yang sama."},
+       {tag:"reuse",text:"Button & Input dipakai ulang apa adanya; tidak ada varian baru."}],
+ gapReviewed:false,done:false,
+ quick:{},quickDone:false,
+};
+let S=load();
+function load(){
+ try{const raw=localStorage.getItem("csl-design-process-v1");
+  if(raw){const p=JSON.parse(raw);return Object.assign(structuredClone(DEFAULTS),p,{why:Object.assign({},DEFAULTS.why,p.why),weights:Object.assign({},DEFAULTS.weights,p.weights)});}}
+ catch(e){}
+ return structuredClone(DEFAULTS);
+}
+function save(){try{localStorage.setItem("csl-design-process-v1",JSON.stringify(S));}catch(e){}}
+
+/* ---------------- derived ---------------- */
+const tool=()=>TOOLS.find(t=>t.id===S.tool)||null;
+const confirmedFindings=()=>FINDINGS.filter(f=>S.findings[f.id]).length+S.customFindings.length;
+const gate1Checks=()=>[
+ ["Masalah terisi dengan bukti",S.why.problem.trim().length>=20],
+ ["Untuk siapa jelas",S.why.who.trim().length>=8],
+ ["JTBD lengkap (saat / ingin / supaya)",[S.why.when,S.why.want,S.why.so].every(v=>v.trim().length>=4)],
+ ["Metrik sukses + target",S.why.metric.trim().length>=3&&S.why.metricTarget.trim().length>=3],
+];
+const gate1Ready=()=>gate1Checks().every(c=>c[1]);
+const gate2Checks=()=>[
+ ["Satu arah dipilih",!!S.direction],
+ ["Alasan pilihan tertulis",S.rationale.trim().length>=12],
+ ["Benchmark ditempel (≥2 referensi)",S.refs.length>=2],
+];
+const gate2Ready=()=>gate2Checks().every(c=>c[1]);
+function stepUnlocked(i){
+ if(i<=1)return true;
+ if(i<=4)return S.gate1;
+ return S.gate1&&S.gate2;
+}
+function stepDone(i){
+ switch(i){
+  case 0:return !!S.tool;
+  case 1:return S.gate1;
+  case 2:return S.gate1&&confirmedFindings()>=2;
+  case 3:return S.gate1&&S.refs.length>=2;
+  case 4:return S.gate2;
+  case 5:return S.done;
+ }return false;
+}
+function canNext(){
+ switch(S.step){
+  case 0:return !!S.tool;
+  case 1:return S.gate1;
+  case 2:return confirmedFindings()>=2;
+  case 3:return S.refs.length>=2;
+  case 4:return S.gate2;
+  case 5:return S.gapReviewed;
+ }return false;
+}
+function nextHint(){
+ switch(S.step){
+  case 0:return S.tool?"":"Pilih alat kanvas dulu — proses menyesuaikan alat yang kamu bawa.";
+  case 1:return S.gate1?"":"Gerbang 1 belum disetujui: kunci masalah sebelum menyentuh layar.";
+  case 2:return confirmedFindings()>=2?"":"Konfirmasi minimal 2 temuan audit (klik pin di layar).";
+  case 3:return S.refs.length>=2?"":"Tempel minimal 2 referensi konvensi ke board.";
+  case 4:return S.gate2?"":"Gerbang 2 belum disetujui: pilih arah + alasan, lalu setujui.";
+  case 5:return S.gapReviewed?"":"Tandai log gap sudah ditinjau untuk menyelesaikan.";
+ }return "";
+}
+function dirScore(d){
+ const w=S.weights,tot=w.clarity+w.speed+w.risk||1;
+ return (d.score.clarity*w.clarity+d.score.speed*w.speed+d.score.risk*w.risk)/tot;
+}
+const recommended=()=>DIRS.reduce((a,b)=>dirScore(b)>dirScore(a)?b:a);
+const accentHex=()=>ACCENTS.find(a=>a.id===S.accent).hex;
+</script>
+<script>
+/* ---------------- board renderers ---------------- */
+function frame(label,inner,cls=""){return `<div class="frame ${cls}"><span class="frame-label">${label}</span>${inner}</div>`;}
+
+function boardStep0(){
+ const t=tool();
+ const nodes=STEPS.slice(1).map((s,i)=>{
+  const idx=i+1,cls=S.step===idx?"cur":(stepDone(idx)?"done":"");
+  const gate=idx===1?`<div class="mapgate ${S.gate1?"ok":""}"><i></i><small>G1</small></div>`:
+             idx===4?`<div class="mapgate ${S.gate2?"ok":""}"><i></i><small>G2</small></div>`:"";
+  const arrow=i<4?`<div class="maparrow">→</div>`:"";
+  return `<div class="mapnode ${cls}"><span class="n">LANGKAH ${s.n}</span><b>${s.title}</b><span>${s.sub}</span></div>${gate}${arrow}`;
+ }).join("");
+ const detect=t?`
+  <div class="scan"><div class="scanring">✓</div><div>
+   <h4>${esc(t.name)} terdeteksi — proses menempel di alat ini</h4>
+   <p>${esc(t.desc)} Semua frame audit, referensi, dan arah akan hidup di ${esc(t.name)}, bukan di dokumen terpisah.</p></div></div>
+  <div class="caplist">${t.caps.map(c=>`<span class="cap on">${esc(c)}</span>`).join("")}</div>`
+ :`
+  <div class="scan"><div class="scanring">?</div><div>
+   <h4>Menunggu alat kanvas…</h4>
+   <p>Skill ini tidak memaksa satu alat. Pilih kanvas AI yang kamu bawa di panel kanan — Paper, Wonder, pen.dev, atau Figma MCP — lalu proses menyesuaikan diri.</p></div></div>
+  <div class="caplist">${["Paper","Wonder","pen.dev","Figma MCP"].map(c=>`<span class="cap">${c}</span>`).join("")}</div>`;
+ return `<div class="boardcol">
+  ${frame("<b>peta-proses</b> · 5 langkah · 2 gerbang manusia",`
+   <div class="mapframe"><h3>Kenapa dulu, baru layar</h3>
+   <p class="lede">Tidak ada UI yang digambar sebelum masalah terkunci, dan tidak ada eksekusi sebelum arah dipilih manusia. Dua gerbang di bawah adalah titik berhenti wajib.</p>
+   <div class="mapflow">${nodes}</div></div>`)}
+  ${frame("<b>frame-kerja</b> · deteksi alat",`<div class="detectframe ${t?"ok":""}">${detect}</div>`)}
+ </div>`;
+}
+
+function boardStep1(){
+ const w=S.why;
+ const jtbd=(w.when||w.want||w.so)
+  ?`<p>Saat <b>${esc(w.when)||"…"}</b>, saya ingin <b>${esc(w.want)||"…"}</b>, supaya <b>${esc(w.so)||"…"}</b>.</p>`
+  :`<p class="empty">Isi tiga kolom JTBD di panel kanan — kalimatnya terbentuk di sini.</p>`;
+ const nongoals=w.nongoals.split("\n").map(s=>s.trim()).filter(Boolean);
+ return `<div class="boardrow">
+  <div class="boardcol">
+   ${frame("<b>masalah</b> · hasil wawancara",`<div class="sticky">
+     <span class="tag">Masalah yang dikunci</span>
+     <h3>${esc(S.project)||"Proyek tanpa nama"}</h3>
+     <p class="${w.problem?"":"empty"}">${esc(w.problem)||"Belum ada masalah tertulis. Wawancara dulu: apa yang sebenarnya rusak, dan buktinya apa?"}</p></div>`)}
+   ${frame("<b>untuk-siapa</b>",`<div class="sticky">
+     <span class="tag">Untuk siapa</span>
+     <p class="${w.who?"":"empty"}" style="margin-top:8px;font-size:14.5px;color:var(--ink)">${esc(w.who)||"Siapa yang mengalami masalah ini, dalam konteks apa?"}</p></div>`)}
+  </div>
+  <div class="boardcol">
+   ${frame("<b>jtbd</b> · jobs to be done",`<div class="jtbd">
+     <span class="tag">◆ Gerbang 1 menilai kalimat ini</span>${jtbd}</div>`)}
+   <div class="boardrow" style="gap:20px">
+    ${frame("<b>metrik-sukses</b>",`<div class="metriccard">
+      <span class="tag">${esc(w.metric)||"Metrik sukses"}</span>
+      <div class="big">${esc(w.metricTarget)||"—"}</div>
+      <p>Kalau angka ini tidak bergerak, desainnya belum menjawab masalah — seberapa pun rapi layarnya.</p></div>`)}
+    ${frame("<b>non-goals</b>",`<div class="nongoal">
+      <span class="tag">Di luar cakupan</span>
+      ${nongoals.length?`<ul>${nongoals.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:`<p class="empty" style="color:#b3ac97;font-style:italic">Apa yang sengaja tidak dikerjakan?</p>`}
+     </div>`)}
+   </div>
+  </div>
+ </div>`;
+}
+
+function auditPhone(){
+ const hot=id=>S.findings[id]?"hot":"";
+ const pin=f=>`<button type="button" class="pin ${f.sev==="med"?"med":""} ${S.findings[f.id]?"":"off"}"
+   style="left:${f.pin[0]}%;top:${f.pin[1]}%" data-pin="${f.id}"
+   aria-label="Temuan ${f.id.slice(1)}: ${esc(f.title)}" aria-pressed="${!!S.findings[f.id]}">${f.id.slice(1)}</button>`;
+ const fields=["Nama lengkap","Email","Kata sandi","Nomor telepon","Kota","Tanggal lahir","Kode referral (opsional)"];
+ return `<div class="phone"><div class="screen">
+  <div class="notch"><i></i></div>
+  <div class="appbar"><span>09.41</span><span>aplikasi-saat-ini</span><span>▰▰▱</span></div>
+  <div class="appbody">
+   <div class="region ${hot("f3")} med" style="padding:2px 4px">
+    <h4>Buat akun baru</h4><p class="sub" style="margin-bottom:2px">Isi semua data di bawah untuk memulai.</p></div>
+   <div class="region ${hot("f1")}" style="padding:2px 4px">
+    ${fields.map(f=>`<div class="mockfield"><label>${f}</label><div class="box"></div></div>`).join("")}</div>
+   <div class="region ${hot("f4")} med" style="padding:2px 4px">
+    <p style="color:var(--red);font-size:12px;margin:6px 0 0">⚠ 4 field belum valid — periksa kembali.</p></div>
+   <div class="region ${hot("f2")}" style="padding:2px 4px;margin-top:8px">
+    <button type="button" class="mockbtn" style="background:#9a9584" tabindex="-1">Buat akun</button>
+    <button type="button" class="mockbtn ghostb" tabindex="-1">Sudah punya akun? Masuk</button></div>
+  </div>
+  ${FINDINGS.map(pin).join("")}
+ </div></div>`;
+}
+function boardStep2(){
+ const counts={high:0,med:0,low:0};
+ FINDINGS.forEach(f=>{if(S.findings[f.id])counts[f.sev]++;});
+ counts.low+=S.customFindings.length;
+ const rows=FINDINGS.map(f=>`
+  <div class="finding ${f.sev==="med"?"med":""} ${S.findings[f.id]?"":"off"}">
+   <span class="pn">${f.id.slice(1)}</span>
+   <div><b>${esc(f.title)}<span class="sev ${f.sev}">${f.sev==="high"?"tinggi":"sedang"}</span></b>
+   <span>${S.findings[f.id]?esc(f.desc):"Belum dikonfirmasi — klik pin "+f.id.slice(1)+" di layar bila temuan ini nyata."}</span></div>
+  </div>`).join("");
+ const custom=S.customFindings.map((c,i)=>`
+  <div class="finding"><span class="pn" style="background:var(--acc)">${FINDINGS.length+i+1}</span>
+   <div><b>${esc(c)}<span class="sev low">temuanmu</span></b><span>Ditambahkan manual saat audit.</span></div></div>`).join("");
+ return `<div class="boardrow">
+  ${frame("<b>audit</b> · layar apa adanya hari ini",auditPhone())}
+  ${frame("<b>temuan-audit</b> · kanvas + codebase",`<div class="sideframe">
+    <h3>Temuan terkonfirmasi: ${confirmedFindings()}</h3>
+    <p class="lede">Audit memotret aplikasi apa adanya — bukan versi yang kita harapkan. Klik pin merah/kuning di layar untuk mengonfirmasi atau menolak temuan.</p>
+    ${rows}${custom}
+    <div class="countrow">
+     <div><b style="color:var(--red)">${counts.high}</b><span>tinggi</span></div>
+     <div><b style="color:var(--amber)">${counts.med}</b><span>sedang</span></div>
+     <div><b style="color:var(--acc-d)">${counts.low}</b><span>lainnya</span></div>
+    </div>
+    <p class="lede" style="margin:16px 0 0"><b style="color:var(--ink)">Codebase:</b> ${esc(S.codebase)||"—"}</p>
+   </div>`)}
+ </div>`;
+}
+
+function wire(kind){
+ switch(kind){
+  case "oneq":return `<div class="wbar dark" style="width:62%"></div><div class="wrow"><div class="wbar acc"></div><div class="wbar"></div><div class="wbar"></div></div><div class="wbar" style="width:88%;height:26px;border-radius:8px"></div><div class="wbtn"></div>`;
+  case "check":return [1,1,0].map(d=>`<div class="wcheck ${d?"done":""}"><i></i><div class="wbar" style="flex:1"></div></div>`).join("")+`<div class="wbtn line"></div>`;
+  case "social":return `<div class="wbar dark" style="width:70%"></div><div class="wbtn line"></div><div class="wbtn line"></div><div class="wbar" style="width:44%;align-self:center"></div>`;
+  case "skip":return `<div class="wbar dark" style="width:76%"></div><div class="wbar" style="width:92%"></div><div class="wbar" style="width:58%"></div><div class="wbtn"></div><div class="wbar" style="width:36%;align-self:center"></div>`;
+  case "verify":return `<div class="wrow">${"<div class='wbar' style='height:34px;border-radius:8px'></div>".repeat(4)}</div><div class="wbar" style="width:64%"></div><div class="wbtn"></div>`;
+  case "perso":return `<div class="wbar dark" style="width:68%"></div><div class="wrow"><div class="wbar acc" style="height:30px;border-radius:99px"></div><div class="wbar" style="height:30px;border-radius:99px"></div></div><div class="wrow"><div class="wbar" style="height:30px;border-radius:99px"></div><div class="wbar" style="height:30px;border-radius:99px"></div></div><div class="wbtn"></div>`;
+ }return "";
+}
+function boardStep3(){
+ const cards=REFS.map(r=>`
+  <button type="button" class="refcard ${S.refs.includes(r.id)?"on":""}" data-ref="${r.id}" aria-pressed="${S.refs.includes(r.id)}">
+   <div class="wire">${wire(r.wire)}</div>
+   <b>${esc(r.name)}</b><span>${esc(r.src)} — ${esc(r.desc)}</span>
+   <span class="picked">✓ ditempel di board</span>
+  </button>`).join("");
+ return frame("<b>benchmark</b> · referensi konvensi (mock orisinal, bukan tangkapan Mobbin)",`
+  <div class="refboard"><h3>Bagaimana produk lain menyelesaikan ini?</h3>
+  <p class="lede">Benchmark ditempel di kanvas, bukan diingat-ingat. Klik pola untuk menempelnya ke board — minimal dua sebelum lanjut ke arah struktur. Terpilih: <b style="color:var(--ink)">${S.refs.length}</b>.</p>
+  <div class="refgrid">${cards}</div></div>`);
+}
+
+function dirPhone(id){
+ if(id==="a")return `<div class="stepdots"><i class="on"></i><i></i><i></i></div>
+  <h5>Siapa namamu?</h5><p class="sub">Langkah 1 dari 3 · bisa diubah nanti</p>
+  <div class="mockfield"><div class="box filled">Rani Prameswari</div></div>
+  <div style="flex:1"></div>
+  <button type="button" class="mockbtn" tabindex="-1">Lanjut</button>
+  <button type="button" class="mockbtn ghostb" tabindex="-1">Kembali</button>`;
+ if(id==="b")return `<h5>Mulai dalam 30 detik</h5><p class="sub">Tiga hal saja. Sisanya menyusul.</p>
+  ${["Nama","Email","Kata sandi"].map(f=>`<div class="mockfield"><label>${f}</label><div class="box"></div></div>`).join("")}
+  <div style="flex:1"></div>
+  <button type="button" class="mockbtn" tabindex="-1">Buat akun</button>
+  <p class="sub" style="text-align:center;margin-top:9px">Dengan melanjutkan kamu menyetujui Syarat Layanan.</p>`;
+ return `<div class="bubble bot">Halo! Aku bantu mulai ya. Kamu mau pakai aplikasi ini untuk apa?</div>
+  <div class="chips"><span class="on">Kerja</span><span>Belajar</span><span>Usaha</span></div>
+  <div class="bubble me">Untuk kerja, tim kecil.</div>
+  <div class="bubble bot">Siap. Nama timnya apa?</div>
+  <div style="flex:1"></div>
+  <div class="mockfield"><div class="box">Ketik jawaban…</div></div>`;
+}
+function boardStep4(){
+ const reco=recommended().id;
+ const cards=DIRS.map(d=>{
+  const on=S.direction===d.id;
+  const bars=[["Kejelasan",d.score.clarity],["Kecepatan rilis",d.score.speed],["Risiko rendah",d.score.risk]]
+   .map(([l,v])=>`<div class="scorebar"><span>${l}</span><span class="track"><i style="width:${v*10}%"></i></span><b>${v}</b></div>`).join("");
+  return frame(`<b>arah-${d.letter.toLowerCase()}</b> · ${esc(d.name.toLowerCase())}`,`
+   <div class="dirframe ${on?"on":""}" data-dir="${d.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="Pilih arah ${d.letter}: ${esc(d.name)}">
+    <div class="dtag"><span class="letter">ARAH ${d.letter}</span>
+     ${on?`<span class="pickbadge">✓ dipilih</span>`:reco===d.id?`<span class="recobadge">skor tertinggi</span>`:""}</div>
+    <h3>${esc(d.name)}</h3><p class="dsub">${esc(d.sub)}</p>
+    <div class="dirphone">${dirPhone(d.id)}</div>
+    <div class="tradeoff"><h6>Kelebihan</h6><ul class="pro">${d.pro.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+    <h6>Biaya / risiko</h6><ul class="con">${d.con.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+    ${bars}
+    <div class="totalscore"><span>Skor berbobot</span><b>${dirScore(d).toFixed(1)}</b></div>
+   </div>`);
+ }).join("");
+ return `<div class="boardrow" style="gap:48px">${cards}</div>`;
+}
+
+function finalPhone(){
+ const acc=accentHex(),r=S.radius,pad=S.density==="ringkas"?11:16;
+ const dir=S.direction||"a";
+ const head=S.typeface==="serif"?"font-family:Georgia,serif":"";
+ let body="";
+ if(dir==="b"){
+  body=`<h4 style="${head}">Mulai dalam 30 detik</h4><p class="sub">Tiga hal saja. Sisanya menyusul.</p>
+   ${["Nama","Email","Kata sandi"].map(f=>`<div class="mockfield"><label>${f}</label><div class="box" style="border-radius:${r}px;padding:${pad-4}px 11px"></div></div>`).join("")}
+   <div style="flex:1"></div>
+   <button type="button" class="mockbtn" style="background:${acc};border-radius:${r+2}px;padding:${pad-2}px" tabindex="-1">Buat akun</button>`;
+ }else if(dir==="c"){
+  body=`<div class="bubble bot">Halo! Kamu mau pakai aplikasi ini untuk apa?</div>
+   <div class="chips"><span class="on" style="border-color:${acc};color:${acc}">Kerja</span><span>Belajar</span><span>Usaha</span></div>
+   <div class="bubble me" style="background:${acc}">Untuk kerja, tim kecil.</div>
+   <div class="bubble bot">Siap — satu langkah lagi dan kamu masuk.</div>
+   <div style="flex:1"></div>
+   <button type="button" class="mockbtn" style="background:${acc};border-radius:${r+2}px;padding:${pad-2}px" tabindex="-1">Lanjut</button>`;
+ }else{
+  body=`<div class="stepdots"><i class="on" style="background:${acc}"></i><i></i><i></i></div>
+   <h4 style="${head}">Siapa namamu?</h4><p class="sub">Langkah 1 dari 3 · bisa diubah nanti</p>
+   <div class="mockfield"><label>Nama</label><div class="box filled" style="border-radius:${r}px;padding:${pad-4}px 11px;border-color:${acc}">Rani Prameswari</div></div>
+   <div class="checkrow done"><span class="tick" style="background:${acc};border-color:${acc}">✓</span>Akun dibuat</div>
+   <div class="checkrow"><span class="tick"></span>Coba fitur inti</div>
+   <div class="checkrow"><span class="tick"></span>Undang tim (opsional)</div>
+   <div style="flex:1"></div>
+   <button type="button" class="mockbtn" style="background:${acc};border-radius:${r+2}px;padding:${pad-2}px" tabindex="-1">Lanjut</button>
+   <button type="button" class="mockbtn ghostb" style="border-radius:${r+2}px" tabindex="-1">Lewati dulu</button>`;
+ }
+ return `<div class="phone"><div class="screen">
+  <div class="notch"><i></i></div>
+  <div class="appbar"><span>09.41</span><span>arah-${dir} · final</span><span>▰▰▱</span></div>
+  <div class="appbody">${body}</div></div></div>`;
+}
+function boardStep5(){
+ const d=DIRS.find(x=>x.id===S.direction);
+ const sw=ACCENTS.map(a=>`
+  <button type="button" class="swatch ${S.accent===a.id?"on":""}" data-accent="${a.id}" aria-pressed="${S.accent===a.id}">
+   <i style="background:${a.hex}"></i><b>${a.name}</b><span>${a.hex}</span></button>`).join("");
+ const gaps=S.gaps.map(g=>`
+  <div class="gapitem"><span class="gtag ${g.tag}">${g.tag==="new"?"gap · baru":"pakai ulang"}</span><span>${esc(g.text)}</span></div>`).join("");
+ return `<div class="boardrow">
+  ${frame(`<b>eksekusi</b> · arah ${d?d.letter+" — "+esc(d.name.toLowerCase()):"belum dipilih"}`,finalPhone())}
+  <div class="boardcol">
+   ${frame("<b>design-system</b> · token diterapkan",`<div class="tokenframe">
+     <h3>Token yang dipakai layar ini</h3>
+     <div class="swrow">${sw}</div>
+     <div class="tokline"><span>Warna aksi</span><code>--color-action: ${accentHex()}</code></div>
+     <div class="tokline"><span>Radius sudut</span><code>--radius-md: ${S.radius}px</code></div>
+     <div class="tokline"><span>Kepadatan</span><code>--density: ${S.density}</code></div>
+     <div class="tokline"><span>Tipografi judul</span><code>--font-display: ${S.typeface==="serif"?"Georgia":"system"}</code></div>
+    </div>`)}
+   ${frame("<b>log-gap</b> · dicatat, bukan disembunyikan",`<div class="gapframe">
+     <h3>Gap design system (${S.gaps.length})</h3>
+     <p class="lede">Yang belum ada di library dicatat sebagai pekerjaan eksplisit — bukan diakali diam-diam di layar.</p>
+     ${gaps||`<p class="lede">Belum ada gap tercatat.</p>`}
+    </div>`)}
+  </div>
+ </div>`;
+}
+
+function boardQuick(){
+ const yes=QUICK.filter(q=>S.quick[q.id]).length;
+ const fast=yes===QUICK.length;
+ const verdict=S.quickDone&&fast
+  ?`<div class="verdict fast"><b>Jalur cepat selesai ✓</b>
+     <p>Perubahan kecil dieksekusi langsung dengan pola yang ada. Kalau nanti ternyata menyentuh alur atau risiko naik, kembali ke proses penuh dari langkah 1.</p></div>`
+  :fast
+  ?`<div class="verdict fast"><b>Boleh jalur cepat — ringankan prosesnya</b>
+     <p>Semua syarat terpenuhi. Lewati wawancara, audit, dan benchmark; langsung:</p>
+     <ol><li>Pakai pola & komponen design system yang sudah ada.</li>
+     <li>Buat perubahan terkecil yang menyelesaikan masalah.</li>
+     <li>Catat keputusan satu baris di tiket (kenapa jalur cepat sah).</li>
+     <li>Ukur hasil; bila meleset, naik ke proses penuh.</li></ol></div>`
+  :`<div class="verdict full"><b>Tetap proses penuh (${yes}/${QUICK.length} syarat)</b>
+     <p>Jalur keluar cepat hanya untuk tugas ringan yang polanya sudah ada. Selama ada syarat yang belum terpenuhi, melompat ke UI adalah cara tercepat membangun hal yang salah. Selesaikan lima langkahnya.</p></div>`;
+ return frame("<b>quick-exit</b> · kapan proses boleh diringankan",`
+  <div class="quickframe"><h3>Jalur keluar cepat</h3>
+  <p class="lede">Proses ini alat, bukan ritual. Untuk tugas ringan ada pintu keluar yang sah — tapi syaratnya diperiksa, bukan dirasakan. Centang kondisi tugasmu di panel kanan.</p>
+  ${verdict}</div>`);
+}
+</script>
+<script>
+/* ---------------- inspector renderers ---------------- */
+function field(label,inner,hint=""){return `<div class="field"><label>${label}</label>${inner}${hint?`<p class="hint">${hint}</p>`:""}</div>`;}
+function textInput(key,val,ph=""){return `<input type="text" data-why="${key}" value="${esc(val)}" placeholder="${esc(ph)}">`;}
+function gateBox(num,checks,approved,ready,desc){
+ return `<div class="gatebox ${approved?"ok":""}">
+  <h4><i></i>Gerbang ${num} — berhenti di sini</h4>
+  <p>${approved?"Disetujui. Mengubah isian di atas membatalkan persetujuan dan mengunci langkah berikutnya lagi.":desc}</p>
+  <ul class="gatecheck">${checks.map(([l,ok])=>`<li class="${ok?"ok":""}">${l}</li>`).join("")}</ul>
+  ${approved
+    ?`<button type="button" class="btn ghost block" data-gate="${num}" data-action="revoke">Batalkan persetujuan</button>`
+    :`<button type="button" class="btn acc block" data-gate="${num}" data-action="approve" ${ready?"":"disabled"}>Saya setujui — lanjut</button>`}
+ </div>`;
+}
+
+function inspStep0(){
+ const cards=TOOLS.map(t=>`
+  <button type="button" class="toolcard ${S.tool===t.id?"on":""}" data-tool="${t.id}" aria-pressed="${S.tool===t.id}">
+   <span class="tlogo" style="background:${t.color}">${t.logo}</span>
+   <span><b>${t.name}</b><span>${t.desc}</span></span><span class="tick">✓</span>
+  </button>`).join("");
+ return `<p class="insp-kick">Langkah 0 · deteksi kanvas</p>
+  <h2>Alat apa yang kamu bawa?</h2>
+  <p class="insp-lede">Proses ini bekerja dengan kanvas AI apa pun. Langkah pertama bukan menggambar — melainkan mendeteksi alatmu, supaya semua frame, referensi, dan keputusan hidup di tempat timmu bekerja.</p>
+  <div class="toolgrid">${cards}</div>
+  ${S.tool==="none"?`<div class="notice" style="margin-top:15px"><b>Tanpa kanvas:</b> proses tetap bisa dijalankan, tetapi keputusan hanya hidup di board demo ini. Untuk kerja tim sungguhan, bawa satu alat di atas.</div>`:""}
+  <div class="notice" style="margin-top:15px">Tugasmu ternyata kecil dan polanya sudah ada? Periksa <b>jalur keluar cepat</b> di rel kiri sebelum memulai lima langkah.</div>
+  <div class="field" style="margin-top:18px"><label>Aturan keras proses ini</label>
+   <ul class="gatecheck" style="margin:0">
+    <li class="ok">Tidak ada UI sebelum kenapa jelas</li>
+    <li class="ok">Gerbang manusia tidak dilewati diam-diam</li>
+    <li class="ok">Benchmark ditempel di kanvas, bukan dari ingatan</li>
+    <li class="ok">Trade-off arah dinyatakan sebelum eksekusi</li>
+   </ul></div>`;
+}
+function inspStep1(){
+ const w=S.why;
+ return `<p class="insp-kick">Langkah 1 · wawancara kenapa</p>
+  <h2>Kunci masalahnya dulu</h2>
+  <p class="insp-lede">Wawancara chat sebelum satu pun layar: apa yang rusak, untuk siapa, dan pekerjaan apa yang sedang mereka selesaikan. Contoh onboarding terisi — ubah dengan kasusmu, board ikut berubah.</p>
+  ${field("Masalah + bukti",`<textarea data-why="problem" rows="3">${esc(w.problem)}</textarea>`,"Angka/keluhan nyata, bukan dugaan. “Pengguna bingung” bukan masalah; “62% berhenti di layar pertama” iya.")}
+  ${field("Untuk siapa",textInput("who",w.who,"Pengguna baru di HP…"))}
+  ${field("JTBD — saat…",textInput("when",w.when,"baru mengunduh aplikasi…"))}
+  ${field("JTBD — saya ingin…",textInput("want",w.want,"mencoba fitur inti…"))}
+  ${field("JTBD — supaya…",textInput("so",w.so,"saya tahu ini layak diteruskan…"))}
+  ${field("Metrik sukses",textInput("metric",w.metric,"Aktivasi D0"))}
+  ${field("Target terukur",textInput("metricTarget",w.metricTarget,"18% → 30% dalam 6 minggu"))}
+  ${field("Non-goals <small>(satu per baris)</small>",`<textarea data-why="nongoals" rows="2">${esc(w.nongoals)}</textarea>`)}
+  ${gateBox(1,gate1Checks(),S.gate1,gate1Ready(),"Manusia menyetujui rumusan masalah ini sebelum audit dimulai. Tanpa persetujuan, langkah berikutnya terkunci.")}`;
+}
+function inspStep2(){
+ const rows=FINDINGS.map(f=>`
+  <button type="button" class="checkitem ${S.findings[f.id]?"on":""}" data-pin="${f.id}" aria-pressed="${!!S.findings[f.id]}">
+   <span class="box">${S.findings[f.id]?"✓":""}</span>
+   <span><b>${f.id.slice(1)}. ${esc(f.title)}</b><span>Keparahan ${f.sev==="high"?"tinggi":"sedang"} — ${S.findings[f.id]?"terkonfirmasi di layar audit":"klik untuk konfirmasi"}</span></span>
+  </button>`).join("");
+ const custom=S.customFindings.map((c,i)=>`<li><span><b>${FINDINGS.length+i+1}.</b> ${esc(c)}</span>
+   <button type="button" class="del" data-del-finding="${i}" aria-label="Hapus temuan">✕</button></li>`).join("");
+ return `<p class="insp-kick">Langkah 2 · audit nyata</p>
+  <h2>Aplikasi apa adanya hari ini</h2>
+  <p class="insp-lede">Layar saat ini ditempel di kanvas dan diaudit bersama codebase — bukan dari ingatan. Konfirmasi temuan yang benar-benar terlihat; tolak yang tidak.</p>
+  ${rows}
+  ${field("Tambah temuanmu",`<div class="addrow"><input type="text" id="newFinding" placeholder="mis. tombol kembali tidak ada"><button type="button" class="btn ghost" id="addFinding">Tambah</button></div>`)}
+  ${custom?`<ul class="minilist">${custom}</ul>`:""}
+  ${field("Catatan codebase",`<textarea id="codebase" rows="3">${esc(S.codebase)}</textarea>`,"Komponen & token yang sudah ada menentukan arah mana yang murah dibangun.")}
+  <div class="notice">Terkonfirmasi <b>${confirmedFindings()} temuan</b> — minimal 2 untuk lanjut ke benchmark.</div>`;
+}
+function inspStep3(){
+ const rows=REFS.map(r=>`
+  <button type="button" class="checkitem ${S.refs.includes(r.id)?"on":""}" data-ref="${r.id}" aria-pressed="${S.refs.includes(r.id)}">
+   <span class="box">${S.refs.includes(r.id)?"✓":""}</span>
+   <span><b>${esc(r.name)}</b><span>${esc(r.src)}</span></span>
+  </button>`).join("");
+ return `<p class="insp-kick">Langkah 3 · benchmark</p>
+  <h2>Konvensi, ditempel bukan diingat</h2>
+  <p class="insp-lede">Lihat bagaimana produk lain menyelesaikan pekerjaan yang sama (Mobbin MCP atau web), lalu tempel referensinya di kanvas. Di demo ini referensinya mock orisinal — di kerja nyata, tangkapan layar aslinya yang menempel.</p>
+  ${rows}
+  ${field("Kenapa pola terpilih relevan di sini",`<textarea id="refNote" rows="3">${esc(S.refNote)}</textarea>`,"Benchmark tanpa alasan hanya jadi moodboard. Kaitkan ke temuan audit langkah 2.")}
+  <div class="notice">Terpilih <b>${S.refs.length} referensi</b> — minimal 2 untuk lanjut ke arah struktur.</div>`;
+}
+function inspStep4(){
+ const slider=(key,label)=>`<div class="sliderrow">
+   <div class="slabel"><span>${label}</span><output>${S.weights[key]}/10</output></div>
+   <input type="range" min="0" max="10" step="1" value="${S.weights[key]}" data-weight="${key}" aria-label="Bobot ${label}"></div>`;
+ const reco=recommended();
+ return `<p class="insp-kick">Langkah 4 · 3 arah struktur</p>
+  <h2>Tiga arah, trade-off terbuka</h2>
+  <p class="insp-lede">Bukan tiga variasi warna — tiga struktur berbeda, masing-masing dengan biaya yang dinyatakan terang-terangan. Atur bobot prioritasmu; skor di board dihitung ulang. Klik frame arah untuk memilih.</p>
+  ${slider("clarity","Bobot kejelasan untuk pengguna")}
+  ${slider("speed","Bobot kecepatan rilis")}
+  ${slider("risk","Bobot risiko rendah")}
+  <div class="notice">Dengan bobot ini skor tertinggi: <b>Arah ${reco.letter} — ${esc(reco.name)}</b> (${dirScore(reco).toFixed(1)}). Skor membantu, manusia memutuskan.</div>
+  ${field("Alasan pilihanmu",`<textarea id="rationale" rows="3" placeholder="mis. A dipilih karena temuan audit 1 & 3 langsung terjawab, dan Stepper adalah satu-satunya gap komponen.">${esc(S.rationale)}</textarea>`,"Alasan tertulis adalah isi gerbang 2 — tanpa ini pilihan hanya selera.")}
+  ${gateBox(2,gate2Checks(),S.gate2,gate2Ready(),"Manusia memilih arah dan menyetujui trade-off-nya sebelum eksekusi. Arah yang kalah tetap di board sebagai catatan keputusan.")}`;
+}
+function inspStep5(){
+ const d=DIRS.find(x=>x.id===S.direction);
+ const gapRows=S.gaps.map((g,i)=>`<li><span class="gtag ${g.tag}">${g.tag==="new"?"gap":"reuse"}</span><span>${esc(g.text)}</span>
+   <button type="button" class="del" data-del-gap="${i}" aria-label="Hapus catatan gap">✕</button></li>`).join("");
+ return `<p class="insp-kick">Langkah 5 · eksekusi</p>
+  <h2>Design system diterapkan</h2>
+  <p class="insp-lede">Arah ${d?`<b>${d.letter} — ${esc(d.name)}</b>`:"terpilih"} dibangun dari token & komponen yang ada. Ubah token di board/panel — layar final berubah langsung. Yang belum ada di library dicatat di log gap.</p>
+  ${field("Radius sudut",`<div class="sliderrow"><div class="slabel"><span>--radius-md</span><output>${S.radius}px</output></div>
+    <input type="range" min="0" max="24" step="2" value="${S.radius}" id="radiusRange" aria-label="Radius sudut"></div>`)}
+  ${field("Kepadatan",`<div class="seg" role="group" aria-label="Kepadatan">
+    ${["ringkas","nyaman"].map(v=>`<button type="button" data-density="${v}" class="${S.density===v?"on":""}">${v}</button>`).join("")}</div>`)}
+  ${field("Tipografi judul",`<div class="seg" role="group" aria-label="Tipografi judul">
+    ${[["sistem","Sistem"],["serif","Serif display"]].map(([v,l])=>`<button type="button" data-typeface="${v}" class="${S.typeface===v?"on":""}">${l}</button>`).join("")}</div>`)}
+  ${field("Tambah catatan log gap",`<div class="addrow"><input type="text" id="newGap" placeholder="mis. OTP input belum ada"><button type="button" class="btn ghost" id="addGap">Tambah</button></div>`)}
+  <ul class="minilist">${gapRows}</ul>
+  <button type="button" class="checkitem ${S.gapReviewed?"on":""}" id="gapReviewed" aria-pressed="${S.gapReviewed}" style="margin-top:14px">
+   <span class="box">${S.gapReviewed?"✓":""}</span>
+   <span><b>Log gap sudah ditinjau</b><span>Setiap gap punya pemilik tindak lanjut, bukan sekadar catatan.</span></span>
+  </button>
+  ${S.done?`<div class="notice" style="margin-top:14px"><b>Proses selesai ✓</b> Brief keputusan siap disalin dari tombol Brief di atas — masalah, temuan, referensi, arah terpilih, dan log gap dalam satu dokumen.</div>`:""}`;
+}
+function inspQuick(){
+ const rows=QUICK.map(q=>`
+  <button type="button" class="checkitem ${S.quick[q.id]?"on":""}" data-quick="${q.id}" aria-pressed="${!!S.quick[q.id]}">
+   <span class="box">${S.quick[q.id]?"✓":""}</span>
+   <span><b>${q.title}</b><span>${q.desc}</span></span>
+  </button>`).join("");
+ const fast=QUICK.every(q=>S.quick[q.id]);
+ return `<p class="insp-kick">Quick exit · ringankan proses</p>
+  <h2>Perlukah lima langkah?</h2>
+  <p class="insp-lede">Untuk tugas ringan, proses penuh adalah pemborosan. Tapi jalur cepat punya syarat — periksa kelimanya dengan jujur.</p>
+  ${rows}
+  ${fast&&!S.quickDone?`<button type="button" class="btn acc block" id="quickExecute" style="margin-top:8px">Eksekusi jalur cepat</button>`:""}
+  ${S.quickDone?`<div class="notice" style="margin-top:12px"><b>Jalur cepat selesai ✓</b> Keputusan tercatat. Kembali ke proses penuh kapan pun risikonya naik.</div>`:""}`;
+}
+
+/* ---------------- render ---------------- */
+const BOARD=[boardStep0,boardStep1,boardStep2,boardStep3,boardStep4,boardStep5];
+const INSP=[inspStep0,inspStep1,inspStep2,inspStep3,inspStep4,inspStep5];
+
+function renderRail(){
+ const doneCount=STEPS.filter((_,i)=>stepDone(i)).length;
+ let html=`<h2>Proses desain</h2>`;
+ STEPS.forEach((s,i)=>{
+  const locked=!stepUnlocked(i),cur=S.view==="step"&&S.step===i,done=stepDone(i);
+  html+=`<button type="button" class="stepbtn ${cur?"cur":""} ${done?"done":""}" data-step="${i}" ${locked?"disabled":""}
+    aria-current="${cur?"step":"false"}" title="${locked?"Terkunci — selesaikan gerbang sebelumnya":""}">
+    <span class="num">${done?"✓":locked?'<svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true"><rect x="1" y="5" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.6"/></svg>':s.n}</span>
+    <span><b>${s.title}</b><small>${locked?"terkunci gerbang":s.sub}</small></span></button>`;
+  if(i===1)html+=`<div class="gatemark ${S.gate1?"ok":""}">Gerbang 1 ${S.gate1?"· disetujui":""}</div>`;
+  if(i===4)html+=`<div class="gatemark ${S.gate2?"ok":""}">Gerbang 2 ${S.gate2?"· disetujui":""}</div>`;
+ });
+ html+=`<div class="spacer"></div>
+  <button type="button" class="quickbtn ${S.view==="quick"?"cur":""}" id="quickBtn">
+   <b>⚡ Jalur keluar cepat</b><small>Tugas ringan? Periksa syaratnya dulu.</small></button>
+  <div class="progress"><div class="bar"><i style="width:${Math.round(doneCount/6*100)}%"></i></div>
+   <p>${doneCount}/6 langkah selesai</p></div>`;
+ $("#rail").innerHTML=html;
+}
+function renderTop(){
+ const t=tool();
+ const tp=$("#toolPill");
+ tp.textContent=t?`kanvas: ${t.name}`:"kanvas: belum terdeteksi";
+ tp.classList.toggle("on",!!t);
+ const g1=$("#gate1Pill"),g2=$("#gate2Pill");
+ g1.textContent=S.gate1?"◆ Gerbang 1 ✓":"◆ Gerbang 1";
+ g2.textContent=S.gate2?"◆ Gerbang 2 ✓":"◆ Gerbang 2";
+ g1.classList.toggle("gate-ok",S.gate1);
+ g2.classList.toggle("gate-ok",S.gate2);
+ const pn=$("#projName");
+ if(document.activeElement!==pn)pn.value=S.project;
+}
+function renderBoard(){
+ $("#board").innerHTML=S.view==="quick"?boardQuick():BOARD[S.step]();
+}
+function renderInspector(keepFocus=true){
+ const active=document.activeElement;
+ const key=active&&active.dataset?(active.dataset.why||active.id||""):"";
+ const sel=active&&typeof active.selectionStart==="number"?active.selectionStart:null;
+ let body,foot="";
+ if(S.view==="quick"){
+  body=inspQuick();
+  foot=`<button type="button" class="btn ghost" id="backBtn">← Kembali</button>
+        <button type="button" class="btn primary" id="toProcess">Ke proses penuh</button>`;
+ }else{
+  body=INSP[S.step]();
+  const last=S.step===5;
+  foot=`${S.step>0?`<button type="button" class="btn ghost" id="backBtn">← Kembali</button>`:""}
+        <button type="button" class="btn primary" id="nextBtn" ${canNext()?"":"disabled"}>
+         ${last?(S.done?"Selesai ✓ — lihat brief":"Selesaikan proses"):("Lanjut: "+STEPS[S.step+1].title+" →")}</button>`;
+ }
+ const hint=S.view==="step"?nextHint():"";
+ $("#inspector").innerHTML=`<div class="insp-scroll">${body}</div>
+  ${hint?`<p class="foot-note">${hint}</p>`:""}
+  <div class="insp-foot">${foot}</div>`;
+ if(keepFocus&&key){
+  const el=document.querySelector(`[data-why="${key}"]`)||document.getElementById(key);
+  if(el){el.focus();if(sel!==null&&el.setSelectionRange)try{el.setSelectionRange(sel,sel);}catch(e){}}
+ }
+}
+function render(keepFocus=true){renderRail();renderTop();renderBoard();renderInspector(keepFocus);save();}
+</script>
+<script>
+/* ---------------- interactions ---------------- */
+function gotoStep(i){
+ if(!stepUnlocked(i))return;
+ S.view="step";S.step=i;S.maxReached=Math.max(S.maxReached,i);
+ render(false);fitBoard();
+}
+document.addEventListener("click",e=>{
+ const stepBtn=e.target.closest("[data-step]");
+ if(stepBtn){gotoStep(+stepBtn.dataset.step);return;}
+ if(e.target.closest("#quickBtn")){S.returnStep=S.step;S.view="quick";render(false);fitBoard();return;}
+ if(e.target.closest("#toProcess")){gotoStep(S.returnStep||0);return;}
+ if(e.target.closest("#backBtn")){
+  if(S.view==="quick")gotoStep(S.returnStep||0);else gotoStep(Math.max(0,S.step-1));
+  return;
+ }
+ if(e.target.closest("#nextBtn")){
+  if(S.step===5){if(S.done){openBrief();}else{S.done=true;render(false);openBrief();}return;}
+  gotoStep(S.step+1);return;
+ }
+ const toolBtn=e.target.closest("[data-tool]");
+ if(toolBtn){S.tool=toolBtn.dataset.tool;render(false);return;}
+ const pin=e.target.closest("[data-pin]");
+ if(pin){const id=pin.dataset.pin;S.findings[id]=!S.findings[id];render(false);return;}
+ const ref=e.target.closest("[data-ref]");
+ if(ref){const id=ref.dataset.ref;
+  S.refs=S.refs.includes(id)?S.refs.filter(r=>r!==id):[...S.refs,id];
+  if(S.gate2&&S.refs.length<2)S.gate2=false;
+  render(false);return;}
+ const dir=e.target.closest("[data-dir]");
+ if(dir){if(S.direction!==dir.dataset.dir){S.direction=dir.dataset.dir;if(S.gate2)S.gate2=false;}render(false);return;}
+ const acc=e.target.closest("[data-accent]");
+ if(acc){S.accent=acc.dataset.accent;render(false);return;}
+ const den=e.target.closest("[data-density]");
+ if(den){S.density=den.dataset.density;render(false);return;}
+ const tf=e.target.closest("[data-typeface]");
+ if(tf){S.typeface=tf.dataset.typeface;render(false);return;}
+ const q=e.target.closest("[data-quick]");
+ if(q){const id=q.dataset.quick;S.quick[id]=!S.quick[id];if(!S.quick[id])S.quickDone=false;render(false);return;}
+ if(e.target.closest("#quickExecute")){S.quickDone=true;render(false);return;}
+ const gate=e.target.closest("[data-gate]");
+ if(gate){
+  const n=+gate.dataset.gate,approve=gate.dataset.action==="approve";
+  if(n===1){S.gate1=approve;if(!approve)S.gate2=false;}
+  else S.gate2=approve;
+  render(false);
+  if(approve)gotoStep(n===1?2:5);
+  return;
+ }
+ if(e.target.closest("#addFinding")){
+  const inp=$("#newFinding"),v=inp.value.trim();
+  if(v){S.customFindings.push(v);render(false);}return;
+ }
+ const delF=e.target.closest("[data-del-finding]");
+ if(delF){S.customFindings.splice(+delF.dataset.delFinding,1);render(false);return;}
+ if(e.target.closest("#addGap")){
+  const inp=$("#newGap"),v=inp.value.trim();
+  if(v){S.gaps.push({tag:"new",text:v});render(false);}return;
+ }
+ const delG=e.target.closest("[data-del-gap]");
+ if(delG){S.gaps.splice(+delG.dataset.delGap,1);render(false);return;}
+ if(e.target.closest("#gapReviewed")){S.gapReviewed=!S.gapReviewed;if(!S.gapReviewed)S.done=false;render(false);return;}
+ if(e.target.closest("#briefBtn")){openBrief();return;}
+ if(e.target.closest("#closeModal")||e.target.id==="modalWrap"){$("#modalWrap").classList.remove("open");return;}
+ if(e.target.closest("#copyBrief")){
+  const btn=e.target.closest("#copyBrief");
+  navigator.clipboard?.writeText(briefText()).then(()=>{btn.textContent="Tersalin ✓";setTimeout(()=>btn.textContent="Salin brief",1600);});
+  return;
+ }
+ if(e.target.closest("#downloadBrief")){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([briefText()],{type:"text/markdown"}));
+  a.download="brief-design-process.md";a.click();URL.revokeObjectURL(a.href);return;
+ }
+ if(e.target.closest("#resetBtn")){
+  if(confirm("Ulangi proses dari awal? Isian saat ini dihapus.")){
+   S=structuredClone(DEFAULTS);try{localStorage.removeItem("csl-design-process-v1");}catch(err){}
+   render(false);fitBoard();
+  }return;
+ }
+});
+document.addEventListener("keydown",e=>{
+ const dir=e.target.closest&&e.target.closest("[data-dir]");
+ if(dir&&(e.key==="Enter"||e.key===" ")){e.preventDefault();dir.click();}
+ if(e.key==="Escape")$("#modalWrap").classList.remove("open");
+ if(e.key==="Enter"&&e.target.id==="newFinding")$("#addFinding")?.click();
+ if(e.key==="Enter"&&e.target.id==="newGap")$("#addGap")?.click();
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.id==="projName"){S.project=t.value;renderBoard();save();return;}
+ if(t.dataset&&t.dataset.why){
+  S.why[t.dataset.why]=t.value;
+  if(S.gate1)S.gate1=false;
+  render();return;
+ }
+ if(t.dataset&&t.dataset.weight){S.weights[t.dataset.weight]=+t.value;render();return;}
+ if(t.id==="codebase"){S.codebase=t.value;renderBoard();save();return;}
+ if(t.id==="refNote"){S.refNote=t.value;save();return;}
+ if(t.id==="rationale"){S.rationale=t.value;if(S.gate2)S.gate2=false;render();return;}
+ if(t.id==="radiusRange"){S.radius=+t.value;render();return;}
+});
+
+/* ---------------- brief ---------------- */
+function briefText(){
+ const t=tool(),d=DIRS.find(x=>x.id===S.direction);
+ const lines=[
+  `# Brief proses desain — ${S.project||"tanpa nama"}`,"",
+  `- Alat kanvas: ${t?t.name:"belum terdeteksi"}`,
+  `- Gerbang 1: ${S.gate1?"disetujui":"belum"} · Gerbang 2: ${S.gate2?"disetujui":"belum"}`,"",
+  "## 1 · Masalah + JTBD",
+  S.why.problem||"(belum terisi)","",
+  `- Untuk siapa: ${S.why.who||"—"}`,
+  `- JTBD: Saat ${S.why.when}, saya ingin ${S.why.want}, supaya ${S.why.so}.`,
+  `- Metrik: ${S.why.metric} — target ${S.why.metricTarget}`,
+  `- Non-goals: ${S.why.nongoals.split("\n").filter(Boolean).join("; ")||"—"}`,"",
+  "## 2 · Temuan audit",
+  ...FINDINGS.filter(f=>S.findings[f.id]).map(f=>`- [${f.sev}] ${f.title}`),
+  ...S.customFindings.map(c=>`- [manual] ${c}`),
+  `- Codebase: ${S.codebase}`,"",
+  "## 3 · Benchmark yang ditempel",
+  ...(S.refs.length?S.refs.map(id=>{const r=REFS.find(x=>x.id===id);return `- ${r.name} (${r.src})`;}):["- (belum ada)"]),
+  `- Alasan relevansi: ${S.refNote}`,"",
+  "## 4 · Arah terpilih",
+  d?`- Arah ${d.letter} — ${d.name} (skor berbobot ${dirScore(d).toFixed(1)})`:"- (belum dipilih)",
+  `- Alasan: ${S.rationale||"—"}`,
+  `- Bobot prioritas: kejelasan ${S.weights.clarity}, kecepatan ${S.weights.speed}, risiko rendah ${S.weights.risk}`,"",
+  "## 5 · Eksekusi + log gap",
+  `- Token: --color-action ${accentHex()}, --radius-md ${S.radius}px, kepadatan ${S.density}, judul ${S.typeface}`,
+  ...S.gaps.map(g=>`- [${g.tag==="new"?"gap baru":"pakai ulang"}] ${g.text}`),
+ ];
+ if(S.quickDone)lines.push("","## Quick exit","Jalur cepat dipakai: semua syarat tugas ringan terpenuhi.");
+ return lines.join("\n");
+}
+function openBrief(){$("#briefText").textContent=briefText();$("#modalWrap").classList.add("open");}
+
+/* ---------------- canvas pan & zoom ---------------- */
+const wrap=$("#canvasWrap"),board=$("#board");
+let view={x:0,y:0,k:1};
+function applyView(){
+ board.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;
+ $("#zoomLabel").textContent=Math.round(view.k*100)+"%";
+}
+function fitBoard(){
+ requestAnimationFrame(()=>{
+  const bw=board.scrollWidth,bh=board.scrollHeight;
+  const ww=wrap.clientWidth,wh=wrap.clientHeight;
+  if(!bw||!bh)return;
+  view.k=Math.min(1,(ww-24)/bw,(wh-24)/bh);
+  if(view.k<0.32)view.k=0.32;
+  view.x=Math.max(0,(ww-bw*view.k)/2);
+  view.y=Math.max(0,(wh-bh*view.k)/2);
+  applyView();
+ });
+}
+let drag=null;
+wrap.addEventListener("pointerdown",e=>{
+ if(e.target.closest("button,input,textarea,select,[data-dir],.zoombar"))return;
+ drag={sx:e.clientX,sy:e.clientY,x:view.x,y:view.y};
+ wrap.classList.add("dragging");wrap.setPointerCapture(e.pointerId);
+});
+wrap.addEventListener("pointermove",e=>{
+ if(!drag)return;
+ view.x=drag.x+(e.clientX-drag.sx);view.y=drag.y+(e.clientY-drag.sy);applyView();
+});
+["pointerup","pointercancel"].forEach(ev=>wrap.addEventListener(ev,()=>{drag=null;wrap.classList.remove("dragging");}));
+wrap.addEventListener("wheel",e=>{
+ if(!e.ctrlKey&&!e.metaKey)return;
+ e.preventDefault();
+ const rect=wrap.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+ const k2=Math.min(1.6,Math.max(0.25,view.k*(e.deltaY<0?1.1:0.9)));
+ view.x=mx-(mx-view.x)*(k2/view.k);view.y=my-(my-view.y)*(k2/view.k);view.k=k2;applyView();
+},{passive:false});
+$("#zoomIn").addEventListener("click",()=>{view.k=Math.min(1.6,view.k*1.15);applyView();});
+$("#zoomOut").addEventListener("click",()=>{view.k=Math.max(0.25,view.k/1.15);applyView();});
+$("#zoomFit").addEventListener("click",fitBoard);
+let resizeT=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(fitBoard,180);});
+
+/* ---------------- init ---------------- */
+render(false);
+fitBoard();
+</script>
+</body></html>

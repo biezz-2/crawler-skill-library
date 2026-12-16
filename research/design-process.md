@@ -65,3 +65,56 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 5 web-ui (2026-12-16)
+
+Demo dibangun ulang dari daftar lima langkah statis menjadi workspace
+proses desain interaktif satu berkas (`demos/design-process/index.html`,
+implementasi orisinal): studio kanvas dengan topbar proyek, rel langkah
+0–5 + penanda gerbang, board berbingkai yang bisa digeser/zoom, dan
+panel inspector per langkah. Contoh bawaan redesain onboarding, semua
+isian bisa diubah dan tersimpan lokal (localStorage), ada tombol ulangi.
+
+- Langkah 0 deteksi kanvas: pilih Paper/Wonder/pen.dev/Figma MCP (atau
+  tanpa kanvas); board menampilkan peta proses 5 langkah + 2 gerbang dan
+  frame deteksi berubah jadi status alat + kapabilitasnya.
+- Langkah 1 wawancara kenapa: masalah+bukti, untuk siapa, JTBD
+  saat/ingin/supaya, metrik+target, non-goals — kartu masalah/JTBD/
+  metrik di board berubah saat mengetik. Gerbang 1 hanya bisa disetujui
+  bila checklist-nya penuh; mengubah isian sesudahnya membatalkan
+  persetujuan dan mengunci langkah 2–5 lagi.
+- Langkah 2 audit aplikasi: mock layar onboarding lama dengan 4 pin
+  temuan yang bisa dikonfirmasi/ditolak (wilayah layar menyala, hitungan
+  keparahan berubah), tambah temuan manual, catatan codebase.
+- Langkah 3 benchmark: 6 pola konvensi ber-wireframe orisinal ditempel
+  ke board (minimal 2), plus alasan relevansi terhadap temuan audit.
+- Langkah 4 tiga arah struktur (wizard/satu layar/percakapan) dengan
+  mock layar berbeda, trade-off kelebihan vs biaya/risiko, skor
+  kejelasan/kecepatan/risiko yang dihitung ulang dari slider bobot
+  prioritas; klik frame untuk memilih + alasan tertulis. Gerbang 2
+  mengunci eksekusi sampai arah + alasan + benchmark lengkap.
+- Langkah 5 eksekusi design system: token warna aksi/radius/kepadatan/
+  tipografi mengubah layar final langsung, log gap bisa ditambah/dihapus
+  dan wajib ditinjau sebelum selesai; brief keputusan (Markdown) bisa
+  disalin/diunduh.
+- Quick exit: checklist 5 syarat tugas ringan dengan vonis live — semua
+  terpenuhi boleh jalur cepat (dengan langkah ringkasnya), kurang satu
+  tetap proses penuh.
+
+Bukti: uji alur headless Chromium 15/15 lolos (kunci gerbang awal,
+deteksi alat, gerbang 1 membuka audit, pin temuan, referensi, bobot
+mengubah skor, gerbang 2 membuka eksekusi, token mengubah layar,
+selesai + brief memuat arah/JTBD, vonis quick exit). Screenshot dilihat
+per langkah (0–5 + quick exit) dan diperbaiki dari hasil lihat: langkah
+terkunci sempat tampil selesai, badge keparahan melebar, pin menimpa
+teks, topbar mobile tumpang tindih, board langkah 1 kekecilan.
+Screenshot: `docs/screenshots/web-ui-gelombang5/process-desktop.png`
+(1440×1000), `process-mobile.png` (390×844); screenshot demo 1200×800
+diperbarui.
+
+Deviasi gelombang 5: tetap tidak ada kanvas AI/Mobbin yang diakses —
+deteksi alat, layar audit, dan referensi benchmark adalah mock orisinal
+di dalam halaman (dinyatakan di demo). Skor arah dan syarat quick exit
+adalah model demo untuk membuat trade-off eksplisit, bukan angka dari
+sumber; alur, dua gerbang manusia, dan jalur keluar cepat mengikuti
+ringkasan skill.

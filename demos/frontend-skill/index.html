@@ -1,126 +1,462 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frontend Skill — demo CSL</title><style>
-:root{--paper:#edf4ee;--ink:#16241b;--acc:#1e7a4c;--acc2:#8fe3b4;--card:#fbfffc;--line:#c4dccb;--mut:#50665a;--stage:#0d2818;--stageink:#eafff2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Frontend Skill</h1><p class="sub">Untuk landing page, situs, aplikasi, prototipe, demo, atau UI game yang kuat secara visual: komposisi terkendali, hierarki dipimpin gambar, struktur konten koheren, gerak sopan, menghindari kartu generik dan kekacauan UI. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Komposisi terkendali · hierarki berbasis gambar</div>
-<h2>Sedikit elemen, hierarki yang jelas</h2>
+<title>Frontend Skill — demo CSL</title>
+<style>
+:root{
+  --paper:#f4f0e6; --ink:#161a17; --mut:#5c6259; --line:#d8d2c2;
+  --ember:#c8501c; --night:#101613; --nightink:#f2ecdd; --nightmut:#a9b0a2;
+  --ok:#2e7d4f; --bad:#c0392b;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+::selection{background:var(--ember);color:#fff}
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Komposisi terkendali</b><span>ruang bernapas, bukan tumpukan kartu</span></div></div><div class="item"><span class="n">2</span><div><b>Gambar memimpin</b><span>hierarki visual dari imagery</span></div></div><div class="item"><span class="n">3</span><div><b>Copy ringkas</b><span>judul bekerja, teks pendukung seperlunya</span></div></div><div class="item"><span class="n">4</span><div><b>Gerak sopan</b><span>motion mendukung, tidak pamer</span></div></div><div class="item"><span class="n">5</span><div><b>Uji litmus</b><span>tolak kegagalan generik sebelum kirim</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Model kerja: tentukan satu ide visual utama</li><li>Terapkan default yang indah (ruang, skala, ritme)</li><li>Susun landing/app dengan hierarki gambar</li><li>Tulis copy dan utility copy yang ringkas</li><li>Jalankan uji litmus, tolak kegagalan generik</li></ol>
-<div class="note"><b>Contoh pakai.</b> Landing page produk dengan satu gambar hero besar, judul dua baris, dan satu CTA.</div>
-<div class="note"><b>Deviasi demo.</b> Demo menampilkan lima prinsipnya; tidak meniru halaman tertentu.</div>
-<div class="note"><b>Lisensi.</b> Apache-2.0 (LICENSE.txt di folder skill) [VERIFIED clone b5f7deb]</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/frontend-skill">github.com/julianromli/ai-skills/skills/frontend-skill</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/frontend-skill.md.</footer>
+/* ---------- bilah atas: rangka CSL, sengaja diam ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:14px clamp(20px,4vw,56px);border-bottom:1px solid var(--line);
+  font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.topbar .cat{color:var(--mut)} .topbar .cat b{color:var(--ink)}
+.badge{border:1px solid var(--ember);color:var(--ember);border-radius:99px;
+  padding:3px 11px;white-space:nowrap;letter-spacing:.12em}
+
+/* ---------- hero: satu gambar memimpin ---------- */
+.hero{position:relative;height:min(92vh,880px);min-height:560px;overflow:hidden;background:#1b2333}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,14,20,.28) 0%,transparent 34%,transparent 52%,rgba(8,12,10,.72) 100%)}
+.hero nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+  align-items:baseline;padding:26px clamp(20px,4vw,56px);color:#fdf8ec;z-index:3}
+.wordmark{font:700 19px var(--serif);letter-spacing:.34em}
+.wordmark i{font-style:normal;color:#ffb37a}
+.hero nav .links{display:flex;gap:34px;font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.hero nav .links a{color:#fdf8ec;text-decoration:none;opacity:.85;transition:opacity .25s}
+.hero nav .links a:hover{opacity:1}
+.hero .copy{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);
+  bottom:clamp(34px,6vh,64px);z-index:3;color:#fdf8ec;max-width:820px}
+.hero .kick{font:700 11px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:#ffc79b;margin:0 0 18px}
+.hero h1{font:400 clamp(40px,6.4vw,92px)/1.02 var(--serif);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:#ffd9ae}
+.hero .sub{margin:22px 0 30px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;max-width:520px;color:#f3ead6}
+.cta-primary{display:inline-block;background:var(--ember);color:#fff;text-decoration:none;
+  font:600 15px var(--sans);padding:15px 30px;border-radius:99px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.cta-primary:hover{transform:translateY(-2px);background:#a93f12}
+.hero .caption{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(34px,6vh,64px);z-index:3;
+  writing-mode:vertical-rl;font:600 10px var(--mono);letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(253,248,236,.72)}
+@media(max-width:760px){.topbar{flex-wrap:wrap;padding:12px 20px;row-gap:8px}.hero nav .links{display:none}.hero .caption{display:none}
+  .hero{height:86vh;min-height:520px}}
+
+/* ---------- seksi editorial ---------- */
+section{padding:clamp(64px,10vh,120px) clamp(20px,4vw,56px)}
+.wrap{max-width:1240px;margin:auto}
+.sec-head{display:flex;align-items:baseline;gap:22px;border-top:2px solid var(--ink);padding-top:20px;margin-bottom:12px}
+.sec-head .no{font:700 12px var(--mono);letter-spacing:.2em;color:var(--ember)}
+.sec-head h2{font:400 clamp(30px,4vw,48px)/1.08 var(--serif);margin:0}
+.sec-head p{margin:0 0 0 auto;max-width:340px;color:var(--mut);font-size:15px;line-height:1.55;text-align:right}
+@media(max-width:760px){.sec-head{flex-wrap:wrap}.sec-head p{margin:6px 0 0;text-align:left}}
+
+/* prinsip: daftar berindeks, bukan kartu */
+.prinsip{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,80px);margin-top:34px}
+@media(max-width:900px){.prinsip{grid-template-columns:1fr}}
+.prow{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 6px;
+  border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s,padding-left .3s}
+.prow:first-child{border-top:1px solid var(--line)}
+.prow .idx{font:700 13px var(--mono);color:var(--mut);padding-top:7px;transition:color .3s}
+.prow h3{font:400 clamp(22px,2.6vw,30px)/1.15 var(--serif);margin:0 0 6px}
+.prow p{margin:0;color:var(--mut);font-size:15.5px;max-width:520px}
+.prow:hover,.prow.on{background:rgba(200,80,28,.05);padding-left:16px}
+.prow.on .idx{color:var(--ember)}
+.prinsip figure{margin:0;position:sticky;top:28px;align-self:start}
+.prinsip figure canvas{width:100%;aspect-ratio:4/5;display:block;border-radius:4px}
+.prinsip figcaption{margin-top:12px;font:600 11px var(--mono);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.prinsip figcaption b{color:var(--ember)}
+@media(max-width:900px){.prinsip figure{position:static}.prinsip figure canvas{aspect-ratio:16/10}}
+
+/* slot sabotase kartu generik (kosong secara default) */
+#card-slot:empty{display:none}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:760px){.gcards{grid-template-columns:1fr 1fr}}
+.gcard{background:#fff;border:1px solid #e3e3e3;border-radius:16px;padding:22px;
+  box-shadow:0 4px 18px rgba(0,0,0,.07);text-align:center}
+.gcard .ic{font-size:30px}.gcard h4{margin:10px 0 6px;font-size:16px}
+.gcard p{margin:0;color:#888;font-size:13.5px;line-height:1.5}
+
+/* ---------- mode aplikasi: gambar tetap memimpin ---------- */
+.app-sec{background:#ece5d3}
+.app{margin-top:38px;background:var(--night);border-radius:10px;overflow:hidden;
+  display:grid;grid-template-columns:210px 1fr;box-shadow:0 30px 70px rgba(22,26,23,.28)}
+@media(max-width:760px){.app{grid-template-columns:1fr}}
+.app .rail{padding:26px 22px;color:var(--nightink);display:flex;flex-direction:column;gap:6px}
+.app .rail .wordmark{font-size:15px;margin-bottom:26px}
+.app .rail a{color:var(--nightmut);text-decoration:none;font-size:14.5px;padding:8px 10px;
+  border-radius:6px;transition:background .25s,color .25s}
+.app .rail a:hover{color:var(--nightink)}
+.app .rail a.act{background:rgba(242,236,221,.1);color:var(--nightink)}
+.app .rail .sp{flex:1}
+.app .rail .save{background:var(--ember);color:#fff;text-align:center;font-weight:600}
+.app .rail .save:hover{background:#a93f12;color:#fff}
+@media(max-width:760px){.app .rail{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .app .rail .wordmark{margin:0 14px 0 0}.app .rail .sp{display:none}}
+.app .stage{position:relative;min-height:440px}
+.app .stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.app .meta{position:absolute;left:26px;bottom:22px;color:#fdf8ec;z-index:2;
+  text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.app .meta b{display:block;font:400 30px var(--serif)}
+.app .meta span{font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.app .thumbs{position:absolute;right:22px;bottom:22px;z-index:2;display:flex;gap:10px}
+.app .thumbs button{width:74px;height:52px;padding:0;border:2px solid rgba(253,248,236,.45);
+  border-radius:6px;overflow:hidden;cursor:pointer;background:none;
+  transition:border-color .25s,transform .25s}
+.app .thumbs button canvas{width:100%;height:100%;display:block}
+.app .thumbs button:hover{transform:translateY(-2px)}
+.app .thumbs button.on{border-color:#ffb37a}
+.app-note{margin-top:18px;color:var(--mut);font-size:15px;max-width:640px}
+
+/* ---------- panel litmus ---------- */
+.litmus{background:var(--night);color:var(--nightink)}
+.litmus .sec-head{border-top-color:var(--nightink)}
+.litmus .sec-head p{color:var(--nightmut)}
+.lit-grid{display:grid;grid-template-columns:1fr 330px;gap:clamp(30px,5vw,72px);margin-top:30px}
+@media(max-width:900px){.lit-grid{grid-template-columns:1fr}}
+.check{display:grid;grid-template-columns:26px 1fr auto;gap:16px;align-items:baseline;
+  padding:17px 4px;border-bottom:1px solid rgba(242,236,221,.14)}
+.check:first-child{border-top:1px solid rgba(242,236,221,.14)}
+.check .dot{width:11px;height:11px;border-radius:50%;background:var(--nightmut);
+  align-self:center;transition:background .35s}
+.check.pass .dot{background:#57c98a}.check.fail .dot{background:#ff7a5c}
+.check b{font:400 19px var(--serif);display:block}
+.check .hint{color:var(--nightmut);font-size:14px}
+.check .val{font:700 13px var(--mono);letter-spacing:.06em;text-align:right;white-space:nowrap}
+.check.fail .val{color:#ff9a80}
+.verdict{position:sticky;top:28px;align-self:start}
+@media(max-width:900px){.verdict{position:static}}
+.score{font:400 clamp(72px,8vw,104px)/1 var(--serif)}
+.score small{font-size:.38em;color:var(--nightmut)}
+.verdict .vtext{font:700 12px var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:#57c98a;margin:10px 0 26px;transition:color .35s}
+.verdict .vtext.bad{color:#ff9a80}
+.sabotase{border-top:1px solid rgba(242,236,221,.2);padding-top:20px}
+.sabotase h3{font:700 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--nightmut);margin:0 0 6px}
+.sabotase p{color:var(--nightmut);font-size:13.5px;margin:0 0 16px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:11px 0;border-bottom:1px solid rgba(242,236,221,.1);cursor:pointer;font-size:15px}
+.sw input{appearance:none;width:46px;height:26px;border-radius:99px;flex:0 0 46px;cursor:pointer;
+  background:rgba(242,236,221,.18);position:relative;transition:background .3s;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;
+  border-radius:50%;background:#f2ecdd;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sw input:checked{background:var(--ember)}
+.sw input:checked::after{transform:translateX(20px)}
+.rerun{margin-top:22px;background:none;border:1.5px solid var(--nightink);color:var(--nightink);
+  font:600 14px var(--sans);padding:12px 24px;border-radius:99px;cursor:pointer;
+  transition:background .3s,color .3s}
+.rerun:hover{background:var(--nightink);color:var(--night)}
+
+/* sabotase: motion pamer + kontras lemah */
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+body.sab-motion .cta-primary{animation:bounce .55s ease-in-out infinite}
+body.sab-motion .wordmark{animation:bounce .7s ease-in-out infinite;display:inline-block}
+body.sab-contrast .lede{color:#c9c2ae}
+.lede{transition:color .35s}
+
+/* ---------- kaki ---------- */
+footer{padding:44px clamp(20px,4vw,56px) 54px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:baseline}
+footer .wordmark{font-size:15px}
+footer p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.65;max-width:760px}
+footer a{color:var(--ember)}
+
+/* gerak sopan: muncul sekali, pelan */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style></head><body>
+
+<div class="topbar"><span class="cat">web-ui · <b>frontend-skill</b> · julianromli/ai-skills</span>
+<span class="badge">1:1 dengan deviasi tercatat</span></div>
+
+<!-- HERO: spesimen landing. Satu gambar, dua baris judul, satu CTA. -->
+<header class="hero" id="hero">
+  <canvas id="hero-canvas" aria-label="Lanskap fajar prosedural: matahari terbit di atas punggungan berundak"></canvas>
+  <div class="scrim"></div>
+  <nav><span class="wordmark">ARUN<i>I</i>KA</span>
+    <span class="links"><a href="#komposisi">Komposisi</a><a href="#aplikasi">Aplikasi</a><a href="#litmus">Uji litmus</a></span></nav>
+  <div class="copy">
+    <p class="kick">Frontend Skill · spesimen hidup</p>
+    <h1 id="headline">Gambar memimpin.<br><em>Sisanya diam.</em></h1>
+    <p class="sub" id="subcopy">Halaman ini adalah buktinya: hierarki dipimpin gambar, copy seperlunya, gerak sopan.</p>
+    <a class="cta-primary" href="#litmus">Jalankan uji litmus</a>
+  </div>
+  <span class="caption">Visual prosedural · digambar kode, bukan stok</span>
+</header>
+
+<!-- KOMPOSISI -->
+<section id="komposisi"><div class="wrap">
+  <div class="sec-head rv"><span class="no">01</span><h2>Komposisi terkendali</h2>
+    <p class="lede">Lima keputusan, bukan lima puluh komponen. Arahkan kursor: gambar di kanan mengikuti prinsip yang dipilih.</p></div>
+  <div class="prinsip">
+    <div id="prows">
+      <div class="prow on" data-pal="fajar"><span class="idx">/01</span><div>
+        <h3>Satu ide visual utama</h3><p>Tentukan gambar yang memimpin sebelum menulis satu baris UI. Semua elemen lain melayaninya.</p></div></div>
+      <div class="prow" data-pal="siang"><span class="idx">/02</span><div>
+        <h3>Ruang, skala, ritme</h3><p>Default yang indah: margin lega, skala tipe berani, jarak yang berulang dengan disiplin.</p></div></div>
+      <div class="prow" data-pal="senja"><span class="idx">/03</span><div>
+        <h3>Hierarki dari gambar</h3><p>Mata diarahkan oleh cahaya dan massa visual, bukan oleh tumpukan kartu yang semuanya berteriak.</p></div></div>
+      <div class="prow" data-pal="malam"><span class="idx">/04</span><div>
+        <h3>Copy yang bekerja</h3><p>Judul menyampaikan, teks pendukung seperlunya. Utility copy di produk: kata kerja, singkat, jelas.</p></div></div>
+      <div class="prow" data-pal="fajar"><span class="idx">/05</span><div>
+        <h3>Gerak sopan, lalu uji</h3><p>Motion mendukung hierarki, tidak pamer. Terakhir jalankan uji litmus dan tolak yang generik.</p></div></div>
+    </div>
+    <figure class="rv"><canvas id="side-canvas" aria-label="Variasi palet lanskap prosedural"></canvas>
+      <figcaption><span>Palet mengikuti prinsip</span><b id="side-pal-name">Fajar</b></figcaption></figure>
+  </div>
+  <div id="card-slot" aria-hidden="true"></div>
+</div></section>
+
+<!-- APLIKASI -->
+<section class="app-sec" id="aplikasi"><div class="wrap">
+  <div class="sec-head rv"><span class="no">02</span><h2>Di aplikasi pun gambar memimpin</h2>
+    <p class="lede">Rel navigasi diam, kanvas mengambil ruang. Utility copy cukup kata kerja: Simpan, Ekspor, Bagikan.</p></div>
+  <div class="app rv">
+    <div class="rail"><span class="wordmark">ARUN<i>I</i>KA</span>
+      <a href="#aplikasi" class="act">Kanvas</a><a href="#aplikasi">Pustaka</a>
+      <a href="#aplikasi">Ekspor</a><a href="#aplikasi">Bagikan</a>
+      <span class="sp"></span><a href="#aplikasi" class="save">Simpan</a></div>
+    <div class="stage">
+      <canvas id="app-canvas" aria-label="Kanvas aplikasi: lanskap prosedural terpilih"></canvas>
+      <div class="meta"><span id="app-meta-kick">Kanvas · 01</span><b id="app-meta-name">Fajar di punggungan</b></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+  <p class="app-note lede">Klik miniatur untuk mengganti suasana. Tidak ada panel yang berebut perhatian: satu permukaan gambar, satu rel, tiga kata kerja.</p>
+</div></section>
+
+<!-- LITMUS -->
+<section class="litmus" id="litmus"><div class="wrap">
+  <div class="sec-head rv"><span class="no">03</span><h2>Uji litmus halaman ini</h2>
+    <p>Setiap cek diukur langsung dari DOM halaman yang sedang Anda baca — bukan klaim. Rusak halamannya, lihat ceknya gagal.</p></div>
+  <div class="lit-grid">
+    <div id="checks" aria-live="polite"></div>
+    <aside class="verdict rv">
+      <div class="score"><span id="score-n">–</span><small> / <span id="score-total">9</span></small></div>
+      <p class="vtext" id="verdict-text">Mengukur…</p>
+      <div class="sabotase">
+        <h3>Sabotase</h3>
+        <p>Nyalakan kegagalan generik satu per satu. Panel menilai ulang halaman apa adanya.</p>
+        <label class="sw">Kartu generik <input type="checkbox" id="sab-cards"></label>
+        <label class="sw">Copy bertele-tele <input type="checkbox" id="sab-copy"></label>
+        <label class="sw">Motion pamer <input type="checkbox" id="sab-motion"></label>
+        <label class="sw">Kontras lemah <input type="checkbox" id="sab-contrast"></label>
+      </div>
+      <button class="rerun" id="rerun" type="button">Ukur ulang</button>
+    </aside>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="wordmark">ARUN<i>I</i>KA</span>
+  <p>Spesimen orisinal perpustakaan untuk skill <b>frontend-skill</b> dari
+  <a href="https://github.com/julianromli/ai-skills/tree/main/skills/frontend-skill">julianromli/ai-skills</a>
+  (HEAD b5f7deb, dibaca 2026-12-15; lisensi Apache-2.0). Merek Arunika dan seluruh visual
+  prosedural di halaman ini dibuat untuk demo — bukan salinan teks, kode, atau aset sumber.
+  Dossier: research/frontend-skill.md.</p>
+</div></footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============ visual prosedural: punggungan berundak ============ */
+const PALETTES={
+  fajar:{name:"Fajar",sky:["#2b3a5e","#7a5a7e","#d97b5a","#f6c177"],sun:"#ffe3ae",sunY:.38,
+    ridges:["#8a6a7d","#6d5470","#4e3f5c","#332b47","#1e1c33"],mist:"rgba(246,193,119,.20)"},
+  siang:{name:"Siang",sky:["#7fb2d9","#a8cbe4","#d9e8dd","#f2ecd4"],sun:"#fff6d8",sunY:.30,
+    ridges:["#7d9b8a","#5d8271","#416857","#2b4c40","#18332b"],mist:"rgba(255,255,255,.22)"},
+  senja:{name:"Senja",sky:["#3a2b52","#8a4460","#d95d43","#f4a261"],sun:"#ffd9a0",sunY:.42,
+    ridges:["#7a4a5e","#5e3a52","#422c44","#2c1f36","#1a1426"],mist:"rgba(244,162,97,.18)"},
+  malam:{name:"Malam",sky:["#0a1226","#16244a","#2c3e66","#4a5a7d"],sun:"#f4f0e6",sunY:.26,
+    ridges:["#33415e","#27334e","#1c2740","#131b30","#0b1120"],mist:"rgba(180,200,240,.14)"}
+};
+/* derau 1D ter-seed agar punggungan stabil antar-render */
+function ridge(seed,n){let s=seed;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const pts=[];let y=.5;for(let i=0;i<=n;i++){y+=(rnd()-.5)*.52;y=Math.max(.08,Math.min(.92,y));pts.push(y)}return pts}
+const RIDGES=[ridge(1237,9),ridge(7331,11),ridge(4021,13),ridge(9157,15),ridge(5563,17)];
+
+function drawScene(cv,palKey,t=0,parallax=0){
+  const pal=PALETTES[palKey],ctx=cv.getContext("2d");
+  const dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const sky=ctx.createLinearGradient(0,0,0,h);
+  pal.sky.forEach((c,i)=>sky.addColorStop(i/(pal.sky.length-1),c));
+  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  /* matahari + halo */
+  const sx=w*.72,sy=h*pal.sunY,sr=Math.min(w,h)*.085;
+  const halo=ctx.createRadialGradient(sx,sy,sr*.4,sx,sy,sr*4.6);
+  halo.addColorStop(0,pal.sun);halo.addColorStop(.25,pal.mist);halo.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=halo;ctx.fillRect(sx-sr*4.6,sy-sr*4.6,sr*9.2,sr*9.2);
+  ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.fillStyle=pal.sun;ctx.fill();
+  /* bintang hanya malam */
+  if(palKey==="malam"){ctx.fillStyle="rgba(255,255,255,.8)";
+    for(let i=0;i<90;i++){const x=(i*137.5)%w,y=(i*89.3)%(h*.55);
+      ctx.globalAlpha=.25+((i*7)%10)/14;ctx.fillRect(x,y,1.6,1.6)}ctx.globalAlpha=1}
+  /* punggungan berlapis + kabut antar-lapis */
+  pal.ridges.forEach((col,li)=>{
+    const base=h*(.55+li*.105),amp=h*(.21-li*.02),pts=RIDGES[li];
+    const shift=parallax*(li+1)*3+Math.sin(t*.00004+li)*2;
+    ctx.beginPath();ctx.moveTo(-40,h);
+    pts.forEach((p,i)=>{const x=-40+(w+80)*i/(pts.length-1)+shift,y=base-p*amp;
+      i===0?ctx.lineTo(x,y):ctx.quadraticCurveTo(x-(w/pts.length)/2,y+6,x,y)});
+    ctx.lineTo(w+40,h);ctx.closePath();ctx.fillStyle=col;ctx.fill();
+    if(li<pal.ridges.length-1){const mg=ctx.createLinearGradient(0,base-h*.05,0,base+h*.11);
+      mg.addColorStop(0,"rgba(0,0,0,0)");mg.addColorStop(.5,pal.mist);mg.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=mg;ctx.fillRect(0,base-h*.05,w,h*.16)}
+  });
+  /* butir halus */
+  ctx.globalAlpha=.05;ctx.fillStyle="#fff";
+  for(let i=0;i<260;i++){ctx.fillRect((i*271.3)%w,(i*173.7)%h,1.3,1.3)}
+  ctx.globalAlpha=1;
+}
+
+/* hero: drift sangat pelan + parallax kursor kecil */
+const heroCv=$("#hero-canvas");let par=0,parTarget=0;
+$("#hero").addEventListener("pointermove",e=>{parTarget=(e.clientX/innerWidth-.5)*2});
+function heroLoop(t){par+=(parTarget-par)*.04;drawScene(heroCv,"fajar",reduced?0:t,par);
+  if(!reduced)requestAnimationFrame(heroLoop)}
+requestAnimationFrame(heroLoop);
+
+/* prinsip -> palet gambar samping */
+const sideCv=$("#side-canvas");let sidePal="fajar";
+function setSide(pal){sidePal=pal;$("#side-pal-name").textContent=PALETTES[pal].name;
+  drawScene(sideCv,pal)}
+$$(".prow").forEach(row=>{
+  const act=()=>{$$(".prow").forEach(r=>r.classList.toggle("on",r===row));setSide(row.dataset.pal)};
+  row.addEventListener("pointerenter",act);row.addEventListener("click",act);
+});
+
+/* aplikasi: miniatur memilih suasana kanvas */
+const appCv=$("#app-canvas"),APP_SCENES=[
+  {pal:"fajar",name:"Fajar di punggungan"},{pal:"siang",name:"Siang di lembah"},
+  {pal:"senja",name:"Senja terakhir"},{pal:"malam",name:"Malam berbintang"}];
+const thumbs=$("#thumbs");
+APP_SCENES.forEach((sc,i)=>{
+  const b=document.createElement("button");b.type="button";
+  b.setAttribute("aria-label","Suasana "+PALETTES[sc.pal].name);
+  const c=document.createElement("canvas");b.appendChild(c);thumbs.appendChild(b);
+  requestAnimationFrame(()=>drawScene(c,sc.pal));
+  b.addEventListener("click",()=>{
+    $$("#thumbs button").forEach(x=>x.classList.toggle("on",x===b));
+    $("#app-meta-name").textContent=sc.name;
+    $("#app-meta-kick").textContent="Kanvas · 0"+(i+1);
+    drawScene(appCv,sc.pal);
+  });
+  if(i===0)b.classList.add("on");
+});
+
+/* muncul sekali saat masuk layar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(el=>io.observe(el));
+
+/* ============ uji litmus: mengukur halaman ini apa adanya ============ */
+function lum(rgb){const m=rgb.match(/[\d.]+/g).map(Number).slice(0,3)
+  .map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+  return .2126*m[0]+.7152*m[1]+.0722*m[2]}
+function contrast(a,b){const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)}
+const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
+
+function measure(){
+  const hero=$("#hero"),h1=$("#headline"),sub=$("#subcopy");
+  const h1cs=getComputedStyle(h1),bodycs=getComputedStyle(document.body);
+  const rng=document.createRange();rng.selectNodeContents(h1);
+  const lines=new Set([...rng.getClientRects()].filter(r=>r.width>4).map(r=>Math.round(r.top))).size;
+  let fastLoops=0;
+  $$("body *").forEach(el=>{const cs=getComputedStyle(el);
+    if(cs.animationName!=="none"&&cs.animationIterationCount==="infinite"){
+      const d=parseFloat(cs.animationDuration);if(d>0&&d<2)fastLoops++}});
+  const lede=$(".lede");
+  return [
+    {name:"Satu gambar memimpin",hint:"Visual hero menguasai layar pertama",
+     val:Math.round(hero.clientHeight/innerHeight*100)+"% tinggi layar",
+     pass:hero.clientHeight/innerHeight>=.6},
+    {name:"Satu CTA utama",hint:"Satu tindakan, bukan lima tombol bersaing",
+     val:$$("#hero .cta-primary").length+" CTA di hero",
+     pass:$$("#hero .cta-primary").length===1},
+    {name:"Judul dua baris",hint:"Judul menyampaikan dalam sekali baca",
+     val:lines+" baris · "+words(h1.textContent)+" kata",pass:lines<=2},
+    {name:"Copy pendukung ringkas",hint:"Teks pendukung seperlunya, ≤ 24 kata",
+     val:words(sub.textContent)+" kata",pass:words(sub.textContent)<=24},
+    {name:"Tanpa kartu generik",hint:"Hierarki dari komposisi, bukan grid kartu seragam",
+     val:$$(".gcard").length+" kartu generik",pass:$$(".gcard").length===0},
+    {name:"Gerak sopan",hint:"Tidak ada animasi loop cepat yang pamer",
+     val:fastLoops+" loop < 2 dtk",pass:fastLoops===0},
+    {name:"Kontras teks terbaca",hint:"Teks pendukung ≥ 4,5 : 1 terhadap latar",
+     val:contrast(getComputedStyle(lede).color,bodycs.backgroundColor)
+       .toFixed(1).replace(".",",")+" : 1",
+     pass:contrast(getComputedStyle(lede).color,bodycs.backgroundColor)>=4.5},
+    {name:"Skala hierarki berani",hint:"Judul ≥ 2,5× ukuran teks isi",
+     val:(parseFloat(h1cs.fontSize)/parseFloat(bodycs.fontSize)).toFixed(1).replace(".",",")+"×",
+     pass:parseFloat(h1cs.fontSize)/parseFloat(bodycs.fontSize)>=2.5},
+    {name:"Merek konsisten",hint:"Wordmark sama di hero, aplikasi, dan kaki",
+     val:$$(".wordmark").length+" wordmark",pass:$$(".wordmark").length>=3},
+  ];
+}
+function runLitmus(){
+  const res=measure(),box=$("#checks");box.innerHTML="";
+  res.forEach(r=>{
+    const d=document.createElement("div");d.className="check "+(r.pass?"pass":"fail");
+    d.innerHTML='<span class="dot"></span><div><b></b><span class="hint"></span></div><span class="val"></span>';
+    d.querySelector("b").textContent=r.name;
+    d.querySelector(".hint").textContent=r.hint;
+    d.querySelector(".val").textContent=(r.pass?"LOLOS · ":"GAGAL · ")+r.val;
+    box.appendChild(d);
+  });
+  const ok=res.filter(r=>r.pass).length;
+  $("#score-n").textContent=ok;$("#score-total").textContent=res.length;
+  const vt=$("#verdict-text");
+  vt.textContent=ok===res.length?"Lolos litmus — kirim":ok>=res.length-2?"Hampir — perbaiki yang gagal":"Ditolak — generik";
+  vt.classList.toggle("bad",ok<res.length);
+}
+
+/* ============ sabotase ============ */
+const SUB_OK=$("#subcopy").textContent;
+const SUB_BAD="Selamat datang di platform solusi digital terdepan kami yang menghadirkan "+
+  "pengalaman pengguna yang luar biasa dengan berbagai fitur canggih dan inovatif untuk "+
+  "membantu Anda mencapai tujuan bisnis secara efektif dan efisien di era transformasi "+
+  "digital yang serba cepat ini bersama tim profesional kami yang berpengalaman.";
+$("#sab-cards").addEventListener("change",e=>{
+  $("#card-slot").innerHTML=e.target.checked?
+    '<div class="gcards">'+["🚀|Cepat","🔒|Aman","📈|Skalabel","💡|Inovatif","🤝|Terpercaya","⭐|Terbaik"]
+      .map(s=>{const[i,t]=s.split("|");
+        return '<div class="gcard"><div class="ic">'+i+'</div><h4>'+t+'</h4>'+
+        '<p>Solusi terbaik untuk kebutuhan Anda dengan kualitas terjamin dan harga bersaing.</p></div>'}).join("")+"</div>":"";
+  runLitmus();
+});
+$("#sab-copy").addEventListener("change",e=>{
+  $("#subcopy").textContent=e.target.checked?SUB_BAD:SUB_OK;runLitmus()});
+$("#sab-motion").addEventListener("change",e=>{
+  document.body.classList.toggle("sab-motion",e.target.checked);
+  requestAnimationFrame(runLitmus)});
+$("#sab-contrast").addEventListener("change",e=>{
+  document.body.classList.toggle("sab-contrast",e.target.checked);
+  setTimeout(runLitmus,420)}); /* tunggu transisi warna selesai */
+$("#rerun").addEventListener("click",runLitmus);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{
+  drawScene(sideCv,sidePal);drawScene(appCv,"fajar");runLitmus()},180)});
+
+setSide("fajar");drawScene(appCv,"fajar");
+requestAnimationFrame(()=>requestAnimationFrame(runLitmus));
 </script></body></html>

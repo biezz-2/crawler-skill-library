@@ -65,3 +65,45 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 5 web-ui (2026-12-16)
+
+Demo dibangun ulang dari daftar lima prinsip statis menjadi spesimen hidup
+satu berkas (`demos/frontend-skill/index.html`, implementasi orisinal;
+merek fiktif "Arunika", tanpa aset stok/eksternal):
+
+- **Landing dipimpin gambar**: hero layar penuh berupa lanskap fajar
+  prosedural di canvas (langit gradien, matahari+halo, lima punggungan
+  berundak berderau ter-seed, kabut antar-lapis, butir halus), judul dua
+  baris, copy pendukung 11 kata, satu CTA. Gerak sopan: drift kabut dan
+  parallax kursor sangat pelan, reveal sekali saat scroll,
+  `prefers-reduced-motion` dihormati.
+- **Komposisi terkendali anti-kartu**: lima prinsip sebagai daftar
+  editorial berindeks dengan garis rambut; gambar samping berganti palet
+  (fajar/siang/senja/malam) mengikuti prinsip yang dipilih.
+- **Mode aplikasi**: rel navigasi diam + kanvas gambar dominan, utility
+  copy kata kerja (Simpan/Ekspor/Bagikan), empat miniatur suasana
+  prosedural yang mengganti kanvas utama.
+- **Panel uji litmus interaktif menilai halaman ini sendiri**: 9 cek
+  diukur langsung dari DOM/CSS terhitung (porsi layar hero, jumlah CTA,
+  baris+kata judul via Range, kata copy, jumlah kartu generik, animasi
+  loop <2 dtk, rasio kontras WCAG, skala judul:isi, konsistensi
+  wordmark) dengan nilai terukur, skor, dan vonis. Empat saklar sabotase
+  (kartu generik, copy bertele-tele, motion pamer, kontras lemah)
+  merusak halaman apa adanya dan panel menilai ulang.
+- Terverifikasi headless Chromium: skor 9/9 "Lolos litmus — kirim" pada
+  1440×1000; keempat sabotase menyala bersamaan → 5/9 "Ditolak —
+  generik" dengan tepat 4 cek sasaran gagal (45 kata, 6 kartu, 4 loop,
+  kontras 1,6:1). Screenshot
+  `docs/screenshots/web-ui-gelombang5/frontend-skill-desktop.png`
+  (1440×1000) dan `frontend-skill-mobile.png` (390×844) dilihat dan
+  diperbaiki (matahari tertutup punggungan, judul 3 baris, topbar mobile
+  terpotong, hint litmus tertimpa bug selector, miniatur tertangkap
+  selector canvas stage). `demos/frontend-skill/screenshot.png`
+  diperbarui ke tangkapan desktop yang sama.
+
+Deviasi gelombang 5: cek litmus adalah operasionalisasi orisinal dari
+tema skill (hierarki gambar, copy ringkas, gerak sopan, tolak kartu
+generik), bukan daftar uji verbatim dari SKILL.md sumber; ambang
+(≥60% layar, ≤24 kata, kontras ≥4,5:1, skala ≥2,5×) pilihan demo.
+Status fidelitas tidak berubah: **1:1 dengan deviasi tercatat**.
