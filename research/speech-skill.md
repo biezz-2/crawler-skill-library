@@ -75,3 +75,61 @@ bukan salinan references), builder batch JSONL + perintah `speak-batch
 - Perbaikan demo/skill audit ini tercatat di `docs/audit-1-1/speech-skill.md`.
 
 Atribusi: OpenAI — https://github.com/openai/skills/tree/main/skills/.curated/speech
+
+## Gelombang 2 video — 2026-12-16 (bangun ulang demo)
+
+Sumber dibuka ulang live (fetch publik, tanpa login/bayar): halaman folder
+`skills/.curated/speech`, `SKILL.md`, `references/cli.md`,
+`references/audio-api.md`, dan `scripts/text_to_speech.py` penuh (528 baris)
+di github.com/openai/skills [VERIFIED]. Permukaan asli skill ini bukan web
+UI: folder GitHub (agents/assets/references/scripts/LICENSE.txt/SKILL.md)
++ CLI Python terbundel.
+
+### Vonis demo lama
+Data akurat dan interaktif nyata (13 suara, 4 model, 6 format, spec 8 label,
+payload, batch), jadi bukan slop konten. Tapi visualnya templat krem/
+brutalist generik CSL dengan waveform dekorasi berdenyut yang tidak
+mewakili audio apa pun (slop visual), nol kemiripan dengan permukaan asli
+GitHub/terminal, urutan kunci payload tidak `sort_keys`, tanpa baris
+`Warning:` persis CLI, dan contoh batch mengarang "Baris kedua narasi".
+
+### Yang dibangun
+`demos/speech-skill/index.html` dibangun ulang sebagai rekonstruksi
+permukaan aslinya (Primer GitHub terang: header repo openai/skills Public,
+tab Code, branch main, breadcrumb, tabel file yang bisa diklik, penampil
+SKILL.md/references/scripts/LICENSE ringkasan Bahasa Indonesia) + builder
+(teks verbatim + hitungan /4096, 13 suara, model/format/speed, spec
+berlabel 8 baris, 4 preset orisinal, editor JSONL batch) + terminal gelap
+yang benar-benar menjalankan emulasi logika CLI untuk `--dry-run`:
+parser flag, `list-voices` urut alfabet, payload
+`json.dumps(indent=2, sort_keys=True, ensure_ascii)` persis (termasuk
+`speed: 1.0` dan escape `\u201c`), urutan peringatan persis
+(`instructions are not supported for tts-1 / tts-1-hd; ignoring.` sebelum
+`OPENAI_API_KEY is not set; dry-run only.`), `Would write <path>`,
+validasi suara/format/speed/4096 dengan string error persis, batch dengan
+override per job, slug output `001-<slug>.<format>`, dan
+`Warning: rpm capped at 50 (requested N).` Deep-link `?run=voices|builder|batch|legacy`.
+
+### Deviasi gelombang 2 + alasan
+- Tidak ada panggilan API/audio hasil (butuh kunci + biaya): perintah
+  non-dry-run berhenti di `Error: OPENAI_API_KEY is not set...` + catatan
+  demo offline. Urutan asli CLI membuat klien SDK dulu; pesan demo adalah
+  guardrail yang sama, bukan rekaman run live.
+- Isi penampil file adalah ringkasan Bahasa Indonesia, bukan salinan utuh
+  SKILL.md/references (tautan "Lihat di GitHub" ke sumbernya); konstanta
+  dan string output CLI dikutip persis karena itulah permukaan produknya.
+- Screenshot sumber asli tidak diambil (tanpa browser live di sesi ini);
+  bukti banding memakai render demo lama vs baru + panel rekonstruksi
+  permukaan sumber, dilabeli apa adanya.
+- `example.mp4` (1280x720@30, 10,8 detik, render ffmpeg lokal gratis)
+  adalah tur 4 keadaan demo dengan caption, bukan audio TTS.
+
+### Bukti
+`docs/screenshots/video-gelombang2/speech-skill/`: sebelum-desktop/mobile,
+sebelum-screenshot-lama, sesudah-desktop (1440x900, sama dengan
+`demos/speech-skill/screenshot.png`), sesudah-mobile (390x844, tanpa
+overflow horizontal), sumber-panel, banding, frame-mp4. Verifikasi
+headless Chrome: `Would write speech.mp3`, batch `--rpm 80` menghasilkan
+`rpm capped at 50 (requested 80)` + `Would write output/speech/hold.mp3` +
+slug `002-untuk-penjualan-tekan-1.wav`, legacy tts-1 menghasilkan
+peringatan instructions persis.

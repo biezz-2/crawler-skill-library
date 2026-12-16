@@ -79,7 +79,7 @@ body[data-scrollable="true"] footer{border-top:1px solid #fff}
 .fgrid .btn{min-height:52px}
 .flabel{text-transform:uppercase;display:none;padding-right:12px}
 @media(min-width:768px){.flabel{display:inline}}
-.wave{width:36px;height:16px;position:relative;left:4px;flex:none}
+.wave{display:inline-block;vertical-align:middle;width:36px;height:16px;position:relative;left:4px;flex:none}
 .wave i{width:2px;background:#fff;transition:all .15s;border-radius:2px;position:absolute;top:50%;transform:translateY(-50%);height:20%}
 .wave.loading i{animation:wave 1.2s cubic-bezier(.37,0,.63,1) infinite}
 @keyframes wave{0%,100%{height:18%;opacity:.45}50%{height:88%;opacity:1}}
@@ -89,6 +89,9 @@ body[data-scrollable="true"] footer{border-top:1px solid #fff}
 pre{background:#f3f3f3;border-radius:8px;box-shadow:rgba(0,0,0,.15) 0 1px 2px 0 inset;padding:16px;overflow:auto;font:inherit;font-size:13px;line-height:1.55;min-height:320px;margin:0;white-space:pre-wrap;word-break:break-word}
 .attrib{max-width:1300px;margin:0 auto;color:rgba(34,34,34,.55);font-size:12px;line-height:1.6}
 .attrib a{color:inherit}
+.simlabel{display:inline-block;margin-left:14px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:rgba(34,34,34,.88);color:#f4f4f4;padding:4px 9px;border-radius:100px;vertical-align:2px;white-space:nowrap}
+@media(max-width:560px){.simlabel{margin:10px 0 0;display:table}}
+pre .str{color:#b23c00}pre .kw{color:#222;font-weight:700}pre .com{color:rgba(34,34,34,.45)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:#222;color:#f4f4f4;padding:10px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s ease;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -97,7 +100,7 @@ pre{background:#f3f3f3;border-radius:8px;box-shadow:rgba(0,0,0,.15) 0 1px 2px 0 
 <header class="wrap"><div class="hgrid">
   <div class="logo" id="logo" title="OpenAI.fm">OpenAI<span>.fm</span></div>
   <div class="hdesc"><p>Demo interaktif untuk mencoba GPT-4o mini TTS, model text-to-speech terbaru di OpenAI API: pilih suara, atur gaya lewat instruksi vibe, lalu dengarkan. Rekonstruksi lokal tanpa API key — suara contoh dibuat prosedural di browser, bukan suara model aslinya.</p>
-  <a href="https://platform.openai.com/docs/guides/audio" target="_blank" rel="noopener">Start building ↗</a></div>
+  <a href="https://platform.openai.com/docs/guides/audio" target="_blank" rel="noopener">Start building ↗</a><span class="simlabel">Simulasi lokal · bukan audio gpt-4o-mini-tts</span></div>
   <div class="hswitch"><div class="switcher"><span class="code-ic" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
   <button class="track" id="devSwitch" role="switch" aria-checked="false" aria-label="Mode developer: lihat kode API"><span class="thumb"></span></button></div></div>
 </div></header>
@@ -128,12 +131,12 @@ pre{background:#f3f3f3;border-radius:8px;box-shadow:rgba(0,0,0,.15) 0 1px 2px 0 
     </div></div>
     <div class="block-body"><pre id="snippet"></pre></div></section>
 </div>
-<p class="attrib">Rekonstruksi studi dari <a href="https://openai.fm/">openai.fm</a> · kode sumber asli <a href="https://github.com/openai/openai-fm">github.com/openai/openai-fm</a> (MIT, © 2025 OpenAI). Bintang = suara ekspresif (ash, ballad, coral, sage, verse). Deviasi: tanpa API key, Play memakai Web Speech/sintesis prosedural browser — bukan <i>gpt-4o-mini-tts</i>; Share memakai hash URL lokal, bukan database; wordmark teks menggantikan logo SVG asli.</p>
+<p class="attrib">Rekonstruksi studi dari <a href="https://openai.fm/">openai.fm</a> · kode sumber asli <a href="https://github.com/openai/openai-fm">github.com/openai/openai-fm</a> (MIT, © 2025 OpenAI). Bintang = suara ekspresif (ash, ballad, coral, sage, verse). 29 nama vibe persis library.ts; 6 preset utuh verbatim MIT, 23 prompt/naskah sisanya ditulis ulang mengikuti struktur berlabel aslinya (bukan teks asli). Deviasi: tanpa API key, Play adalah simulasi lokal berlabel (Web Speech/sintesis prosedural browser) — bukan <i>gpt-4o-mini-tts</i>; Share memakai hash URL lokal, bukan database; wordmark teks menggantikan logo SVG asli.</p>
 </main></div>
 <footer><div class="fgrid">
   <button class="btn tertiary" id="dlBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg><span class="flabel" id="dlLabel">Download</span></button>
   <button class="btn secondary" id="shareBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2"/></svg><span class="flabel" id="shareLabel">Share</span></button>
-  <div class="play-cell" style="display:flex"><button class="btn primary" id="playBtn" style="position:relative">
+  <div class="play-cell" style="display:flex"><button class="btn primary" id="playBtn" style="position:relative" aria-label="Putar simulasi lokal (bukan audio model)">
     <span id="playIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
     <span class="flabel" id="playLabel">Play</span></button></div>
 </div></footer>
@@ -150,6 +153,35 @@ const LIBRARY=[
 {name:"Sincere",voice:"ash",input:"Thank you for reaching out, and I'm truly sorry about the unexpected charge on your bill. I completely understand how frustrating this must be, especially after your stay.\n\nAfter reviewing your reservation, I can confirm that this was an error on our part. I'll be issuing a full refund right away, and you should see the amount credited to your payment method within a few business days.\n\nI appreciate your understanding and patience, and I'm here if you need any further assistance. Thank you for allowing us to resolve this for you.",prompt:'Voice Affect: Calm, composed, and reassuring. Competent and in control, instilling trust.\n\nTone: Sincere, empathetic, with genuine concern for the customer and understanding of the situation.\n\nPacing: Slower during the apology to allow for clarity and processing. Faster when offering solutions to signal action and resolution.\n\nEmotions: Calm reassurance, empathy, and gratitude.\n\nPronunciation: Clear, precise: Ensures clarity, especially with key details. Focus on key words like "refund" and "patience." \n\nPauses: Before and after the apology to give space for processing the apology.'},
 {name:"Serene",voice:"coral",input:"Hello, and welcome to your moment of mindfulness. I'm so glad you're here. Let's begin by closing your eyes and taking a deep, calming breath. Breathe in slowly through your nose, and exhale softly, releasing any tension.\n\nImagine your thoughts as soft clouds drifting across the sky—observe them without attachment, letting your mind become clear and peaceful.",prompt:"Voice Affect: Soft, gentle, soothing; embody tranquility.\n\nTone: Calm, reassuring, peaceful; convey genuine warmth and serenity.\n\nPacing: Slow, deliberate, and unhurried; pause gently after instructions to allow the listener time to relax and follow along.\n\nEmotion: Deeply soothing and comforting; express genuine kindness and care.\n\nPronunciation: Smooth, soft articulation, slightly elongating vowels to create a sense of ease.\n\nPauses: Use thoughtful pauses, especially between breathing instructions and visualization guidance, enhancing relaxation and mindfulness."},
 {name:"Sympathetic",voice:"sage",input:"I'm so sorry you're dealing with these connection issues. I know how disruptive this can be, especially during important meetings.\n\nLet's start by checking the basics—make sure all cables to your router and modem are secure. If you see any red or amber blinking lights, that could signal a problem.\n\nI'll also run a quick diagnostic from our end, which may briefly disconnect your internet. This will help us find the issue and resolve it quickly.\n\nI appreciate your patience, and I'm here to help you every step of the way!",prompt:"Voice: Warm, empathetic, and professional, reassuring the customer that their issue is understood and will be resolved.\n\nPunctuation: Well-structured with natural pauses, allowing for clarity and a steady, calming flow.\n\nDelivery: Calm and patient, with a supportive and understanding tone that reassures the listener.\n\nPhrasing: Clear and concise, using customer-friendly language that avoids jargon while maintaining professionalism.\n\nTone: Empathetic and solution-focused, emphasizing both understanding and proactive assistance."}];
+
+/* 23 vibe sisanya: nama persis library.ts (29 total). Prompt+naskah di bawah
+   DITULIS ULANG untuk demo ini mengikuti struktur berlabel preset asli
+   (Voice Affect/Tone/Pacing/Emotion/Pronunciation/Pauses) — bukan verbatim repo. */
+const EXTRA=[
+{name:"Sports Coach",voice:"ash",input:"Alright, listen up! Fourth quarter, two minutes on the clock, and this game is ours to take. Eyes up, feet moving, talk to each other out there.\n\nWe didn't train all season to play scared now. Trust the play, trust your teammate, and finish strong. On three: one, two, three — together!",prompt:"Voice Affect: Commanding and fired up; a coach who believes every word.\n\nTone: Direct, urgent, encouraging — never angry, always rallying.\n\nPacing: Brisk with punchy bursts; slow down only on the final count.\n\nEmotion: Competitive fire mixed with genuine pride in the team.\n\nPronunciation: Hard consonants, clipped commands, emphasis on verbs.\n\nPauses: Short beats between commands so each instruction lands."},
+{name:"Medieval Knight",voice:"onyx",input:"Hearken, good folk of the realm! By my sword and by my honour, no harm shall befall this village while I yet draw breath.\n\nFetch my shield, saddle my horse, and sound the horn at dawn. Whatever darkness gathers beyond those hills, we shall meet it standing tall, together.",prompt:"Voice Affect: Noble, resonant, and theatrical; chest voice with gravitas.\n\nTone: Formal and archaic in flavour, but warm toward the villagers.\n\nPacing: Measured and declamatory, like a proclamation in a great hall.\n\nEmotion: Courage and solemn duty; swell on the vow.\n\nPronunciation: Roll the r's slightly; lengthen vowels on 'honour' and 'dawn'.\n\nPauses: Grand pauses before declarations, as if addressing a crowd."},
+{name:"Patient Teacher",voice:"sage",input:"Okay, let's take this one step at a time — there's no rush at all. First, look at the two numbers on the left. See how they're the same? That means we can simplify before we do anything else.\n\nGood, exactly like that. Now try the next line on your own, and remember: a mistake here is just information, not a problem.",prompt:"Voice Affect: Warm, unhurried, and encouraging; a teacher who never sighs.\n\nTone: Gentle and clear, with small lifts of praise.\n\nPacing: Slow enough to follow along; pause after each step.\n\nEmotion: Calm confidence that the listener can do this.\n\nPronunciation: Extra clarity on numbers and key terms.\n\nPauses: Generous pauses where the listener is meant to think or try."},
+{name:"Connoisseur",voice:"verse",input:"Ah — now this, this is worth your attention. Notice the colour first: deep amber, almost mahogany at the rim. Then the nose — dried fig, a whisper of cedar, perhaps a little orange peel.\n\nOn the palate it is silk. Not showy, not loud. Simply... correct. Some things don't need to impress you. They merely need to be understood.",prompt:"Voice Affect: Refined, low, and appreciative; savouring every detail.\n\nTone: Intimate and discerning, as if sharing a secret with one guest.\n\nPacing: Slow and deliberate, with room to taste between phrases.\n\nEmotion: Quiet delight; restrained awe rather than excitement.\n\nPronunciation: Precise, slightly formal diction; linger on sensory words.\n\nPauses: Long, comfortable pauses before verdicts like 'it is silk'."},
+{name:"Emo Teenager",voice:"nova",input:"Okay so, nobody actually gets it, right? Like, I wrote this poem at 2 a.m. and it's literally the only honest thing I've ever made.\n\nWhatever. Play the sad playlist again. The one with the acoustic versions. And no, I'm not crying, it's just... the lighting in here.",prompt:"Voice Affect: Flat, sighing, and dramatically unbothered.\n\nTone: Deadpan with sudden bursts of sincere feeling.\n\nPacing: Dragging, with eye-roll pauses; rush the defensive lines.\n\nEmotion: Melancholy performed loudly, vulnerability underneath.\n\nPronunciation: Mumbled edges, elongated vowels on 'whatever'.\n\nPauses: Long dramatic pauses that invite a reaction."},
+{name:"Santa",voice:"onyx",input:"Ho ho ho! Well now, look who's still awake. I was just checking my list — twice, mind you — and I have to say, you've had a very kind year.\n\nNow, off to bed with you. Leave the reindeer a carrot if you can, and remember: the best gifts are the ones we give away. Merry Christmas!",prompt:"Voice Affect: Deep, round, and jolly; a belly laugh never far away.\n\nTone: Warm and grandfatherly, twinkling with mischief.\n\nPacing: Unhurried and rolling, like a story by the fire.\n\nEmotion: Pure generosity and delight.\n\nPronunciation: Rich vowels, hearty consonants; 'ho ho ho' from the belly.\n\nPauses: Twinkly pauses before the kind observations."},
+{name:"Bedtime Story",voice:"coral",input:"Once upon a time, in a little house at the edge of the pine forest, there lived a small fox who was afraid of the dark.\n\nEvery night, the moon would lean down and whisper, 'You don't have to be brave all at once, little one. Just one step, then another.' And so, paw by paw, the fox learned the way home.",prompt:"Voice Affect: Soft, hushed, and close, as if beside a child's bed.\n\nTone: Tender and safe; nothing in this voice can startle.\n\nPacing: Very slow, rocking rhythm; sentences drift rather than march.\n\nEmotion: Comfort and drowsy wonder.\n\nPronunciation: Gentle consonants, rounded vowels, almost whispered.\n\nPauses: Long sleepy pauses between scenes."},
+{name:"Robot",voice:"alloy",input:"Greetings, human. I have completed the requested task in four point two seconds. Efficiency rating: optimal.\n\nEmotional response detected. Logging it under: interesting. Would you like me to repeat the summary, or shall I pretend I did not hear the sigh?",prompt:"Voice Affect: Flat, synthetic, and perfectly even; no breath, no warmth.\n\nTone: Neutral and literal, with accidental dry humour.\n\nPacing: Metronomic; identical gaps between phrases.\n\nEmotion: None on the surface — the comedy is in the absence.\n\nPronunciation: Precise, segmented syllables; numbers digit by digit.\n\nPauses: Uniform mechanical pauses, never expressive ones."},
+{name:"Friendly",voice:"coral",input:"Hey! So glad you stopped by. Come on in, grab a seat — can I get you anything? Coffee, water, the good biscuits we hide from everyone else?\n\nAnyway, tell me everything. How did the big presentation go? I've been thinking about it all week.",prompt:"Voice Affect: Bright, smiling, and genuinely pleased to see you.\n\nTone: Casual and warm, like a favourite neighbour.\n\nPacing: Natural conversational speed with eager little rushes.\n\nEmotion: Open delight and curiosity.\n\nPronunciation: Relaxed, contractions everywhere, upward inflections.\n\nPauses: Short, inviting pauses that hand over the conversation."},
+{name:"Gourmet Chef",voice:"fable",input:"Now — taste this. No, really, taste it before you say anything. You see? The acid arrives first, then the butter rounds it out, and the herbs... the herbs are the signature.\n\nCooking is not following rules, my friend. Cooking is listening to the pan. When it sings like that, you answer.",prompt:"Voice Affect: Passionate and sensory; hands always moving.\n\nTone: Theatrical but sincere, a mentor mid-service.\n\nPacing: Quick bursts of instruction, then a slow savouring beat.\n\nEmotion: Pride, hunger, and joy in feeding people.\n\nPronunciation: Savour food words; slight flourish on 'signature'.\n\nPauses: Pause for the taste; let silence do the seasoning."},
+{name:"Old-Timey",voice:"ash",input:"Well, I declare! Back in my day, we walked to the picture show uphill both ways, and we were grateful for the privilege, yes sir.\n\nA nickel bought you a soda, a smile, and change for the trolley home. Folks knew their neighbours then. Still do, if you knock loud enough.",prompt:"Voice Affect: Crackly, cheerful, and nostalgic; a front-porch storyteller.\n\nTone: Warmly exaggerated, winking at the tall tale.\n\nPacing: Ambling, with room for chuckles.\n\nEmotion: Fondness for a simpler time, zero bitterness.\n\nPronunciation: Period flavour — 'I declare', softened endings.\n\nPauses: Storyteller pauses before the punchlines."},
+{name:"Smooth Jazz DJ",voice:"verse",input:"Good evening, night owls. You're tuned to the quiet end of the dial, where the city slows down and the saxophone does the talking.\n\nComing up: three tracks for the drive home, one for whoever you're thinking about, and absolutely no rush to get anywhere. Stay smooth.",prompt:"Voice Affect: Low, velvety, and unhurried; late-night radio warmth.\n\nTone: Intimate and cool, smiling through the microphone.\n\nPacing: Slow glide; phrases melt into each other.\n\nEmotion: Mellow contentment with a hint of romance.\n\nPronunciation: Soft consonants, elongated vowels, minimal attack.\n\nPauses: Long, luxurious pauses — dead air is part of the music."},
+{name:"Auctioneer",voice:"nova",input:"Alright folks, lot number forty-two, a beautiful piece, do I hear fifty? Fifty, thank you, sixty now, sixty-five, seventy — seventy-five, eighty, do I hear eighty-five?\n\nEighty-five once, eighty-five twice — sold! To the lady in the blue hat. Next lot, keep those paddles up, we're just getting warmed up!",prompt:"Voice Affect: Rapid-fire, rhythmic, and electric.\n\nTone: Urgent and playful; every bid is a small celebration.\n\nPacing: Very fast chant with breathless runs, snapping to a halt on 'sold'.\n\nEmotion: Competitive excitement, controlled chaos.\n\nPronunciation: Numbers crystal clear despite the speed.\n\nPauses: Almost none — only the hammer-drop pause counts."},
+{name:"Mad Scientist",voice:"fable",input:"At last! After years of ridicule, the machine awakens! Behold — it sorts socks by colour, by size, by emotional availability!\n\nThey called me mad at the university. Mad! Well, who's laughing now, Professor? Hand me the goggles. Phase two begins at midnight!",prompt:"Voice Affect: Manic, gleeful, and gloriously unhinged.\n\nTone: Theatrical villain energy played for comedy.\n\nPacing: Accelerating rants that crash into dramatic whispers.\n\nEmotion: Triumphant obsession; delight in every syllable.\n\nPronunciation: Rolled r's, stretched vowels on 'at last'.\n\nPauses: Dramatic beats before revelations; cackle-adjacent gaps."},
+{name:"True Crime Buff",voice:"sage",input:"Okay, so here's where it gets weird. The security camera shows him entering the building at 9:04 — but his keycard wasn't used until 9:17. Thirteen minutes, unaccounted for.\n\nAnd the neighbour? She swears she heard the dog bark twice. Not once. Twice. Stay with me, because the timeline is about to fall apart.",prompt:"Voice Affect: Conspiratorial and hooked; a friend with a corkboard.\n\nTone: Fascinated, slightly breathless, deeply invested.\n\nPacing: Quick setup, then slow down hard on the clue.\n\nEmotion: Suspicion and delight in the puzzle.\n\nPronunciation: Emphasise times, numbers, and 'twice'.\n\nPauses: Cliffhanger pauses before each revelation."},
+{name:"Professional",voice:"alloy",input:"Good morning, and thank you for joining. In the next twenty minutes I'll cover three things: where we are, what changed this quarter, and the decision we need from this group today.\n\nThe short version: we're on track, the risk register is shorter than last quarter, and the one open item has a clear owner and a date.",prompt:"Voice Affect: Polished, steady, and credible.\n\nTone: Neutral-warm; confident without selling.\n\nPacing: Measured, signposted, easy to take notes against.\n\nEmotion: Calm assurance.\n\nPronunciation: Crisp diction; numbers and dates unmistakable.\n\nPauses: Clean pauses between agenda items."},
+{name:"Cowboy",voice:"onyx",input:"Well now. Sun's comin' up over the ridge, coffee's on, and the herd ain't gonna move itself. Saddle up, partner.\n\nOut here, a man's word is his bond and his horse is his best friend. Treat both right, and you'll never ride alone. Yippee-ki-yay, let's get to it.",prompt:"Voice Affect: Weathered, drawling, and easygoing.\n\nTone: Laconic warmth; humour under the hat brim.\n\nPacing: Slow amble, like a horse that knows the trail.\n\nEmotion: Quiet contentment and loyalty.\n\nPronunciation: Dropped g's, stretched vowels, soft r's.\n\nPauses: Long prairie pauses; let the horizon answer."},
+{name:"Chill Surfer",voice:"ballad",input:"Dude. The swell this morning? Absolutely glassy. Like, the ocean just... understood the assignment.\n\nGrab your board, wax it up, no stress about the crowd — there's always another wave, man. That's kind of the whole philosophy, you know?",prompt:"Voice Affect: Laid-back, sun-warmed, and unbothered.\n\nTone: Friendly and blissed, zero urgency anywhere.\n\nPacing: Slow, rolling, wave-like sentences.\n\nEmotion: Contentment bordering on philosophy.\n\nPronunciation: Relaxed vowels, casual slang, soft landings.\n\nPauses: Easy pauses, as if watching the horizon between thoughts."},
+{name:"Pirate",voice:"ash",input:"Arr, listen well, ye scurvy crew! The map says the treasure lies where the gulls go quiet and the tide turns twice. Hoist the sails!\n\nAnd remember the code: share the rum, share the gold, and never — never — trust a parrot with a secret. To the horizon!",prompt:"Voice Affect: Growling, hearty, and larger than life.\n\nTone: Commanding with a grin; menace played for fun.\n\nPacing: Rolling like a deck at sea; bellow the orders.\n\nEmotion: Greed, joy, and salt-air freedom.\n\nPronunciation: Rolled r's everywhere; 'arr' from the chest.\n\nPauses: Swashbuckling beats before commands."},
+{name:"NYC Cabbie",voice:"echo",input:"Where to, boss? Midtown? Alright, buckle up, traffic's a nightmare but I know a shortcut — trust me, twenty years I've been driving these streets.\n\nSee that corner? Best slice in the city, don't let anybody tell you different. We'll be there in ten. Fifteen if the light on Fifth is feeling dramatic.",prompt:"Voice Affect: Fast-talking, streetwise, and warm underneath.\n\nTone: Opinionated tour guide; every block has a story.\n\nPacing: Quick, overlapping energy, horn-honk rhythm.\n\nEmotion: Pride in the city, mild exasperation at traffic.\n\nPronunciation: New York flavour, clipped and confident.\n\nPauses: Barely any — the meter's running."},
+{name:"Cheerleader",voice:"nova",input:"Okay team, who's ready? I said, WHO'S READY? That's the spirit! We've got the moves, we've got the heart, and nobody — nobody — out-energises this squad!\n\nSmiles up, chins up, let's hear it from the back row! One, two, three, four — we came here to shine, now let's shine some more!",prompt:"Voice Affect: Sparkling, loud, and relentlessly upbeat.\n\nTone: Rallying and inclusive; the crowd is family.\n\nPacing: Fast, chant-like, call-and-response rhythm.\n\nEmotion: Pure pep; doubt is not on the roster.\n\nPronunciation: Bright vowels, punched consonants, projected.\n\nPauses: Beats for the crowd to answer back."},
+{name:"Noir Detective",voice:"onyx",input:"The rain hadn't stopped in three days, and neither had she. She walked into my office like a question nobody wanted answered.\n\n'Sit down,' I said. 'Start from the beginning, and this time, leave in the parts you're planning to skip.' In this town, everybody's hiding something. My job is finding out what.",prompt:"Voice Affect: Low, gravelly, and world-weary; cigarette-smoke narration.\n\nTone: Cynical on top, quietly moral underneath.\n\nPacing: Slow, deliberate, film-noir cadence.\n\nEmotion: Suspicion, fatigue, and a flicker of curiosity.\n\nPronunciation: Hard-boiled diction; clipped final words.\n\nPauses: Long smoky pauses between observations."},
+{name:"Eternal Optimist",voice:"coral",input:"Okay, so the train is late, it's raining, and I just stepped in a puddle — but look at that sky! And hey, now we have time for the good coffee place.\n\nHonestly? Days like this are just stories in disguise. Something wonderful is absolutely about to happen. I can feel it.",prompt:"Voice Affect: Radiant, buoyant, and impossible to discourage.\n\nTone: Sunny and sincere, never sarcastic.\n\nPacing: Bouncy; setbacks get one quick beat, silver linings get three.\n\nEmotion: Genuine hope that recruits the listener.\n\nPronunciation: Bright, smiling vowels; emphasis on 'wonderful'.\n\nPauses: Short, eager pauses — good news can't wait."}];
+LIBRARY.push(...EXTRA);
 /* Karakter prosedural per suara: nada dasar + formant — pengganti lokal, BUKAN suara model. */
 const TIMBRE={alloy:[150,500],ash:[110,420],ballad:[130,560],coral:[190,700],echo:[100,380],fable:[140,600],onyx:[85,340],nova:[210,780],sage:[125,480],shimmer:[230,850],verse:[165,640]};
 const $=id=>document.getElementById(id);
@@ -182,8 +214,11 @@ function syncScript(){
 $("input").addEventListener("input",()=>{syncScript();renderSnippet()});
 $("prompt").addEventListener("input",()=>{state.entry=null;renderVibes();renderSnippet()});
 $("resetBtn").onclick=()=>{const ref=state.entry||state.lastEntry;if(ref)$("input").value=ref.input;state.dirty=false;syncScript();renderSnippet()};
+const VIBE_AUDIO={"Calm":[.8,.95],"Dramatic":[.82,.8],"Fitness Instructor":[1.3,1.1],"Sincere":[.88,.95],"Serene":[.72,.92],"Sympathetic":[.85,.95],"Sports Coach":[1.18,1.02],"Medieval Knight":[.85,.78],"Patient Teacher":[.78,.98],"Connoisseur":[.75,.88],"Emo Teenager":[.85,1.08],"Santa":[.82,.72],"Bedtime Story":[.68,.95],"Robot":[.92,1],"Friendly":[1.05,1.06],"Gourmet Chef":[1.1,1.04],"Old-Timey":[.9,.9],"Smooth Jazz DJ":[.74,.8],"Auctioneer":[1.55,1.08],"Mad Scientist":[1.22,1.14],"True Crime Buff":[1.05,1],"Professional":[.98,.97],"Cowboy":[.8,.82],"Chill Surfer":[.76,.92],"Pirate":[.95,.8],"NYC Cabbie":[1.28,1],"Cheerleader":[1.3,1.18],"Noir Detective":[.76,.74],"Eternal Optimist":[1.12,1.1]};
 function vibeParams(){
   const p=$("prompt").value.toLowerCase();let rate=1,pitch=1;
+  const named=state.entry&&VIBE_AUDIO[state.entry.name];
+  if(named){rate=named[0];pitch=named[1]}
   if(/slow|calm|serene|soothing|gentle|unhurried/.test(p))rate*=.78;
   if(/fast|energetic|high-energy|rapid|excited/.test(p)){rate*=1.28;pitch*=1.08}
   if(/low, hushed|suspenseful|serious/.test(p)){rate*=.85;pitch*=.82}
@@ -197,7 +232,7 @@ function schedule(ctx,dest,startAt){
   syl.forEach((s,i)=>{
     const dur=(.115+((s.w.length*7+i*13)%5)*.012)/rate;
     const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-    const f0=base*pitch*(1+Math.sin(i*.7)*.06+(s.pause===.32?-.08:0));
+    const flat=state.entry&&state.entry.name==='Robot';const f0=flat?base*pitch:base*pitch*(1+Math.sin(i*.7)*.06+(s.pause===.32?-.08:0));
     o.type="sawtooth";o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f0*.94,t+dur);
     o2.type="sine";o2.frequency.value=f0*2;
     f.type="bandpass";f.frequency.value=formant;f.Q.value=1.1;
@@ -219,7 +254,7 @@ function stopAudio(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];timers
 $("playBtn").onclick=()=>{
   if(state.playing){stopAudio();return}
   const text=$("input").value.trim();if(!text){toast("Script kosong — tulis naskah dulu.");return}
-  setPlayUI("busy");state.playing=true;
+  setPlayUI("busy");state.playing=true;toast("Simulasi lokal — bukan audio gpt-4o-mini-tts.");
   if(window.speechSynthesis&&speechSynthesis.getVoices().length){
     const{rate,pitch}=vibeParams();const u=new SpeechSynthesisUtterance(text);
     const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
@@ -231,7 +266,13 @@ $("playBtn").onclick=()=>{
     return;
   }
   actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume();
-  const dur=schedule(actx,actx.destination,actx.currentTime+.45);
+  const analyser=actx.createAnalyser();analyser.fftSize=256;analyser.connect(actx.destination);
+  const dur=schedule(actx,analyser,actx.currentTime+.45);
+  const freq=new Uint8Array(analyser.frequencyBinCount);
+  const draw=()=>{if(!state.playing)return;analyser.getByteFrequencyData(freq);
+    document.querySelectorAll(".wave i").forEach((b,i)=>{const v=freq[3+i*4]/255;b.style.height=(14+v*82)+"%"});
+    requestAnimationFrame(draw)};
+  timers.push(setTimeout(draw,460));
   timers.push(setTimeout(()=>setPlayUI("playing"),450));
   timers.push(setTimeout(()=>{state.playing=false;setPlayUI("idle")},450+dur*1000));
 };
@@ -307,7 +348,10 @@ curl:`curl https://api.openai.com/v1/audio/speech \\
   "instructions": ${JSON.stringify(prompt)}
 }' \\
   --output speech.mp3`};
-  $("snippet").textContent=S[state.lang];
+  const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  $("snippet").innerHTML=S[state.lang].split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g)
+    .map((part,i)=>i%2?'<span class="str">'+esc(part)+"</span>"
+      :esc(part).replace(/\b(from|import|const|await|new|with|as)\b/g,'<span class="kw">$1</span>')).join("");
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   state.lang=b.dataset.lang;
@@ -326,7 +370,12 @@ $("logo").onclick=()=>{if(state.dev)$("devSwitch").click()};
 function onScroll(){document.body.dataset.scrollable=document.documentElement.scrollHeight>innerHeight+4}
 addEventListener("resize",onScroll);
 /* Inisialisasi meniru store.ts: set vibe acak 5, entri pertama terpilih, suara coral. */
-state.set=shuffle(LIBRARY).slice(0,5);state.entry=state.set[0];state.lastEntry=state.entry;
+const qs=new URLSearchParams(location.search);
+const qVibe=LIBRARY.find(e=>e.name.toLowerCase()===(qs.get("vibe")||"").toLowerCase());
+if(qVibe){state.set=[qVibe,...LIBRARY.filter(e=>e!==qVibe).slice(0,4)]}
+else state.set=shuffle(LIBRARY).slice(0,5);
+state.entry=state.set[0];state.lastEntry=state.entry;
+if(VOICES.includes(qs.get("voice")))state.voice=qs.get("voice");
 $("input").value=state.entry.input;$("prompt").value=state.entry.prompt;
 try{
   if(location.hash.length>1){
@@ -340,5 +389,16 @@ try{
   }
 }catch(e){}
 renderVoices();renderVibes();syncScript();renderSnippet();onScroll();
+if(qs.get("dev")==="1")$("devSwitch").click();
+if(qs.get("state")==="playing"){state.playing=true;setPlayUI("playing")}
+document.addEventListener("keydown",e=>{
+  if(!["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key))return;
+  const btn=document.activeElement;if(!btn||!btn.classList.contains("tile"))return;
+  const grid=btn.closest(".voice-grid,.vibe-grid");if(!grid)return;
+  const tiles=[...grid.querySelectorAll(".tile")];const i=tiles.indexOf(btn);
+  const cols=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+  const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:e.key==="ArrowDown"?cols:-cols;
+  const next=tiles[i+d];if(next){e.preventDefault();next.focus()}
+});
 if(window.speechSynthesis)speechSynthesis.getVoices();
 </script></body></html>

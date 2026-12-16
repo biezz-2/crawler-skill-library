@@ -1,77 +1,134 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio 5 Format — /linusscales-video (rekreasi dari kit asli)</title>
+<title>Storyboard 5 Format — /linusscales-video (rekreasi dari kit asli)</title>
+<meta name="description" content="Demo prosedural kit /linusscales-video: lima format short AI sebagai storyboard yang bisa diputar per beat, Step 1 tanya yang kurang, Step 2 paket produksi. Prompt kit tidak disalin.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#171310;--paper:#f6ead3;--red:#d63a1f;--amber:#e8a13a;--panel:#fffaf0;--mut:#6d5c3d;--line:#171310}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 .stripes{height:14px;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,var(--amber) 22px 44px,var(--paper) 44px 66px)}
-.wrap{max-width:1240px;margin:auto;padding:22px 20px 40px}
+.wrap{max-width:1280px;margin:auto;padding:22px 20px 44px}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font:800 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
 .top .cmd{background:var(--red);color:#fff;padding:7px 13px;transform:rotate(-1.2deg)}
-h1{font-family:'Arial Narrow',Arial,sans-serif;font-size:clamp(42px,6.5vw,78px);line-height:.95;margin:18px 0 8px;text-transform:uppercase}
+h1{font-family:'Arial Narrow',Arial,sans-serif;font-size:clamp(40px,6.2vw,76px);line-height:.95;margin:18px 0 8px;text-transform:uppercase}
 h1 em{font-style:normal;color:var(--amber)}
-.lede{max-width:62em;line-height:1.6;color:#e8dcc2;margin:0 0 16px}
-.gate{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.gate li{border:1.5px solid #f6ead355;padding:7px 11px;font:700 11.5px ui-monospace,monospace;letter-spacing:.04em}
+.lede{max-width:64em;line-height:1.6;color:#e8dcc2;margin:0 0 14px}
+.gate{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.gate li{border:1.5px solid #f6ead355;padding:7px 11px;font:700 11.5px ui-monospace,monospace}
 .gate b{color:var(--amber)}
-.studio{display:grid;grid-template-columns:250px minmax(0,1fr) 340px;gap:20px;align-items:start}
+.studio{display:grid;grid-template-columns:238px minmax(0,1fr) 352px;gap:20px;align-items:start}
 .rail{display:grid;gap:10px}
-.fmt{text-align:left;background:#221c16;color:var(--paper);border:2px solid #f6ead333;padding:13px 14px;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .15s}
+.fmt{text-align:left;background:#221c16;color:var(--paper);border:2px solid #f6ead333;padding:12px 14px;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .15s;min-width:0}
 .fmt:hover{border-color:var(--amber)}
 .fmt[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper);transform:translateX(6px)}
 .fmt .no{font:800 11px ui-monospace,monospace;letter-spacing:.2em;color:var(--red)}
-.fmt[aria-pressed="true"] .no{color:var(--red)}
-.fmt .nm{display:block;font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:21px;text-transform:uppercase;line-height:1.05;margin:3px 0}
+.fmt .nm{display:block;font-family:'Arial Narrow',Arial,sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;line-height:1.05;margin:3px 0}
 .fmt .ds{font-size:12.5px;line-height:1.45;color:#cbbd9c}
 .fmt[aria-pressed="true"] .ds{color:var(--mut)}
-.stage{display:grid;justify-items:center;gap:10px}
-.phone{width:min(340px,88vw);aspect-ratio:9/16;border:3px solid var(--paper);border-radius:26px;overflow:hidden;position:relative;background:#000;box-shadow:12px 12px 0 #d63a1f55}
+.fmt .meta{display:block;margin-top:6px;font:700 10.5px ui-monospace,monospace;letter-spacing:.06em;color:var(--amber)}
+.fmt[aria-pressed="true"] .meta{color:var(--red)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;min-width:0;width:100%}
+.phone{width:min(348px,100%);aspect-ratio:9/16;border:3px solid var(--paper);border-radius:26px;overflow:hidden;position:relative;background:#000;box-shadow:12px 12px 0 #d63a1f55}
+.phone .scene{position:absolute;inset:0}
 .phone svg{width:100%;height:100%;display:block}
-.cap{position:absolute;left:0;right:0;bottom:16%;text-align:center;pointer-events:none;padding:0 14px}
-.cap span{display:inline-block;font-weight:900;line-height:1.15;text-transform:uppercase}
-.cap.c1 span{background:none;color:#ffd60a;font-size:25px;-webkit-text-stroke:1.5px #000;text-shadow:2px 2px 0 #000}
-.cap.c2 span{color:#fff;font-size:30px;text-shadow:2px 2px 0 #000,-1px -1px 0 #000}
-.cap.c3{bottom:9%}.cap.c3 span{color:#fff;font-size:15px;font-weight:700;text-transform:none;text-shadow:1px 1px 6px #000}
-.cap.c4{bottom:9%}.cap.c4 span{color:#fff8ec;font-size:16px;font-weight:700;text-transform:none;text-shadow:1px 1px 6px #000a}
-.cap.c5 span{color:#fff;font-size:24px;text-shadow:2px 2px 0 #000}
-.stage figcaption{font:700 10.5px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cbbd9c;text-align:center}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font:800 10.5px ui-monospace,monospace;letter-spacing:.1em}
+.hud span{background:#000a;color:#fff;padding:4px 8px;border-radius:4px}
+.hud .beatlab{background:var(--red)}
+.cap{position:absolute;left:0;right:0;bottom:15%;text-align:center;pointer-events:none;padding:0 16px}
+.cap span{display:inline-block;font-weight:900;line-height:1.15;text-transform:uppercase;animation:pop .18s ease-out}
+.cap.c1 span{color:#ffd60a;font-size:26px;-webkit-text-stroke:1.5px #000;text-shadow:2px 2px 0 #000}
+.cap.c2 span{color:#fff;font-size:34px;text-shadow:2px 2px 0 #000,-1px -1px 0 #000}
+.cap.c3{bottom:8%}.cap.c3 span{color:#fff;font-size:15px;font-weight:700;text-transform:none;text-shadow:1px 1px 6px #000}
+.cap.c4{bottom:8%}.cap.c4 span{color:#fff8ec;font-size:16px;font-weight:700;text-transform:none;text-shadow:1px 1px 6px #000a}
+.cap.c5 span{color:#fff;font-size:25px;text-shadow:2px 2px 0 #000}
+@keyframes pop{from{transform:scale(.82)}to{transform:scale(1)}}
+.player{width:min(348px,100%);display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.segs{display:flex;gap:3px;min-width:0}
+.seg{height:26px;border:1.5px solid #f6ead366;background:#221c16;color:#cbbd9c;font:800 9.5px ui-monospace,monospace;letter-spacing:.04em;cursor:pointer;position:relative;overflow:hidden;padding:0 2px;min-width:0}
+.seg i{position:absolute;inset:0;width:0;background:var(--amber);opacity:.85}
+.seg b{position:relative;z-index:1;text-transform:uppercase;white-space:nowrap}
+.seg.on{border-color:var(--amber);color:#fff}
+.seg.done i{width:100%!important}
+.controls{display:flex;gap:8px;align-items:center;min-width:0}.controls button{min-width:0}
+.controls .tc{font:800 12px ui-monospace,monospace;color:var(--amber);margin-left:auto;white-space:nowrap}
+button.act{font:800 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:11px 16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.act[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+button.play{background:var(--red);color:#fff;border-color:var(--paper);box-shadow:4px 4px 0 #d63a1f55;flex:1}
+button.play:hover{transform:translate(-1px,-1px)}
+.stage figcaption{font:700 10.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#cbbd9c;text-align:center;width:min(348px,100%);line-height:1.6}
 figure{margin:0}
-.spec{background:var(--panel);color:var(--ink);border:2.5px solid var(--line);box-shadow:8px 8px 0 var(--red);padding:20px}
+.spec{background:var(--panel);color:var(--ink);border:2.5px solid var(--line);box-shadow:8px 8px 0 var(--red);padding:20px;min-width:0}
 .spec h2{font-family:'Arial Narrow',Arial,sans-serif;font-size:30px;line-height:1;margin:0 0 4px;text-transform:uppercase}
 .spec .best{font-size:13.5px;line-height:1.55;color:var(--mut);margin:0 0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.cell{border:1.5px solid #17131033;padding:9px 10px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:6px}
+.cell{border:1.5px solid #17131033;padding:9px 10px;background:#fff;min-width:0}
 .cell b{display:block;font:800 9.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
-.cell span{font-size:13.5px;font-weight:700;line-height:1.35}
-.spec h3{font:800 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 8px}
-.beats{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.beats li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;border-top:1px dashed #17131033;font-size:13px;line-height:1.45}
+.cell span{font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.spec h3,.flow h3{font:800 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 8px}
+.beats{list-style:none;margin:0;padding:0}
+.beats li{border-top:1px dashed #17131033}
+.beats button{display:grid;grid-template-columns:62px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 6px;font:13px/1.45 Arial,sans-serif;color:var(--ink);cursor:pointer}
+.beats button:hover{background:#f6ead3}
+.beats button.on{background:#f6ead3;box-shadow:inset 4px 0 0 var(--red)}
 .beats time{font:800 11px ui-monospace,monospace;color:var(--red);padding-top:2px}
 .beats b{text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
 .mist{margin:0;padding-left:17px;font-size:13px;line-height:1.55;color:#453a26}
 .flow{margin-top:30px;background:var(--paper);color:var(--ink);border:2.5px solid var(--line);box-shadow:8px 8px 0 var(--amber);padding:24px}
-.flow h2{font-family:'Arial Narrow',Arial,sans-serif;font-size:34px;margin:0 0 6px;text-transform:uppercase}
-.flow p{line-height:1.6;max-width:66em}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
-.stepbox{border:2px solid var(--line);padding:18px;background:#fffaf0}
-.stepbox h3{margin:0 0 12px;font:800 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
-.stepbox h3 i{font-style:normal;background:var(--red);color:#fff;padding:3px 8px;margin-right:8px}
+.flow h2{font-family:'Arial Narrow',Arial,sans-serif;font-size:34px;margin:0 0 6px;text-transform:uppercase;line-height:1}
+.flow p{line-height:1.6;max-width:68em}
+.shortcut{border:2px dashed var(--line);background:#fffaf0;padding:16px 18px;margin-top:16px}
+.shortcut code{background:var(--ink);color:var(--amber);padding:2px 7px;font:700 13px ui-monospace,monospace;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 260px;min-width:0}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:16px;align-items:start}
+.stepbox{border:2px solid var(--line);padding:18px;background:#fffaf0;min-width:0}
+.stepbox>h3{margin:0 0 12px}
+.stepbox>h3 i{font-style:normal;background:var(--red);color:#fff;padding:3px 8px;margin-right:8px}
 label{display:block;font:800 10.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin:12px 0 5px}
-input,select{width:100%;font:14px Arial,sans-serif;padding:10px 12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
-.seg{display:flex;gap:8px}
-.seg button{flex:1}
-button.act{font:800 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:11px 16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-button.act[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+input,select{width:100%;font:14px Arial,sans-serif;padding:10px 12px;border:2px solid var(--line);background:#fff;color:var(--ink);min-width:0}
+.seg2{display:flex;gap:8px}.seg2 button{flex:1}
 button.go{width:100%;margin-top:16px;background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--line)}
 button.go:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--line)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.pkg{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.5}
-.pkg li{border-left:5px solid var(--amber);padding:6px 10px;background:#fff}
-.pkg b{text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
-.pkg .wait{color:var(--mut);border-left-color:#17131033}
+.note{font-size:13px;line-height:1.55;color:var(--mut)}
+.note b{color:var(--red)}
+.ideas{display:grid;gap:7px;margin-top:10px}
+.ideas button{text-align:left;background:#fff;border:1.5px solid var(--line);padding:9px 11px;font:13.5px/1.45 Arial,sans-serif;cursor:pointer;color:var(--ink)}
+.ideas button:hover{border-color:var(--red);transform:translateX(3px)}
+.pkg{display:grid;gap:14px}.pkg>*{min-width:0}
+.pkg .wait{border-left:5px solid #17131033;padding:6px 10px;background:#fff;color:var(--mut);line-height:1.55;font-size:14px}
+.pkg h4{font:800 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px;color:var(--red)}
+.titles{display:grid;gap:7px;margin:0;padding:0;list-style:none;counter-reset:t}
+.titles li{background:#fff;border:1.5px solid var(--line);padding:9px 12px;font-weight:800;line-height:1.4}
+.script{margin:0;padding-left:20px;line-height:1.65;font-size:14px}
+.script time{font:800 11px ui-monospace,monospace;color:var(--red)}
+.tablewrap{overflow-x:auto;max-width:100%;border:1.5px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px;line-height:1.45}
+th{font:800 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;text-align:left;background:var(--ink);color:var(--paper);padding:8px}
+td{border-top:1px solid #17131022;padding:7px 8px;vertical-align:top}
+td.n{font:800 12px ui-monospace,monospace;color:var(--red);white-space:nowrap}
+.lock{display:flex;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);padding:12px}
+.lock .thumb{width:92px;aspect-ratio:9/16;border:2px solid var(--line);overflow:hidden;flex:none;background:#000}
+.lock .thumb svg{width:100%;height:100%;display:block}
+.lock .txt{flex:1 1 220px;min-width:0;font-size:13.5px;line-height:1.6}
+.sw{display:flex;gap:5px;margin:8px 0}
+.sw i{width:26px;height:26px;border:1.5px solid var(--line)}
+.prompt{background:var(--ink);color:#e8dcc2;padding:12px 14px;font:12.5px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.pipe{margin-top:30px;background:#221c16;border:2.5px solid #f6ead355;padding:24px}
+.pipe h2{font-family:'Arial Narrow',Arial,sans-serif;font-size:32px;margin:0 0 6px;text-transform:uppercase;line-height:1}
+.pipe p{line-height:1.6;color:#e8dcc2;max-width:68em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.pstep{border:1.5px solid #f6ead344;padding:13px;background:#171310;min-width:0}
+.pstep b{display:block;font:800 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.pstep span{font-size:13px;line-height:1.55;color:#e8dcc2}
+.wave{display:flex;align-items:center;gap:3px;height:54px;margin-top:18px;border:1.5px solid #f6ead344;padding:8px 12px;background:#171310;overflow:hidden}
+.wave i{flex:1;background:var(--amber);min-width:2px;animation:wv 1.1s ease-in-out infinite alternate}
+.wave i.v{background:var(--red)}
+@keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.wavelab{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#cbbd9c;margin-top:7px}
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.rules li{border:1.5px solid var(--line);padding:6px 10px;font:700 11px ui-monospace,monospace;background:#fff}
+.rules li{border:1.5px solid var(--line);padding:6px 10px;font:700 11px ui-monospace,monospace;background:#fff;color:var(--ink)}
 footer{margin-top:26px;border-top:1.5px solid #f6ead344;padding-top:15px;font-size:13.5px;line-height:1.65;color:#cbbd9c}
 footer a{color:var(--amber);font-weight:700}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -79,18 +136,28 @@ footer a{color:var(--amber);font-weight:700}
 @keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
 @keyframes fall{0%,100%{transform:translateY(-9px) rotate(-4deg)}50%{transform:translateY(11px) rotate(5deg)}}
 @keyframes glow{0%,100%{opacity:.55}50%{opacity:.95}}
+@keyframes pan{from{transform:translateX(7px)}to{transform:translateX(-7px)}}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .anim-bob{animation:bob 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 .anim-sway{animation:sway 3.4s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
 .anim-steam{animation:steam 2.8s ease-in-out infinite}
 .anim-fall{animation:fall 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 .anim-glow{animation:glow 3s ease-in-out infinite}
-@media(max-width:1020px){.studio{grid-template-columns:1fr 1fr}.rail{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.fmt[aria-pressed="true"]{transform:none}}
-@media(max-width:680px){.studio,.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.anim-pan{animation:pan 5s ease-in-out infinite alternate}
+.anim-spin{animation:spinSlow 14s linear infinite;transform-origin:center;transform-box:fill-box}
+body.clean{background:#000}
+body.clean .stripes,body.clean .wrap>*:not(.studio){display:none!important}
+body.clean .wrap{padding:0;max-width:none}
+body.clean .studio{display:block}
+body.clean .rail,body.clean .spec,body.clean .player,body.clean .stage figcaption{display:none!important}
+body.clean .phone{width:min(100vw,56.25vh);border:0;border-radius:0;box-shadow:none;margin:auto}
+@media(max-width:1080px){.studio{grid-template-columns:minmax(0,1fr) 340px}.rail{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.fmt[aria-pressed="true"]{transform:none}}
+@media(max-width:760px){.studio,.cols{grid-template-columns:minmax(0,1fr)}.flow,.pipe{padding:18px 14px}.spec{box-shadow:5px 5px 0 var(--red)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body><div class="stripes" aria-hidden="true"></div><div class="wrap">
 <header class="top"><span>linusscales.com · kit asli terbaca</span><span class="cmd">/linusscales-video</span></header>
-<h1>Studio <em>5 format</em> short AI</h1>
-<p class="lede">Kit asli Linus @linusscales mengubah satu ide jadi paket produksi siap buat: judul, naskah, shot list, style lock, prompt per shot, voice, musik, edit. Pilih format — scene, durasi, jumlah shot, biaya, voice, dan musiknya ikut berubah. Scene di bawah prosedural: bahasa visual tiap format, bukan hasil generate dan bukan aset penulis; prompt kit tidak ditampilkan.</p>
+<h1>Storyboard <em>5 format</em> short AI</h1>
+<p class="lede">Kit asli Linus @linusscales mengubah satu ide jadi paket produksi siap buat. Di bawah, tiap format diputar sebagai <b>storyboard lima beat</b> — frame, caption, dan kamera berubah mengikuti struktur ceritanya, bukan satu gambar diam. Scene prosedural: bahasa visual tiap format, bukan hasil generate, bukan aset penulis; prompt kit tidak ditampilkan dan tidak disalin.</p>
 <ul class="gate">
 <li>Follow <b>@linusscales</b> selesai atas izin Maringai</li>
 <li>Telegram <b>tidak bergabung</b> (perlu akun) — situs menandai <b>DONE</b> setelah tautan dibuka, unduhan terbuka</li>
@@ -98,10 +165,20 @@ footer a{color:var(--amber);font-weight:700}
 <li>+ PDF <b>10 Viral Prompts</b> &amp; <b>Super Viral Guide</b> (diringkas, tidak disalin)</li>
 </ul>
 
-<section class="studio" aria-label="Studio lima format">
+<section class="studio" aria-label="Studio storyboard lima format">
 <nav class="rail" id="rail" aria-label="Pilih format"></nav>
 <figure class="stage">
-<div class="phone"><div id="scene"></div><div class="cap c1" id="cap"><span></span></div></div>
+<div class="phone"><div class="scene" id="scene"></div>
+<div class="hud"><span class="beatlab" id="hudbeat"></span><span id="hudcam"></span></div>
+<div class="cap c1" id="cap"><span></span></div></div>
+<div class="player">
+<div class="segs" id="segs" role="group" aria-label="Beat storyboard"></div>
+<div class="controls">
+<button type="button" class="act play" id="play">▶ Putar storyboard</button>
+<button type="button" class="act" id="prev" aria-label="Beat sebelumnya">‹</button>
+<button type="button" class="act" id="next" aria-label="Beat berikutnya">›</button>
+<span class="tc" id="tc">0:00 / 0:45</span>
+</div></div>
 <figcaption id="scenecap"></figcaption>
 </figure>
 <aside class="spec" id="spec" aria-live="polite"></aside>
@@ -109,14 +186,22 @@ footer a{color:var(--amber);font-weight:700}
 
 <section class="flow" aria-label="Alur Step 1 ke Step 2">
 <h2>Step 1 tanya yang kurang → Step 2 paket produksi</h2>
-<p>Kit tidak langsung menulis. Ia menanyakan yang belum diketahui dalam <b>satu pesan lalu menunggu</b> — format dan ide yang sudah disebut saat memanggil tidak ditanyakan lagi. Isi yang kurang di kiri; paket Step 2 tersusun di kanan mengikuti format terpilih di studio atas.</p>
+<p>Kit tidak langsung menulis. Ia menanyakan yang belum diketahui dalam <b>satu pesan lalu menunggu</b>. Yang sudah disebut saat memanggil tidak ditanyakan lagi — coba shortcut-nya:</p>
+<div class="shortcut">
+<label for="cmd" style="margin-top:0">Simulator shortcut — ketik panggilanmu</label>
+<div class="row"><input id="cmd" type="text" value="/linusscales-video 3d explainer kenapa lift jatuh tidak langsung menghantam tanah" autocomplete="off">
+<button type="button" class="act" id="parse">Jalankan</button></div>
+<p class="note" id="parseres" style="margin:10px 0 0">Kecocokan paling spesifik menang: “3d explainer” → format 5, “explainer” polos → format 2. Nomor 1–5 juga bisa.</p>
+</div>
 <div class="cols">
 <div class="stepbox">
 <h3><i>Step 1</i>Yang masih kurang</h3>
 <label for="idea">Idenya apa?</label>
 <input id="idea" type="text" placeholder="mis. kenapa kotak pizza persegi padahal pizzanya bulat" autocomplete="off">
+<p class="note" style="margin:6px 0 0">Topik saja (≤4 kata) → kit menawarkan 5 ide satu baris berujung berbeda.</p>
+<div class="ideas" id="ideas"></div>
 <label>Organik atau iklan?</label>
-<div class="seg" role="group" aria-label="Organik atau iklan">
+<div class="seg2" role="group" aria-label="Organik atau iklan">
 <button type="button" class="act" id="org" aria-pressed="true">Organik</button>
 <button type="button" class="act" id="ad" aria-pressed="false">Iklan</button>
 </div>
@@ -136,7 +221,7 @@ footer a{color:var(--amber);font-weight:700}
 </div>
 <div class="stepbox">
 <h3><i>Step 2</i>Paket produksi</h3>
-<ul class="pkg" id="pkg"><li class="wait">Menunggu Step 1 — isi ide, lalu susun paket. Judul + naskah disetujui dulu sebelum prompt shot ditulis, kecuali kamu bilang kerjakan semua.</li></ul>
+<div class="pkg" id="pkg"><div class="wait">Menunggu Step 1 — isi ide, lalu susun paket. Judul + naskah disetujui dulu sebelum prompt shot ditulis, kecuali kamu bilang kerjakan semua. Karakter, cerita, dan prop penanda selalu orisinal.</div></div>
 </div>
 </div>
 <ul class="rules">
@@ -146,121 +231,177 @@ footer a{color:var(--amber);font-weight:700}
 </ul>
 </section>
 
-<footer>Status: <b>1:1 dengan deviasi tercatat</b> — kit asli dibaca penuh (SKILL.md ±1.204 kata + 5 berkas format), demo meringkas parameternya dan menggambar scene prosedural; teks/prompt kit &amp; PDF tidak disalin, file kit tidak diunggah. Klaim views/traffic adalah klaim penulis. Sumber: <a href="https://linusscales.com/" rel="noopener">linusscales.com</a> · atribusi Linus @linusscales · dossier: research/linus-scales-video-workflow.md</footer>
+<section class="pipe" aria-label="Pipeline edit">
+<h2>Edit: shot mengikuti suara</h2>
+<p>Resep edit kit untuk agen terminal (Claude Code sejenis), diringkas: bukan timeline ditebak, tapi voice ditranskrip per kata lalu tiap shot tampil persis selama barisnya diucapkan.</p>
+<div class="steps">
+<div class="pstep"><b>1 · ffprobe</b><span>Semua file dicek dulu: durasi, resolusi, codec — sebelum menyentuh timeline.</span></div>
+<div class="pstep"><b>2 · Transkrip</b><span>Voice ditranskrip timestamp per kata (faster-whisper).</span></div>
+<div class="pstep"><b>3 · Shot = baris</b><span>Shot N tampil selama baris N diucapkan; trim/perlambat min 0,8×, hard cut, mulai di kata pertama.</span></div>
+<div class="pstep"><b>4 · Caption .ass</b><span>1–3 kata di 70% tinggi layar, pop-in cepat. Dibakar di edit, bukan digambar model.</span></div>
+<div class="pstep"><b>5 · Audio</b><span>Voice −14 LUFS; musik 20 dB di bawah voice dan di-duck, fade di ujung.</span></div>
+<div class="pstep"><b>6 · Ekspor + QC</b><span>1080×1920, 30 fps, H.264 CRF 18, AAC 192k. Contact sheet 1 fps: caption terbaca, wajah tak tertutup, tanpa frame hitam.</span></div>
+</div>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<div class="wavelab">Voice (merah, −14 LUFS) di atas music bed (kuning, −20 dB, di-duck) — ilustrasi level, bukan audio asli</div>
+</section>
+
+<footer>Status: <b>1:1 dengan deviasi tercatat</b> — kit asli dibaca penuh (SKILL.md ±1.204 kata + 5 berkas format), demo meringkas parameternya dan menggambar storyboard prosedural 25 frame; teks/prompt kit &amp; PDF tidak disalin, file kit tidak diunggah. Klaim views/traffic adalah klaim penulis, bukan audit. Sumber: <a href="https://linusscales.com/" rel="noopener">linusscales.com</a> · atribusi Linus @linusscales · dossier: research/linus-scales-video-workflow.md</footer>
 </div>
 <script>
 const F=[
-{id:1,name:"Cartoon History",short:"Sel 2D gambar tangan, kisah nyata ber-twist",
+{id:1,name:"Cartoon History",short:"Sel 2D gambar tangan, kisah nyata ber-twist",meta:"30–60 dtk · 10–12 shot",
  best:"Survival, sejarah, penipuan, pahlawan. Iklan: origin story, masalah 100 tahun, before/after sebagai cerita.",
- dur:"30–60 dtk",shots:"45 dtk ≈ 10–12 shot (4–5 dtk)",cost:"Draft resolusi rendah semua shot; final 1080p hanya setelah edit bekerja",
- voice:"Pendongeng tenang agak dramatis, ±2,5 kata/dtk, present tense",
+ dur:"30–60 dtk",shots:"45 dtk ≈ 10–12 shot (4–5 dtk)",shotN:11,cost:"Draft resolusi rendah semua shot; final 1080p hanya setelah edit bekerja",
+ voice:"Pendongeng tenang agak dramatis, ±2,5 kata/dtk, present tense",wps:2.5,
  music:"Underscore sinematik tegang, string rendah, minim, tanpa vokal",
- caption:"Kuning tebal stroke hitam, 1–3 kata, tengah-bawah",capClass:"c1",capText:"39 hari. Satu tube.",
- sceneCap:"Hook: aksi fisik paling aneh dulu, konteks belakangan",
- beats:[["0–3","Hook","Gambar paling aneh dari cerita, sebelum konteks apa pun"],["3–10","Konteks","Di mana, kapan, siapa — satu baris tempat + tahun"],["10–25","Taruhan","Yang salah, lalu lebih salah; detail konkret: angka, suhu, hari"],["25–40","Belokan","Keputusan atau twist yang tak disangka"],["Akhir","Payoff","Jawaban pertanyaan hook dalam 3–5 detik terakhir"]],
+ caption:"Kuning tebal stroke hitam, 1–3 kata, tengah-bawah",capClass:"c1",
+ palette:["#e07b3f","#caa06a","#b3311f","#171310","#ffd60a"],
+ lock:"Tokoh tinta angular, outline hitam tak rata, arsir crosshatch, latar lukis datar berdebu hangat, satu sumber cahaya hangat. Pose ditahan, gerakan kecil.",
+ beats:[
+  {r:"0–3",s:3,l:"Hook",d:"Gambar paling aneh dari cerita, sebelum konteks apa pun",cap:"39 hari. Satu tube.",cam:"Close-up tube",vis:"Tube pasta gigi diangkat ke kamera, wajah retak di belakangnya",cut:"Pertanyaan dibuka: kenapa cuma itu?"},
+  {r:"3–10",s:7,l:"Konteks",d:"Di mana, kapan, siapa — satu baris tempat + tahun",cap:"Gurun. 1943.",cam:"Wide, pan lambat",vis:"Puing pesawat, peta robek, matahari rendah",cut:"Konteks setelah hook, bukan sebelumnya"},
+  {r:"10–25",s:15,l:"Taruhan",d:"Yang salah, lalu lebih salah; detail konkret: angka, suhu, hari",cap:"Air habis. Hari ke-9.",cam:"Close-up berakting",vis:"Matahari membesar, tanda hari dicoret di batu",cut:"Tiap cut menaikkan ongkosnya"},
+  {r:"25–40",s:15,l:"Belokan",d:"Keputusan atau twist yang tak disangka",cap:"Ia berhenti menunggu.",cam:"Over-shoulder",vis:"Dua jalur di pasir: menunggu vs berjalan malam",cut:"Keputusan mengubah arah cerita"},
+  {r:"Akhir",s:5,l:"Payoff",d:"Jawaban pertanyaan hook dalam 3–5 detik terakhir",cap:"Tube itu buktinya.",cam:"Siluet fajar",vis:"Siluet berjalan ke fajar, tube kosong di tangan",cut:"Jawaban hook, lalu berhenti"}],
  mistakes:["Wajah berubah antar-shot → acuan style-lock di setiap shot","Gerak berlebihan → pose ditahan justru terasa premium","Membuka dengan tahun → mulai dari gambar aneh","Cerita generik tanpa satu detail fisik yang diingat"]},
-{id:2,name:"Stickman Explainer",short:"Karakter 2D sederhana di dunia 3D cerah",
+{id:2,name:"Stickman Explainer",short:"Karakter 2D sederhana di dunia 3D cerah",meta:"40–60 dtk · 20–25 shot",
  best:"“Kenapa X begini”, penemuan, rekayasa, aturan aneh, mekanik uang/bisnis. Iklan: kenapa produk bekerja, dalam 30 detik.",
- dur:"40–60 dtk",shots:"50 dtk ≈ 20–25 shot pendek (banyak hold reaksi 1–2 dtk)",cost:"5–10 still lingkungan dibuat sekali, dipakai ulang satu seri",
- voice:"Narator ceria agak sarkastik, ±2,8–3 kata/dtk, jeda sebelum punchline",
+ dur:"40–60 dtk",shots:"50 dtk ≈ 20–25 shot pendek (banyak hold reaksi 1–2 dtk)",shotN:22,cost:"5–10 still lingkungan dibuat sekali, dipakai ulang satu seri",
+ voice:"Narator ceria agak sarkastik, ±2,8–3 kata/dtk, jeda sebelum punchline",wps:2.9,
  music:"Pizzicato playful ±110 bpm + SFX kartun di tiap aksi",
- caption:"Putih tebal stroke hitam, SATU kata, tengah frame",capClass:"c2",capText:"Lingkaran?",
- sceneCap:"Versi naif gagal secara fisik, baru perbaikan cerdiknya",
- beats:[["0–2","Hook","Hal yang semua orang lihat tapi tak pernah dipertanyakan"],["2–12","Versi naif","Karakter mencoba solusi jelas — gagal lucu secara fisik"],["12–25","Konsekuensi","Kenapa gagal, dalam satu kalimat sederhana, dan ongkosnya"],["25–45","Perbaikan cerdik","Tokoh lebih pintar menunjukkan solusi + diagram di dalam dunia"],["Akhir","Payoff","Punchline: reaksi karakter atau callback ke hook"]],
+ caption:"Putih tebal stroke hitam, SATU kata, tengah frame",capClass:"c2",
+ palette:["#7ec8f7","#69c24a","#d63a1f","#ffb703","#ffffff"],
+ lock:"Kepala bulat putih besar, mata titik, anggota stick, satu item pakaian khas buatan sendiri. Dunia 3D cerah seperti game simulasi cozy; diagram muncul di dalam dunia, bukan overlay.",
+ beats:[
+  {r:"0–2",s:2,l:"Hook",d:"Hal yang semua orang lihat tapi tak pernah dipertanyakan",cap:"Lingkaran?",cam:"Push-in cepat",vis:"Pizza bulat melayang di atas kotak, tanda tanya raksasa",cut:"Penasaran dalam 2 detik"},
+  {r:"2–12",s:10,l:"Versi naif",d:"Karakter mencoba solusi jelas — gagal lucu secara fisik",cap:"Gagal.",cam:"Wide komedi",vis:"Kotak bundar digulirkan, pizza meluncur keluar",cut:"Kegagalan ditunjukkan, bukan diceritakan"},
+  {r:"12–25",s:13,l:"Konsekuensi",d:"Kenapa gagal, dalam satu kalimat sederhana, dan ongkosnya",cap:"Mahal!",cam:"Cut reaksi 1 dtk",vis:"Mesin cetak kotak bundar macet, koin beterbangan",cut:"Ongkos membuat masalah nyata"},
+  {r:"25–45",s:20,l:"Perbaikan cerdik",d:"Tokoh lebih pintar menunjukkan solusi + diagram di dalam dunia",cap:"Persegi!",cam:"Diagram papan tulis",vis:"Papan di dalam dunia: satu lembar karton, lipat, jadi kotak",cut:"Mekanisme terlihat langkah demi langkah"},
+  {r:"Akhir",s:5,l:"Payoff",d:"Punchline: reaksi karakter atau callback ke hook",cap:"Ohh.",cam:"Hold reaksi",vis:"Stickman menatap pizza, lalu ke kamera",cut:"Callback menutup loop hook"}],
  mistakes:["Menjelaskan hanya dengan omongan → tunjukkan kegagalannya","Pacing lambat → 2 detik tanpa perubahan, potong","Wajah terlalu detail → makin sederhana makin terbaca di ponsel","Karakter berubah → character sheet di setiap shot"]},
-{id:3,name:"3D Family Moment",short:"Film animasi 3D poles, satu momen emosional",
+{id:3,name:"3D Family Moment",short:"Film animasi 3D poles, satu momen emosional",meta:"15–25 dtk · 5–7 shot",
  best:"Keluarga, syukur, kebaikan kecil, hari raya. Iklan: hadiah, produk keluarga, aplikasi yang mendekatkan — produk duduk alami di momennya.",
- dur:"15–25 dtk",shots:"20 dtk ≈ 5–7 shot (3–5 dtk)",cost:"Model video kualitas tertinggi; anggarkan 2–3 take untuk shot emosi kunci",
- voice:"Umumnya tanpa narasi — film bisu pendek; iklan maks 1–2 kalimat lembut di akhir",
+ dur:"15–25 dtk",shots:"20 dtk ≈ 5–7 shot (3–5 dtk)",shotN:6,cost:"Model video kualitas tertinggi; anggarkan 2–3 take untuk shot emosi kunci",
+ voice:"Umumnya tanpa narasi — film bisu pendek; iklan maks 1–2 kalimat lembut di akhir",wps:2.5,
  music:"Piano emosional + string lembut, build pelan menuju pelukan",
- caption:"Opsional: putih lembut kecil di sepertiga bawah",capClass:"c3",capText:"untuk ayah ♥",
- sceneCap:"Satu momen, satu emosi — gestur kecil mengubah segalanya",
- beats:[["0–2","Hook","Wajah dengan emosi jelas: mata berbinar, orang tua lelah"],["2–7","Setup","Situasi ditunjukkan, bukan diceritakan"],["7–12","Konflik kecil","Salah paham atau kecewa kecil"],["12–18","Gestur","Tindakan kecil yang mengubah semuanya"],["Akhir","Payoff","Pelepasan emosi — pelukan/senyum ditahan 2–3 detik"]],
+ caption:"Opsional: putih lembut kecil di sepertiga bawah",capClass:"c3",
+ palette:["#40261a","#f2c078","#f2a7bb","#7d8aa0","#fff8ec"],
+ lock:"Kulit subsurface lembut, mata besar ekspresif, cahaya hangat low-key (lampu/TV/golden hour), depth of field dangkal, akting kecil yang masuk akal, prop kehidupan nyata. Tetap stilisasi, jangan fotoreal.",
+ beats:[
+  {r:"0–2",s:2,l:"Hook",d:"Wajah dengan emosi jelas: mata berbinar, orang tua lelah",cap:"",cam:"Close-up wajah",vis:"Mata anak berbinar memegang kertas di balik punggung",cut:"Emosi dulu, penjelasan belakangan"},
+  {r:"2–7",s:5,l:"Setup",d:"Situasi ditunjukkan, bukan diceritakan",cap:"",cam:"Wide sofa hangat",vis:"Ayah pulang lelah, lampu kuning, sofa, jam dinding",cut:"Satu lokasi, satu momen"},
+  {r:"7–12",s:5,l:"Konflik kecil",d:"Salah paham atau kecewa kecil",cap:"…",cam:"Two-shot pelan",vis:"Kertas hampir terjatuh, anak ragu-ragu",cut:"Ketegangan kecil sebelum gestur"},
+  {r:"12–18",s:6,l:"Gestur",d:"Tindakan kecil yang mengubah semuanya",cap:"untuk ayah ♥",cam:"Push-in ke kertas",vis:"Gambar hati disodorkan dengan dua tangan",cut:"Gestur adalah plot-nya"},
+  {r:"Akhir",s:3,l:"Payoff",d:"Pelepasan emosi — pelukan/senyum ditahan 2–3 detik",cap:"",cam:"Hold, jangan buru-buru",vis:"Pelukan di cahaya lampu, kertas hati di tengah",cut:"Ditahan: di sinilah penonton merasa"}],
  mistakes:["Cerita kebanyakan → lokasi kedua berarti video lain","Payoff diburu-buru → tahan pelukan/senyumnya","Wajah uncanny → tetap stilisasi, jangan fotoreal","Karakter studio dikenal → desain orisinal saja"]},
-{id:4,name:"Painted Anime",short:"2D lukis tangan lembut, kisah sayang keseharian",
+{id:4,name:"Painted Anime",short:"2D lukis tangan lembut, kisah sayang keseharian",meta:"20–60 dtk · 8–12 shot · seri",
  best:"Pasangan, pernikahan, orang tua-anak, perawatan kecil, hidup desa. Kuat sebagai seri Part 1/2/3. Iklan: perawatan, rumah, makanan, hadiah.",
- dur:"20–60 dtk, sering berseri",shots:"30–60 dtk ≈ 8–12 shot (4–5 dtk)",cost:"Background plate dibuat sekali per lokasi, dipakai ulang seluruh seri",
- voice:"Umumnya tanpa narasi, hanya musik; iklan 1–2 kalimat di akhir",
+ dur:"20–60 dtk, sering berseri",shots:"30–60 dtk ≈ 8–12 shot (4–5 dtk)",shotN:10,cost:"Background plate dibuat sekali per lokasi, dipakai ulang seluruh seri",
+ voice:"Umumnya tanpa narasi, hanya musik; iklan 1–2 kalimat di akhir",wps:2.5,
  music:"Akustik/piano lembut, string hangat nostalgik, build ke payoff",
- caption:"Opsional: putih lembut 3–6 kata di sepertiga bawah",capClass:"c4",capText:"dia menyadari…",
- sceneCap:"Cahaya jendela adalah mood-nya; ruangan detail separuh daya tariknya",
- beats:[["0–3","Hook","Perjuangan relatable dengan emosi jelas, di tengah rutinitas"],["3–20","Hari berjalan","Scene keseharian spesifik yang menunjukkan perjuangannya"],["20–35","Menyadari","Seseorang memperhatikan — lirikan dari pintu, tangan di bahu"],["35–50","Perawatan","Tindakan sayang kecil: mengambil alih masakan, membawakan teh"],["Akhir","Payoff","Senyum, pelukan, cium kening — ditahan"]],
+ caption:"Opsional: putih lembut 3–6 kata di sepertiga bawah",capClass:"c4",
+ palette:["#fbe8c8","#9fc6a8","#a8c6d8","#b3543a","#33231f"],
+ lock:"Linework tipis kecokelatan (bukan tinta hitam tebal), latar painterly detail: tanaman, dapur ubin, panci gantung, tirai renda, uap masakan. Cahaya jendela keemasan adalah mood-nya; kamera tenang.",
+ beats:[
+  {r:"0–3",s:3,l:"Hook",d:"Perjuangan relatable dengan emosi jelas, di tengah rutinitas",cap:"pagi lagi…",cam:"Close-up lelah",vis:"Alarm, mata berat, dapur masih remang",cut:"Rutinitas yang semua orang kenal"},
+  {r:"3–20",s:17,l:"Hari berjalan",d:"Scene keseharian spesifik yang menunjukkan perjuangannya",cap:"",cam:"Kamera tenang",vis:"Memasak, uap panci, cahaya jendela masuk",cut:"Detail ruangan separuh daya tariknya"},
+  {r:"20–35",s:15,l:"Menyadari",d:"Seseorang memperhatikan — lirikan dari pintu, tangan di bahu",cap:"dia menyadari…",cam:"Dari pintu",vis:"Pasangan berhenti di pintu, memperhatikan",cut:"Perhatian adalah belokannya"},
+  {r:"35–50",s:15,l:"Perawatan",d:"Tindakan sayang kecil: mengambil alih masakan, membawakan teh",cap:"biar aku saja",cam:"Two-shot hangat",vis:"Sendok berpindah tangan, teh disodorkan",cut:"Sayang ditunjukkan lewat tindakan"},
+  {r:"Akhir",s:5,l:"Payoff",d:"Senyum, pelukan, cium kening — ditahan",cap:"terima kasih",cam:"Hold cahaya jendela",vis:"Duduk berdua, uap teh, cahaya keemasan",cut:"Pacing tenang memang tujuannya"}],
  mistakes:["Outline hitam tebal/kontras keras → gaya ini lembut dan hangat","Ruangan kosong generik → latar hidup yang detail separuh appeal","Memburu momen → pacing tenang memang tujuannya","Outfit/perhiasan berubah → referensi ditempel tiap shot"]},
-{id:5,name:"3D “What Happens If”",short:"3D sinematik, kamera mustahil, cross-section",
+{id:5,name:"3D “What Happens If”",short:"3D sinematik, kamera mustahil, cross-section",meta:"30–60 dtk · 15–25 shot",
  best:"Survival dramatis, tubuh manusia, mesin/produk dari dalam, hukum aneh. Iklan: tunjukkan persis cara produk bekerja.",
- dur:"30–60 dtk",shots:"40 dtk ≈ 15–25 shot (banyak 1–2 dtk)",cost:"Satu bangunan/tubuh/mesin dibangun, difilmkan dari banyak sudut",
- voice:"Narator percaya diri, cepat, agak dramatis, ±3 kata/dtk",
+ dur:"30–60 dtk",shots:"40 dtk ≈ 15–25 shot (banyak 1–2 dtk)",shotN:20,cost:"Satu bangunan/tubuh/mesin dibangun, difilmkan dari banyak sudut",
+ voice:"Narator percaya diri, cepat, agak dramatis, ±3 kata/dtk",wps:3,
  music:"Pulse sinematik tegang + sound design berat, hening sebelum twist",
- caption:"Putih tebal outline hitam, 1–3 kata, tengah-bawah",capClass:"c5",capText:"Lantai 22. Jatuh.",
- sceneCap:"Momen paling dramatis di frame pertama, mekanisme menyusul",
- beats:[["0–2","Hook","Momen paling dramatis di tengah aksi: jatuh, benturan"],["2–10","Setup","Siapa, di mana, taruhannya — plus penanda visual"],["10–35","Mekanisme","Langkah demi langkah apa dan KENAPA, kamera mustahil"],["35–50","Twist","Alasan mengejutkan kenapa berhasil (atau tidak)"],["Akhir","Payoff","Jawaban satu baris + shot penutup mencolok"]],
- mistakes:["Pembuka lambat → frame paling dramatis paling dulu","Kamera statis → format ini hidup dari gerakan","Teks kebanyakan → caption 1–3 kata + satu penanda angka","Gore demi shock → hormat pada kisah nyata, fakta dicek dulu"]}
+ caption:"Putih tebal outline hitam, 1–3 kata, tengah-bawah",capClass:"c5",
+ palette:["#101623","#222f4d","#e8a13a","#d63a1f","#ffd60a"],
+ lock:"3D realistis agak stilisasi setara sinematik game, penanda visual di dalam scene (angka ketinggian, papan lantai, panah, highlight menyala), cut cepat 1–2 dtk, kamera mustahil: cross-section dan x-ray.",
+ beats:[
+  {r:"0–2",s:2,l:"Hook",d:"Momen paling dramatis di tengah aksi: jatuh, benturan",cap:"Lantai 22. Jatuh.",cam:"Di tengah aksi",vis:"Tokoh sudah jatuh, papan lantai 22, puing beterbangan",cut:"Frame paling dramatis paling dulu"},
+  {r:"2–10",s:8,l:"Setup",d:"Siapa, di mana, taruhannya — plus penanda visual",cap:"22 lantai. 66 meter.",cam:"Pull-back gedung",vis:"Potongan gedung bertingkat, penanda ketinggian menyala",cut:"Angka membuat taruhan terukur"},
+  {r:"10–35",s:25,l:"Mekanisme",d:"Langkah demi langkah apa dan KENAPA, kamera mustahil",cap:"Udara menahan.",cam:"Cross-section / x-ray",vis:"Panah gaya, highlight menyala di tiap lantai yang dilewati",cut:"Mekanisme, bukan sekadar kejadian"},
+  {r:"35–50",s:15,l:"Twist",d:"Alasan mengejutkan kenapa berhasil (atau tidak)",cap:"Lalu… hening.",cam:"Slow-mo, musik berhenti",vis:"Tenda/awning di bawah, waktu melambat",cut:"Hening sebelum twist"},
+  {r:"Akhir",s:4,l:"Payoff",d:"Jawaban satu baris + shot penutup mencolok",cap:"Bukan keberuntungan.",cam:"Shot penutup",vis:"Tokoh selamat, kamera naik kembali ke lantai 22",cut:"Satu baris jawaban, selesai"}],
+ mistakes:["Pembuka lambat → frame paling dramatis paling dulu","Kamera statis → format ini hidup dari gerakan","Teks kebanyakan → caption 1–3 kata + satu penanda angka","Gore demi shock → hormat pada kisah nyata, fakta dicek dulu"],
+ ethics:"Etika format ini: kisah bencana nyata harus hormat (fokus survival/sains, bukan gore), wajah/nama orang nyata hanya bila publik dan akurat, fakta dicek sebelum posting, klaim mekanisme produk iklan harus benar."}
 ];
-const S={
-1:`<svg viewBox="0 0 360 640" role="img" aria-label="Scene kartun sejarah: tokoh tinta di bawah matahari rendah">
-<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b879"/><stop offset=".55" stop-color="#e07b3f"/><stop offset="1" stop-color="#8a3b22"/></linearGradient>
+/* ---------- storyboard prosedural: 5 format x 5 beat ---------- */
+function stick(x,y,s,arm){return `<g transform="translate(${x} ${y}) scale(${s})">
+<circle cx="0" cy="-58" r="42" fill="#fff" stroke="#171310" stroke-width="5"/>
+<path d="M-40 -78 q40 -34 80 0 l-4-20 q-36-22-72 0Z" fill="#1f9d63" stroke="#171310" stroke-width="4"/>
+<circle cx="-16" cy="-56" r="4.5" fill="#171310"/><circle cx="18" cy="-56" r="4.5" fill="#171310"/>
+<path d="M-14 -32 q15 ${arm?-9:9} 30 0" stroke="#171310" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M0 -16 v42 M0 -2 l-40 ${arm?-30:22} M0 -2 l44 ${arm?-36:-26} M0 26 l-26 34 M0 26 l28 34" stroke="#171310" stroke-width="7" stroke-linecap="round" fill="none"/></g>`}
+const SCENE={
+1:b=>{const sunY=[150,150,104,300,330][b],dark=b===3;
+ return `<svg viewBox="0 0 360 640" role="img" aria-label="Storyboard kartun sejarah beat ${b+1}">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?"#2b2a4a":b===4?"#f7c98a":"#f2b879"}"/><stop offset=".55" stop-color="${dark?"#4a3050":"#e07b3f"}"/><stop offset="1" stop-color="${dark?"#1d1830":"#8a3b22"}"/></linearGradient>
 <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#171310" stroke-width="1.6" opacity=".5"/></pattern></defs>
 <rect width="360" height="640" fill="url(#g1)"/>
-<circle cx="282" cy="150" r="58" fill="#ffd98a" stroke="#171310" stroke-width="4"/>
+<circle cx="282" cy="${sunY}" r="${b===2?86:58}" fill="${dark?"#f6ead3":"#ffd98a"}" stroke="#171310" stroke-width="4"/>
+${dark?`<g fill="#fff"><circle cx="40" cy="70" r="3"/><circle cx="110" cy="44" r="2.5"/><circle cx="200" cy="90" r="3"/><circle cx="320" cy="50" r="2.5"/></g>`:""}
 <path d="M0 470 L90 400 L180 452 L262 392 L360 448 V640 H0Z" fill="#5d2c1c" stroke="#171310" stroke-width="4"/>
 <path d="M0 520 L120 478 L240 516 L360 486 V640 H0Z" fill="#3c1d12"/>
-<g class="anim-sway">
+${b===1?`<g><path d="M30 500 l70-90 26 18-40 84Z" fill="#8a8f98" stroke="#171310" stroke-width="4"/><path d="M96 430 l84-34-8 30-66 22Z" fill="#6d727c" stroke="#171310" stroke-width="4"/><circle cx="66" cy="486" r="17" fill="none" stroke="#171310" stroke-width="6"/><path d="M236 540 q44-30 92-8" stroke="#f6ead3" stroke-width="4" stroke-dasharray="8 8" fill="none"/><circle cx="332" cy="530" r="7" fill="#d63a1f" stroke="#171310" stroke-width="3"/></g>`:""}
+${b===2?`<g stroke="#171310" stroke-width="6" stroke-linecap="round">${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${44+i*16} 560 l10-34"/>`).join("")}<path d="M40 578 H196" stroke="#d63a1f"/></g>`:""}
+${b===3?`<path d="M180 640 q-70-70-118-96 M180 640 q66-76 124-104" stroke="#f6ead3" stroke-width="5" stroke-dasharray="10 9" fill="none"/><path d="M52 516 l10-22 10 22Z" fill="#f6ead3"/><path d="M296 508 l10-22 10 22Z" fill="#ffd60a"/>`:""}
+${b===4?`<g fill="#2b1608" stroke="#ffd98a" stroke-width="3"><circle cx="180" cy="452" r="17"/><path d="M162 640 V500 q0-34 18-34 q18 0 18 34 V640Z"/><path d="M196 512 l40-34" stroke="#2b1608" stroke-width="13" stroke-linecap="round"/></g>`:""}
+${b<4?`<g transform="translate(${b===0?-72:0} ${b===0?-196:26}) scale(${b===0?1.3:.94})"><g class="anim-sway">
 <path d="M96 640 V470 q0-58 44-74 l14-52 q4-20 26-20 q24 0 27 22 l10 50 q42 18 42 74 V640Z" fill="#caa06a" stroke="#171310" stroke-width="5"/>
 <path d="M96 640 V470 q0-58 44-74 l14-52 q4-20 26-20 q24 0 27 22 l10 50 q42 18 42 74 V640Z" fill="url(#hatch)"/>
 <path d="M150 330 q30-44 62-6 l-8 44 q-24 16-48 2Z" fill="#e8bd8d" stroke="#171310" stroke-width="5"/>
 <path d="M150 332 q6-40 34-42 q30-2 30 34 q-16-20-32-18 q-18 2-32 26Z" fill="#2b1c10"/>
-<path d="M166 352 l14-4 M196 348 l14 2" stroke="#171310" stroke-width="5" stroke-linecap="round"/>
 <circle cx="176" cy="362" r="3.6" fill="#171310"/><circle cx="204" cy="362" r="3.6" fill="#171310"/>
 <path d="M188 362 l-6 18 h10 M176 396 q12 7 26 0" stroke="#171310" stroke-width="4" fill="none" stroke-linecap="round"/>
 <path d="M138 398 q42 20 84 0 l-6 30 q-36 14-72 0Z" fill="#b3311f" stroke="#171310" stroke-width="4"/>
 <path d="M236 486 q44-16 62-48" stroke="#171310" stroke-width="13" fill="none" stroke-linecap="round"/>
-<g transform="rotate(-24 308 428)"><rect x="292" y="404" width="34" height="52" rx="7" fill="#f6ead3" stroke="#171310" stroke-width="4"/><rect x="292" y="404" width="34" height="15" fill="#d63a1f"/><rect x="302" y="394" width="14" height="12" fill="#171310"/></g>
-</g>
-<path d="M28 120 q10-12 22 0 q12-12 24 0 M52 92 q8-10 18 0 q10-10 20 0" stroke="#171310" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-</svg>`,
-2:`<svg viewBox="0 0 360 640" role="img" aria-label="Scene stickman: karakter kepala bulat di depan loop roller coaster dunia 3D cerah">
+<g transform="rotate(-24 308 428)"><rect x="292" y="404" width="34" height="52" rx="7" fill="#f6ead3" stroke="#171310" stroke-width="4"/><rect x="292" y="404" width="34" height="15" fill="#d63a1f"/><rect x="302" y="394" width="14" height="12" fill="#171310"/></g></g></g>`:""}
+<path d="M28 120 q10-12 22 0 q12-12 24 0" stroke="#171310" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`},
+2:b=>`<svg viewBox="0 0 360 640" role="img" aria-label="Storyboard stickman beat ${b+1}">
 <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec8f7"/><stop offset=".7" stop-color="#cdeffd"/><stop offset="1" stop-color="#eafbe7"/></linearGradient></defs>
 <rect width="360" height="640" fill="url(#g2)"/>
-<circle cx="56" cy="76" r="30" fill="#ffe066"/><g fill="#ffffff" opacity=".95"><ellipse cx="120" cy="86" rx="44" ry="17"/><ellipse cx="150" cy="74" rx="30" ry="15"/><ellipse cx="296" cy="60" rx="38" ry="14"/></g>
-<path d="M0 500 Q120 452 220 492 T360 478 V640 H0Z" fill="#69c24a"/>
-<path d="M0 548 Q140 512 360 540 V640 H0Z" fill="#4da637"/>
-<g stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"><path d="M52 512 V330 M308 500 V318 M180 522 V470"/></g>
-<circle cx="180" cy="330" r="128" fill="none" stroke="#d63a1f" stroke-width="13"/>
-<circle cx="180" cy="330" r="104" fill="none" stroke="#f2f2f2" stroke-width="5" stroke-dasharray="4 14"/>
-<path d="M-10 470 Q90 430 180 458 T370 440" fill="none" stroke="#d63a1f" stroke-width="11"/>
-<g class="anim-bob"><g transform="rotate(38 180 204)"><rect x="146" y="186" width="68" height="34" rx="10" fill="#ffb703" stroke="#171310" stroke-width="4"/><circle cx="162" cy="226" r="9" fill="#171310"/><circle cx="198" cy="226" r="9" fill="#171310"/></g></g>
-<g><circle cx="96" cy="470" r="17" fill="#2e7d32"/><rect x="91" y="482" width="10" height="26" fill="#8a5a2b"/><circle cx="322" cy="452" r="21" fill="#2e7d32"/><rect x="317" y="468" width="10" height="28" fill="#8a5a2b"/></g>
-<g class="anim-sway">
-<circle cx="180" cy="520" r="42" fill="#ffffff" stroke="#171310" stroke-width="5"/>
-<path d="M140 500 q40-34 80 0 l-4-20 q-36-22-72 0Z" fill="#1f9d63" stroke="#171310" stroke-width="4"/>
-<circle cx="164" cy="522" r="4.5" fill="#171310"/><circle cx="198" cy="522" r="4.5" fill="#171310"/>
-<path d="M152 506 l18 5 M210 506 l-18 5" stroke="#171310" stroke-width="5" stroke-linecap="round"/>
-<path d="M166 546 q15-9 30 0" stroke="#171310" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M180 562 v42 M180 576 l-40 22 M180 576 l44-26 M180 604 l-26 34 M180 604 l28 34" stroke="#171310" stroke-width="7" stroke-linecap="round" fill="none"/>
-<rect x="206" y="540" width="26" height="34" rx="7" fill="#f97316" stroke="#171310" stroke-width="4"/>
-</g></svg>`,
-3:`<svg viewBox="0 0 360 640" role="img" aria-label="Scene momen keluarga 3D: ayah dan anak di sofa hangat, gambar hati">
+<circle cx="56" cy="76" r="30" fill="#ffe066"/><g fill="#fff" opacity=".95"><ellipse cx="120" cy="86" rx="44" ry="17"/><ellipse cx="296" cy="60" rx="38" ry="14"/></g>
+<path d="M0 500 Q120 452 220 492 T360 478 V640 H0Z" fill="#69c24a"/><path d="M0 548 Q140 512 360 540 V640 H0Z" fill="#4da637"/>
+${b===0?`<g class="anim-bob"><circle cx="180" cy="252" r="104" fill="#f2b04a" stroke="#c97b2d" stroke-width="14"/>
+<g fill="#d63a1f"><circle cx="128" cy="206" r="21"/><circle cx="226" cy="192" r="21"/><circle cx="180" cy="292" r="21"/><circle cx="252" cy="268" r="17"/><circle cx="112" cy="288" r="17"/></g>
+<path d="M96 252 h168 M180 168 v168" stroke="#c97b2d" stroke-width="6"/></g>
+<rect x="86" y="398" width="188" height="34" fill="#caa06a" stroke="#171310" stroke-width="5"/>
+<text x="292" y="180" font-family="Arial" font-weight="900" font-size="92" fill="#d63a1f" stroke="#171310" stroke-width="2">?</text>`:""}
+${b===1?`<g class="anim-spin"><circle cx="180" cy="300" r="118" fill="none" stroke="#caa06a" stroke-width="34"/><circle cx="180" cy="300" r="118" fill="none" stroke="#171310" stroke-width="4" stroke-dasharray="6 18"/></g>
+<g transform="rotate(24 180 452)"><circle cx="180" cy="452" r="58" fill="#f2b04a" stroke="#c97b2d" stroke-width="10"/><circle cx="158" cy="436" r="13" fill="#d63a1f"/><circle cx="204" cy="466" r="13" fill="#d63a1f"/></g>
+<path d="M60 520 q120 34 240 0" stroke="#171310" stroke-width="5" stroke-dasharray="4 12" fill="none"/>`:""}
+${b===2?`<rect x="52" y="210" width="256" height="220" rx="18" fill="#8a8f98" stroke="#171310" stroke-width="5"/>
+<circle cx="128" cy="320" r="52" fill="#5d626c" stroke="#171310" stroke-width="5"/><circle cx="128" cy="320" r="18" fill="#171310"/>
+<path d="M128 268 v-24 M128 396 v-24 M76 320 H52 M204 320 h-24" stroke="#171310" stroke-width="9" stroke-linecap="round"/>
+<g fill="#ffb703" stroke="#171310" stroke-width="3"><circle cx="252" cy="250" r="20"/><circle cx="292" cy="306" r="16"/><circle cx="238" cy="356" r="14"/></g>
+<text x="252" y="259" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#171310">$</text>
+<path d="M96 470 l28-28 M124 470 l-28-28" stroke="#d63a1f" stroke-width="10" stroke-linecap="round"/>`:""}
+${b===3?`<rect x="44" y="150" width="272" height="300" rx="10" fill="#2e4a3a" stroke="#8a5a2b" stroke-width="10"/>
+<g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"><rect x="76" y="196" width="92" height="92"/><path d="M196 242 h52 M232 222 l20 20-20 20"/><rect x="262" y="196" width="40" height="92"/><path d="M76 348 h208 M76 392 q52-30 104 0 t104 0"/></g>
+<circle cx="122" cy="242" r="30" fill="none" stroke="#ffd60a" stroke-width="5"/>
+<path d="M96 316 l18 18 M114 316 l-18 18" stroke="#ff8a7a" stroke-width="7" stroke-linecap="round"/>`:""}
+${b===4?`<g><rect x="66" y="330" width="228" height="150" fill="#caa06a" stroke="#171310" stroke-width="6"/><path d="M66 330 l114-58 114 58 M180 272 v208" stroke="#171310" stroke-width="5" fill="none"/>
+<circle cx="180" cy="322" r="52" fill="#f2b04a" stroke="#c97b2d" stroke-width="9"/><circle cx="160" cy="308" r="11" fill="#d63a1f"/><circle cx="202" cy="336" r="11" fill="#d63a1f"/></g>`:""}
+<g class="anim-sway">${stick(180,b===4?552:512,b===4?.8:.88,b===3||b===4)}</g></svg>`,
+3:b=>`<svg viewBox="0 0 360 640" role="img" aria-label="Storyboard momen keluarga beat ${b+1}">
 <defs><radialGradient id="g3" cx=".72" cy=".34" r=".95"><stop offset="0" stop-color="#7a4a2b"/><stop offset=".55" stop-color="#40261a"/><stop offset="1" stop-color="#1d100c"/></radialGradient>
 <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".95"/><stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/></radialGradient></defs>
 <rect width="360" height="640" fill="url(#g3)"/>
 <rect x="26" y="66" width="118" height="150" rx="8" fill="#241611" stroke="#8a5a35" stroke-width="5"/>
 <rect x="38" y="78" width="94" height="126" fill="#31435c"/><circle cx="108" cy="108" r="15" fill="#f6ead3"/><path d="M38 204 L84 150 L112 182 L132 160 V204Z" fill="#1c2a3d"/>
 <circle class="anim-glow" cx="292" cy="196" r="118" fill="url(#lamp)"/>
-<path d="M262 196 h60 l-10-58 h-40Z" fill="#f2c078" stroke="#5d3a1e" stroke-width="4"/><rect x="288" y="196" width="8" height="150" fill="#5d3a1e"/><ellipse cx="292" cy="352" rx="34" ry="8" fill="#5d3a1e"/>
-<rect x="18" y="392" width="324" height="150" rx="34" fill="#5b3a4a"/>
-<rect x="18" y="392" width="324" height="58" rx="29" fill="#6d4659"/>
-<rect x="34" y="452" width="140" height="76" rx="20" fill="#664152"/><rect x="186" y="452" width="140" height="76" rx="20" fill="#664152"/>
-<g>
-<circle cx="128" cy="356" r="46" fill="#e8b08a"/>
+<path d="M262 196 h60 l-10-58 h-40Z" fill="#f2c078" stroke="#5d3a1e" stroke-width="4"/><rect x="288" y="196" width="8" height="150" fill="#5d3a1e"/>
+<rect x="18" y="392" width="324" height="150" rx="34" fill="#5b3a4a"/><rect x="18" y="392" width="324" height="58" rx="29" fill="#6d4659"/>
+<g transform="translate(${b===4?34:0} 0)"><circle cx="128" cy="356" r="46" fill="#e8b08a"/>
 <path d="M84 344 q4-48 44-48 q42 0 44 48 q-22-26-44-26 q-24 0-44 26Z" fill="#33231a"/>
 <circle cx="112" cy="358" r="5" fill="#241611"/><circle cx="146" cy="358" r="5" fill="#241611"/>
-<path d="M102 342 q10-6 20-1 M138 341 q10-5 18 1" stroke="#33231a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-<path d="M114 386 q15 11 30 0" stroke="#8a4b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M114 ${b<3?392:386} q15 ${b<3?-6:11} 30 0" stroke="#8a4b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
 <ellipse cx="98" cy="378" rx="10" ry="6" fill="#e58a6a" opacity=".65"/><ellipse cx="160" cy="378" rx="10" ry="6" fill="#e58a6a" opacity=".65"/>
 <path d="M72 540 V452 q0-44 56-44 q56 0 56 44 V540Z" fill="#7d8aa0"/>
-<path d="M176 470 q42 8 62 34" stroke="#7d8aa0" stroke-width="26" fill="none" stroke-linecap="round"/>
-</g>
-<g class="anim-bob">
+${b>=3?`<path d="M176 470 q42 8 62 34" stroke="#7d8aa0" stroke-width="26" fill="none" stroke-linecap="round"/>`:""}</g>
+<g transform="translate(${b===0?-180:b===4?-40:0} ${b===0?-283:0}) scale(${b===0?1.45:1})"><g class="anim-bob">
 <circle cx="248" cy="402" r="40" fill="#f2c49b"/>
 <path d="M210 392 q2-44 38-44 q38 0 38 44 q-6-30-38-30 q-32 0-38 30Z" fill="#4a2c1a"/>
 <circle cx="216" cy="352" r="13" fill="#4a2c1a"/><circle cx="282" cy="352" r="13" fill="#4a2c1a"/>
@@ -269,78 +410,70 @@ const S={
 <path d="M236 430 q13 10 26 0" stroke="#8a4b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
 <ellipse cx="220" cy="422" rx="10" ry="6" fill="#f0987a" opacity=".8"/><ellipse cx="278" cy="422" rx="10" ry="6" fill="#f0987a" opacity=".8"/>
 <path d="M202 540 V478 q0-38 46-38 q46 0 46 38 V540Z" fill="#f2a7bb"/>
-<g transform="rotate(-5 196 486)"><rect x="158" y="452" width="76" height="66" rx="5" fill="#fff8ec" stroke="#cbbd9c" stroke-width="3"/>
-<path d="M196 502 c-22-16-30-26-30-36 q0-11 12-11 q10 0 18 10 q8-10 18-10 q12 0 12 11 q0 10-30 36Z" fill="#d63a1f"/></g>
-</g>
-<rect y="540" width="360" height="100" fill="#2a1810"/><ellipse cx="180" cy="572" rx="150" ry="24" fill="#4a2a1c"/>
-</svg>`,
-4:`<svg viewBox="0 0 360 640" role="img" aria-label="Scene anime lukis: dapur pagi bercahaya jendela, pasangan, uap masakan">
-<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe8c8"/><stop offset=".6" stop-color="#f3cf9e"/><stop offset="1" stop-color="#d99a63"/></linearGradient>
+${b!==1?`<g transform="rotate(${b===2?14:-5} 196 486) translate(${b===0?34:0} ${b===0?26:0})"><rect x="158" y="452" width="76" height="66" rx="5" fill="#fff8ec" stroke="#cbbd9c" stroke-width="3"/>
+<path d="M196 502 c-22-16-30-26-30-36 q0-11 12-11 q10 0 18 10 q8-10 18-10 q12 0 12 11 q0 10-30 36Z" fill="#d63a1f"/></g>`:`<rect x="286" y="452" width="34" height="66" rx="5" fill="#fff8ec" stroke="#cbbd9c" stroke-width="3" transform="rotate(9 303 485)"/>`}
+</g></g>
+<rect y="540" width="360" height="100" fill="#2a1810"/><ellipse cx="180" cy="572" rx="150" ry="24" fill="#4a2a1c"/></svg>`,
+4:b=>`<svg viewBox="0 0 360 640" role="img" aria-label="Storyboard anime lukis beat ${b+1}">
+<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b===0?"#cbb7a0":"#fbe8c8"}"/><stop offset=".6" stop-color="${b===0?"#a98a72":"#f3cf9e"}"/><stop offset="1" stop-color="#d99a63"/></linearGradient>
 <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffd98a"/></linearGradient></defs>
 <rect width="360" height="640" fill="url(#g4)"/>
 <rect x="196" y="44" width="138" height="236" fill="url(#win)" stroke="#8a5a35" stroke-width="6"/>
-<path d="M265 44 V280 M196 162 H334" stroke="#8a5a35" stroke-width="5"/>
+<circle cx="300" cy="96" r="24" fill="#fff3c4"/><path d="M196 280 L248 196 L292 244 L334 200 V280Z" fill="#9fc6a8" opacity=".8"/><path d="M196 280 L232 228 L276 280Z" fill="#7ba883" opacity=".8"/><path d="M265 44 V280 M196 162 H334" stroke="#8a5a35" stroke-width="5"/>
 <path d="M196 44 q22 60 0 120 M334 44 q-22 60 0 120" fill="#fff8ec" opacity=".75"/>
-<path d="M196 280 L40 640 H300 L334 280Z" fill="#fff2c4" opacity=".34"/>
+${b>0?`<path d="M196 280 L40 640 H300 L334 280Z" fill="#fff2c4" opacity="${b===4?.5:.34}"/>`:""}
 <g stroke="#a9743f" stroke-width="2" opacity=".5">${Array.from({length:6},(_,r)=>Array.from({length:4},(_,c)=>`<rect x="${16+c*44}" y="${70+r*36}" width="42" height="34" fill="${(r+c)%2?"#9fc6a8":"#b7d3ba"}"/>`).join("")).join("")}</g>
-<g><circle cx="58" cy="330" r="17" fill="#b87333"/><circle cx="104" cy="322" r="13" fill="#cd8a45"/><circle cx="142" cy="334" r="15" fill="#a55f2c"/>
-<path d="M58 296 V313 M104 290 V309 M142 300 V319" stroke="#6d4a26" stroke-width="3"/></g>
-<g><path d="M238 300 q4-26 20-30 M258 270 q16 2 20 24" stroke="#4a7c4f" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M232 300 h54 l-7 34 h-40Z" fill="#b3543a"/><ellipse cx="259" cy="300" rx="27" ry="7" fill="#8a3b22"/></g>
+<g><circle cx="58" cy="330" r="17" fill="#b87333"/><circle cx="104" cy="322" r="13" fill="#cd8a45"/><circle cx="142" cy="334" r="15" fill="#a55f2c"/></g>
+${b===0?`<g><circle cx="292" cy="356" r="42" fill="#fff8ec" stroke="#b3543a" stroke-width="7"/><path d="M292 356 V326 M292 356 l22 14" stroke="#33231f" stroke-width="6" stroke-linecap="round"/><path d="M262 318 l-20-22 M322 318 l20-22" stroke="#b3543a" stroke-width="8" stroke-linecap="round"/></g>`:""}
 <rect x="0" y="452" width="360" height="188" fill="#8a5a35"/><rect x="0" y="452" width="360" height="20" fill="#a9743f"/>
-<g class="anim-sway">
-<path d="M96 640 V500 q0-52 44-58 l4-40 q2-18 20-18 q18 0 20 18 l4 40 q44 6 44 58 V640Z" fill="#a8c6d8"/>
+<g class="anim-sway"><path d="M96 640 V500 q0-52 44-58 l4-40 q2-18 20-18 q18 0 20 18 l4 40 q44 6 44 58 V640Z" fill="#a8c6d8"/>
 <circle cx="164" cy="392" r="34" fill="#f6cfa8"/>
 <path d="M128 398 q-6-52 36-54 q42 2 36 54 q-2 34-14 52 q4-38-8-56 q-16-20-36-6 q-12 10-14 62 q-12-18 0-52Z" fill="#33231f"/>
 <circle cx="152" cy="396" r="4" fill="#33231f"/><circle cx="178" cy="396" r="4" fill="#33231f"/>
-<path d="M154 416 q11 7 22 0" stroke="#b3543a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M154 ${b===0?422:416} q11 ${b===0?-6:7} 22 0" stroke="#b3543a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 <ellipse cx="140" cy="410" rx="8" ry="5" fill="#f2a18a" opacity=".8"/><ellipse cx="190" cy="410" rx="8" ry="5" fill="#f2a18a" opacity=".8"/>
-<path d="M216 520 q34 4 52-18" stroke="#a8c6d8" stroke-width="20" fill="none" stroke-linecap="round"/>
-</g>
-<g>
-<path d="M252 640 V512 q0-46 40-52 l3-34 q2-16 18-16 q16 0 18 16 l3 34 q40 6 40 52 V640Z" fill="#f3ead8"/>
+<path d="M216 520 q34 4 52-18" stroke="#a8c6d8" stroke-width="20" fill="none" stroke-linecap="round"/></g>
+${b>=2?`<g transform="translate(${b===2?14:0} 0)"><path d="M252 640 V512 q0-46 40-52 l3-34 q2-16 18-16 q16 0 18 16 l3 34 q40 6 40 52 V640Z" fill="#f3ead8"/>
 <circle cx="313" cy="416" r="30" fill="#eebd96"/>
 <path d="M284 410 q0-38 29-38 q30 0 29 38 q-12-22-29-22 q-18 0-29 22Z" fill="#241a16"/>
 <circle cx="302" cy="418" r="3.6" fill="#241a16"/><circle cx="326" cy="418" r="3.6" fill="#241a16"/>
 <path d="M303 436 q10 6 21 0" stroke="#b3543a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 <path d="M262 540 q-30 14-58 8" stroke="#f3ead8" stroke-width="19" fill="none" stroke-linecap="round"/>
-</g>
+${b>=3?`<g><rect x="196" y="522" width="34" height="26" rx="5" fill="#fff8ec" stroke="#b3543a" stroke-width="3"/><path class="anim-steam" d="M213 514 q-6-12 0-24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`:""}</g>`:""}
 <g><ellipse cx="268" cy="512" rx="34" ry="12" fill="#5d6d7a"/><path d="M234 512 a34 20 0 0 0 68 0Z" fill="#7d8fa0"/>
-<path class="anim-steam" d="M252 492 q-8-16 0-30 q8-14 0-28" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
-<path class="anim-steam" style="animation-delay:1.2s" d="M282 492 q-8-16 0-30 q8-14 0-28" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/></g>
-</svg>`,
-5:`<svg viewBox="0 0 360 640" role="img" aria-label="Scene explainer 3D: potongan gedung bertingkat, tokoh jatuh, penanda lantai 22">
+<path class="anim-steam" d="M252 492 q-8-16 0-30 q8-14 0-28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+<path class="anim-steam" style="animation-delay:1.2s" d="M282 492 q-8-16 0-30 q8-14 0-28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/></g></svg>`,
+5:b=>`<svg viewBox="0 0 360 640" role="img" aria-label="Storyboard explainer 3D beat ${b+1}">
 <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101623"/><stop offset="1" stop-color="#05070d"/></linearGradient>
 <radialGradient id="spot" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient></defs>
 <rect width="360" height="640" fill="url(#g5)"/><rect width="360" height="640" fill="url(#spot)"/>
-<g>${Array.from({length:7},(_,i)=>{const y=84+i*72;return `<rect x="52" y="${y}" width="218" height="60" fill="${i%2?"#1b2740":"#222f4d"}" stroke="#3d5a8a" stroke-width="2.5"/>
-<rect x="52" y="${y+52}" width="218" height="9" fill="#e8a13a" opacity="${i===2?1:.45}"/>
+<g class="anim-pan">${Array.from({length:7},(_,i)=>{const y=84+i*72,hot=(b===2&&i>=2&&i<=4)||(b===0&&i===2);
+ return `<rect x="52" y="${y}" width="218" height="60" fill="${hot?"#3a2c14":i%2?"#1b2740":"#222f4d"}" stroke="${hot?"#ffd60a":"#3d5a8a"}" stroke-width="${hot?4:2.5}"/>
+<rect x="52" y="${y+52}" width="218" height="9" fill="#e8a13a" opacity="${hot?1:.45}"/>
 ${Array.from({length:4},(_,c)=>`<rect x="${68+c*50}" y="${y+12}" width="30" height="30" fill="${(i+c)%3?"#ffd98a":"#31435c"}" opacity=".9"/>`).join("")}`}).join("")}</g>
-<path d="M52 84 L18 52 H236 L270 84 M270 588 L236 620 H18 L52 588" fill="#141d30" stroke="#3d5a8a" stroke-width="2.5"/>
-<rect x="282" y="196" width="70" height="52" fill="#d63a1f"/><text x="317" y="219" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="#fff">LANTAI</text><text x="317" y="242" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#fff">22</text>
-<path d="M282 222 H272" stroke="#d63a1f" stroke-width="5"/>
-<g class="anim-fall">
+${b!==4?`<rect x="282" y="${b===1?96:196}" width="70" height="52" fill="#d63a1f"/><text x="317" y="${b===1?119:219}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="15" fill="#fff">LANTAI</text><text x="317" y="${b===1?142:242}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#fff">22</text>`:""}
+${b===1?`<g stroke="#ffd60a" stroke-width="5"><path d="M306 170 V560 M292 192 l14-24 14 24 M292 538 l14 24 14-24"/></g><text x="306" y="380" text-anchor="middle" font-family="Arial" font-weight="900" font-size="19" fill="#ffd60a" transform="rotate(90 306 380)">66 METER</text>`:""}
+${b===2?`<g stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M96 250 v70 M82 300 l14 22 14-22"/><path d="M236 330 v70 M222 380 l14 22 14-22"/><path d="M162 420 v60 M148 460 l14 22 14-22"/></g>
+<g fill="none" stroke="#7ec8f7" stroke-width="4" opacity=".85"><ellipse cx="162" cy="356" rx="86" ry="20"/><ellipse cx="162" cy="392" rx="104" ry="24"/></g>`:""}
+${b>=3?`<g><path d="M52 588 L180 528 L308 588 L292 612 H68Z" fill="#1f9d63" stroke="#0f5c38" stroke-width="4"/><path d="M52 588 L180 528 L308 588" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/></g>`:""}
+<g transform="translate(0 ${[0,-120,30,104,142][b]})"><g class="${b===3?"":"anim-fall"}">
 <circle cx="162" cy="300" r="21" fill="#e8b08a"/>
 <path d="M142 292 q2-22 20-22 q19 0 20 22 q-10-12-20-12 q-11 0-20 12Z" fill="#241a16"/>
 <circle cx="154" cy="302" r="3" fill="#171310"/><circle cx="171" cy="302" r="3" fill="#171310"/>
-<ellipse cx="162" cy="315" rx="5" ry="7" fill="#8a3b22"/>
-<path d="M140 352 q22-34 44 0 l6 44 h-56Z" fill="#cfd6e2"/>
-<path d="M158 326 h9 l-2 34 h-5Z" fill="#d63a1f"/>
-<path d="M142 340 l-38-30 M184 340 l40-24 M148 396 l-16 46 M178 396 l22 42" stroke="#3a4356" stroke-width="13" stroke-linecap="round" fill="none"/>
-</g>
-<path d="M162 250 v-58 M146 212 l16-22 16 22" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g fill="#cfd6e2" opacity=".8"><circle cx="96" cy="268" r="6"/><circle cx="228" cy="252" r="8"/><circle cx="248" cy="330" r="5"/><circle cx="82" cy="352" r="7"/><circle cx="206" cy="430" r="6"/></g>
-<path d="M20 606 H340" stroke="#e8a13a" stroke-width="5" stroke-dasharray="16 10"/>
-</svg>`};
-let cur=0,mode="organik";
-const $=id=>document.getElementById(id);
-$("rail").innerHTML=F.map((f,i)=>`<button type="button" class="fmt" data-i="${i}" aria-pressed="${i===0}"><span class="no">FORMAT ${f.id} / 5</span><span class="nm">${f.name}</span><span class="ds">${f.short}</span></button>`).join("");
-function render(){
+<ellipse cx="162" cy="315" rx="5" ry="${b===4?3:7}" fill="#8a3b22"/>
+<path d="M140 352 q22-34 44 0 l6 44 h-56Z" fill="#cfd6e2"/><path d="M158 326 h9 l-2 34 h-5Z" fill="#d63a1f"/>
+<path d="M142 340 l-38-30 M184 340 l40-24 M148 396 l-16 46 M178 396 l22 42" stroke="#3a4356" stroke-width="13" stroke-linecap="round" fill="none"/></g></g>
+${b===0?`<path d="M162 250 v-58 M146 212 l16-22 16 22" stroke="#ffd60a" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g fill="#cfd6e2" opacity=".8"><circle cx="96" cy="268" r="6"/><circle cx="228" cy="252" r="8"/><circle cx="248" cy="330" r="5"/><circle cx="82" cy="352" r="7"/></g>`:""}
+<path d="M20 606 H340" stroke="#e8a13a" stroke-width="5" stroke-dasharray="16 10"/></svg>`};
+/* ---------- player ---------- */
+let cur=0,beat=0,mode="organik",playing=false,prog=0,lastT=0;
+const $=id=>document.getElementById(id), SPEED=4;
+const total=f=>f.beats.reduce((a,b)=>a+b.s,0);
+const fmtT=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+$("rail").innerHTML=F.map((f,i)=>`<button type="button" class="fmt" data-i="${i}" aria-pressed="${i===0}"><span class="no">FORMAT ${f.id} / 5</span><span class="nm">${f.name}</span><span class="ds">${f.short}</span><span class="meta">${f.meta}</span></button>`).join("");
+function renderSpec(){
  const f=F[cur];
- document.querySelectorAll(".fmt").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
- $("scene").innerHTML=S[f.id];
- const cap=$("cap");cap.className="cap "+f.capClass;cap.firstElementChild.textContent=f.capText;
- $("scenecap").textContent=f.sceneCap;
  $("spec").innerHTML=`<h2>${f.id}. ${f.name}</h2><p class="best">${f.best}</p>
  <div class="grid">
  <div class="cell"><b>Durasi</b><span>${f.dur}</span></div>
@@ -348,34 +481,143 @@ function render(){
  <div class="cell"><b>Biaya</b><span>${f.cost}</span></div>
  <div class="cell"><b>Caption</b><span>${f.caption}</span></div>
  <div class="cell"><b>Voice</b><span>${f.voice}</span></div>
- <div class="cell"><b>Music</b><span>${f.music}</span></div>
- </div>
- <h3>Struktur beat</h3><ol class="beats">${f.beats.map(b=>`<li><time>${b[0]} dtk</time><span><b>${b[1]}</b> — ${b[2]}</span></li>`).join("")}</ol>
- <h3>Kesalahan yang dihindari</h3><ul class="mist">${f.mistakes.map(m=>`<li>${m}</li>`).join("")}</ul>`;
+ <div class="cell"><b>Music</b><span>${f.music}</span></div></div>
+ <h3>Storyboard — klik beat untuk lompat</h3>
+ <ol class="beats">${f.beats.map((b,i)=>`<li><button type="button" data-b="${i}" class="${i===beat?"on":""}"><time>${b.r} dtk</time><span><b>${b.l}</b> — ${b.d}</span></button></li>`).join("")}</ol>
+ <h3>Kesalahan yang dihindari</h3><ul class="mist">${f.mistakes.map(m=>`<li>${m}</li>`).join("")}</ul>
+ ${f.ethics?`<h3>Etika</h3><p class="best" style="margin:0">${f.ethics}</p>`:""}`;
+ $("spec").querySelectorAll("[data-b]").forEach(el=>el.onclick=()=>{beat=+el.dataset.b;prog=0;renderFrame();});
+}
+function renderFrame(){
+ const f=F[cur],b=f.beats[beat];
+ document.querySelectorAll(".fmt").forEach((el,i)=>el.setAttribute("aria-pressed",i===cur));
+ $("scene").innerHTML=SCENE[f.id](beat);
+ const cap=$("cap");cap.className="cap "+f.capClass;
+ cap.innerHTML="<span></span>";cap.firstElementChild.textContent=b.cap;cap.style.display=b.cap?"":"none";
+ $("hudbeat").textContent=`BEAT ${beat+1}/5 · ${b.l.toUpperCase()}`;
+ $("hudcam").textContent=b.cam.toUpperCase();
+ $("scenecap").textContent=`${b.vis} — cut: ${b.cut}`;
+ $("segs").innerHTML=f.beats.map((x,i)=>`<button type="button" class="seg ${i===beat?"on":i<beat?"done":""}" data-b="${i}" style="flex:${x.s}" aria-label="Beat ${i+1}: ${x.l}" title="${x.l} (${x.r} dtk)"><i style="width:${i===beat?prog*100:0}%"></i><b>${i+1}</b></button>`).join("");
+ $("segs").querySelectorAll("[data-b]").forEach(el=>el.onclick=()=>{beat=+el.dataset.b;prog=0;renderFrame();});
+ const before=f.beats.slice(0,beat).reduce((a,x)=>a+x.s,0);
+ $("tc").textContent=fmtT(before+prog*b.s)+" / "+fmtT(total(f))+" · "+SPEED+"×";
+ renderSpec();
+}
+function tick(t){
+ if(!playing)return;
+ const dt=Math.min(.1,(t-lastT)/1000||0);lastT=t;
+ const f=F[cur];prog+=dt*SPEED/f.beats[beat].s;
+ if(prog>=1){prog=0;beat++;if(beat>=5){beat=4;prog=1;setPlay(false);renderFrame();return;}}
+ renderFrame();requestAnimationFrame(tick);
+}
+function setPlay(p){playing=p;$("play").textContent=p?"❚❚ Jeda":"▶ Putar storyboard";if(p){if(beat===4&&prog>=1){beat=0;prog=0;}lastT=performance.now();requestAnimationFrame(tick);}}
+$("play").onclick=()=>setPlay(!playing);
+$("prev").onclick=()=>{beat=Math.max(0,beat-1);prog=0;renderFrame();};
+$("next").onclick=()=>{beat=Math.min(4,beat+1);prog=0;renderFrame();};
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".fmt");if(!b)return;cur=+b.dataset.i;beat=0;prog=0;renderFrame();syncLens();});
+function syncLens(){
  const lens=mode==="iklan"?["15 dtk (default iklan)","20 dtk","25 dtk"]:["30 dtk","45 dtk (default organik)","60 dtk"];
  $("len").innerHTML=lens.map((l,i)=>`<option${i===1?" selected":""}>${l}</option>`).join("");
 }
-$("rail").addEventListener("click",e=>{const b=e.target.closest(".fmt");if(!b)return;cur=+b.dataset.i;render();});
-function setMode(m){mode=m;$("org").setAttribute("aria-pressed",m==="organik");$("ad").setAttribute("aria-pressed",m==="iklan");$("adrow").hidden=m!=="iklan";render();}
+function setMode(m){mode=m;$("org").setAttribute("aria-pressed",m==="organik");$("ad").setAttribute("aria-pressed",m==="iklan");$("adrow").hidden=m!=="iklan";syncLens();}
 $("org").onclick=()=>setMode("organik");$("ad").onclick=()=>setMode("iklan");
+/* ---------- shortcut parser ---------- */
+function parseCmd(){
+ const raw=$("cmd").value.trim(),s=raw.toLowerCase().replace(/^\/linusscales-video\s*/,"");
+ let idx=-1,why="";
+ const rules=[
+  [/3d explainer|what happens|jatuh dari|lantai \d|cross.?section|x-?ray|tubuh manusia|mesin dari dalam/,4,"“3d explainer/what happens” paling spesifik → format 5, bukan 2"],
+  [/cartoon history|kartun sejarah|sejarah|kisah nyata/,0,"kata kunci sejarah/kisah nyata → format 1"],
+  [/stickman|explainer|kenapa .*(begini|bisa|harus)/,1,"“explainer” polos / stickman → format 2"],
+  [/family|keluarga|ayah|ibu|anak|hadiah/,2,"emosi keluarga → format 3"],
+  [/anime|slice.of.life|pasangan|seri|part \d/,3,"anime/pasangan/seri → format 4"],
+  [/\b([1-5])\b/,null,"nomor format disebut langsung"]];
+ for(const[re,i,w]of rules){const m=s.match(re);if(m){idx=i===null?+m[1]-1:i;why=w;break;}}
+ if(idx<0){$("parseres").innerHTML="<b>Belum ketahuan formatnya</b> — kit akan menanyakan format (plus ide, organik/iklan, durasi, alat) dalam satu pesan lalu menunggu. Rekomendasi: penasaran→2, kisah nyata→1, emosi keluarga→3, pasangan/rumah/seri→4, survival/tubuh/mesin→5.";return;}
+ cur=idx;beat=0;prog=0;renderFrame();syncLens();
+ const rest=s.replace(/^(format\s*)?[1-5]\b/,"").trim();
+ if(rest.length>8)$("idea").value=rest.replace(/^(3d explainer|cartoon history|stickman explainer|stickman|explainer|family moment|painted anime|anime)\s*/,"");
+ $("parseres").innerHTML=`<b>Format ${F[cur].id} — ${F[cur].name}</b> dipilih (${why}). Pertanyaan format <b>dilewati</b>${$("idea").value?" dan ide sudah terbaca, jadi Step 1 tinggal: organik/iklan, durasi, alat":""}; sisanya tetap ditanyakan dalam satu pesan.`;
+}
+$("parse").onclick=parseCmd;
+$("cmd").addEventListener("keydown",e=>{if(e.key==="Enter")parseCmd();});
+/* ---------- Step 2 generator ---------- */
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fiveIdeas(topic){
+ const t=topic||"topikmu";
+ return[
+  `${t} — versi yang hampir gagal total, diselamatkan satu keputusan aneh di detik terakhir`,
+  `${t} — cara naifnya dicoba dulu dan gagal secara fisik, baru cara cerdiknya masuk`,
+  `${t} — bukan soal bendanya, soal orang yang diam-diam memperhatikannya setiap hari`,
+  `${t} — Part 1: rutinitas kecilnya; Part 2: ada yang menyadari; Part 3: payoff-nya`,
+  `${t} — dibedah dari dalam: apa yang sebenarnya terjadi langkah demi langkah`];
+}
+$("idea").addEventListener("input",()=>{
+ const v=$("idea").value.trim(),words=v?v.split(/\s+/).length:0;
+ if(v&&words<=4){
+  $("ideas").innerHTML=`<p class="note" style="margin:4px 0 0"><b>Masih topik.</b> Kit menawarkan 5 ide satu baris — pilih satu:</p>`+
+   fiveIdeas(v).map(x=>`<button type="button">${esc(x)}</button>`).join("");
+  $("ideas").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("idea").value=b.textContent;$("ideas").innerHTML="";});
+ }else $("ideas").innerHTML="";
+});
 $("build").onclick=()=>{
  const f=F[cur],idea=$("idea").value.trim(),len=$("len").value,tools=$("tools").selectedOptions[0].textContent;
- if(!idea){$("pkg").innerHTML=`<li class="wait"><b>Step 1 belum lengkap</b> — ide masih kosong. Kit akan menanyakannya dalam satu pesan lalu menunggu; topik saja cukup, nanti ditawarkan 5 ide satu baris berujung berbeda.</li>`;$("idea").focus();return;}
- if(mode==="iklan"&&!$("product").value.trim()){$("pkg").innerHTML=`<li class="wait"><b>Step 1 belum lengkap</b> — jalur iklan butuh produk + satu aksi yang diinginkan penonton.</li>`;$("product").focus();return;}
- const secs=parseInt(len),words=Math.round(secs*2.5);
- const items=[
-  ["1 · Judul",`3 opsi hook layar untuk “${idea}” dalam gaya ${f.name} — disetujui dulu bareng naskah.`],
-  ["2 · Naskah",`${len}, ±${words} kata untuk telinga (2,5 kata/dtk), satu pertanyaan dibuka hook dan dijawab di 3 detik terakhir.`],
-  ["3 · Shot list",`${f.shots}. Tabel: nomor, detik, baris narasi, visual, kamera, alasan cut.`],
-  ["4 · Style lock","Satu gambar karakter/frame kunci orisinal — ditempel sebagai acuan di SETIAP shot."],
-  ["5 · Prompt shot","Satu prompt animasi per shot siap tempel, satu aksi per shot, tanpa teks/logo/watermark hasil generate."],
-  ["6 · Voice",f.voice+"."],
-  ["7 · Musik",f.music+"."],
-  ["8 · Edit","Caption dibakar di edit (ffmpeg + timestamp per kata), voice −14 LUFS, ekspor 1080×1920 30 fps, QC contact sheet."],
-  ["Alat",tools+". Draft resolusi rendah dulu, final sekali — "+f.cost.toLowerCase()+"."]];
- if(mode==="iklan")items.push(["9 · Iklan",`Produk “${$("product").value.trim()}” masuk alami di cerita; 3 varian hook 2 detik pertama untuk A/B test; CTA satu baris di 3 detik terakhir.`]);
- items.push(["Generate duluan","Style lock karakter, lalu shot hook — dua itu menentukan sisanya."]);
- $("pkg").innerHTML=items.map(x=>`<li><b>${x[0]}</b> — ${x[1]}</li>`).join("");
+ if(!idea){$("pkg").innerHTML=`<div class="wait"><b>Step 1 belum lengkap</b> — ide masih kosong. Kit menanyakannya dalam satu pesan lalu menunggu; topik saja cukup, nanti ditawarkan 5 ide satu baris berujung berbeda.</div>`;$("idea").focus();return;}
+ if(mode==="iklan"&&!$("product").value.trim()){$("pkg").innerHTML=`<div class="wait"><b>Step 1 belum lengkap</b> — jalur iklan butuh produk + satu aksi yang diinginkan penonton.</div>`;$("product").focus();return;}
+ const secs=parseInt(len),words=Math.round(secs*f.wps),scale=secs/total(f);
+ const short=idea.length>64?idea.slice(0,64)+"…":idea;
+ const titles=[
+  `“${short}” — yang tidak pernah kamu tanyakan`,
+  f.id===3||f.id===4?`Satu momen kecil: ${short}`:`${secs} detik: ${short}, dibedah sampai jawabannya`,
+  mode==="iklan"?`Kenapa ${$("product").value.trim().split("—")[0].trim()} bekerja — ditunjukkan, bukan diklaim`:`Akhirnya jelas: ${short}`];
+ let t0=0;const script=f.beats.map(b=>{const a=t0;t0+=b.s*scale;
+  return `<li><time>${fmtT(a)}–${fmtT(t0)}</time> <b>${b.l}.</b> ${esc(b.d)} — diterapkan ke “${esc(short)}”. Caption: ${b.cap?`“${esc(b.cap)}”`:"tanpa caption, emosi yang bicara"}.</li>`;}).join("");
+ const perBeat=f.beats.map(b=>Math.max(1,Math.round(f.shotN*b.s/total(f))));
+ const shotsTotal=perBeat.reduce((a,b)=>a+b,0);let n=0,tc=0,rows="";
+ f.beats.forEach((b,bi)=>{for(let k=0;k<perBeat[bi];k++){n++;const d=b.s*scale/perBeat[bi];
+  if(n<=12)rows+=`<tr><td class="n">${n}</td><td class="n">${fmtT(tc)}–${fmtT(tc+d)}</td><td>${esc(b.l)}${perBeat[bi]>1?" "+(k+1)+"/"+perBeat[bi]:""}</td><td>${esc(b.vis)}</td><td>${esc(b.cam)}</td><td>${esc(b.cut)}</td></tr>`;
+  tc+=d;}});
+ const ad=mode==="iklan"?`<div><h4>9 · Iklan — hook A/B + CTA</h4><ol class="script">
+  <li>Hook A: frame paling aneh dari “${esc(short)}” di 2 detik pertama.</li>
+  <li>Hook B: pertanyaan langsung ke kamera, produk sudah di tangan tokoh.</li>
+  <li>Hook C: versi gagal tanpa produk, lalu produk masuk sebagai solusi di cerita.</li>
+  <li>Produk “${esc($("product").value.trim())}” hadir alami (prop/solusi/twist), bukan tempelan akhir. CTA satu baris di 3 detik terakhir + caption.</li></ol></div>`:"";
+ $("pkg").innerHTML=`
+ <div><h4>1 · Tiga opsi judul / hook layar</h4><ol class="titles">${titles.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ <p class="note">Judul + naskah disetujui dulu sebelum prompt shot ditulis, kecuali kamu bilang kerjakan semua.</p></div>
+ <div><h4>2 · Naskah untuk telinga — ${len}, ±${words} kata (${f.wps} kata/dtk)</h4><ol class="script">${script}</ol></div>
+ <div><h4>3 · Shot list — ±${shotsTotal} shot</h4><div class="tablewrap"><table>
+ <thead><tr><th>No</th><th>Detik</th><th>Baris narasi</th><th>Visual</th><th>Kamera</th><th>Alasan cut</th></tr></thead>
+ <tbody>${rows}</tbody></table></div>
+ ${shotsTotal>12?`<p class="note">Ditampilkan 12 shot pertama dari ±${shotsTotal}; sisanya mengikuti pola beat yang sama.</p>`:""}</div>
+ <div><h4>4 · Style lock — satu acuan untuk semua shot</h4><div class="lock">
+ <div class="thumb">${SCENE[f.id](0)}</div><div class="txt">${esc(f.lock)}
+ <div class="sw">${f.palette.map(c=>`<i style="background:${c}" title="${c}"></i>`).join("")}</div>
+ Gambar karakter/frame kunci orisinal ini ditempel sebagai acuan di <b>setiap</b> shot; palet dan gaya caption sama di semua video satu halaman. Konsistensi mengalahkan kualitas.</div></div></div>
+ <div><h4>5 · Prompt per shot (struktur ringkasan, bukan teks kit)</h4>
+ <pre class="prompt">[acuan style-lock di atas] + satu aksi: ${esc(f.beats[0].vis.toLowerCase())}
+kamera: ${esc(f.beats[0].cam.toLowerCase())} · cahaya disebut eksplisit
+tanpa teks, tanpa logo, tanpa watermark hasil generate
+→ ulangi pola ini per baris shot list, ganti aksi + kamera saja</pre></div>
+ <div><h4>6–8 · Voice, musik, edit</h4><ol class="script">
+ <li><b>Voice:</b> ${esc(f.voice)}.</li><li><b>Musik:</b> ${esc(f.music)}.</li>
+ <li><b>Edit:</b> caption dibakar di edit (${esc(f.caption.toLowerCase())}); shot mengikuti timestamp kata; voice −14 LUFS, musik −20 dB di-duck; ekspor 1080×1920 30 fps; QC contact sheet 1 fps.</li>
+ <li><b>Alat:</b> ${esc(tools)}. Draft resolusi rendah dulu, final sekali — ${esc(f.cost.toLowerCase())}.</li></ol></div>
+ ${ad}
+ <div><h4>Generate duluan</h4><p class="note" style="color:var(--ink)">Style lock karakter, lalu shot hook — dua itu menentukan sisanya. Perkiraan: ±${shotsTotal} klip, ${secs} detik final; draft semua shot di resolusi rendah sebelum satu pun render final.</p></div>`;
+ $("pkg").scrollIntoView({behavior:"smooth",block:"nearest"});
 };
-render();
+/* waveform ilustrasi */
+$("wave").innerHTML=Array.from({length:72},(_,i)=>{
+ const v=i%3!==2,h=18+Math.round(30*Math.abs(Math.sin(i*.7))*(v?1:.45));
+ return `<i class="${v?"v":""}" style="height:${h}px;animation-delay:${(i%12)*.09}s"></i>`;}).join("");
+/* mode bersih untuk frame MP4/screenshot: ?clean=1&f=1..5&b=0..4 */
+const q=new URLSearchParams(location.search);
+if(q.get("f"))cur=Math.min(4,Math.max(0,+q.get("f")-1));
+if(q.get("b"))beat=Math.min(4,Math.max(0,+q.get("b")));
+if(q.get("clean"))document.body.classList.add("clean");
+renderFrame();syncLens();
+if(q.get("play"))setPlay(true);
+if(q.get("demo")){parseCmd();$("idea").value="kenapa kotak pizza persegi padahal pizzanya bulat";$("build").click();if(q.get("jump")){document.documentElement.style.scrollBehavior="auto";window.scrollTo(0,document.querySelector(".flow").offsetTop);}}
+if(q.get("overflow")){const bad=[...document.querySelectorAll("*")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,6).map(e=>e.tagName+"."+e.className+"="+Math.round(e.getBoundingClientRect().left)+"-"+Math.round(e.getBoundingClientRect().right)+"w"+Math.round(e.getBoundingClientRect().width));document.title="OVERFLOW scrollW="+document.documentElement.scrollWidth+" innerW="+innerWidth+" bad:"+bad.join(",");}
 </script></body></html>

@@ -152,14 +152,77 @@ Catatan per format yang layak dicatat:
 
 ## Deviasi demo dari 1:1 + alasan
 
-- Demo bukan lagi halaman gerbang terkunci; demo adalah **studio 5 format**:
-  memilih format mengganti scene prosedural khasnya (kartun sejarah tinta,
-  stickman di dunia 3D cerah, momen keluarga 3D prosedural rapi, anime
-  lukis, explainer 3D cross-section), panel durasi/shot/biaya/voice/music
-  dari ringkasan kit, beat timeline, dan alur Step 1 (tanya yang kurang) →
-  Step 2 (paket produksi) yang bisa diisi.
+- Demo bukan lagi halaman gerbang terkunci; demo adalah **storyboard
+  5 format yang bisa diputar** (gelombang 2, di bawah): memilih format
+  mengganti scene prosedural khasnya per beat, panel
+  durasi/shot/biaya/voice/music dari ringkasan kit, dan alur Step 1
+  (tanya yang kurang) → Step 2 (paket produksi) yang bisa diisi.
 - Scene digambar prosedural (SVG/CSS) — meniru *bahasa visual* tiap format,
   bukan hasil generate model video dan bukan aset penulis. Prompt template
   kit tidak ditampilkan; yang ditampilkan parameter dan strukturnya.
 - Catatan gerbang (follow selesai; Telegram tidak bergabung tapi situs
   menandai DONE) ditampilkan terbuka di demo.
+
+## Gelombang 2 video — bangun ulang demo (2026-12-16)
+
+Penilaian jujur demo lama: bukan templat generik kosong (studio 5 format,
+scene SVG khas per format, panel parameter, form Step 1→2 sudah ada), tetapi
+masih **satu frame diam per format** — caption tidak berubah per beat, tidak
+ada player/timeline, shot list hanya disebut bukan tabel, shortcut
+(kecocokan paling spesifik) dan tawaran 5 ide untuk topik saja tidak
+didemokan, pipeline edit ffmpeg hanya satu baris di paket. Di situlah rasa
+AI slop-nya: struktur kit diceritakan, tidak diperagakan.
+
+Yang dibangun ulang di `demos/linus-scales-video-workflow/index.html`
+(Bahasa Indonesia, tanpa aset/prompt kit):
+
+- **Storyboard 25 frame prosedural** (5 format × 5 beat): frame, caption
+  khas format, label kamera, dan alasan cut berubah per beat mengikuti
+  rentang detik kit (mis. F1 hook tube → konteks → taruhan → belokan malam
+  → payoff fajar; F2 pizza bulat → kotak bundar gagal → ongkos → diagram
+  papan di dalam dunia → callback; F5 jatuh lantai 22 → penanda 66 meter →
+  cross-section panah gaya → hening → jawaban). Player play/jeda 4×,
+  segmen beat proporsional durasi, timecode, klik beat/segmen untuk lompat,
+  animasi prosedural (sway/bob/steam/fall/pan/spin) + `prefers-reduced-motion`.
+- **Simulator shortcut**: panggilan diketik, parser menerapkan aturan
+  kecocokan paling spesifik kit ("3d explainer" → 5, "explainer" polos → 2,
+  nomor 1–5, kata kunci keluarga/anime/sejarah) dan menyatakan pertanyaan
+  mana yang dilewati.
+- **Step 1 lengkap**: ide (topik ≤4 kata → ditawarkan 5 ide satu baris
+  berujung berbeda, bisa diklik), organik/iklan (+produk & satu aksi),
+  durasi default per jalur, alat.
+- **Step 2 tersusun nyata**, bukan daftar janji: 3 opsi judul, naskah per
+  beat dengan rentang detik dan hitungan kata dari kecepatan voice format,
+  **tabel shot list** (nomor, detik, baris narasi, visual, kamera, alasan
+  cut; 12 baris pertama ditampilkan dari total ±shot format), kartu
+  style-lock (thumbnail frame hook + palet + bahasa visual format),
+  struktur prompt per shot ringkasan kata sendiri (bukan teks kit),
+  voice/musik/edit, jalur iklan 3 hook A/B + CTA, penutup
+  "generate duluan + perkiraan klip/detik".
+- **Pipeline edit diperagakan**: ffprobe → transkrip per kata → shot=baris
+  → caption .ass 70% → voice −14 LUFS/musik −20 dB duck → ekspor
+  1080×1920 CRF 18 → QC contact sheet, plus ilustrasi level waveform.
+- Etika format 5 ditampilkan di panelnya; catatan gerbang
+  follow/Telegram-DONE tetap terbuka.
+
+Batas jujur yang tetap: scene SVG prosedural meniru bahasa visual, bukan
+kualitas render model video (terutama F3 "3D poles" dan F4 "lukis" tetap
+flat); generator Step 2 adalah penyusun struktur deterministik, bukan LLM —
+baris naskahnya kerangka per beat yang harus ditulis ulang manusia/agen
+dengan ide aslinya; prompt template kit tetap tidak ditampilkan/disalin.
+
+Verifikasi 2026-12-16 (Chrome headless lokal): screenshot
+`demos/linus-scales-video-workflow/screenshot.png` 1440×900; contact sheet
+25 frame + frame per beat + sebelum/sesudah desktop-mobile + bukti
+shortcut/Step 1–2 di
+`docs/screenshots/video-gelombang2/linus-scales-video-workflow/`;
+`demos/linus-scales-video-workflow/storyboard.mp4` 540×960 H.264 12,5 dtk
+(25 frame storyboard, 2 fps) dari frame yang sama. Overflow horizontal nol
+di 320/360/390/430/768/1440 (scrollWidth < innerWidth, termasuk keadaan
+paket Step 2 terisi; tabel shot list scroll di dalam kotaknya). Cacat yang
+ditemukan dari contact sheet dan diperbaiki sebelum selesai: siluet payoff
+F1 tak terlihat, kepala stickman tertutup caption, close-up F3 tidak
+close, pasangan F4 terpotong tepi, payoff F5 tertutup caption, label
+segmen beat terpotong, overflow mobile dari player/tabel.
+`data/catalog.json` tidak diubah; tidak commit/push/deploy. Catatan: MP4
+terkena `.gitignore` (`*.mp4`) jadi lokal saja kecuali di-force-add.

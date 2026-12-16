@@ -163,3 +163,54 @@ deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
 openai-fm-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
 deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
 gap screenshot sumber dan perbaikan yang diterapkan.
+
+## Gelombang 2 — 2026-12-16
+
+Sumber dibuka ulang hari ini: fetch teks `https://openai.fm/` berhasil
+(judul + tagline GPT-4o mini TTS + "Start building" [VERIFIED]); grid
+Voice/Vibe tidak ter-render di fetch (aplikasi JS, subagent tanpa live
+browser) sehingga tidak ada screenshot sumber yang diklaim. Repo
+`openai/openai-fm` HEAD masih `434b7f7622900c7341bfe9f9737858fcfc310e8f`,
+MIT [VERIFIED fetch GitHub 2026-12-16]. Docs resmi OpenAI kini menyebut
+13 suara API (11 repo + marin + cedar; marin/cedar direkomendasikan) dan
+deprecation `gpt-4o-mini-tts` shutdown 6 Januari 2027 [VERIFIED snippet
+developers.openai.com]. Daftar suara grid live (Cedar/Marin menggantikan
+Echo/Shimmer?) masih [UNVERIFIED]: sumber sekunder 2026 saling
+bertentangan dan tidak ada tangkapan primer; demo mempertahankan daftar
+repo. Parent/live-browser tetap wajib memotret grid Voice live sebelum
+data suara diubah.
+
+Vonis demo lama: **bukan AI slop** — token/layout skeuomorfik persis repo
+dan interaksi nyata; kekurangan spesifiknya pool vibe 6/29, label
+simulasi kurang terlihat, screenshot 1200×800 acak.
+
+Perubahan gelombang 2 (`demos/openai-fm/index.html`, bukti
+`docs/screenshots/video-gelombang2/openai-fm/PERBANDINGAN.md`):
+
+1. Pool vibe kini 29 nama persis `library.ts`, tampil 5 + regenerate
+   seperti asli. 6 preset verbatim MIT; **23 prompt+naskah sisanya
+   ditulis ulang** mengikuti struktur berlabel asli (Voice Affect/Tone/
+   Pacing/Emotion/Pronunciation/Pauses) — deviasi baru yang tercatat,
+   bukan teks asli, ditandai di kode + atribusi demo.
+2. Playback simulasi berlabel eksplisit: badge header "Simulasi lokal ·
+   bukan audio gpt-4o-mini-tts", toast saat Play, aria-label tombol.
+   Rate/pitch dipetakan per 29 persona vibe; Robot kontur nada datar;
+   waveform jalur prosedural kini dari `AnalyserNode` asli (jalur Web
+   Speech tetap sinus karena tidak bisa dianalisis).
+3. Snippet dev mode diberi highlight string/keyword ringan (tetap tanpa
+   CodeMirror). Navigasi panah keyboard di grid Voice/Vibe.
+4. Parameter deterministik `?vibe=&voice=` (+ `?dev=1`, `?state=playing`
+   untuk bukti) — deviasi kecil demi screenshot yang bisa direproduksi;
+   tanpa parameter perilaku acak seperti asli.
+5. Screenshot katalog baru 1440×900 deterministik (Calm/coral);
+   bukti mobile 390×844, dev, playing di folder gelombang 2. Uji
+   interaksi Chromium headless lulus (11 voice, library 29, klik/
+   shuffle/regenerate/dirty-script/Reset/dev/cURL, tanpa overflow
+   360/390px). MP4 tidak dibuat: papan kontrol statis, video lokal tidak
+   menambah bukti fidelitas.
+
+Deviasi lama yang tetap: audio bukan model; Share hash URL; wordmark
+teks; Download WAV prosedural; header Bahasa Indonesia + atribusi.
+Status tetap **1:1 dengan deviasi tercatat**, bukan terverifikasi penuh.
+`data/catalog.json` tidak disentuh (entri masih basi: `partial`/429/
+lisensi "Belum terverifikasi" — untuk parent), tidak commit/push/deploy.

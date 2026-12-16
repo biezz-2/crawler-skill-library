@@ -278,3 +278,39 @@ konkret, dan peta kontur digambar prosedural sendiri.
   dapat berubah; cek ulang sebelum produksi berbayar.
 - Script kit belum dijalankan end-to-end di mesin kami dalam batch ini;
   yang diaudit adalah isi, parameter, dan logikanya dari sumber zip.
+
+## Gelombang 2 video (2026-12-16)
+
+Audit demo lama vs sumber: mesin interaktifnya (panggung 3 looks, prompt
+berparameter, pacing karaoke, 5 kartu, pipeline) sudah substantif, tetapi
+hero-nya AI slop — tiga panel SVG statis (blob merah oval, patung bentuk
+telur, peta grid kosong) plus baris statistik generik. Itu dibuang.
+
+Demo dibangun ulang di bagian hero menjadi **film storyboard 6 shot,
+19,5 detik, letterbox 2:1** yang menjalankan resep kit secara harfiah:
+(1) siluet merah menghantam etalase + tag "APRIL 2026" pop, (2) patung
+pucat di etalase amber, (3) kartu `route_map` Jakarta→Surabaya,
+(4) papan `evidence` cincin biru, (5) `title_board` "PANTER MERAH"
+menghantam, (6) shot merah yang sama fade-out 1,5 detik. Shot baru tiap
+3–4 detik, push-in pelan per shot tanpa guncangan, caption mendarat per
+kata pada 60/148 detik/kata, tag muncul pada aba-aba katanya, segmen shot
+bisa diklik untuk lompat. Figur diperbaiki: lengan lebih ramping, shading
+torso + lipatan jaket, topeng gelap bertepi rim, kemeja/dasi patung
+berbentuk segitiga, bust kalung di etalase, cincin berband emas, peta
+kepulauan memanjang barat–timur (sebelumnya benua blob).
+
+Bukti: `demos/fern-style-kit/example.mp4` — render lokal gratis dari 234
+frame canvas asli demo (headless Chromium, parameter `?film=1&t=`),
+960×540, 12 fps, 19,5 detik, H.264 crf 18, 1,85 MB, tanpa audio.
+`demos/fern-style-kit/screenshot.png` 1440×900 (film dibekukan di
+t=2,2 dtk). Banding sebelum/sesudah + contact sheet 6 shot + mobile 390px
+di `docs/screenshots/video-gelombang2/fern-style-kit/`; mobile tanpa
+overflow horizontal, filmbar membungkus rapi.
+
+Deviasi tersisa (jujur): figur tetap ilustrasi vektor prosedural —
+konsistensi still AI Nano Banana/Seedance dan fotorealisme set patung
+tidak direproduksi; peta kepulauan bentuk prosedural, bukan geojson
+Natural Earth; MP4 12 fps tanpa narasi/musik/SFX (kit aslinya 24 fps
+kartu + −14 LUFS dengan audio nyata); isi kit tetap diringkas, tidak
+disalin/diunggah ulang. `data/catalog.json` tidak diubah; tidak ada
+commit/push/deploy pada gelombang ini.

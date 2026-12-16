@@ -1,8 +1,10 @@
 # Deep Dive — Repositori openai-fm
 
-Tanggal riset: 2026-12-15 (WIB). Status fidelitas: **1:1 dengan deviasi
-tercatat** (demo = peta arsitektur repo asli yang bisa dijelajahi +
-generator snippet setia `codeSnippet.ts`; bukan menjalankan Next.js/API).
+Tanggal riset: 2026-12-15 (WIB), dibangun ulang gelombang 2 video
+2026-12-16. Status fidelitas: **1:1 dengan deviasi tercatat** (demo =
+permukaan Board/DevMode/Footer persis material repo + dossier jejak
+request/store/parameter/pohon src di bawahnya; bukan menjalankan
+Next.js/API, PLAY simulasi lokal berlabel).
 
 ## Sumber yang benar-benar dibuka
 - Clone dangkal `openai/openai-fm` @ `434b7f7622900c7341bfe9f9737858fcfc310e8f`
@@ -67,13 +69,76 @@ Board→store→/api/generate→OpenAI dan share→Postgres, batas 1000/1000,
 11 suara + 5 ekspresif, 29 vibe, aturan wav/mp3 per engine, generator
 snippet curl/py/js mengikuti pola codeSnippet.ts.
 
+## Kejanggalan repo yang ditemukan gelombang 2 [VERIFIED dari kode]
+- Field `voice` tiap entri vibe tidak pernah dipakai: `handlePresetSelect`
+  dan inisialisasi store hanya menyetel input+prompt+selectedEntry.
+- id textarea tertukar di `TTSPage.tsx`: prompt ber-id `input`, script
+  ber-id `prompt`.
+- PlayButton tidak mengirim `vibe`; service worker meneruskan
+  `vibe=null` ke FormData, filename stream bisa berakhir `-null.wav`.
+  DownloadButton mengirim vibe dengan benar.
+- Format isi ditentukan engine Blink (route), ekstensi nama file
+  unduhan hanya cek Google Chrome (DownloadButton): Edge/Brave dapat
+  isi wav bernama `.mp3`.
+- Service worker mencegat GET `/api/generate`, mengubahnya jadi POST
+  FormData, lalu mengirim blob balik via pesan `ADD_TO_CACHE` untuk
+  unduhan; waveform tombol PLAY = 5 batang amplitudo AnalyserNode
+  fftSize 256 (acak di Safari/iOS), bukan wavesurfer.js.
+
+## Audit demo lama (sebelum gelombang 2) — jujur
+Bukan AI slop total: token warna/font dan struktur Board sudah benar.
+Tapi permukaannya menyimpang: logo teks system-ui + sublabel oranye
+karangan, glyph ⇄/↻/✦ menggantikan ikon SVG 36px, hover-lift karangan
+(repo hanya transisi bayangan), tile berborder radius salah, grid voice
+tetap 12 kolom, textarea bisa di-resize + penghitung di bawah kedua
+kotak, tanpa maxLength 999/Reset/dialog share, strip waveform karangan
+di atas tombol (aslinya 5 batang di dalam tombol PLAY), footer tidak
+fixed-blur, toggle dev hanya scroll ke snippet tema gelap (aslinya
+DevMode menggantikan Board, editor terang 563px, default Python).
+Separuh bawahnya kartu/flow/fakta templat generik.
+
+## Demo gelombang 2 (2026-12-16)
+- Permukaan 1:1 dari material repo @ `434b7f7` yang sama (clone ulang
+  terverifikasi commit identik): token globals.css, bayangan berlapis
+  Button.module.css 5 warna, ikon SVG Icons.tsx + logo Header.tsx
+  (25/25 path terverifikasi identik programatik), Switcher 42×25,
+  Block uppercase+hairline, grid voice col-span 4/3/2/1 + aspect
+  4/3→2/1→2.5/1→square, vibe grid 2/3/2/3, textarea #f3f3f3
+  shadow-textarea maxLength 999, penghitung script di dalam kotak,
+  Reset saat inputDirty, footer fixed blur (Download #6a6a6a / Share
+  #222 / Play #ff4a00, label sembunyi <md), DevMode editor 563px tema
+  terang fmTheme tab Python/JavaScript/cURL, dialog share gaya Radix,
+  bunyi klik sintetis pengganti pressed/click.wav.
+- Interaktif persis perilaku store: pilih/shuffle voice, 5 vibe acak +
+  regenerate (script editan tak ditimpa, prompt selalu), edit prompt
+  melepas selectedEntry, PLAY Busy→waveform 5 batang→Stop + jejak
+  request 8 langkah, pemilih engine Chrome/Edge-Brave/Safari-Firefox
+  untuk keputusan wav/mp3 + mismatch nama file, cermin state store.ts
+  langsung, pohon src 34 file + peran + jumlah baris, parameter nyata,
+  jebakan repo. Set vibe awal ditetapkan menyerupai screenshot resmi
+  repo (Gourmet Chef dkk, Coral) agar bisa dibandingkan; sesudahnya
+  acak. Nama 29 vibe + field voice persis library.ts; teks orisinal BI.
+- Bukti: `docs/screenshots/video-gelombang2/openai-fm-repo/` —
+  sebelum-desktop-1200x800, sumber-screenshot-repo-1440,
+  banding-sumber-vs-sesudah, sesudah-desktop-1440x900 (= 
+  demos/openai-fm-repo/screenshot.png), devmode py/js/curl, play
+  busy/stop, share-dialog, dossier jejak/bawah, mobile 390×844.
+  Uji CDP headless: 11 voice/5 vibe, dirty+Reset, trace mismatch
+  Edge, Busy→Stop, DevMode ganti Board, snippet py/js/curl, dialog
+  share, overflow 0 di 390/360, tanpa error konsol. MP4 tidak dibuat:
+  gerakannya hanya state tombol, sudah terbukti screenshot.
+
 ## Deviasi dari 1:1 + alasan
-- Tidak menjalankan `npm install`/dev server/API (butuh kunci + biaya).
-  Demo audit 2026-12-15: Board interaktif meniru identitas/token repo
-  (PLAY simulasi lokal berlabel, teks vibe orisinal) + peta arsitektur +
-  snippet. Bukan audio/API asli.
+- Tidak menjalankan `npm install`/dev server/API (butuh kunci + biaya;
+  clone hanya dibaca sebagai teks). PLAY/DOWNLOAD/SHARE simulasi lokal
+  berlabel: DOWNLOAD menghasilkan manifest request JSON (bukan audio),
+  SHARE mengkode state ke #hash lokal (bukan Postgres UUID).
 - Teks vibe contoh tidak disalin (29 prompt panjang milik OpenAI);
-  demo memakai contoh Bahasa Indonesia pendek orisinal.
+  demo memakai teks Bahasa Indonesia orisinal, struktur prompt
+  Affect/Personality+Tone+Pacing meniru pola library.ts.
+- Header diterjemahkan Bahasa Indonesia + baris catatan oranye
+  simulasi; dossier di bawah Board adalah tambahan CSL dalam bahasa
+  visual repo yang sama, bukan bagian permukaan aslinya.
 
 ## Tidak terverifikasi
 - Perilaku situs live openai.fm saat ini vs commit ini: fetch teks live

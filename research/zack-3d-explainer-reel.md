@@ -166,3 +166,48 @@ Kunci tidak boleh ditulis ke folder run atau dicetak.
   contoh, ditandai sebagai klaim kit.
 - Fidelitas dicatat **1:1 dengan deviasi tercatat**: struktur format,
   parameter, dan alur sama; medium visual dan bahasa berbeda.
+
+## Gelombang 2 video (2026-12-16): demo dibangun ulang
+
+Penilaian jujur demo lama terhadap contact sheet stills contoh kit
+(`stills_sheet.jpg`, dibaca visual, tidak disalin): **AI slop templat**.
+Sumbernya frame vertikal penuh 9:16 dengan 19 komposisi shot berbeda
+(penampang, interior, close-up tetangga, diagram sudut, analogi kapal/
+mobil/bola pantai, tangki SPBU, tornado), tokoh konsisten (kaus merah
+vs tetangga besar kemeja biru bunga), caption putih di ±69% tinggi,
+whip dan gerak kamera. Demo lama justru dashboard landscape gelap:
+satu SVG datar statis, stick figure, label bertabrakan, dan interaksi
+hanya kotak sorot putus-putus berpindah zona — tidak ada frame reel,
+tidak ada whip/kamera, komposisi per shot tidak ada.
+
+Demo baru `demos/zack-3d-explainer-reel/index.html`:
+
+- Frame reel vertikal 9:16 (canvas 540×960, ditampilkan sebagai
+  1080×1920) yang memutar 19 shot berkomposisi sendiri mengikuti urutan
+  contoh: hook penampang interior, ekskavator, crane, close-up tetangga
+  tertawa, gulung rumput, hujan atap melendut, interior bocor senter,
+  diagram tiang sudut oranye, kapal kontainer, tumpukan mobil, cor
+  beton, kotak terangkat, air tanah, bola pantai, strap ke pelat,
+  tangki SPBU distrap, tornado malam, turun hatch, tetangga mengetuk.
+- Tokoh konsisten prosedural: tokoh utama kaus merah berjanggut,
+  tetangga besar botak kemeja biru bunga; lapisan tanah cokelat/oranye/
+  gravel bertekstur speckle, kontainer hijau bergelombang ber-sudut
+  oranye, rumah siding putih + pagar kayu.
+- Timing nyata format: durasi per shot 2,8–3,6 detik menjumlah tepat
+  59,8 detik, caption parafrase Indonesia 2 beat per shot (2–5 kata)
+  putih ber bayangan di 69% tinggi frame, whip blur 0,13 detik di tiap
+  potongan, kamera push/pull/drift bergiliran, animasi per shot
+  (hujan, crane turun, air naik, bola ditekan, tornado berputar,
+  ketukan hatch). Kontrol putar/jeda, lompat shot, kecepatan 1×/4×,
+  segmen progres 19 shot di dalam frame.
+- `example.mp4` vertikal 540×960 15 detik (excerpt shot 1–5) dirender
+  lokal dari canvas yang sama (150 frame headless Chromium @10 fps,
+  encode ffmpeg H.264 30 fps), tanpa suara.
+- Bukti banding di `docs/screenshots/video-gelombang2/zack-3d-explainer-reel/`:
+  screenshot demo lama, contact sheet 19 shot demo baru, desktop, mobile.
+
+Deviasi yang tetap dicatat: mediumnya canvas 2,5D prosedural, bukan
+render 3D fotorealistik hasil generate; tanpa narasi ElevenLabs dan
+musik/whoosh; caption parafrase, bukan naskah kit. Fidelitas tetap
+**1:1 dengan deviasi tercatat** — kini termasuk komposisi shot, frame,
+caption, whip, dan timing; yang berbeda medium visual dan suara.
