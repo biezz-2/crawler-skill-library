@@ -118,3 +118,46 @@ deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
 cult-ui-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
 deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
 gap screenshot sumber dan perbaikan yang diterapkan.
+
+## Bangun ulang web-ui 1:1 2026-12-16
+
+Sumber dibuka ulang 2026-12-16: homepage cult-ui.com (teks + screenshot
+1440x900 `docs/screenshots/webui-1-1/cult-ui-source.png`, dirender lokal
+dari aset asli situs karena proxy VM menolak Chromium langsung; isi =
+halaman asli, bukan mock) dan docs `.md` Shift Card + Texture Button.
+Token terukur computed-style: banner hitam 36px "140 new AI components
+just dropped", header 64px, container 1152 pad 16, badge pill 36 r16,
+h1 Geist 64/71,1 ls-3,84 fw450 dengan kata "expanded" Geist Pixel Square
+ls-1,28, sub 24/36 ls-0,6 (kalimat pertama fg, sisanya muted), CTA pill
+hitam h48, carousel kartu 320x244 r24, h2 48/48 ls-2,88, fg #171717,
+muted #6e6e6e, border #e8e8e8; urutan seksi: Just added/58 new
+components → AI SDK Agents → Try one/Shift card → Cult UI stays free.
+Angka homepage kini **154 komponen, 58 baru** [VERIFIED screenshot].
+
+Vonis demo lama: parameter Shift/Texture akurat, tetapi halaman generik
+shadcn-docs dengan hero collage pastel — bukan rasa cult-ui.com, dinilai
+AI slop/generik untuk standar 1:1 ini. Demo dibangun ulang mengikuti
+struktur + token sumber dalam Bahasa Indonesia: banner, header logo
+titik + nav + GitHub 8.0k + toggle tema + pill "New ai sdk patterns",
+hero badge/h1/sub/CTA + perintah install, carousel marquee kartu
+pratinjau hidup 320x244 (jeda saat hover), seksi 58 baru, Shift card
+(panel contoh, hover/fokus/ketuk), Texture button, Dynamic island,
+Halo, Dock, "Cult UI tetap gratis", footer mono 10px. Kata pixel
+"diperluas" dirender dot-matrix canvas (Pixel Heading), klik berganti
+gaya square/circle/grid/line/triangle ala varian Geist Pixel sumber.
+Font Geist + Geist Mono via Fontsource CDN (OFL), bukan lagi stack sistem.
+Screenshot hasil `docs/screenshots/webui-1-1/cult-ui-result.png`
+1440x900 + `demos/cult-ui/screenshot.png` 1200x800 diperbarui.
+Interaksi diverifikasi CDP: klik pixel/preset island/tema/switch/shift,
+overflow horizontal nol, mobile 390px, dark mode. Validator 0 error,
+22 tes lulus.
+
+Deviasi tersisa: (1) HTML/CSS/JS satu file, bukan React+Tailwind
+v4+Motion; (2) dimensi px preset Dynamic Island + gerak Dock/Halo
+pendekatan (docs tanpa angka); (3) gambar Shift Card panel CSS orisinal,
+bukan basic-img.png; (4) kata pixel canvas dot-matrix, bukan font Geist
+Pixel asli; (5) kartu carousel pratinjau komponen hidup orisinal, bukan
+screenshot komponen sumber (globe/kanban/fluted-glass dst. tidak
+disalin); (6) teks Indonesia, sub hero 3 baris vs 2 di sumber.
+Lisensi katalog diperbaiki saat integrasi gelombang 1: "Belum
+terverifikasi" menjadi MIT sesuai bukti dossier di atas.

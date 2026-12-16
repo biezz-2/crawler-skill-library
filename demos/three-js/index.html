@@ -1,121 +1,405 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>three.js — Studio material PBR (demo deep dive)</title>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>three.js — demo 1:1 rasa threejs.org (CSL)</title>
+<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+<!--
+  Rekreasi studi halaman utama threejs.org (diukur 2026-12-16 dari
+  threejs.org/files/main.css). Token persis sumber: panel 300px, header 48px,
+  Roboto Mono, --color-blue #049EF4, teks #444, border #E8E8E8, grid proyek
+  6 kolom aspect 200/150, hover scale 1.08 / 0.15s, pill "submit project".
+  Bedanya: thumbnail proyek pihak ketiga TIDAK disalin (tak berlisensi untuk
+  itu) — tiap tile adalah scene three.js r187 asli yang dirender live dari
+  vendor lokal lewat satu WebGLRenderer + scissor viewport per tile.
+  Klik tile untuk membuka viewer-nya dengan OrbitControls.
+-->
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101216;color:#eceef2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid #262a33}
-.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#8fb4ff}h1{font-size:clamp(22px,3vw,32px);margin:2px 0 0;letter-spacing:-.02em}
-.note{margin-left:auto;max-width:380px;font-size:12.5px;line-height:1.55;color:#9aa3b2}.note a{color:#8fb4ff}
-main{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,44px) 28px}
-@media(max-width:820px){main{grid-template-columns:1fr}}
-.stage{position:relative;border:1px solid #262a33;border-radius:14px;overflow:hidden;background:#171a20;min-height:420px}
-.poster{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-canvas{position:relative;z-index:1;display:block;width:100%;height:min(64vh,580px);min-height:420px;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
-.hud{z-index:2;position:absolute;left:12px;top:10px;font:12px/1.75 ui-monospace,monospace;color:#c6cede;text-shadow:0 1px 8px #000;pointer-events:none}
-.hud b{color:#fff}.hint{position:absolute;right:12px;bottom:12px;font-size:12px;color:#d7dde8;background:rgba(10,12,16,.78);border:1px solid #333947;padding:6px 10px;border-radius:999px}
-#fallback{position:absolute;inset:auto 12px 12px 12px;display:none;background:#3a1414;border:1px solid #7a2d2d;color:#ffd7d7;padding:10px 12px;border-radius:10px;font-size:13px}
-.card{border:1px solid #262a33;border-radius:14px;padding:16px;background:#15181f;margin-bottom:14px}
-.card h2{margin:0 0 12px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#8fb4ff}
-label{display:flex;justify-content:space-between;font-size:13px;color:#c6cede;margin:10px 0 4px}label output{font-family:ui-monospace,monospace;color:#fff}
-input[type=range]{width:100%;accent-color:#3b82f6}
-button{font:600 13px system-ui;padding:8px 12px;border-radius:9px;border:1px solid #3a4356;background:#1c212c;color:#e6ebf5;cursor:pointer;margin:8px 6px 0 0}
-button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff}button:focus-visible,input:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
-table{width:100%;border-collapse:collapse;font:12px/1.5 ui-monospace,monospace;color:#aeb8c8}td{padding:3px 0;vertical-align:top}td:first-child{color:#7f8a9e;padding-right:10px;white-space:nowrap}
-code{font:12px ui-monospace,monospace;background:#0c0e12;border:1px solid #262a33;border-radius:8px;padding:9px 11px;display:block;overflow:auto;color:#cfe3ff}
-footer{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 30px;font-size:12.5px;color:#8b95a7;line-height:1.6}footer a{color:#8fb4ff}
+@font-face{font-family:'Roboto Mono';src:local('Roboto Mono'),url('vendor/RobotoMono-Regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Roboto Mono';src:local('Roboto Mono Medium'),url('vendor/RobotoMono-Medium.woff2') format('woff2');font-weight:500}
+:root{color-scheme:light dark;--background-color:#fff;--secondary-background-color:#f7f7f7;--color-blue:#049EF4;--text-color:#444;--secondary-text-color:#9e9e9e;--font-size:16px;--line-height:26px;--border-color:#E8E8E8;--border-style:1px solid var(--border-color);--header-height:48px;--panel-width:300px;--panel-padding:16px;--icon-size:20px}
+@media (prefers-color-scheme:dark){:root{--background-color:#222;--secondary-background-color:#2e2e2e;--text-color:#bbb;--secondary-text-color:#666;--border-color:#444}}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+html{font-size:calc(var(--font-size) - 1px);line-height:calc(var(--line-height) - 1px)}
+body{font-family:'Roboto Mono',monospace;margin:0;color:var(--text-color);background-color:var(--background-color)}
+a{text-decoration:none}
+h1{font-size:18px;line-height:24px;font-weight:500;margin:0}
+h2{padding:0;margin:16px 0;font-size:calc(var(--font-size) - 1px);line-height:var(--line-height);font-weight:500;color:var(--color-blue)}
+#header{display:flex;height:var(--header-height);border-bottom:var(--border-style);align-items:center}
+#header h1{padding-left:var(--panel-padding);flex:1;display:flex;align-items:center;color:var(--color-blue)}
+#header #version{border:1px solid var(--color-blue);color:var(--color-blue);border-radius:4px;line-height:16px;padding:0 2px;margin-left:6px;font-size:.9rem}
+#expandButton{width:48px;height:48px;margin:0 4px;display:none;cursor:pointer;background:none;border:0;padding:14px}
+#expandButton span{display:block;height:2px;background:var(--text-color);margin:5px 0}
+#panel{position:fixed;z-index:100;left:0;width:var(--panel-width);height:100%;overflow:auto;border-right:var(--border-style);display:flex;flex-direction:column;background:var(--background-color)}
+#contentWrapper{flex:1;overflow:hidden;display:flex;flex-direction:column}
+#content{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 var(--panel-padding) var(--panel-padding)}
+#content ul{list-style-type:none;padding:0;margin:0 0 20px}
+#content ul li{margin:1px 0}
+#content h2{margin-bottom:2px;padding-bottom:0;margin-top:18px;border-top:none;padding-top:6px}
+#content a{position:relative;color:var(--text-color)}
+#content a:hover{color:var(--color-blue)}
+#content button.link{font:inherit;color:var(--text-color);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+#content button.link:hover{color:var(--color-blue)}
+#content .note{color:var(--secondary-text-color);font-size:calc(var(--font-size) - 3px);line-height:20px;margin:6px 0 0}
+#viewer{position:absolute;border:0;left:0;right:0;width:100%;height:100%;overflow:auto;padding-left:var(--panel-width)}
+#gl{position:fixed;top:0;left:var(--panel-width);width:calc(100% - var(--panel-width));height:100%;z-index:0;pointer-events:none}
+#projects{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);line-height:0}
+#projects .tile{position:relative;overflow:hidden;aspect-ratio:200/150;cursor:pointer;background:transparent;border:0;padding:0;margin:0;font:inherit}
+#projects .tile .tag{position:absolute;left:8px;bottom:8px;z-index:2;background:var(--background-color);color:var(--color-blue);padding:1px 6px 2px;border-radius:2px;font-size:12px;line-height:20px;opacity:0;transition:opacity .15s;pointer-events:none}
+#projects .tile:hover .tag,#projects .tile:focus-visible .tag{opacity:1}
+#projects .tile:focus-visible{outline:2px solid var(--color-blue);outline-offset:-2px}
+@media all and (min-width:1500px){#projects{grid-template-columns:repeat(7,1fr)}}
+@media all and (min-width:1700px){:root{--panel-width:360px;--font-size:18px;--line-height:28px;--header-height:56px;--icon-size:24px}#projects{grid-template-columns:repeat(8,1fr)}}
+@media all and (min-width:1900px){#projects{grid-template-columns:repeat(9,1fr)}}
+@media all and (max-width:1100px){#projects{grid-template-columns:repeat(5,1fr)}}
+@media all and (max-width:900px){#projects{grid-template-columns:repeat(4,1fr)}}
+@media all and (max-width:700px){#projects{grid-template-columns:repeat(3,1fr)}}
+#button{position:fixed;bottom:16px;right:16px;padding:12px;border-radius:25px;padding-right:20px;padding-left:20px;background-color:#FFF;box-shadow:0 0 4px rgba(0,0,0,.15);z-index:999;border:0;color:var(--color-blue);font:inherit;font-weight:500;cursor:pointer}
+#projectInfo{inset:auto 16px 80px auto;margin:0;width:380px;max-width:calc(100% - 32px);max-height:calc(100% - 96px);padding:20px;border:var(--border-style);border-radius:12px;background:var(--background-color);color:var(--text-color);box-shadow:0 2px 12px rgba(0,0,0,.2)}
+#projectInfo h2{margin:0}
+#projectInfo p{margin:12px 0 0}
+#projectInfo a{color:var(--color-blue);text-decoration:underline}
+#projectInfo .close{float:right;margin:-7px;width:40px;height:40px;border:0;background:none;color:inherit;font-size:24px;cursor:pointer}
+#overlay{position:fixed;inset:0;z-index:1000;background:var(--background-color);display:none;flex-direction:column}
+#overlay.open{display:flex}
+#overlay header{display:flex;align-items:center;height:var(--header-height);border-bottom:var(--border-style);padding:0 var(--panel-padding);gap:16px}
+#overlay header .name{color:var(--color-blue);font-weight:500}
+#overlay header .meta{color:var(--secondary-text-color)}
+#overlay header button{margin-left:auto;font:inherit;color:var(--text-color);background:none;border:0;cursor:pointer}
+#overlay header button:hover{color:var(--color-blue)}
+#overlay .stage{flex:1;position:relative}
+#overlay canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#overlay canvas:active{cursor:grabbing}
+#fallback{position:fixed;left:calc(var(--panel-width) + 16px);right:16px;bottom:76px;z-index:998;display:none;background:#3a1414;border:1px solid #7a2d2d;color:#ffd7d7;padding:10px 12px;border-radius:4px;font-size:13px;line-height:20px}
+@media all and (max-width:640px){
+:root{--header-height:56px;--icon-size:24px}
+#projects{grid-template-columns:repeat(2,1fr)}
+#expandButton{display:block}
+#panel{position:absolute;left:0;top:0;width:100%;right:0;z-index:1000;overflow-x:hidden;border:none;height:var(--header-height);transition:0s .2s height;background:transparent}
+#panel.open{height:100%;transition:0s 0s height}
+#header{background:var(--background-color)}
+#panelScrim{position:absolute;left:0;right:0;top:0;bottom:0;z-index:1000;pointer-events:none;background-color:rgba(0,0,0,0);transition:.2s background-color}
+#panel.open #panelScrim{pointer-events:auto;background-color:rgba(0,0,0,.4)}
+#contentWrapper{position:absolute;right:0;top:0;bottom:0;background:var(--background-color);box-shadow:0 0 8px rgba(0,0,0,.1);width:calc(100vw - 60px);max-width:360px;z-index:10000;transition:.25s transform;overflow-x:hidden;margin-right:-380px;line-height:2rem}
+#panel.open #contentWrapper{transform:translate3d(-380px,0,0)}
+#viewer{left:0;top:var(--header-height);width:100%;height:calc(100% - var(--header-height));padding-left:0}
+#gl{left:0;top:var(--header-height);width:100%;height:calc(100% - var(--header-height))}
+#fallback{left:16px}
+}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-</head><body>
-<header><div><div class="kicker">WEB-UI · DEEP DIVE</div><h1>three.js — studio material PBR</h1></div>
-<p class="note">Scene WebGL asli dari three@0.187.0 yang divendor lokal di <code>vendor/</code> (import map, versi dipin sama untuk core + addons, tampil tanpa jaringan). Seret untuk orbit, scroll untuk zoom. Bukan model low-poly: bola kaca transmisi + cincin logam di atas pedestal, diukur di tabel kanan.</p></header>
-<main>
-<section class="stage" aria-label="Canvas WebGL three.js">
-<svg class="poster" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="pg" cx="38%" cy="30%"><stop offset="0%" stop-color="#dbeafe" stop-opacity=".95"/><stop offset="45%" stop-color="#93c5fd" stop-opacity=".35"/><stop offset="100%" stop-color="#1e3a5f" stop-opacity=".15"/></radialGradient><linearGradient id="pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient></defs><rect width="900" height="560" fill="#171a20"/><ellipse cx="450" cy="452" rx="255" ry="34" fill="#000" opacity=".45"/><ellipse cx="450" cy="438" rx="225" ry="30" fill="#232833"/><ellipse cx="450" cy="424" rx="225" ry="30" fill="#2b3242"/><ellipse cx="450" cy="262" rx="252" ry="92" fill="none" stroke="url(#pr)" stroke-width="52" transform="rotate(-16 450 262)"/><circle cx="450" cy="252" r="128" fill="url(#pg)" stroke="#bfdbfe" stroke-opacity=".55" stroke-width="2"/><polygon points="450,196 498,252 450,308 402,252" fill="#2563eb" opacity=".9"/><polygon points="450,196 498,252 450,252" fill="#60a5fa"/><ellipse cx="402" cy="196" rx="46" ry="24" fill="#fff" opacity=".5" transform="rotate(-24 402 196)"/><text x="450" y="516" text-anchor="middle" fill="#8b95a7" font-family="ui-monospace,monospace" font-size="15">poster statis adegan: bola kaca transmisi · cincin logam · pedestal</text></svg>
-<canvas id="c"></canvas>
-<div class="hud" id="hud">memuat three.js…</div>
-<div class="hint">OrbitControls · damping 0.05 · jarak 3–10</div>
-<div id="fallback">three.js lokal di <code>vendor/</code> gagal dimuat — poster adegan di atas menunjukkan scene-nya. Periksa folder <code>vendor/</code>, lalu muat ulang. Di proyek nyata pasang lokal: <b>npm install three</b>.</div>
-</section>
-<aside>
-<div class="card"><h2>Kontrol material</h2>
-<label for="rough">Roughness cincin <output id="roughV">0.18</output></label>
-<input id="rough" type="range" min="0" max="1" step="0.01" value="0.18">
-<label for="expo">Exposure ACES <output id="expoV">1.05</output></label>
-<input id="expo" type="range" min="0.4" max="1.8" step="0.01" value="1.05">
-<label for="ior">IOR kaca <output id="iorV">1.50</output></label>
-<input id="ior" type="range" min="1" max="2.33" step="0.01" value="1.5">
-<button id="spin" aria-pressed="false">Putar otomatis</button>
-<button id="reset">Reset kamera</button>
+</head>
+<body class="home">
+<div id="panel">
+  <div id="header">
+    <h1><span translate="no">three.js</span> <a id="version" href="https://github.com/mrdoob/three.js/releases">r…</a></h1>
+    <button id="expandButton" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  </div>
+  <div id="panelScrim"></div>
+  <div id="contentWrapper"><div id="content">
+    <h2>Learn</h2>
+    <ul>
+      <li><a href="https://threejs.org/examples/">examples</a></li>
+      <li><a href="https://threejs.org/docs/">documentation</a></li>
+      <li><a href="https://threejs.org/tsl/">tsl guide</a></li>
+    </ul>
+    <h2>Tools</h2>
+    <ul>
+      <li><a href="https://chromewebstore.google.com/detail/threejs-devtools/jechbjkglifdaldbdbigibihfaclnkbo">devtools</a></li>
+      <li><a href="https://threejs.org/editor/">editor</a></li>
+    </ul>
+    <h2>Community</h2>
+    <ul>
+      <li><a href="https://stackoverflow.com/questions/tagged/three.js">questions</a></li>
+      <li><a href="https://discord.gg/vtrnPdDGk">discord</a></li>
+      <li><a href="https://discourse.threejs.org/">forum</a></li>
+      <li><a href="https://twitter.com/threejs">twitter</a></li>
+    </ul>
+    <h2>Code</h2>
+    <ul>
+      <li><a href="https://github.com/mrdoob/three.js/">github</a></li>
+      <li><a href="https://github.com/mrdoob/three.js/archive/master.zip">download</a></li>
+    </ul>
+    <h2>Resources</h2>
+    <ul>
+      <li><a href="https://threejs-journey.xyz/" target="_blank" rel="noopener">Three.js Journey</a></li>
+      <li><a href="https://simondev.io/" target="_blank" rel="noopener">Three.js Game Development</a></li>
+      <li><a href="https://threejsresources.com/" target="_blank" rel="noopener">Three.js Resources</a></li>
+      <li><a href="https://needle.tools/needle-inspector-devtools-for-threejs">Needle devtools</a></li>
+    </ul>
+    <h2>Merch</h2>
+    <ul>
+      <li><a href="https://teespring.com/stores/threejs-store" target="_blank" rel="noopener">T-Shirts</a></li>
+    </ul>
+    <h2>Demo ini</h2>
+    <ul>
+      <li><button class="link" id="pauseBtn" aria-pressed="false">jeda animasi</button></li>
+      <li><button class="link" id="shuffleBtn">acak palet tile</button></li>
+    </ul>
+    <p class="note" id="readout">memuat three.js lokal…</p>
+    <p class="note">Grid di kanan bukan thumbnail proyek threejs.org (tidak disalin): tiap tile scene WebGL live dari three.js yang divendor di <span translate="no">vendor/</span>. Klik tile untuk orbit.</p>
+  </div></div>
 </div>
-<div class="card"><h2>Parameter terukur</h2><table>
-<tr><td>kamera</td><td>PerspectiveCamera fov 40, near 0.1, far 100, pos (4.2, 2.4, 6.0)</td></tr>
-<tr><td>renderer</td><td>WebGLRenderer antialias, DPR min(devicePixelRatio, 2), ACESFilmic, outputColorSpace SRGB</td></tr>
-<tr><td>lingkungan</td><td>RoomEnvironment via PMREMGenerator (addon resmi)</td></tr>
-<tr><td>cahaya</td><td>DirectionalLight 0xffffff, intensitas 3, pos (4,6,3), shadow map 2048², PCFSoft</td></tr>
-<tr><td>kaca</td><td>MeshPhysicalMaterial transmission 1, thickness 1.2, roughness 0.05, ior 1.5</td></tr>
-<tr><td>cincin</td><td>TorusGeometry(1.15, 0.32, 64, 180), metalness 1, roughness 0.18</td></tr>
-<tr><td>tanah</td><td>ShadowMaterial opacity 0.25 di y = −1.35</td></tr>
-</table></div>
-<div class="card"><h2>Pasang di proyek</h2>
-<code>npm install three
-npm install --save-dev vite
-npx vite</code>
-<p style="font-size:12.5px;color:#9aa3b2;line-height:1.55">Tanpa bundler: import map seperti halaman ini. Di halaman ini addon divendor lokal (<code>vendor/OrbitControls.js</code>, <code>vendor/RoomEnvironment.js</code>) dan tetap mengimpor <code>three</code> lewat import map.</p></div>
-</aside></main>
-<footer>Atribusi: three.js oleh mrdoob &amp; kontributor, lisensi MIT — <a href="https://github.com/mrdoob/three.js">github.com/mrdoob/three.js</a> · <a href="https://threejs.org/">threejs.org</a>. Scene, material, dan teks halaman ini ditulis untuk demo; pustakanya yang asli, divendor lokal (MIT, lihat <code>vendor/NOTICE.md</code>).</footer>
-<script>setTimeout(()=>{if(!window.__threeReady)document.getElementById('fallback').style.display='block'},6000);</script>
+
+<div id="viewer">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="projects" role="list" aria-label="Tile scene three.js live"></div>
+  <button id="button" class="text" popovertarget="projectInfo">submit project</button>
+  <dialog id="projectInfo" popover aria-labelledby="projectInfoTitle">
+    <button class="close" popovertarget="projectInfo" popovertargetaction="hide" aria-label="Tutup">&times;</button>
+    <h2 id="projectInfoTitle">How are projects selected?</h2>
+    <p>Di <a href="https://threejs.org/">threejs.org</a> grid ini berisi thumbnail proyek komunitas. Di demo CSL ini thumbnail pihak ketiga tidak disalin — sebagai gantinya tiap tile dirender live oleh three.js asli (satu renderer, scissor viewport per tile).</p>
+    <p>Klik tile mana pun untuk membukanya di viewer dengan OrbitControls: seret untuk orbit, scroll untuk zoom.</p>
+  </dialog>
+</div>
+
+<div id="overlay" role="dialog" aria-modal="true" aria-label="Viewer tile">
+  <header>
+    <span class="name" id="ovName">tile</span>
+    <span class="meta" id="ovMeta"></span>
+    <button id="ovClose">tutup ×</button>
+  </header>
+  <div class="stage" id="ovStage"></div>
+</div>
+<div id="fallback">three.js lokal di vendor/ gagal dimuat. Periksa folder vendor/, lalu muat ulang. Di proyek nyata: npm install three.</div>
+
+<script>
+var panel=document.getElementById('panel');
+document.getElementById('expandButton').addEventListener('click',function(e){panel.classList.toggle('open');e.preventDefault()});
+document.getElementById('panelScrim').onclick=function(){panel.classList.toggle('open')};
+</script>
+
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-const canvas=document.getElementById('c'),hud=document.getElementById('hud');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x171a20);
-const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-const camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.set(4.2,2.4,6.0);
-const controls=new OrbitControls(camera,canvas);
-controls.enableDamping=true;controls.dampingFactor=0.05;
-controls.minDistance=3;controls.maxDistance=10;controls.maxPolarAngle=1.45;
-controls.autoRotateSpeed=1.2;controls.target.set(0,0.1,0);
-const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(4,6,3);
-key.castShadow=true;key.shadow.mapSize.set(2048,2048);
-key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;
-key.shadow.bias=-0.0002;scene.add(key);
-const rim=new THREE.PointLight(0x6ea8ff,18,20);rim.position.set(-4,2,-3);scene.add(rim);
-const glassMat=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:1.2,roughness:0.05,ior:1.5,clearcoat:0.4,clearcoatRoughness:0.1});
-const glass=new THREE.Mesh(new THREE.SphereGeometry(0.82,64,48),glassMat);glass.position.y=0.15;scene.add(glass);
-const ringMat=new THREE.MeshStandardMaterial({color:0xd8dde6,metalness:1,roughness:0.18});
-const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,0.32,64,180),ringMat);
-ring.rotation.x=Math.PI/2.6;ring.castShadow=true;scene.add(ring);
-const core=new THREE.Mesh(new THREE.IcosahedronGeometry(0.34,5),
- new THREE.MeshStandardMaterial({color:0x2563eb,metalness:0.1,roughness:0.25,emissive:0x0b2a66,emissiveIntensity:0.6}));
-core.position.y=0.15;scene.add(core);
-const pedestal=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.65,0.22,96),
- new THREE.MeshStandardMaterial({color:0x232833,metalness:0.4,roughness:0.45}));
-pedestal.position.y=-1.24;pedestal.receiveShadow=true;pedestal.castShadow=true;scene.add(pedestal);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:0.25}));
-ground.rotation.x=-Math.PI/2;ground.position.y=-1.35;ground.receiveShadow=true;scene.add(ground);
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;
- renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-addEventListener('resize',resize);resize();
-const bind=(id,fn)=>{const el=document.getElementById(id),out=document.getElementById(id+'V');
- el.addEventListener('input',()=>{out.textContent=(+el.value).toFixed(2);fn(+el.value)});};
-bind('rough',v=>ringMat.roughness=v);bind('expo',v=>renderer.toneMappingExposure=v);bind('ior',v=>glassMat.ior=v);
-const spin=document.getElementById('spin');
-spin.onclick=()=>{controls.autoRotate=!controls.autoRotate;spin.setAttribute('aria-pressed',controls.autoRotate)};
-document.getElementById('reset').onclick=()=>{camera.position.set(4.2,2.4,6.0);controls.target.set(0,0.1,0)};
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let frames=0,fpsT=performance.now(),fps=0;
-renderer.setAnimationLoop(t=>{
- if(!reduced){ring.rotation.z=t/6000;core.rotation.y=t/2500;core.position.y=0.15+Math.sin(t/900)*0.05;}
- controls.update();renderer.render(scene,camera);window.__threeReady=true;
- frames++;if(t-fpsT>500){fps=Math.round(frames*1000/(t-fpsT));frames=0;fpsT=t;
-  const p=camera.position;
-  hud.innerHTML='three r<b>'+THREE.REVISION+'</b> · <b>'+fps+'</b> fps<br>kamera ('+p.x.toFixed(2)+', '+p.y.toFixed(2)+', '+p.z.toFixed(2)+') · jarak '+p.distanceTo(controls.target).toFixed(2);}
+
+document.getElementById('version').textContent = 'r' + THREE.REVISION;
+
+let seed = 187;
+const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rng() * a.length)];
+const BGS = [0x10131c,0xf2ead9,0x0b2a4a,0xe8e3d8,0x1a1a1a,0xdfe9f2,0x2b1a3a,0xf5f0e6,0x0e2a23,0x3a0e1e,0xeef1f4,0x141c2e];
+const FGS = [0x049ef4,0xff5a3c,0xffc53c,0x3ce08a,0xff3c8a,0x8a5cff,0xf2f2f2,0x222831,0xff8a3c,0x3cd6e0];
+
+const GEO = {
+  knot: new THREE.TorusKnotGeometry(0.72, 0.24, 160, 24),
+  ico: new THREE.IcosahedronGeometry(1, 0),
+  icoFine: new THREE.IcosahedronGeometry(0.62, 2),
+  torus: new THREE.TorusGeometry(0.85, 0.16, 24, 90),
+  box: new THREE.BoxGeometry(0.34, 0.34, 0.34),
+  sphere: new THREE.SphereGeometry(0.16, 20, 14),
+  cone: new THREE.ConeGeometry(0.3, 1, 6),
+  octa: new THREE.OctahedronGeometry(1, 0),
+  cyl: new THREE.CylinderGeometry(0.09, 0.09, 1, 12),
+  plane: new THREE.PlaneGeometry(3.4, 2.4, 42, 30),
+  ball: new THREE.SphereGeometry(0.95, 48, 32),
+};
+function buildScene(kind, fg, fg2) {
+  const s = new THREE.Scene();
+  const root = new THREE.Group(); s.add(root);
+  s.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 4, 5); s.add(key);
+  const rim = new THREE.PointLight(fg2, 14, 20); rim.position.set(-4, 2, -3); s.add(rim);
+  const std = (c, r=0.32, m=0.55) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, flatShading: true });
+  const tick = [];
+  if (kind === 0) { const m = new THREE.Mesh(GEO.knot, new THREE.MeshNormalMaterial()); root.add(m);
+    tick.push(t => { m.rotation.set(t*0.35, t*0.5, 0); }); }
+  else if (kind === 1) { const m = new THREE.Mesh(GEO.ico, std(fg,0.25,0.1));
+    const w = new THREE.Mesh(GEO.ico, new THREE.MeshBasicMaterial({ color: fg2, wireframe: true })); w.scale.setScalar(1.28);
+    root.add(m, w); tick.push(t => { root.rotation.set(t*0.3, t*0.45, 0); }); }
+  else if (kind === 2) { const n = 9, inst = new THREE.InstancedMesh(GEO.box, std(fg,0.4,0.2), n*n);
+    const d = new THREE.Object3D(); root.add(inst); root.rotation.x = -0.6;
+    tick.push(t => { let i=0; for (let x=0;x<n;x++) for (let z=0;z<n;z++) {
+      d.position.set((x-4)*0.42, Math.sin(t*2.2 + x*0.7 + z*0.5)*0.32, (z-4)*0.42);
+      d.rotation.y = t + (x+z)*0.2; d.updateMatrix(); inst.setMatrixAt(i++, d.matrix); }
+      inst.instanceMatrix.needsUpdate = true; }); }
+  else if (kind === 3) { const N = 900, pos = new Float32Array(N*3);
+    for (let i=0;i<N;i++){ const u=rng()*2-1, a=rng()*Math.PI*2, r=Math.sqrt(1-u*u);
+      pos.set([r*Math.cos(a)*1.15, u*1.15, r*Math.sin(a)*1.15], i*3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+    const p = new THREE.Points(g, new THREE.PointsMaterial({ color: fg, size: 0.03 }));
+    root.add(p); tick.push(t => { p.rotation.y = t*0.4; p.rotation.x = Math.sin(t*0.3)*0.35; }); }
+  else if (kind === 4) { const rings = [];
+    for (let i=0;i<4;i++){ const m = new THREE.Mesh(GEO.torus, std(i%2?fg2:fg,0.2,0.85));
+      m.scale.setScalar(0.55 + i*0.24); root.add(m); rings.push(m); }
+    tick.push(t => rings.forEach((m,i)=>{ m.rotation.set(t*(0.4+i*0.17), t*(0.3+i*0.13), 0); })); }
+  else if (kind === 5) { const g = GEO.plane.clone();
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: fg, wireframe: true }));
+    m.rotation.x = -Math.PI/2.6; root.add(m);
+    const base = g.attributes.position.array.slice();
+    tick.push(t => { const a = g.attributes.position.array;
+      for (let i=0;i<a.length;i+=3) a[i+2] = Math.sin(base[i]*2.1 + t*2) * Math.cos(base[i+1]*2.4 + t*1.6) * 0.34;
+      g.attributes.position.needsUpdate = true; }); }
+  else if (kind === 6) { const inst = new THREE.InstancedMesh(GEO.cone, std(fg,0.5,0.05), 64);
+    const d = new THREE.Object3D(); let i=0;
+    for (let x=0;x<8;x++) for (let z=0;z<8;z++){ const h = 0.4 + rng()*1.5;
+      d.position.set((x-3.5)*0.44, h/2 - 0.8, (z-3.5)*0.44); d.scale.set(1,h,1); d.rotation.y = rng()*3;
+      d.updateMatrix(); inst.setMatrixAt(i++, d.matrix); }
+    root.add(inst); root.rotation.x = 0.42; tick.push(t => { root.rotation.y = t*0.25; }); }
+  else if (kind === 7) { const m = new THREE.Mesh(GEO.ball, new THREE.MeshPhysicalMaterial({
+      color: fg, roughness: 0.12, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.12 }));
+    const core = new THREE.Mesh(GEO.icoFine, std(fg2,0.2,0.9)); core.scale.setScalar(0.55);
+    root.add(m, core); tick.push(t => { core.rotation.set(t*0.6, t*0.8, 0); m.rotation.y = t*0.2; }); }
+  else if (kind === 8) { const inst = new THREE.InstancedMesh(GEO.sphere, std(fg,0.25,0.6), 90);
+    const d = new THREE.Object3D(); root.add(inst);
+    tick.push(t => { for (let i=0;i<90;i++){ const a = i*0.42 + t*0.9;
+      d.position.set(Math.cos(a)*0.85, (i/90 - 0.5)*2.3, Math.sin(a)*0.85);
+      const sc = 0.7 + Math.sin(i*0.6 + t*3)*0.35; d.scale.setScalar(sc); d.updateMatrix();
+      inst.setMatrixAt(i, d.matrix); } inst.instanceMatrix.needsUpdate = true; }); }
+  else if (kind === 9) { const inst = new THREE.InstancedMesh(GEO.cyl, std(fg,0.35,0.4), 36);
+    const d = new THREE.Object3D(); root.add(inst);
+    tick.push(t => { for (let i=0;i<36;i++){ const a = i/36*Math.PI*2;
+      const h = 0.5 + Math.abs(Math.sin(t*2.4 + i*0.55))*1.5;
+      d.position.set(Math.cos(a)*1.05, h/2 - 0.9, Math.sin(a)*1.05); d.scale.set(1,h,1);
+      d.updateMatrix(); inst.setMatrixAt(i, d.matrix); } inst.instanceMatrix.needsUpdate = true;
+      root.rotation.y = t*0.3; }); }
+  else if (kind === 10) { const m = new THREE.Mesh(GEO.octa, std(fg,0.18,0.75));
+    const w = new THREE.Mesh(GEO.octa, new THREE.MeshBasicMaterial({ color: fg2, wireframe: true }));
+    w.scale.setScalar(1.45); root.add(m, w);
+    tick.push(t => { m.rotation.y = t*0.7; w.rotation.set(t*0.4, -t*0.5, 0);
+      root.position.y = Math.sin(t*1.6)*0.14; }); }
+  else { const curve = new THREE.CatmullRomCurve3(Array.from({length:7},(_,i)=>{
+      const a = i/7*Math.PI*2; return new THREE.Vector3(Math.cos(a)*0.95, Math.sin(a*3)*0.45, Math.sin(a)*0.95); }), true);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 180, 0.13, 12, true), std(fg,0.22,0.8));
+    root.add(m); tick.push(t => { root.rotation.set(Math.sin(t*0.4)*0.5, t*0.45, 0); }); }
+  return { scene: s, tick: t => tick.forEach(f => f(t)) };
+}
+const NAMES = ['torus knot · MeshNormalMaterial','icosahedron + wireframe','instanced boxes wave',
+  'points sphere','torus rings','wireframe terrain','instanced cones','clearcoat sphere',
+  'helix instanced','circular bars','octahedron orbit','tube curve'];
+
+const TILE_COUNT = 72;
+const grid = document.getElementById('projects');
+const tiles = [];
+function makeTiles() {
+  grid.innerHTML = ''; tiles.length = 0;
+  for (let i = 0; i < TILE_COUNT; i++) {
+    const kind = i % NAMES.length;
+    const bg = pick(BGS); let fg = pick(FGS); const fg2 = pick(FGS);
+    const lum = c => ((c>>16&255)*0.3 + (c>>8&255)*0.59 + (c&255)*0.11) / 255;
+    if (Math.abs(lum(bg) - lum(fg)) < 0.28) fg = lum(bg) > 0.5 ? 0x049ef4 : 0xf2f2f2;
+    const { scene, tick } = buildScene(kind, fg, fg2);
+    scene.background = new THREE.Color(bg);
+    const cam = new THREE.PerspectiveCamera(42, 200/150, 0.1, 50);
+    cam.position.set(0, 0.7, 4.6); cam.lookAt(0, 0, 0);
+    const el = document.createElement('button');
+    el.className = 'tile'; el.setAttribute('role', 'listitem');
+    el.setAttribute('aria-label', 'Buka tile ' + NAMES[kind]);
+    el.innerHTML = '<span class="tag">' + NAMES[kind] + '</span>';
+    const DIST = [4.6,4.6,5.4,4.6,4.6,4.9,5.8,4.6,5.1,5.3,4.6,4.6];
+    const tile = { el, scene, tick, cam, kind, bg, fg, fg2, dist: DIST[kind], zoom: 1, zoomTarget: 1, phase: rng() * 20 };
+    el.addEventListener('pointerenter', () => tile.zoomTarget = 1.08);
+    el.addEventListener('pointerleave', () => tile.zoomTarget = 1);
+    el.addEventListener('click', () => openOverlay(tile));
+    grid.appendChild(el); tiles.push(tile);
+  }
+}
+
+const canvas = document.getElementById('gl');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+} catch (e) {
+  document.getElementById('fallback').style.display = 'block';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setScissorTest(true);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+function sizeCanvas() {
+  const r = canvas.getBoundingClientRect();
+  renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false);
+}
+addEventListener('resize', sizeCanvas);
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = reduced, simTime = 2.4, last = performance.now(), frames = 0, fpsAt = last, fps = 0;
+const readout = document.getElementById('readout');
+
+function renderFrame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused) simTime += dt;
+  frames++;
+  if (now - fpsAt >= 1000) { fps = frames; frames = 0; fpsAt = now;
+    readout.textContent = 'three r' + THREE.REVISION + ' · ' + TILE_COUNT + ' tile live · ' + fps + ' fps'; }
+  const cr = canvas.getBoundingClientRect();
+  const dpr = renderer.getPixelRatio();
+  for (const tile of tiles) {
+    const r = tile.el.getBoundingClientRect();
+    if (r.bottom < cr.top || r.top > cr.bottom || r.right < cr.left || r.left > cr.right) continue;
+    tile.zoom += (tile.zoomTarget - tile.zoom) * Math.min(1, dt / 0.15);
+    tile.scene.environment = envTex;
+    tile.tick(simTime + tile.phase);
+    tile.cam.aspect = r.width / r.height;
+    tile.cam.position.setLength(tile.dist / tile.zoom);
+    tile.cam.updateProjectionMatrix();
+    const x = Math.floor((r.left - cr.left) * dpr), y = Math.floor((cr.bottom - r.bottom) * dpr);
+    const w = Math.ceil(r.width * dpr), h = Math.ceil(r.height * dpr);
+    renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h);
+    renderer.render(tile.scene, tile.cam);
+  }
+  requestAnimationFrame(renderFrame);
+}
+
+makeTiles();
+sizeCanvas();
+const deep = location.hash.match(/^#tile-(\d+)$/);
+renderFrame(performance.now());
+
+document.getElementById('pauseBtn').addEventListener('click', e => {
+  paused = !paused;
+  e.currentTarget.textContent = paused ? 'lanjutkan animasi' : 'jeda animasi';
+  e.currentTarget.setAttribute('aria-pressed', String(paused));
 });
-</script></body></html>
+document.getElementById('shuffleBtn').addEventListener('click', () => {
+  seed = (Math.random() * 1e9) | 0 || 7; makeTiles();
+});
+
+const overlay = document.getElementById('overlay'), stage = document.getElementById('ovStage');
+let ov = null;
+function openOverlay(tile) {
+  closeOverlay();
+  document.getElementById('ovName').textContent = NAMES[tile.kind];
+  document.getElementById('ovMeta').textContent =
+    'three r' + THREE.REVISION + ' · seret orbit · scroll zoom · Esc tutup';
+  const { scene, tick } = buildScene(tile.kind, tile.fg, tile.fg2);
+  scene.background = new THREE.Color(tile.bg);
+  scene.environment = envTex;
+  const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
+  cam.position.set(2.6, 1.6, 4.2);
+  const r = new THREE.WebGLRenderer({ antialias: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  stage.appendChild(r.domElement);
+  const controls = new OrbitControls(cam, r.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.05;
+  controls.minDistance = 2.2; controls.maxDistance = 10;
+  overlay.classList.add('open');
+  const fit = () => { const b = stage.getBoundingClientRect();
+    r.setSize(b.width, b.height, false); cam.aspect = b.width / b.height; cam.updateProjectionMatrix(); };
+  fit(); addEventListener('resize', fit);
+  r.setAnimationLoop(() => { tick(simTime + tile.phase); controls.update(); r.render(scene, cam); });
+  ov = { r, controls, fit };
+  document.getElementById('ovClose').focus();
+}
+function closeOverlay() {
+  if (!ov) return;
+  ov.r.setAnimationLoop(null); ov.controls.dispose();
+  removeEventListener('resize', ov.fit);
+  ov.r.dispose(); stage.innerHTML = ''; ov = null;
+  overlay.classList.remove('open');
+}
+document.getElementById('ovClose').addEventListener('click', closeOverlay);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlay(); });
+if (deep && tiles[+deep[1]]) openOverlay(tiles[+deep[1]]);
+</script>
+</body>
+</html>

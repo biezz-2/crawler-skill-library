@@ -13,3 +13,6 @@ offline/headless:
 Addon tetap mengimpor bare specifier `three`, dipetakan import map halaman ke
 `vendor/three.module.js`. Lisensi MIT, Copyright 2010-2026 three.js authors —
 teks penuh di `LICENSE`.
+- `RobotoMono-Regular.woff2`, `RobotoMono-Medium.woff2` <- threejs.org/files/
+  (font yang sama dipakai situs three.js). Roboto Mono berlisensi Apache-2.0
+  (Google Fonts); dipakai untuk rasa tipografi panel 1:1 threejs.org.

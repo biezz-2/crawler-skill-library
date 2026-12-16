@@ -1,194 +1,459 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Animate UI — Tabs + Switch berspring (demo deep dive)</title>
+<title>Animate UI — primitif animasi (demo clean-room)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6f4;color:#17171a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid #e3e3de;background:#fff}
-.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:#2563eb}h1{font-size:clamp(22px,3vw,32px);margin:2px 0 0;letter-spacing:-.02em}
-.note{margin-left:auto;max-width:410px;font-size:12.5px;line-height:1.55;color:#5c5c56}.note a{color:#2563eb}
-main{max-width:980px;margin:0 auto;padding:20px clamp(16px,4vw,44px) 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
-#root{display:contents}
-@media(max-width:820px){main{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid #e3e3de;border-radius:12px;padding:18px;margin-bottom:16px}
-.card h2{margin:0 0 4px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#5c5c56}
-.sub{font-size:13px;color:#5c5c56;margin:0 0 14px;line-height:1.55}
-/* Tabs: daftar h-8 (32px), padding 3px, radius 8px — ukuran shadcn/ui di docs */
-.tabslist{position:relative;display:inline-flex;align-items:center;height:32px;padding:3px;background:#ececea;border-radius:8px;max-width:100%}
-.indicator{position:absolute;top:3px;left:0;height:26px;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.12);will-change:transform,width}
-.tab{position:relative;z-index:1;border:0;background:none;font:500 14px system-ui;color:rgba(23,23,26,.6);padding:2px 12px;height:26px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:color .2s ease}
-.tab:hover{color:#17171a}.tab[aria-selected=true]{color:#17171a}
-.tab:focus-visible,.switch:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-.panelwrap{overflow:hidden;margin-top:12px}
-.panel{border:1px solid #e3e3de;border-radius:10px;padding:16px;background:#fff;will-change:opacity,filter,transform}
-.panel h3{margin:0 0 4px;font-size:16px}.panel p{margin:0;color:#5c5c56;font-size:14px;line-height:1.6}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:10px;font-size:14px}
-.stats div{display:flex;justify-content:space-between;border-bottom:1px solid #efefec;padding:5px 0}
-.stats span{color:#5c5c56}.stats b{font-variant-numeric:tabular-nums}
-/* Switch: track 32x18.4px, thumb 16px — ukuran default shadcn/ui di docs */
-.srow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #efefec;font-size:14px}
-.srow:last-child{border-bottom:0}.srow small{display:block;color:#5c5c56;font-size:12px;margin-top:1px}
-.switch{position:relative;flex:none;width:32px;height:18.4px;border-radius:999px;border:1px solid transparent;background:#d9d9d4;cursor:pointer;padding:0;margin-left:auto}
-.switch[aria-checked=true]{background:#17171a}
-.thumb{position:absolute;top:0.2px;left:1px;width:16px;height:16px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);will-change:transform,width}
-table{width:100%;border-collapse:collapse;font:12px/1.55 ui-monospace,monospace;color:#44443f}td{padding:3px 0;vertical-align:top}td:first-child{color:#8a8a82;padding-right:10px;white-space:nowrap}
-code{font:12px/1.7 ui-monospace,monospace;background:#17171a;color:#e8f0fe;border-radius:8px;padding:10px 12px;display:block;overflow:auto;white-space:pre-wrap;word-break:break-word}
-.panel .desc{color:#5c5c56;font-size:14px;margin:0 0 8px;line-height:1.55}
-@media(max-width:560px){.tabslist{display:flex;width:100%}.tab{flex:1;padding:2px 6px;font-size:13px}.note{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.tab{transition:none}}
-footer{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,44px) 30px;font-size:12.5px;color:#5c5c56;line-height:1.65}footer a{color:#2563eb}
+@font-face{font-family:Outfit;font-weight:400;src:url(vendor/Outfit-400.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Outfit;font-weight:500;src:url(vendor/Outfit-500.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Outfit;font-weight:600;src:url(vendor/Outfit-600.ttf) format("truetype");font-display:swap}
+:root{--bg:#fff;--fg:#0a0a0a;--muted:#f5f5f5;--muted-fg:#737373;--border:#e5e5e5;--card:#fff;--radius:10px;
+ --shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.14)}
+html.dark{--bg:#0a0a0a;--fg:#fafafa;--muted:#262626;--muted-fg:#a1a1a1;--border:rgba(255,255,255,.12);--card:#111;
+ --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px -12px rgba(0,0,0,.7)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Outfit,system-ui,sans-serif;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{height:80px;display:flex;align-items:center}
+header .wrap{width:100%;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--fg)}
+.logo svg{width:30px;height:30px}
+nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:14px}
+nav a{color:#404040;text-decoration:none}html.dark nav a{color:#d4d4d4}
+nav a:hover{color:var(--fg)}
+.stars{display:flex;align-items:center;gap:6px;color:var(--muted-fg);font-variant-numeric:tabular-nums}
+.stars .st{color:#f5b301}
+.iconbtn{width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.iconbtn:hover{background:var(--muted)}
+.iconbtn svg{width:18px;height:18px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.iconbtn:active svg{transform:rotate(40deg) scale(.9)}
+/* hero */
+.hero{text-align:center;padding:88px 24px 40px}
+.pilltoggle{position:relative;display:inline-flex;background:var(--muted);border-radius:999px;padding:4px;gap:2px}
+.pilltoggle .thumb{position:absolute;top:4px;left:4px;height:calc(100% - 8px);background:var(--card);border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.14);will-change:transform,width}
+.pilltoggle button{position:relative;z-index:1;padding:5px 16px;font-size:14px;font-weight:500;color:var(--muted-fg);border-radius:999px;display:flex;gap:7px;align-items:center;transition:color .2s}
+.pilltoggle button[aria-pressed=true]{color:var(--fg)}
+h1{font-size:clamp(38px,5.2vw,60px);font-weight:500;line-height:1.04;letter-spacing:-.015em;margin:34px auto 0;max-width:820px}
+h1 .rot{color:#737373;display:inline-block;min-width:1ch;will-change:filter,transform,opacity}
+.sub{font-size:18px;line-height:28px;color:var(--muted-fg);max-width:640px;margin:22px auto 0}
+.pmtabs{display:flex;justify-content:center;gap:4px;margin-top:38px;font-size:13px}
+.pmtabs button{padding:3px 10px;border-radius:999px;color:var(--muted-fg);transition:.2s}
+.pmtabs button[aria-pressed=true]{background:var(--muted);color:var(--fg);font-weight:500}
+.cmd{max-width:480px;margin:12px auto 0;display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:13px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;text-align:left;background:var(--card)}
+.cmd .dollar{color:var(--muted-fg)}
+.cmd code{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd button{color:var(--muted-fg);display:grid;place-items:center;width:28px;height:28px;border-radius:7px}
+.cmd button:hover{background:var(--muted);color:var(--fg)}
+.cta{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{height:40px;padding:0 18px;border-radius:var(--radius);font-size:14px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.ghost{background:var(--muted);color:var(--fg)}
+.libs{display:flex;justify-content:center;gap:30px;margin-top:44px;color:var(--muted-fg);font-size:14px;flex-wrap:wrap}
+/* playground */
+.play{padding:110px 0 30px;text-align:center}
+.play h2,.skill h2{font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:-.015em;margin:0}
+.play .lede{color:var(--muted-fg);font-size:17px;margin:12px 0 0}
+.stage{position:relative;max-width:1180px;height:780px;margin:36px auto 0}
+.mark{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);opacity:.96;filter:drop-shadow(0 30px 60px rgba(0,0,0,.18))}
+html.dark .mark{filter:drop-shadow(0 30px 60px rgba(0,0,0,.8))}
+.pcard{position:absolute;width:300px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+ padding:18px 20px;text-align:left;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.pcard:hover{transform:rotate(0deg) translateY(-4px) scale(1.02)!important;z-index:9}
+.pcard .cap{font-size:12px;color:var(--muted-fg);margin:0 0 14px;font-weight:500}
+.c-switch{left:2%;top:8%;transform:rotate(-3deg)}
+.c-tabs{left:0;top:44%;transform:rotate(2deg);width:340px}
+.c-acc{left:26%;top:0;transform:rotate(2.5deg)}
+.c-check{right:24%;top:2%;transform:rotate(-2deg)}
+.c-num{right:1%;top:10%;transform:rotate(3deg);text-align:center}
+.c-radio{right:0;top:42%;transform:rotate(-2.5deg)}
+.c-icons{right:22%;bottom:0;transform:rotate(2deg)}
+.c-toast{left:24%;bottom:2%;transform:rotate(-2deg)}
+.c-prog{left:1%;bottom:4%;transform:rotate(2.5deg)}
+/* switch: track 32x18.4 thumb 16 (docs) */
+.srow{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:15px}
+.switch{position:relative;flex:none;width:32px;height:18.4px;border-radius:999px;background:#d4d4d4;transition:none;padding:0}
+html.dark .switch{background:#404040}
+.switch[aria-checked=true]{background:var(--fg)}
+.switch .th{position:absolute;top:.2px;left:1px;width:16px;height:16px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);will-change:transform,width}
+html.dark .switch[aria-checked=true] .th{background:#0a0a0a}
+/* tabs: h-8 p-[3px] */
+.tabslist{position:relative;display:inline-flex;height:32px;padding:3px;background:var(--muted);border-radius:8px}
+.tabslist .ind{position:absolute;top:3px;left:0;height:26px;background:var(--card);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.14);will-change:transform,width}
+.tab{position:relative;z-index:1;border-radius:6px;padding:2px 12px;height:26px;font-size:14px;font-weight:500;color:var(--muted-fg);transition:color .2s ease}
+.tab[aria-selected=true]{color:var(--fg)}
+.panel{border:1px solid var(--border);border-radius:10px;padding:13px 15px;margin-top:12px;overflow:hidden}
+.panel h3{margin:0;font-size:15px;font-weight:600}
+.panel p{margin:3px 0 0;color:var(--muted-fg);font-size:13.5px;line-height:1.5}
+/* accordion */
+.acc{border-bottom:1px solid var(--border)}
+.acc:last-child{border-bottom:0}
+.acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:15px;font-weight:500;text-align:left}
+.acc .chev{transition:transform .35s cubic-bezier(.22,1,.36,1);color:var(--muted-fg)}
+.acc[data-open=true] .chev{transform:rotate(180deg)}
+.acc .body{overflow:hidden;height:0}
+.acc .body p{margin:0;padding:0 0 12px;color:var(--muted-fg);font-size:14px;line-height:1.55}
+/* checkbox */
+.check{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:15px;cursor:pointer;width:100%;text-align:left}
+.box{width:18px;height:18px;flex:none;border:1.5px solid #d4d4d4;border-radius:5px;display:grid;place-items:center;transition:background .18s,border-color .18s,transform .18s}
+html.dark .box{border-color:#525252}
+.check[aria-checked=true] .box{background:var(--fg);border-color:var(--fg)}
+.check:active .box{transform:scale(.88)}
+.box svg{width:12px;height:12px}
+.box path{stroke:var(--bg);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .3s ease .05s}
+.check[aria-checked=true] .box path{stroke-dashoffset:0}
+.check .lbl{position:relative;transition:color .25s}
+.check .lbl::after{content:"";position:absolute;left:0;top:55%;height:1.5px;width:0;background:var(--muted-fg);transition:width .3s cubic-bezier(.22,1,.36,1)}
+
+/* sliding number */
+.bignum{font-size:40px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.digit{height:1.1em;overflow:hidden}
+.digit .col{display:flex;flex-direction:column;will-change:transform}
+.digit .col span{height:1.1em}
+.numsub{color:var(--muted-fg);font-size:13px;margin-top:4px}
+.numbtn{margin-top:12px;font-size:13px;font-weight:500;background:var(--muted);padding:6px 14px;border-radius:999px}
+.numbtn:active{transform:scale(.95)}
+/* radio */
+.radio{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:15px;width:100%;text-align:left}
+.ring{width:18px;height:18px;flex:none;border:1.5px solid #d4d4d4;border-radius:50%;display:grid;place-items:center}
+html.dark .ring{border-color:#525252}
+.ring i{width:9px;height:9px;border-radius:50%;background:var(--fg);transform:scale(0);display:block;will-change:transform}
+.radio[aria-checked=true]{font-weight:500}
+/* icons */
+.icongrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.icongrid button{height:52px;display:grid;place-items:center;border-radius:12px}
+.icongrid button:hover{background:var(--muted)}
+.icongrid svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
+.icongrid .bell:hover svg,.icongrid .bell.play svg{animation:ring .7s ease;transform-origin:top center}
+.icongrid .heart svg{transition:fill .2s,transform .3s cubic-bezier(.34,1.8,.64,1)}
+.icongrid .heart[aria-pressed=true] svg{fill:currentColor;transform:scale(1.18)}
+.icongrid .gear svg{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.icongrid .gear:hover svg{transform:rotate(90deg)}
+.icongrid .send svg{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.icongrid .send:hover svg{transform:translate(3px,-3px)}
+/* toast + progress */
+.toaststack{position:relative;min-height:52px;margin-top:12px}
+.toast{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:12px 15px;font-size:14px;font-weight:500;will-change:transform,opacity}
+.toast button{color:var(--muted-fg)}
+.prow{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}
+.prow b{font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted-fg)}
+.track{height:3px;background:var(--muted);border-radius:99px;margin-top:12px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--fg);border-radius:99px}
+/* skill */
+.skill{padding:110px 24px 20px;text-align:center}
+.term{max-width:640px;margin:40px auto 0;text-align:left;border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.term .bar{display:flex;gap:7px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--border);font-family:ui-monospace,monospace;font-size:12.5px;color:var(--muted-fg)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:var(--muted);display:block}
+.term .row{padding:15px 18px;border-bottom:1px solid var(--border);font-size:15px;display:flex;gap:10px;align-items:baseline}
+.term .row:last-child{border-bottom:0}
+.term .row .host{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:var(--muted-fg);white-space:nowrap}
+.params{max-width:820px;margin:90px auto 0;padding:0 24px}
+.params h2{font-size:15px;font-weight:600;margin:0 0 6px}
+.params p{color:var(--muted-fg);font-size:14px;line-height:1.6;margin:0 0 16px}
+.params table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:12.5px}
+.params td{padding:7px 10px 7px 0;border-top:1px solid var(--border);vertical-align:top}
+.params td:first-child{color:var(--muted-fg);white-space:nowrap;width:180px}
+footer{max-width:820px;margin:70px auto 0;padding:26px 24px 44px;border-top:1px solid var(--border);color:var(--muted-fg);font-size:13px;line-height:1.65}
+footer a{color:var(--fg)}
+@media(max-width:1020px){
+ .stage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 24px}
+ .mark{display:none}.pcard{position:static;width:auto;transform:none!important}
+ nav a:not(.stars){display:none}
+}
+@media(max-width:620px){.stage{grid-template-columns:1fr}.hero{padding-top:56px}.libs{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<header><div><div class="kicker">WEB-UI · DEEP DIVE · CLEAN-ROOM</div><h1>Animate UI — primitif yang hidup</h1>
-<p style="margin:6px 0 0;font-size:14px;color:#5c5c56">“Swap the import, keep your components, your styles and your API.” — homepage resmi</p></div>
-<p class="note">Tabs &amp; Switch dengan spring persis dari dokumentasi resminya (stiffness/damping di tabel). Lisensi MIT + Commons Clause melarang redistribusi komponennya: demo ini clean-room di React asli yang divendor lokal di vendor/ (MIT), integrator spring ditulis ulang — bukan salinan sumber mereka.</p></header>
-<main><div id="poster" style="grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr;gap:16px" aria-label="Poster statis Tabs dan Switch"><section class="card"><h2>Tabs — indikator spring 300/30</h2><p class="sub">Poster statis adegan pertama; demo interaktif menggantikannya bila React lokal di vendor/ termuat.</p><div class="tabslist"><div class="indicator" style="width:96px"></div><button class="tab" aria-selected="true" type="button">Ringkasan</button><button class="tab" aria-selected="false" type="button">Analitik</button><button class="tab" aria-selected="false" type="button">Laporan</button><button class="tab" aria-selected="false" type="button">Pengaturan</button></div><div class="panel" style="margin-top:12px"><h3>Ringkasan</h3><p class="desc">Lihat metrik kunci dan aktivitas proyek terbaru. Pantau progres semua proyek aktifmu.</p><p>12 proyek aktif dan 3 tugas menunggu.</p></div></section><section class="card"><h2>Switch — spring 300/25</h2><p class="sub">Tekan dan tahan: thumb meregang 16px → 19px.</p><div class="srow"><div>Mode pesawat<small>Contoh persis dari docs Switch</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Mode pesawat" type="button"><span class="thumb"></span></button></div><div class="srow"><div>Wi-Fi<small>Terhubung ke jaringan studio</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Wi-Fi" type="button"><span class="thumb" style="transform:translateX(14px)"></span></button></div><div class="srow"><div>Notifikasi senyap<small>Bisukan bunyi di luar jam kerja</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Notifikasi senyap" type="button"><span class="thumb"></span></button></div></section></div><div id="root"></div></main>
-<footer>Atribusi: Animate UI oleh Skyleen (imskyleen) — <a href="https://animate-ui.com/">animate-ui.com</a> · <a href="https://github.com/imskyleen/animate-ui">github.com/imskyleen/animate-ui</a> (MIT + Commons Clause: boleh dipakai di aplikasi/produk komersial, tidak boleh menjual/mendistribusikan ulang komponennya). Di proyek nyata primitifnya membungkus Radix UI / Base UI / React Aria dengan Motion; aksesibilitas keyboard &amp; fokus tetap milik primitif dasarnya. React/ReactDOM 18.3.1 divendor lokal (MIT, lihat vendor/NOTICE.md) agar tampil tanpa jaringan.</footer>
-<script src="vendor/react.production.min.js"></script>
-<script src="vendor/react-dom.production.min.js"></script>
+<header><div class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 92 82a10 10 0 0 1-9 15H17a10 10 0 0 1-9-15Z" fill="currentColor"/><path d="M50 38 72 78H28Z" fill="var(--bg)"/></svg>Animate&nbsp;UI</a>
+<nav>
+<a href="#playground">Docs</a><a href="#playground">Primitives</a><a href="#icons">Icons</a>
+<a class="stars" href="https://github.com/imskyleen/animate-ui" title="Bintang terukur di homepage sumber, 2026-12-16"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 0Z"/></svg>5.351 <span class="st">★</span></a>
+<button class="iconbtn" id="theme" aria-label="Ganti tema terang/gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</nav></div></header>
+
+<section class="hero">
+<div class="pilltoggle" id="fw" role="group" aria-label="Framework"><span class="thumb"></span>
+<button aria-pressed="true" data-fw="react">⚛ React</button><button aria-pressed="false" data-fw="vue">▽ Vue</button></div>
+<h1>Animate your <span class="rot" id="rot">shadcn/ui</span><br>components in one command</h1>
+<p class="sub">Primitif animasi drop-in untuk Radix UI, Base UI, dan React Aria. Swap the import, keep your components, your styles and your API.</p>
+<div class="pmtabs" id="pm" role="group" aria-label="Package manager">
+<button aria-pressed="true">npm</button><button aria-pressed="false">pnpm</button><button aria-pressed="false">yarn</button><button aria-pressed="false">bun</button></div>
+<div class="cmd"><span class="dollar">$</span><code id="cmdtext">npx @animate-ui/cli@latest animate all</code>
+<button id="copy" aria-label="Salin perintah"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
+<div class="cta"><a class="btn primary" href="#playground">Get started</a><a class="btn ghost" href="#playground">Browse primitives</a></div>
+<div class="libs"><span>◗ Base UI</span><span>⚘ Radix UI</span><span>ℛ React Aria</span></div>
+</section>
+
+<section class="play" id="playground">
+<h2>Every primitive, alive.</h2>
+<p class="lede">Go ahead, play with them. Semua kartu di bawah bisa diklik, ditekan, dan di-keyboard.</p>
+<div class="stage" id="stage">
+<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14 88 80H12Z" fill="currentColor" stroke="currentColor" stroke-width="15" stroke-linejoin="round"/><path d="M50 42 68 74H32Z" fill="var(--bg)" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round"/></svg>
+
+<section class="pcard c-switch"><p class="cap">Switch</p><div id="switches"></div></section>
+
+<section class="pcard c-tabs"><p class="cap">Tabs</p>
+<div class="tabslist" role="tablist" aria-label="Contoh tabs" id="tablist"><span class="ind" id="ind"></span></div>
+<div class="panel" id="panel"><div id="panelinner"><h3 id="ptitle"></h3><p id="pbody"></p></div></div></section>
+
+<section class="pcard c-acc"><p class="cap">Accordion</p><div id="acc"></div></section>
+
+<section class="pcard c-check"><p class="cap">Checkbox</p><div id="checks"></div></section>
+
+<section class="pcard c-num"><p class="cap" style="text-align:left">Sliding Number</p>
+<div class="bignum" id="bignum" aria-live="polite"></div><div class="numsub">installs this week</div>
+<button class="numbtn" id="numbtn">+ installs</button></section>
+
+<section class="pcard c-radio"><p class="cap">Radio Group</p><div id="radios" role="radiogroup" aria-label="Density"></div></section>
+
+<section class="pcard c-icons" id="icons"><p class="cap">Icons</p><div class="icongrid">
+<button class="bell" aria-label="Bell, rings on hover"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button>
+<button class="heart" aria-label="Heart" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3 13.3 3 9.6 3 6.8 5.1 5 7.6 5c1.7 0 3.4 1 4.4 2.4C13 6 14.7 5 16.4 5 18.9 5 21 6.8 21 9.6c0 3.7-4 6.9-9 10.9Z"/></svg></button>
+<button class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3m0 12.4v3M2.8 12h3m12.4 0h3M5.5 5.5l2.1 2.1m8.8 8.8 2.1 2.1m0-13-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+<button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8Z"/></svg></button>
+<button class="bell" aria-label="Sparkles"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></svg></button>
+<button class="gear" aria-label="Calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></button>
+</div></section>
+
+<section class="pcard c-toast"><p class="cap">Toast</p>
+<button class="btn ghost" id="toastbtn" style="height:36px">Show toast</button>
+<div class="toaststack" id="toaststack"></div></section>
+
+<section class="pcard c-prog"><p class="cap">Progress</p>
+<div class="prow"><span>Uploading</span><b id="pct">0%</b></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<button class="numbtn" id="progbtn">Upload lagi</button></section>
+</div></section>
+
+<section class="skill">
+<p class="cap" style="color:var(--muted-fg);font-size:13px;font-weight:500;margin:0 0 14px">Animate UI skill</p>
+<h2>Ask for motion in plain words.</h2>
+<p class="sub">Agen AI kamu mencari fondasi tiap komponen, menganimasikannya dengan spring Animate UI, lalu memeriksa detailnya sebelum selesai.</p>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">~/my-app</span></div>
+<div class="row"><span>Make my save button show it's loading, then a quick Saved.</span><span class="host">localhost:3000</span></div>
+<div class="row"><span>Turn this bell into an animated icon that rings on hover.</span><span class="host">hover · tap · in view · loop</span></div>
+<div class="row"><span>Animate my todo list when I add or remove a task.</span><span class="host">localhost:3000</span></div>
+<div class="row"><span>Review the animations in my app: what feels slow or janky?</span><span class="host">localhost:3000</span></div></div>
+<div class="cmd" style="margin-top:26px"><span class="dollar">$</span><code>npx skills add imskyleen/animate-ui</code>
+<button class="copy2" aria-label="Salin perintah skill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
+<p class="sub" style="font-size:15px">Works in Claude Code, Cursor, Codex and any agent that reads skills.</p>
+</section>
+
+<section class="params"><h2>Parameter terukur (docs resmi)</h2>
+<p>Demo ini clean-room: lisensi Animate UI (MIT + Commons Clause) melarang redistribusi komponennya, jadi spring integrator ditulis ulang untuk mereproduksi angka terdokumentasi — bukan salinan sumber mereka. Di proyek nyata pakai paket aslinya: <span style="font-family:ui-monospace,monospace;font-size:13px">npm install @animate-ui/react motion</span>, lalu CLI menukar import primitifmu.</p>
+<table>
+<tr><td>Tabs indikator</td><td>spring stiffness 300, damping 30; warna 200ms ease; TabsList h-8 (32px) p-[3px]</td></tr>
+<tr><td>Panel tabs</td><td>keluar 150ms cubic-bezier(0,0,.58,1) blur 5px geser 12px; masuk 300ms cubic-bezier(.25,.1,.35,1); tinggi 450ms</td></tr>
+<tr><td>Switch thumb</td><td>spring 300/25; ditekan meregang 16px→19px ke tengah track; track 32×18.4px, warna seketika</td></tr>
+<tr><td>Token homepage</td><td>Outfit; H1 60px/500; bg #fff, fg #0a0a0a, muted #f5f5f5, muted-fg #737373, border #e5e5e5, radius 10px; dark bg #0a0a0a</td></tr>
+<tr><td>Keyboard</td><td>Base UI: panah/Home/End pindah fokus, Enter/Space memilih; reduced-motion: spring melompat</td></tr>
+</table></section>
+
+<footer>Atribusi: Animate UI oleh Skyleen (imskyleen) — <a href="https://animate-ui.com/">animate-ui.com</a> · <a href="https://github.com/imskyleen/animate-ui">github.com/imskyleen/animate-ui</a> (MIT + Commons Clause: boleh dipakai di aplikasi/produk komersial, tidak boleh menjual/mendistribusikan ulang komponennya). Font Outfit (SIL OFL 1.1, lihat vendor/LICENSE-Outfit.txt) divendor lokal agar tampil tanpa jaringan. Tanda segitiga digambar ulang generik, bukan aset logo resmi.</footer>
+
 <script>
-if(window.React&&window.ReactDOM){document.getElementById('poster')?.remove();
-const {useEffect,useRef,useState}=React,h=React.createElement;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Integrator spring semi-implicit (massa 1): a = -k(x-target) - c*v.
-   Retarget di tengah jalan mempertahankan posisi & kecepatan — perilaku
-   yang didokumentasikan Animate UI untuk indikator Tabs dan thumb Switch. */
-function springTo(state,target,k,c,onUpdate){
- cancelAnimationFrame(state.raf);
- if(reduced()){state.x=target;state.v=0;onUpdate(target);return;}
+/* Integrator spring semi-implicit (massa 1): a=-k(x-target)-c*v.
+   Retarget mempertahankan posisi & kecepatan (perilaku docs). */
+function spring(st,target,k,c,apply){
+ cancelAnimationFrame(st.raf);
+ if(reduced()){st.x=target;st.v=0;apply(target);return}
  let last=performance.now();
- const tick=now=>{
-  let dt=Math.min((now-last)/1000,0.032);last=now;
-  const steps=Math.max(1,Math.round(dt/0.004)),sdt=dt/steps;
-  for(let i=0;i<steps;i++){const a=-k*(state.x-target)-c*state.v;state.v+=a*sdt;state.x+=state.v*sdt;}
-  onUpdate(state.x);
-  if(Math.abs(state.x-target)>0.05||Math.abs(state.v)>0.5)state.raf=requestAnimationFrame(tick);
-  else{state.x=target;state.v=0;onUpdate(target);}
- };
- state.raf=requestAnimationFrame(tick);
+ const tick=now=>{let dt=Math.min((now-last)/1000,.032);last=now;
+  const n=Math.max(1,Math.round(dt/.004)),sdt=dt/n;
+  for(let i=0;i<n;i++){st.v+=(-k*(st.x-target)-c*st.v)*sdt;st.x+=st.v*sdt}
+  apply(st.x);
+  if(Math.abs(st.x-target)>.05||Math.abs(st.v)>.5)st.raf=requestAnimationFrame(tick);
+  else{st.x=target;st.v=0;apply(target)}};
+ st.raf=requestAnimationFrame(tick);
 }
-/* Isi panel = contoh docs Tabs diterjemahkan (angka persis); penjelasan gerak
-   ada di teks di atas tabs, bukan diselipkan ke isi panel sumber. */
-const TABS=[
- {id:'ringkasan',label:'Ringkasan',title:'Ringkasan',desc:'Lihat metrik kunci dan aktivitas proyek terbaru. Pantau progres semua proyek aktifmu.',body:'12 proyek aktif dan 3 tugas menunggu.'},
- {id:'analitik',label:'Analitik',title:'Analitik',desc:'Pantau performa dan metrik keterlibatan pengguna. Lihat tren dan temukan peluang tumbuh.',stats:[['Tayangan halaman','+25%'],['Pengunjung','3.240'],['Rasio pentalan','41%'],['Sesi rata-rata','2m 14d']]},
- {id:'laporan',label:'Laporan',title:'Laporan',desc:'5 laporan siap diekspor.'},
- {id:'pengaturan',label:'Pengaturan',title:'Pengaturan',desc:'Kelola preferensi akun dan opsimu. Sesuaikan pengalaman dengan kebutuhanmu.',body:'Atur notifikasi, keamanan, dan tema.'}];
-function Tabs(){
- const [active,setActive]=useState(0),[shown,setShown]=useState(0);
- const listRef=useRef(null),indRef=useRef(null),panelRef=useRef(null),innerRef=useRef(null),wrapRef=useRef(null);
- const indX=useRef({x:0,v:0,raf:0}),indW=useRef({x:0,v:0,raf:0}),first=useRef(true),busy=useRef(false);
- const place=(animate)=>{
-  const btn=listRef.current.children[active+1],ind=indRef.current;
-  const tx=btn.offsetLeft,tw=btn.offsetWidth;
-  if(!animate||reduced()){indX.current.x=tx;indW.current.x=tw;
-   ind.style.transform='translateX('+tx+'px)';ind.style.width=tw+'px';return;}
-  springTo(indX.current,tx,300,30,x=>ind.style.transform='translateX('+x+'px)');
-  springTo(indW.current,tw,300,30,x=>ind.style.width=x+'px');
- };
- useEffect(()=>{place(!first.current);first.current=false;},[active]);
- useEffect(()=>{const f=()=>place(false);addEventListener('resize',f);return()=>removeEventListener('resize',f);},[active]);
- const select=i=>{
-  if(i===active||busy.current)return;
-  const dir=i>active?1:-1;setActive(i);busy.current=true;
-  const panel=panelRef.current,inner=innerRef.current,wrap=wrapRef.current,fromH=panel.offsetHeight;
-  const finish=()=>{busy.current=false;};
-  if(reduced()){setShown(i);inner.animate([{opacity:0,filter:'blur(5px)'},{opacity:1,filter:'blur(0px)'}],{duration:200,easing:'ease-out'});finish();return;}
-  const out=inner.animate(
-   [{opacity:1,filter:'blur(0px)',transform:'translateX(0)'},
-    {opacity:0,filter:'blur(5px)',transform:'translateX('+(-12*dir)+'px)'}],
-   {duration:150,easing:'cubic-bezier(0,0,0.58,1)',fill:'forwards'});
-  out.onfinish=()=>{
-   setShown(i);
-   requestAnimationFrame(()=>{
-    const toH=panel.offsetHeight;
-    wrap.animate([{height:fromH+'px'},{height:toH+'px'}],{duration:450,easing:'cubic-bezier(0.4,0,0.1,1)'});
-    const inn=inner.animate(
-     [{opacity:0,filter:'blur(5px)',transform:'translateX('+(12*dir)+'px)'},
-      {opacity:1,filter:'blur(0px)',transform:'translateX(0)'}],
-     {duration:300,easing:'cubic-bezier(0.25,0.1,0.35,1)'});
-    inn.onfinish=finish;
-   });
-  };
- };
- /* Base UI (docs): panah/Home/End memindah fokus, Enter/Space memilih
-    (kecuali activateOnFocus). Indikator meluncur saat pilihan berubah. */
- const onKey=e=>{
-  const cur=[...listRef.current.children].indexOf(document.activeElement)-1;
-  let i=null;
-  if(e.key==='ArrowRight')i=((cur<0?active:cur)+1)%TABS.length;
-  if(e.key==='ArrowLeft')i=((cur<0?active:cur)+TABS.length-1)%TABS.length;
-  if(e.key==='Home')i=0;if(e.key==='End')i=TABS.length-1;
-  if(i!==null){e.preventDefault();listRef.current.children[i+1].focus();return;}
-  if((e.key==='Enter'||e.key===' ')&&cur>=0){e.preventDefault();select(cur);}
- };
- const t=TABS[shown];
- return h('section',{className:'card'},
-  h('h2',null,'Tabs — indikator spring 300/30'),
-  h('p',{className:'sub'},'Satu indikator meluncur ke tab aktif (spring 300/30); warna tab 200ms ease; kotak panel tetap di layar, isinya keluar 150ms blur 5px + geser 12px lalu masuk 300ms, tinggi meluncur 450ms — berurutan ala mode="wait". Keyboard Base UI: panah/Home/End pindah fokus, Enter/Space memilih.'),
-  h('div',{className:'tabslist',role:'tablist','aria-label':'Contoh tabs',ref:listRef,onKeyDown:onKey},
-   h('div',{className:'indicator',ref:indRef,'aria-hidden':true}),
-   TABS.map((x,i)=>h('button',{key:x.id,role:'tab',className:'tab',tabIndex:i===active?0:-1,
-    'aria-selected':i===active,onClick:()=>select(i)},x.label))),
-  h('div',{className:'panelwrap',ref:wrapRef},
-   h('div',{className:'panel',role:'tabpanel',ref:panelRef},
-    h('div',{ref:innerRef},
-     h('h3',null,t.title),
-     t.desc?h('p',{className:'desc'},t.desc):null,
-     t.body?h('p',null,t.body):null,
-     t.stats?h('div',{className:'stats'},t.stats.map(s=>h('div',{key:s[0]},h('span',null,s[0]),h('b',null,s[1])))):null))));
+const S=x=>({x,v:0,raf:0});
+let lastInteract=0;addEventListener('pointerdown',()=>lastInteract=Date.now(),true);
+addEventListener('keydown',()=>lastInteract=Date.now(),true);
+
+/* tema */
+$('#theme').onclick=()=>document.documentElement.classList.toggle('dark');
+
+/* pill React/Vue: thumb meluncur spring 300/30 */
+const fw=$('#fw'),fwThumb=fw.querySelector('.thumb'),fwX=S(4),fwW=S(0);
+function fwPlace(btn,animate=true){
+ const x=btn.offsetLeft,w=btn.offsetWidth;
+ if(!animate||reduced()){fwX.x=x;fwW.x=w;fwThumb.style.transform=`translateX(${x-4}px)`;fwThumb.style.width=w+'px';return}
+ spring(fwX,x,300,30,v=>fwThumb.style.transform=`translateX(${v-4}px)`);
+ spring(fwW,w,300,30,v=>fwThumb.style.width=v+'px');
 }
-function SwitchRow(p){
- const [on,setOn]=useState(!!p.initial),thumbRef=useRef(null);
- const pos=useRef({x:p.initial?14:0,v:0,raf:0}),wid=useRef({x:16,v:0,raf:0});
- const apply=()=>{const el=thumbRef.current;if(!el)return;
-  /* meregang ke tengah track: tepi luar tetap — di sisi kanan tepi kanan
-     yang diam, jadi x digeser sebesar tambahan lebar (16->19px). */
-  const extra=wid.current.x-16,anchorRight=pos.current.x>7;
-  el.style.transform='translateX('+(pos.current.x-(anchorRight?extra:0))+'px)';
-  el.style.width=wid.current.x+'px';};
- useEffect(apply,[]);
- const press=d=>{
-  /* ditekan: thumb meregang 16px -> 19px (+3/16) ke arah tengah track */
-  springTo(wid.current,d?19:16,300,25,apply);
- };
- const toggle=()=>{
-  const next=!on;setOn(next);
-  springTo(pos.current,next?14:0,300,25,apply);
-  springTo(wid.current,16,300,25,apply);
- };
- return h('div',{className:'srow'},
-  h('div',null,p.label,h('small',null,p.desc)),
-  h('button',{className:'switch',role:'switch','aria-checked':on,'aria-label':p.label,
-   onPointerDown:()=>press(true),onPointerUp:()=>press(false),onPointerLeave:()=>press(false),
-   onKeyDown:e=>{if(e.key===' '||e.key==='Enter')press(true);},
-   onKeyUp:e=>{if(e.key===' '||e.key==='Enter')press(false);},
-   onClick:toggle},
-   h('span',{className:'thumb',ref:thumbRef})));
+fwPlace(fw.querySelector('[aria-pressed=true]'),false);
+fw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $$('#fw button').forEach(x=>x.setAttribute('aria-pressed',x===b));fwPlace(b);
+ if(b.dataset.fw==='vue')toast('Toggle Vue ada di sumber; demo ini fokus React');
+});
+
+/* kata berputar hero: blur-swap */
+const words=['shadcn/ui','Base UI','Radix UI','React Aria'];let wi=0;const rot=$('#rot');
+if(!reduced())setInterval(()=>{if(document.hidden)return;
+ rot.animate([{opacity:1,filter:'blur(0)',transform:'translateY(0)'},{opacity:0,filter:'blur(8px)',transform:'translateY(-10px)'}],{duration:280,easing:'ease-in',fill:'forwards'})
+ .onfinish=()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];
+  rot.animate([{opacity:0,filter:'blur(8px)',transform:'translateY(12px)'},{opacity:1,filter:'blur(0)',transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'})};
+},2800);
+
+/* package manager + copy */
+const cmds={npm:'npx @animate-ui/cli@latest animate all',pnpm:'pnpm dlx @animate-ui/cli@latest animate all',
+ yarn:'yarn dlx @animate-ui/cli@latest animate all',bun:'bun x @animate-ui/cli@latest animate all'};
+$('#pm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $$('#pm button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const c=$('#cmdtext');c.textContent=cmds[b.textContent];
+ if(!reduced())c.animate([{opacity:0,filter:'blur(4px)'},{opacity:1,filter:'blur(0)'}],{duration:300,easing:'ease-out'});
+});
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){}
+ const old=btn.innerHTML;btn.innerHTML='✓';setTimeout(()=>btn.innerHTML=old,1200)}
+$('#copy').onclick=e=>copyText($('#cmdtext').textContent,e.currentTarget);
+$$('.copy2').forEach(b=>b.onclick=()=>copyText('npx skills add imskyleen/animate-ui',b));
+
+/* Switch spring 300/25, stretch 16->19 ke tengah */
+const switchDefs=[['Airplane Mode',true],['Wi-Fi',false]];
+const switchEls=switchDefs.map(([label,init])=>{
+ const row=document.createElement('div');row.className='srow';
+ row.innerHTML=`<button class="switch" role="switch" aria-checked="${init}" aria-label="${label}"><span class="th"></span></button><span>${label}</span>`;
+ $('#switches').append(row);
+ const btn=row.querySelector('.switch'),th=row.querySelector('.th');
+ const pos=S(init?14:0),wid=S(16);let on=init;
+ const apply=()=>{const extra=wid.x-16,right=pos.x>7;
+  th.style.transform=`translateX(${pos.x-(right?extra:0)}px)`;th.style.width=wid.x+'px'};
+ apply();
+ const press=d=>spring(wid,d?19:16,300,25,apply);
+ btn.addEventListener('pointerdown',()=>press(true));
+ ['pointerup','pointerleave'].forEach(ev=>btn.addEventListener(ev,()=>press(false)));
+ btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')press(true)});
+ btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')press(false)});
+ const toggle=()=>{on=!on;btn.setAttribute('aria-checked',on);
+  spring(pos,on?14:0,300,25,apply);spring(wid,16,300,25,apply)};
+ btn.onclick=toggle;
+ return{toggle};
+});
+
+/* Tabs spring 300/30 + panel blur berurutan */
+const TABS=[['Overview','12 active projects, 3 tasks due.'],
+ ['Analytics','Page views up 25% this week.'],['Reports','5 reports are ready to export.']];
+const tablist=$('#tablist'),ind=$('#ind');let active=0,shown=0,busy=false;
+const indX=S(0),indW=S(0);
+const tabBtns=TABS.map(([label],i)=>{const b=document.createElement('button');
+ b.className='tab';b.role='tab';b.textContent=label;b.tabIndex=i? -1:0;
+ b.setAttribute('aria-selected',i===0);b.onclick=()=>selectTab(i);tablist.append(b);return b});
+function indPlace(animate=true){const b=tabBtns[active];
+ if(!animate||reduced()){indX.x=b.offsetLeft;indW.x=b.offsetWidth;
+  ind.style.transform=`translateX(${b.offsetLeft}px)`;ind.style.width=b.offsetWidth+'px';return}
+ spring(indX,b.offsetLeft,300,30,v=>ind.style.transform=`translateX(${v}px)`);
+ spring(indW,b.offsetWidth,300,30,v=>ind.style.width=v+'px')}
+function showPanel(i){shown=i;$('#ptitle').textContent=TABS[i][0];$('#pbody').textContent=TABS[i][1]}
+showPanel(0);requestAnimationFrame(()=>indPlace(false));
+addEventListener('resize',()=>{indPlace(false);fwPlace(fw.querySelector('[aria-pressed=true]'),false)});
+function selectTab(i){if(i===active||busy)return;const dir=i>active?1:-1;active=i;busy=true;
+ tabBtns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ indPlace();
+ const inner=$('#panelinner'),panel=$('#panel'),fromH=panel.offsetHeight;
+ if(reduced()){showPanel(i);busy=false;return}
+ inner.animate([{opacity:1,filter:'blur(0)',transform:'none'},
+  {opacity:0,filter:'blur(5px)',transform:`translateX(${-12*dir}px)`}],
+  {duration:150,easing:'cubic-bezier(0,0,.58,1)',fill:'forwards'}).onfinish=()=>{
+  showPanel(i);requestAnimationFrame(()=>{const toH=panel.offsetHeight;
+   panel.animate([{height:fromH+'px'},{height:toH+'px'}],{duration:450,easing:'cubic-bezier(.4,0,.1,1)'});
+   inner.animate([{opacity:0,filter:'blur(5px)',transform:`translateX(${12*dir}px)`},
+    {opacity:1,filter:'blur(0)',transform:'none'}],
+    {duration:300,easing:'cubic-bezier(.25,.1,.35,1)',fill:'forwards'}).onfinish=()=>busy=false})}}
+tablist.addEventListener('keydown',e=>{const cur=tabBtns.indexOf(document.activeElement);let i=null;
+ if(e.key==='ArrowRight')i=(cur+1)%3;if(e.key==='ArrowLeft')i=(cur+2)%3;
+ if(e.key==='Home')i=0;if(e.key==='End')i=2;
+ if(i!==null){e.preventDefault();tabBtns[i].focus()}
+ if((e.key==='Enter'||e.key===' ')&&cur>=0){e.preventDefault();selectTab(cur)}});
+
+/* Accordion: tinggi spring-ish + chevron */
+const ACC=[['Is it accessible?','Every primitive keeps its library’s accessibility.'],
+ ['Is it animated?','Yes, out of the box, with nothing to configure.'],
+ ['Can I style it?','Keep your components, your styles and your API.']];
+ACC.forEach(([q,a],idx)=>{
+ const d=document.createElement('div');d.className='acc';d.dataset.open=idx===1;
+ d.innerHTML=`<button aria-expanded="${idx===1}">${q}<span class="chev">⌄</span></button><div class="body"><p>${a}</p></div>`;
+ $('#acc').append(d);const body=d.querySelector('.body'),btn=d.querySelector('button');
+ const h=S(0);const apply=v=>body.style.height=v+'px';
+ requestAnimationFrame(()=>{h.x=idx===1?body.scrollHeight:0;apply(h.x)});
+ btn.onclick=()=>{const open=d.dataset.open!=='true';d.dataset.open=open;
+  btn.setAttribute('aria-expanded',open);
+  spring(h,open?body.scrollHeight:0,260,30,apply)}});
+
+/* Checkbox */
+[['Book the studio',true],['Send the estimate',true],['Pick a typeface',false]].forEach(([label,init])=>{
+ const b=document.createElement('button');b.className='check';b.role='checkbox';
+ b.setAttribute('aria-checked',init);
+ b.innerHTML=`<span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 4.8 9 10 3"/></svg></span><span class="lbl">${label}</span>`;
+ b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');
+ $('#checks').append(b)});
+
+/* Sliding number: kolom digit meluncur spring */
+let numVal=12665;const numEl=$('#bignum');
+function renderNum(animate=true){
+ const str=numVal.toLocaleString('en-US');
+ if(numEl.children.length!==str.length){numEl.innerHTML='';
+  [...str].forEach(ch=>{if(ch===','){const s=document.createElement('span');s.textContent=',';numEl.append(s);return}
+   const d=document.createElement('div');d.className='digit';
+   d.innerHTML='<div class="col">'+[...'0123456789'].map(n=>`<span>${n}</span>`).join('')+'</div>';
+   d._st=S(0);numEl.append(d)})}
+ const digits=[...numEl.querySelectorAll('.digit')];let di=0;
+ [...str].forEach(ch=>{if(ch===',')return;const d=digits[di++],col=d.querySelector('.col');
+  const target=-Number(ch)*1.1;
+  if(animate&&!reduced())spring(d._st,target,180,24,v=>col.style.transform=`translateY(${v}em)`);
+  else{d._st.x=target;col.style.transform=`translateY(${target}em)`}})}
+renderNum(false);
+const bumpNum=()=>{numVal+=Math.floor(40+Math.random()*220);renderNum()};
+$('#numbtn').onclick=bumpNum;
+
+/* Radio: dot spring pop */
+['Default','Comfortable','Compact'].forEach((label,i)=>{
+ const b=document.createElement('button');b.className='radio';b.role='radio';
+ b.setAttribute('aria-checked',i===0);
+ b.innerHTML=`<span class="ring"><i></i></span>${label}`;
+ const dot=b.querySelector('i'),st=S(i===0?1:0);
+ const apply=v=>dot.style.transform=`scale(${v})`;apply(st.x);b._set=on=>spring(st,on?1:0,420,22,apply);
+ b.onclick=()=>$$('#radios .radio').forEach(x=>{const on=x===b;x.setAttribute('aria-checked',on);x._set(on)});
+ $('#radios').append(b)});
+
+/* heart */
+$$('.heart').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+
+/* Toast stack */
+const toastMsgs=['Changes saved','Event created','Upload complete'];let toastIdx=0;
+function toast(msg){
+ const stack=$('#toaststack'),t=document.createElement('div');t.className='toast';
+ t.innerHTML=`<span>${msg||toastMsgs[toastIdx++%toastMsgs.length]}</span><button aria-label="Tutup toast">✕</button>`;
+ [...stack.children].forEach((c,i)=>{c.style.transform=`translateY(${-(i+1)*10}px) scale(${1-(i+1)*.04})`;c.style.opacity=.75});
+ stack.prepend(t);
+ if(!reduced())t.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],
+  {duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+ const kill=()=>{if(reduced()){t.remove();return}
+  t.animate([{opacity:1},{opacity:0,transform:'translateY(10px) scale(.97)'}],{duration:260,easing:'ease-in',fill:'forwards'})
+   .onfinish=()=>t.remove()};
+ t.querySelector('button').onclick=kill;setTimeout(kill,3600);
+ while(stack.children.length>3)stack.lastChild.remove();
 }
-function App(){
- return h(React.Fragment,null,
-  h('div',null,h(Tabs),
-   h('section',{className:'card'},h('h2',null,'Pasang di proyek shadcn/ui kamu'),
-    h('code',null,'npm install @animate-ui/react motion\nnpx shadcn@latest add tabs switch\nnpx @animate-ui/cli@latest animate tabs switch\n# semua komponen sekaligus: npx @animate-ui/cli@latest animate all'),
-    h('p',{className:'sub',style:{marginTop:10}},'CLI menukar import primitif (mis. dari radix-ui ke @animate-ui/react/primitives/radix-ui) dan membuang kelas animasi CSS yang digantikan Motion. Komponen, gaya, dan API kamu tetap.')),
-   h('section',{className:'card'},h('h2',null,'Skill untuk agen AI (homepage resmi)'),
-    h('p',{className:'sub'},'“Ask for motion in plain words.” Agen mencari fondasi tiap komponen, menganimasikannya dengan spring Animate UI, lalu memeriksa detailnya. Jalan di Claude Code, Cursor, Codex, dan agen pembaca skill lain.'),
-    h('code',null,'npx skills add imskyleen/animate-ui'))),
-  h('div',null,
-   h('section',{className:'card'},h('h2',null,'Switch — spring 300/25'),
-    h('p',{className:'sub'},'Tekan dan tahan: thumb meregang 16px → 19px. Lepas untuk berpindah sisi; warna track berubah seketika, tanpa fade.'),
-    h(SwitchRow,{label:'Mode pesawat',desc:'Contoh persis dari docs Switch',initial:false}),
-    h(SwitchRow,{label:'Wi-Fi',desc:'Terhubung ke jaringan studio',initial:true}),
-    h(SwitchRow,{label:'Notifikasi senyap',desc:'Bisukan bunyi di luar jam kerja',initial:false})),
-   h('section',{className:'card'},h('h2',null,'Parameter dari docs'),
-    h('table',null,h('tbody',null,
-     h('tr',null,h('td',null,'Tabs indikator'),h('td',null,'spring stiffness 300, damping 30')),
-     h('tr',null,h('td',null,'Tabs warna'),h('td',null,'200ms ease')),
-     h('tr',null,h('td',null,'Panel keluar'),h('td',null,'150ms cubic-bezier(0,0,0.58,1), blur 5px, geser 12px')),
-     h('tr',null,h('td',null,'Panel masuk'),h('td',null,'300ms cubic-bezier(0.25,0.1,0.35,1)')),
-     h('tr',null,h('td',null,'Tinggi panel'),h('td',null,'450ms cubic-bezier(0.4,0,0.1,1)')),
-     h('tr',null,h('td',null,'Switch thumb'),h('td',null,'spring 300/25, ditekan 16px→19px')),
-     h('tr',null,h('td',null,'Ukuran'),h('td',null,'TabsList h-8 p-[3px]; Switch 32×18.4px, thumb 16px')))))));
-}
-ReactDOM.createRoot(document.getElementById('root')).render(h(App));
-}
+$('#toastbtn').onclick=()=>toast();
+
+/* Progress */
+const prog=S(0);let progTimer=null;
+function runProgress(){clearInterval(progTimer);let target=0;
+ progTimer=setInterval(()=>{target=Math.min(100,target+Math.random()*16);
+  spring(prog,target,90,20,v=>{$('#fill').style.width=v+'%';$('#pct').textContent=Math.round(v)+'%'});
+  if(target>=100)clearInterval(progTimer)},420)}
+$('#progbtn').onclick=()=>{prog.x=0;runProgress()};
+runProgress();
+
+/* auto-demo playground: bergilir, berhenti saat user baru berinteraksi */
+const demos=[()=>selectTab((active+1)%3),()=>switchEls[0].toggle(),bumpNum,
+ ()=>{const b=$$('#radios .radio');b[Math.floor(Math.random()*3)].click()},
+ ()=>toast(),()=>{const bell=$('.bell');bell.classList.add('play');setTimeout(()=>bell.classList.remove('play'),750)}];
+let demoIdx=0,stageHover=false;
+$('#stage').addEventListener('pointerenter',()=>stageHover=true);
+$('#stage').addEventListener('pointerleave',()=>stageHover=false);
+if(!reduced())setInterval(()=>{if(document.hidden||stageHover||Date.now()-lastInteract<9000)return;
+ demos[demoIdx++%demos.length]()},3400);
 </script></body></html>

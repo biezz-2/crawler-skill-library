@@ -1,6 +1,6 @@
 # Dossier: 21st-dev
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
+Tanggal riset: 2026-12-15; bangun ulang 1:1 2026-12-16 (lihat bawah). Status fidelitas: **1:1 dengan deviasi tercatat**
 (alur galeri + copy prompt + perintah install sesuai situs resmi; kartu demo
 adalah contoh orisinal berlabel jelas, bukan katalog live 12.000+ komponen;
 screenshot sumber vs hasil dibandingkan pada audit 2026-12-15, lihat docs/audit-1-1/21st-dev.md).
@@ -70,7 +70,7 @@ berlabel contoh, dengan tautan ke 21st.dev.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Katalog live 12.000+ tidak direplikasi (akun/batas copy); 10 kartu
+1. Katalog live 12.000+ tidak direplikasi (akun/batas copy); 12 kartu
    contoh orisinal mewakili kategori nyata situs.
 2. Nama kreator pada kartu adalah handle contoh (`@contoh-…`), bukan
    kreator asli — menghindari atribusi palsu.
@@ -79,3 +79,50 @@ berlabel contoh, dengan tautan ke 21st.dev.
 4. Penghitung "2 copy/hari" disimulasikan lokal untuk menunjukkan batas
    Free; tidak terhubung akun.
 5. Perbandingan screenshot live dilakukan audit 2026-12-15: nav Library/Product/Pricing + Search ⌘K, CTA biru, frame aplikasi sidebar Explore + Top today ditiru; isi katalog tetap contoh.
+
+## Bangun ulang 1:1 — 2026-12-16 (web-ui #6)
+
+Sumber dibuka live 1440x900 (screenshot
+`docs/screenshots/webui-1-1/21st-dev-source.png`) dan token diukur dari
+computed style + CSS resmi: bg `oklch(.985 .001 286)`, fg
+`oklch(.17 .005 286)`, muted `oklch(.5 .01 286)`, primary
+`oklch(.485 .291 264.121)`, header 56px, H1 Inter 700 85px lh 1
+ls -0,05em, CTA lg h46 r10 15px/500, sekunder fg/6%, kontainer 1152,
+sidebar item h30 13px r7, search sidebar h32 bg fg/4,5%, frame luar
+abu sangat muda r40 + panel putih r20 [VERIFIED terukur].
+
+Penilaian jujur demo lama: hero sudah dekat, tapi bukan 1:1 — bg krem
+`#faf9f5` (sumber putih-abu), H1 800, baris statistik + paragraf
+disclaimer karangan mengotori hero, kuota simulasi di nav, kartu
+berbingkai generik 2 kolom dengan tombol permanen (sumber: thumbnail
+gelap 3 kolom, ghost numeral peringkat 1-3, meta minimal), tanpa
+seksi Categories/builders/FAQ sumber. Generik, bukan AI slop penuh.
+
+Demo baru meniru urutan sumber: nav Library/Product/Pricing + Search
+⌘K + Log in + CTA biru; hero persis; frame aplikasi (sidebar Explore
+lengkap + Publish, Top today berperingkat ghost numeral, New &
+noteworthy, Categories berangka homepage yang benar-benar memfilter);
+Used by 5,194,947 builders (garis bawah biru); More than components
+(544/1.085/429/17.579/138); Built for how you ship (jendela kode
+shimmer-button.tsx persis homepage, 25.431 installs minggu ini, 454
+bookmark, list Landing v2/Inspiration); pricing; FAQ persis homepage;
+closing gelap Get started today. Interaksi nyata terverifikasi
+headless: command palette ⌘K (cari + panah + Enter membuka detail),
+overlay Copy prompt/Install CLI saat hover/fokus, clipboard asli +
+gerbang kuota 2/hari (copy ketiga ditolak), bookmark ke list hidup,
+filter kategori (Navigation = 2 kartu; kategori tanpa kartu contoh
+menampilkan keadaan kosong jujur), 0 error JS, overflow-x 0 di
+1440 dan 390. Bug ditemukan+diperebaiki saat verifikasi: Enter di
+palette sempat mengaktifkan tombol Copy prompt dialog (auto-copy);
+fokus dialog kini ke dialog itu sendiri.
+
+Deviasi tersisa: (1) 12 kartu contoh orisinal @contoh-… menggantikan
+katalog live; thumbnail adalah pratinjau hidup buatan sendiri, bukan
+screenshot komponen kreator. (2) Label demo + kuota simulasi di dalam
+frame (sumber tidak punya) — disengaja demi kejujuran. (3) Font
+General Sans/Inter sumber tidak dibundel (lisensi); stack sistem
+mendekati. (4) Logo glyph digambar ulang geometris sederhana, bukan
+aset logo asli. (5) Nama tim di seksi builders sebagaimana ditampilkan
+homepage; angka live per 2026-12-16. Screenshot hasil:
+`docs/screenshots/webui-1-1/21st-dev-result.png` (1440x900),
+`demos/21st-dev/screenshot.png` diperbarui (1200x800).

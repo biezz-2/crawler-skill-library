@@ -83,3 +83,84 @@ core dan addons. Dua salinan three berbeda versi dalam satu halaman merusak
 - Tanggal rilis persis r187 dan isi manual terbaru (halaman manual tidak
   terbaca langsung) [GUESS bila dikutip lebih jauh dari ini].
 - Performa FPS di perangkat pengguna — HUD mengukurnya live, tidak diklaim.
+
+## Audit gelombang web-ui 1:1 — 2026-12-16
+
+Catatan sumber: `resolved_url` katalog entri ini adalah
+https://github.com/mrdoob/three.js, tetapi gelombang ini menilai rasa situs
+asli https://threejs.org/ (halaman utama). Keduanya dibuka/diukur; katalog
+tidak diubah pada gelombang ini.
+
+### Vonis demo lama: generik (AI slop templat dashboard)
+
+Screenshot demo lama 1440×900 dibandingkan sumber: dashboard gelap
+`#101216`, kicker "WEB-UI · DEEP DIVE", kartu radius 14px, aksen
+`#8fb4ff`/`#2563eb` (bukan biru sumber `#049EF4`), font system-ui (bukan
+Roboto Mono), komposisi klise bola kaca transmisi + cincin logam + pedestal,
+slider material generik. Cacat visual nyata: poster SVG bocor tampil di bawah
+canvas dan `<code>vendor/</code>` inline melebar jadi blok. Tidak ada satu pun
+ciri threejs.org (panel putih 300px, grid thumbnail edge-to-edge, mono biru).
+Scene-nya sendiri asli (three r187 vendor), yang generik adalah kulitnya.
+
+### Token sumber terukur (threejs.org/files/main.css, diunduh 2026-12-16)
+
+- `--panel-width:300px` (360px ≥1700px), `--header-height:48px`,
+  `--panel-padding:16px`, `--font-size:16px` (html 15px), `--line-height:26px`.
+- `--color-blue:#049EF4`, `--text-color:#444`, `--secondary-text-color:#9e9e9e`,
+  `--border-color:#E8E8E8`, latar `#fff`; dark: `#222/#bbb/#666/#444`.
+- Font Roboto Mono 400/500; h1 18/24 weight 500 biru; badge versi border biru
+  radius 4px; h2 15px biru weight 500, margin-top 18px (home), ul margin-bottom
+  20px, link `#444` hover biru.
+- `#projects`: grid 6 kolom (7 ≥1500, 8 ≥1700, 9 ≥1900, 5 ≤1100, 4 ≤900,
+  3 ≤700, 2 ≤640), img aspect 200/150, hover `transform:scale(1.08)`
+  transisi 0.15s, tanpa gap/label.
+- Pill "submit project": fixed bottom/right 16px, radius 25px, padding
+  12px 20px, putih, shadow `0 0 4px rgba(0,0,0,.15)`, teks biru weight 500;
+  dialog popover 380px radius 12px.
+- Mobile ≤640px: header 56px + tombol expand, panel jadi drawer kanan
+  `calc(100vw - 60px)` max 360px dengan scrim.
+
+Screenshot sumber 1440×900: Chromium headless tidak bisa menembus proxy
+egress VM, jadi halaman sumber dimirror persis via curl (index.html +
+main.css + Roboto Mono + 60 thumbnail pertama) lalu dirender lokal — pikselnya
+render asli berkas sumber, bukan rekonstruksi. Thumbnail hanya untuk
+screenshot bukti di `docs/screenshots/webui-1-1/three-js-source.png`, tidak
+masuk demo.
+
+### Demo baru
+
+Layout/token di atas dipakai persis. Grid tidak memakai thumbnail proyek
+pihak ketiga (tidak berlisensi untuk disalin): 72 tile = scene three.js
+r187 asli dari `vendor/` lokal, dirender satu `WebGLRenderer` dengan scissor
+viewport per tile terlihat (12 arketipe prosedural: torus knot
+MeshNormalMaterial, icosahedron+wireframe, instanced boxes wave, points
+sphere, torus rings, wireframe terrain, instanced cones, clearcoat sphere,
+helix, circular bars, octahedron, tube curve; palet seed deterministik,
+kontras fg/bg dijaga). Hover tile = zoom kamera 1.08/0.15s (padanan scale
+sumber), klik tile = viewer overlay OrbitControls (damping 0.05, jarak
+2.2–10, Esc tutup, deep-link `#tile-N`). Badge versi diisi dari
+`THREE.REVISION` live (r187), readout panel membaca fps nyata. Panel memuat
+seksi/link persis sumber plus seksi tambahan "Demo ini" (jeda animasi, acak
+palet, catatan) — deviasi tercatat. Roboto Mono woff2 divendor
+(Apache-2.0, dicatat di `vendor/NOTICE.md`). `prefers-reduced-motion`
+menjeda animasi; dark mode mengikuti token sumber.
+
+### Verifikasi
+
+- Screenshot 1440×900 sumber vs hasil berdampingan di
+  `docs/screenshots/webui-1-1/three-js-source.png` /
+  `three-js-result.png`; `demos/three-js/screenshot.png` diperbarui.
+- Overlay `#tile-4` dan mobile 390×844 dirender headless tanpa cacat layout.
+- Console headless bersih (selain peringatan swiftshader); readout DOM:
+  `three r187 · 72 tile live`. FPS headless swiftshader tidak mewakili GPU
+  nyata — tidak diklaim.
+- Tidak menyentuh `data/catalog.json`, `index.html`, atau `assets/` bersama.
+
+### Deviasi jujur tersisa
+
+1. Isi grid berbeda total dari sumber (scene live prosedural vs thumbnail
+   proyek komunitas) — disengaja, alasan lisensi; rasa/layout sama.
+2. Seksi "Demo ini" + label tile saat hover tidak ada di sumber.
+3. Hover zoom kamera, bukan scale gambar; efek visual setara, mekanik beda.
+4. Panel demo tidak punya search/filter seperti halaman docs/examples sumber
+   (halaman utama sumber juga tidak menampilkannya).

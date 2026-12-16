@@ -166,3 +166,67 @@ https://magicui.design/.
 - Registry shine-border/border-beam tidak berhasil dibuka ulang pada audit
   ini (429 dari layanan fetch); parameter dossier sebelumnya tetap dipakai
   dan ditandai belum terverifikasi ulang. Detail: `docs/audit-1-1/magic-ui.md`.
+
+## Bangun ulang web-ui 1:1 2026-12-16
+
+Sumber dibuka ulang hari ini [VERIFIED fetch resmi]: homepage
+https://magicui.design/ (badge “🎉 Introducing Dither”, H1, lead 150+,
+Showcase 21 entri ×4, Twitter, YouTube — sama seperti audit 2026-12-15) dan
+delapan registry penuh: marquee, border-beam, animated-shiny-text,
+number-ticker, magic-card, shine-border, animated-beam, bento-grid.
+Screenshot live 1440×900 dari VM gagal lagi (`ERR_TUNNEL_CONNECTION_FAILED`,
+dicoba `--no-proxy-server` + proxy eksplisit): 
+`docs/screenshots/webui-1-1/magic-ui-source.png` adalah **kartu bukti
+berlabel jujur**, bukan screenshot live; hasil demo
+`docs/screenshots/webui-1-1/magic-ui-result.png` 1440×900 asli, dan
+`demos/magic-ui/screenshot.png` diperbarui 1200×800.
+
+Vonis demo lama: bukan AI slop parah (bersih, token shadcn), tetapi generik
+(glow hero karangan, chip huruf berwarna karangan, stage dot-grid, kartu
+Magic gelap) dan tiga kesalahan teknis terhadap registry:
+1. Shine Border memakai conic-gradient berputar [GUESS lama] — registry
+   sebenarnya `radial-gradient(transparent,transparent,<shineColor>,
+   transparent,transparent)`, `background-size:300% 300%`, mask xor
+   padding=borderWidth, `animate-shine: shine var(--duration) infinite
+   linear`, keyframes `0%:0% 0% → 50%:100% 100% → 0% 0%` [VERIFIED
+   2026-12-16]. Demo kini persis itu; deviasi Shine Border lama **gugur**.
+2. Animated Beam memakai stroke-dashoffset linear — registry sebenarnya
+   jalur kuadratik `M start Q (midX, startY-curvature) end` dari pusat node
+   (ResizeObserver), gradien `userSpaceOnUse` x1 10%→110% / x2 0%→100%
+   (reverse 90%→-10% / 100%→0%), ease `[0.16,1,0.3,1]`, stop
+   start transparan → start → stop 32,5% → stop 100% transparan
+   [VERIFIED]. Demo kini meniru persis (rAF + easing kubik yang sama).
+3. Magic Card kartu gelap + spotlight hanya saat hover — registry kartu
+   `var(--color-background)`, border radial `#9E7AFF→#FE8BBB→border`,
+   overlay inset-px opacity 0,8 selalu (reset -200px saat leave/blur/
+   hidden), plus mode orb. Demo kini terang/gelap mengikuti tema dan
+   kedua mode (gradient + orb spring 250/30/0,6, visibilitas 300/35,
+   blur 60, 420px, #ee4f27→#6b21ef 90°, blend multiply/screen) [VERIFIED].
+
+Bento Grid kini dibangun (sebelumnya hanya didokumentasikan):
+`grid auto-rows-[22rem] grid-cols-3 gap-4`, kartu rounded-xl shadow
+`0 0 0 1px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.05),0 12px 24px
+rgba(0,0,0,.05)`, hover lg konten -translate-y-10 / ikon scale-75 / CTA
+muncul / overlay bg-black/3, dependensi `@radix-ui/react-icons` + button
+[VERIFIED registry]. Isi kartu contoh docs (Save your files, Notifications,
+Integrations “Supports 100+ integrations”, Calendar); latarnya komponen
+Magic UI lain, bukan aset docs asli.
+
+Interaksi nyata yang ditambahkan: kontrol prop Marquee
+(pauseOnHover/reverse/--duration), Border Beam (duration, beam kedua
+reverse), Number Ticker putar ulang, Magic Card mode gradient/orb,
+Shine Border shineColor string/array + duration, Animated Beam
+curvature/reverse/duration, salin perintah instalasi per komponen, tema
+terang/gelap. Default semua kontrol = default registry.
+
+Deviasi tersisa (jujur): bukan React/Tailwind/Motion (fisika/CSS setara
+terukur); logo showcase kartu teks nama+keterangan, bukan SVG asli; 8 dari
+150+ komponen; Twitter/YouTube homepage tidak dibangun; teks penjelas
+Bahasa Indonesia; delay negatif kecil pada beam/shine/shiny agar terlihat
+di frame pertama screenshot (setara initialOffset pada Border Beam);
+screenshot sumber live masih terhalang proxy VM. Lisensi/deskripsi
+katalog diperbaiki saat integrasi gelombang 1 menjadi MIT + deskripsi
+dari dossier ini (verification partial menjadi verified). Verifikasi: screenshot 1440×900 +
+1200×800 + mobile 390×844 + halaman penuh diperiksa visual, DOM headless
+84 kartu showcase (21×4), ticker final 150/40/6 pada mode static,
+`scripts/validate.py` 0 error.

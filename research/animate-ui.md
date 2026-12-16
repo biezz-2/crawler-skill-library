@@ -104,3 +104,44 @@ lalu `npx shadcn@latest add tabs` (atau `switch`), lalu
 ## Audit 1:1 2026-12-15 (clean-room)
 
 Homepage + docs Tabs/Switch + repo dibuka ulang (fetch teks resmi): tagline "Swap the import…", spring 300/30 & 300/25, panel box-stays, keyboard Base UI panah=fokus Enter/Space=pilih, lisensi MIT + Commons Clause [VERIFIED]. Baru di homepage: skill agen `npx skills add imskyleen/animate-ui`. Demo diperbaiki tanpa menyalin source mereka: blok install `white-space:pre-wrap` (baris sebelumnya menyatu), isi panel kembali ke contoh docs diterjemahkan, animasi hanya isi panel (kotak tetap), keyboard Base UI, stretch Switch menambatkan tepi luar di sisi kanan + `isPressed` keyboard, kartu skill agen. Detail: `docs/audit-1-1/animate-ui.md`.
+
+## Bangun ulang web-ui 1:1 — 2026-12-16
+
+Vonis demo lama: **generik/AI-slop rasa** — kartu krem `#f6f6f4`, aksen biru
+`#2563eb`, kicker mono, tabel parameter sebagai isi utama; tidak ada jejak
+homepage Animate UI yang putih monokrom. Parameter spring-nya benar, rasanya
+bukan Animate UI.
+
+Sumber dibuka live 2026-12-16 (screenshot 1440×900 settled via CDP):
+`docs/screenshots/webui-1-1/animate-ui-source.png` vs hasil
+`animate-ui-result.png`. Homepage kini: toggle React/Vue, H1 "Animate your
+<kata berputar abu: shadcn/ui/Base UI/Radix UI/React Aria> components in one
+command", tab package manager npm/pnpm/yarn/bun + kotak perintah salin,
+tombol Get started/Browse primitives, playground "Every primitive, alive."
+(kartu miring mengorbit tanda segitiga hitam besar: Switch, Tabs, Accordion,
+Checkbox, Sliding Number 12,665 installs, Radio Group, Icons, Toast,
+Progress), lalu skill "Ask for motion in plain words." Bintang GitHub
+terukur 5.351 hari itu.
+
+Token terukur [VERIFIED computed style + CSS resmi]: font Outfit, H1
+60px/500 lh 60, sub 18/28 `#737373`, header 80px, tombol h-40 radius 10px
+14px/500, bg `#fff`, fg `#0a0a0a`, muted `#f5f5f5`, border `#e5e5e5`,
+radius `.625rem`; dark bg `#0a0a0a`, muted `#262626`, muted-fg `#a1a1a1`.
+
+Demo dibangun ulang clean-room meniru struktur/rasa itu: hero kata berputar
+blur-swap, pill React/Vue thumb spring, tab PM mengganti perintah + salin
+nyata, playground orbit 9 kartu interaktif penuh (Switch 300/25 stretch
+16→19, Tabs 300/30 panel blur docs, Accordion, Checkbox gambar-centang,
+Sliding Number kolom digit spring, Radio dot spring, Icons bell/heart/gear,
+Toast stack, Progress), auto-demo bergilir yang berhenti saat user
+berinteraksi, seksi skill, tema gelap token resmi, tabel parameter di bawah.
+Font Outfit 400/500/600 divendor lokal (SIL OFL 1.1,
+`vendor/LICENSE-Outfit.txt`); tanda segitiga digambar ulang generik.
+
+Deviasi tersisa: (1) kartu playground diam miring + hover meluruskan, sumber
+mengorbit/berputar terus dengan blur kedalaman — dipilih agar tiap komponen
+benar-benar bisa dimainkan; (2) toggle Vue hanya memindah pill + toast jujur
+(demo fokus React, perilaku Vue sumber tidak dikarang); (3) bukan
+Motion/Radix/Base UI/React Aria — spring integrator ditulis ulang, angka
+docs dipertahankan; (4) logo mark generik, bukan aset resmi; (5) subjudul &
+penjelasan Bahasa Indonesia, frasa khas sumber dipertahankan Inggris.
