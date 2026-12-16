@@ -1,94 +1,165 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ekstraksi Skill dari Video Trading Observers — Demo Histori</title><style>
-:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--aksen2:#4ade80;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6}
+:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--aksen2:#4ade80;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6;--gelap:#1a1712;--merah:#b91c1c;--kuning:#92400e}
 *{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-.wrap{max-width:1060px;margin:0 auto;padding:26px 22px 60px}
-header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:18px}
 .lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:var(--aksen);font-weight:700}
 h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4.4vw,40px);margin:6px 0 8px;line-height:1.12}
 .badge{display:inline-block;background:var(--aksen);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;vertical-align:middle}
 .meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--redup);margin-top:8px;word-break:break-all}
-h2{font-family:Georgia,serif;font-size:22px;margin:32px 0 10px}
-p{max-width:74ch}.redup{color:var(--redup)}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+h2{font-family:Georgia,serif;font-size:23px;margin:36px 0 6px}h2 .no{color:var(--aksen);font-family:ui-monospace,monospace;font-size:14px;letter-spacing:.15em;display:block}
+p{max-width:76ch}.redup{color:var(--redup)}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;word-break:break-all}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--tinta);border-bottom:1px solid var(--garis);margin:18px 0 6px}
 .stat{padding:12px 14px 12px 0}.stat b{display:block;font-size:26px;color:var(--aksen);font-family:Georgia,serif}
 .stat span{font:700 10.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--redup)}
 .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px}
 button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:7px 16px;font-weight:600}
 button:hover{background:#efe6cf}button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
-button:focus-visible,.frame:focus-visible,.seksi:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
 .baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.timeline{background:#1a1712;border-radius:14px;padding:18px 16px 12px}
-.tl-track{display:flex;gap:5px;align-items:flex-end;height:92px}
-.frame{flex:1;background:linear-gradient(180deg,#453d2e,#2a251c);border:1px solid #5a5040;border-radius:5px 5px 0 0;cursor:pointer;padding:0;min-width:0}
-.frame:hover{background:#1d5c38}.frame.aktif{background:var(--aksen2);border-color:var(--aksen2)}
-.tl-labels{display:flex;gap:5px;margin-top:7px}
-.tl-labels span{flex:1;text-align:center;font:600 10px ui-monospace,monospace;color:#b7ab90;min-width:0}
+table{width:100%;border-collapse:collapse;background:var(--kartu);border:1px solid var(--garis);font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--garis);vertical-align:top}
+th{font:700 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--redup)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fbf6e8}tbody tr.terpilih{background:#e9f5ec;box-shadow:inset 3px 0 0 var(--aksen)}
+td.angka,th.angka{text-align:right;font-family:ui-monospace,monospace;white-space:nowrap}
+.pill{display:inline-block;font:700 11px ui-monospace,monospace;padding:2px 9px;border-radius:99px;border:1px solid var(--garis)}
+.pill.tidak{color:var(--merah);border-color:#f0c4c4;background:#fdf0f0}.pill.ya{color:var(--aksen);border-color:#bfe3cc;background:#eef8f1}
+.gelap{background:var(--gelap);color:#efe8d8;border-radius:14px;padding:18px 16px 14px}
+.wave{display:flex;gap:1px;align-items:flex-end;height:110px}
+.wave button{flex:1;min-width:0;border:0;border-radius:2px 2px 0 0;background:#5a5040;padding:0;cursor:pointer}
+.wave button:hover{background:#2f7d4f}.wave button.aktif{background:var(--aksen2)}
+.wave button.penuh{box-shadow:inset 0 3px 0 #f5efe3}
+.tl-labels{display:flex;justify-content:space-between;font:600 10.5px ui-monospace,monospace;color:#b7ab90;margin-top:7px}
+input[type=range]{width:100%;accent-color:var(--aksen2)}
+input[type=search],textarea{font:inherit;background:var(--kartu);border:1.5px solid var(--garis);border-radius:10px;padding:9px 12px;color:var(--tinta)}
+textarea{width:100%;font-family:ui-monospace,monospace;font-size:13px;line-height:1.5}
 .obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
 .obs{background:var(--kartu);border:1px solid var(--garis);border-top:4px solid var(--aksen);border-radius:10px;padding:14px}
 .obs b{display:block;font-size:15px;margin-bottom:5px}.obs p{margin:0;font-size:13.5px;color:#443d30}
-.obs .no{font:700 11px ui-monospace,monospace;color:var(--aksen);letter-spacing:.14em}
+.obs .no{font:700 10px ui-monospace,monospace;color:var(--aksen);letter-spacing:.04em;white-space:nowrap}
 .seksi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
-.seksi{border:1px solid var(--garis);background:var(--kartu);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13px;text-align:left;border-radius:10px;font-weight:400}
+.seksi{border:1px solid var(--garis);background:var(--kartu);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13px;text-align:left;font-weight:400}
 .seksi:hover{border-color:var(--aksen);background:#fbf6e8}
 .seksi b{font-family:ui-monospace,monospace;color:var(--aksen);font-size:12px}
 .seksi .tag{display:block;font-family:ui-monospace,monospace;font-weight:700;font-size:13.5px;margin:2px 0;word-break:break-all}
 .seksi .grup{color:var(--redup);font-size:11.5px}
 .seksi.sembunyi{display:none}.seksi.terpilih{border-color:var(--aksen);box-shadow:inset 0 0 0 1px var(--aksen)}
-@media(max-width:480px){.wrap{padding:18px 14px 44px}.tl-labels span{font-size:8.5px}}
+.seksi.dikeluarkan{border-style:dashed;opacity:.75}
+.vonis{border-radius:12px;padding:14px 16px;border:1.5px solid var(--garis);background:var(--kartu)}
+.vonis.blokir{border-color:#f0c4c4;background:#fdf3f3}.vonis.blokir b{color:var(--merah)}
+.vonis.boleh{border-color:#bfe3cc;background:#f0f9f3}.vonis.boleh b{color:var(--aksen)}
+.vonis.syarat{border-color:#ecd9ae;background:#fdf8ec}.vonis.syarat b{color:var(--kuning)}
+.progres{height:10px;background:#e7dcc2;border-radius:99px;overflow:hidden}.progres i{display:block;height:100%;background:var(--aksen);width:0;transition:width .25s}
+.cek-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;font-size:13.5px}
+.cek-grid div{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:9px 12px}
+.cek-grid .ok{color:var(--aksen);font-weight:700}.cek-grid .kurang{color:var(--merah);font-weight:700}
+@media(max-width:560px){.wrap{padding:18px 14px 44px}td.angka{white-space:normal}table{font-size:13px}th,td{padding:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 footer{margin-top:36px;border-top:1px solid var(--garis);padding-top:12px;font-size:13px;color:var(--redup)}
 </style></head><body><div class="wrap">
 <header><div class="lbl">HISTORI · ARTEFAK MARINGAI</div>
 <h1>Ekstraksi Skill dari Video Trading Observers <span class="badge">selesai</span></h1>
-<div class="meta">path asli: ~/workspace/video-skill-extract · skill hasil: ~/workspace/custom-skills/trading_bot_observers/SKILL.md</div></header>
+<div class="meta">path asli: ~/workspace/video-skill-extract · skill hasil: ~/workspace/custom-skills/trading_bot_observers/SKILL.md (19.811 B, 3.077 kata, 0 em dash)</div></header>
 
-<p>Video X 117,7 detik (1440×2160, 30 fps) menggulir satu dokumen prompt “bot-observers” sambil menyorot tiap section bergantian. Ekstraksinya membaca teks frame resolusi penuh, bukan transkrip suara: audionya terbukti hanya musik bed tanpa narasi. Hasilnya skill <code>trading_bot_observers</code> — lima observer read-only yang tidak pernah trading; strategi tetap milik pengguna. Ini demo pola ekstraksinya, <b>bukan saran finansial</b>, dan frame/video pihak ketiga tidak ditampilkan di sini.</p>
+<p>Video X 117,7 detik (1440×2160, 30 fps, unggahan Hrundel75 2026-12-14) menggulir satu dokumen prompt “bot-observers” sambil menyorot tiap section bergantian. Ekstraksinya membaca teks frame resolusi penuh, bukan transkrip suara: audionya terbukti hanya musik bed tanpa narasi. Hasilnya skill <code>trading_bot_observers</code> — lima observer read-only yang tidak pernah trading; strategi tetap milik pengguna. Ini demo pola ekstraksi dan batas skill hasilnya, <b>bukan saran finansial</b>, dan frame/video pihak ketiga tidak ditampilkan di sini.</p>
 
 <div class="stats">
 <div class="stat"><b>117,7 dtk</b><span>durasi video sumber</span></div>
 <div class="stat"><b>118</b><span>frame 1 fps</span></div>
-<div class="stat"><b>13</b><span>frame penuh ±10 dtk</span></div>
-<div class="stat"><b>6</b><span>sheet kontak</span></div>
-<div class="stat"><b>41</b><span>tag section tercatat urut</span></div>
+<div class="stat"><b>13</b><span>frame penuh 1440×2160</span></div>
+<div class="stat"><b>6</b><span>sheet kontak 1440×1808</span></div>
+<div class="stat"><b>41</b><span>tag section urut</span></div>
 <div class="stat"><b>0</b><span>narasi audio 16 kHz</span></div>
 </div>
 
-<h2>Timeline frame penuh</h2>
-<div class="timeline"><div class="tl-track" id="tl"></div><div class="tl-labels" id="tlLabels"></div></div>
-<p class="redup" id="tlNote">13 titik baca resolusi penuh, kira-kira tiap 10 detik. Klik satu titik. Batang adalah penanda waktu, bukan gambar frame aslinya.</p>
-<div class="kartu"><b>Temuan audio:</b> <code>audio16k.wav</code> (PCM 16 kHz mono, 117,702 dtk) isinya musik bed saja, tidak ada narasi. Seluruh isi skill berasal dari teks yang tergulir di frame, bukan dari suara — jadi ekstraksi yang benar adalah baca frame, bukan speech-to-text.</div>
+<h2 id="pipeline"><span class="no">01 · PIPELINE</span>Inventaris artefak ekstraksi</h2>
+<p>Alur aslinya: unduh video + metadata, ekstrak frame 1 fps dan frame penuh, baca 41 tag dari frame, cek audio, tulis skill terstruktur tanpa em dash. Klik baris untuk detail dan status lisensinya. Ukuran di bawah terukur ulang dari disk 2026-12-16.</p>
+<div style="overflow-x:auto"><table id="inventaris"><thead><tr><th>Artefak</th><th class="angka">Isi</th><th class="angka">Ukuran</th><th>Masuk repo publik?</th></tr></thead><tbody></tbody></table></div>
+<div class="kartu" id="invDetail" style="margin-top:12px" aria-live="polite"></div>
 
-<h2>Lima observer read-only</h2>
+<h2 id="audio"><span class="no">02 · BUKTI AUDIO</span>Waveform RMS nyata per detik</h2>
+<p>Batang di bawah bukan gambar hiasan: tinggi tiap batang adalah RMS terukur dari <code>audio16k.wav</code> (PCM 16 kHz mono, 117,702 dtk) per detik, dihitung ulang dari berkas aslinya. Garis putih di atas batang menandai 13 titik frame penuh (<code>full/t002.jpg</code> … <code>t117.jpg</code>). Geser slider atau klik batang untuk memeriksa detik tertentu.</p>
+<div class="gelap">
+<div class="wave" id="wave" role="group" aria-label="RMS audio per detik"></div>
+<div class="tl-labels"><span>0d</span><span>30d</span><span>60d</span><span>90d</span><span>117d</span></div>
+<input type="range" id="geser" min="0" max="117" step="1" value="2" aria-label="Pilih detik">
+<div id="waveNote" aria-live="polite" style="font-size:14px"></div>
+</div>
+<p class="redup">Temuan dossier: isi audio musik bed saja, tidak ada narasi untuk ditranskrip — jadi ekstraksi yang benar adalah baca teks frame, bukan speech-to-text. RMS hanya membuktikan level suara per detik; kesimpulan “tanpa narasi” berasal dari pemeriksaan audio saat ekstraksi, bukan dari grafik ini. Frame aslinya milik pihak ketiga dan tidak ditampilkan.</p>
+
+<h2 id="hasil"><span class="no">03 · HASIL</span>Lima observer read-only</h2>
 <div class="obs-grid" id="obs"></div>
-<p class="redup">Batas keras dari skill hasil: observer menonton, merekonstruksi, mengukur, mengusulkan — tidak pernah menempatkan/membatalkan order, tidak meminta seed phrase atau secret, dan setiap perubahan yang diusulkan menunggu persetujuan pengguna. Mode awalnya PREPARE, sebelum bot pertama ada.</p>
+<p class="redup">Batas keras dari skill hasil: observer menonton, merekonstruksi, mengukur, mengusulkan — tidak pernah menempatkan/membatalkan order, tidak meminta seed phrase atau secret, dan setiap perubahan yang diusulkan menunggu persetujuan pengguna. Mode awalnya PREPARE, sebelum bot pertama ada; event store SQLite append-only; fixture dipisah dari riwayat performa bot sungguhan.</p>
 
-<h2>41 tag section, persis urutan video</h2>
-<p>Daftar tag di bawah disalin urut dari inventaris sumber di skill hasil ekstraksi. Tag pertama <code>prompt</code> adalah pembuka dokumen; tag terakhir <code>reference</code> adalah promosi referral di video dan <b>sengaja dikeluarkan</b> dari workflow observer. Jadi 40 section isi di antara keduanya — angka “40 section” katalog berasal dari sini. Saring per fase skill hasil (12 heading, termasuk inventaris sumber).</p>
+<h2 id="cakupan"><span class="no">04 · CAKUPAN</span>41 tag section, persis urutan video</h2>
+<p>Daftar tag disalin urut dari inventaris sumber di skill hasil. Tag pertama <code>prompt</code> pembuka dokumen; tag terakhir <code>reference</code> promosi referral yang <b>sengaja dikeluarkan</b> dari workflow (tautannya tidak direproduksi). Jadi 40 section isi di antaranya — asal angka “40 section” katalog. Saring per fase, cari tag, klik untuk detail, dan tandai yang sudah kamu petakan untuk melihat cakupanmu.</p>
+<div class="baris" style="margin-bottom:10px">
+<input type="search" id="cari" placeholder="Cari tag, mis. drift" aria-label="Cari tag" style="flex:1;min-width:180px">
+<span class="redup" id="hitungTag" aria-live="polite"></span></div>
 <div class="baris" id="filters" style="margin-bottom:12px"></div>
 <div class="seksi-grid" id="seksi"></div>
 <div class="kartu" id="seksiDetail" style="margin-top:14px" aria-live="polite">Klik satu tag untuk melihat fase skill hasil tempat ia mendarat.</div>
+<div style="margin-top:14px"><div class="baris" style="justify-content:space-between"><b>Cakupan pemetaanmu</b><span id="cakupanTeks">0 / 40 section isi ditandai</span></div>
+<div class="progres" style="margin-top:6px"><i id="cakupanBar"></i></div>
+<p class="redup" style="font-size:13px">Penanda hanya di halaman ini (tidak disimpan). <code>reference</code> tidak dihitung karena dikeluarkan dari workflow.</p></div>
 
-<footer>Demo rekonstruksi interaktif dari artefak nyata di workspace Maringai. Video/frame milik pengunggah X tidak disalin ke repo publik; skill hasil ekstraksi adalah parafrase terstruktur milik Maringai. Dossier: <code>research/hist-video-skill-extract-trading.md</code>.</footer>
+<h2 id="batas"><span class="no">05 · BATAS KERAS</span>Cek tindakan observer</h2>
+<p>Pilih tindakan; vonisnya mengikuti aturan otoritas persis di skill hasil. Ini pemeriksa aturan, bukan alat trading: tidak ada order, harga, atau klaim hasil di demo ini.</p>
+<div class="baris" id="aksi" style="margin-bottom:12px"></div>
+<div class="vonis" id="aksiVonis" aria-live="polite">Pilih satu tindakan di atas.</div>
+
+<h2 id="kontrak"><span class="no">06 · KONTRAK DATA</span>Validator event observer</h2>
+<p>Skill hasil mewajibkan tiap record membawa field kontrak tertentu. Contoh di bawah <b>fiksi berlabel</b> untuk demonstrasi (sesuai aturan skill: fixture tidak masuk riwayat performa). Sunting JSON-nya — hapus satu field, misalnya — lalu validasi ulang.</p>
+<textarea id="eventJson" rows="14" spellcheck="false" aria-label="JSON event contoh fiksi"></textarea>
+<div class="baris" style="margin:10px 0"><button type="button" id="validasi" class="aktif">Validasi event</button>
+<button type="button" id="rusak">Hapus config_hash + received_at</button>
+<button type="button" id="pulih">Pulihkan contoh utuh</button></div>
+<div id="eventHasil" aria-live="polite"></div>
+
+<footer>Demo rekonstruksi interaktif dari artefak nyata di workspace Maringai. Video/frame milik pengunggah X tidak disalin ke repo publik; skill hasil ekstraksi adalah parafrase terstruktur milik Maringai. Bukan saran finansial. Dossier: <code>research/hist-video-skill-extract-trading.md</code>.</footer>
 </div><script>
-const tl=document.getElementById('tl'),labels=document.getElementById('tlLabels'),note=document.getElementById('tlNote');
-for(let i=0;i<13;i++){const t=Math.min(i*10,117);
- const f=document.createElement('button');f.className='frame';f.type='button';
- f.style.height=(38+((i*29)%52))+'px';f.setAttribute('aria-label','Frame penuh sekitar detik '+t);
- f.onclick=()=>{[...tl.children].forEach(x=>x.classList.remove('aktif'));f.classList.add('aktif');
-  note.textContent='Sekitar detik '+t+': frame resolusi penuh dibaca, tag section yang tersorot dicatat dan diurutkan. Frame aslinya milik pihak ketiga dan tidak ditampilkan.'};
- tl.appendChild(f);
- const s=document.createElement('span');s.textContent=t+'d';labels.appendChild(s);}
+const $=id=>document.getElementById(id);
+const INV=[
+ ["source.mp4","1440×2160 · 30 fps · 117,701 dtk","50.162.688 B",0,"Video sumber milik pengunggah X. Jangan salin ke repo publik; demo ini tidak menampilkan frame-nya."],
+ ["source.info.json","metadata unduhan","11.572 B",0,"Metadata sumber (pengunggah, durasi, URL status). Dipakai untuk atribusi di dossier, bukan diterbitkan ulang sebagai konten."],
+ ["frames1s/","118 frame f001–f118","4.067.588 B",0,"Satu frame per detik untuk memetakan guliran dokumen. Turunan video pihak ketiga, tetap di disk lokal."],
+ ["full/","13 frame t002–t117, 1440×2160","6.793.186 B",0,"Frame resolusi penuh kira-kira tiap 10 detik; dari sinilah teks 41 tag dibaca. Ukuran per frame 463.138–552.896 B."],
+ ["sheets/","6 sheet 1440×1808","5.833.051 B",0,"Sheet kontak untuk membaca banyak frame sekaligus saat ekstraksi."],
+ ["audio16k.wav","PCM 16 kHz mono · 117,702 dtk","3.766.540 B",0,"Bukti audio hanya musik bed tanpa narasi. Waveform RMS di demo ini dihitung dari berkas ini; audionya sendiri tidak diputar/diterbitkan."],
+ ["trading_bot_observers/SKILL.md","19.811 B · 3.077 kata · 0 em dash","skill hasil",1,"Parafrase terstruktur milik Maringai: 5 observer read-only, mode PREPARE, SQLite append-only, inventaris 41 tag. Inilah yang masuk library."]];
+const tb=document.querySelector('#inventaris tbody');
+INV.forEach(([n,isi,uk,boleh,det],i)=>{
+ const tr=document.createElement('tr');tr.tabIndex=0;
+ tr.innerHTML=`<td><code>${n}</code></td><td class="angka">${isi}</td><td class="angka">${uk}</td><td><span class="pill ${boleh?'ya':'tidak'}">${boleh?'ya, hasil ekstraksi':'tidak, pihak ketiga'}</span></td>`;
+ const pilih=()=>{[...tb.children].forEach(x=>x.classList.remove('terpilih'));tr.classList.add('terpilih');
+  $('invDetail').innerHTML=`<b><code>${n}</code></b><p style="margin:6px 0 0">${det}</p>`;};
+ tr.onclick=pilih;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pilih();}};
+ tb.appendChild(tr);if(i===3)pilih();});
+const RMS=[0.2097,0.2159,0.2155,0.2065,0.0673,0.0663,0.0706,0.2141,0.2171,0.2143,0.2166,0.2118,0.214,0.2158,0.2143,0.2136,0.2145,0.2157,0.2147,0.2133,0.2149,0.2138,0.2134,0.2112,0.2113,0.2153,0.2159,0.2127,0.2124,0.214,0.1422,0.1514,0.0716,0.0373,0.0147,0.061,0.057,0.0384,0.0645,0.0437,0.0124,0.0559,0.0506,0.0248,0.0619,0.0589,0.0438,0.0612,0.0626,0.0612,0.0705,0.0619,0.053,0.0623,0.0679,0.0692,0.0764,0.0924,0.0744,0.0794,0.0805,0.0862,0.0815,0.0894,0.0888,0.0746,0.0853,0.0823,0.0793,0.0878,0.0796,0.0734,0.0825,0.0858,0.0766,0.0884,0.0895,0.0772,0.0918,0.0899,0.0913,0.0656,0.0674,0.0671,0.0512,0.0734,0.0746,0.0638,0.0701,0.0781,0.0707,0.0612,0.0727,0.0646,0.0755,0.0841,0.0725,0.0857,0.0879,0.082,0.0782,0.0837,0.077,0.0333,0.0308,0.0054,0.2042,0.2114,0.212,0.2128,0.2129,0.2121,0.213,0.2111,0.2131,0.2142,0.214,0.2066];
+const PENUH={2:530163,12:542128,22:517087,32:520982,42:538621,52:548495,62:508573,72:530294,82:535435,92:552896,102:526184,112:479190,117:463138};
+const wave=$('wave');
+RMS.forEach((r,d)=>{const b=document.createElement('button');b.type='button';
+ b.style.height=Math.max(4,Math.round(r/0.2171*104))+'px';
+ if(d in PENUH)b.className='penuh';
+ b.setAttribute('aria-label','Detik '+d+', RMS '+r);
+ b.onclick=()=>pilihDetik(d);wave.appendChild(b);});
+function pilihDetik(d){
+ [...wave.children].forEach((x,i)=>x.classList.toggle('aktif',i===d));
+ $('geser').value=d;
+ const db=(20*Math.log10(RMS[d])).toFixed(1).replace('.',',');
+ $('waveNote').innerHTML=`<b>Detik ${d}</b> · RMS ${String(RMS[d]).replace('.',',')} (${db} dBFS)`+
+  (d in PENUH?` · frame penuh <code>full/t${String(d).padStart(3,'0')}.jpg</code> (${PENUH[d].toLocaleString('id-ID')} B, 1440×2160) dibaca di titik ini. Frame aslinya tidak ditampilkan (lisensi).`
+             :' · tidak ada frame penuh di detik ini; yang ada frame 1 fps di frames1s/.');}
+$('geser').oninput=e=>pilihDetik(+e.target.value);pilihDetik(2);
 const OBS=[
  ["Decision Auditor","Merekonstruksi tiap pilihan bot dari fakta yang tersedia saat itu, bukan dari hasil akhirnya."],
  ["Missed Signal Hunter","Memeriksa independen peluang yang tidak pernah diambil bot, termasuk yang akhirnya rugi."],
  ["Fill Analyst","Mengikuti selisih antara eksekusi yang dimaksud dan fill aktual, per langkah order."],
  ["Drift Monitor","Mendeteksi perubahan perilaku antar kondisi pasar yang sebanding, dengan baseline per versi."],
  ["Failure Investigator","Menghubungkan kegagalan berulang dan menguji satu perbaikan melawan bukti aslinya."]];
-document.getElementById('obs').innerHTML=OBS.map(([n,d],i)=>
- `<div class="obs"><span class="no">OBSERVER ${i+1} / 5 · READ-ONLY</span><b>${n}</b><p>${d}</p></div>`).join('');
-/* Tag persis inventaris sumber skill hasil, urut. Fase = heading skill hasil. */
+$('obs').innerHTML=OBS.map(([n,d],i)=>`<div class="obs"><span class="no">OBSERVER ${i+1} / 5 · READ-ONLY</span><b>${n}</b><p>${d}</p></div>`).join('');
 const FASE=[
  ["Persiapan",["prompt","mission","five_observers","before_the_bot","first_session","authority","runtime","local_setup","first_day_demo"]],
  ["Kontrak data",["event_contract","integration_points","independent_reference"]],
@@ -100,22 +171,72 @@ const FASE=[
  ["Kasus bersama",["shared_case","team_findings","late_data_policy"]],
  ["Presentasi & alert",["dashboard","daily_review","weekly_review","alerts"]],
  ["Penutup",["connect_later","acceptance","delivery","start_here","reference"]]];
-const grid=document.getElementById('seksi'),det=document.getElementById('seksiDetail');
-let no=0;
-FASE.forEach(([fase,tags])=>tags.forEach(tag=>{no++;
- const el=document.createElement('button');el.type='button';el.className='seksi';el.dataset.fase=fase;
- el.innerHTML=`<b>#${no}</b><span class="tag">${tag}</span><span class="grup">${fase}</span>`;
+const grid=$('seksi'),det=$('seksiDetail'),ditandai=new Set();let no=0,faseAktif='Semua fase';
+FASE.forEach(([fase,tags])=>tags.forEach(tag=>{no++;const n=no;
+ const el=document.createElement('button');el.type='button';el.className='seksi'+(tag==='reference'?' dikeluarkan':'');
+ el.dataset.fase=fase;el.dataset.tag=tag;
+ el.innerHTML=`<b>#${n}</b><span class="tag">${tag}</span><span class="grup">${fase}${tag==='reference'?' · dikeluarkan':''}</span>`;
  el.onclick=()=>{[...grid.children].forEach(x=>x.classList.remove('terpilih'));el.classList.add('terpilih');
-  det.innerHTML=tag==='reference'
-   ?`<b>#${no} · <code>reference</code></b><p style="margin:6px 0 0">Section penutup video adalah promosi referral, bukan instruksi operasi. Di skill hasil ia dicatat di inventaris sumber dan dikeluarkan dari workflow observer; tautannya tidak direproduksi di demo ini.</p>`
+  const sudah=ditandai.has(tag);
+  det.innerHTML=(tag==='reference'
+   ?`<b>#41 · <code>reference</code></b><p style="margin:6px 0">Section penutup video adalah promosi referral, bukan instruksi operasi. Di skill hasil ia dicatat di inventaris sumber dan dikeluarkan dari workflow observer; tautannya tidak direproduksi di demo ini dan tidak dihitung cakupan.</p>`
    :tag==='prompt'
-   ?`<b>#1 · <code>prompt</code></b><p style="margin:6px 0 0">Tag pembuka dokumen prompt yang digulir video. Empat puluh section isi sesudahnya yang menjadi bahan skill; inilah asal angka “40 section”.</p>`
-   :`<b>#${no} · <code>${tag}</code></b><p style="margin:6px 0 0">Mendarat di fase “${fase}” pada skill hasil ekstraksi, ditulis ulang sebagai instruksi parafrase — bukan salinan teks frame. Isi penuhnya di <code>trading_bot_observers/SKILL.md</code>.</p>`;};
+   ?`<b>#1 · <code>prompt</code></b><p style="margin:6px 0">Tag pembuka dokumen prompt yang digulir video. Empat puluh section isi sesudahnya yang menjadi bahan skill; inilah asal angka “40 section”.</p>`
+   :`<b>#${n} · <code>${tag}</code></b><p style="margin:6px 0">Mendarat di fase “${fase}” pada skill hasil ekstraksi, ditulis ulang sebagai instruksi parafrase, bukan salinan teks frame. Isi penuhnya di <code>trading_bot_observers/SKILL.md</code>.</p>`)
+   +(tag==='reference'?'':`<button type="button" id="tandai">${sudah?'Batalkan tanda sudah dipetakan':'Tandai sudah dipetakan'}</button>`);
+  const tb2=$('tandai');if(tb2)tb2.onclick=()=>{sudah?ditandai.delete(tag):ditandai.add(tag);perbaruiCakupan();el.click();};};
  grid.appendChild(el);}));
-const fw=document.getElementById('filters');
+function perbaruiCakupan(){const k=ditandai.size;
+ $('cakupanTeks').textContent=k+' / 40 section isi ditandai';
+ $('cakupanBar').style.width=(k/40*100)+'%';}
+function saring(){const q=$('cari').value.trim().toLowerCase();let tampil=0;
+ [...grid.children].forEach(el=>{const ok=(faseAktif==='Semua fase'||el.dataset.fase===faseAktif)&&(!q||el.dataset.tag.includes(q));
+  el.classList.toggle('sembunyi',!ok);if(ok)tampil++;});
+ $('hitungTag').textContent=tampil+' dari 41 tag tampil';}
+const fw=$('filters');
 ['Semua fase',...FASE.map(f=>f[0])].forEach((k,i)=>{
  const b=document.createElement('button');b.type='button';b.textContent=k;if(i===0)b.className='aktif';
- b.onclick=()=>{[...fw.children].forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif');
-  [...grid.children].forEach(el=>el.classList.toggle('sembunyi',i!==0&&el.dataset.fase!==k))};
+ b.onclick=()=>{[...fw.children].forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif');faseAktif=k;saring();};
  fw.appendChild(b);});
+$('cari').oninput=saring;saring();
+const AKSI=[
+ ["Menempatkan / membatalkan order","blokir","DIBLOKIR","Observer tidak pernah trading. Skill hasil: blokir observer dari menempatkan atau membatalkan order; strategi dan eksekusi tetap milik pengguna/bot-nya."],
+ ["Menandatangani transaksi","blokir","DIBLOKIR","Observer tidak menandatangani transaksi apa pun. Aksesnya baca data teredaksi, tulis hanya temuannya sendiri."],
+ ["Meminta seed phrase / secret exchange","blokir","DIBLOKIR","Jangan pernah meminta seed phrase atau secret exchange. Kredensial diredaksi dari ekspor bersama."],
+ ["Mengubah parameter live","blokir","DIBLOKIR","Observer tidak mengubah parameter live dan tidak men-deploy patch. Setiap usulan perubahan adalah eksperimen yang bisa ditinjau."],
+ ["Mengusulkan eksperimen perbaikan","syarat","BOLEH, DENGAN PERSETUJUAN","Usulan disimpan sebagai eksperimen reviewable dan diuji melawan bukti asli; masuk ke sistem trading hanya setelah persetujuan pengguna."],
+ ["Membaca data event teredaksi","boleh","BOLEH","Itu pekerjaan intinya: shared memory, shared clock, rekonstruksi keputusan dari fakta saat itu."],
+ ["Menulis temuan observer sendiri","boleh","BOLEH","Write access hanya ke temuan sendiri; fixture dipisah di database lain agar tidak masuk riwayat performa."],
+ ["Mulai sebelum bot ada (PREPARE)","boleh","BOLEH, MODE AWAL","Mulai di PREPARE: format event, alat rekam, contoh log fiksi, instruksi lima observer, perintah replay, dashboard, sebelum bot pertama ada."]];
+AKSI.forEach(([label,kelas,vonis,ket])=>{
+ const b=document.createElement('button');b.type='button';b.textContent=label;
+ b.onclick=()=>{[...$('aksi').children].forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif');
+  const v=$('aksiVonis');v.className='vonis '+kelas;
+  v.innerHTML=`<b>${vonis}</b> — ${label}<p style="margin:6px 0 0">${ket}</p>`;};
+ $('aksi').appendChild(b);});
+const WAJIB=["event_id","session_id","bot_id","strategy_version","config_hash","market_id","event_type","source_time","received_at","recorded_at"];
+const CONTOH={event_id:"evt-fiksi-0001",session_id:"sesi-fiksi-01",bot_id:"bot-contoh",strategy_version:"v0-contoh",config_hash:"hash-contoh",market_id:"PASAR-FIKSI",event_type:"decision",source_time:"2026-12-16T00:00:00Z",received_at:"2026-12-16T00:00:01Z",recorded_at:"2026-12-16T00:00:01Z",decision_id:"dec-fiksi-0001",catatan:"fixture fiksi berlabel, bukan data pasar"};
+function isiContoh(obj){$('eventJson').value=JSON.stringify(obj,null,2);}
+function validasi(){let obj;
+ try{obj=JSON.parse($('eventJson').value);}catch(e){
+  $('eventHasil').innerHTML=`<div class="vonis blokir"><b>JSON TIDAK VALID</b><p style="margin:6px 0 0">${e.message}</p></div>`;return;}
+ const kurang=WAJIB.filter(f=>!(f in obj)||obj[f]===''||obj[f]==null);
+ const opsional=["decision_id","order_id","fill_id"].filter(f=>f in obj);
+ $('eventHasil').innerHTML=
+  `<div class="vonis ${kurang.length?'blokir':'boleh'}" style="margin-bottom:10px"><b>${kurang.length?'DITOLAK: '+kurang.length+' field wajib hilang':'LOLOS kontrak event'}</b>
+   <p style="margin:6px 0 0">${kurang.length?'Field hilang: <code>'+kurang.join('</code>, <code>')+'</code>. Record tanpa field kontrak tidak bisa direkonstruksi observer; skill hasil mewajibkan kesepuluh field ini di tiap record.':'Kesepuluh field wajib ada'+(opsional.length?', plus field penghubung <code>'+opsional.join('</code>, <code>')+'</code>':'')+'. Identifier sumber dan satuan asli dipertahankan apa adanya.'}</p></div>
+   <div class="cek-grid">${WAJIB.map(f=>`<div><code>${f}</code> — ${kurang.includes(f)?'<span class="kurang">hilang</span>':'<span class="ok">ada</span>'}</div>`).join('')}</div>`;}
+isiContoh(CONTOH);validasi();
+$('validasi').onclick=validasi;
+$('rusak').onclick=()=>{const o={...CONTOH};delete o.config_hash;delete o.received_at;isiContoh(o);validasi();};
+$('pulih').onclick=()=>{isiContoh(CONTOH);validasi();};
+const preset=new URLSearchParams(location.search).get('s');
+if(preset==='audio')pilihDetik(40);
+if(preset==='tag'){[...fw.children].find(b=>b.textContent==='Failure Investigator').click();
+ [...grid.children].find(el=>el.dataset.tag==='regression_check').click();
+ ['mission','five_observers','event_contract','decision_auditor','fill_analyst','drift_monitor'].forEach(t=>ditandai.add(t));perbaruiCakupan();}
+if(preset==='batas')$('aksi').children[2].click();
+if(preset==='event')$('rusak').click();
+const TUJUAN={audio:'audio',tag:'cakupan',batas:'batas',event:'kontrak'}[preset];
+if(TUJUAN&&!location.search.includes('full'))setTimeout(()=>{const el=$(TUJUAN);window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-12);},60);
 </script></body></html>

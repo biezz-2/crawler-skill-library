@@ -24,3 +24,6 @@ v31_sheet.jpg asli 1280x360. Klaim demo "preview drift 60 fps terverifikasi
 tercatat (2.998 frame); lirik canvas dilabeli teks contoh 2 dtk/baris.
 Final MP4 tetap tidak ada di VM; perbandingan frame final-vs-referensi dan
 sinkron lirik tetap terhalang (biezz-pc + telinga Maringai).
+
+## Gelombang 3 histori 2026-12-16
+Demo dibangun ulang jadi berkas bukti gelap neon: banner partial, preview render asli lokal S01–S04 tertanam, timeline 5 scene klik-able (S05 tanpa preview lokal terpisah dinyatakan), statistik final tercatat, alat geser timing −30 frame. Canvas siluet karangan dan templat krem dibuang. biezz-pc tidak disentuh; status tetap partial terhalang, sinkron lirik menunggu telinga Maringai.

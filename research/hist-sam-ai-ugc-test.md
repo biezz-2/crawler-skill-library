@@ -159,3 +159,23 @@ Demo ditulis ulang ruang edit gelap: bingkai ponsel 9:16 berlabel presenter
 AI, caption per beat, chip spesifikasi, timeline Ask/Show/Return 4/3/3
 playhead 9,967 dtk. Laporan: `docs/audit-1-1/hist-sam-ai-ugc-test.md`.
 Vonis: **1:1 dengan deviasi tercatat**.
+
+## Bangun ulang demo histori gelombang 3 (2026-12-16)
+
+Artefak diverifikasi ulang: final 6.201.720 byte, 1080×1920@30, 9,967 dtk,
+SHA256 `35e92dcde6fa198a5221634ae8d94946739344933139468e53d49065aa875e06`
+[VERIFIED]. Vonis demo lama: bukan slop total (Creator/Sheet/Start1 asli,
+angka persis), tetapi beat Question/Answer memakai ulang Start1, caption
+ponsel karangan, sheet ter-crop paksa 9:16, Start2 dan frame final tidak
+tampil, playhead tidak tersinkron.
+
+Demo dibangun ulang dari frame final asli t=1,5/4,2/6,0/8,8 (caption
+terbakar ikut terbawa) + Creator/Sheet utuh 4:3/Start1/Start2: player
+9,967 dtk tersinkron baris naskah persis kit (segmen dari parameter trim),
+timeline klik dengan pita overlay t=5,0–7,3, rantai bahan 6 tahap, tabel
+substitusi Flow/CapCut vs generator Muse/FFmpeg, struktur kit 8 bab
+diringkas kata sendiri, banner + chip label presenter AI fiktif.
+Cacat baru dicatat eksplisit: overlay pita putih menutupi wajah presenter
+selama 2,3 dtk. Banding: `docs/screenshots/histori-gelombang3/hist-sam-ai-ugc-test/BANDING.md`.
+Status fidelitas tetap **1:1 dengan deviasi tercatat** (suara belum
+terverifikasi telinga; sheet lutut+garis panel; Turn tidak ada).

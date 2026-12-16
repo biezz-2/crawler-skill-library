@@ -25,3 +25,23 @@ ulang memakai 41 tag persis, lima peran observer persis, dan
 statistik ekstraksi dossier (118 frame 1 fps, 13 frame penuh,
 6 sheet, audio musik tanpa narasi). Frame/video pihak ketiga
 tetap tidak ditampilkan.
+
+## Gelombang 3 2026-12-16
+
+Demo dibangun ulang (25.831 B, identitas kertas/hijau dipertahankan).
+Cacat demo lama: tinggi batang timeline rumus hias, bukan data.
+Sekarang: inventaris 7 artefak ukuran terukur ulang dari disk
+(frames1s 4.067.588 B, full 6.793.186 B, sheets 5.833.051 B,
+source.info.json 11.572 B) dengan status lisensi per baris;
+waveform 118 batang RMS per detik dihitung ulang dari
+audio16k.wav asli (cocok persis hitungan independen) + penanda
+13 frame penuh berukuran byte; 41 tag dengan cari/saring/penanda
+cakupan x/40; cek 8 tindakan observer (order/tanda tangan/seed
+phrase/parameter live DIBLOKIR); validator kontrak event 10 field
+wajib dengan contoh fiksi berlabel. Tanpa klaim finansial, tanpa
+frame pihak ketiga, tautan referral tidak direproduksi.
+Bukti: docs/screenshots/histori-gelombang3/hist-video-skill-extract-trading/
+(00 sebelum, 01-05 desktop, 06-07 mobile 390, BANDING.md).
+Katalog entri ini diperbarui (deskripsi, flow 41 tag, outputs
+ukuran persis, materials, comparison). Status tetap jujur:
+1:1 dengan deviasi tercatat.

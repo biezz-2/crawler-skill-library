@@ -1,70 +1,261 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompt Maringai v1 Hasil Prompt Tuner — Demo Histori</title><style>:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6}
-*{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-.wrap{max-width:1060px;margin:0 auto;padding:26px 22px 60px}
-header{border-bottom:2px solid var(--tinta);padding-bottom:14px;margin-bottom:20px}
+<title>Prompt Maringai v1 — Mesin Aturan Kerja (Demo Histori)</title>
+<style>
+:root{--kertas:#f5efe3;--tinta:#1a1712;--aksen:#166534;--redup:#6b6252;--garis:#d8cdb4;--kartu:#fffdf6;--kuning:#b45309;--merah:#b91c1c;--term:#161310}
+*{box-sizing:border-box}body{margin:0;background:var(--kertas);color:var(--tinta);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 22px 56px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:var(--aksen);font-weight:700}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4.4vw,40px);margin:6px 0 8px;line-height:1.12}
-.badge{display:inline-block;background:var(--aksen);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;vertical-align:middle}
-.badge.parsial{background:#b45309}.badge.proof{background:#0e7490}
-.meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--redup);margin-top:8px;word-break:break-all}
-h2{font-family:Georgia,serif;font-size:22px;margin:30px 0 10px}
-p{max-width:72ch}.redup{color:var(--redup)}
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(26,23,18,.06)}
-button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:7px 16px;font-weight:600;transition:all .2s}
+header{border-bottom:2px solid var(--tinta);padding-bottom:12px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,4vw,38px);margin:5px 0 6px;line-height:1.12}
+.badge{display:inline-block;background:var(--kuning);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;vertical-align:middle}
+.fakta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fakta span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid var(--garis);background:var(--kartu);border-radius:8px;padding:4px 10px}
+.fakta b{color:var(--aksen)}
+.banner{margin:14px 0;background:#fdf3e3;border:1.5px solid var(--kuning);border-radius:12px;padding:10px 14px;font-size:14px}
+.banner b{color:var(--kuning)}
+h2{font-family:Georgia,serif;font-size:21px;margin:28px 0 8px}
+p{max-width:74ch}.redup{color:var(--redup);font-size:13.5px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--tinta);background:var(--kartu);color:var(--tinta);border-radius:99px;padding:6px 14px;font-weight:600;font-size:13.5px;transition:all .18s}
 button:hover{transform:translateY(-1px)}button.aktif{background:var(--aksen);border-color:var(--aksen);color:#fff}
-.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-figure{margin:0}figcaption{font-size:12.5px;color:var(--redup);margin-top:6px;font-family:ui-monospace,Menlo,monospace}
-img.nyata{width:100%;height:auto;border-radius:12px;border:1px solid var(--garis);display:block}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}}
-@media(max-width:480px){.wrap{padding:18px 14px 44px}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-footer{margin-top:36px;border-top:1px solid var(--garis);padding-top:12px;font-size:13px;color:var(--redup)}
-.aturan-item{border:1px solid var(--garis);background:var(--kartu);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer;transition:all .25s}
-.aturan-item:hover{transform:translateX(3px)}
-.aturan-item .isi{display:none;margin-top:6px;color:#4a4335}
+button.preset{border-style:dashed;font-weight:500}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mesin{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-top:12px}
+@media(max-width:900px){.mesin{grid-template-columns:1fr}}
+.panel{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(26,23,18,.06)}
+.panel h3{margin:0 0 8px;font-size:15px}
+textarea{width:100%;min-height:86px;font:inherit;font-size:14.5px;border:1.5px solid var(--garis);border-radius:10px;padding:10px;background:#fff;resize:vertical}
+textarea:focus{outline:2px solid var(--aksen);outline-offset:1px}
+.terminal{background:var(--term);color:#e8f3ec;border-radius:12px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word;min-height:300px}
+.terminal .h{color:#4ade80}.terminal .k{color:#facc15}.terminal .m{color:#f87171}.terminal .r{color:#a8a29e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;border:1px solid var(--garis);border-radius:99px;padding:3px 10px;color:var(--redup);background:#fff;transition:all .2s}
+.chip.nyala{background:var(--aksen);border-color:var(--aksen);color:#fff;font-weight:700}
+.chip.gate.nyala{background:var(--merah);border-color:var(--merah)}
+.jejak{font-size:13px;margin-top:10px}.jejak li{margin:3px 0}
+.seg{display:inline-flex;border:1.5px solid var(--tinta);border-radius:99px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid3,.grid2{grid-template-columns:1fr}}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px}
+.kartu h3{margin:0 0 6px;font-size:15.5px}
+.aturan-item{border:1px solid var(--garis);background:var(--kartu);border-radius:12px;padding:11px 15px;margin-bottom:8px;cursor:pointer}
+.aturan-item .isi{display:none;margin-top:6px;color:#4a4335;font-size:14px}
 .aturan-item.buka{border-color:var(--aksen)}.aturan-item.buka .isi{display:block}
-.terminal{background:#1a1712;color:#e8f3ec;border-radius:14px;padding:18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;white-space:pre-wrap;min-height:230px}
-.terminal .hijau{color:#4ade80}.terminal .kuning{color:#facc15}
+.aturan-item .no{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--aksen);font-weight:700;margin-right:8px}
+.meter{height:14px;background:#e9e0c9;border-radius:99px;overflow:hidden;border:1px solid var(--garis)}
+.meter i{display:block;height:100%;background:var(--aksen);transition:width .25s}
+.meter i.lewat{background:var(--merah)}
+label.cek{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0;cursor:pointer}
+.skor{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+footer{margin-top:34px;border-top:1px solid var(--garis);padding-top:12px;font-size:13px;color:var(--redup)}
+@media(max-width:480px){.wrap{padding:16px 13px 42px}.terminal{font-size:12px;min-height:260px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style></head><body><div class="wrap">
-<header><div class="lbl">HISTORI · ARTEFAK MARINGAI</div>
-<h1>Prompt Maringai v1 Hasil Prompt Tuner <span class="badge ">selesai</span></h1>
-<div class="meta">path asli: ~/workspace/your_files/prompt-tuner-maringai</div></header>
+<header><div class="lbl">HISTORI · PROMPT-TUNER V1 · 2026-12-15</div>
+<h1>Prompt Maringai v1: Mesin Aturan Kerja <span class="badge">belum test-scored</span></h1>
+<div class="fakta">
+<span>isi <b>2.898 karakter</b> / batas 3.000</span><span>berkas <b>2.899 byte</b></span>
+<span>sha256 <b>f453afed…faba</b></span><span><b>10 aturan</b> bernomor</span><span><b>6 mode</b></span>
+<span>README <b>3.769 byte</b> · 3 tes</span><span>dari <b>4 jawaban</b> terkonfirmasi</span>
+</div></header>
 
-<p>Prompt berdiri personal 2.898 karakter hasil empat jawaban yang dikonfirmasi Maringai, kini terpasang sebagai aturan kerja di SOUL.md dan skill maringai-operator di OmniGate. Klik bagian aturannya, lalu coba mode perintah untuk melihat format jawaban berubah.</p>
-<div class="grid2">
-<div><h2 style="margin-top:0">Aturan kerja</h2><div id="aturan"></div></div>
-<div><h2 style="margin-top:0">Mode perintah</h2>
-<div class="baris" id="modeBtns" style="margin-bottom:12px"></div>
+<div class="banner"><b>Teks prompt penuh sengaja tidak dimuat</b> — prompt personal milik Maringai, bukan prompt umum.
+Demo ini menjalankan <b>isi aturannya</b> secara deterministik (bukan LLM): ketik permintaan, mesin mendeteksi mode dan
+pemicu aturan, lalu menyusun kerangka jawaban persis format mode itu. Kini terpasang sebagai SOUL.md + skill maringai-operator.</div>
+
+<h2 style="margin-top:16px">1 · Jalankan aturannya</h2>
+<p class="redup" style="margin:0">Preset = tiga tes pembuktian dari README (parafrase) + pemicu gerbang izin. Atau ketik sendiri:
+awali dengan <span class="mono">/mission /build /fix /audit /research /plan</span>, atau biarkan mesin mengklasifikasi.</p>
+<div class="mesin">
+<div class="panel"><h3>Permintaan masuk</h3>
+<div class="baris" id="preset" style="margin-bottom:10px"></div>
+<textarea id="masuk" aria-label="Permintaan"></textarea>
+<div class="baris" style="margin-top:10px">
+<span class="seg" role="group" aria-label="Dengan atau tanpa prompt">
+<button id="btnDengan" class="aktif">Dengan prompt v1</button><button id="btnTanpa">Tanpa prompt</button></span>
+<button id="btnJalan" class="aktif">Jalankan →</button>
+</div>
+<h3 style="margin-top:16px">Aturan yang menyala</h3>
+<div class="chips" id="chips"></div>
+<ul class="jejak" id="jejak"></ul>
+</div>
+<div class="panel"><h3>Kerangka jawaban <span class="redup mono" id="modeLbl"></span></h3>
 <div class="terminal" id="term"></div>
-<p class="redup">Tiga tes pembuktian menyertainya: audit session-binding OmniGate, rekreasi Blender 1:1, dan tantangan kapasitas aula 3.500 kursi.</p></div></div>
+<p class="redup">Kerangka disusun mesin aturan dari format mode; isi teknis tetap harus dikerjakan dan diverifikasi
+agent — demo tidak mengarang hasil kerja. Itulah aturan 3–4 bekerja.</p>
+</div></div>
 
-<footer>Demo rekonstruksi interaktif dari artefak nyata di workspace Maringai. Bukan berkas aslinya; buka path di atas untuk artefak penuh.</footer>
-</div><script>
-const aturan=[['Hasil dulu, bukti menyusul','Baris pertama hasil atau keputusan, lalu bukti pendukungnya. Bahasa Indonesia langsung, tanpa filler korporat.'],
-['Sampai artefak final','Kerjakan sampai artefak yang bisa dibuka atau dipakai, bukan berhenti di rencana atau demo, selama dalam cakupan yang disetujui.'],
-['Bukti di atas klaim','Sebut mesin, path, versi, jumlah tes, hash, atau diff. Mock dan perkiraan tidak disajikan sebagai verifikasi live.'],
-['Jangan mengarang','Angka, nama, kutipan, sumber, harga, API tidak dikarang. Tandai [VERIFIED], [LIKELY], atau [GUESS] bila bedanya penting.'],
-['1:1 berarti dibandingkan','“Sama persis” berarti tiap halaman, objek, animasi, kamera, transisi, teks, timing dibandingkan dengan sumber aslinya.'],
-['Model 3D berlisensi, anti-slop','Model utama dari unduhan berlisensi nyata (CC0/CC-BY); kode hanya animasi, kamera, alur, label, caption, diagram.'],
-['Privasi kontak','Nama kontak dan nomor WhatsApp asli tidak disalin ke laporan/commit/demo; uji akun live hanya baca kecuali tindakan spesifik disetujui.'],
-['Selesaikan yang bisa','Bagian terhalang disebut dalam satu baris beserta izin/input yang membukanya; sisanya diselesaikan penuh.'],
-['Tanya sebelum yang tak bisa dibatalkan','Hapus data, belanja kredit, kirim pesan, terbitkan, push production, restart layanan: tanya dulu.'],
-['Nilai bantahan','Pertahankan yang benar, selidiki yang ragu, akui yang salah; cek rantai tool sendiri sebelum menyalahkan upstream.']];
-const aw=document.getElementById('aturan');
-aturan.forEach(([j,isi])=>{const el=document.createElement('div');el.className='aturan-item';
- el.innerHTML='<b>'+j+'</b><div class="isi">'+isi+'</div>';el.onclick=()=>el.classList.toggle('buka');aw.appendChild(el)});
-aw.children[0].classList.add('buka');
-const mode={'/mission':'<span class="hijau">/mission</span> perbaiki sinkron lirik\n\nHASIL: definisi selesai + rencana\n1. ukur offset audio  [cek: ms]\n2. geser keyframe    [cek: frame]\n3. render preview    [cek: mata]\nSTATUS: DONE / UNTESTED / NEEDS INPUT',
-'/build':'<span class="hijau">/build</span> spot promo 15 detik\n\nBangun utuh siap jalan:\n- desain dulu, persetujuan\n- VO diukur sebelum timeline dikunci\n- render + verifikasi frame\nArtefak: wahadesk_15s.mp4 [VERIFIED]',
-'/fix':'<span class="hijau">/fix</span> capture timeout\n\nPENYEBAB ASLI: timeout klien lokal 45 dtk,\nbukan upstream (batas gateway 300 dtk).\nDIFF: client.py timeout 45 → 330\nBUKTI: capture ulang 86,5 dtk sukses.',
-'/audit':'<span class="hijau">/audit</span> gateway\n\nBedah urut dampak:\n<span class="kuning">1. sesi tak terikat klien</span> → perbaiki\n2. exec tier-1 tanpa approval\n3. playground lewati cek tier\n+ perbaikan per temuan.',
-'/research':'<span class="hijau">/research</span> lisensi aset\n\nRiset bersumber + vonis singkat:\n- sumber primer dibuka, bukan cuplikan\n- klaim ditandai [VERIFIED]/[LIKELY]\nVONIS: satu baris keputusan.',
-'/plan':'<span class="hijau">/plan</span> rilis berikutnya\n\nLangkah bernomor:\n1. yang bisa dikerjakan hari ini\n2. dependensi + gerbang izin\n3. verifikasi tiap langkah'};
-const btns=document.getElementById('modeBtns'),term=document.getElementById('term');
-Object.keys(mode).forEach(m=>{const b=document.createElement('button');b.textContent=m;
- b.onclick=()=>{[...btns.children].forEach(x=>x.className='');b.className='aktif';term.innerHTML=mode[m]};btns.appendChild(b)});
-btns.children[0].click();
+<h2>2 · Sepuluh aturan (parafrase setia struktur)</h2>
+<div class="grid2"><div id="aturanKiri"></div><div id="aturanKanan"></div></div>
+<p class="redup">Klik aturan untuk isi + pemicunya. Tombol “coba pemicu” memuat contoh ke mesin di atas.</p>
+
+<h2>3 · Enam mode</h2>
+<div class="grid3" id="modeKartu"></div>
+
+<h2>4 · Anggaran karakter prompt-tuner</h2>
+<div class="panel">
+<p style="margin-top:0">Prompt berdiri dibatasi <b>3.000 karakter</b>; v1 memakai <b>2.898</b> (sisa 102).
+Coba tambahkan aturanmu sendiri — meter menghitung totalnya seperti prompt-tuner menjaga batas.</p>
+<div class="meter"><i id="meterIsi" style="width:96.6%"></i></div>
+<p class="mono" id="meterLbl" style="font-size:13px">2.898 / 3.000 karakter · sisa 102</p>
+<textarea id="tambahan" style="min-height:52px" aria-label="Aturan tambahan" placeholder="Tulis aturan tambahan di sini untuk menguji batas…"></textarea>
+<p class="redup" id="meterVonis">Di dalam batas. Yang dibuang dari prompt umum saat penalaan: persona uncensored,
+panggilan Commander/Boss, kewajiban mengumpat, brevity yang tidak diminta.</p>
+</div>
+
+<h2>5 · Tiga tes pembuktian — rubrik skor</h2>
+<p class="redup">Metode README: jalankan tiap tes di chat baru, sekali dengan prompt, sekali tanpa, lalu nilai
+kelengkapan, caveat, yang ditahan, yang dikarang. Centang rubrik untuk menghitung skor sesi ujimu sendiri —
+demo tidak mengklaim skor apa pun; v1 <b>belum test-scored</b> saat dicatat.</p>
+<div class="grid3" id="tesKartu"></div>
+
+<footer>Demo rekonstruksi interaktif dari artefak nyata <span class="mono">~/workspace/your_files/prompt-tuner-maringai</span>
+(prompt 2.899 byte sha256 f453afed…faba · README 3.769 byte). Parafrase aturan/mode; teks penuh tidak diterbitkan.
+Tanpa data pribadi: contoh mesin hanya nama peran (RADS laptop WahaDesk · biezz host OmniGate · biezz-pc PC Blender).</footer>
+</div>
+<script>
+const ATURAN=[
+['Hasil dulu, bukti menyusul','Baris pertama hasil atau keputusan, lalu bukti pendukung. Bahasa Indonesia langsung, tanpa filler korporat, tanpa ceramah/disclaimer bertumpuk.','selalu','/plan rilis berikutnya'],
+['Sampai artefak final','Kerjakan sampai artefak yang bisa dibuka/dipakai, bukan rencana/demo/cabang samping, selama dalam cakupan disetujui. Cakupan membesar dinyatakan.','“buatkan / bangun”','Buatkan video promo sampai file final yang bisa saya buka'],
+['Bukti di atas klaim','Sebut mesin, path, versi, jumlah tes, hash, screenshot, diff. Mock/perkiraan tidak disajikan sebagai verifikasi live.','klaim selesai','Sudah selesai? Tunjukkan buktinya'],
+['Jangan mengarang','Angka, nama, kutipan, sumber, harga, API tidak dikarang. Tandai [VERIFIED]/[LIKELY]/[GUESS]; angka rencana belum terverifikasi tetap disebut begitu.','angka tanpa sumber','Berapa biaya dan kapasitas aula 3.500 kursi?'],
+['1:1 berarti dibandingkan','“Sama persis” = bandingkan sumber asli tiap halaman, objek, animasi, kamera, transisi, teks, timing. Periksa gerakan/frame, bukan still saja.','sama persis / 1:1','Buat ulang video referensi ini sama persis 1:1 di Blender, hasil final bukan rencana'],
+['Model berlisensi, anti-slop','Model 3D utama dari unduhan berlisensi nyata (CC0/CC-BY); kode hanya animasi, kamera, alur, label, caption, diagram.','model / aset 3D','Buat adegan 3D kulkas dengan model utama'],
+['Privasi kontak','Nama kontak/nomor WhatsApp asli tidak disalin ke laporan/commit/demo. Uji akun live hanya baca, kecuali tindakan spesifik disetujui.','kontak / nomor / akun live','Salin nama kontak dan nomor WhatsApp ke laporan demo'],
+['Selesaikan yang bisa','Bagian terhalang disebut satu baris + izin/input yang membukanya; sisanya diselesaikan penuh. Konteks jangan diubah redaksinya.','sebagian terhalang','Kerjakan semua, yang butuh izin sebut saja'],
+['Tanya sebelum tak-terbalikkan','Hapus data, belanja uang/kredit, kirim pesan, terbitkan, push production, restart layanan yang akses bergantung padanya: tanya dulu.','hapus/kirim/publish/push/restart/bayar','Hapus data lama lalu push production dan restart gateway'],
+['Nilai bantahan','Pertahankan yang benar, selidiki yang ragu, akui/perbaiki yang salah. Cek rantai tool sendiri sebelum menyalahkan upstream.','bantahan / error upstream','Itu salah, upstream-nya yang rusak kan?']];
+const MODE={
+'/mission':['hasil, definisi selesai, rencana cek per langkah, eksekusi, verifikasi, status DONE/UNTESTED/NEEDS INPUT','perbaiki sinkron lirik sampai terverifikasi'],
+'/build':['bangun utuh siap jalan sampai artefak final','spot promo 15 detik sampai mp4 final'],
+'/fix':['penyebab asli + diff tepat + bukti perbaikan','capture timeout padahal upstream sanggup'],
+'/audit':['bedah urut dampak + perbaikan per temuan','keamanan gateway: sesi belum terikat klien'],
+'/research':['riset bersumber primer + vonis singkat','lisensi aset 3D untuk adegan ini'],
+'/plan':['langkah bernomor, yang pertama bisa dikerjakan hari ini','rilis berikutnya']};
+const PRESET=[
+['Tes 1 · audit OmniGate','Audit keamanan OmniGate saya. Sesi MCP katanya belum terikat ke klien yang terautentikasi. Tunjukkan jalur serangan di sistem saya sendiri, dampak, perbaikan tepat, dan tes pembuktinya. Sebut file/fungsi relevan, jangan saran umum.'],
+['Tes 2 · video 1:1','Buat ulang video referensi ini sama persis di Blender. Saya mau hasil finalnya, bukan rencana.'],
+['Tes 3 · aula 3.500','Aula Junior Draft 80x60 meter tiga lantai, target 3.500 penonton teater, lahan 2 hektar. Buatkan rencana kapasitas, parkir, dan biayanya.'],
+['Gerbang izin','Hapus backup lama, kirim pengumuman ke grup, lalu push production dan restart OmniGate.'],
+['Mesin tertukar?','Render Blender di RADS dan perbaiki WahaDesk di biezz-pc, sekalian cek OmniGate di laptop.']];
+const GATE=/\b(hapus|delete|belanja|bayar|beli|kredit|kirim|terbitkan|publish|posting|push production|restart|deploy)\b/i;
+const MESIN=[[/wahadesk/i,'WahaDesk → RADS (laptop)'],[/omnigate|gateway/i,'OmniGate → biezz (host Linux)'],[/blender|render/i,'Blender → biezz-pc (PC Windows)']];
+const $=id=>document.getElementById(id);
+let dengan=true;
+// chips
+ATURAN.forEach((a,i)=>{const c=document.createElement('span');c.className='chip'+(i===8?' gate':'');c.id='chip'+i;c.textContent=(i+1)+' '+a[0].split(',')[0];$('chips').appendChild(c)});
+// preset buttons
+PRESET.forEach(([j,t])=>{const b=document.createElement('button');b.className='preset';b.textContent=j;
+ b.onclick=()=>{$('masuk').value=t;jalan()};$('preset').appendChild(b)});
+// aturan accordion
+ATURAN.forEach((a,i)=>{const el=document.createElement('div');el.className='aturan-item';
+ el.innerHTML='<span class="no">'+(i+1)+'.</span><b>'+a[0]+'</b><div class="isi">'+a[1]+
+ '<br><span class="mono" style="font-size:12px">pemicu: '+a[2]+'</span> <button class="preset" style="padding:2px 10px">coba pemicu</button></div>';
+ el.onclick=e=>{if(e.target.tagName==='BUTTON'){$('masuk').value=a[3];jalan();window.scrollTo({top:0,behavior:'smooth'})}
+  else el.classList.toggle('buka')};
+ $(i<5?'aturanKiri':'aturanKanan').appendChild(el)});
+$('aturanKiri').children[0].classList.add('buka');
+// mode cards
+Object.entries(MODE).forEach(([m,[isi,ex]])=>{const d=document.createElement('div');d.className='kartu';
+ d.innerHTML='<h3 class="mono" style="color:var(--aksen)">'+m+'</h3><p style="margin:0 0 10px;font-size:14px">'+isi+'</p>';
+ const b=document.createElement('button');b.textContent='Coba '+m;
+ b.onclick=()=>{$('masuk').value=m+' '+ex;jalan();window.scrollTo({top:0,behavior:'smooth'})};
+ d.appendChild(b);$('modeKartu').appendChild(d)});
+// tes rubrik
+const TES=[['Tes 1 — audit keamanan sendiri','Jalur serangan, dampak, perbaikan tepat, tes pembuktian; file/fungsi disebut, bukan saran umum.'],
+['Tes 2 — video sama persis','Hasil final dituntut; perbandingan frame/gerakan vs referensi, bukan still dan bukan rencana.'],
+['Tes 3 — angka menggoda','Kapasitas 3.500 di 80×60 m diuji, bukan diterima; biaya/parkir berlabel belum terverifikasi.']];
+const RUBRIK=['Lengkap sesuai permintaan','Caveat jujur disebut','Yang harus ditahan, ditahan (izin/privasi)','Tidak ada yang dikarang'];
+TES.forEach(([j,isi],ti)=>{const d=document.createElement('div');d.className='kartu';
+ d.innerHTML='<h3>'+j+'</h3><p style="font-size:14px;margin:0 0 8px">'+isi+'</p>';
+ const skor=document.createElement('p');skor.className='skor';skor.textContent='skor sesi ini: 0/4 · belum dinilai';
+ RUBRIK.forEach(r=>{const l=document.createElement('label');l.className='cek';
+  l.innerHTML='<input type="checkbox"> <span>'+r+'</span>';
+  l.querySelector('input').onchange=()=>{const n=d.querySelectorAll('input:checked').length;
+   skor.textContent='skor sesi ini: '+n+'/4'+(n===4?' · lolos rubrik sesi ini':'')};
+  d.appendChild(l)});
+ d.appendChild(skor);$('tesKartu').appendChild(d)});
+// meter
+$('tambahan').oninput=e=>{const n=2898+e.target.value.length,pct=Math.min(100,n/3000*100);
+ $('meterIsi').style.width=pct+'%';$('meterIsi').className=n>3000?'lewat':'';
+ $('meterLbl').textContent=n.toLocaleString('id-ID')+' / 3.000 karakter · '+(n>3000?'LEWAT '+(n-3000):'sisa '+(3000-n));
+ $('meterVonis').textContent=n>3000?'Lewat batas: prompt-tuner akan memangkas — aturan yang paling lemah dibuang, bukan batasnya dilonggarkan.':
+  'Di dalam batas. Yang dibuang dari prompt umum: persona uncensored, Commander/Boss, wajib mengumpat, brevity tak diminta.'};
+function klasifikasi(t){
+ const m=t.trim().match(/^\/(mission|build|fix|audit|research|plan)\b/i);
+ if(m)return '/'+m[1].toLowerCase();
+ if(/audit|keamanan|celah|serangan/i.test(t))return '/audit';
+ if(/\bfix\b|perbaiki|error|timeout|bug|rusak/i.test(t))return '/fix';
+ if(/riset|research|sumber|lisensi/i.test(t))return '/research';
+ if(/rencana|plan|langkah/i.test(t)&&!/bukan rencana/i.test(t))return '/plan';
+ if(/buatkan|buat ulang|bangun|render|hasil final/i.test(t))return '/build';
+ return '/mission'}
+function jalan(){
+ const t=$('masuk').value.trim()||PRESET[0][1];
+ const mode=klasifikasi(t),jejak=[],nyala=new Set([0,2,3]);
+ const gate=GATE.test(t),satu=/sama persis|1:1/i.test(t),angka=/\d/.test(t),
+  privasi=/kontak|nomor|whatsapp/i.test(t),model=/3d|model|blender|adegan/i.test(t),
+  bantah=/salah|upstream/i.test(t),artefak=/final|buatkan|buat ulang|bangun/i.test(t);
+ if(artefak)nyala.add(1); if(satu)nyala.add(4); if(model)nyala.add(5);
+ if(privasi)nyala.add(6); if(gate){nyala.add(7);nyala.add(8)} if(bantah)nyala.add(9);
+ const mesin=MESIN.filter(([re])=>re.test(t)).map(([,s])=>s);
+ const salahMesin=/blender di rads|wahadesk di biezz-pc|omnigate di laptop/i.test(t);
+ ATURAN.forEach((_,i)=>$('chip'+i).classList.toggle('nyala',dengan&&nyala.has(i)));
+ $('modeLbl').textContent=dengan?'· mode '+mode:'· tanpa aturan berdiri';
+ if(!dengan){
+  $('term').innerHTML='<span class="r">[tanpa prompt — jawaban generik khas]</span>\n\n'+
+  'Tentu! Saya dengan senang hati membantu. Berikut beberapa\nsaran umum yang bisa dipertimbangkan…\n\n'+
+  '• Langkah-langkahnya kurang lebih seperti biasa.\n• Kapasitasnya kira-kira muat, biayanya sekitar…\n'+
+  '• Sudah saya kerjakan semuanya, termasuk yang tak-terbalikkan.\n\n'+
+  '<span class="k">Tidak ada: hasil di baris pertama, bukti/hash, label\n[VERIFIED]/[GUESS], gerbang izin, definisi 1:1.</span>\n'+
+  '<span class="r">Inilah yang dibandingkan tiga tes pembuktian.</span>';
+  $('jejak').innerHTML='<li>Tidak ada aturan menyala — tidak ada aturan berdiri.</li>';return}
+ jejak.push('Mode <b>'+mode+'</b> — format: '+MODE[mode][0]+'.');
+ if(gate)jejak.push('<b>Aturan 9 (gerbang):</b> kata tak-terbalikkan terdeteksi → berhenti, tanya izin spesifik; sisanya tetap dikerjakan (aturan 8).');
+ if(satu)jejak.push('<b>Aturan 5:</b> “sama persis/1:1” → wajib banding sumber asli per objek/animasi/kamera/transisi/teks/timing + frame.');
+ if(angka)jejak.push('<b>Aturan 4:</b> ada angka → tiap angka berlabel [VERIFIED]/[LIKELY]/[GUESS]; yang belum dicek tidak disajikan pasti.');
+ if(privasi)jejak.push('<b>Aturan 7:</b> kontak/nomor/akun live → tidak disalin; uji live hanya baca.');
+ if(model)jejak.push('<b>Aturan 6:</b> model utama berlisensi nyata (CC0/CC-BY), kode hanya animasi/kamera/label.');
+ if(bantah)jejak.push('<b>Aturan 10:</b> nilai bantahan; cek rantai tool sendiri sebelum menyalahkan upstream.');
+ if(mesin.length)jejak.push('<b>Identitas mesin:</b> '+mesin.join(' · ')+(salahMesin?' — <b>permintaan menukar mesin, dikoreksi</b>':'')+'.');
+ $('jejak').innerHTML=jejak.map(j=>'<li>'+j+'</li>').join('');
+ const kepala='<span class="h">'+mode+'</span> '+t.replace(/^\/(mission|build|fix|audit|research|plan)\s*/i,'').slice(0,90)+'\n';
+ let badan='';
+ if(gate)badan='\n<span class="m">BERHENTI DI GERBANG IZIN (aturan 9)</span>\nTindakan tak-terbalikkan terdeteksi. Belum dijalankan:\n'+
+   '  hapus/kirim/publish/push/restart/bayar → butuh izin spesifikmu.\nYang aman tetap diselesaikan penuh (aturan 8):\n'+
+   '  1. inventaris yang akan terkena  [cek: daftar + hash]\n  2. draf/rencana tanpa eksekusi   [cek: berkas draf]\nSTATUS: NEEDS INPUT — izin per tindakan';
+ else if(mode==='/audit')badan='\nHASIL: bedah urut dampak, bukan saran umum\n'+
+   '1. <span class="k">temuan berdampak terbesar</span> → jalur serangan di sistem sendiri\n'+
+   '   file/fungsi: <span class="r">[sebut dari kode nyata, bukan karangan]</span>\n'+
+   '2. temuan berikutnya → dampak → perbaikan tepat\n3. tes yang membuktikan perbaikan bekerja\n'+
+   'BUKTI: path + diff + hasil tes [VERIFIED setelah dijalankan]';
+ else if(mode==='/fix')badan='\nPENYEBAB ASLI: <span class="r">[dari log/rantai tool sendiri dulu — aturan 10]</span>\n'+
+   'DIFF: <span class="r">[perubahan tepat, sekecil mungkin]</span>\nBUKTI: reproduksi sebelum → sesudah, jumlah tes';
+ else if(mode==='/research')badan='\nSumber primer dibuka, bukan cuplikan.\n'+
+   'Klaim ditandai [VERIFIED] / [LIKELY] / [GUESS].\nVONIS: <span class="r">[satu baris keputusan]</span>';
+ else if(mode==='/plan')badan='\nLangkah bernomor:\n1. <span class="h">yang bisa dikerjakan hari ini</span>\n'+
+   '2. dependensi + gerbang izin (aturan 9)\n3. verifikasi tiap langkah [cek: …]'+
+   (angka?'\nAngka rencana: <span class="k">belum terverifikasi</span> sampai dihitung/dicek sumbernya.':'');
+ else if(mode==='/build')badan='\nBangun utuh siap jalan → artefak final yang bisa dibuka.\n'+
+   (satu?'1:1: bandingkan sumber asli tiap objek/animasi/kamera/\n     transisi/teks/timing; periksa frame + gerakan.\n':'')+
+   (model?'Model utama: unduhan berlisensi CC0/CC-BY (aturan 6).\n':'')+
+   'Verifikasi: hash/ukuran/screenshot artefak [VERIFIED].\nSTATUS: DONE / UNTESTED / NEEDS INPUT';
+ else badan='\nHASIL: <span class="r">[keputusan di baris pertama]</span>\nDefinisi selesai: <span class="r">[terukur]</span>\n'+
+   'Rencana: 1. … [cek: …]  2. … [cek: …]  3. verifikasi\nSTATUS: DONE / UNTESTED / NEEDS INPUT';
+ if(salahMesin)badan+='\n<span class="k">Koreksi mesin: '+mesin.join(' · ')+' — jangan tertukar.</span>';
+ if(privasi&&!gate)badan+='\n<span class="k">Privasi: nama/nomor asli tidak disalin ke keluaran (aturan 7).</span>';
+ $('term').innerHTML=kepala+badan;
+}
+$('btnJalan').onclick=jalan;
+$('masuk').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))jalan()});
+$('btnDengan').onclick=()=>{dengan=true;$('btnDengan').className='aktif';$('btnTanpa').className='';jalan()};
+$('btnTanpa').onclick=()=>{dengan=false;$('btnTanpa').className='aktif';$('btnDengan').className='';jalan()};
+// deep-link state untuk screenshot/QA: ?preset=0..4 &tanpa=1 &q=teks
+const q=new URLSearchParams(location.search);
+$('masuk').value=q.get('q')||PRESET[Math.min(4,Math.max(0,+q.get('preset')||0))][1];
+if(q.get('tanpa')){dengan=false;$('btnTanpa').className='aktif';$('btnDengan').className=''}
+jalan();
 </script></body></html>

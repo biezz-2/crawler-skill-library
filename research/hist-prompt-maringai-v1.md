@@ -23,3 +23,19 @@ Sumber lokal diverifikasi ulang: prompt-maringai-v1.txt 2.899 byte di disk
 hanya menampilkan 6 aturan + 4 mode; diperbaiki menjadi 10 + 6 (parafrase,
 bukan teks penuh — prompt personal tidak diterbitkan). Screenshot sumber
 sengaja tidak dibuat demi lisensi personal; bukti = hash + hitungan struktur.
+
+## Gelombang 3 histori 2026-12-16
+Sumber diverifikasi ulang: prompt 2.899 byte, sha256 f453afed…faba,
+README 3.769 byte — cocok catatan audit. Demo dibangun ulang dari
+accordion + terminal statis menjadi mesin aturan deterministik yang
+menjalankan isi prompt: klasifikasi 6 mode, deteksi pemicu 10 aturan
+(gerbang izin aturan 9 berhenti NEEDS INPUT, 1:1 aturan 5, angka
+belum terverifikasi aturan 4, privasi aturan 7, koreksi mesin
+RADS/biezz/biezz-pc), chip aturan menyala + jejak alasan, banding
+dengan/tanpa prompt (metode 3 tes), meter anggaran 2.898/3.000
+karakter, rubrik skor 3 tes. Berlabel simulator, bukan LLM; teks
+prompt penuh tetap tidak dimuat; v1 tetap belum test-scored.
+Bukti + deviasi: docs/screenshots/histori-gelombang3/hist-prompt-maringai-v1/BANDING.md
+(00 sebelum, 01 Tes 1 /audit, 02 gerbang izin, 03 tanpa prompt,
+04 mobile 390). Klasifikasi 5 preset terverifikasi dump-dom Chromium;
+validator 0 error. Status fidelitas tetap: 1:1 dengan deviasi tercatat.
