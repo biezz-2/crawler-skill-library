@@ -64,12 +64,15 @@ sebagai karya orisinal library. Demo memakai angka preset persis untuk peragaan.
 
 ## Deviasi demo vs skill asli (demo lama -> perbaikan)
 
-- Demo lama: preset SALAH angka (follow 120/20, settle 170/26, soft 70/18, pop 320/14)
-  dan slider stiffness maks 400 sehingga follow asli 900 tidak tercapai; warna hijau
-  generik bukan token skill. -> Diperbaiki: 7 preset persis core (900/50 ... 420/32),
-  slider 20-1000, aksen #2563EB di atas permukaan netral token dark, label peran preset
-  sesuai motion-engine.md, sub-step 1/240 di simulasi demo (lebih halus dari maks 1/120).
-- Demo tetap simulasi spring interaktif, bukan ekspor deterministik draw(t).
+- Demo lama (sebelum deep dive): preset SALAH angka (follow 120/20, settle 170/26,
+  soft 70/18, pop 320/14), slider stiffness maks 400, warna hijau generik.
+  Deep dive 2026-12-15 memperbaikinya jadi 7 preset persis + slider 20-1000 +
+  aksen #2563EB, tetapi demo itu tetap templat generik histori CSL (krem/serif/
+  hijau): 1 spring sekali jalan, slider bebas bukan preset per elemen, simulasi
+  tulis-ulang sub-step 1/240, nol resep interactions.md, tanpa draw(t).
+- Rebuild histori gelombang 1 (2026-12-16) menggantinya total; rincian di
+  bagian akhir dossier ini dan bukti di
+  `docs/screenshots/histori-gelombang1/hist-skill-d3motion-pro/perbandingan.md`.
 
 Status fidelitas: `1:1 dengan deviasi tercatat`.
 
@@ -192,3 +195,34 @@ pakai angka preset, catat deviasi resep.
   tiap kartu terasa hidup (pill meluncur, pulse ring, Ken Burns, teks streaming,
   sparkline), tanpa jitter layout, tanpa pop biner, animasi hanya
   transform/opacity (+clip-path/stroke), hormati prefers-reduced-motion.
+
+## Rebuild demo histori gelombang 1 (2026-12-16)
+
+Demo dibangun ulang menjalankan core asli: `scripts/d3motion-core.js`
+(SHA256 `2b3c5d83…c6b4a`) di-inline persis, hanya awalan `export ` di-strip
+sesuai aturan HTML mandiri skill. Isi: (1) 7 preset SPRING_PRESETS dilepas
+bersamaan, kurva step-response + overshoot/settle terukur dari core
+(follow 0,01%/0,16 dtk, settle 5,00%/0,37, soft 1,86%/0,38, lead 1,84%/0,23,
+trail 3,90%/0,45, pop 29,47%/0,47, fade 0,76%/0,19; cocok pengukuran Node
+mengimpor core asli dan selftest browser 13/13 PASS); (2) 8 resep nyata
+interactions.md berparameter persis: 01 magnetic 0,35x/0,15x follow->settle,
+02 hold-to-confirm 1000 ms + pop + check draw, 07 morph island 3 spring soft
++ blur 4->0, 08 rubber dock lead/trail, 12 jelly slider squash-stretch dari
+velocity, 16 command palette soft skala 0,96->1, 18 OTP pop + gelombang
+35 ms, 23 plan switch + rollDigits $29<->$24 + badge pop; (3) scene bento
+deterministik draw(t) 6 dtk via registerD3Motion core (stagger intro
+0,12+(x/W)*0,55+(y/H)*0,38, spring/expo/io/soft/xswap), uji render
+acak-urutan hash piksel identik; (4) token dark + radius konsentris 28-10=18
++ plot easing dari fungsi core (puncak spring(p) 1,1241 @ p=0,319).
+Screenshot katalog diperbarui; bukti sebelum/sesudah/frame/selftest di
+`docs/screenshots/histori-gelombang1/hist-skill-d3motion-pro/`.
+
+Deviasi tersisa (jujur): 19 dari 27 resep tidak dieksekusi; ekspor MP4
+d3motion.pro/web tidak diuji (hanya hook renderAt lokal terverifikasi);
+font Plus Jakarta Sans/JetBrains Mono tidak di-embed; resep rubber dock
+sumber 640/38+150/16 diganti preset resmi core 620/36+190/19; bug core
+override memutasi preset bersama dihindari dengan menyalin konfigurasi;
+scene bento adalah komposisi baru mengikuti rumus ui-patterns.md, bukan
+reproduksi scene contoh (skill tidak menyertakannya). catalog.json tidak
+diubah pada rebuild ini; status fidelitas tetap `1:1 dengan deviasi tercatat`
+menunggu vonis Maringai.

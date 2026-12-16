@@ -66,3 +66,29 @@ Status fidelitas: `1:1 dengan deviasi tercatat`.
 - Aturan yang sebelumnya hilang dari demo/wrapper (deadline, serial/paralel,
   perubahan cakupan, selesaikan yang tidak terhalang, langkah berikut)
   ditambahkan. Detail: `docs/audit-1-1/hist-skill-mission-lead.md`.
+
+## Histori gelombang 1 — demo dibangun ulang 2026-12-16
+
+Demo lama (9.691 byte: definisi contoh + 6 checkbox berurutan + 6 kartu
+aturan) diganti konsol misi 5 fase terkunci yang benar-benar menjalankan
+alur skill: hasil + definisi selesai dua baris dikunci (asumsi reversibel
+terbuka, cek pembukti dipilih, deadline/stopping condition, klaim frame
+ditantang hitungannya), rencana bercek divalidasi (bukti tersulit langkah 1,
+paralel bentrok sumber daya ditolak, cakupan ditambah/dibuang/di luar
+eksplisit), eksekusi dengan cek yang dieksekusi di browser (900 frame
+digambar+dihitung, beat dijumlah 15,0 dtk, VO 19 kata = 7,6 dtk, SHA-256
+manifes `58ac5e08…e2d` cocok hitungan independen), kegagalan laporan ekspor
+diinspeksi keadaan aktualnya, gerbang terbit menghentikan langkah →
+NEEDS INPUT, verifikasi terhadap kriteria fase 1 dengan terverifikasi vs
+belum teruji terpisah, laporan berakhir satu baris status terhitung
+(DONE/UNTESTED/NEEDS INPUT). Bukti banding:
+`docs/screenshots/histori-gelombang1/hist-skill-mission-lead/` (BANDING.md +
+11 screenshot desktop/mobile); screenshot katalog diperbarui 1200×800.
+Verifikasi CDP simulasi klik penuh, konsol bersih, overflow 0.
+
+Deviasi tersisa (jujur): misi spot fiktif berlabel, tidak ada render/publish
+sungguhan; loudness contoh berlabel; langkah riset/manual tak terverifikasi
+di luar browser; status huruf besar vs kecil di skill asli; deadline syarat
+definisi, bukan timer pemutus otomatis; tanpa LICENSE. Detail di BANDING.md.
+
+Status fidelitas tetap: `1:1 dengan deviasi tercatat`.

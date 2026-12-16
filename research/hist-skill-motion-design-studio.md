@@ -80,6 +80,34 @@ source.md sebagai karya sendiri. Demo library memakai contoh orisinal, bukan ase
 Status fidelitas: `1:1 dengan deviasi tercatat` (sumber lokal dibuka utuh; demo adalah
 peragaan cara pakai, bukan salinan skill; perbandingan screenshot oleh induk).
 
+## Histori gelombang 1 (2026-12-16): demo dibangun ulang
+
+Vonis demo lama jujur: bukan lagi slop gelap (sudah terang sejak deep
+dive), tapi peragaan statis — headline hook tak pernah berganti (satu
+seksi ≠ satu kalimat VO dalam praktik), composer tak pernah mengetik,
+tanpa indikator mengetik, bubble translateY bukan lengkung dari
+composer, centang fade bukan digambar setelah mendarat, tabel sinkron
+teks statis, anti-slop akordeon teks.
+
+Demo baru menjalankan aturannya: timeline dibangun dari VO terukur
+(kata ÷ 2,4 kata/dtk, jeda 0,5, transisi 1,0 mulai 0,2 sebelum VO,
+tahan ≥2,5 ditegakkan builder → total 11,10 dtk/666 frame @60fps),
+validator 6 aturan pacing/VO (preset "terlalu cepat" mematahkan 5),
+tabel sinkron + caption karaoke dihitung ulang per parameter,
+scrub/frame readout/deep-link `?t=`, mengetik di composer, bubble
+lengkung `y − height·sin(πu)` + overshoot sumber, centang SVG digambar
+setelah mendarat, indikator mengetik → balasan, uji slop interaktif
+(`?slop=1`), beat table 10 dtk source.md (f.228/f.339) dan easing
+digambar dari rumus sumber. Bukti:
+`docs/screenshots/histori-gelombang1/hist-skill-motion-design-studio/`
+(lama, hook, mengetik, terkirim, balasan, slop, cepat-gagal, mobile,
+banding.md); `screenshot.png` demo diregenerasi t=5,6.
+
+Deviasi tersisa: mock HTML bukan render MP4; UI chat gambar ulang
+generik berlabel (skill menuntut UI asli untuk produksi); VO diukur
+dari hitungan kata, bukan rekaman TTS yang didengar; tanpa bunyi/
+ducking/LUFS nyata. Status fidelitas TIDAK dinaikkan.
+
 ## Audit 1:1 (2026-12-15)
 Hook tak lagi tertutup jendela chat (grid dua kolom); timing animasi
 disamakan tabel sinkron (bubble 2,9–3,9, centang 4,0, balasan 6,0–6,9,

@@ -69,3 +69,15 @@ Status fidelitas: `1:1 dengan deviasi tercatat`.
 ## Audit 1:1 2026-12-15
 
 Folder asli diverifikasi ulang di disk: 4 file / 13.348 byte, SHA256 SKILL.md `4b314dd6…f62d`, zip 15.574 byte — persis dossier [VERIFIED]. Demo diperbaiki: mode kata-awal raw/audit/research/build/fix/money/watch/mission ditambah (sebelumnya hilang), manifest file + judul bagian asli, alur 6 langkah termasuk kerja sensitif sah + status done/untested/needs input, frasa slot diluruskan ke redaksi sumber, klaim bisa dioperasikan keyboard. Wrapper skill: heading "Sumber + lisensi" yang kosong diisi. Detail: `docs/audit-1-1/hist-skill-operator-briefing.md`.
+
+## Histori gelombang 1 (2026-12-16)
+
+Demo dibangun ulang koordinator (pekerja awal terhalang gerbang eksekusi): alat briefing
+interaktif nyata — form konteks (siapa/kerja/untuk apa/audiens), garis finish
+hasil+bukti+format, pemilih 4 template siap-tempel sumber, slot persisten, 8 mode
+kata-awal, label [VERIFIED]/[LIKELY]/[GUESS], gerbang persetujuan, output briefing
+siap-tempel bisa disalin, verifikasi slot termuat, status DONE/UNTESTED/NEEDS INPUT.
+Contoh fiktif kedai kopi. Deviasi: teks Indonesia (sumber Inggris), gerbang mock
+tidak mengeksekusi apa pun, klaim artikel Astra tetap belum terverifikasi.
+Status tetap `1:1 dengan deviasi tercatat`. Bukti:
+`docs/screenshots/histori-gelombang1/hist-skill-operator-briefing/`.

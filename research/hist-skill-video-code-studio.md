@@ -76,3 +76,22 @@ Agent Skills Hub. Angka stars/grade adalah snapshot 2026-12-11, bukan live.
   pasangan Motion Design Studio + D3 Motion Pro ditampilkan.
 
 Status fidelitas: `1:1 dengan deviasi tercatat`.
+
+## Bangun ulang histori gelombang 1 (2026-12-16)
+
+Demo dibangun ulang dari material asli, bukan subset: katalog 662 tertanam
+penuh dengan semantik filter `query_skills.py` persis (paritas 8 kasus vs CLI
+asli cocok semua), entri CAUTION 22 terlihat tapi terkunci sampai dinyatakan
+direview manual dan tidak bisa masuk shortlist SAFE. `reverse_video_probe.py`
+asli dijalankan ke video referensi sintetis orisinal 12,0 dtk (6 shot, flash
+1 frame, dissolve 0,5 dtk, senyap 1,2 dtk): pada 0,30/0,35 probe melaporkan
+6 shot tetapi flash 6,0 jadi potongan palsu dan dissolve 9,6 terlewat
+(score maks 0,038); segmentasi interaktif memakai scene score ffmpeg asli +
+algoritma `detect_cuts` yang sama. Produksi mini: kontrak -> beat -> cek
+8-12 keyframe mengunci render -> WebM terverifikasi (859 KiB, 5,97 dtk).
+Selisih tested 15 vs 16 terlacak: `digitalsamba/claude-code-video-toolkit`
+tidak ada di katalog, `calesthio/OpenMontage` tampil sebagai
+`OpenMontageInc/OpenMontage`; 3 dari 15 tested bergrade CAUTION.
+Bukti: `docs/screenshots/histori-gelombang1/hist-skill-video-code-studio/`
+(BANDING.md + 10 screenshot + keluaran probe asli). Status tetap
+`1:1 dengan deviasi tercatat`.

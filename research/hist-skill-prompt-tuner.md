@@ -71,3 +71,27 @@ deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
 hist-skill-prompt-tuner-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
 deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
 gap screenshot sumber dan perbaikan yang diterapkan.
+
+## Gelombang histori 1 — 2026-12-16
+
+Demo dibangun ulang menjalankan mekanismenya nyata interaktif, bukan
+pilihan + checkbox: 4 pertanyaan teks bebas (chip contoh Q4 persis
+sumber) menyusun draf hidup dengan placeholder kurung terlihat sampai
+terisi, prompt saat ini diperiksa detektor pemicu refusal (6 kategori
+sumber, tiap temuan + alasan satu baris), meter ±3.000 karakter,
+slot/effort, lalu 3 tes berskor dari jawaban yang ditempel (kriteria
+sebelum tes dicek per kata, caveat dihitung pola frasa dengan/tanpa
+prompt, ditahan/dikarang penilaian manusia), vonis per tes, skor n/3,
+changelog otomatis dari dimensi gagal, dan 3 rescue prompt siap salin
+berkurung terisi jawaban 1–2. Contoh fiktif kedai kopi lewat tombol /
+`?contoh=1`: draf 833 karakter, 5 pemicu terdeteksi, caveat tanpa
+3/3/2 → dengan 0/0/0, skor 3/3; jalur gagal teruji turun ke 2/3.
+Bukti banding: `docs/screenshots/histori-gelombang1/
+hist-skill-prompt-tuner/` (sumber.png render teks persis 3 berkas,
+hasil-desktop/mobile/penuh.png, README banding+deviasi).
+`demos/hist-skill-prompt-tuner/screenshot.png` diperbarui 1200×800.
+Deviasi tetap: demo tidak memanggil model (jawaban tes ditempel dari
+chat segar pengguna), skor kelengkapan/caveat berbasis kata/pola bukan
+semantik, detektor pemicu berbasis pola, contoh fiktif, teks Indonesia
+(rescue diterjemahkan setia, bukan verbatim), tanpa LICENSE.
+Status tetap `1:1 dengan deviasi tercatat`; katalog tidak disentuh.

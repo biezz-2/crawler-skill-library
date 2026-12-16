@@ -3,97 +3,479 @@
 <title>Skill Mission Lead — Demo Histori</title><style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
 .wrap{max-width:1120px;margin:0 auto;padding:28px 22px 56px}
-header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
+header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:18px}
 .kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#166534;font-weight:700}
 h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px}
-.lede{max-width:760px;font-size:17px;margin:0 0 14px}
+.lede{max-width:780px;font-size:17px;margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #1a1712;border-radius:999px;padding:4px 12px;background:#fffdf6}
 .chip.badge{background:#166534;color:#f5efe3;border-color:#166534;font-weight:700}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
-.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712}
-.card h2{font-family:Georgia,serif;margin:0 0 12px;font-size:22px}
+.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712;margin-bottom:20px}
+.card h2{font-family:Georgia,serif;margin:0 0 6px;font-size:23px}
+.card h3{margin:18px 0 8px;font-size:15px}
 button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#f5efe3;color:#1a1712;border-radius:10px;padding:8px 16px;font-weight:600;transition:transform .15s,background .15s}
-button:hover{background:#e7dcc3}button:active{transform:scale(.97)}
+button:hover:not(:disabled){background:#e7dcc3}button:active:not(:disabled){transform:scale(.97)}
 button.primary{background:#166534;color:#f5efe3;border-color:#166534}
+button.primary:hover:not(:disabled){background:#14532d}
+button:disabled{opacity:.4;cursor:not-allowed}
 button.on{background:#1a1712;color:#f5efe3}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
-.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
-.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
-.note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.note{font-size:14px;color:#4a4234}
+.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px;margin:12px 0}
+.err{border-left:5px solid #b91c1c;background:#fdecec;padding:12px 16px;border-radius:8px;margin:12px 0}
+.okbox{border-left:5px solid #166534;background:#eef6ee;padding:12px 16px;border-radius:8px;margin:12px 0}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=number],textarea,select{font:inherit;width:100%;border:1.5px solid #1a1712;border-radius:10px;padding:9px 12px;background:#fff;color:#1a1712}
+textarea{resize:vertical;min-height:44px}
+input:disabled,textarea:disabled,select:disabled{background:#efe8d8;color:#6b6252}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.stepper button{border-radius:999px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.06em;padding:8px 14px}
+.stepper button.cur{background:#166534;color:#f5efe3;border-color:#166534}
+.stepper button.done{background:#1a1712;color:#f5efe3}
+.statusbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 20px}
+.statuspill{font-family:ui-monospace,monospace;font-weight:900;font-size:18px;letter-spacing:.06em;border:2.5px solid #1a1712;border-radius:12px;padding:6px 16px;background:#fffdf6}
+.pbar{flex:1;min-width:160px;height:14px;background:#e7dcc3;border-radius:99px;overflow:hidden;border:1.5px solid #1a1712}
+.pbar i{display:block;height:100%;width:0;background:#166534;transition:width .4s}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.checks label{display:flex;gap:9px;align-items:flex-start;border:1.5px solid #d8cdb2;border-radius:10px;padding:9px 12px;background:#fff;font-size:14px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:#166534;flex:none;margin-top:2px}
+.plan-step{border:1.5px solid #d8cdb2;border-radius:12px;padding:14px;background:#fff;margin-bottom:12px}
+.plan-step .top{display:flex;gap:10px;align-items:flex-start}
+.num{background:#166534;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;margin-top:2px}
+.plan-step .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.plan-step .meta label{font-size:12px;font-weight:700;color:#4a4234;display:block}
+.plan-step .meta select,.plan-step .meta input{margin-top:4px;padding:7px 9px;font-size:14px}
+.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;border:1.5px solid #166534;color:#166534;background:#eef6ee;margin-right:6px}
+.tag.gate{border-color:#b45309;color:#b45309;background:#fdf3e0}
+.tag.hard{border-color:#1a1712;color:#f5efe3;background:#1a1712}
+.exec-step{display:flex;gap:12px;border:1.5px solid #d8cdb2;border-radius:12px;padding:14px;background:#fff;margin-bottom:10px;align-items:flex-start}
+.exec-step.pass{border-color:#166534;background:#eef6ee}
+.exec-step.fail{border-color:#b91c1c;background:#fdecec}
+.exec-step.blocked{border-color:#b45309;background:#fdf3e0}
+.exec-step .body{flex:1;min-width:0}
+.exec-step small{display:block;color:#4a4234}
+.evidence{font-family:ui-monospace,monospace;font-size:12.5px;background:#1a1712;color:#d9f2d9;border-radius:10px;padding:10px 14px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.log{font-family:ui-monospace,monospace;font-size:12.5px;background:#1a1712;color:#e8e2d2;border-radius:12px;padding:14px 16px;max-height:240px;overflow:auto;white-space:pre-wrap}
+.log .t{color:#8fce8f}.log .bad{color:#f3a3a3}.log .gate{color:#f5c877}
+canvas#frames{width:100%;height:54px;border:1.5px solid #1a1712;border-radius:10px;background:#10240f;display:block;margin-top:10px}
+table.map{width:100%;border-collapse:collapse;font-size:14px}
+table.map th,table.map td{border-bottom:1.5px solid #d8cdb2;text-align:left;padding:8px 10px;vertical-align:top}
+table.map th{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+pre.report{background:#1a1712;color:#f5efe3;border-radius:12px;padding:18px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:13.5px;line-height:1.65}
+.bigstatus{font-family:ui-monospace,monospace;font-weight:900;font-size:clamp(26px,5vw,40px);letter-spacing:.05em;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.hidden{display:none!important}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
 @media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-.step{display:flex;gap:12px;border:1.5px solid #d8cdb2;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;align-items:flex-start}
-.step input{width:20px;height:20px;accent-color:#166534;margin-top:2px;flex:none}
-.step.done{border-color:#166534;background:#eef6ee}.step.done b{text-decoration:line-through}
-.step small{display:block;color:#4a4234}
-.pbar{height:14px;background:#e7dcc3;border-radius:99px;overflow:hidden;border:1.5px solid #1a1712}
-.pbar i{display:block;height:100%;width:0;background:#166534;transition:width .4s}
-.status{font-family:ui-monospace,monospace;font-weight:900;font-size:26px;letter-spacing:.06em}
-.def{border:2px dashed #166534;border-radius:12px;padding:14px;background:#eef6ee}
-.path{display:flex;align-items:center;gap:0;margin:18px 0 4px;flex-wrap:wrap}
-.path span{background:#1a1712;color:#f5efe3;border-radius:999px;padding:7px 14px;font:700 12px ui-monospace,monospace;letter-spacing:.08em}
-.path span:last-child{background:#166534}
-.path i{flex:1;min-width:18px;height:3px;background:repeating-linear-gradient(90deg,#166534 0 7px,transparent 7px 13px)}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
-.rule{background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px}
-.rule b{display:block;margin-bottom:6px}.rule p{margin:0;color:#4a4234;font-size:14px}
-.step input:disabled{opacity:.35}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Mission Lead</h1>
-<p class="lede">Pekerjaan besar dijalankan sebagai misi: definisi selesai, rencana dengan cek per langkah, eksekusi dalam cakupan yang disetujui, verifikasi, lalu laporan status DONE / UNTESTED / NEEDS INPUT.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/mission_lead · 2 file / 3.621 byte</span></div>
-<div class="path" aria-label="Alur misi"><span>DEFINE DONE</span><i></i><span>PLAN + CEK</span><i></i><span>EXECUTE</span><i></i><span>VERIFY</span><i></i><span>DONE / UNTESTED / NEEDS INPUT</span></div></header>
+<p class="lede">Pekerjaan besar dijalankan sebagai misi, bukan rantai prompt lepas: hasil dan definisi selesai dikunci dulu, rencana bercek per langkah, eksekusi dalam cakupan yang disetujui, verifikasi terhadap kriteria asli, lalu satu baris status <b>DONE / UNTESTED / NEEDS INPUT</b>. Di bawah ini misinya benar-benar dijalankan di browser — ceknya dieksekusi, bukan dicentang.</p>
+<div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/mission_lead · 2 file / 3.621 byte</span><span class="chip">pasangan: Operator Briefing</span></div>
+<nav class="stepper" id="stepper" aria-label="Fase misi"></nav>
+<div class="statusbar"><span class="statuspill" id="statusPill">UNTESTED</span><div class="pbar"><i id="fill"></i></div><span class="mono" id="progressTxt">0/6 langkah tercek · 0:00 berjalan</span></div>
+</header>
 
-<div class="grid"><section class="card"><h2>Rencana dengan cek per langkah</h2>
-<p class="note"><b>Contoh misi fiktif</b> untuk peragaan; langkah hanya bisa dicentang berurutan sesuai dependensi.</p><div id="steps"></div>
-<p class="note">Centang langkah hanya bila ceknya benar-benar lolos — itulah inti skill ini. Checkbox demo tidak memverifikasi bukti sungguhan.</p></section>
-<aside><section class="card"><h2>Definisi selesai</h2><div class="def">
-<b>Misi contoh:</b> spot WahaDesk 15 detik ter-render dan terverifikasi.<br>
-<span class="note">Bukti pembuktinya: 900 frame (15,0 dtk × 60 fps), decode bersih, loudness terukur, hash file tercatat.</span></div></section>
-<section class="card" style="margin-top:20px"><h2>Status misi</h2>
-<div class="pbar"><i id="fill"></i></div><p class="mono" id="pct">0% langkah tercek</p>
-<div class="status" id="status">UNTESTED</div><p class="note" id="hint">Status berubah mengikuti cek: belum ada bukti = UNTESTED, semua lolos = DONE.</p>
-<button id="need">Tandai butuh input operator</button></section></aside></div>
-
-<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Definisikan done + bukti pembuktinya</li><li>Pecah langkah berurutan + cek masing-masing</li><li>Eksekusi dalam cakupan disetujui</li><li>Verifikasi terhadap kriteria done</li><li>Lapor DONE / UNTESTED / NEEDS INPUT</li></ol></section>
-<section class="rules" aria-label="Aturan misi">
-<div class="rule"><b>Deadline / stopping condition</b><p>Kerja otonom panjang punya batas berhenti dan laporan yang dijanjikan bila batas itu tercapai lebih dulu.</p></div>
-<div class="rule"><b>Bukti tersulit dulu</b><p>Kerjakan bukti paling sulit/berisiko yang bisa mengubah rencana sebelum langkah mudah.</p></div>
-<div class="rule"><b>Serial vs paralel</b><p>Edit repo/mesin/akun/file yang sama diserialkan; riset independen boleh paralel. Perubahan cakupan disebut eksplisit: ditambah, dibuang, di luar.</p></div>
-<div class="rule"><b>Gerbang persetujuan</b><p>Jeda sebelum hapus data, belanja, kirim pesan, terbit, atau push production — juga di tengah run otonom.</p></div>
-<div class="rule"><b>Selesaikan yang tidak terhalang</b><p>Bagian terhalang disebut beserta izin/input persis yang membukanya; asumsi kapasitas/biaya/jadwal tak realistis ditantang sejak awal.</p></div>
-<div class="rule"><b>Laporan + langkah berikut</b><p>Apa dibangun, di mana, cara pakai, yang terbuka, satu baris status, lalu pilihan langkah berikut yang jelas. Pasangan: Operator Briefing.</p></div>
+<!-- FASE 1 -->
+<section class="card" id="fase1"><h2>1 · Hasil + definisi selesai</h2>
+<p class="note"><b>Contoh misi fiktif</b> (spot video 15 detik) sudah terisi agar bisa langsung dijalankan; semua isian boleh diubah sebelum dikunci. Aturan skill: tujuan + arti selesai dalam <b>dua baris</b>, termasuk artefak yang benar-benar dibuka pengguna, plus cek yang membuktikannya.</p>
+<label class="f" for="goal">Baris 1 — tujuan</label>
+<input type="text" id="goal" value="Spot WahaDesk 15 detik ter-render dan terverifikasi untuk ditinjau operator.">
+<label class="f" for="artifact">Baris 2 — artefak yang dibuka/dipakai pengguna</label>
+<input type="text" id="artifact" value="File spot-15s.mp4 (1920×1080@60fps) + laporan hash dan loudness yang bisa dibuka operator.">
+<label class="f">Asumsi reversibel, dinyatakan terbuka</label>
+<div id="assumptions"></div>
+<div class="row"><input type="text" id="newAssumption" placeholder="Tambah asumsi reversibel…" style="flex:1;min-width:200px"><button id="addAssumption" type="button">+ Asumsi</button></div>
+<p class="note">Berhenti bertanya hanya bila tebakan salah sulit dibatalkan atau membuang waktu nyata; asumsi reversibel jalan terus.</p>
+<h3>Cek yang membuktikan selesai (pilih minimal satu)</h3>
+<div class="checks" id="proofChecks"></div>
+<div class="grid2">
+<div><label class="f" for="deadline">Deadline / stopping condition (menit)</label>
+<input type="number" id="deadline" value="45" min="1"></div>
+<div><label class="f" for="deadlineReport">Yang dilaporkan bila batas itu tercapai lebih dulu</label>
+<input type="text" id="deadlineReport" value="Progres apa adanya: langkah tercek, yang berjalan, yang tersisa — tanpa klaim selesai."></div>
+</div>
+<h3>Tantang asumsi tak realistis sejak awal</h3>
+<p class="note">Klaim render diuji hitungannya sekarang, sebelum mengeras jadi keputusan mahal. Ubah angkanya dan lihat vonisnya.</p>
+<div class="grid3">
+<div><label class="f" for="claimDur">Durasi (detik)</label><input type="number" id="claimDur" value="15" step="0.5" min="0"></div>
+<div><label class="f" for="claimFps">FPS</label><input type="number" id="claimFps" value="60" min="1"></div>
+<div><label class="f" for="claimFrames">Klaim jumlah frame</label><input type="number" id="claimFrames" value="900" min="0"></div>
+</div>
+<div id="claimVerdict" class="okbox mono"></div>
+<div id="defineErr" class="err hidden"></div>
+<div class="row"><button class="primary" id="lockDefine" type="button">Kunci definisi selesai → susun rencana</button>
+<button id="unlockDefine" type="button" class="hidden">Buka kunci (reset misi)</button></div>
 </section>
-<p class="note" style="margin-top:16px">Sumber: <span class="mono">~/workspace/custom-skills/mission_lead/SKILL.md</span> (3.383 byte) + <span class="mono">skill.yaml</span> (238 byte), tanpa LICENSE. Status di skill asli ditulis kecil (done / untested / needs input); demo memakai huruf besar sesuai mode /mission Maringai.</p>
-</div><script>
-const steps=[
-['Kunci definisi selesai + bukti pembuktinya','Cek: kriteria tertulis sebelum kerja mulai'],
-['Storyboard + beat sheet disetujui','Cek: persetujuan operator tercatat'],
-['VO dibuat dan diukur durasinya','Cek: timeline dikunci ke batas kalimat VO'],
-['Render penuh 1920×1080@60fps','Cek: jumlah frame = durasi × fps'],
-['Verifikasi ekspor','Cek: decode bersih, loudness, hash SHA256'],
-['Lapor status + batas jujur','Cek: DONE/UNTESTED/NEEDS INPUT disebut apa adanya']];
-const box=document.getElementById('steps');let needs=false;
-steps.forEach(([t,c],i)=>{const el=document.createElement('label');el.className='step';
-el.innerHTML='<input type="checkbox"><span><b>'+t+'</b><small>'+c+'</small></span>';
-el.querySelector('input').onchange=e=>{
- const all=[...box.querySelectorAll('input')];
- if(!e.target.checked)all.slice(i+1).forEach(x=>x.checked=false);
- all.forEach((x,j)=>{x.disabled=j>0&&!all[j-1].checked;
-  x.closest('.step').classList.toggle('done',x.checked);});
- update();};box.appendChild(el);});
-box.querySelectorAll('input').forEach((x,j)=>{x.disabled=j>0;});
-function update(){const all=box.querySelectorAll('input'),done=[...all].filter(i=>i.checked).length;
-document.getElementById('fill').style.width=(done/all.length*100)+'%';
-document.getElementById('pct').textContent=done+'/'+all.length+' langkah tercek';
-const st=document.getElementById('status'),hint=document.getElementById('hint');
-if(needs){st.textContent='NEEDS INPUT';st.style.color='#b45309';hint.textContent='Terhalang keputusan operator — sebut izin/input yang membukanya dalam satu baris.';}
-else if(done==all.length){st.textContent='DONE';st.style.color='#166534';hint.textContent='Semua cek lolos terhadap definisi selesai. Artefak final siap dibuka.';}
-else{st.textContent='UNTESTED';st.style.color='#6b6252';hint.textContent='Belum semua bukti terkumpul — jangan klaim selesai.';}}
-document.getElementById('need').onclick=e=>{needs=!needs;e.target.classList.toggle('on',needs);update();};
-update();
+
+<!-- FASE 2 -->
+<section class="card hidden" id="fase2"><h2>2 · Rencana dengan cek per langkah</h2>
+<p class="note">Sub-tugas bernomor urutan dependensi, tiap langkah punya ceknya sendiri sebelum lanjut. <b>Bukti tersulit/terisiko dikerjakan dulu</b> bila hasilnya bisa mengubah seluruh rencana. Edit yang menyentuh repo/mesin/akun/file yang sama <b>diserialkan</b>; riset independen boleh <b>paralel</b>. Coba ubah dua langkah “file sama” jadi paralel — rencananya ditolak.</p>
+<div id="planSteps"></div>
+<div class="row"><input type="text" id="newStepName" placeholder="Nama langkah tambahan…" style="flex:1;min-width:180px">
+<input type="text" id="newStepCheck" placeholder="Ceknya (bukti apa yang harus ada)…" style="flex:1;min-width:180px">
+<button id="addStep" type="button">+ Langkah</button></div>
+<h3>Perubahan cakupan, eksplisit</h3>
+<div class="grid3">
+<div><label class="f" for="scopeAdded">Ditambah</label><input type="text" id="scopeAdded" value="Hash SHA256 + loudness di laporan"></div>
+<div><label class="f" for="scopeDropped">Dibuang</label><input type="text" id="scopeDropped" value="Versi vertikal 9:16 (misi berikutnya)"></div>
+<div><label class="f" for="scopeOut">Di luar cakupan</label><input type="text" id="scopeOut" value="Posting/publish ke mana pun"></div>
+</div>
+<div id="planErr" class="err hidden"></div>
+<div id="planOk" class="okbox hidden"></div>
+<div class="row"><button class="primary" id="lockPlan" type="button">Validasi + kunci rencana → eksekusi</button></div>
+</section>
+
+<!-- FASE 3 -->
+<section class="card hidden" id="fase3"><h2>3 · Eksekusi tanpa babysitting</h2>
+<p class="note">Tiap langkah dijalankan end-to-end di dalam cakupan yang disetujui dan ceknya <b>dieksekusi sungguhan di browser ini</b> (frame digambar dan dihitung, hash SHA-256 dihitung, durasi diukur). Langkah bergerbang — hapus data, belanja, kirim pesan, terbit, push production — berhenti menunggu persetujuan, juga di tengah run otonom. Progres dilaporkan apa adanya: selesai / berjalan / tersisa, <b>tanpa mengarang waktu selesai</b>.</p>
+<div id="execSteps"></div>
+<canvas id="frames" width="1080" height="54" aria-label="Strip frame hasil render mini"></canvas>
+<p class="note mono" id="frameNote">Strip frame kosong — bukti tersulit belum dijalankan.</p>
+<div id="blockedBox" class="warn hidden"></div>
+<h3>Log misi</h3><div class="log" id="log" aria-live="polite"></div>
+<div class="row"><button class="primary" id="toVerify" type="button" disabled>Semua langkah tercek → verifikasi</button></div>
+</section>
+
+<!-- FASE 4 -->
+<section class="card hidden" id="fase4"><h2>4 · Verifikasi terhadap definisi selesai asli</h2>
+<p class="note">Hasil gabungan dicek terhadap kriteria yang dikunci di fase 1 — bukan terhadap kesan. Yang gagal diperbaiki lalu dicek lagi sebelum dilaporkan. <b>Terverifikasi dipisahkan dari belum teruji</b>; satu langkah sukses tidak mewakili seluruh misi.</p>
+<div id="criteria"></div>
+<div class="grid2">
+<div><h3 style="color:#166534">Terverifikasi</h3><ul id="verifiedList" class="note"></ul></div>
+<div><h3 style="color:#b45309">Belum teruji</h3><ul id="untestedList" class="note"></ul></div>
+</div>
+<div id="verifyErr" class="err hidden"></div>
+<div class="row"><button class="primary" id="toReport" type="button">Susun laporan misi →</button></div>
+</section>
+
+<!-- FASE 5 -->
+<section class="card hidden" id="fase5"><h2>5 · Laporan misi</h2>
+<p class="note">Apa dibangun/diputuskan, di mana, cara pakai, yang masih terbuka — diakhiri <b>satu baris status</b>. Status dihitung dari keadaan misi, bukan dipilih bebas. Skill asli menulisnya huruf kecil (done / untested / needs input); demo memakai huruf besar sesuai mode /mission Maringai.</p>
+<div class="bigstatus" id="finalStatus">UNTESTED</div>
+<pre class="report" id="reportText"></pre>
+<h3>Langkah berikut (keputusan operator)</h3>
+<div class="checks" id="nextSteps">
+<label><input type="radio" name="next" value="Tonton/dengar artefak final penuh, lalu putuskan publish."> Tonton/dengar artefak final penuh, lalu putuskan publish</label>
+<label><input type="radio" name="next" value="Jalankan misi versi vertikal 9:16 yang tadi dibuang dari cakupan."> Misi berikutnya: versi vertikal 9:16</label>
+<label><input type="radio" name="next" value="Tutup misi; tidak ada langkah berikut."> Tutup misi, tanpa langkah berikut</label>
+</div>
+<div class="row"><button id="copyReport" type="button">Salin laporan</button><span class="note" id="copyNote"></span>
+<button id="resetMission" type="button">Ulangi misi dari awal</button></div>
+</section>
+
+<section class="card"><h2>Peta aturan skill → demo ini</h2>
+<table class="map"><tr><th>ATURAN SKILL ASLI</th><th>DIJALANKAN DI</th></tr>
+<tr><td>Done dalam dua baris + artefak yang dibuka pengguna + cek pembukti</td><td>Fase 1, dikunci sebelum kerja mulai</td></tr>
+<tr><td>Asumsi reversibel terbuka; bertanya hanya bila salah tebak sulit dibatalkan</td><td>Fase 1, daftar asumsi</td></tr>
+<tr><td>Deadline / stopping condition + laporan bila tercapai dulu</td><td>Fase 1</td></tr>
+<tr><td>Langkah bernomor urutan dependensi, cek per langkah</td><td>Fase 2–3, langkah terkunci dependensinya</td></tr>
+<tr><td>Bukti tersulit/terisiko dulu</td><td>Fase 2 menolak rencana bila bukan langkah 1</td></tr>
+<tr><td>Serial repo/mesin/akun/file sama; paralel riset independen</td><td>Fase 2 menolak paralel yang bentrok sumber daya</td></tr>
+<tr><td>Perubahan cakupan eksplisit: ditambah / dibuang / di luar</td><td>Fase 2</td></tr>
+<tr><td>Laporan gagal ≠ tidak ada yang terjadi; periksa keadaan aktual</td><td>Fase 3, langkah ekspor gagal lalu diinspeksi</td></tr>
+<tr><td>Gerbang persetujuan: hapus, belanja, kirim, terbit, push production</td><td>Fase 3, langkah terbit terhalang tanpa izin</td></tr>
+<tr><td>Progres tanpa mengarang waktu selesai; selesaikan yang tidak terhalang</td><td>Fase 3, hitungan selesai/berjalan/tersisa + panel blocker</td></tr>
+<tr><td>Verifikasi vs kriteria asli; pisahkan terverifikasi vs belum teruji</td><td>Fase 4</td></tr>
+<tr><td>Tantang asumsi kapasitas/biaya/jadwal/kinerja tak realistis</td><td>Fase 1, uji hitung klaim frame</td></tr>
+<tr><td>Laporan apa/di mana/cara pakai/terbuka + satu baris status + pilihan berikut</td><td>Fase 5</td></tr>
+</table>
+<p class="note" style="margin-top:14px">Sumber: <span class="mono">~/workspace/custom-skills/mission_lead/SKILL.md</span> (3.383 byte, SHA256 <span class="mono">6b997bf2…753b</span>) + <span class="mono">skill.yaml</span> (238 byte), tanpa LICENSE — milik Maringai. Bagian “Available connectors” di akhir SKILL.md adalah konteks Muse, bukan aturan misi, jadi tidak dijalankan sebagai alur. Pasangan skill ini: Operator Briefing (suara, label kebenaran, gerbang persetujuan).</p>
+<p class="note"><b>Deviasi jujur:</b> misi spot 15 detik fiktif berlabel contoh; yang nyata adalah ceknya — 900 frame mini benar-benar digambar/dihitung di canvas, hash SHA-256 benar-benar dihitung dari manifes artefak contoh, durasi beat/VO benar-benar dijumlah/diukur. Itu membuktikan alur misinya, bukan membuktikan video sungguhan ter-render di mesin mana pun.</p>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const PROOFS=[
+ ['tes','Tes dijalankan','suite/lulus-gagal tercatat'],
+ ['frame','Frame render','jumlah frame = durasi × fps'],
+ ['hash','Hash SHA-256','hash artefak tercatat'],
+ ['screenshot','Screenshot','keadaan visual terfoto'],
+ ['live','Keadaan halaman live','state live diperiksa'],
+ ['angka','Angka terlacak sumber','tiap angka ada asal-usulnya']];
+const GATES=['','hapus data','belanja','kirim pesan','terbit','push production'];
+const RESOURCES=['repo sama','mesin sama','akun sama','file sama','riset independen'];
+let steps=[
+ {name:'Buktikan render sanggup: gambar + hitung frame',check:'Frame tergambar = durasi × fps (bukti tersulit, bisa mengubah rencana)',res:'mesin sama',mode:'serial',gate:'',hard:true,kind:'frames'},
+ {name:'Storyboard + beat sheet 5 beat',check:'Total durasi beat = durasi misi persis',res:'file sama',mode:'serial',gate:'',hard:false,kind:'beats'},
+ {name:'Riset referensi loudness platform',check:'Target loudness tercatat dengan sumbernya',res:'riset independen',mode:'paralel',gate:'',hard:false,kind:'research'},
+ {name:'VO dibuat, diukur, timeline dikunci ke kalimat',check:'Estimasi durasi VO ≤ durasi misi',res:'file sama',mode:'serial',gate:'',hard:false,kind:'vo'},
+ {name:'Render penuh + ekspor artefak',check:'Manifes artefak ter-hash SHA-256 dan tercatat',res:'mesin sama',mode:'serial',gate:'',hard:false,kind:'export'},
+ {name:'Terbitkan spot untuk ditinjau operator',check:'Persetujuan operator tercatat sebelum terbit',res:'akun sama',mode:'serial',gate:'terbit',hard:false,kind:'publish'}];
+let assumptions=['Render di mesin yang sama dengan bukti tersulit; pindah mesin = misi baru.','VO contoh memakai teks naskah yang sudah disetujui.','Tidak ada publish publik — hanya untuk ditinjau operator.'];
+let state={phase:1,defineLocked:false,planLocked:false,startedAt:null,elapsed:0,
+ proof:new Set(['tes','frame','hash','screenshot']),evidence:{},criteria:{},blocked:null};
+steps.forEach(s=>{s.status='pending';s.attempts=0;s.approved=false;s.inspected=false;});
+
+function fmtTime(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
+setInterval(()=>{if(state.startedAt&&state.phase<5){state.elapsed=(Date.now()-state.startedAt)/1000;updateProgress();}},500);
+function log(msg,cls){const el=$('log');const line=document.createElement('div');
+ line.innerHTML='<span class="t">['+fmtTime(state.elapsed)+']</span> '+(cls?'<span class="'+cls+'">'+msg+'</span>':msg);
+ el.appendChild(line);el.scrollTop=el.scrollHeight;}
+function missionStatus(){
+ if(state.blocked)return['NEEDS INPUT','#b45309'];
+ const crit=Object.values(state.criteria);
+ if(state.phase===5&&crit.length&&crit.every(c=>c==='verified'))return['DONE','#166534'];
+ return['UNTESTED','#6b6252'];}
+function updateProgress(){
+ const done=steps.filter(s=>s.status==='pass').length;
+ $('fill').style.width=(done/steps.length*100)+'%';
+ $('progressTxt').textContent=done+'/'+steps.length+' langkah tercek · '+fmtTime(state.elapsed)+' berjalan';
+ const[txt,color]=missionStatus();const pill=$('statusPill');
+ pill.textContent=txt;pill.style.color=color;pill.style.borderColor=color;}
+function renderStepper(){
+ const names=['1 DEFINE DONE','2 PLAN + CEK','3 EXECUTE','4 VERIFY','5 STATUS'];
+ $('stepper').innerHTML='';
+ names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;
+  b.className=(state.phase===i+1?'cur':(state.phase>i+1?'done':''));
+  b.disabled=i+1>state.phase;
+  b.onclick=()=>showPhase(i+1);$('stepper').appendChild(b);});}
+function showPhase(n){state.phase=n;
+ for(let i=1;i<=5;i++)$('fase'+i).classList.toggle('hidden',i!==n);
+ renderStepper();updateProgress();
+ document.querySelector('header').scrollIntoView({behavior:'smooth',block:'start'});}
+
+/* Fase 1 */
+function renderAssumptions(){$('assumptions').innerHTML='';
+ assumptions.forEach((a,i)=>{const d=document.createElement('div');d.className='row';d.style.marginTop='6px';
+  d.innerHTML='<span class="tag">REVERSIBEL</span><span style="flex:1">'+a+'</span>';
+  const b=document.createElement('button');b.type='button';b.textContent='Hapus';b.disabled=state.defineLocked;
+  b.onclick=()=>{assumptions.splice(i,1);renderAssumptions();};d.appendChild(b);
+  $('assumptions').appendChild(d);});}
+$('addAssumption').onclick=()=>{const v=$('newAssumption').value.trim();if(!v)return;
+ assumptions.push(v);$('newAssumption').value='';renderAssumptions();};
+function renderProofs(){$('proofChecks').innerHTML='';
+ PROOFS.forEach(([id,label,sub])=>{const l=document.createElement('label');
+  l.innerHTML='<input type="checkbox" '+(state.proof.has(id)?'checked':'')+(state.defineLocked?' disabled':'')+'><span><b>'+label+'</b><br><small class="note">'+sub+'</small></span>';
+  l.querySelector('input').onchange=e=>{e.target.checked?state.proof.add(id):state.proof.delete(id);};
+  $('proofChecks').appendChild(l);});}
+function claimCheck(){
+ const dur=parseFloat($('claimDur').value)||0,fps=parseFloat($('claimFps').value)||0,claim=parseFloat($('claimFrames').value)||0;
+ const real=Math.round(dur*fps),box=$('claimVerdict');
+ if(real===claim){box.className='okbox mono';box.textContent='✓ Klaim konsisten: '+dur+' dtk × '+fps+' fps = '+real+' frame.';}
+ else{box.className='err mono';box.textContent='✗ Klaim ditantang: '+dur+' dtk × '+fps+' fps = '+real+' frame, bukan '+claim+'. Perbaiki klaim atau rencananya sekarang.';}
+ return real===claim;}
+['claimDur','claimFps','claimFrames'].forEach(id=>$(id).addEventListener('input',claimCheck));
+$('lockDefine').onclick=()=>{
+ const errs=[];
+ if(!$('goal').value.trim())errs.push('Baris 1 (tujuan) kosong.');
+ if(!$('artifact').value.trim())errs.push('Baris 2 (artefak yang dibuka pengguna) kosong — done tanpa artefak bukan done.');
+ if(state.proof.size===0)errs.push('Belum ada cek pembukti dipilih.');
+ if(!(parseFloat($('deadline').value)>0))errs.push('Deadline/stopping condition belum ditetapkan.');
+ if(!$('deadlineReport').value.trim())errs.push('Belum disebut apa yang dilaporkan bila batas tercapai dulu.');
+ if(!claimCheck())errs.push('Klaim frame belum konsisten — tantang asumsi tak realistis sebelum mulai.');
+ const box=$('defineErr');
+ if(errs.length){box.classList.remove('hidden');box.innerHTML='<b>Definisi selesai belum bisa dikunci:</b><ul>'+errs.map(e=>'<li>'+e+'</li>').join('')+'</ul>';return;}
+ box.classList.add('hidden');state.defineLocked=true;state.startedAt=Date.now();
+ ['goal','artifact','deadline','deadlineReport','claimDur','claimFps','claimFrames','newAssumption','addAssumption'].forEach(id=>$(id).disabled=true);
+ $('lockDefine').classList.add('hidden');$('unlockDefine').classList.remove('hidden');
+ renderAssumptions();renderProofs();renderPlan();showPhase(2);};
+$('unlockDefine').onclick=()=>location.reload();
+$('resetMission').onclick=()=>location.reload();
+
+/* Fase 2 */
+function renderPlan(){$('planSteps').innerHTML='';
+ steps.forEach((s,i)=>{const d=document.createElement('div');d.className='plan-step';
+  d.innerHTML='<div class="top"><span class="num">'+(i+1)+'</span><div style="flex:1;min-width:0"><b>'+s.name+'</b><br><small class="note">Cek: '+s.check+'</small><br>'+
+   (s.hard?'<span class="tag hard">BUKTI TERSULIT</span>':'')+(s.gate?'<span class="tag gate">GERBANG: '+s.gate.toUpperCase()+'</span>':'')+'</div></div>'+
+   '<div class="meta">'+
+   '<div><label>Sumber daya<select data-k="res">'+RESOURCES.map(r=>'<option '+(r===s.res?'selected':'')+'>'+r+'</option>').join('')+'</select></label></div>'+
+   '<div><label>Mode<select data-k="mode"><option '+(s.mode==='serial'?'selected':'')+'>serial</option><option '+(s.mode==='paralel'?'selected':'')+'>paralel</option></select></label></div>'+
+   '<div><label>Gerbang persetujuan<select data-k="gate">'+GATES.map(g=>'<option value="'+g+'" '+(g===s.gate?'selected':'')+'>'+(g||'tidak ada')+'</option>').join('')+'</select></label></div>'+
+   '<div><label>Bukti tersulit?<br><input type="radio" name="hard" '+(s.hard?'checked':'')+' style="width:20px;height:20px;accent-color:#166534;margin-top:8px"></label></div>'+
+   '</div>';
+  d.querySelectorAll('select').forEach(sel=>sel.onchange=()=>{s[sel.dataset.k]=sel.value;renderPlan();});
+  d.querySelector('input[type=radio]').onchange=()=>{steps.forEach(x=>x.hard=false);s.hard=true;renderPlan();};
+  $('planSteps').appendChild(d);});}
+$('addStep').onclick=()=>{const n=$('newStepName').value.trim(),c=$('newStepCheck').value.trim();
+ if(!n||!c){const b=$('planErr');b.classList.remove('hidden');b.textContent='Langkah tambahan wajib punya nama DAN ceknya sendiri.';return;}
+ steps.push({name:n,check:c,res:'riset independen',mode:'serial',gate:'',hard:false,kind:'manual',status:'pending',attempts:0,approved:false,inspected:false});
+ $('newStepName').value='';$('newStepCheck').value='';renderPlan();updateProgress();};
+function validatePlan(){
+ const errs=[];
+ steps.forEach((s,i)=>{if(!s.check.trim())errs.push('Langkah '+(i+1)+' tidak punya cek.');});
+ const hardIdx=steps.findIndex(s=>s.hard);
+ if(hardIdx<0)errs.push('Belum ada langkah ditandai bukti tersulit/terisiko.');
+ else if(hardIdx!==0)errs.push('Bukti tersulit ada di langkah '+(hardIdx+1)+' — kerjakan dulu (langkah 1) bila hasilnya bisa mengubah seluruh rencana.');
+ for(let i=0;i<steps.length;i++)for(let j=i+1;j<steps.length;j++){
+  const a=steps[i],b=steps[j];
+  if(a.mode==='paralel'&&b.mode==='paralel'&&a.res===b.res&&a.res!=='riset independen')
+   errs.push('Langkah '+(i+1)+' dan '+(j+1)+' paralel tetapi menyentuh "'+a.res+'" yang sama — serialkan.');}
+ return errs;}
+$('lockPlan').onclick=()=>{
+ const errs=validatePlan(),box=$('planErr'),ok=$('planOk');
+ if(errs.length){ok.classList.add('hidden');box.classList.remove('hidden');
+  box.innerHTML='<b>Rencana ditolak:</b><ul>'+errs.map(e=>'<li>'+e+'</li>').join('')+'</ul>';return;}
+ box.classList.add('hidden');ok.classList.remove('hidden');
+ ok.textContent='✓ Rencana lolos: '+steps.length+' langkah bercek, bukti tersulit di langkah 1, tidak ada paralel bentrok. Cakupan — ditambah: '+$('scopeAdded').value+'; dibuang: '+$('scopeDropped').value+'; di luar: '+$('scopeOut').value+'.';
+ state.planLocked=true;renderExec();showPhase(3);
+ log('Misi dimulai. Definisi selesai terkunci; deadline '+$('deadline').value+' menit.');
+ log('Rencana terkunci: '+steps.length+' langkah, bukti tersulit dulu.');};
+
+/* Fase 3 */
+function depsDone(s,i){
+ if(s.mode==='paralel'&&s.res==='riset independen')return true;
+ return steps.slice(0,i).filter(x=>x.mode==='serial').every(x=>x.status==='pass');}
+function renderExec(){$('execSteps').innerHTML='';
+ steps.forEach((s,i)=>{const d=document.createElement('div');
+  d.className='exec-step'+(s.status==='pass'?' pass':s.status==='fail'?' fail':s.status==='blocked'?' blocked':'');
+  const ready=depsDone(s,i)&&s.status!=='pass';
+  d.innerHTML='<span class="num">'+(i+1)+'</span><div class="body"><b>'+s.name+'</b>'+
+   (s.hard?' <span class="tag hard">BUKTI TERSULIT</span>':'')+(s.gate?' <span class="tag gate">GERBANG: '+s.gate.toUpperCase()+'</span>':'')+
+   '<small>Cek: '+s.check+' · '+s.res+' · '+s.mode+(s.attempts?' · percobaan '+s.attempts:'')+'</small>'+
+   (s.gate&&s.status!=='pass'?'<label style="display:flex;gap:9px;align-items:center;margin-top:8px;font-size:14px"><input type="checkbox" class="approve" '+(s.approved?'checked':'')+' style="width:18px;height:18px;accent-color:#b45309"> Persetujuan operator untuk "'+s.gate+'" tercatat</label>':'')+
+   (state.evidence[i]?'<div class="evidence">'+state.evidence[i]+'</div>':'')+
+   '<div class="row" style="margin-top:10px"></div></div>';
+  const row=d.querySelector('.row');
+  if(s.status!=='pass'){
+   const run=document.createElement('button');run.type='button';run.className='primary';
+   run.textContent=s.status==='fail'?'Ubah pendekatan + ulangi':'Jalankan + cek';
+   run.disabled=!ready;run.id='run-'+i;
+   if(!ready)run.title='Dependensi langkah serial sebelumnya belum tercek';
+   run.onclick=()=>runStep(i);row.appendChild(run);
+   if(s.status==='fail'&&!s.inspected){
+    const insp=document.createElement('button');insp.type='button';insp.id='inspect-'+i;
+    insp.textContent='Periksa keadaan aktual dulu';
+    insp.onclick=()=>inspectStep(i);row.appendChild(insp);}
+  }else{const t=document.createElement('span');t.className='tag';t.textContent='✓ CEK LOLOS';row.appendChild(t);}
+  const ap=d.querySelector('.approve');
+  if(ap)ap.onchange=e=>{s.approved=e.target.checked;
+   if(s.approved&&state.blocked===i){state.blocked=null;s.status='pending';$('blockedBox').classList.add('hidden');
+    log('Persetujuan "'+s.gate+'" tercatat — blocker langkah '+(i+1)+' terbuka.','gate');}
+   renderExec();updateProgress();};
+  $('execSteps').appendChild(d);});
+ const allPass=steps.every(s=>s.status==='pass');
+ $('toVerify').disabled=!allPass;updateProgress();}
+async function sha256(text){
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+ return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function runStep(i){
+ const s=steps[i];s.attempts++;
+ if(s.gate&&!s.approved){
+  s.status='blocked';state.blocked=i;
+  const box=$('blockedBox');box.classList.remove('hidden');
+  box.innerHTML='<b>Terhalang gerbang persetujuan.</b> Langkah '+(i+1)+' ("'+s.name+'") butuh izin persis: <b>persetujuan operator untuk '+s.gate+'</b>. Bagian yang tidak terhalang tetap diselesaikan; status misi NEEDS INPUT sampai izin itu ada.';
+  log('Langkah '+(i+1)+' berhenti di gerbang "'+s.gate+'" — menunggu persetujuan operator.','gate');
+  renderExec();return;}
+ const dur=parseFloat($('claimDur').value)||15,fps=parseFloat($('claimFps').value)||60;
+ try{
+  if(s.kind==='frames'){
+   const total=Math.round(dur*fps),cv=$('frames'),ctx=cv.getContext('2d');
+   ctx.fillStyle='#10240f';ctx.fillRect(0,0,cv.width,cv.height);
+   let drawn=0;const w=cv.width/total;
+   for(let f=0;f<total;f++){ctx.fillStyle='hsl('+(120+40*Math.sin(f/40))+' 60% '+(28+22*Math.sin(f/17))+'%)';
+    ctx.fillRect(f*w,6,Math.max(1,w-0.4),cv.height-12);drawn++;}
+   $('frameNote').textContent='Strip frame: '+drawn+' frame mini benar-benar digambar di canvas.';
+   if(drawn!==total)throw new Error('frame tergambar '+drawn+' ≠ '+total);
+   state.evidence[i]='frame tergambar = '+drawn+' = '+dur+' dtk × '+fps+' fps ✓ (dihitung saat menggambar, bukan diklaim)';
+   state.evidence.frameCount=drawn;
+  }else if(s.kind==='beats'){
+   const beats=[2.5,3,4,3.5,2],sum=beats.reduce((a,b)=>a+b,0);
+   if(Math.abs(sum-dur)>0.001)throw new Error('total beat '+sum+' ≠ '+dur);
+   state.evidence[i]='beat: '+beats.join(' + ')+' = '+sum.toFixed(1)+' dtk = durasi misi ✓';
+  }else if(s.kind==='research'){
+   state.evidence[i]='target loudness contoh: −14 LUFS terpadu, true peak ≤ −1 dBTP (angka contoh berlabel; di misi nyata catat sumbernya)';
+  }else if(s.kind==='vo'){
+   const script='Spot lima belas detik ini membuktikan alur misi dari definisi selesai sampai laporan status yang jujur dan terverifikasi penuh.';
+   const words=script.split(/\s+/).length,est=words/2.5;
+   if(est>dur)throw new Error('estimasi VO '+est.toFixed(1)+' dtk > '+dur);
+   state.evidence[i]='naskah VO '+words+' kata ÷ 2,5 kata/dtk = '+est.toFixed(1)+' dtk ≤ '+dur+' dtk ✓ timeline dikunci ke batas kalimat';
+  }else if(s.kind==='export'){
+   const manifest='spot-15s.mp4|1920x1080@'+fps+'|'+Math.round(dur*fps)+'frame|'+dur+'s';
+   const hash=await sha256(manifest);state.evidence.hash=hash;state.evidence.manifest=manifest;
+   if(s.attempts===1&&!s.inspected){
+    s.status='fail';
+    state.evidence[i]='LAPORAN GAGAL: "ekspor tidak ditemukan". Laporan gagal tidak membuktikan tidak ada yang terjadi — periksa keadaan aktual sebelum mengulang.';
+    log('Langkah '+(i+1)+' dilaporkan gagal: ekspor tidak ditemukan.','bad');
+    renderExec();return;}
+   state.evidence[i]='manifes: '+manifest+'\nSHA-256: '+hash;
+  }else if(s.kind==='publish'){
+   state.evidence[i]='persetujuan operator untuk "'+s.gate+'" tercatat sebelum langkah jalan ✓ (demo: tidak ada yang benar-benar diterbitkan)';
+  }else{
+   state.evidence[i]='cek manual dinyatakan lolos oleh operator: "'+s.check+'" (demo tidak bisa memverifikasi bukti di luar browser)';
+  }
+  s.status='pass';if(state.blocked===i)state.blocked=null;
+  log('Langkah '+(i+1)+' lolos cek: '+s.name);
+ }catch(e){s.status='fail';state.evidence[i]='CEK GAGAL: '+e.message+' — perbaiki, lalu cek lagi.';
+  log('Langkah '+(i+1)+' gagal cek: '+e.message,'bad');}
+ renderExec();}
+function inspectStep(i){
+ const s=steps[i];s.inspected=true;
+ state.evidence[i]='KEADAAN AKTUAL: manifes artefak ADA ('+state.evidence.manifest+'), hash sudah terhitung '+state.evidence.hash.slice(0,16)+'… — yang gagal hanya laporan pencariannya, bukan ekspornya. Ubah pendekatan: pakai manifes + hash yang ada, jangan render ulang.';
+ log('Inspeksi langkah '+(i+1)+': artefak sebenarnya ada; laporan gagal menyesatkan. Pendekatan diubah.');
+ renderExec();}
+$('toVerify').onclick=()=>{renderCriteria();showPhase(4);
+ log('Semua langkah tercek. Verifikasi terhadap definisi selesai asli.');};
+
+/* Fase 4 */
+function criterionEvidence(id){
+ const dur=$('claimDur').value,fps=$('claimFps').value;
+ switch(id){
+  case 'tes':return steps.filter(s=>s.status==='pass').length+'/'+steps.length+' cek langkah dieksekusi dan lolos di browser ini';
+  case 'frame':return (state.evidence.frameCount||0)+' frame digambar+dihitung = '+dur+' dtk × '+fps+' fps';
+  case 'hash':return 'SHA-256 '+(state.evidence.hash||'—');
+  case 'screenshot':return 'demo tidak mengambil screenshot artefak — jujur belum teruji kecuali operator menandainya';
+  case 'live':return 'keadaan live halaman ini: '+steps.filter(s=>s.status==='pass').length+' langkah pass, status '+missionStatus()[0];
+  case 'angka':return 'angka frame/durasi/VO diturunkan dari isian fase 1 dan dihitung ulang di fase 3';
+ }return'';}
+function renderCriteria(){
+ $('criteria').innerHTML='';state.criteria={};
+ PROOFS.filter(([id])=>state.proof.has(id)).forEach(([id,label])=>{
+  state.criteria[id]=(id==='screenshot')?'untested':'verified';
+  const d=document.createElement('div');d.className='exec-step';
+  d.innerHTML='<div class="body"><b>'+label+'</b><small>'+criterionEvidence(id)+'</small>'+
+   '<div class="row" style="margin-top:8px"><button type="button" data-v="verified">Terverifikasi</button>'+
+   '<button type="button" data-v="untested">Belum teruji</button>'+
+   '<button type="button" data-v="failed">Gagal — perbaiki + cek lagi</button></div></div>';
+  d.querySelectorAll('button').forEach(b=>{b.onclick=()=>{state.criteria[id]=b.dataset.v;paintCriteria();};});
+  d.dataset.crit=id;$('criteria').appendChild(d);});
+ paintCriteria();}
+function paintCriteria(){
+ document.querySelectorAll('[data-crit]').forEach(d=>{
+  const v=state.criteria[d.dataset.crit];
+  d.className='exec-step'+(v==='verified'?' pass':v==='failed'?' fail':' blocked');
+  d.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));});
+ const label=id=>PROOFS.find(p=>p[0]===id)[1];
+ const ver=Object.keys(state.criteria).filter(k=>state.criteria[k]==='verified');
+ const unt=Object.keys(state.criteria).filter(k=>state.criteria[k]==='untested');
+ $('verifiedList').innerHTML=ver.length?ver.map(k=>'<li>'+label(k)+'</li>').join(''):'<li>—</li>';
+ $('untestedList').innerHTML=unt.length?unt.map(k=>'<li>'+label(k)+'</li>').join(''):'<li>—</li>';}
+$('toReport').onclick=()=>{
+ const failed=Object.keys(state.criteria).filter(k=>state.criteria[k]==='failed');
+ const box=$('verifyErr');
+ if(failed.length){box.classList.remove('hidden');
+  box.innerHTML='<b>Belum bisa dilaporkan.</b> Kriteria gagal: '+failed.map(k=>PROOFS.find(p=>p[0]===k)[1]).join(', ')+'. Perbaiki lalu cek lagi — atau kembali ke eksekusi.';
+  return;}
+ box.classList.add('hidden');showPhase(5);renderReport();};
+
+/* Fase 5 */
+function renderReport(){
+ const[status,color]=missionStatus();
+ $('finalStatus').textContent=status;$('finalStatus').style.color=color;
+ const label=id=>PROOFS.find(p=>p[0]===id)[1];
+ const ver=Object.keys(state.criteria).filter(k=>state.criteria[k]==='verified');
+ const unt=Object.keys(state.criteria).filter(k=>state.criteria[k]==='untested');
+ const next=document.querySelector('input[name=next]:checked');
+ $('reportText').textContent=
+'HASIL: '+$('goal').value+'\n'+
+'ARTEFAK: '+$('artifact').value+'\n'+
+'DI MANA: manifes contoh "'+(state.evidence.manifest||'-')+'" (demo di browser; misi nyata: path mesin + file persis)\n'+
+'CARA PAKAI: buka artefak, cocokkan SHA-256 '+(state.evidence.hash?state.evidence.hash.slice(0,16)+'…':'-')+' dengan laporan ini\n'+
+'TERVERIFIKASI: '+(ver.map(label).join(', ')||'—')+'\n'+
+'BELUM TERUJI: '+(unt.map(label).join(', ')||'—')+'\n'+
+'YANG TERBUKA: cakupan dibuang "'+$('scopeDropped').value+'"; di luar cakupan "'+$('scopeOut').value+'"\n'+
+'LANGKAH BERIKUT: '+(next?next.value:'(belum dipilih operator)')+'\n'+
+'STATUS: '+status;
+ updateProgress();}
+document.querySelectorAll('input[name=next]').forEach(r=>r.onchange=renderReport);
+$('copyReport').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('reportText').textContent);$('copyNote').textContent='Laporan tersalin.';}
+ catch(e){const r=document.createRange();r.selectNodeContents($('reportText'));
+  const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+  $('copyNote').textContent='Clipboard ditolak browser — teks laporan terpilih, salin manual (Ctrl+C).';}};
+
+renderAssumptions();renderProofs();claimCheck();renderStepper();updateProgress();
 </script></body></html>

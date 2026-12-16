@@ -1,91 +1,292 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skill Motion Design Studio — Demo Histori</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 56px}
-header{border-bottom:3px solid #1a1712;padding-bottom:16px;margin-bottom:22px}
-.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#166534;font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#f6f1e5;color:#191611;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 56px}
+header{border-bottom:3px solid #191611;padding-bottom:16px;margin-bottom:20px}
+.kicker{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.22em;color:#0b7a3e;font-weight:700}
 h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0 10px}
-.lede{max-width:760px;font-size:17px;margin:0 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #1a1712;border-radius:999px;padding:4px 12px;background:#fffdf6}
-.chip.badge{background:#166534;color:#f5efe3;border-color:#166534;font-weight:700}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
-.card{background:#fffdf6;border:2px solid #1a1712;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #1a1712}
-.card h2{font-family:Georgia,serif;margin:0 0 12px;font-size:22px}
-button{font:inherit;cursor:pointer;border:2px solid #1a1712;background:#f5efe3;color:#1a1712;border-radius:10px;padding:8px 16px;font-weight:600;transition:transform .15s,background .15s}
-button:hover{background:#e7dcc3}button:active{transform:scale(.97)}
-button.primary{background:#166534;color:#f5efe3;border-color:#166534}
-button.on{background:#1a1712;color:#f5efe3}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.flow{margin-top:22px}.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
-.flow li{counter-increment:f;background:#fffdf6;border:1.5px solid #166534;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
-.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#166534;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
-.note{font-size:14px;color:#4a4234}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(max-width:480px){.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #1a1712}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bubble,.reply,.bubble .tick{opacity:1!important;transform:none!important}}
+.lede{max-width:820px;font-size:17px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1.5px solid #191611;border-radius:999px;padding:4px 12px;background:#fffdf6}
+.chip.badge{background:#0b7a3e;color:#fff;border-color:#0b7a3e;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:20px;align-items:start}
+.card{background:#fffdf6;border:2px solid #191611;border-radius:16px;padding:20px;box-shadow:5px 5px 0 #191611;margin-bottom:20px}
+.card h2{font-family:Georgia,serif;margin:0 0 6px;font-size:22px}.card h3{margin:18px 0 8px;font-size:16px}
+.sub{color:#574e3d;font-size:14px;margin:0 0 14px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+button{font:inherit;cursor:pointer;border:2px solid #191611;background:#f6f1e5;color:#191611;border-radius:10px;padding:7px 14px;font-weight:600}
+button:hover{background:#eadfc6}button.primary{background:#0b7a3e;color:#fff;border-color:#0b7a3e}
+button.on{background:#191611;color:#f6f1e5}button.danger.on{background:#b42318;border-color:#b42318;color:#fff}
 
-.stage{background:#fffdf6;border:2px solid #1a1712;border-radius:14px;min-height:360px;position:relative;overflow:hidden;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:22px;align-items:start}
-.hook{font-family:Georgia,serif;font-size:clamp(28px,4.2vw,44px);line-height:1.08}
-.hook b{color:#166534}
-.hook small{display:block;font-family:system-ui,sans-serif;font-size:16px;margin-top:12px;color:#4a4234}
-.chat{width:100%;background:#ece5d8;border:2px solid #1a1712;border-radius:16px;padding:14px;box-shadow:5px 5px 0 #1a1712}
-.chat .bar2{font-weight:800;border-bottom:1.5px solid #d8cdb2;padding-bottom:8px;margin-bottom:12px}
-.bubble{background:#d9fdd3;border:1.5px solid #1a1712;border-radius:12px 12px 2px 12px;padding:10px 12px;margin-left:44px;opacity:0;transform:translateY(46px) scale(.82);transform-origin:bottom right}
-.bubble .tick{color:#53bdeb;font-weight:900;letter-spacing:-2px;opacity:0}
-.reply{background:#fff;border:1.5px solid #1a1712;border-radius:12px 12px 12px 2px;padding:10px 12px;margin:12px 44px 0 0;opacity:0;transform:translateY(14px)}
-.composer{margin-top:14px;background:#fff;border:1.5px solid #1a1712;border-radius:999px;padding:8px 14px;color:#4a4234}
-.play .bubble{animation:send 1s calc(2.9s - var(--seek,0s)) cubic-bezier(.2,.9,.3,1.15) forwards}
-.play .bubble .tick{animation:fadein .5s calc(4s - var(--seek,0s)) forwards}
-.play .reply{animation:rise2 .9s calc(6s - var(--seek,0s)) cubic-bezier(.2,.9,.3,1) forwards}
-@keyframes send{to{opacity:1;transform:none}}
-@keyframes rise2{to{opacity:1;transform:none}}
-@keyframes fadein{to{opacity:1}}
-.bar{height:8px;background:#e7dcc3;border-radius:99px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#166534}
-.bar.run i{animation:fill 9.4s calc(0s - var(--seek,0s)) linear forwards}@keyframes fill{to{width:100%}}
-.beats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.rule{border:1.5px solid #d8cdb2;border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer;background:#fff}
-.rule:hover{border-color:#166534}.rule.sel{border-color:#166534;background:#eef6ee}
-.rule b{display:block}.rule p{margin:4px 0 0;font-size:14px;color:#4a4234;display:none}.rule.sel p{display:block}
-.sync{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-.sync th,.sync td{border:1.5px solid #d8cdb2;padding:6px 8px;text-align:left;vertical-align:top}
-.sync th{background:#f5efe3}
-@media(max-width:640px){.stage{grid-template-columns:1fr;min-height:0}}
+/* ---- panggung spot ---- */
+.stage{position:relative;overflow:hidden;border:2px solid #191611;border-radius:14px;background:#fff8ea;min-height:380px;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:24px;align-items:center;padding:30px 28px}
+.headline{position:relative;min-height:190px}
+.hl{position:absolute;inset:0;opacity:0}
+.hl .big{font-family:Georgia,serif;font-size:clamp(34px,4.6vw,54px);line-height:1.04;font-weight:700}
+.hl .big b{color:#0b7a3e}.hl small{display:block;margin-top:14px;font-size:16px;color:#574e3d;max-width:34ch}
+.chat{background:#ece2cc;border:2px solid #191611;border-radius:18px;padding:14px;box-shadow:6px 6px 0 #191611;position:relative}
+.chat .bar2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #d5c69e;padding-bottom:8px;margin-bottom:12px}
+.chat .bar2 b{font-size:15px}.chat .bar2 span{font-size:12px;color:#0b7a3e;font-weight:700}
+.thread{min-height:148px;display:flex;flex-direction:column;justify-content:flex-start}
+.bubble{align-self:flex-end;max-width:88%;background:#c9f2c0;border:1.5px solid #191611;border-radius:12px 12px 2px 12px;padding:9px 12px;opacity:0;transform-origin:bottom right;will-change:transform,opacity}
+.bubble .meta{display:block;text-align:right;font-size:11px;color:#574e3d;margin-top:2px}
+.tick{display:inline-block;vertical-align:-2px}.tick path{fill:none;stroke:#1d9bf0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.reply{align-self:flex-start;max-width:88%;background:#fff;border:1.5px solid #191611;border-radius:12px 12px 12px 2px;padding:9px 12px;margin-top:10px;opacity:0;will-change:transform,opacity}
+.reply .meta{display:block;font-size:11px;color:#574e3d;margin-top:2px}
+.typing{align-self:flex-start;background:#fff;border:1.5px solid #191611;border-radius:12px;padding:8px 12px;margin-top:10px;display:none;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8a7d5f;display:block}
+.composer{margin-top:12px;background:#fff;border:1.5px solid #191611;border-radius:999px;padding:9px 15px;min-height:42px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.composer .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.composer .ph{color:#8a7d5f}.composer .send{flex:none;width:26px;height:26px;border-radius:50%;background:#0b7a3e;color:#fff;display:grid;place-items:center;font-size:14px}
+.bento{display:none}
+.caption{margin-top:12px;background:#191611;color:#f6f1e5;border-radius:10px;padding:10px 14px;font-size:16px;min-height:48px}
+.caption .lbl{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.18em;color:#7ee2a8;display:block}
+.caption .done{color:#7ee2a8}.caption .gap{color:#b7ab90;font-style:italic}
+.transport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.transport input[type=range]{flex:1;min-width:160px;accent-color:#0b7a3e;height:28px}
+.readout{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#f6f1e5;border:1.5px solid #d5c69e;border-radius:8px;padding:5px 10px;white-space:nowrap}
+
+/* ---- mode slop (uji anti-slop) ---- */
+.stage.slop{background:#0b0f14 radial-gradient(#2a3644 1.2px,transparent 1.3px);background-size:auto,18px 18px;color:#dbe7f3}
+.stage.slop .hl .big{font-size:22px;text-shadow:0 0 18px #22ff99,0 0 42px #0b7a3e;color:#eafff2}
+.stage.slop .hl .big b{color:#22ff99}.stage.slop .hl small{font-size:12px;color:#8fa6bb}
+.stage.slop .chat{box-shadow:0 0 34px #0b7a3e99,0 0 90px #22ff9955;background:#101820;border-color:#2a3644;color:#dbe7f3}
+.stage.slop .bubble{background:#14532d;color:#eafff2;border-color:#22ff99}.stage.slop .bubble .meta{color:#9fd8b4}
+.stage.slop .reply,.stage.slop .composer{background:#1a2430;color:#dbe7f3;border-color:#2a3644}.stage.slop .reply .meta{color:#8fa6bb}
+.stage.slop .bento{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.stage.slop .bento div{border:1px solid #2a3644;border-radius:10px;padding:8px;font-size:11px;color:#8fa6bb;background:#101820cc}
+.stage.slop .grain{position:absolute;inset:0;opacity:.25;pointer-events:none;background:repeating-conic-gradient(#ffffff22 0 .0001turn,transparent .0002turn);background-size:3px 3px}
+.grain{display:none}.stage.slop .grain{display:block}
+
+/* ---- kontrol + validator ---- */
+.ctl{margin:12px 0}.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:8px}
+.ctl label output{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+.ctl input{width:100%;accent-color:#0b7a3e}.ctl .range-note{font-size:12px;color:#574e3d}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.checks{list-style:none;padding:0;margin:10px 0 0}
+.checks li{display:flex;gap:9px;padding:8px 10px;border:1.5px solid #d5c69e;border-radius:10px;margin-bottom:7px;font-size:14px;background:#fff}
+.checks li .mark{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:#0b7a3e;color:#fff}
+.checks li.fail{border-color:#b42318;background:#fdf0ee}.checks li.fail .mark{background:#b42318}
+.checks li small{display:block;color:#574e3d}
+.verdict{font-weight:800;border-radius:10px;padding:10px 14px;margin-top:12px;background:#e7f6ec;border:1.5px solid #0b7a3e}
+.verdict.fail{background:#fdf0ee;border-color:#b42318}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border:1.5px solid #d5c69e;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f1e5}
+tr.active td{background:#e7f6ec}tr.bad td{background:#fdf0ee}
+.flow ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;background:#fff;border:1.5px solid #0b7a3e;border-radius:10px;padding:8px 12px 8px 34px;position:relative;font-size:14px}
+.flow li::before{content:counter(f);position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#0b7a3e;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
+.note{font-size:14px;color:#574e3d}.warn{border-left:5px solid #b45309;background:#fdf3e0;padding:12px 16px;border-radius:8px;font-size:14px}
+.ease{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ease figure{margin:0;background:#fff;border:1.5px solid #d5c69e;border-radius:10px;padding:8px}
+.ease figcaption{font-family:ui-monospace,Menlo,monospace;font-size:11px;margin-top:4px;word-break:break-all}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+@media(max-width:640px){.stage{grid-template-columns:1fr;min-height:0;padding:22px 18px}.headline{min-height:150px}.ease{grid-template-columns:1fr}.wrap{padding:20px 14px 44px}.card{padding:16px;box-shadow:3px 3px 0 #191611}}
 </style></head>
 <body><div class="wrap">
 <header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY</div><h1>Skill Motion Design Studio</h1>
-<p class="lede">Pengarah spot produk: desain dulu, VO diukur sebelum timeline dikunci, satu objek terlacak, render deterministik sebagai fungsi waktu. Contoh di bawah mengikuti aturan pacing skill-nya sendiri: transisi minimal 0,8 detik, seksi ditahan terbaca, tanpa panggung gelap dan glow.</p><div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/motion_design_studio · 3 file / 23.458 byte</span></div></header>
+<p class="lede">Pengarah spot produk yang aturannya bisa dijalankan, bukan cuma dibaca: VO diukur dulu, timeline dikunci ke batas kalimat, pacing minimum divalidasi, dan uji slop-nya bisa dinyalakan. Geser parameternya — tabel sinkron, durasi total, dan vonisnya dihitung ulang dari rumus skill aslinya.</p>
+<div class="chips"><span class="chip badge">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/motion_design_studio · 3 file / 23.458 byte</span><span class="chip">60 fps · 1920×1080 / 1080×1920</span></div></header>
 
-<div class="grid"><section class="card"><h2>Panggung spot: aplikasi chat desktop (mock UI)</h2>
-<div class="stage" id="stage">
-<div class="hook">Stop! Chat pelanggan masih numpuk di HP satu orang?<small>Hook 3 detik pertama, lalu produknya sendiri yang tampil: jendela chat, pesan terkirim, centang biru. Bukan metafora asing.</small></div>
-<div class="chat"><div class="bar2">Toko Berkah — pelanggan</div>
-<div class="bubble">Halo, stok beras 5 kg masih ada? <span class="tick">✓✓</span></div>
-<div class="reply">Masih, Kak. Diambil hari ini atau diantar?</div>
-<div class="composer">Ketik pesan…</div></div>
+<div class="grid"><div>
+<section class="card"><h2>Panggung spot: satu objek terlacak</h2>
+<p class="sub">Premis satu baris: <b>pelanggan dibalas dari desktop, toko tetap jalan.</b> Objek terlacak: bubble pesan, dari composer sampai centang biru. Mock UI generik berlabel — skill menuntut UI asli untuk produksi; di sini tidak ada aset aplikasi yang disalin.</p>
+<div class="stage" id="stage"><div class="grain"></div>
+ <div class="headline" id="headline"></div>
+ <div><div class="chat"><div class="bar2"><b>Toko Berkah — pelanggan</b><span id="presence">online</span></div>
+  <div class="thread">
+   <div class="bubble" id="bubble">Halo, stok beras lima kilo masih ada?<span class="meta">09.41 <svg class="tick" width="20" height="12" viewBox="0 0 20 12" aria-label="centang biru"><path id="tick1" d="M1 7 L5 11 L11 1"/><path id="tick2" d="M8 7 L12 11 L18 1"/></svg></span></div>
+   <div class="typing" id="typing"><i></i><i></i><i></i></div>
+   <div class="reply" id="reply">Masih, Kak. Diambil hari ini atau diantar?<span class="meta">09.41</span></div>
+  </div>
+  <div class="composer"><span class="txt" id="composerTxt"><span class="ph">Ketik pesan…</span></span><span class="send">➤</span></div>
+ </div>
+ <div class="bento"><div>Fitur A<br>teks kecil-kecil</div><div>Fitur B<br>daftar fitur</div><div>Fitur C<br>kartu bento</div><div>Fitur D<br>musik bed generik</div></div>
+ </div>
 </div>
-<div class="bar" id="bar"><i></i></div>
-<div class="beats"><button class="primary" id="replay">▶ Putar ulang beat</button>
-<button data-beat="0">Beat 1 · Hook</button><button data-beat="1">Beat 2 · Terkirim</button><button data-beat="2">Beat 3 · Balasan</button></div>
-<p class="mono" id="beatinfo">Satu objek terlacak: bubble pesan, dari composer sampai centang biru.</p>
-<table class="sync"><tr><th>VO mulai</th><th>Kalimat VO</th><th>Seksi visual</th><th>Transisi</th></tr>
-<tr><td>0,0 dtk</td><td>“Stop! Chat pelanggan masih numpuk di HP satu orang?”</td><td>Hook + jendela chat</td><td>0,0–0,9 dtk</td></tr>
-<tr><td>3,1 dtk</td><td>“Balas dari desktop, pesan terkirim, centang biru.”</td><td>Bubble meluncur, centang digambar</td><td>2,9–3,9 dtk</td></tr>
-<tr><td>6,2 dtk</td><td>“Pelanggan dibalas, toko tetap jalan.”</td><td>Balasan masuk, tahan end card</td><td>6,0–6,9 dtk</td></tr></table>
-<p class="note">Tabel sinkron contoh: transisi mulai paling lambat 0,3 detik sebelum kalimat barunya, persis aturan skill. Durasi ditentukan VO + jeda 0,4–0,6 detik, bukan target yang dipaksakan.</p></section>
-<aside class="card"><h2>Aturan anti-slop (klik)</h2><div id="rules"></div>
-<p class="note">Skill asli: 3 file / 23.458 byte, metode lengkap di <span class="mono">references/source.md</span>, tambahan pacing/VO di SKILL.md. Renderer aktual bergantung alat di mesin tujuan. Demo ini mock HTML, bukan render MP4.</p></aside></div>
+<div class="caption"><span class="lbl">VO · SATU SEKSI = SATU KALIMAT</span><span id="captionTxt"></span></div>
+<div class="transport">
+ <button class="primary" id="playBtn">▶ Putar</button>
+ <button data-seek="0">Beat 1 · Hook</button><button data-seek="1">Beat 2 · Terkirim</button><button data-seek="2">Beat 3 · Balasan</button>
+ <input type="range" id="scrub" min="0" max="11" step="0.0167" value="0" aria-label="Geser waktu (scrub)">
+ <span class="readout" id="readout">t=0,00 dtk · frame 0/0 @60fps</span>
+</div>
+<p class="note">Frame = fungsi waktu murni: <span class="mono">render(t)</span> yang sama untuk putar, scrub, dan deep-link <span class="mono">?t=&lt;detik&gt;</span>. Bubble meluncur dari composer mengikuti lengkung <span class="mono">y − height·sin(πu)</span>, membesar seiring mendekat, centang digambar <i>setelah</i> mendarat — sebab-akibat tidak terbalik.</p>
 
-<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Analisis referensi + dokumen desain</li><li>Storyboard disetujui</li><li>VO dibuat + diukur</li><li>Tabel sinkron dikunci</li><li>Prototipe shot tersulit</li><li>Render + decode-check ekspor</li></ol></section>
-</div><script>
-const stage=document.getElementById('stage'),bar=document.getElementById('bar'),info=document.getElementById('beatinfo');
-const beats=['Beat 1 — Hook: satu kalimat penghenti dalam 3 detik pertama, sebelum produk diperkenalkan.','Beat 2 — Terkirim: bubble meluncur dari composer mengikuti lengkung, membesar seiring mendekat, centang biru digambar setelah mendarat. Urutan sebab-akibat tidak terbalik.','Beat 3 — Balasan: indikator lawan bicara lalu balasan masuk; seksi ditahan minimal 2,5 detik supaya mata dan telinga mendarat.'];
-function play(seek){stage.style.setProperty('--seek',(seek||0)+'s');bar.style.setProperty('--seek',(seek||0)+'s');stage.classList.remove('play');bar.classList.remove('run');void stage.offsetWidth;stage.classList.add('play');bar.classList.add('run');}
-document.getElementById('replay').onclick=()=>play(0);
-const seekAt=[0,2.9,6];document.querySelectorAll('[data-beat]').forEach(b=>b.onclick=()=>{info.textContent=beats[b.dataset.beat];play(seekAt[b.dataset.beat]);});
-const rules=[['Desain dulu, produksi belakangan','Analisis referensi frame demi frame, dokumen desain, storyboard statis, persetujuan. Panggung gelap + dot grid + glow + bento = slop.'],['VO diukur sebelum timeline dikunci','Naskah → VO → ukur tiap kalimat → timeline visual dikunci ke batas kalimat. Dilarang memaksa VO masuk timeline jadi.'],['Pacing minimum','Transisi antar-seksi 0,8–1,2 detik; tahan seksi ≥2,5 detik; headline 0,7–1,0 detik per baris; bicara 2,2–2,6 kata/detik.'],['UI asli, bukan gambar ulang generik','Seksi hasil memperlihatkan UI produk aslinya. Gambar ulang hanya elemen animasi di atasnya, warna dan gaya sama persis.'],['Frame = fungsi waktu murni','Teks, angka, logo, kursor layer vektor terpisah; partikel di-seed sekali; render parsial identik dengan ekspor penuh; decode-check + ffprobe + hash.']];
-const box=document.getElementById('rules');
-rules.forEach(([t,d],i)=>{const el=document.createElement('div');el.className='rule'+(i==0?' sel':'');el.innerHTML='<b>'+t+'</b><p>'+d+'</p>';el.onclick=()=>{box.querySelectorAll('.rule').forEach(r=>r.classList.remove('sel'));el.classList.add('sel');};box.appendChild(el);});
-play(Math.min(9.4,Math.max(0,(new URLSearchParams(location.search).has('t')?parseFloat(new URLSearchParams(location.search).get('t')):0))));
+<h3>Tabel sinkron (dihitung, bukan ditulis tangan)</h3>
+<table id="sync"><thead><tr><th>VO mulai–selesai</th><th>Kalimat VO (kata → durasi)</th><th>Seksi visual</th><th>Transisi mulai–selesai</th><th>Tahan</th></tr></thead><tbody></tbody></table>
+<p class="note" id="totalNote"></p>
+</section>
+
+<section class="card"><h2>Beat table sumber: contoh 10 detik</h2>
+<p class="sub">Dari <span class="mono">references/source.md</span> apa adanya. Peristiwa ditempatkan dalam detik, dikonversi ke frame sekali: klik frame <b>228</b>, stamp frame <b>339</b> @60fps, frame terakhir <span class="mono">round(detik×fps)−1</span>.</p>
+<table><tr><th>Waktu</th><th>Gambar &amp; gerak</th><th>Harus terbaca</th><th>Bunyi</th></tr>
+<tr><td>0,00–0,43</td><td>Close detail berputar, tarik mundur</td><td>Bentuk &amp; material</td><td>Kontak kering</td></tr>
+<tr><td>0,43–1,95</td><td>Kartu lain mengipas, dua baris terungkap</td><td>Janji</td><td>Dua ketukan kartu</td></tr>
+<tr><td>1,95–2,74</td><td>Hero melengkung ke slot checkout</td><td>Produk yang sama</td><td>Satu latch</td></tr>
+<tr><td>2,74–3,80</td><td>Harga mendarat, pointer menekan tombol</td><td>Nama, harga, aksi</td><td>Klik di kontak (f.228)</td></tr>
+<tr><td>3,80–4,42</td><td>Lingkaran mengembang dari ujung pointer</td><td>Pengakuan</td><td>Impact bulat singkat</td></tr>
+<tr><td>4,42–5,65</td><td>Kertas terungkap dari slot diam</td><td>Hasil tertunda</td><td>Tik roller jarang</td></tr>
+<tr><td>5,65–7,23</td><td>Stamp struk, partikel gravitasi</td><td>Hasil terkonfirmasi</td><td>Transien terkuat (f.339)</td></tr>
+<tr><td>7,23–8,19</td><td>Warna aksen menyeberang diagonal</td><td>Arah ke brand</td><td>Satu pendaratan</td></tr>
+<tr><td>8,19–10,00</td><td>Mark + wordmark, tahan pose akhir</td><td>Brand &amp; langkah berikut</td><td>Decay bersih</td></tr></table>
+<h3>Easing persis sumber</h3>
+<div class="ease" id="ease"></div>
+<p class="note">Tombol 60fps: 4 frame kompresi, 3 rebound, 6 settle. Objek sekunder mulai 3–6 frame apart. Duck bed 150–250 ms sebelum impact hero; titik awal mix penuh −14 LUFS, maks −1 dBTP. Ekspor H.264 yuv420p Rec.709 CFR fast-start + AAC stereo 48 kHz, lalu decode penuh + ffprobe + loudness + hash.</p>
+</section>
+</div>
+
+<aside>
+<section class="card"><h2>Mesin pacing &amp; VO</h2>
+<p class="sub">Urutan wajib skill: naskah → VO → ukur tiap kalimat → timeline dikunci. Ubah parameter, lihat aturan mana yang patah.</p>
+<div class="presets"><button class="primary" id="presetSkill">Sesuai skill</button><button class="danger" id="presetCepat">Terlalu cepat (gagal v3)</button></div>
+<div class="ctl"><label>Kecepatan bicara <output id="oWps"></output></label><input type="range" id="wps" min="1.8" max="3.4" step="0.1" value="2.4"><div class="range-note">Target skill: 2,2–2,6 kata/detik</div></div>
+<div class="ctl"><label>Jeda antar-kalimat VO <output id="oGap"></output></label><input type="range" id="gap" min="0" max="1" step="0.1" value="0.5"><div class="range-note">Skill: 0,4–0,6 detik hening</div></div>
+<div class="ctl"><label>Transisi antar-seksi <output id="oTrans"></output></label><input type="range" id="trans" min="0.2" max="1.6" step="0.05" value="1"><div class="range-note">Skill: 0,8–1,2 detik; &lt;0,6 hanya kontak kecil</div></div>
+<div class="ctl"><label>Transisi mulai sebelum VO <output id="oOff"></output></label><input type="range" id="off" min="-0.5" max="1" step="0.1" value="0.2"><div class="range-note">Skill: paling lambat 0,3 detik sebelum kalimat baru; selisih ≤0,3</div></div>
+<ul class="checks" id="checks"></ul>
+<div class="verdict" id="verdict"></div>
+<p class="note">Tahan seksi ≥2,5 detik <i>ditegakkan builder</i>: bila VO selesai lebih dulu, durasi total memanjang. Itulah aturan “durasi ditentukan VO + jeda, bukan target yang dipaksakan” — naskah 23 detik, videonya 23 detik.</p>
+</section>
+
+<section class="card"><h2>Uji slop</h2>
+<p class="sub">Desain dulu, produksi belakangan. Nyalakan bahasa generik yang dilarang SKILL.md, lalu matikan dan bandingkan keputusannya.</p>
+<button class="danger" id="slopBtn" aria-pressed="false">Nyalakan mode slop</button>
+<ul class="checks" id="slopChecks"></ul>
+</section>
+
+<section class="card"><h2>Batas jujur</h2>
+<p class="note">Skill asli 3 file / 23.458 byte (SKILL.md 9.096 + references/source.md 14.078 + skill.yaml 284). Demo ini mock HTML yang menjalankan aturan pacing/VO/sinkron/anti-slop-nya; bukan render MP4, bukan UI aplikasi asli, dan VO di sini diukur dari hitungan kata — bukan rekaman TTS yang didengar. Renderer aktual bergantung alat di mesin tujuan. Contoh ZIP source.md (render.py/audit.py) tidak ada di folder lokal.</p>
+<div class="warn">Arahan TTS wajib eksplisit (persona, mood, tempo, penekanan, jeda napas) dan angka ditulis seperti bunyinya — makanya bubble menulis “lima kilo”, bukan “5 kg”.</div>
+</section>
+</aside></div>
+
+<section class="card flow"><h2>Alur skill aslinya</h2><ol><li>Analisis referensi frame demi frame</li><li>Dokumen desain + storyboard disetujui</li><li>VO per kalimat dibuat + diukur</li><li>Tabel sinkron dikunci</li><li>Prototipe shot tersulit</li><li>Render deterministik</li><li>Decode-check + cek sinkron ≤0,3 dtk</li></ol></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,u)=>a+(b-a)*u;
+const smooth=u=>u*u*(3-2*u), easeOut4=u=>1-Math.pow(1-u,4), overshoot=u=>1+2.32*Math.pow(u-1,3)+1.32*Math.pow(u-1,2);
+const fmt=n=>n.toFixed(2).replace('.',',');
+const SECTIONS=[
+ {vo:'Stop! Chat pelanggan numpuk di satu HP?',head:'Stop! Chat numpuk di <b>satu HP?</b>',small:'Hook 3 detik pertama, sebelum produk diperkenalkan.',visual:'Hook + jendela chat masuk'},
+ {vo:'Balas dari desktop. Pesan terkirim, centang biru.',head:'Terkirim. <b>Centang biru.</b>',small:'Produknya sendiri yang tampil, bukan metafora asing.',visual:'Bubble meluncur, centang digambar'},
+ {vo:'Pelanggan dibalas cepat, toko tetap jalan.',head:'Dibalas. <b>Toko jalan.</b>',small:'Balasan masuk, lalu tahan end card.',visual:'Indikator mengetik → balasan masuk'}];
+const MSG='Halo, stok beras lima kilo masih ada?';
+$('headline').innerHTML=SECTIONS.map(s=>'<div class="hl"><div class="big">'+s.head+'</div><small>'+s.small+'</small></div>').join('');
+const hls=[...document.querySelectorAll('.hl')];
+
+function params(){return{wps:+$('wps').value,gap:+$('gap').value,trans:+$('trans').value,off:+$('off').value};}
+function build(p){
+ let cursor=0;const secs=SECTIONS.map((s,i)=>{
+  const words=s.vo.split(/\s+/).length, voDur=words/p.wps;
+  const voStart=cursor, transStart=i===0?0:Math.max(0,voStart-p.off), transEnd=transStart+p.trans;
+  const voEnd=voStart+voDur, holdEnd=transEnd+2.5;
+  const end=Math.max(voEnd,holdEnd);
+  const sec={...s,words,voDur,voStart,voEnd,transStart,transEnd,end,hold:end-transEnd};
+  cursor=end+(i<SECTIONS.length-1?p.gap:0);return sec;});
+ return{secs,total:secs[secs.length-1].end};
+}
+let TL=build(params()), t=0, playing=false, lastTs=null;
+
+function validate(p){
+ const c=[];
+ const add=(ok,title,detail)=>c.push({ok,title,detail});
+ add(p.wps>=2.2&&p.wps<=2.6,'Kecepatan bicara '+fmt(p.wps)+' kata/detik','Target 2,2–2,6. Di atas itu VO terdengar dikejar-kejar.');
+ add(p.gap>=0.4&&p.gap<=0.6,'Jeda antar-kalimat '+fmt(p.gap)+' detik','Wajib 0,4–0,6 detik hening; kalimat tidak boleh menempel.');
+ add(p.trans>=0.8&&p.trans<=1.2,'Transisi antar-seksi '+fmt(p.trans)+' detik',p.trans<0.6?'Di bawah 0,6 hanya untuk kontak kecil (klik/pop), bukan pergantian seksi.':'Wajib 0,8–1,2 detik.');
+ add(p.trans>=0.9,'Objek hero masuk '+fmt(p.trans)+' detik','Bubble meluncur minimal 0,9 detik; headline reveal 0,7–1,0 detik/baris.');
+ add(p.off>=0&&p.off<=0.3,'Sinkron transisi↔VO selisih '+fmt(Math.abs(p.off))+' detik','Transisi mulai paling lambat 0,3 detik sebelum kalimat baru; cek per seksi ≤0,3.');
+ add(TL.secs.every(s=>s.hold>=2.5),'Tahan tiap seksi ≥2,5 detik','Terpendek '+fmt(Math.min(...TL.secs.map(s=>s.hold)))+' detik — builder memanjangkan total bila perlu.');
+ return c;
+}
+function renderChecks(){
+ const p=params(),c=validate(p);
+ $('checks').innerHTML=c.map(x=>'<li class="'+(x.ok?'':'fail')+'"><span class="mark">'+(x.ok?'✓':'✕')+'</span><span><b>'+x.title+'</b><small>'+x.detail+'</small></span></li>').join('');
+ const bad=c.filter(x=>!x.ok).length, v=$('verdict');
+ v.className='verdict'+(bad?' fail':'');
+ v.textContent=bad?('✕ '+bad+' aturan pacing/VO patah — perbaiki tabelnya, bukan videonya belakangan.'):'✓ Semua aturan pacing/VO lolos. Timeline boleh dikunci.';
+ $('oWps').textContent=fmt(p.wps)+' kata/dtk';$('oGap').textContent=fmt(p.gap)+' dtk';
+ $('oTrans').textContent=fmt(p.trans)+' dtk';$('oOff').textContent=fmt(p.off)+' dtk';
+}
+function renderSync(active){
+ document.querySelector('#sync tbody').innerHTML=TL.secs.map((s,i)=>{
+  const p=params(),bad=(i>0&&(p.off<0||p.off>0.3))||p.trans<0.8;
+  return '<tr class="'+(i===active?'active':'')+(bad?' bad':'')+'"><td class="mono">'+fmt(s.voStart)+'–'+fmt(s.voEnd)+'</td><td>“'+s.vo+'”<br><span class="mono">'+s.words+' kata ÷ '+fmt(p.wps)+' = '+fmt(s.voDur)+' dtk</span></td><td>'+s.visual+'</td><td class="mono">'+fmt(s.transStart)+'–'+fmt(s.transEnd)+'</td><td class="mono">'+fmt(s.hold)+' dtk</td></tr>';}).join('');
+ $('totalNote').innerHTML='Durasi total <b>'+fmt(TL.total)+' detik</b> ('+Math.round(TL.total*60)+' frame @60fps, frame terakhir '+ (Math.round(TL.total*60)-1) +') — hasil VO + jeda + tahan, bukan target 10 detik yang dipaksakan.';
+}
+
+function render(now){
+ t=clamp(now,0,TL.total);const[S1,S2,S3]=TL.secs;
+ // headline: fade+rise utuh per seksi (bukan masked-rise pemotong glyph)
+ hls.forEach((el,i)=>{const s=TL.secs[i],u=clamp((t-s.transStart)/Math.min(0.9,Math.max(0.35,params().trans)),0,1);
+  const next=TL.secs[i+1],out=next?clamp((t-next.transStart)/0.45,0,1):0;
+  el.style.opacity=(easeOut4(u)*(1-out)).toFixed(3);
+  el.style.transform='translateY('+((1-easeOut4(u))*26-out*14).toFixed(1)+'px)';});
+ // mengetik di composer sebelum kirim
+ const typeStart=S2.transStart-1.5,typeEnd=S2.transStart-0.08;
+ const chars=t<typeStart?0:t>=S2.transStart?0:Math.floor(MSG.length*clamp((t-typeStart)/(typeEnd-typeStart),0,1));
+ $('composerTxt').innerHTML=chars>0?MSG.slice(0,chars)+'<span class="ph">▍</span>':'<span class="ph">Ketik pesan…</span>';
+ // bubble: lengkung dari composer, membesar, settle overshoot ringan
+ const u=clamp((t-S2.transStart)/(S2.transEnd-S2.transStart),0,1),b=$('bubble');
+ if(u<=0){b.style.opacity=0;}
+ else{const pos=smooth(u),sc=lerp(0.55,1,overshoot(u));
+  b.style.opacity=clamp(u*3,0,1);
+  b.style.transform='translate('+lerp(-6,0,pos).toFixed(1)+'px,'+(lerp(128,0,pos)-30*Math.sin(Math.PI*u)).toFixed(1)+'px) scale('+sc.toFixed(3)+')';}
+ // centang digambar setelah mendarat
+ const tu=clamp((t-S2.transEnd)/0.45,0,1);
+ [['tick1',0],['tick2',0.35]].forEach(([id,d])=>{const el=$(id),L=el.getTotalLength(),k=clamp((tu-d)/(1-d),0,1);
+  el.style.strokeDasharray=L;el.style.strokeDashoffset=(L*(1-k)).toFixed(1);});
+ // indikator mengetik lawan bicara, lalu balasan
+ const typ=$('typing'),showTyp=t>=S3.transStart-1.15&&t<S3.transStart+0.25;
+ typ.style.display=showTyp?'flex':'none';
+ if(showTyp)[...typ.children].forEach((d,i)=>{d.style.transform='translateY('+(-3*Math.max(0,Math.sin(t*9-i*1.1))).toFixed(1)+'px)';});
+ const ru=clamp((t-S3.transStart)/(S3.transEnd-S3.transStart),0,1),r=$('reply');
+ r.style.opacity=easeOut4(ru);r.style.transform='translateY('+((1-easeOut4(ru))*18).toFixed(1)+'px)';
+ $('presence').textContent=showTyp?'mengetik…':'online';
+ // caption VO karaoke per kata / jeda hening
+ const cur=TL.secs.find(s=>t>=s.voStart&&t<s.voEnd),cap=$('captionTxt');
+ if(cur){const words=cur.vo.split(/\s+/),done=Math.floor(words.length*clamp((t-cur.voStart)/cur.voDur,0,1));
+  cap.innerHTML=words.map((w,i)=>i<done?'<span class="done">'+w+'</span>':w).join(' ');}
+ else cap.innerHTML=t>=TL.secs[2].voEnd?'<span class="gap">— tahan end card, decay bersih —</span>':'<span class="gap">— jeda napas antar-kalimat —</span>';
+ const active=TL.secs.reduce((a,s,i)=>t>=s.transStart?i:a,0);
+ $('scrub').max=TL.total;if(document.activeElement!==$('scrub'))$('scrub').value=t;
+ $('readout').textContent='t='+fmt(t)+' dtk · frame '+Math.floor(t*60)+'/'+(Math.round(TL.total*60)-1)+' @60fps';
+ renderSync(active);
+}
+function rebuild(){TL=build(params());renderChecks();render(Math.min(t,TL.total));}
+['wps','gap','trans','off'].forEach(id=>$(id).addEventListener('input',rebuild));
+function preset(p){$('wps').value=p.wps;$('gap').value=p.gap;$('trans').value=p.trans;$('off').value=p.off;rebuild();}
+$('presetSkill').onclick=()=>preset({wps:2.4,gap:0.5,trans:1,off:0.2});
+$('presetCepat').onclick=()=>preset({wps:3.1,gap:0.1,trans:0.35,off:0.7});
+function setPlaying(v){playing=v;lastTs=null;$('playBtn').textContent=v?'⏸ Jeda':'▶ Putar';if(v)requestAnimationFrame(tick);}
+function tick(ts){if(!playing)return;if(lastTs!=null){let nt=t+(ts-lastTs)/1000;if(nt>=TL.total){render(TL.total);setPlaying(false);return;}render(nt);}lastTs=ts;requestAnimationFrame(tick);}
+$('playBtn').onclick=()=>{if(!playing&&t>=TL.total-0.01)render(0);setPlaying(!playing);};
+$('scrub').addEventListener('input',e=>{setPlaying(false);render(+e.target.value);});
+document.querySelectorAll('[data-seek]').forEach(btn=>btn.onclick=()=>{setPlaying(false);render(TL.secs[+btn.dataset.seek].transStart+0.01);});
+
+/* uji slop */
+const SLOP=[['Panggung gelap + dot grid','Bahasa generik, bukan keputusan desain.'],['Glow hijau + grain dekoratif','Efek menutupi ketiadaan ide per beat.'],['Kartu bento + daftar fitur','Teks kecil-kecil, tidak ada objek hero.'],['Headline kecil, ruang penuh','Satu aksen jenuh + headline besar + ruang kosong hilang.']];
+const BERSIH=[['Satu aksen jenuh, panggung terang','Keputusan berani, bukan template.'],['Satu objek hero fisik: bubble','Relevan produk chat, terlacak awal–akhir.'],['Headline besar, ruang kosong','Satu ide per beat, terbaca di ukuran ponsel.'],['Seksi hasil = UI produk (mock berlabel)','Bukan metafora asing seperti struk pembayaran.']];
+function renderSlop(on){
+ $('stage').classList.toggle('slop',on);
+ $('slopBtn').textContent=on?'Matikan mode slop':'Nyalakan mode slop';
+ $('slopBtn').classList.toggle('on',on);$('slopBtn').setAttribute('aria-pressed',on);
+ $('slopChecks').innerHTML=(on?SLOP:BERSIH).map(([a,b])=>'<li class="'+(on?'fail':'')+'"><span class="mark">'+(on?'✕':'✓')+'</span><span><b>'+a+'</b><small>'+b+'</small></span></li>').join('');
+}
+let slop=false;$('slopBtn').onclick=()=>{slop=!slop;renderSlop(slop);};
+
+/* easing persis sumber, digambar dari rumusnya */
+[['Kamera','u*u*(3-2u)',smooth],['Masuk cepat','1-(1-u)^4',easeOut4],['Overshoot ringan','1+2.32(u-1)^3+1.32(u-1)^2',overshoot]].forEach(([name,f,fn])=>{
+ const pts=Array.from({length:41},(_,i)=>{const u=i/40;return (u*100).toFixed(1)+','+(52-fn(u)*44).toFixed(1);}).join(' ');
+ const fig=document.createElement('figure');
+ fig.innerHTML='<svg viewBox="0 0 100 56" width="100%" height="64" role="img" aria-label="Kurva '+name+'"><line x1="0" y1="52" x2="100" y2="52" stroke="#d5c69e"/><line x1="0" y1="8" x2="100" y2="8" stroke="#d5c69e" stroke-dasharray="3 3"/><polyline points="'+pts+'" fill="none" stroke="#0b7a3e" stroke-width="2.5"/></svg><figcaption><b>'+name+'</b><br>'+f+'</figcaption>';
+ $('ease').appendChild(fig);});
+
+/* deep-link deterministik: ?t=detik &preset=cepat &slop=1 */
+const q=new URLSearchParams(location.search);
+if(q.get('preset')==='cepat')preset({wps:3.1,gap:0.1,trans:0.35,off:0.7});
+if(q.get('slop')==='1'){slop=true;}
+renderSlop(slop);renderChecks();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+render(q.has('t')?parseFloat(q.get('t'))||0:(reduced?TL.total:0));
 </script></body></html>
