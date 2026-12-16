@@ -6109,25 +6109,27 @@
       "license": "Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin",
       "verification": "verified",
       "flow": [
-        "Selesaikan pekerjaan dan tes sendiri dulu",
-        "Siapkan ringkasan perubahan dan titik ragu",
-        "Minta review ke reviewer/prompt khusus",
-        "Tindak lanjuti temuan",
-        "Merge setelah gerbang review lolos"
+        "Ambil BASE_SHA dan HEAD_SHA (git rev-parse)",
+        "Dispatch subagent reviewer general-purpose dengan template code-reviewer.md: isi {DESCRIPTION}, {PLAN_OR_REQUIREMENTS}, {BASE_SHA}, {HEAD_SHA} — konteks terkurasi, bukan riwayat sesi",
+        "Reviewer cek 5 area: keselarasan rencana, kualitas kode, arsitektur, pengujian, kesiapan produksi",
+        "Tindak lanjuti: Critical segera, Important sebelum lanjut, Minor dicatat; bantah dengan alasan teknis bila reviewer keliru",
+        "Vonis Ready to merge? Yes | No | With fixes"
       ],
       "inputs": [
-        "Perubahan yang selesai",
-        "Kebutuhan/acceptance criteria"
+        "{DESCRIPTION} ringkasan yang dibangun",
+        "{PLAN_OR_REQUIREMENTS} rencana/kebutuhan",
+        "{BASE_SHA} dan {HEAD_SHA} rentang git"
       ],
       "outputs": [
-        "Review terstruktur",
-        "Keputusan merge berbukti"
+        "Strengths, Issues (Critical/Important/Minor), Recommendations",
+        "Assessment: Ready to merge? Yes | No | With fixes + reasoning"
       ],
-      "example_use": "Fitur pembayaran selesai: review diminta dengan ringkasan risiko sebelum merge ke main.",
+      "example_use": "Task 2 selesai (verifyIndex/repairIndex, a7981ec..3df7661): reviewer menemukan Important progress indicator hilang dan Minor magic number 100, vonis siap lanjut setelah perbaikan.",
       "pitfalls": [
-        "Meminta review tanpa konteks",
-        "Merge sebelum review selesai",
-        "Mengabaikan red flag proses"
+        "Melewati review karena merasa sederhana",
+        "Mengabaikan Critical atau lanjut dengan Important belum diperbaiki",
+        "Memberi reviewer riwayat sesi, bukan konteks terkurasi",
+        "Berargumen melawan feedback teknis yang valid"
       ],
       "skill_path": "skills/requesting-code-review/SKILL.md",
       "example_path": "skills/requesting-code-review/example.svg",
@@ -6138,7 +6140,7 @@
         "Panduan integrasi workflow"
       ],
       "research": "research/requesting-code-review.md",
-      "comparison": "",
+      "comparison": "docs/screenshots/referensi-gelombang4/requesting-code-review/BANDING.md",
       "fidelity": "1:1 dengan deviasi tercatat",
       "example_video": ""
     },
@@ -6208,24 +6210,25 @@
       "license": "Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin",
       "verification": "verified",
       "flow": [
-        "Penilaian awal: konteks dan gejala",
-        "Audit teknis berurutan prioritas",
-        "Audit internasional bila multi-bahasa",
-        "Audit on-page per halaman penting",
-        "Rekomendasi terprioritas dampak"
+        "Penilaian awal: jenis situs, gejala, cakupan, akses Search Console",
+        "Prioritas 1 crawlability & indexation (robots, sitemap, ≤3 klik, kanonis/noindex)",
+        "Prioritas 2 fondasi teknis (CWV LCP<2,5dtk INP<200ms CLS<0,1, mobile, HTTPS, URL) + hreflang bila multi-bahasa",
+        "Prioritas 3 on-page (title 50–60, meta 150–160, satu H1, 100 kata pertama)",
+        "Prioritas 4–5 kualitas konten/E-E-A-T dan otoritas, lalu laporan + rencana aksi terprioritas"
       ],
       "inputs": [
-        "Situs dan akses analitik bila ada"
+        "Kondisi situs: robots/sitemap/indexation, CWV, title/meta/H1, hreflang bila multi-bahasa",
+        "Akses Search Console / analitik bila ada"
       ],
       "outputs": [
-        "Temuan audit terprioritas",
-        "Rencana perbaikan SEO"
+        "Temuan audit (masalah, dampak, bukti, perbaikan, prioritas 1–5)",
+        "Rencana aksi: kritis, berdampak tinggi, quick wins, jangka panjang"
       ],
       "example_use": "Traffic turun setelah update: audit menemukan halaman penting terblokir robots dan CWV memburuk.",
       "pitfalls": [
-        "Deteksi schema markup terbatas, perlu cek manual",
+        "Menyimpulkan tidak ada schema dari web_fetch/curl (JSON-LD suntikan JS tak terlihat)",
         "Mengejar kata kunci sebelum fondasi teknis beres",
-        "Mengabaikan hreflang di situs multi-bahasa"
+        "Hreflang tanpa self-reference/timbal-balik atau kanonis lintas-locale"
       ],
       "skill_path": "skills/seo-audit/SKILL.md",
       "example_path": "skills/seo-audit/example.svg",
@@ -6236,7 +6239,7 @@
         "evals/evals.json"
       ],
       "research": "research/seo-audit.md",
-      "comparison": "",
+      "comparison": "docs/screenshots/referensi-gelombang4/seo-audit/BANDING.md",
       "fidelity": "1:1 dengan deviasi tercatat",
       "example_video": ""
     },
@@ -6411,7 +6414,9 @@
         "Susun pilar konten",
         "Strategi dan format native per platform",
         "Tulis dengan formula hook",
-        "Jadwalkan dan repurpose lintas kanal"
+        "Jadwalkan dan repurpose lintas kanal",
+        "Engagement proaktif 30 menit/hari + analitik mingguan",
+        "Reverse-engineering konten viral 6 langkah"
       ],
       "inputs": [
         "Brand dan audiens",
@@ -6425,7 +6430,9 @@
       "pitfalls": [
         "Satu format dipaksakan ke semua platform",
         "Tanpa pilar, konten acak",
-        "Hook lemah di baris pertama"
+        "Hook lemah di baris pertama",
+        "Promosi melebihi porsi pilar (contoh sumber hanya 5%)",
+        "Tautan eksternal di badan post LinkedIn/Facebook"
       ],
       "skill_path": "skills/social-content/SKILL.md",
       "example_path": "skills/social-content/example.svg",
@@ -6434,10 +6441,12 @@
       "materials": [
         "Panduan strategi 5 platform",
         "Template LinkedIn/X/Instagram",
-        "Formula hook + strategi repurposing"
+        "Formula hook + strategi repurposing",
+        "Kalender mingguan + batching 2-3 jam",
+        "Kerangka reverse-engineering viral 6 langkah"
       ],
       "research": "research/social-content.md",
-      "comparison": "",
+      "comparison": "docs/screenshots/referensi-gelombang4/social-content/BANDING.md",
       "fidelity": "1:1 dengan deviasi tercatat",
       "example_video": ""
     },
@@ -6448,7 +6457,7 @@
       "source_url": "https://github.com/julianromli/ai-skills/tree/main/skills/supabase-postgres-best-practices",
       "resolved_url": "https://github.com/julianromli/ai-skills/tree/main/skills/supabase-postgres-best-practices",
       "http_status": 200,
-      "description_id": "Optimasi performa dan praktik terbaik Postgres dari Supabase: indeks, pooling koneksi, batching, pagination, locking, monitoring, desain skema, dan keamanan privilege, dalam puluhan berkas rules/. [VERIFIED frontmatter: author supabase, license MIT]",
+      "description_id": "Panduan optimasi performa Postgres dari Supabase: 30 berkas aturan dalam 8 kategori terprioritas (query, koneksi, keamanan/RLS, skema, locking, akses data, monitoring, lanjutan), tiap aturan berpola contoh keliru vs benar.",
       "tags": [
         "postgres",
         "supabase",
@@ -6456,7 +6465,7 @@
         "performa",
         "indeks"
       ],
-      "license": "MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: supabase",
+      "license": "MIT (frontmatter SKILL.md, author supabase, versi 1.0.0)",
       "verification": "verified",
       "flow": [
         "Profil query lambat dengan explain analyze",
@@ -6483,11 +6492,11 @@
       "demo": "demos/supabase-postgres-best-practices/index.html",
       "demo_screenshot": "demos/supabase-postgres-best-practices/screenshot.png",
       "materials": [
-        "rules/ query, conn, data, lock, monitor, schema, security, advanced",
-        "AGENTS.md kompilasi"
+        "rules/ 30 berkas: query 5, conn 4, security 3, schema 5, lock 4, data 4, monitor 3, advanced 2",
+        "AGENTS.md dokumen kompilasi penuh"
       ],
       "research": "research/supabase-postgres-best-practices.md",
-      "comparison": "",
+      "comparison": "docs/screenshots/referensi-gelombang4/supabase-postgres-best-practices/BANDING.md",
       "fidelity": "1:1 dengan deviasi tercatat",
       "example_video": ""
     },
@@ -6498,7 +6507,7 @@
       "source_url": "https://github.com/julianromli/ai-skills/tree/main/skills/systematic-debugging",
       "resolved_url": "https://github.com/julianromli/ai-skills/tree/main/skills/systematic-debugging",
       "http_status": 200,
-      "description_id": "Debugging terstruktur untuk bug, kegagalan tes, atau perilaku tak terduga, sebelum mengusulkan perbaikan: investigasi akar masalah, analisis pola, hipotesis dan pengujian, lalu implementasi, dengan red flag dan rasionalisasi umum yang harus dilawan. [VERIFIED frontmatter + fase sumber]",
+      "description_id": "Debugging terstruktur untuk bug, kegagalan tes, atau perilaku tak terduga, sebelum mengusulkan perbaikan: investigasi akar masalah, analisis pola, hipotesis dan pengujian, lalu implementasi, dengan red flag dan rasionalisasi umum yang harus dilawan.",
       "tags": [
         "debugging",
         "akar-masalah",
@@ -6536,7 +6545,7 @@
         "Uji tekanan proses"
       ],
       "research": "research/systematic-debugging.md",
-      "comparison": "",
+      "comparison": "docs/screenshots/referensi-gelombang4/systematic-debugging/BANDING.md",
       "fidelity": "1:1 dengan deviasi tercatat",
       "example_video": ""
     },

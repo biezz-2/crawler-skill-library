@@ -13,6 +13,8 @@ teks/kode/aset sumber tidak disalin — lihat Deviasi).
   dijalankan dalam riset ini.
 - Struktur SKILL.md sumber (judul bagian): Social Content; Before Creating Content; Platform Strategy Guide; Content Pillars Framework; Post Formats & Templates; Hook Formulas; Content Repurposing System; Content Calendar Structure; Engagement Strategy; Analytics & Optimization; Platform-Specific Tips; Content Ideas by Situation; Scheduling Best Practices; Reverse Engineering Viral Content.
 - Berkas di folder sumber (1): `SKILL.md`.
+- Dibuka ulang 2026-12-16 (gelombang 4): halaman folder + SKILL.md GitHub dibaca
+  penuh, struktur sama 14 bagian di atas, folder tetap hanya `SKILL.md`.
 
 ## Bahan persis + bukti
 
@@ -40,15 +42,31 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/social-content/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Pilar konten sebelum kalender" — LinkedIn · X · Instagram · TikTok · Facebook. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/social-content/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Demo satu berkas adalah perencana konten yang menjalankan alur skill di browser
+(dibangun ulang gelombang 4, 2026-12-16; demo lama templat generik 6 kartu
+highlight dinilai slop — vonis + bukti di
+`docs/screenshots/referensi-gelombang4/social-content/BANDING.md`): konteks
+4 kelompok dengan meter kelengkapan dan pertanyaan untuk kolom kosong, strategi
+5 platform (frekuensi/jam/jalan/hindari/format/algoritma persis sumber), pilar
+30/25/25/15/5 yang bisa digeser dengan validasi total 100% dan alokasi
+posting/minggu, 9 template (4 LinkedIn, 3 thread X, 2 Instagram) menghasilkan
+draf nyata yang dicek parameter formatnya (LinkedIn 1.200–1.500 karakter, tautan
+di komentar), 5 keluarga formula hook terisi topik pengguna, kalender mingguan
+per platform aktif dengan pilar bergiliran berbobot + batching 2–3 jam + antrean
+1–2 minggu, matriks repurposing blog/podcast, rutinitas engagement 30 menit,
+analitik terhitung (engagement rate dll.), dan reverse-engineering 6 langkah
+dengan tabel peringkat engagement rate yang bisa disunting + pemeriksa
+spesifisitas suara. Contoh isian fiktif (KasirKu) dinyatakan terbuka.
+Screenshot `demos/social-content/screenshot.png` (1200×800) dari demo baru,
+Chromium headless lokal; error konsol 0, overflow mobile 390 = 0
+[VERIFIED 2026-12-16].
 
 ## Deviasi dari 1:1 + alasan
 
-1. Demo memetakan kerangkanya; tidak ada akun sosial yang disentuh.
+1. Tidak ada akun sosial disentuh, tidak ada posting/penjadwalan/scraping nyata;
+   data contoh fiktif dinyatakan terbuka, alat scraping yang dirujuk sumber
+   (Apify/Phantom Buster/SparkToro) hanya dirujuk namanya. (Deviasi gelombang 4,
+   2026-12-16.)
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke

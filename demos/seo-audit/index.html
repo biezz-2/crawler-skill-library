@@ -1,126 +1,330 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEO Audit — demo CSL</title><style>
-:root{--paper:#edf4ee;--ink:#16241b;--acc:#1e7a4c;--acc2:#8fe3b4;--card:#fbfffc;--line:#c4dccb;--mut:#50665a;--stage:#0d2818;--stageink:#eafff2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>SEO Audit — konsol audit (demo CSL)</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--mut:#5b6b7a;--line:#d9e1e8;--blue:#1a56db;--crit:#c81e1e;--high:#b45309;--med:#92600a;--ok:#137547;--chip:#eef2f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:18px 22px 34px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 10px}
+h1{font-size:clamp(26px,3.4vw,38px);margin:2px 0;line-height:1.1;width:100%}
+.sub{color:var(--mut);max-width:980px;margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;align-items:center}
+.presets span{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+button{font:600 13.5px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--chip)}button.act{background:var(--ink);color:#fff}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.wrap{padding:14px 14px 30px}}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 4px}h2 .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:800 12px ui-monospace,monospace;margin-right:8px;vertical-align:-6px}
+.hint{color:var(--mut);font-size:13px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row label{font-size:14px}.row small{display:block;color:var(--mut);font-size:12.5px}
+select,input[type=text]{font:14px system-ui,sans-serif;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+input[type=number]{width:92px;font:14px ui-monospace,monospace;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;text-align:right}
+.unit{font:12px ui-monospace,monospace;color:var(--mut);margin-left:5px}
+input[type=range]{width:150px;accent-color:var(--blue)}
+.val{font:700 13px ui-monospace,monospace;min-width:74px;text-align:right}
+.val.bad{color:var(--crit)}.val.good{color:var(--ok)}
+.switch{position:relative;width:46px;height:26px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:absolute;inset:0;z-index:2}
+.switch i{position:absolute;inset:0;background:#c3cedb;border-radius:99px;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+i{background:var(--blue)}.switch input:checked+i::after{left:23px}
+.switch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+.wide{grid-column:1/-1}input[type=text].wide{width:100%}
+.count{font:700 12px ui-monospace,monospace}.count.bad{color:var(--crit)}.count.good{color:var(--ok)}
+[hidden]{display:none!important}
+/* report */
+.report{position:sticky;top:14px}
+@media(max-width:920px){.report{position:static}}
+.scorebar{display:flex;gap:16px;align-items:center}
+.score{font:800 52px/1 ui-monospace,monospace}.score small{display:block;font:700 10.5px ui-monospace,monospace;letter-spacing:.14em;color:var(--mut);margin-top:4px}
+.meter{flex:1;height:12px;background:var(--chip);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.tallies{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tally{font:700 12px ui-monospace,monospace;border-radius:99px;padding:3px 11px;background:var(--chip)}
+.tally.c{color:var(--crit)}.tally.h{color:var(--high)}.tally.o{color:var(--ok)}
+h3{font:700 12px ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.find{border:1px solid var(--line);border-left:5px solid var(--med);border-radius:9px;padding:10px 13px;margin:8px 0;background:#fff}
+.find.p1{border-left-color:var(--crit)}.find.p2{border-left-color:var(--high)}.find.p4,.find.p5{border-left-color:#8aa0b4}
+.find b.t{font-size:14.5px}
+.tags{float:right;display:flex;gap:5px}
+.tag{font:700 10.5px ui-monospace,monospace;letter-spacing:.06em;border-radius:5px;padding:2px 7px;background:var(--chip);white-space:nowrap}
+.tag.imp-Tinggi{color:var(--crit)}.tag.imp-Sedang{color:var(--high)}.tag.imp-Rendah{color:var(--mut)}
+.find p{margin:5px 0 0;font-size:13.5px;color:#33424f}.find p b{color:var(--ink)}
+.plan{margin:0;padding-left:20px;font-size:14px}.plan li{margin:5px 0}
+.plan .bucket{font:700 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.empty{border:1.5px dashed var(--ok);color:var(--ok);border-radius:9px;padding:14px;font-weight:600}
+.warn{border:1.5px solid var(--high);background:#fdf6ec;border-radius:9px;padding:11px 13px;font-size:13.5px;margin:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.note{font-size:13px;color:var(--mut);line-height:1.6}
+footer{color:var(--mut);font-size:13px;line-height:1.65;border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+footer a,.note a{color:var(--blue)}
+.warn,.find p,.hint{overflow-wrap:anywhere}
+@media(max-width:640px){
+ .row{grid-template-columns:1fr;gap:4px}
+ .row select{width:100%}
+ .row>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ input[type=range]{flex:1;min-width:120px}
+ .tags{float:none;margin-bottom:5px}
+ .score{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>SEO Audit</h1><p class="sub">Meng audit dan mendiagnosis masalah SEO: teknis (crawlability, indexation, kecepatan/Core Web Vitals, mobile, HTTPS, struktur URL), internasional (hreflang), dan on-page (title, meta, heading, konten, gambar, tautan internal), dengan urutan prioritas. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Teknis · on-page · internasional</div>
-<h2>Kenapa tidak ranking? Periksa berurutan</h2>
+<div class="wrap">
+<header>
+<span class="cat">referensi · julianromli/ai-skills · seo-audit v1.2.0</span>
+<span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>SEO Audit — kenapa tidak ranking?</h1>
+<p class="sub">Konsol audit mengikuti urutan prioritas skill sumber: <b>1</b> crawlability &amp; indexation → <b>2</b> fondasi teknis → <b>3</b> on-page → <b>4</b> kualitas konten → <b>5</b> otoritas &amp; tautan. Isi kondisi situs (atau pakai skenario), temuan dan rencana aksi terprioritas dihitung langsung dengan ambang persis sumber.</p>
+</header>
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Crawlability</b><span>robots, sitemap, tautan internal</span></div></div><div class="item"><span class="n">2</span><div><b>Indexation</b><span>halaman terindeks vs terbuang</span></div></div><div class="item"><span class="n">3</span><div><b>Core Web Vitals</b><span>kecepatan dan stabilitas layout</span></div></div><div class="item"><span class="n">4</span><div><b>Mobile &amp; HTTPS</b><span>ramah seluler, aman</span></div></div><div class="item"><span class="n">5</span><div><b>On-page</b><span>title, meta, heading, konten</span></div></div><div class="item"><span class="n">6</span><div><b>Internasional</b><span>hreflang dan sitemap lokal</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<div class="presets" role="group" aria-label="Skenario contoh">
+<span>Skenario</span>
+<button type="button" data-preset="traffic">Traffic turun setelah update</button>
+<button type="button" data-preset="ecommerce">E-commerce: faceted navigation</button>
+<button type="button" data-preset="multilingual">Multi-bahasa: hreflang rusak</button>
+<button type="button" data-preset="healthy">Situs sehat</button>
+</div>
+
+<div class="grid">
+<div id="inputs">
+<section class="card">
+<h2><span class="no">0</span>Penilaian awal</h2>
+<p class="hint">Konteks dulu sebelum audit: jenis situs, gejala, cakupan, akses data. (Sumber juga menyuruh membaca konteks produk yang sudah ada sebelum bertanya.)</p>
+<div class="row"><label for="siteType">Jenis situs</label>
+<select id="siteType"><option value="saas">SaaS / produk</option><option value="ecommerce">E-commerce</option><option value="blog">Konten / blog</option><option value="local">Bisnis lokal</option></select></div>
+<div class="row"><label for="symptom">Gejala utama</label>
+<select id="symptom"><option value="drop">Traffic turun / ranking hilang</option><option value="norank">Tidak muncul di Google</option><option value="slow">Lambat / Core Web Vitals buruk</option><option value="check">Health check rutin</option></select></div>
+<div class="row"><label for="gsc">Akses Search Console / analitik<small>Tanpa ini, bukti indexation hanya perkiraan <code>site:domain</code>.</small></label>
+<span class="switch"><input type="checkbox" id="gsc"><i></i></span></div>
+<div class="row"><label for="schemaMethod">Cara memeriksa schema markup<small><code>web_fetch</code>/<code>curl</code> melewatkan JSON-LD suntikan JavaScript.</small></label>
+<select id="schemaMethod"><option value="fetch">web_fetch / curl saja</option><option value="browser">Browser render / Rich Results Test</option><option value="sf">Ekspor Screaming Frog</option></select></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Penilaian awal: konteks dan gejala</li><li>Audit teknis berurutan prioritas</li><li>Audit internasional bila multi-bahasa</li><li>Audit on-page per halaman penting</li><li>Rekomendasi terprioritas dampak</li></ol>
-<div class="note"><b>Contoh pakai.</b> Traffic turun setelah update: audit menemukan halaman penting terblokir robots dan CWV memburuk.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada situs yang diaudit; kerangka prioritasnya yang ditampilkan.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/seo-audit">github.com/julianromli/ai-skills/skills/seo-audit</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/seo-audit.md.</footer>
+
+<section class="card">
+<h2><span class="no">1</span>Crawlability &amp; indexation</h2>
+<p class="hint">Prioritas tertinggi: bisakah Google menemukan dan mengindeksnya? Halaman penting maksimal <b>3 klik</b> dari beranda.</p>
+<div class="row"><label for="robotsBlock">Halaman penting terblokir robots.txt</label><span class="switch"><input type="checkbox" id="robotsBlock"><i></i></span></div>
+<div class="row"><label for="sitemapOk">Sitemap XML ada, terdaftar di robots.txt &amp; Search Console<small>Isinya hanya URL kanonis yang bisa diindeks.</small></label><span class="switch"><input type="checkbox" id="sitemapOk"><i></i></span></div>
+<div class="row"><label for="depth">Kedalaman klik halaman penting terdalam</label>
+<span><input type="range" id="depth" min="1" max="8" step="1"><span class="val" id="depthVal"></span></span></div>
+<div class="row"><label for="orphans">Halaman yatim (tanpa tautan internal masuk)</label>
+<span><input type="number" id="orphans" min="0" max="9999"><span class="unit">halaman</span></span></div>
+<div class="row"><label for="indexed">Halaman terindeks vs yang diharapkan</label>
+<span><input type="number" id="indexed" min="0" aria-label="Terindeks"> / <input type="number" id="expected" min="1" aria-label="Diharapkan"></span></div>
+<div class="row"><label for="noindex">Noindex / kanonis salah arah di halaman penting</label><span class="switch"><input type="checkbox" id="noindex"><i></i></span></div>
+<div class="row"><label for="faceted">URL berparameter / faceted navigation tak terkendali<small>Relevan untuk situs besar &amp; e-commerce; menggerus crawl budget.</small></label><span class="switch"><input type="checkbox" id="faceted"><i></i></span></div>
+</section>
+
+<section class="card">
+<h2><span class="no">2</span>Fondasi teknis</h2>
+<p class="hint">Ambang Core Web Vitals sumber: LCP &lt; <b>2,5 dtk</b> · INP &lt; <b>200 ms</b> · CLS &lt; <b>0,1</b>.</p>
+<div class="row"><label for="lcp">LCP (Largest Contentful Paint)</label>
+<span><input type="range" id="lcp" min="0.5" max="8" step="0.1"><span class="val" id="lcpVal"></span></span></div>
+<div class="row"><label for="inp">INP (Interaction to Next Paint)</label>
+<span><input type="range" id="inp" min="40" max="900" step="10"><span class="val" id="inpVal"></span></span></div>
+<div class="row"><label for="cls">CLS (Cumulative Layout Shift)</label>
+<span><input type="range" id="cls" min="0" max="0.6" step="0.01"><span class="val" id="clsVal"></span></span></div>
+<div class="row"><label for="mobileOk">Ramah mobile: responsif, viewport benar, tanpa scroll horizontal<small>Konten mobile = desktop (mobile-first indexing).</small></label><span class="switch"><input type="checkbox" id="mobileOk"><i></i></span></div>
+<div class="row"><label for="httpsOk">HTTPS di seluruh situs, tanpa mixed content<small>Redirect HTTP → HTTPS; HSTS bonus.</small></label><span class="switch"><input type="checkbox" id="httpsOk"><i></i></span></div>
+<div class="row"><label for="urlOk">Struktur URL terbaca: huruf kecil, tanda hubung, tanpa parameter sia-sia</label><span class="switch"><input type="checkbox" id="urlOk"><i></i></span></div>
+</section>
+
+<section class="card">
+<h2><span class="no">3</span>On-page (halaman penting)</h2>
+<p class="hint">Title <b>50–60 karakter</b>, meta description <b>150–160 karakter</b>, satu H1, kata kunci utama di <b>100 kata pertama</b>. Ketik untuk menghitung langsung.</p>
+<div class="row"><label for="titleText">Title tag <span class="count" id="titleCount"></span></label>
+<input type="text" id="titleText" class="wide" autocomplete="off"></div>
+<div class="row"><label for="metaText">Meta description <span class="count" id="metaCount"></span></label>
+<input type="text" id="metaText" class="wide" autocomplete="off"></div>
+<div class="row"><label for="h1count">Jumlah H1 di halaman</label>
+<span><input type="number" id="h1count" min="0" max="9"><span class="unit">H1</span></span></div>
+<div class="row"><label for="kwFirst">Kata kunci utama muncul di 100 kata pertama</label><span class="switch"><input type="checkbox" id="kwFirst"><i></i></span></div>
+<div class="row"><label for="altMissing">Gambar tanpa alt text</label>
+<span><input type="range" id="altMissing" min="0" max="100" step="5"><span class="val" id="altVal"></span></span></div>
+<div class="row"><label for="dupContent">Title/meta/deskripsi produk duplikat antarhalaman</label><span class="switch"><input type="checkbox" id="dupContent"><i></i></span></div>
+<div class="row"><label for="cannibal">Kanibalisasi: beberapa halaman membidik kata kunci sama</label><span class="switch"><input type="checkbox" id="cannibal"><i></i></span></div>
+</section>
+
+<section class="card">
+<h2><span class="no">4</span>Internasional &amp; kualitas konten</h2>
+<p class="hint">Hreflang hanya bila multi-bahasa/region. Kode valid ISO 639-1 + ISO 3166-1 (<code>en-GB</code>, bukan <code>en-UK</code>); 10+ locale lebih baik lewat sitemap.</p>
+<div class="row"><label for="multiLang">Situs multi-bahasa / multi-region</label><span class="switch"><input type="checkbox" id="multiLang"><i></i></span></div>
+<div id="hreflangBox" hidden>
+<div class="row"><label for="hrefSelf">Setiap halaman punya entri hreflang self-referencing</label><span class="switch"><input type="checkbox" id="hrefSelf"><i></i></span></div>
+<div class="row"><label for="hrefRecip">Tautan timbal-balik lengkap (A→B dan B→A)</label><span class="switch"><input type="checkbox" id="hrefRecip"><i></i></span></div>
+<div class="row"><label for="hrefX">Ada <code>x-default</code> ke halaman fallback</label><span class="switch"><input type="checkbox" id="hrefX"><i></i></span></div>
+<div class="row"><label for="hrefInvalid">Ada kode tidak valid (mis. <code>en-UK</code>) / target 404 / non-kanonis</label><span class="switch"><input type="checkbox" id="hrefInvalid"><i></i></span></div>
+<div class="row"><label for="crossCanonical">Kanonis lintas-locale (mis. /fr/ → /en/)</label><span class="switch"><input type="checkbox" id="crossCanonical"><i></i></span></div>
+<div class="row"><label for="thinLocale">Banyak halaman locale tipis / hanya boilerplate diterjemahkan</label><span class="switch"><input type="checkbox" id="thinLocale"><i></i></span></div>
+</div>
+<div class="row"><label for="eeat">Sinyal E-E-A-T: penulis &amp; kredensial terlihat, kontak jelas, klaim bersumber</label><span class="switch"><input type="checkbox" id="eeat"><i></i></span></div>
+<div class="row"><label for="thin">Konten tipis / usang di halaman penting</label><span class="switch"><input type="checkbox" id="thin"><i></i></span></div>
+<div class="row"><label for="authority">Otoritas: dikutip/ditaut situs lain yang relevan</label><span class="switch"><input type="checkbox" id="authority"><i></i></span></div>
+</section>
+</div>
+
+<div class="report">
+<section class="card" aria-live="polite">
+<h2>Laporan audit</h2>
+<p class="hint">Format keluaran sumber: ringkasan eksekutif → temuan (masalah · dampak · bukti · perbaikan · prioritas) → rencana aksi terprioritas.</p>
+<div class="scorebar">
+<div class="score"><span id="scoreNum">–</span><small>SKOR KESEHATAN / 100</small></div>
+<div class="meter"><i id="scoreBar" style="width:0%"></i></div>
+</div>
+<div class="tallies" id="tallies"></div>
+<div id="schemaWarn"></div>
+<h3>Prioritas teratas (maks. 5)</h3>
+<div id="topFindings"></div>
+<h3>Semua temuan, urut prioritas sumber</h3>
+<div id="allFindings"></div>
+<h3>Rencana aksi terprioritas</h3>
+<ol class="plan" id="plan"></ol>
+<div class="actions">
+<button type="button" class="primary" id="copyBtn">Salin laporan (Markdown)</button>
+<button type="button" id="dlBtn">Unduh .md</button>
+<span class="note" id="copyMsg" role="status"></span>
+</div>
+</section>
+<section class="card">
+<h2>Alat yang dirujuk sumber</h2>
+<p class="note" style="margin:6px 0 0">Gratis: Google Search Console (wajib), PageSpeed Insights, Bing Webmaster Tools, Rich Results Test (merender JavaScript — pakai ini untuk validasi schema), Mobile-Friendly Test, Schema Validator. Berbayar bila ada: Screaming Frog, Ahrefs/Semrush, Sitebulb, ContentKing. Skill terkait: ai-seo, programmatic-seo, site-architecture, schema-markup, page-cro, analytics-tracking.</p>
+</section>
+</div>
+</div>
+
+<footer>
+<b>Deviasi jujur:</b> tidak ada situs nyata yang di-crawl — kondisi situs dimasukkan manual/skenario, lalu dinilai dengan kerangka, ambang, dan format keluaran persis skill sumber. Skor kesehatan 0–100 adalah ringkasan demo (sumber tidak memberi skor numerik); urutan prioritas, dampak, dan ambangnya dari sumber. Referensi sumber (deteksi tulisan AI, SEO internasional) dan evals tidak disalin.<br>
+<b>Lisensi:</b> tidak ada lisensi eksplisit di repo sumber — ringkasan orisinal berbahasa Indonesia + atribusi, teks sumber tidak disalin.<br>
+Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/seo-audit">github.com/julianromli/ai-skills/skills/seo-audit</a> (dibaca ulang 2026-12-16, versi skill 1.2.0). Dossier: research/seo-audit.md.
+</footer>
+</div>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const $=id=>document.getElementById(id);
+const PRESETS={
+ traffic:{siteType:'blog',symptom:'drop',gsc:true,schemaMethod:'fetch',robotsBlock:true,sitemapOk:true,depth:4,orphans:6,indexed:820,expected:1200,noindex:false,faceted:false,lcp:4.6,inp:340,cls:0.18,mobileOk:true,httpsOk:true,urlOk:true,titleText:'Panduan Lengkap SEO Teknis untuk Pemula 2026',metaText:'Belajar SEO teknis dari nol.',h1count:2,kwFirst:false,altMissing:45,dupContent:false,cannibal:true,multiLang:false,hrefSelf:true,hrefRecip:true,hrefX:true,hrefInvalid:false,crossCanonical:false,thinLocale:false,eeat:false,thin:true,authority:true},
+ ecommerce:{siteType:'ecommerce',symptom:'norank',gsc:true,schemaMethod:'browser',robotsBlock:false,sitemapOk:false,depth:5,orphans:120,indexed:3400,expected:9000,noindex:false,faceted:true,lcp:3.9,inp:260,cls:0.08,mobileOk:false,httpsOk:true,urlOk:false,titleText:'Beli Sepatu Lari Pria Murah',metaText:'',h1count:1,kwFirst:true,altMissing:70,dupContent:true,cannibal:false,multiLang:false,hrefSelf:true,hrefRecip:true,hrefX:true,hrefInvalid:false,crossCanonical:false,thinLocale:false,eeat:true,thin:true,authority:false},
+ multilingual:{siteType:'saas',symptom:'norank',gsc:true,schemaMethod:'sf',robotsBlock:false,sitemapOk:true,depth:3,orphans:0,indexed:480,expected:900,noindex:false,faceted:false,lcp:2.1,inp:150,cls:0.05,mobileOk:true,httpsOk:true,urlOk:true,titleText:'Platform Analitik Produk untuk Tim SaaS Modern 2026',metaText:'Lihat bagaimana tim produk memakai analitik real-time untuk menaikkan retensi, mengurangi churn, dan mengambil keputusan berbasis data setiap hari kerja.',h1count:1,kwFirst:true,altMissing:10,dupContent:false,cannibal:false,multiLang:true,hrefSelf:false,hrefRecip:false,hrefX:false,hrefInvalid:true,crossCanonical:true,thinLocale:true,eeat:true,thin:false,authority:true},
+ healthy:{siteType:'saas',symptom:'check',gsc:true,schemaMethod:'browser',robotsBlock:false,sitemapOk:true,depth:2,orphans:0,indexed:1180,expected:1200,noindex:false,faceted:false,lcp:1.8,inp:120,cls:0.04,mobileOk:true,httpsOk:true,urlOk:true,titleText:'Platform Analitik Produk untuk Tim SaaS Modern 2026',metaText:'Lihat bagaimana tim produk memakai analitik real-time untuk menaikkan retensi, mengurangi churn, dan mengambil keputusan berbasis data setiap hari kerja.',h1count:1,kwFirst:true,altMissing:0,dupContent:false,cannibal:false,multiLang:true,hrefSelf:true,hrefRecip:true,hrefX:true,hrefInvalid:false,crossCanonical:false,thinLocale:false,eeat:true,thin:false,authority:true}
+};
+const FIELDS=['siteType','symptom','gsc','schemaMethod','robotsBlock','sitemapOk','depth','orphans','indexed','expected','noindex','faceted','lcp','inp','cls','mobileOk','httpsOk','urlOk','titleText','metaText','h1count','kwFirst','altMissing','dupContent','cannibal','multiLang','hrefSelf','hrefRecip','hrefX','hrefInvalid','crossCanonical','thinLocale','eeat','thin','authority'];
+function read(){const s={};for(const f of FIELDS){const el=$(f);s[f]=el.type==='checkbox'?el.checked:(el.type==='number'||el.type==='range')?+el.value:el.value;}return s;}
+function apply(p){for(const f of FIELDS){const el=$(f);if(el.type==='checkbox')el.checked=!!p[f];else el.value=p[f];}render();}
+function audit(s){
+ const F=[]; // {p:1-5 priority tier, impact, bucket, title, evidence, fix, weight}
+ const add=(p,impact,bucket,title,evidence,fix,weight)=>F.push({p,impact,bucket,title,evidence,fix,weight});
+ // 1 crawlability & indexation
+ if(s.robotsBlock)add(1,'Tinggi','kritis','Halaman penting terblokir robots.txt','Aturan Disallow menutup halaman yang seharusnya ranking.','Hapus/persempit aturan blokir, pastikan halaman penting diizinkan, lalu minta pengindeksan ulang di Search Console.',16);
+ if(s.noindex)add(1,'Tinggi','kritis','Noindex / kanonis salah arah di halaman penting','Tag noindex atau kanonis menunjuk halaman lain di URL penting.','Cabut noindex, jadikan kanonis self-referencing di halaman unik, konsisten www/non-www, HTTP→HTTPS, dan trailing slash.',15);
+ if(!s.sitemapOk)add(1,'Sedang','cepat','Sitemap XML bermasalah / belum terdaftar','Sitemap tidak ada, tidak dirujuk robots.txt, atau belum disubmit ke Search Console.','Buat sitemap berisi hanya URL kanonis yang bisa diindeks, rujuk di robots.txt, submit ke Search Console, perbarui berkala.',8);
+ if(s.depth>3)add(1,'Sedang','dampak','Halaman penting lebih dari 3 klik dari beranda','Kedalaman terdalam '+s.depth+' klik (ambang sumber: ≤3).','Ratakan arsitektur: tautan dari halaman hub/kategori, hierarki logis, perkuat tautan internal ke halaman penting.',7);
+ if(s.orphans>0)add(1,'Sedang','dampak',s.orphans+' halaman yatim tanpa tautan internal','Halaman yatim sulit ditemukan crawler dan tak menerima otoritas internal.','Tautkan dari halaman relevan dengan anchor deskriptif, atau hapus/gabung bila tak bernilai.',6);
+ const ratio=s.expected>0?s.indexed/s.expected:1;
+ if(ratio<0.9)add(1,ratio<0.6?'Tinggi':'Sedang','kritis','Baru '+Math.round(ratio*100)+'% halaman terindeks ('+s.indexed+'/'+s.expected+')','Selisih terindeks vs diharapkan besar — cek laporan cakupan Search Console'+(s.gsc?'.':' (akses GSC belum ada, bukti lemah).'),'Telusuri penyebab per kelompok: noindex, kanonis, soft 404, duplikat tanpa kanonis, rantai redirect. Perbaiki kelompok terbesar dulu.',ratio<0.6?14:9);
+ if(s.faceted)add(1,'Sedang','dampak','URL berparameter / faceted navigation menggerus crawl budget','Kombinasi filter menciptakan URL duplikat nyaris tak terbatas.','Kanonis ke versi tanpa filter, blokir parameter tak bernilai di robots.txt, tangani paginasi dengan fallback (bukan infinite scroll saja).',8);
+ // 2 technical foundations
+ if(s.lcp>=2.5)add(2,s.lcp>=4?'Tinggi':'Sedang','dampak','LCP '+s.lcp.toFixed(1).replace('.',',')+' dtk (ambang < 2,5 dtk)','Elemen konten terbesar lambat tampil.','Optimasi gambar hero (WebP, ukuran tepat), percepat TTFB, CDN, caching, kurangi JavaScript/CSS penghalang render, atur pemuatan font.',s.lcp>=4?11:7);
+ if(s.inp>=200)add(2,s.inp>=500?'Tinggi':'Sedang','dampak','INP '+s.inp+' ms (ambang < 200 ms)','Respons interaksi terasa lambat.','Pecah tugas JavaScript panjang, tunda skrip pihak ketiga, kurangi pekerjaan main thread saat interaksi.',s.inp>=500?10:6);
+ if(s.cls>=0.1)add(2,'Sedang','cepat','CLS '+s.cls.toFixed(2).replace('.',',')+' (ambang < 0,1)','Layout bergeser saat halaman dimuat.','Cadangkan ruang gambar/iklan/embed (width/height), hindari menyisipkan konten di atas yang sudah tampil.',6);
+ if(!s.mobileOk)add(2,'Tinggi','dampak','Belum ramah mobile','Masalah responsif/viewport/scroll horizontal/target sentuh; indeks Google mobile-first.','Desain responsif (bukan situs m. terpisah), viewport benar, target sentuh cukup besar, konten mobile = desktop.',10);
+ if(!s.httpsOk)add(2,'Tinggi','kritis','HTTPS belum menyeluruh / ada mixed content','Sebagian halaman/aset masih HTTP atau sertifikat bermasalah.','HTTPS di seluruh situs, redirect HTTP→HTTPS, bereskan mixed content, pertimbangkan HSTS.',10);
+ if(!s.urlOk)add(2,'Rendah','cepat','Struktur URL kurang terbaca','URL mengandung parameter sia-sia, huruf besar, atau pola tak konsisten.','URL deskriptif huruf kecil bertanda hubung, kata kunci seperlunya secara natural, struktur konsisten.',4);
+ // international (priority 1-2 material: can suppress whole locales)
+ if(s.multiLang){
+  if(s.crossCanonical)add(1,'Tinggi','kritis','Kanonis lintas-locale menekan satu bahasa','Mis. /fr/ berkanonis ke /en/ — locale non-kanonis ditekan dari indeks; kanonis mengalahkan hreflang.','Setiap locale berkanonis ke dirinya sendiri dan URL kanonis harus ada di set hreflang.',13);
+  if(!s.hrefSelf)add(1,'Tinggi','kritis','Hreflang tanpa entri self-referencing','Tanpa entri diri sendiri, seluruh set hreflang diabaikan.','Tambahkan entri locale halaman itu sendiri di setiap set hreflang (HTML, header HTTP, atau sitemap — bila lebih dari satu, harus sepakat).',12);
+  if(!s.hrefRecip)add(1,'Tinggi','kritis','Hreflang tidak timbal-balik','A menunjuk B tanpa B menunjuk balik — pasangan itu dibuang.','Lengkapi tautan return tag untuk semua pasangan locale.',11);
+  if(s.hrefInvalid)add(1,'Sedang','dampak','Kode hreflang tidak valid / target bermasalah','Kode seperti en-UK (seharusnya en-GB), atau target 404/non-kanonis/terblokir membatalkan klaster.','Pakai ISO 639-1 + ISO 3166-1 yang valid; semua target harus 200, bisa diindeks, dan sama dengan kanonisnya.',8);
+  if(!s.hrefX)add(2,'Sedang','cepat','Tidak ada x-default','Pengguna di luar locale yang dilayani tak punya halaman fallback.','Tambahkan x-default ke pemilih bahasa / locale bawaan.',5);
+  if(s.thinLocale)add(4,'Sedang','panjang','Halaman locale tipis / terjemahan sebagian','Hanya boilerplate diterjemahkan atau locale tipis menyeret sinyal kualitas seluruh situs.','Jangan buat locale yang tak bisa dibuat benar-benar membantu; terjemahkan seluruh konten utama. Jangan noindex/kanonis lintas-locale sebagai jalan pintas.',7);
+ }
+ // 3 on-page
+ const tl=s.titleText.trim().length, ml=s.metaText.trim().length;
+ if(tl===0)add(3,'Tinggi','cepat','Title tag kosong','Halaman penting tanpa title.','Tulis title unik 50–60 karakter, kata kunci utama dekat awal, brand di akhir.',9);
+ else if(tl<50||tl>60)add(3,'Sedang','cepat','Title '+tl+' karakter (rentang sumber 50–60)',tl>60?'Terlalu panjang, terpotong di hasil pencarian.':'Terlalu pendek, peluang terbuang.','Sesuaikan ke 50–60 karakter, unik per halaman, menarik diklik, tanpa keyword stuffing.',5);
+ if(ml===0)add(3,'Sedang','cepat','Meta description kosong','Mesin pencari mengarang cuplikan sendiri.','Tulis meta unik 150–160 karakter berisi kata kunci, proposisi nilai, dan ajakan bertindak.',6);
+ else if(ml<150||ml>160)add(3,'Rendah','cepat','Meta description '+ml+' karakter (rentang sumber 150–160)',ml>160?'Terlalu panjang, terpotong.':'Terlalu pendek.','Sesuaikan ke 150–160 karakter, unik per halaman.',4);
+ if(s.h1count!==1)add(3,'Sedang','cepat',s.h1count===0?'Tidak ada H1':'Ada '+s.h1count+' H1 di satu halaman','Struktur heading sumber: tepat satu H1 berisi kata kunci utama, hierarki H1→H2→H3 logis.','Sisakan satu H1 deskriptif; heading lain turun tingkat, jangan dipakai hanya untuk gaya.',5);
+ if(!s.kwFirst)add(3,'Sedang','dampak','Kata kunci utama absen di 100 kata pertama','Sinyal topik halaman lemah di awal konten.','Sebut kata kunci utama secara natural di 100 kata pertama; selaraskan title, H1, dan URL.',5);
+ if(s.altMissing>0)add(3,s.altMissing>=50?'Sedang':'Rendah','cepat',s.altMissing+'% gambar tanpa alt text','Gambar tak terbaca mesin pencari & pembaca layar.','Alt deskriptif untuk semua gambar, nama berkas deskriptif, kompres, format modern (WebP), lazy loading, gambar responsif.',s.altMissing>=50?6:3);
+ if(s.dupContent)add(3,'Sedang','dampak','Konten/title/meta duplikat antarhalaman','Duplikat membingungkan pemilihan kanonis dan membagi sinyal.','Unikkan title, meta, dan deskripsi (terutama produk/kategori); kanonis untuk duplikat yang tak terhindarkan.',7);
+ if(s.cannibal)add(3,'Sedang','dampak','Kanibalisasi kata kunci','Beberapa halaman membidik kata kunci yang sama dan saling bersaing.','Buat peta kata kunci per halaman, gabung/bedakan halaman yang tumpang tindih, bangun klaster topik logis.',7);
+ // 4 content quality
+ if(s.thin)add(4,'Sedang','panjang','Konten tipis / usang di halaman penting','Kedalaman tak menjawab maksud pencarian sebaik pesaing teratas.','Perdalam cakupan, jawab pertanyaan lanjutan, perbarui yang usang, tunjukkan pengalaman/data orisinal.',7);
+ if(!s.eeat)add(4,'Sedang','panjang','Sinyal E-E-A-T lemah','Penulis/kredensial, kontak, dan sumber klaim tak terlihat.','Halaman penulis berkredensial, contoh/kasus nyata, klaim bersumber, kontak & kebijakan transparan.',6);
+ // 5 authority
+ if(!s.authority)add(5,'Sedang','panjang','Otoritas & tautan eksternal lemah','Sedikit situs relevan yang mengutip/menaut.','Bangun aset yang layak dikutip (data, panduan, alat) dan relasi di ceruknya; jangan kejar kata kunci sebelum fondasi teknis beres.',6);
+ F.sort((a,b)=>a.p-b.p||b.weight-a.weight);
+ return F;
+}
+let lastReport='';
+function render(){
+ const s=read(),F=audit(s);
+ $('hreflangBox').hidden=!s.multiLang;
+ const setVal=(id,txt,bad)=>{const e=$(id);e.textContent=txt;e.className='val '+(bad?'bad':'good');};
+ setVal('depthVal',s.depth+' klik',s.depth>3);
+ setVal('lcpVal',s.lcp.toFixed(1).replace('.',',')+' dtk',s.lcp>=2.5);
+ setVal('inpVal',s.inp+' ms',s.inp>=200);
+ setVal('clsVal',s.cls.toFixed(2).replace('.',','),s.cls>=0.1);
+ setVal('altVal',s.altMissing+'%',s.altMissing>0);
+ const tl=s.titleText.trim().length,ml=s.metaText.trim().length;
+ $('titleCount').textContent='— '+tl+' / 50–60 karakter';$('titleCount').className='count '+((tl>=50&&tl<=60)?'good':'bad');
+ $('metaCount').textContent='— '+ml+' / 150–160 karakter';$('metaCount').className='count '+((ml>=150&&ml<=160)?'good':'bad');
+ const score=F.length?Math.max(5,Math.round(100-F.reduce((a,f)=>a+f.weight,0)*0.65)):100;
+ $('scoreNum').textContent=score;
+ const bar=$('scoreBar');bar.style.width=score+'%';
+ bar.style.background=score>=85?'var(--ok)':score>=60?'#d97706':'var(--crit)';
+ const crit=F.filter(f=>f.bucket==='kritis').length,hi=F.filter(f=>f.impact==='Tinggi').length;
+ $('tallies').innerHTML='<span class="tally">'+F.length+' temuan</span><span class="tally c">'+crit+' kritis (blokir indeks/ranking)</span><span class="tally h">'+hi+' dampak tinggi</span>'+(F.length===0?'<span class="tally o">tidak ada temuan</span>':'');
+ $('schemaWarn').innerHTML=s.schemaMethod==='fetch'
+  ?'<div class="warn"><b>Peringatan metode schema:</b> pemeriksaan hanya dengan <code>web_fetch</code>/<code>curl</code> tidak bisa mendeteksi JSON-LD suntikan JavaScript (plugin Yoast/RankMath/AIOSEO). Jangan laporkan “tidak ada schema” dari bukti ini — render di browser (<code>document.querySelectorAll(\'script[type="application/ld+json"]\')</code>), Rich Results Test, atau ekspor Screaming Frog.</div>':'';
+ const card=f=>'<div class="find p'+f.p+'"><span class="tags"><span class="tag">Prioritas '+f.p+'</span><span class="tag imp-'+f.impact+'">Dampak '+f.impact+'</span></span><b class="t">'+f.title+'</b><p><b>Bukti:</b> '+f.evidence+'</p><p><b>Perbaikan:</b> '+f.fix+'</p></div>';
+ $('topFindings').innerHTML=F.length?F.slice(0,5).map(card).join(''):'<div class="empty">Tidak ada temuan. Fondasi teknis, on-page, dan sinyal kualitas lolos ambang sumber — lanjutkan pemantauan Search Console dan perbarui konten berkala.</div>';
+ $('allFindings').innerHTML=F.length?F.map(card).join(''):'<p class="note">Bersih pada semua lapisan prioritas 1–5.</p>';
+ const buckets=[['kritis','1 · Perbaikan kritis (memblokir indeks/ranking)'],['dampak','2 · Peningkatan berdampak tinggi'],['cepat','3 · Quick wins (mudah, manfaat segera)'],['panjang','4 · Rekomendasi jangka panjang']];
+ $('plan').innerHTML=buckets.map(([k,label])=>{
+   const items=F.filter(f=>f.bucket===k);
+   return '<li><span class="bucket">'+label+'</span>'+(items.length?'<ul>'+items.map(f=>'<li>'+f.title+'</li>').join('')+'</ul>':' — tidak ada.')+'</li>';
+ }).join('');
+ lastReport=buildMd(s,F,score);
+}
+function buildMd(s,F,score){
+ const typeName={saas:'SaaS/produk',ecommerce:'E-commerce',blog:'Konten/blog',local:'Bisnis lokal'}[s.siteType];
+ let md='# Laporan Audit SEO\n\n## Ringkasan eksekutif\n- Jenis situs: '+typeName+'\n- Skor kesehatan (ringkasan demo): '+score+'/100\n- Total temuan: '+F.length+'\n\n## Prioritas teratas\n';
+ md+=F.length?F.slice(0,5).map((f,i)=>(i+1)+'. '+f.title+' (Prioritas '+f.p+', dampak '+f.impact+')').join('\n'):'Tidak ada temuan.';
+ md+='\n\n## Temuan\n';
+ md+=F.length?F.map(f=>'### '+f.title+'\n- Dampak: '+f.impact+'\n- Bukti: '+f.evidence+'\n- Perbaikan: '+f.fix+'\n- Prioritas: '+f.p).join('\n\n'):'Bersih pada semua lapisan.';
+ const buckets=[['kritis','Perbaikan kritis'],['dampak','Peningkatan berdampak tinggi'],['cepat','Quick wins'],['panjang','Jangka panjang']];
+ md+='\n\n## Rencana aksi terprioritas\n'+buckets.map(([k,label],i)=>{
+   const items=F.filter(f=>f.bucket===k);
+   return (i+1)+'. '+label+': '+(items.length?items.map(f=>f.title).join('; '):'tidak ada.');
+ }).join('\n');
+ md+='\n\n_Kerangka: skill seo-audit (julianromli/ai-skills), demo CSL. Kondisi dimasukkan manual, bukan hasil crawl._\n';
+ return md;
+}
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('act',x===b));
+ apply(PRESETS[b.dataset.preset]);
+}));
+FIELDS.forEach(f=>{$(f).addEventListener('input',()=>{document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('act'));render();});});
+$('copyBtn').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(lastReport);$('copyMsg').textContent='Laporan tersalin.';}
+ catch(e){$('copyMsg').textContent='Clipboard ditolak browser — pakai Unduh .md.';}
+});
+$('dlBtn').addEventListener('click',()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([lastReport],{type:'text/markdown'}));
+ a.download='laporan-audit-seo.md';a.click();URL.revokeObjectURL(a.href);
+});
+const q=new URLSearchParams(location.search).get('preset');
+const start=PRESETS[q]?q:'traffic';
+document.querySelector('[data-preset="'+start+'"]').classList.add('act');
+apply(PRESETS[start]);
 </script></body></html>

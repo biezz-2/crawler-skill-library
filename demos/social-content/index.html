@@ -1,126 +1,735 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Social Content — demo CSL</title><style>
-:root{--paper:#f7eeee;--ink:#2b1616;--acc:#b3402a;--acc2:#ffb59d;--card:#fffafa;--line:#e3c9c2;--mut:#7a5a52;--stage:#2e0f22;--stageink:#ffeef4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>Social Content — perencana konten demo CSL</title>
+<style>
+:root{--paper:#faf6ef;--ink:#211a14;--mut:#6f6154;--line:#ddd0bf;--card:#fffdf8;--acc:#b3402a;--acc-soft:#f6e3da;--ok:#1e6b3a;--warn:#9a6200;--bad:#a4261b;--dark:#241a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #e8a58c;outline-offset:2px}
+.wrap{max-width:1220px;margin:auto;padding:0 24px}
+header.top{border-bottom:3px double var(--ink);padding:22px 0 16px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:2px 10px;margin-left:10px;white-space:nowrap}
+h1{font-family:Georgia,serif;font-size:clamp(30px,4.4vw,48px);line-height:1.02;margin:10px 0 8px}
+.sub{color:var(--mut);max-width:880px;margin:0}
+.meterrow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.meter{flex:1 1 280px;height:12px;background:#eadfcd;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.meterlbl{font:700 12px ui-monospace,monospace;letter-spacing:.06em}
+nav.chips{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--line);padding:10px 0;overflow-x:auto;white-space:nowrap}
+nav.chips a{display:inline-block;margin-right:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+nav.chips a:hover{border-color:var(--acc);color:var(--acc)}
+section{padding:30px 0 6px;scroll-margin-top:64px}
+.kick{font:700 11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+h2{font-family:Georgia,serif;font-size:clamp(23px,3vw,32px);margin:5px 0 6px;line-height:1.12}
+.lede{color:var(--mut);max-width:860px;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:920px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:0 16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3{margin:0 0 10px;font-size:16px}
+.card h4{margin:16px 0 6px;font:700 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+label.f{display:block;font-size:13px;font-weight:650;margin:12px 0 4px}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+.hint{font-size:12.5px;color:var(--mut);margin-top:3px}
+.checks{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.checks label{display:inline-flex;gap:7px;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer}
+.checks input{accent-color:var(--acc);width:16px;height:16px}
+.checks label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.btn{font-weight:700;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.btn:hover{background:#97331f}.btn.ghost{background:transparent;color:var(--acc)}
+.btn.small{padding:6px 13px;font-size:13px}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.verdict{border-left:4px solid var(--acc);background:var(--acc-soft);padding:11px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:14px}
+.verdict.ok{border-color:var(--ok);background:#e4f0e6}.verdict.warn{border-color:var(--warn);background:#f7ecd2}.verdict.bad{border-color:var(--bad);background:#f8e2de}
+ul.tight{margin:6px 0;padding-left:19px}ul.tight li{margin:4px 0}
+.small{font-size:13px;color:var(--mut)}
+.mono{font-family:ui-monospace,monospace}
+/* platform */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-align:left;cursor:pointer;width:100%;color:var(--ink)}
+.pcard:hover{border-color:var(--acc)}
+.pcard[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);background:#fffaf4}
+.pcard .pname{font-family:Georgia,serif;font-size:21px;display:flex;align-items:center;gap:9px}
+.dot{width:13px;height:13px;border-radius:50%;flex:0 0 13px;border:1px solid rgba(0,0,0,.18)}
+.pcard dl{margin:10px 0 0;font-size:13px}.pcard dt{font:700 10.5px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+.pcard dd{margin:1px 0 0;font-weight:600}
+.detail{margin-top:16px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+@media(max-width:920px){.cols3{grid-template-columns:1fr}}
+/* pillars */
+.pillar{display:grid;grid-template-columns:1fr 120px 74px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.pillar:last-of-type{border-bottom:0}
+.pillar b{display:block}.pillar span{font-size:12.5px;color:var(--mut)}
+.pillar input[type=range]{width:100%;accent-color:var(--acc)}
+.pillar .pct{display:flex;align-items:center;gap:4px}.pillar .pct input{padding:6px 7px;text-align:right}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-top:14px;background:#eee3d0}
+.bar div{display:grid;place-items:center;color:#fff;font:700 11px ui-monospace,monospace;min-width:0;overflow:hidden;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:560px){.pillar{grid-template-columns:1fr 74px}.pillar input[type=range]{grid-column:1/-1;order:3}}
+/* draft */
+.draft{background:var(--dark);color:#f7ead9;border-radius:14px;padding:20px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.65;min-height:300px}
+.draft .hookline{color:#ffb59d;font-weight:700}
+.charrow{display:flex;gap:14px;flex-wrap:wrap;font:700 12.5px ui-monospace,monospace;margin-top:10px}
+.hookcat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hookcat button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:650;cursor:pointer}
+.hookcat button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hooklist{display:grid;gap:9px}
+.hookitem{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px;text-align:left;width:100%;cursor:pointer;color:var(--ink)}
+.hookitem:hover{border-color:var(--acc)}.hookitem b{flex:1;font-weight:600}
+.hookitem span{font:700 11px ui-monospace,monospace;color:var(--acc);white-space:nowrap;padding-top:3px}
+/* tables */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);background:#f4ecdd}
+tr:last-child td{border-bottom:0}
+td .jam,th .jam{display:block;text-transform:none;letter-spacing:.02em;font:600 11.5px ui-monospace,monospace;color:var(--acc);margin-top:2px}
+td .pil{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;color:#fff;margin-top:4px}
+td input{padding:5px 7px;font-size:13px}
+td input[type=number]{width:92px}
+/* checklist */
+.task{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.task:last-child{border-bottom:0}.task input{width:18px;height:18px;accent-color:var(--acc);margin-top:2px;flex:0 0 18px}
+.task .min{margin-left:auto;font:700 12px ui-monospace,monospace;color:var(--acc);white-space:nowrap;padding-top:2px}
+.task.done .tt{color:var(--mut);text-decoration:line-through}
+.prog{height:10px;background:#eadfcd;border-radius:99px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi b{font:800 25px ui-monospace,monospace;display:block;line-height:1.1}
+.kpi span{font-size:12px;color:var(--mut)}
+footer{border-top:3px double var(--ink);margin-top:38px;padding:18px 0 34px;color:var(--mut);font-size:13.5px;line-height:1.65}
+@media(max-width:560px){.cat{display:block}.badge{display:inline-block;margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Social Content</h1><p class="sub">Membuat, menjadwalkan, dan mengoptimalkan konten media sosial untuk LinkedIn, X, Instagram, TikTok, dan Facebook: strategi per platform, pilar konten, template format, formula hook, dan repurposing. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">LinkedIn · X · Instagram · TikTok · Facebook</div>
-<h2>Pilar konten sebelum kalender</h2>
+<header class="top"><div class="wrap">
+<span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>Social Content</h1>
+<p class="sub">Perencana konten media sosial yang menjalankan alur skill-nya di browser: konteks dulu (tujuan, audiens, suara brand, sumber daya), lalu pilar 3–5, strategi native per platform, template + formula hook, kalender, repurposing, engagement, analitik, sampai reverse-engineering konten viral. Contoh isian di bawah fiktif — <b>KasirKu</b>, aplikasi kasir untuk warung — ubah semua kolomnya, hitungan mengikuti.</p>
+<div class="meterrow"><span class="meterlbl">KELENGKAPAN KONTEKS</span><div class="meter" aria-hidden="true"><i id="ctxBar"></i></div><span class="meterlbl" id="ctxPct">0%</span></div>
+<div class="hint" id="ctxHint"></div>
+</div></header>
+<nav class="chips"><div class="wrap" style="padding-top:0;padding-bottom:0">
+<a href="#konteks">1 Konteks</a><a href="#platform">2 Platform</a><a href="#pilar">3 Pilar</a><a href="#tulis">4 Template &amp; hook</a><a href="#kalender">5 Kalender</a><a href="#repurpose">6 Repurposing</a><a href="#engagement">7 Engagement</a><a href="#analitik">8 Analitik</a><a href="#viral">9 Reverse-engineering</a>
+</div></nav>
+<main class="wrap">
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Tujuan &amp; audiens</b><span>kenapa dan untuk siapa</span></div></div><div class="item"><span class="n">2</span><div><b>Suara brand</b><span>nada yang konsisten lintas platform</span></div></div><div class="item"><span class="n">3</span><div><b>Pilar konten</b><span>tema berulang yang dikenali</span></div></div><div class="item"><span class="n">4</span><div><b>Strategi per platform</b><span>format native tiap kanal</span></div></div><div class="item"><span class="n">5</span><div><b>Hook formula</b><span>pembuka yang menghentikan scroll</span></div></div><div class="item"><span class="n">6</span><div><b>Repurposing</b><span>satu ide, banyak format</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<section id="konteks">
+<div class="kick">Before creating content · 4 kelompok konteks</div>
+<h2>Konteks sebelum konten</h2>
+<p class="lede">Skill melarang langsung menulis: kumpulkan tujuan, audiens, suara brand, dan sumber daya dulu — tanya bila belum ada. Kolom kosong di bawah berubah jadi daftar pertanyaan di kanan, persis fungsi bagian “Questions to Ask” sumber.</p>
+<div class="grid2">
+<div class="card">
+<h4>1 · Tujuan</h4>
+<label class="f" for="fTujuan">Tujuan utama</label>
+<select id="fTujuan"><option value="">— belum ditentukan —</option><option>Brand awareness</option><option selected>Leads</option><option>Traffic</option><option>Community</option></select>
+<label class="f" for="fAksi">Aksi yang diminta dari audiens</label>
+<input type="text" id="fAksi" value="Coba KasirKu gratis 14 hari, tanpa kartu kredit">
+<label class="f" for="fBrand">Membangun brand apa?</label>
+<select id="fBrand"><option value="">— belum ditentukan —</option><option>Personal brand</option><option>Company brand</option><option selected>Keduanya</option></select>
+<h4>2 · Audiens</h4>
+<label class="f" for="fAudiens">Siapa yang mau dijangkau</label>
+<input type="text" id="fAudiens" value="Pemilik warung &amp; kedai kopi kecil, 25–45 tahun, kota tier-2">
+<label class="f" for="fMasalah">Masalah mereka yang bisa dijawab konten</label>
+<input type="text" id="fMasalah" value="Stok dan kas tidak pernah cocok di akhir hari">
+<label class="f">Platform tempat audiens paling aktif</label>
+<div class="checks" id="fPlatform"></div>
+<div class="hint">Pilihan ini menggerakkan kartu platform, kolom kalender, dan matriks repurposing di bawah.</div>
+</div>
+<div>
+<div class="card">
+<h4>3 · Suara brand</h4>
+<label class="f" for="fNada">Nada</label>
+<select id="fNada"><option value="">— belum ditentukan —</option><option>Profesional</option><option selected>Santai</option><option>Witty / jenaka</option><option>Authoritative / berwibawa</option></select>
+<label class="f" for="fHindari">Topik yang dihindari</label>
+<input type="text" id="fHindari" value="Politik, menyindir kompetitor by-name">
+<label class="f" for="fIstilah">Istilah / gaya khas</label>
+<input type="text" id="fIstilah" value="Sapa “Juragan”, angka selalu spesifik, kalimat pendek">
+<h4>4 · Sumber daya</h4>
+<label class="f" for="fWaktu">Waktu untuk media sosial (jam/minggu)</label>
+<input type="number" id="fWaktu" min="0" max="40" value="5">
+<label class="f" for="fLama">Konten lama untuk di-repurpose</label>
+<select id="fLama"><option value="">— belum dijawab —</option><option selected>Ada: blog + rekaman webinar</option><option>Ada: podcast / video</option><option>Belum ada</option></select>
+<div class="checks" style="margin-top:14px">
+<label><input type="checkbox" id="fVideo" checked> Bisa produksi video</label>
+<label><input type="checkbox" id="fCerita" checked> Punya cerita pelanggan / data</label>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Pertanyaan yang masih harus diajukan</h3>
+<div id="tanyaList"></div>
+</div>
+</div>
+</div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Tetapkan tujuan, audiens, suara brand, sumber daya</li><li>Susun pilar konten</li><li>Strategi dan format native per platform</li><li>Tulis dengan formula hook</li><li>Jadwalkan dan repurpose lintas kanal</li></ol>
-<div class="note"><b>Contoh pakai.</b> Satu studi kasus diubah jadi thread X, carousel Instagram, dan post LinkedIn dengan hook masing-masing.</div>
-<div class="note"><b>Deviasi demo.</b> Demo memetakan kerangkanya; tidak ada akun sosial yang disentuh.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/social-content">github.com/julianromli/ai-skills/skills/social-content</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/social-content.md.</footer>
+
+<section id="platform">
+<div class="kick">Platform strategy guide · 5 platform</div>
+<h2>Strategi native per platform</h2>
+<p class="lede">Satu format dipaksakan ke semua kanal adalah jebakan pertama skill ini. Klik kartu untuk membuka yang jalan, yang tidak jalan, kiat format, dan catatan algoritmanya — frekuensi dan jam adalah parameter sumber, bukan karangan demo.</p>
+<div class="pgrid" id="pGrid"></div>
+<div class="card detail" id="pDetail"></div>
+</section>
+
+<section id="pilar">
+<div class="kick">Content pillars framework · 3–5 pilar</div>
+<h2>Pilar sebelum kalender</h2>
+<p class="lede">Contoh sumber untuk founder SaaS: wawasan industri 30%, di balik layar 25%, edukasi 25%, personal 15%, promosi hanya 5%. Geser persennya — total wajib 100% dan alokasi posting per minggu dihitung ulang. Promosi di atas 10% akan diperingatkan.</p>
+<div class="grid2">
+<div class="card"><div id="pillarList"></div><div class="bar" id="pillarBar"></div>
+<div class="verdict" id="pillarVerdict"></div></div>
+<div class="card">
+<label class="f" for="fTotalPost">Total posting direncanakan per minggu (semua platform)</label>
+<input type="number" id="fTotalPost" min="1" max="80" value="20">
+<div id="pillarAlloc"></div>
+<h4>Lima pertanyaan mengembangkan pilar</h4>
+<ul class="tight">
+<li>Perspektif unik apa yang kamu punya di pilar ini?</li>
+<li>Pertanyaan apa yang paling sering diajukan audiens?</li>
+<li>Konten apa yang pernah berkinerja baik sebelumnya?</li>
+<li>Apa yang sanggup kamu buat secara konsisten?</li>
+<li>Apa yang selaras dengan tujuan bisnis?</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="tulis">
+<div class="kick">Post formats &amp; templates · hook formulas</div>
+<h2>Tulis dengan template, buka dengan hook</h2>
+<p class="lede">Sembilan template sumber (4 LinkedIn, 3 thread X, 2 Instagram) diisi dari kolom yang sama, lalu dicek terhadap parameter formatnya: LinkedIn 1.200–1.500 karakter dan tautan di komentar, cuitan tunggal di bawah 100 karakter, carousel 10 slide, Reel hook 0–2 detik. Baris pertama menentukan sisanya dibaca atau tidak.</p>
+<div class="grid2">
+<div class="card">
+<label class="f" for="fTemplate">Template</label>
+<select id="fTemplate"></select>
+<label class="f" for="fTopik">Topik / janji nilai</label>
+<input type="text" id="fTopik" value="merekonsiliasi kas warung dalam 10 menit">
+<label class="f" for="fHook">Hook baris pertama (klik formula di kanan untuk mengisi)</label>
+<input type="text" id="fHook" value="Saya salah soal kas warung. Masalahnya bukan pencatatan.">
+<label class="f" for="fPoin">Poin isi — satu baris per poin</label>
+<textarea id="fPoin">Catat penjualan saat transaksi, bukan di akhir hari
+Samakan stok fisik dengan stok sistem tiap tutup
+Selisih di bawah Rp5.000 catat sebagai susut, jangan dikejar</textarea>
+<label class="f" for="fCta">CTA / pertanyaan penutup</label>
+<input type="text" id="fCta" value="Di warungmu, selisih kas biasanya ketahuan kapan?">
+<div class="checks" style="margin-top:14px"><label><input type="checkbox" id="fLinkBody"> Taruh tautan di badan post</label></div>
+<div class="hint">Centang untuk melihat peringatan jangkauan LinkedIn/Facebook dari sumber.</div>
+</div>
+<div>
+<div class="draft" id="draftOut" aria-live="polite"></div>
+<div class="charrow"><span id="charCount"></span><span id="charVerdict"></span></div>
+<div class="verdict" id="draftVerdict"></div>
+<div class="rowbtns"><button class="btn" id="btnCopy" type="button">Salin draf</button><span class="small" id="copyMsg"></span></div>
+</div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Formula hook — 5 keluarga pola sumber</h3>
+<div class="hookcat" id="hookCats"></div>
+<div class="hooklist" id="hookList"></div>
+<p class="small" style="margin-bottom:0">Pola diterjemahkan dan diisi topikmu di atas; klik satu untuk menjadikannya hook draf. Keluarga: rasa penasaran, cerita, nilai, kontrarian, bukti sosial.</p>
+</div>
+</section>
+
+<section id="kalender">
+<div class="kick">Content calendar · scheduling best practices</div>
+<h2>Kalender mingguan &amp; batching</h2>
+<p class="lede">Templat mingguan sumber (Senin wawasan industri … Minggu personal) dipetakan ke platform pilihanmu, tiap sel diberi pilar bergiliran mengikuti bobot persen di atas dan jam terbaik platformnya. Ganti platform/pilar, kalender menyusun ulang.</p>
+<div class="tblwrap"><table id="calTable"></table></div>
+<div class="grid3" style="margin-top:18px">
+<div class="card"><h3>Campuran bulanan</h3>
+<ul class="tight">
+<li><b>Minggu 1</b> — luncurkan / umumkan sesuatu (bila ada)</li>
+<li><b>Minggu 2</b> — pendalaman edukasi</li>
+<li><b>Minggu 3</b> — fokus komunitas &amp; engagement</li>
+<li><b>Minggu 4</b> — cerita / di balik layar</li>
+</ul></div>
+<div class="card"><h3>Batching mingguan 2–3 jam</h3><div id="batchList"></div>
+<div class="prog"><i id="batchProg"></i></div><div class="hint" id="batchHint"></div></div>
+<div class="card"><h3>Jadwalkan vs posting live</h3>
+<h4>Jadwalkan</h4><ul class="tight"><li>Post inti</li><li>Thread</li><li>Carousel</li><li>Konten evergreen</li></ul>
+<h4>Posting live</h4><ul class="tight"><li>Komentar real-time</li><li>Respons berita / tren</li><li>Engagement dengan orang lain</li><li>Apa pun yang butuh interaksi seketika</li></ul>
+<label class="f" for="fQueue">Antrean terjadwal saat ini (minggu)</label>
+<input type="number" id="fQueue" min="0" max="12" step="0.5" value="1.5">
+<div class="verdict" id="queueVerdict"></div>
+</div>
+</div>
+</section>
+
+<section id="repurpose">
+<div class="kick">Content repurposing system</div>
+<h2>Satu bahan, banyak format</h2>
+<p class="lede">Satu studi kasus jadi thread X, carousel Instagram, dan post LinkedIn dengan hook masing-masing — itu contoh pakai skill ini. Pilih bahan asalmu; matriks keluarannya mengikuti tabel sumber dan hanya menampilkan platform yang kamu aktifkan.</p>
+<div class="grid2">
+<div class="card">
+<label class="f" for="fBahan">Bahan asal</label>
+<select id="fBahan"><option value="blog">Artikel blog</option><option value="podcast">Podcast / video wawancara</option></select>
+<label class="f" for="fJudulBahan">Judul bahan</label>
+<input type="text" id="fJudulBahan" value="Studi kasus: Warung Bu Tini menutup selisih kas 47 hari berturut-turut">
+<label class="f" for="fInsight">Wawasan kunci yang diekstrak: <span class="mono" id="insightVal">4</span> (sumber: 3–5 per bahan)</label>
+<input type="range" id="fInsight" min="1" max="8" value="4" style="width:100%;accent-color:var(--acc)">
+<h4>Alur repurposing</h4><div id="repurposeFlow"></div>
+</div>
+<div class="tblwrap" style="align-self:start"><table id="repurposeTable" style="min-width:420px"></table></div>
+</div>
+</section>
+
+<section id="engagement">
+<div class="kick">Engagement strategy · analytics &amp; optimization</div>
+<h2>Engagement itu proaktif, bukan menunggu</h2>
+<p class="lede">Rutinitas harian sumber total 30 menit. Centang sambil jalan; komentar berkualitas menambah wawasan, bukan sekadar “posting bagus!”.</p>
+<div class="grid3">
+<div class="card"><h3>Rutinitas harian</h3><div id="engageList"></div>
+<div class="prog"><i id="engageProg"></i></div><div class="hint" id="engageHint"></div></div>
+<div class="card"><h3>Komentar berkualitas</h3>
+<ul class="tight"><li>Tambah wawasan baru, bukan pujian kosong</li><li>Bagikan pengalaman terkait</li><li>Ajukan pertanyaan lanjutan yang dipikirkan</li><li>Tidak setuju dengan hormat dan bernuansa</li></ul>
+<h4>Komentar negatif</h4>
+<ul class="tight"><li>Tanggapi tenang dan profesional, jangan defensif</li><li>Kritik sah dibawa offline</li><li>Blokir / bisukan troll tanpa meladeni</li><li>Biarkan komunitas membela bila pantas</li></ul></div>
+<div class="card"><h3>Membangun relasi</h3>
+<label class="f" for="fAkunTarget">Akun target di cerukmu (sumber: 20–50)</label>
+<input type="number" id="fAkunTarget" min="0" max="500" value="35">
+<div class="verdict" id="relasiVerdict"></div>
+<ul class="tight"><li>Engage konsisten dengan konten mereka</li><li>Bagikan konten mereka dengan kredit</li><li>Akhirnya kolaborasi: podcast, konten bersama</li></ul>
+<h4>Ide menurut situasi</h4>
+<div class="hookcat" id="situasiCats"></div>
+<ul class="tight" id="situasiList"></ul></div>
+</div>
+</section>
+
+<section id="analitik">
+<div class="kick">Analytics &amp; optimization</div>
+<h2>Metrik yang penting, dihitung</h2>
+<p class="lede">Isi angka minggu ini (contoh fiktif). Engagement rate = engagement ÷ impressions; komentar bernilai lebih dari suka, simpan &amp; bagikan mengalahkan suka di Instagram.</p>
+<div class="grid2">
+<div class="card">
+<div class="grid2" style="gap:0 16px">
+<div><label class="f" for="aImp">Impressions</label><input type="number" id="aImp" min="0" value="48200"></div>
+<div><label class="f" for="aLike">Suka / reaksi</label><input type="number" id="aLike" min="0" value="1910"></div>
+<div><label class="f" for="aKomen">Komentar</label><input type="number" id="aKomen" min="0" value="264"></div>
+<div><label class="f" for="aShare">Bagikan / repost</label><input type="number" id="aShare" min="0" value="318"></div>
+<div><label class="f" for="aSave">Simpan (Instagram)</label><input type="number" id="aSave" min="0" value="402"></div>
+<div><label class="f" for="aKlik">Klik tautan</label><input type="number" id="aKlik" min="0" value="517"></div>
+</div>
+<div class="kpi" id="kpiOut"></div>
+</div>
+<div class="card">
+<label class="f" for="aKondisi">Kondisi yang sedang dihadapi</label>
+<select id="aKondisi"><option value="rendah">Engagement rendah</option><option value="turun">Jangkauan menurun</option><option value="sehat">Sehat — pantau mingguan</option></select>
+<div id="aAksi"></div>
+<h4>Dipantau tiap minggu</h4>
+<ul class="tight"><li>3 post teratas — kenapa berhasil?</li><li>3 post terbawah — apa pelajarannya?</li><li>Tren pertumbuhan pengikut &amp; engagement rate</li><li>Jam posting terbaik dari data, bukan tebakan</li><li>Kinerja per pilar konten</li></ul>
+</div>
+</div>
+</section>
+
+<section id="viral">
+<div class="kick">Reverse engineering viral content · 6 langkah</div>
+<h2>Bedah yang viral, jangan menebak</h2>
+<p class="lede">Kerangka sumber: kenali ceruk (10–20 kreator) → kumpulkan 500–1.000+ post → analisis pola → kodifikasi playbook → lapisi suara sendiri → ubah perhatian jadi aksi. Tabel mini di bawah menjalankan langkah analisisnya sungguhan pada data contoh fiktif yang bisa kamu ubah — urutan engagement rate, format, dan keluarga hook pemenangnya dihitung, bukan ditulis tangan.</p>
+<div class="tblwrap"><table id="viralTable" style="min-width:760px"></table></div>
+<div class="rowbtns"><button class="btn ghost small" id="btnAddPost" type="button">+ Tambah post contoh</button><span class="small">Sunting angka langsung di tabel; peringkat menyusun ulang.</span></div>
+<div class="kpi" id="viralKpi"></div>
+<div class="grid3" style="margin-top:18px">
+<div class="card"><h3>Checklist 6 langkah</h3><div id="viralSteps"></div>
+<div class="prog"><i id="viralProg"></i></div><div class="hint" id="viralHint"></div></div>
+<div class="card"><h3>Lapisi suara: spesifik &gt; samar</h3>
+<label class="f" for="fSuara">Uji kalimat drafmu</label>
+<textarea id="fSuara">Kami dapat banyak pelanggan dengan cepat dan hasilnya bagus.</textarea>
+<div class="verdict" id="suaraVerdict"></div>
+<p class="small">Prinsip sumber: tulis seperti “teman pintar yang baru menemukan sesuatu”, angka persis mengalahkan kata samar, kalimat pendek bernapas, tulis dari emosi. Contoh sumber membandingkan pendapatan samar vs angka persis — di sini pemeriksanya menandai kata samar dan ketiadaan angka.</p></div>
+<div class="card"><h3>Ubah perhatian jadi aksi</h3>
+<h4>Konversi lunak</h4>
+<ul class="tight"><li>Pendaftaran newsletter di bio / komentar</li><li>Sumber gratis di komentar lanjutan</li><li>Pemicu DM: “Komentar X, kukirim…”</li><li>Kunjungan profil → profil ber-CTA jelas</li></ul>
+<h4>Konversi langsung</h4>
+<ul class="tight"><li>Tautan di komentar, bukan badan post LinkedIn</li><li>Sebutan produk yang kontekstual</li><li>Studi kasus yang memamerkan karya</li><li>Ajakan DM, hemat-hemat saja</li></ul>
+<p class="small">Skill terkait sumber: copywriting, launch-strategy, email-sequence, marketing-psychology.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/social-content">github.com/julianromli/ai-skills/skills/social-content</a> (HEAD b5f7deb dibaca 2026-12-15; halaman sumber dibuka ulang 2026-12-16). Tanpa lisensi eksplisit — demo ini ringkasan + implementasi orisinal berbahasa Indonesia, teks sumber tidak disalin; parameter (frekuensi, jam, batas karakter, persen pilar, menit rutinitas) dipertahankan persis. <b>Deviasi:</b> tidak ada akun sosial disentuh, tidak ada posting/penjadwalan nyata, data contoh fiktif dan dinyatakan terbuka; alat eksternal yang dirujuk sumber untuk scraping tidak dijalankan. Dossier: research/social-content.md.
+</div></footer>
 <script>
+"use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+const fmt=n=>Math.round(n).toLocaleString("id-ID");
+
+const PLATFORMS=[
+{id:"linkedin",nama:"LinkedIn",warna:"#0a66c2",cocok:"B2B, thought leadership, jejaring profesional, rekrutmen",audiens:"Profesional, pengambil keputusan, pencari kerja",freq:"3–5× per minggu",jam:"Selasa–Kamis 07–08, 12, 17–18",jamSingkat:"07.30",
+ jalan:["Cerita personal dengan pelajaran bisnis","Pandangan kontrarian soal topik industri","Di balik layar membangun perusahaan","Data dan wawasan orisinal","Carousel (format dokumen)","Polling yang memancing diskusi"],
+ hindari:["Konten terlalu promosi","Kutipan motivasi generik","Tautan di post utama (membunuh jangkauan)","Bahasa korporat tanpa kepribadian"],
+ format:["Baris pertama segalanya — hook sebelum “lihat selengkapnya”","Pakai jeda baris agar mudah dibaca","1.200–1.500 karakter berkinerja baik","Tautan di komentar, bukan badan post","Tag orang hemat dan tulus"],
+ algo:["Engagement jam pertama paling menentukan","Komentar > reaksi > klik","Dwell time (orang membaca) menandakan kualitas","Tanpa tautan eksternal di badan post","Post dokumen (carousel) jangkauannya kuat","Polling mendorong engagement, bukan otoritas"],
+ kal:{Senin:"Wawasan industri",Selasa:"Di balik layar",Rabu:"Edukasi",Kamis:"Post cerita",Jumat:"Pandangan tajam",Sabtu:"—",Minggu:"—"}},
+{id:"x",nama:"Twitter/X",warna:"#111111",cocok:"Teknologi, media, komentar real-time, membangun komunitas",audiens:"Melek teknologi, berorientasi berita, komunitas ceruk",freq:"3–10× per hari (termasuk balasan)",jam:"Beragam per audiens — uji dan ukur",jamSingkat:"uji & ukur",
+ jalan:["Pandangan tajam dan opini","Thread yang mengajarkan sesuatu","Momen di balik layar","Terlibat dengan konten orang lain","Meme dan humor (bila sesuai brand)","Komentar real-time atas peristiwa"],
+ hindari:["Promosi diri murni","Thread tanpa hook kuat","Mengabaikan balasan dan sebutan","Menjadwalkan segalanya (tanpa kehadiran real-time)"],
+ format:["Cuitan di bawah 100 karakter engagement-nya lebih tinggi","Thread: hook di cuitan 1, janjikan nilai, tepati","Quote-tweet berwawasan mengalahkan retweet polos","Visual menghentikan scroll"],
+ algo:["Balasan dan quote-tweet membangun otoritas","Thread menahan orang di platform (dihargai)","Gambar dan video jangkauannya lebih besar","Engagement 30 menit pertama menentukan","Premium mungkin menaikkan jangkauan"],
+ kal:{Senin:"Thread",Selasa:"Engagement",Rabu:"Cuitan tips",Kamis:"Thread",Jumat:"Engagement",Sabtu:"Retweet kurasi",Minggu:"Personal"}},
+{id:"instagram",nama:"Instagram",warna:"#d62976",cocok:"Brand visual, gaya hidup, e-commerce, demografi muda",audiens:"18–44, konsumen visual-first",freq:"1–2 post feed/hari, 3–10 Stories/hari",jam:"11–13, 19–21",jamSingkat:"12.00",
+ jalan:["Visual berkualitas tinggi","Stories di balik layar","Reels (video pendek)","Carousel bernilai","Konten buatan pengguna","Stories interaktif (polling, tanya)"],
+ hindari:["Gambar kualitas rendah","Terlalu banyak teks di gambar","Mengabaikan Stories dan Reels","Hanya konten promosi"],
+ format:["Reels jangkauannya 2× post statis","Frame pertama Reels wajib meng-hook","Carousel: 10 slide edukasi","Pakai semua fitur Stories (polling, tautan, dll.)"],
+ algo:["Reels diprioritaskan jauh di atas post statis","Simpan & bagikan > suka","Stories menjaga tetap di atas feed","Konsistensi mengalahkan kesempurnaan","Pakai semua fitur (polling, tanya, dll.)"],
+ kal:{Senin:"Carousel",Selasa:"Story",Rabu:"Reel",Kamis:"Edukasi",Jumat:"Story",Sabtu:"Konten pengguna",Minggu:"Di balik layar"}},
+{id:"tiktok",nama:"TikTok",warna:"#0e7c86",cocok:"Brand awareness, audiens muda, potensi viral",audiens:"16–34, berorientasi hiburan",freq:"1–4× per hari",jam:"07–09, 12–15, 19–23",jamSingkat:"19.30",
+ jalan:["Konten native, tidak terlalu dipoles","Suara dan format yang sedang tren","Edukasi dalam bungkus hiburan","POV dan day-in-the-life","Menjawab komentar dengan video","Duet dan stitch"],
+ hindari:["Konten terlalu diproduksi","Mengabaikan tren","Hard selling","Video horizontal hasil repurpose"],
+ format:["Hook di 1–2 detik pertama","Mulai di bawah 30 detik","Vertikal saja (9:16)","Pakai suara yang sedang tren","Posting konsisten melatih algoritma"],
+ algo:["Sumber tidak memberi bagian algoritma khusus TikTok — pegang kiat format di samping: hook 1–2 detik, vertikal 9:16, suara tren, konsisten."],
+ kal:{Senin:"Video edukasi-hiburan",Selasa:"Balas komentar (video)",Rabu:"POV di balik layar",Kamis:"Ikuti format tren",Jumat:"Video edukasi-hiburan",Sabtu:"Duet / stitch",Minggu:"Day-in-the-life"}},
+{id:"facebook",nama:"Facebook",warna:"#1877f2",cocok:"Komunitas, bisnis lokal, demografi lebih tua, grup",audiens:"25–55+, berorientasi komunitas",freq:"1–2× per hari",jam:"13–16 hari kerja",jamSingkat:"14.00",
+ jalan:["Grup Facebook (komunitas)","Video native","Video live","Konten dan acara lokal","Pertanyaan pemancing diskusi"],
+ hindari:["Tautan ke situs eksternal (pembunuh jangkauan)","Konten promosi murni","Mengabaikan komentar","Cross-posting dari platform lain tanpa adaptasi"],
+ format:["Pertanyaan diskusi menghidupkan grup","Video native dan live diutamakan","Adaptasi tiap cross-post, jangan tempel mentah"],
+ algo:["Sumber tidak memberi bagian algoritma khusus Facebook — pegang daftar jalan/hindari di samping: grup, video native, tanpa tautan eksternal."],
+ kal:{Senin:"Pertanyaan diskusi grup",Selasa:"Video native",Rabu:"Konten lokal",Kamis:"Diskusi grup",Jumat:"Video live",Sabtu:"Acara lokal",Minggu:"—"}}
+];
+let aktif=new Set(["linkedin","x","instagram"]);
+let fokus="linkedin";
+
+/* ---------- konteks ---------- */
+$("#fPlatform").innerHTML=PLATFORMS.map(p=>`<label><input type="checkbox" value="${p.id}" ${aktif.has(p.id)?"checked":""}> ${p.nama}</label>`).join("");
+function renderKonteks(){
+  const wajib=[["#fTujuan","Platform apa yang jadi fokus? (tujuan belum dipilih)"],
+    ["#fAksi","Aksi apa yang diminta dari audiens?"],
+    ["#fBrand","Membangun personal brand, company brand, atau keduanya?"],
+    ["#fAudiens","Siapa yang mau dijangkau?"],
+    ["#fMasalah","Masalah audiens apa yang dijawab konten?"],
+    ["#fNada","Nadanya apa — profesional, santai, jenaka, berwibawa?"],
+    ["#fHindari","Topik apa yang dihindari?"],
+    ["#fIstilah","Ada istilah atau panduan gaya khusus?"],
+    ["#fLama","Ada konten lama untuk di-repurpose?"]];
+  const kosong=wajib.filter(([id])=>!$(id).value.trim());
+  const waktu=num("#fWaktu");
+  let skor=wajib.length-kosong.length+(waktu>0?1:0)+(aktif.size?1:0);
+  const total=wajib.length+2, pct=Math.round(skor/total*100);
+  $("#ctxBar").style.width=pct+"%";$("#ctxPct").textContent=pct+"%";
+  $("#ctxHint").textContent=pct===100?"Konteks lengkap — lanjut ke pilar dan kalender.":"Belum lengkap: skill menyuruh bertanya dulu sebelum menulis, bukan menebak.";
+  const tanya=kosong.map(([,q])=>q);
+  if(!aktif.size)tanya.push("Platform apa yang jadi fokus? (belum ada yang dipilih)");
+  if(waktu<=0)tanya.push("Berapa waktu yang bisa didedikasikan tiap minggu?");
+  tanya.push("Berapa frekuensi postingmu saat ini? Konten apa yang pernah berkinerja baik? (dua pertanyaan sumber yang dijawab data, bukan form)");
+  $("#tanyaList").innerHTML="<ul class='tight'>"+tanya.map(q=>`<li>${esc(q)}</li>`).join("")+"</ul>"+
+    `<p class="small">Sumber daya terbaca: ${waktu} jam/minggu · video ${$("#fVideo").checked?"bisa":"tidak bisa"} · cerita/data ${$("#fCerita").checked?"ada":"belum ada"}.${waktu>0&&waktu<2?" Di bawah 2 jam, batching 2–3 jam sumber tidak muat — kurangi platform, bukan kualitas hook.":""}</p>`;
+}
+
+/* ---------- platform ---------- */
+function renderPlatform(){
+  $("#pGrid").innerHTML=PLATFORMS.map(p=>`<button type="button" class="pcard" data-p="${p.id}" aria-pressed="${fokus===p.id}">
+    <span class="pname"><span class="dot" style="background:${p.warna}"></span>${p.nama}${aktif.has(p.id)?"":" <span class='small'>(tidak aktif)</span>"}</span>
+    <dl><dt>Paling cocok</dt><dd>${p.cocok}</dd><dt>Audiens</dt><dd>${p.audiens}</dd>
+    <dt>Frekuensi</dt><dd>${p.freq}</dd><dt>Jam terbaik</dt><dd>${p.jam}</dd></dl></button>`).join("");
+  $$("#pGrid .pcard").forEach(b=>b.addEventListener("click",()=>{fokus=b.dataset.p;renderPlatform();}));
+  const p=PLATFORMS.find(x=>x.id===fokus);
+  const li=a=>"<ul class='tight'>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+  $("#pDetail").innerHTML=`<h3>${p.nama} — ${aktif.has(p.id)?"aktif di rencanamu":"tidak aktif (centang di bagian Konteks untuk memasukkannya ke kalender)"}</h3>
+    <div class="cols3"><div><h4>Yang jalan</h4>${li(p.jalan)}</div>
+    <div><h4>Yang tidak jalan</h4>${li(p.hindari)}</div>
+    <div><h4>Kiat format</h4>${li(p.format)}<h4>Catatan algoritma</h4>${li(p.algo)}</div></div>`;
+}
+
+/* ---------- pilar ---------- */
+const PILAR=[
+ {nama:"Wawasan industri",topik:"Tren, data, prediksi",pct:30,warna:"#b3402a"},
+ {nama:"Di balik layar",topik:"Membangun perusahaan, pelajaran",pct:25,warna:"#0e7c86"},
+ {nama:"Edukasi",topik:"Cara, kerangka, tips",pct:25,warna:"#0a66c2"},
+ {nama:"Personal",topik:"Cerita, nilai, pandangan tajam",pct:15,warna:"#8a6d1d"},
+ {nama:"Promosi",topik:"Pembaruan produk, penawaran",pct:5,warna:"#5b4a8a"}];
+$("#pillarList").innerHTML=PILAR.map((p,i)=>`<div class="pillar">
+  <div><b><span class="dot" style="display:inline-block;background:${p.warna};margin-right:7px"></span>${p.nama}</b><span>${p.topik}</span></div>
+  <input type="range" min="0" max="60" value="${p.pct}" data-i="${i}" aria-label="Persen ${p.nama}">
+  <span class="pct"><input type="number" min="0" max="100" value="${p.pct}" data-i="${i}" aria-label="Angka persen ${p.nama}">%</span></div>`).join("");
+function renderPilar(){
+  const total=PILAR.reduce((s,p)=>s+p.pct,0);
+  $("#pillarBar").innerHTML=PILAR.map(p=>`<div style="width:${total?p.pct/total*100:0}%;background:${p.warna}" title="${esc(p.nama)} ${p.pct}%">${p.pct>=8?p.pct+"%":""}</div>`).join("");
+  const promo=PILAR[4].pct, v=$("#pillarVerdict");
+  if(total!==100){v.className="verdict bad";v.innerHTML=`<b>Total ${total}% — belum 100%.</b> ${total<100?"Kekurangan "+(100-total)+"% posting tidak punya pilar; di situlah konten acak lahir.":"Kelebihan "+(total-100)+"% — rencana melebihi kapasitas minggu."}`;}
+  else if(promo>10){v.className="verdict warn";v.innerHTML=`<b>Total pas 100%, tapi promosi ${promo}%.</b> Contoh sumber hanya 5% — di atas 10% audiens membaca akunmu sebagai papan iklan.`;}
+  else{v.className="verdict ok";v.innerHTML=`<b>Total 100%, promosi ${promo}%.</b> Sejalan contoh sumber (30/25/25/15/5) — mayoritas memberi nilai, promosi jadi bumbu.`;}
+  const totPost=Math.max(1,num("#fTotalPost"));
+  let sisa=totPost;const alok=PILAR.map((p,i)=>{if(i===PILAR.length-1)return sisa;const n=Math.min(sisa,Math.round(totPost*p.pct/100));sisa-=n;return n;});
+  $("#pillarAlloc").innerHTML="<h4>Alokasi dari "+totPost+" posting/minggu</h4><ul class='tight'>"+
+    PILAR.map((p,i)=>`<li><b>${p.nama}</b> — ${alok[i]}× per minggu <span class="small">(${p.pct}%)</span></li>`).join("")+"</ul>"+
+    (total!==100?`<p class="small">Alokasi dihitung dari persen apa adanya; betulkan total ke 100% agar angkanya jujur.</p>`:"");
+  renderKalender();
+}
+$$("#pillarList input").forEach(inp=>inp.addEventListener("input",()=>{
+  const i=+inp.dataset.i;PILAR[i].pct=Math.max(0,Math.min(100,+inp.value||0));
+  $$(`#pillarList input[data-i="${i}"]`).forEach(o=>{if(o!==inp)o.value=PILAR[i].pct;});
+  renderPilar();
+}));
+$("#fTotalPost").addEventListener("input",renderPilar);
+
+/* ---------- template & hook ---------- */
+const TEMPLATES=[
+{id:"li-cerita",plat:"linkedin",nama:"LinkedIn — Post cerita",bangun:(h,t,p,c)=>`${h}\n\nTiga bulan lalu, warung pelanggan kami menutup hari dengan selisih kas yang tidak pernah ketemu sumbernya.\n\nTantangannya: ${t} terdengar sepele, sampai stok dan kas harus cocok di jam tutup.\n\nYang dicoba:\n${p.map(x=>"• "+x).join("\n")}\n\nTitik baliknya bukan aplikasi baru — urutan mencatatnya yang dibalik. Selama ini penjualan dicatat dari ingatan di jam tutup, stok dihitung hanya saat barang habis, dan selisih kecil dibiarkan menumpuk sampai tidak ada yang berani membuka buku kas.\n\nMinggu pertama terasa lebih lambat. Kasir harus menekan tombol di depan pelanggan, bukan sesudahnya. Tapi di hari keempat, selisih pertama ketahuan sumbernya dalam lima menit: dua transaksi tunai tercatat sebagai transfer.\n\nHasilnya: 47 hari berturut-turut tanpa selisih yang tidak terjelaskan, dan tutup hari turun dari 40 menit menjadi 10 menit.\n\nPelajaran untuk pembaca: sistem yang benar mengalahkan niat yang rajin. Alat apa pun kalah oleh urutan mencatat yang salah, dan urutan yang benar membuat alat sederhana terasa canggih.\n\n${c}`},
+{id:"li-kontrarian",plat:"linkedin",nama:"LinkedIn — Pandangan kontrarian",bangun:(h,t,p,c)=>`${h}\n\nIni alasannya:\n\n${p.map((x,i)=>(i+1)+". "+x).join("\n\n")}\n\nYang kami sarankan sebagai gantinya: mulai dari ${t}, ukur seminggu, baru putuskan.\n\n${c} Saya salah?`},
+{id:"li-daftar",plat:"linkedin",nama:"LinkedIn — Post daftar",bangun:(h,t,p,c)=>`${h}\n\n${p.length} hal yang kupelajari soal ${t} setelah mendampingi 120+ warung:\n\n${p.map((x,i)=>(i+1)+". "+x).join("\n\n")}\n\nIntinya: yang menang bukan yang paling canggih, tapi yang paling konsisten dicatat.\n\n${c}`},
+{id:"li-cara",plat:"linkedin",nama:"LinkedIn — Cara (how-to)",bangun:(h,t,p,c)=>`${h}\n\nCara ${t}:\n\n${p.map((x,i)=>`Langkah ${i+1}: ${x}\n↳ ${["Ini yang membuat selisih ketahuan di hari yang sama.","Detail kecil, dampaknya ke kepercayaan kasir.","Kesalahan umum: mengejar selisih receh sampai lupa pola besarnya."][i]||"Catat hasilnya, jangan mengandalkan ingatan."}`).join("\n\n")}\n\nHasil yang bisa diharapkan: tutup hari tanpa tebak-tebakan.\n\n${c}`},
+{id:"x-tutorial",plat:"x",nama:"X — Thread tutorial",bangun:(h,t,p,c)=>`1/ ${h}\nBerikut persis cara ${t} (langkah demi langkah):\n\n${p.map((x,i)=>`${i+2}/ ${x}`).join("\n\n")}\n\n${p.length+2}/ Ringkasnya: catat saat kejadian, samakan saat tutup, jangan kejar receh.\n${c}`},
+{id:"x-cerita",plat:"x",nama:"X — Thread cerita",bangun:(h,t,p,c)=>`1/ ${h}\nTiga bulan lalu, sesuatu yang tidak terduga terjadi di warung pelanggan kami. Ini cerita lengkapnya:\n\n${p.map((x,i)=>`${i+2}/ ${x}`).join("\n\n")}\n\n${p.length+2}/ Pelajarannya soal ${t}: urutan mengalahkan alat.\n${c}`},
+{id:"x-bedah",plat:"x",nama:"X — Thread bedah (breakdown)",bangun:(h,t,p,c)=>`1/ ${h}\nSebuah warung kecil baru saja mengubah cara ${t}. Ini kenapa itu jenius (dan apa yang bisa kamu pelajari):\n\n${p.map((x,i)=>`${i+2}/ ${x}`).join("\n\n")}\n\n${p.length+2}/ Ambilanku: mulai dari satu kebiasaan pencatatan, bukan ganti sistem.\n${c}`},
+{id:"ig-carousel",plat:"instagram",nama:"Instagram — Carousel 10 slide",bangun:(h,t,p,c)=>`Slide 1: ${h}\n${p.map((x,i)=>`Slide ${i+2}: ${x}`).join("\n")}\nSlide ${p.length+2}–9: satu poin per slide, visual + teks besar\nSlide 10: Ringkasan + CTA\n\nCaption: ${t} bukan soal aplikasi mahal — soal urutan mencatat. ${c} Simpan untuk jam tutup nanti.`},
+{id:"ig-reel",plat:"instagram",nama:"Instagram — Skrip Reel 30 detik",bangun:(h,t,p,c)=>`Hook (0–2 dtk): “${h}”\nSetup (2–5 dtk): Konteksnya — ${t}.\nNilai (5–25 dtk): ${p.join("; ")}.\nCTA (25–30 dtk): ${c}`}
+];
+$("#fTemplate").innerHTML=TEMPLATES.map(t=>`<option value="${t.id}">${t.nama}</option>`).join("");
+let drafTeks="";
+function renderDraf(){
+  const t=TEMPLATES.find(x=>x.id===$("#fTemplate").value)||TEMPLATES[0];
+  const poin=$("#fPoin").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  drafTeks=t.bangun($("#fHook").value.trim()||"[hook]",$("#fTopik").value.trim()||"[topik]",poin.length?poin:["[poin]"],$("#fCta").value.trim());
+  const baris=drafTeks.split("\n");
+  $("#draftOut").innerHTML=baris.map((b,i)=>i===0?`<span class="hookline">${esc(b)}</span>`:esc(b)).join("\n");
+  const n=drafTeks.length;$("#charCount").textContent=n.toLocaleString("id-ID")+" karakter";
+  const v=$("#draftVerdict"),link=$("#fLinkBody").checked;let kelas="ok",pesan="";
+  if(t.plat==="linkedin"){
+    const pas=n>=1200&&n<=1500;
+    $("#charVerdict").textContent="target LinkedIn 1.200–1.500";
+    kelas=pas&&!link?"ok":(link?"bad":"warn");
+    pesan=(pas?"Panjang masuk rentang 1.200–1.500 karakter sumber.":n<1200?"Masih di bawah 1.200 karakter — tambah konteks cerita/data, bukan basa-basi.":"Melewati 1.500 karakter — pangkas, atau jadikan carousel dokumen.")+
+      (link?" <b>Tautan di badan post membunuh jangkauan LinkedIn — pindah ke komentar pertama.</b>":" Tautan (bila ada) taruh di komentar, sesuai sumber.");
+  }else if(t.plat==="x"){
+    const cuitan=baris.filter(b=>/^\d+\//.test(b));
+    const terpanjang=Math.max(...drafTeks.split(/\n\n+/).map(s=>s.length));
+    $("#charVerdict").textContent=cuitan.length+" cuitan · terpanjang "+terpanjang+" karakter";
+    kelas=terpanjang<=280?"ok":"warn";
+    pesan="Hook di cuitan 1 menjanjikan nilai, isi menepatinya. Cuitan tunggal di bawah 100 karakter engagement-nya lebih tinggi menurut sumber — pakai itu untuk pandangan tajam, thread untuk mengajar.";
+  }else{
+    $("#charVerdict").textContent=t.id==="ig-carousel"?"10 slide · caption terpisah":"hook 0–2 dtk · total ≤30 dtk";
+    kelas="ok";
+    pesan=t.id==="ig-carousel"?"Satu poin per slide, slide 1 pernyataan berani, slide 10 ringkasan + CTA. Simpan & bagikan mengalahkan suka — tutup dengan ajakan simpan.":"Frame pertama wajib meng-hook; Reels jangkauannya 2× post statis menurut sumber.";
+  }
+  v.className="verdict "+kelas;v.innerHTML=pesan;
+}
+["#fTemplate","#fTopik","#fHook","#fPoin","#fCta","#fLinkBody"].forEach(id=>$(id).addEventListener("input",renderDraf));
+$("#btnCopy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(drafTeks);$("#copyMsg").textContent="Draf tersalin.";}
+  catch(e){$("#copyMsg").textContent="Clipboard ditolak browser — blok teks draf dan salin manual.";}
+});
+
+const HOOKS={
+"Penasaran":["Saya salah soal {topik}.","Alasan sebenarnya {topik} berhasil bukan yang kamu kira.","{hasil} — dan hanya butuh {waktu}.","Tidak ada yang membicarakan sisi {topik} yang ini."],
+"Cerita":["Minggu lalu, {kejadian} terjadi di warung pelanggan kami.","Saya hampir {kesalahan} — untung ketahuan di hari yang sama.","3 tahun lalu saya {dulu}. Hari ini {sekarang}.","Seorang pemilik warung bilang sesuatu yang tidak akan kulupakan soal {topik}."],
+"Nilai":["Cara {topik} (tanpa {sakit}):","{angka} hal yang membuat {topik} berhasil:","Cara paling sederhana untuk {topik}:","Berhenti {kesalahan}. Lakukan ini sebagai gantinya:"],
+"Kontrarian":["Opini tidak populer: {pernyataan}","Saran umum soal {topik} itu keliru. Ini alasannya:","Saya berhenti {kebiasaan} dan {hasil}.","Semua orang bilang {umum}. Kebenarannya {nyata}."],
+"Bukti sosial":["Kami mencapai {hasil} dalam {waktu}. Ini caranya:","{angka} orang bertanya soal {topik}. Ini jawabanku:","{tokoh} mengajariku satu pelajaran soal {topik}."]};
+let hookKat="Penasaran";
+function isiHook(pola){
+  const topik=$("#fTopik").value.trim()||"topikmu";
+  return pola.replace("{topik}",topik).replace("{hasil}","selisih kas nol 47 hari")
+    .replace("{waktu}","10 menit per hari").replace("{kejadian}","kas tutup tanpa selisih pertama kalinya")
+    .replace("{kesalahan}","mengganti seluruh sistem kasir").replace("{dulu}","mencatat kas di buku tulis")
+    .replace("{sekarang}","tutup hari dalam 10 menit").replace("{sakit}","lembur tiap tutup")
+    .replace("{angka}","3").replace("{pernyataan}","aplikasi kasir mahal tidak menyelamatkan warung yang urutan catatnya berantakan")
+    .replace("{kebiasaan}","mencatat di akhir hari").replace("{umum}","yang penting aplikasi canggih")
+    .replace("{nyata}","yang penting urutan mencatat").replace("{tokoh}","Bu Tini, pemilik warung 12 tahun");
+}
+function renderHooks(){
+  $("#hookCats").innerHTML=Object.keys(HOOKS).map(k=>`<button type="button" data-k="${k}" aria-pressed="${hookKat===k}">${k}</button>`).join("");
+  $$("#hookCats button").forEach(b=>b.addEventListener("click",()=>{hookKat=b.dataset.k;renderHooks();}));
+  $("#hookList").innerHTML=HOOKS[hookKat].map(p=>`<button type="button" class="hookitem" data-h="${esc(isiHook(p))}"><b>${esc(isiHook(p))}</b><span>PAKAI →</span></button>`).join("");
+  $$("#hookList .hookitem").forEach(b=>b.addEventListener("click",()=>{$("#fHook").value=b.dataset.h;renderDraf();$("#draftOut").scrollIntoView({block:"nearest",behavior:"smooth"});}));
+}
+$("#fTopik").addEventListener("input",renderHooks);
+
+/* ---------- kalender ---------- */
+const HARI=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+function pilarGiliran(){
+  const total=PILAR.reduce((s,p)=>s+p.pct,0)||1,hitung=PILAR.map(()=>0),urut=[];
+  for(let i=0;i<40;i++){
+    let best=0,skor=-Infinity;
+    PILAR.forEach((p,j)=>{const d=p.pct/total*(i+1)-hitung[j];if(d>skor){skor=d;best=j;}});
+    hitung[best]++;urut.push(PILAR[best]);
+  }
+  return urut;
+}
+function renderKalender(){
+  const plats=PLATFORMS.filter(p=>aktif.has(p.id));
+  const kantong=pilarGiliran();let idx=0;
+  if(!plats.length){$("#calTable").innerHTML="<tr><td>Belum ada platform aktif — centang minimal satu di bagian Konteks.</td></tr>";return;}
+  let html="<tr><th>Hari</th>"+plats.map(p=>`<th>${p.nama}<span class="jam">${p.freq} · ${p.jam}</span></th>`).join("")+"</tr>";
+  HARI.forEach(h=>{
+    html+=`<tr><td><b>${h}</b></td>`+plats.map(p=>{
+      const isi=p.kal[h];
+      if(isi==="—")return "<td class='small'>— istirahat / engagement saja</td>";
+      const pil=kantong[idx++%kantong.length];
+      return `<td>${esc(isi)}<span class="jam">± ${p.jamSingkat}</span><span class="pil" style="background:${pil.warna}">${pil.nama}</span></td>`;
+    }).join("")+"</tr>";
+  });
+  $("#calTable").innerHTML=html;
+}
+function checklist(elId,items,progId,hintId,satuan){
+  const el=$(elId);
+  el.innerHTML=items.map((it,i)=>`<label class="task"><input type="checkbox" data-i="${i}"><span class="tt">${esc(it.t)}</span>${it.m?`<span class="min">${it.m} ${satuan||""}</span>`:""}</label>`).join("");
+  const upd=()=>{
+    const boxes=$$ (elId+" input");const done=boxes.filter(b=>b.checked);
+    boxes.forEach(b=>b.closest(".task").classList.toggle("done",b.checked));
+    const totM=items.reduce((s,it)=>s+(it.m||0),0),doneM=done.reduce((s,b)=>s+(items[+b.dataset.i].m||0),0);
+    if(progId)$(progId).style.width=(totM?doneM/totM*100:done.length/items.length*100)+"%";
+    if(hintId)$(hintId).textContent=totM?`${doneM} dari ${totM} ${satuan} selesai (${done.length}/${items.length} tugas)`:`${done.length} dari ${items.length} selesai`;
+  };
+  $$(elId+" input").forEach(b=>b.addEventListener("change",upd));upd();
+}
+checklist("#batchList",[
+ {t:"Tinjau topik pilar konten"},{t:"Tulis 5 post LinkedIn"},{t:"Tulis 3 thread X + cuitan harian"},
+ {t:"Buat ide carousel + Reel Instagram"},{t:"Jadwalkan semuanya"},{t:"Sisakan ruang engagement real-time"}],
+ "#batchProg","#batchHint");
+function renderQueue(){
+  const q=num("#fQueue"),v=$("#queueVerdict");
+  if(q<1){v.className="verdict warn";v.innerHTML=`<b>Antrean ${q} minggu — di bawah rentang sumber 1–2 minggu.</b> Satu minggu sakit = akun senyap. Batching berikutnya prioritaskan evergreen.`;}
+  else if(q<=2){v.className="verdict ok";v.innerHTML=`<b>Antrean ${q} minggu — pas rentang 1–2 minggu sumber.</b> Tinjau relevansi tiap minggu, sisakan celah untuk post spontan.`;}
+  else{v.className="verdict warn";v.innerHTML=`<b>Antrean ${q} minggu — terlalu jauh.</b> Konten basi sebelum tayang; sumber menyuruh meninjau antrean mingguan dan menyesuaikan jam dari data kinerja.`;}
+}
+$("#fQueue").addEventListener("input",renderQueue);
+
+/* ---------- repurposing ---------- */
+const REPURPOSE={
+ blog:[["linkedin","Wawasan kunci + tautan di komentar"],["linkedin","Carousel poin-poin utama"],["x","Thread poin penting"],["x","Cuitan tunggal pandangan tajam"],["instagram","Carousel dengan visual"],["instagram","Reel merangkum artikel"],["tiktok","Video vertikal 30 detik: satu wawasan"],["facebook","Pertanyaan diskusi dari kesimpulan artikel"]],
+ podcast:[["linkedin","Grafis kutipan + wawasan"],["x","Thread kutipan terbaik"],["instagram","Klip sebagai Reel"],["tiktok","Klip pendek dengan caption"],["facebook","Klip native + pertanyaan komunitas"]]};
+function renderRepurpose(){
+  const bahan=$("#fBahan").value,judul=$("#fJudulBahan").value.trim()||"[judul bahan]";
+  const rows=REPURPOSE[bahan].filter(([id])=>aktif.has(id));
+  $("#repurposeTable").innerHTML="<tr><th>Bahan asal</th><th>Platform</th><th>Format turunan</th></tr>"+
+    (rows.length?rows.map(([id,f])=>{const p=PLATFORMS.find(x=>x.id===id);
+      return `<tr><td>${esc(judul)}</td><td><span class="dot" style="display:inline-block;background:${p.warna};margin-right:6px"></span>${p.nama}</td><td>${esc(f)}</td></tr>`;}).join("")
+      :"<tr><td colspan='3'>Tidak ada platform aktif yang cocok — aktifkan LinkedIn/X/Instagram di Konteks.</td></tr>")+
+    (bahan==="podcast"?"<tr><td colspan='3' class='small'>Sumber juga memetakan klip ke YouTube Shorts — di luar 5 platform fokus demo ini.</td></tr>":"");
+  const n=num("#fInsight");$("#insightVal").textContent=n;
+}
+["#fBahan","#fJudulBahan","#fInsight"].forEach(id=>$(id).addEventListener("input",renderRepurpose));
+checklist("#repurposeFlow",[
+ {t:"Buat konten pilar (blog, video, podcast)"},{t:"Ekstrak 3–5 wawasan kunci per bahan"},
+ {t:"Adaptasi ke tiap platform (format dan nada)"},{t:"Jadwalkan menyebar sepanjang minggu"},
+ {t:"Perbarui dan bagikan ulang — evergreen boleh berulang"}],null,null);
+
+/* ---------- engagement & situasi ---------- */
+checklist("#engageList",[
+ {t:"Balas semua komentar di postmu",m:5},{t:"Komentari 5–10 post akun target",m:15},
+ {t:"Bagikan / repost dengan wawasan tambahan",m:5},{t:"Kirim DM ke 2–3 koneksi baru",m:5}],
+ "#engageProg","#engageHint","menit");
+function renderRelasi(){
+  const n=num("#fAkunTarget"),v=$("#relasiVerdict");
+  if(n<20){v.className="verdict warn";v.innerHTML=`<b>${n} akun — di bawah rentang sumber 20–50.</b> Terlalu sedikit untuk pola engagement yang terbaca.`;}
+  else if(n<=50){v.className="verdict ok";v.innerHTML=`<b>${n} akun — pas rentang 20–50 sumber.</b> Engage konsisten, bagikan dengan kredit, arahkan ke kolaborasi.`;}
+  else{v.className="verdict warn";v.innerHTML=`<b>${n} akun — di atas 50.</b> Rutinitas 15 menit komentar tidak akan menyentuh semuanya; persempit ke yang audiensnya tumpang tindih.`;}
+}
+$("#fAkunTarget").addEventListener("input",renderRelasi);
+const SITUASI={
+ "Baru mulai":["Dokumentasikan perjalananmu","Bagikan yang sedang kamu pelajari","Kurasi dan komentari konten industri","Ajukan pertanyaan ke audiens","Engage berat dengan akun mapan"],
+ "Sudah mapan":["Bagikan data dan wawasan orisinal","Ceritakan kisah sukses pelanggan","Ambil posisi lebih berani","Buat kerangka khas (signature framework)","Kolaborasi dengan sejawat"],
+ "Buntu":["Repurpose konten lama berkinerja tinggi","Tanya audiens mau apa","Komentari berita industri","Bagikan kegagalan atau pelajaran","Wawancarai seseorang, bagikan wawasannya"]};
+let situasi="Baru mulai";
+function renderSituasi(){
+  $("#situasiCats").innerHTML=Object.keys(SITUASI).map(k=>`<button type="button" data-k="${k}" aria-pressed="${situasi===k}">${k}</button>`).join("");
+  $$("#situasiCats button").forEach(b=>b.addEventListener("click",()=>{situasi=b.dataset.k;renderSituasi();}));
+  $("#situasiList").innerHTML=SITUASI[situasi].map(x=>`<li>${esc(x)}</li>`).join("");
+}
+
+/* ---------- analitik ---------- */
+function renderAnalitik(){
+  const imp=num("#aImp"),like=num("#aLike"),komen=num("#aKomen"),share=num("#aShare"),save=num("#aSave"),klik=num("#aKlik");
+  const eng=like+komen+share+save,rate=imp?eng/imp*100:0,ctr=imp?klik/imp*100:0;
+  const komenShare=eng?komen/eng*100:0;
+  $("#kpiOut").innerHTML=
+   `<div><b>${rate.toFixed(2).replace(".",",")}%</b><span>engagement rate (${fmt(eng)} ÷ ${fmt(imp)})</span></div>
+    <div><b>${komenShare.toFixed(0)}%</b><span>porsi komentar dari engagement — komentar &gt; suka</span></div>
+    <div><b>${ctr.toFixed(2).replace(".",",")}%</b><span>klik tautan per impression (${fmt(klik)} klik)</span></div>
+    <div><b>${fmt(save+share)}</b><span>simpan + bagikan — sinyal terkuat di Instagram</span></div>`;
+  const AKSI={
+   rendah:["Uji hook baru","Posting di jam berbeda","Coba format lain (carousel vs teks)","Naikkan engagement native ke orang lain","Periksa apakah konten cocok minat audiens"],
+   turun:["Hindari tautan eksternal di badan post","Naikkan frekuensi posting sedikit","Lebih terlibat di komentar","Uji konten video / visual","Periksa perubahan algoritma"],
+   sehat:["Catat 3 post teratas dan kenapa berhasil","Catat 3 terbawah dan pelajarannya","Pantau tren pengikut & engagement rate","Kunci jam terbaik dari data","Bandingkan kinerja per pilar sebelum mengubah apa pun"]};
+  $("#aAksi").innerHTML="<h4>Tindakan optimasi</h4><ul class='tight'>"+AKSI[$("#aKondisi").value].map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>"+
+   (rate>0&&rate<1?"<p class='small'>Rate di bawah 1%: mulai dari hook dan jam, bukan menambah volume.</p>":"");
+}
+["#aImp","#aLike","#aKomen","#aShare","#aSave","#aKlik","#aKondisi"].forEach(id=>$(id).addEventListener("input",renderAnalitik));
+
+/* ---------- reverse-engineering ---------- */
+let POSTS=[
+ {hook:"Saya berhenti mencatat di akhir hari",kat:"Kontrarian",format:"Carousel",imp:48200,eng:2894},
+ {hook:"3 kesalahan kas yang menghabiskan Rp2,1 juta",kat:"Nilai",format:"Thread",imp:39100,eng:2107},
+ {hook:"Warung ini tutup tanpa selisih 47 hari",kat:"Bukti sosial",format:"Post cerita",imp:35600,eng:1748},
+ {hook:"Tips mengelola warung",kat:"Nilai",format:"Post teks",imp:22100,eng:486},
+ {hook:"Saya hampir mengganti seluruh sistem kasir",kat:"Cerita",format:"Reel",imp:51800,eng:3315},
+ {hook:"Promo KasirKu bulan ini",kat:"Bukti sosial",format:"Post teks",imp:18400,eng:331},
+ {hook:"Tidak ada yang membicarakan susut stok",kat:"Penasaran",format:"Carousel",imp:29700,eng:1604},
+ {hook:"Cara tutup kas 10 menit (tanpa lembur)",kat:"Nilai",format:"Reel",imp:44300,eng:2658}];
+function renderViral(){
+  const urut=POSTS.map((p,i)=>({...p,i,rate:p.imp?p.eng/p.imp*100:0})).sort((a,b)=>b.rate-a.rate);
+  const topN=Math.max(1,Math.ceil(urut.length*0.1));
+  const topIdx=new Set(urut.slice(0,topN).map(p=>p.i));
+  $("#viralTable").innerHTML="<tr><th>#</th><th>Hook / baris pertama (contoh fiktif)</th><th>Keluarga hook</th><th>Format</th><th>Impressions</th><th>Engagement</th><th>Rate</th></tr>"+
+   urut.map((p,r)=>`<tr${topIdx.has(p.i)?" style='background:#e4f0e6'":""}>
+    <td><b>${r+1}</b>${topIdx.has(p.i)?" <span class='small'>top 10%</span>":""}</td>
+    <td><input type="text" value="${esc(p.hook)}" data-i="${p.i}" data-f="hook" aria-label="Hook post ${r+1}"></td>
+    <td>${esc(p.kat)}</td><td>${esc(p.format)}</td>
+    <td><input type="number" min="0" value="${p.imp}" data-i="${p.i}" data-f="imp" aria-label="Impressions post ${r+1}"></td>
+    <td><input type="number" min="0" value="${p.eng}" data-i="${p.i}" data-f="eng" aria-label="Engagement post ${r+1}"></td>
+    <td><b>${p.rate.toFixed(2).replace(".",",")}%</b></td></tr>`).join("");
+  $$("#viralTable input").forEach(inp=>inp.addEventListener("input",()=>{
+    const p=POSTS[+inp.dataset.i];
+    if(inp.dataset.f==="hook")p.hook=inp.value;else p[inp.dataset.f]=Math.max(0,+inp.value||0);
+    renderViralKpi(urutTop());
+  }));
+  $$("#viralTable input").forEach(inp=>inp.addEventListener("change",renderViral));
+  renderViralKpi(urut);
+  function urutTop(){return POSTS.map((p,i)=>({...p,i,rate:p.imp?p.eng/p.imp*100:0})).sort((a,b)=>b.rate-a.rate);}
+}
+function renderViralKpi(urut){
+  const top=urut[0],bawah=urut[urut.length-1];
+  const perFormat={};urut.forEach(p=>{(perFormat[p.format]=perFormat[p.format]||[]).push(p.rate);});
+  const formatTerbaik=Object.entries(perFormat).map(([f,rs])=>[f,rs.reduce((s,x)=>s+x,0)/rs.length]).sort((a,b)=>b[1]-a[1])[0];
+  const perKat={};urut.slice(0,Math.max(2,Math.ceil(urut.length/3))).forEach(p=>perKat[p.kat]=(perKat[p.kat]||0)+1);
+  const katTeratas=Object.entries(perKat).sort((a,b)=>b[1]-a[1])[0];
+  $("#viralKpi").innerHTML=
+   `<div><b>${top.rate.toFixed(2).replace(".",",")}%</b><span>rate tertinggi — “${esc(top.hook)}” (${esc(top.format)})</span></div>
+    <div><b>${bawah.rate.toFixed(2).replace(".",",")}%</b><span>rate terendah — “${esc(bawah.hook)}” (${esc(bawah.format)})</span></div>
+    <div><b>${esc(formatTerbaik[0])}</b><span>format rata-rata rate tertinggi (${formatTerbaik[1].toFixed(2).replace(".",",")}%)</span></div>
+    <div><b>${esc(katTeratas[0])}</b><span>keluarga hook terbanyak di sepertiga teratas</span></div>`;
+}
+$("#btnAddPost").addEventListener("click",()=>{
+  POSTS.push({hook:"Hook baru — sunting saya",kat:"Penasaran",format:"Post teks",imp:10000,eng:300});
+  renderViral();
+});
+checklist("#viralSteps",[
+ {t:"1 NICHE ID — kenali 10–20 kreator teratas (konsisten 3+×/minggu, rate tinggi, audiens tumpang tindih)"},
+ {t:"2 SCRAPE — kumpulkan 500–1.000+ post: teks, metrik, format, jam, hook, CTA, topik"},
+ {t:"3 ANALYZE — urutkan engagement rate, ambil top 10%, pola format/jam/pilar"},
+ {t:"4 PLAYBOOK — kodifikasi 10 pola hook, 5 format, 5 CTA"},
+ {t:"5 LAYER VOICE — spesifik, kalimat pendek, dari emosi"},
+ {t:"6 CONVERT — konversi lunak dulu, langsung hemat-hemat"}],
+ "#viralProg","#viralHint");
+const SAMAR=["banyak","cepat","bagus","baik","besar","sukses","berhasil","meningkat","signifikan","luar biasa","hebat","murah","mudah"];
+function renderSuara(){
+  const teks=$("#fSuara").value,low=teks.toLowerCase();
+  const kena=SAMAR.filter(k=>new RegExp("\\b"+k+"\\b").test(low));
+  const adaAngka=/\d/.test(teks);
+  const kalimat=teks.split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);
+  const terpanjang=kalimat.length?Math.max(...kalimat.map(s=>s.split(/\s+/).length)):0;
+  const v=$("#suaraVerdict");
+  if(!kena.length&&adaAngka&&terpanjang<=14){v.className="verdict ok";v.innerHTML="<b>Lolos uji suara sumber:</b> ada angka persis, tanpa kata samar, kalimat terpanjang "+terpanjang+" kata. Pendek. Bernapas. Mendarat.";}
+  else{v.className="verdict warn";v.innerHTML="<b>Belum spesifik.</b> "+
+    (kena.length?"Kata samar terdeteksi: <b>"+kena.join(", ")+"</b> — ganti dengan angka persis (pola sumber: bukan “pendapatan bagus” tapi angka rupiahnya; bukan “cepat” tapi jumlah harinya). ":"")+
+    (!adaAngka?"Tidak ada satu pun angka — spesifik mengalahkan samar. ":"")+
+    (terpanjang>14?"Kalimat terpanjang "+terpanjang+" kata — pecah jadi pendek, pendek, lalu satu yang lebih panjang.":"");}
+}
+$("#fSuara").addEventListener("input",renderSuara);
+
+/* ---------- pengikat konteks & awal ---------- */
+$$("#fPlatform input").forEach(cb=>cb.addEventListener("change",()=>{
+  if(cb.checked)aktif.add(cb.value);else aktif.delete(cb.value);
+  renderKonteks();renderPlatform();renderKalender();renderRepurpose();
+}));
+["#fTujuan","#fAksi","#fBrand","#fAudiens","#fMasalah","#fNada","#fHindari","#fIstilah","#fWaktu","#fLama","#fVideo","#fCerita"]
+ .forEach(id=>$(id).addEventListener("input",renderKonteks));
+renderKonteks();renderPlatform();renderPilar();renderDraf();renderHooks();
+renderQueue();renderRepurpose();renderRelasi();renderSituasi();renderAnalitik();renderViral();renderSuara();
+</script>
+</body></html>

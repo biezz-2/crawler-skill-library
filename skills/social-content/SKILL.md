@@ -19,6 +19,8 @@ disalin; untuk instruksi lengkap buka sumbernya. Dossier:
 3. Strategi dan format native per platform
 4. Tulis dengan formula hook
 5. Jadwalkan dan repurpose lintas kanal
+6. Engagement proaktif 30 menit/hari, pantau analitik mingguan
+7. Reverse-engineering konten viral 6 langkah sebelum menebak pola
 
 ## Masukan
 
@@ -45,6 +47,8 @@ Satu studi kasus diubah jadi thread X, carousel Instagram, dan post LinkedIn den
 - Satu format dipaksakan ke semua platform
 - Tanpa pilar, konten acak
 - Hook lemah di baris pertama
+- Promosi melebihi porsi pilar (contoh sumber hanya 5%)
+- Tautan eksternal di badan post LinkedIn/Facebook
 
 ## Sumber + lisensi
 

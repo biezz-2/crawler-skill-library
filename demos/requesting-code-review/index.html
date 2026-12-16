@@ -1,126 +1,415 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Requesting Code Review — demo CSL</title><style>
-:root{--paper:#eef2f5;--ink:#14202b;--acc:#1d6fb8;--acc2:#7fd1f0;--card:#ffffff;--line:#c9d6e0;--mut:#54687a;--stage:#0a1f33;--stageink:#eaf4fc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>Requesting Code Review — demo CSL</title>
+<style>
+:root{--paper:#f4f1ea;--ink:#1b1e23;--mut:#5b6470;--line:#d8d2c4;--card:#fffdf8;
+--add:#1a7f37;--addbg:#dafbe1;--del:#cf222e;--delbg:#ffebe9;--warn:#9a6700;--warnbg:#fff8c5;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);
+font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header,main,footer{max-width:1180px;margin:auto;padding:20px 28px}
+.cat{font:700 11px var(--mono);letter-spacing:.18em;color:var(--del);text-transform:uppercase}
+.badge{font:600 11px var(--mono);border:1px solid var(--del);color:var(--del);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-size:clamp(28px,4vw,44px);margin:8px 0 6px;line-height:1.05;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:920px;margin:0}
+.sub q{font-family:var(--mono);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.grid>*{min-width:0}.card{min-width:0}pre{max-width:100%}
+@media(max-width:920px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+.card h2{margin:0 0 4px;font-size:19px}
+.step{font:700 11px var(--mono);letter-spacing:.16em;color:var(--del);text-transform:uppercase}
+.hint{color:var(--mut);font-size:13.5px;margin:4px 0 14px}
+label{display:block;font:600 12px var(--mono);letter-spacing:.06em;margin:14px 0 5px}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);
+border-radius:9px;background:#fff;font:14px var(--mono);color:var(--ink)}
+textarea{font-family:system-ui,sans-serif;resize:vertical}
+input.bad{border-color:var(--del);background:var(--delbg)}
+.err{color:var(--del);font-size:12.5px;min-height:18px;margin-top:4px;font-family:var(--mono)}
+pre.cmd{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow-x:auto;
+font:13px/1.65 var(--mono);margin:14px 0 0;white-space:pre}
+pre.cmd .c{color:#8b949e}pre.cmd .g{color:#3fb950}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.modes{grid-template-columns:1fr}}
+.mode{border:1.5px solid var(--line);border-radius:11px;padding:12px;cursor:pointer;background:#fff;text-align:left;font:inherit}
+.mode b{display:block;font-size:14.5px}.mode span{font-size:12.5px;color:var(--mut)}
+.mode[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.trig{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:640px){.trig{grid-template-columns:1fr}}
+.trig h3{margin:0 0 6px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.trig ul{margin:0;padding-left:18px;font-size:14px}
+.must h3{color:var(--del)}.opt h3{color:var(--warn)}
+.rule{margin-top:14px;border-left:4px solid var(--ink);padding:8px 12px;background:#fff;font-size:14px}
+.switch{display:flex;gap:10px;align-items:flex-start;margin-top:16px;border:1.5px dashed var(--line);
+border-radius:11px;padding:12px;background:#fff;cursor:pointer}
+.switch input{margin-top:3px;width:18px;height:18px;accent-color:var(--del)}
+.switch b{font-size:14px}.switch span{display:block;font-size:13px;color:var(--mut)}
+.alert{display:none;margin-top:12px;border-radius:11px;padding:12px 14px;font-size:14px}
+.alert.show{display:block}
+.alert.red{background:var(--delbg);border:1px solid var(--del);color:#82071e}
+.alert.amber{background:var(--warnbg);border:1px solid var(--warn);color:#633c01}
+button.act{font:600 14.5px system-ui,sans-serif;padding:11px 20px;border-radius:99px;border:1.5px solid var(--ink);
+background:var(--ink);color:#fff;cursor:pointer;margin-top:16px}
+button.act:disabled{opacity:.35;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sticky{position:sticky;top:16px}
+@media(max-width:920px){.sticky{position:static}}
+pre.prompt{background:#0d1117;color:#e6edf3;border-radius:10px;padding:16px;overflow:auto;max-height:560px;
+font:12.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;margin:0}
+pre.prompt .ph{color:#ffa657;font-weight:700}
+.gate{border-radius:14px;padding:18px;border:2px solid var(--line);background:#fff;margin-top:20px}
+.gate .q{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.gate .v{font-size:30px;font-weight:800;margin:2px 0}
+.gate.no{border-color:var(--del);background:var(--delbg)}.gate.no .v{color:var(--del)}
+.gate.fix{border-color:var(--warn);background:var(--warnbg)}.gate.fix .v{color:var(--warn)}
+.gate.yes{border-color:var(--add);background:var(--addbg)}.gate.yes .v{color:var(--add)}
+.gate p{margin:4px 0 0;font-size:14px}
+.areas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.areas li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:14px;opacity:.45}
+.areas li b{font-family:var(--mono);font-size:13px}
+.areas li span{display:block;color:var(--mut);font-size:12.5px}
+.areas li.run{opacity:1;border-color:var(--warn)}
+.areas li.done{opacity:1;border-color:var(--add)}
+.areas li .st{float:right;font:700 11px var(--mono)}
+.finding{border:1px solid var(--line);border-left:5px solid var(--mut);border-radius:10px;padding:12px 14px;background:#fff;margin-top:12px}
+.finding.critical{border-left-color:var(--del)}.finding.important{border-left-color:var(--warn)}.finding.minor{border-left-color:#8b949e}
+.sev{font:800 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.critical .sev{color:var(--del)}.important .sev{color:var(--warn)}.minor .sev{color:var(--mut)}
+.finding b.t{display:block;font-size:15px;margin:2px 0}
+.finding .meta{font:12.5px var(--mono);color:var(--mut)}
+.finding p{margin:6px 0;font-size:13.5px;color:#333}
+.finding select{margin-top:8px;font-family:system-ui,sans-serif}
+.finding .why{display:none;margin-top:8px}
+.finding .why.show{display:block}
+.flags{display:grid;gap:9px}
+.flag{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;cursor:pointer;font-size:14px}
+.flag input{margin-top:2px;width:17px;height:17px;accent-color:var(--del)}
+.flag.on{border-color:var(--del);background:var(--delbg)}
+.note{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+footer{color:var(--mut);font-size:13px;padding-bottom:34px}
+footer a{color:var(--del)}
+.hidden{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Requesting Code Review</h1><p class="sub">Meminta code review saat menyelesaikan tugas, mengimplementasikan fitur besar, atau sebelum merge, untuk memverifikasi pekerjaan memenuhi kebutuhan, lengkap dengan prompt reviewer dan red flag yang harus dihindari. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Sebelum merge · verifikasi pekerjaan</div>
-<h2>Minta review dengan konteks yang cukup</h2>
+<h1>Requesting Code Review</h1>
+<p class="sub">Kirim subagent reviewer khusus untuk menangkap masalah sebelum merembet ke pekerjaan
+berikutnya. Reviewer menerima konteks yang disiapkan persis untuk evaluasi — bukan riwayat sesi Anda —
+sehingga fokusnya pada hasil kerja, dan konteks Anda tetap utuh untuk lanjut bekerja.
+Prinsip inti sumber: <q>Review early, review often.</q> Demo ini menjalankan alurnya sungguhan:
+ambil SHA, isi empat placeholder, rakit prompt reviewer, dispatch, lalu tindak lanjuti temuan
+sampai gerbang merge memberi vonis.</p></header>
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Kapan meminta</b><span>tugas selesai, fitur besar, sebelum merge</span></div></div><div class="item"><span class="n">2</span><div><b>Cara meminta</b><span>ringkasan, cakupan, titik ragu</span></div></div><div class="item"><span class="n">3</span><div><b>Reviewer khusus</b><span>prompt code-reviewer disertakan</span></div></div><div class="item"><span class="n">4</span><div><b>Integrasi workflow</b><span>review jadi gerbang, bukan formalitas</span></div></div><div class="item"><span class="n">5</span><div><b>Red flag</b><span>melewati review karena terburu-buru</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main><div class="grid">
+<div>
+<section class="card" aria-labelledby="h-kapan">
+<span class="step">Kapan meminta · integrasi workflow</span>
+<h2 id="h-kapan">Pilih mode kerja Anda</h2>
+<p class="hint">Mode menentukan kapan review wajib dan kapan opsional-tapi-berharga, persis pembagian di sumber.</p>
+<div class="modes" role="group" aria-label="Mode workflow">
+<button type="button" class="mode" data-mode="subagent" aria-pressed="true"><b>Subagent-driven</b><span>Review setelah SETIAP tugas</span></button>
+<button type="button" class="mode" data-mode="plans" aria-pressed="false"><b>Executing Plans</b><span>Review tiap tugas / checkpoint alami</span></button>
+<button type="button" class="mode" data-mode="adhoc" aria-pressed="false"><b>Ad-Hoc</b><span>Review sebelum merge, saat buntu</span></button>
+</div>
+<div class="trig">
+<div class="must"><h3>Wajib</h3><ul id="mustList"></ul></div>
+<div class="opt"><h3>Opsional, tapi berharga</h3><ul id="optList"></ul></div>
+</div>
+<div class="rule" id="modeRule"></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Selesaikan pekerjaan dan tes sendiri dulu</li><li>Siapkan ringkasan perubahan dan titik ragu</li><li>Minta review ke reviewer/prompt khusus</li><li>Tindak lanjuti temuan</li><li>Merge setelah gerbang review lolos</li></ol>
-<div class="note"><b>Contoh pakai.</b> Fitur pembayaran selesai: review diminta dengan ringkasan risiko sebelum merge ke main.</div>
-<div class="note"><b>Deviasi demo.</b> Demo memetakan gerbang review-nya; tidak ada PR nyata.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
+
+<section class="card" aria-labelledby="h-sha">
+<span class="step">Langkah 1 · ambil git SHA</span>
+<h2 id="h-sha">Tentukan rentang yang direview</h2>
+<p class="hint">Nilai awal adalah contoh dari sumber (Task 2). Ganti dengan SHA Anda sendiri —
+format hex 7–40 karakter divalidasi, dan perintah diff di bawah ikut berubah.</p>
+<label for="baseSha">{BASE_SHA} — commit awal</label>
+<input type="text" id="baseSha" value="a7981ec" spellcheck="false" autocomplete="off">
+<label for="headSha">{HEAD_SHA} — commit akhir</label>
+<input type="text" id="headSha" value="3df7661" spellcheck="false" autocomplete="off">
+<div class="err" id="shaErr" role="alert"></div>
+<pre class="cmd" id="cmdOut"></pre>
+</section>
+
+<section class="card" aria-labelledby="h-isi">
+<span class="step">Langkah 2 · dispatch reviewer</span>
+<h2 id="h-isi">Isi empat placeholder template</h2>
+<p class="hint">Reviewer dikirim sebagai subagent <span style="font-family:var(--mono)">general-purpose</span>
+dengan template <span style="font-family:var(--mono)">code-reviewer.md</span>. Prompt terakit langsung di panel kanan.</p>
+<label for="desc">{DESCRIPTION} — ringkasan singkat yang dibangun</label>
+<textarea id="desc" rows="2">Menambah verifyIndex() dan repairIndex() dengan 4 jenis masalah</textarea>
+<label for="plan">{PLAN_OR_REQUIREMENTS} — seharusnya melakukan apa</label>
+<textarea id="plan" rows="2">Task 2 dari docs/superpowers/plans/deployment-plan.md</textarea>
+<label class="switch"><input type="checkbox" id="hist">
+<span><b>Sertakan riwayat sesi saya ke reviewer</b>
+<span>Sumber melarang ini: reviewer cukup menerima konteks terkurasi, bukan proses berpikir Anda.</span></span></label>
+<div class="alert red" id="histAlert" role="alert"><b>Red flag proses.</b> Riwayat sesi membuat reviewer
+menilai proses berpikir, bukan hasil kerja, dan menghabiskan konteks. Prompt tidak akan menyertakannya —
+dispatch tetap memakai konteks terkurasi saja.</div>
+<div class="row">
+<button type="button" class="act" id="dispatch">Dispatch code reviewer subagent</button>
+<button type="button" class="act ghost" id="copyPrompt">Salin prompt</button>
+<span id="copyMsg" style="font-size:13px;color:var(--mut)" role="status"></span>
+</div>
+<div class="err" id="dispatchErr" role="alert"></div>
+</section>
+
+<section class="card hidden" id="reviewCard" aria-labelledby="h-review">
+<span class="step">Reviewer bekerja · lima area cek</span>
+<h2 id="h-review">Pemeriksaan terhadap rencana &amp; standar kualitas</h2>
+<p class="hint">Kalibrasi sumber: kategorikan menurut keparahan sebenarnya — tidak semua hal Critical.
+Akui dulu yang sudah baik sebelum mendaftar masalah.</p>
+<ul class="areas" id="areas"></ul>
+<div id="findings" class="hidden">
+<div class="note" style="border:0;margin-top:16px;padding:0"><b style="color:var(--add)">Strengths</b> —
+arsitektur bersih, tes nyata (contoh keluaran sumber).</div>
+<div id="findingList"></div>
+<form id="addFinding" style="margin-top:18px">
+<label for="newSev">Tambah temuan Anda sendiri</label>
+<div class="row" style="align-items:stretch">
+<select id="newSev" style="width:auto;flex:0 0 150px;font-family:system-ui,sans-serif">
+<option value="critical">Critical</option><option value="important" selected>Important</option><option value="minor">Minor</option></select>
+<input type="text" id="newTitle" placeholder="Judul temuan, mis. token bocor di log" style="flex:1;min-width:180px;font-family:system-ui,sans-serif">
+<input type="text" id="newLoc" placeholder="file:baris" style="flex:0 0 130px">
+</div>
+<button type="submit" class="act ghost">Tambah temuan</button>
+</form>
+</div>
+</section>
+
+<section class="card hidden" id="actCard" aria-labelledby="h-act">
+<span class="step">Langkah 3 · tindak lanjuti feedback</span>
+<h2 id="h-act">Aturan tindak lanjut per keparahan</h2>
+<p class="hint">Critical: perbaiki segera. Important: perbaiki sebelum lanjut. Minor: catat untuk nanti.
+Reviewer keliru? Bantah dengan alasan teknis — tunjukkan kode/tes yang membuktikan, atau minta klarifikasi.
+Pilih tindakan pada tiap temuan di atas; vonis gerbang di panel kanan dihitung dari pilihan Anda.</p>
+</section>
+
+<section class="card" aria-labelledby="h-flags">
+<span class="step">Red flags · jangan pernah</span>
+<h2 id="h-flags">Centang yang sedang Anda lakukan</h2>
+<p class="hint">Satu saja tercentang, gerbang merge terkunci sampai Anda melepasnya.</p>
+<div class="flags" id="flags"></div>
+<div class="alert red" id="flagAlert" role="alert"></div>
+</section>
+</div>
+
+<aside class="sticky">
+<section class="card" aria-labelledby="h-prompt">
+<span class="step">Template code-reviewer.md · terakit langsung</span>
+<h2 id="h-prompt" style="margin-bottom:12px">Prompt reviewer</h2>
+<pre class="prompt" id="promptOut"></pre>
+<div class="gate" id="gate" aria-live="polite">
+<div class="q">Assessment · Ready to merge?</div>
+<div class="v" id="gateVerdict">Belum direview</div>
+<p id="gateReason">Dispatch reviewer dulu; vonis hanya boleh keluar setelah kode benar-benar dibaca —
+bukan “looks good” tanpa memeriksa.</p>
+</div>
+<div class="note"><b>Deviasi demo.</b> Tidak ada repo, subagent, atau PR nyata: reviewer disimulasikan
+dengan temuan contoh sumber plus temuan yang Anda tambah, tetapi validasi SHA/placeholder, perakitan
+prompt, aturan tindak lanjut, red flag, dan perhitungan vonis berjalan sungguhan di halaman ini.</div>
+<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder)
+[VERIFIED clone b5f7deb] — ringkasan orisinal + atribusi; teks sumber tidak disalin selain kutipan
+pendek ber-atribusi di atas.</div>
+</section>
+</aside>
+</div></main>
+
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/requesting-code-review">github.com/julianromli/ai-skills/skills/requesting-code-review</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/requesting-code-review.md.</footer>
+(SKILL.md + code-reviewer.md, dibaca ulang 2026-12-16; HEAD tercatat b5f7deb).
+Demo implementasi orisinal perpustakaan; bukan salinan teks/kode sumber.
+Dossier: research/requesting-code-review.md.</footer>
+
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* --- Mode workflow: pemicu wajib/opsional + aturan integrasi (parameter sumber) --- */
+const MODES={
+ subagent:{must:['Setelah tiap tugas dalam pengembangan subagent-driven','Setelah menyelesaikan fitur besar','Sebelum merge ke main'],
+  opt:['Saat buntu (perspektif segar)','Sebelum refactoring (cek baseline)','Setelah memperbaiki bug kompleks'],
+  rule:'Integrasi: review setelah SETIAP tugas, tangkap masalah sebelum berlipat, perbaiki sebelum pindah ke tugas berikutnya.'},
+ plans:{must:['Setelah tiap tugas atau di checkpoint alami','Sebelum merge ke main'],
+  opt:['Saat buntu (perspektif segar)','Sebelum refactoring (cek baseline)','Setelah memperbaiki bug kompleks'],
+  rule:'Integrasi: dapatkan feedback di checkpoint, terapkan, lalu lanjutkan rencana.'},
+ adhoc:{must:['Sebelum merge ke main','Setelah menyelesaikan fitur besar'],
+  opt:['Saat buntu (perspektif segar)','Sebelum refactoring (cek baseline)','Setelah memperbaiki bug kompleks'],
+  rule:'Integrasi: minimal review sebelum merge dan saat buntu — jangan tunggu masalah merembet.'}};
+function setMode(m){$$('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+ $('#mustList').innerHTML=MODES[m].must.map(x=>'<li>'+esc(x)+'</li>').join('');
+ $('#optList').innerHTML=MODES[m].opt.map(x=>'<li>'+esc(x)+'</li>').join('');
+ $('#modeRule').textContent=MODES[m].rule;}
+$$('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+setMode('subagent');
+
+/* --- SHA + perintah + prompt --- */
+const shaOk=v=>/^[0-9a-f]{7,40}$/i.test(v.trim());
+function state(){return{base:$('#baseSha').value.trim(),head:$('#headSha').value.trim(),
+ desc:$('#desc').value.trim(),plan:$('#plan').value.trim()};}
+function promptText(s){return [
+'Task tool (general-purpose):',
+'  description: "Review code changes"',
+'  prompt: |',
+'    Anda Senior Code Reviewer: arsitektur perangkat lunak,',
+'    design pattern, dan best practice. Tugas Anda mereview',
+'    pekerjaan selesai terhadap rencana/kebutuhannya dan',
+'    menemukan masalah sebelum merembet lebih jauh.',
+'',
+'    ## Yang Diimplementasikan',
+'    '+(s.desc||'{DESCRIPTION}'),
+'',
+'    ## Kebutuhan / Rencana',
+'    '+(s.plan||'{PLAN_OR_REQUIREMENTS}'),
+'',
+'    ## Rentang Git yang Direview',
+'    Base: '+(s.base||'{BASE_SHA}'),
+'    Head: '+(s.head||'{HEAD_SHA}'),
+'',
+'    git diff --stat '+(s.base||'{BASE_SHA}')+'..'+(s.head||'{HEAD_SHA}'),
+'    git diff '+(s.base||'{BASE_SHA}')+'..'+(s.head||'{HEAD_SHA}'),
+'',
+'    ## Yang Dicek',
+'    Keselarasan rencana: implementasi cocok rencana? deviasi',
+'      perbaikan yang wajar atau penyimpangan bermasalah?',
+'      semua fungsi terencana hadir?',
+'    Kualitas kode: pemisahan tanggung jawab bersih? error',
+'      handling benar? type safety? DRY tanpa abstraksi dini?',
+'      edge case tertangani?',
+'    Arsitektur: keputusan desain sehat? skalabilitas &',
+'      performa masuk akal? keamanan? menyatu bersih dengan',
+'      kode sekitar?',
+'    Pengujian: tes memverifikasi perilaku nyata, bukan mock?',
+'      edge case tercakup? integration test di tempat penting?',
+'      semua tes lulus?',
+'    Kesiapan produksi: strategi migrasi bila skema berubah?',
+'      kompatibilitas mundur? dokumentasi lengkap?',
+'      tidak ada bug yang jelas?',
+'',
+'    ## Kalibrasi',
+'    Kategorikan menurut keparahan sebenarnya; tidak semua',
+'    hal Critical. Akui yang sudah baik sebelum mendaftar',
+'    masalah. Deviasi besar dari rencana ditandai spesifik;',
+'    masalah pada rencananya sendiri juga disampaikan.',
+'',
+'    ## Format Keluaran',
+'    ### Strengths        [yang baik, spesifik]',
+'    ### Issues',
+'    #### Critical (Must Fix)    [bug, keamanan, risiko data]',
+'    #### Important (Should Fix) [arsitektur, fitur hilang,',
+'                                 error handling, celah tes]',
+'    #### Minor (Nice to Have)   [gaya, optimasi, dokumentasi]',
+'    Tiap masalah: rujukan file:baris, apa yang salah, kenapa',
+'    penting, cara memperbaiki bila tidak jelas.',
+'    ### Recommendations',
+'    ### Assessment',
+'    Ready to merge? [Yes | No | With fixes]',
+'    Reasoning: [penilaian teknis 1-2 kalimat]',
+'',
+'    ## Aturan Keras',
+'    LAKUKAN: kategori keparahan sebenarnya; spesifik',
+'      (file:baris); jelaskan KENAPA penting; akui kekuatan;',
+'      beri vonis jelas.',
+'    JANGAN: bilang bagus tanpa memeriksa; jadikan nitpick',
+'      Critical; komentari kode yang tidak dibaca; samar-samar;',
+'      hindari vonis jelas.'].join('\n');}
+function render(){
+ const s=state(),bOk=shaOk(s.base),hOk=shaOk(s.head),same=s.base&&s.base===s.head;
+ $('#baseSha').classList.toggle('bad',!bOk);$('#headSha').classList.toggle('bad',!hOk);
+ $('#shaErr').textContent=!bOk||!hOk?'SHA harus hex 7–40 karakter (hasil git rev-parse).':
+  same?'BASE_SHA dan HEAD_SHA sama — rentang diff kosong, tidak ada yang direview.':'';
+ $('#cmdOut').innerHTML='<span class="c"># ambil SHA</span>\nBASE_SHA=$(git rev-parse HEAD~1)  <span class="c"># atau origin/main</span>\n'+
+  'HEAD_SHA=$(git rev-parse HEAD)\n\n<span class="c"># yang akan dibaca reviewer</span>\n'+
+  '<span class="g">git diff --stat '+esc(s.base||'{BASE_SHA}')+'..'+esc(s.head||'{HEAD_SHA}')+'</span>\n'+
+  '<span class="g">git diff '+esc(s.base||'{BASE_SHA}')+'..'+esc(s.head||'{HEAD_SHA}')+'</span>';
+ $('#promptOut').innerHTML=esc(promptText(s)).replace(/\{[A-Z_]+\}/g,m=>'<span class="ph">'+m+'</span>');
+ const ready=bOk&&hOk&&!same&&s.desc&&s.plan;
+ $('#dispatch').disabled=!ready;
+ $('#dispatchErr').textContent=ready?'':'Dispatch terkunci: lengkapi {DESCRIPTION}, {PLAN_OR_REQUIREMENTS}, dan kedua SHA yang valid.';
+ return ready;}
+['baseSha','headSha','desc','plan'].forEach(id=>$('#'+id).addEventListener('input',render));
+render();
+$('#hist').addEventListener('change',e=>$('#histAlert').classList.toggle('show',e.target.checked));
+$('#copyPrompt').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(promptText(state()));$('#copyMsg').textContent='Prompt tersalin.';}
+ catch(e){$('#copyMsg').textContent='Clipboard ditolak browser — salin manual dari panel.';}});
+
+/* --- Reviewer: lima area cek, lalu temuan --- */
+const AREAS=[['Keselarasan rencana','cocok rencana? deviasi wajar? fungsi terencana lengkap?'],
+ ['Kualitas kode','pemisahan tanggung jawab, error handling, type safety, DRY, edge case'],
+ ['Arsitektur','keputusan desain, skalabilitas/performa, keamanan, integrasi kode sekitar'],
+ ['Pengujian','perilaku nyata bukan mock, edge case, integration test, semua tes lulus'],
+ ['Kesiapan produksi','migrasi skema, kompatibilitas mundur, dokumentasi, bug yang jelas']];
+$('#areas').innerHTML=AREAS.map(a=>'<li><span class="st">MENUNGGU</span><b>'+a[0]+'</b><span>'+a[1]+'</span></li>').join('');
+
+let findings=[
+ {sev:'important',title:'Progress indicator hilang',loc:'contoh sumber',why:'Pengguna tidak tahu proses masih berjalan; sumber menandainya Important — perbaiki sebelum lanjut.',act:''},
+ {sev:'minor',title:'Magic number (100) untuk interval pelaporan',loc:'contoh sumber',why:'Angka tanpa nama sulit diubah dengan aman; Minor — catat untuk nanti.',act:''}];
+const ACTS={critical:[['','— pilih tindakan —'],['fix','Perbaiki sekarang (segera)'],['pushback','Bantah: reviewer keliru']],
+ important:[['','— pilih tindakan —'],['fix','Perbaiki sebelum lanjut'],['pushback','Bantah: reviewer keliru']],
+ minor:[['','— pilih tindakan —'],['later','Catat untuk nanti'],['fix','Perbaiki sekalian'],['pushback','Bantah: reviewer keliru']]};
+function renderFindings(){
+ $('#findingList').innerHTML=findings.map((f,i)=>
+  '<div class="finding '+f.sev+'"><span class="sev">'+f.sev+'</span>'+
+  '<b class="t">'+esc(f.title)+'</b><span class="meta">'+esc(f.loc)+'</span><p>'+esc(f.why)+'</p>'+
+  '<select data-i="'+i+'" aria-label="Tindakan untuk temuan '+esc(f.title)+'">'+
+  ACTS[f.sev].map(a=>'<option value="'+a[0]+'"'+(f.act===a[0]?' selected':'')+'>'+a[1]+'</option>').join('')+'</select>'+
+  '<div class="why'+(f.act==='pushback'?' show':'')+'"><label>Alasan teknis bantahan (wajib) — kode/tes yang membuktikan</label>'+
+  '<textarea rows="2" data-why="'+i+'" placeholder="mis. tes X membuktikan perilaku ini disengaja karena…">'+esc(f.pushWhy||'')+'</textarea></div></div>').join('');
+ $$('#findingList select').forEach(sel=>sel.addEventListener('change',()=>{
+  findings[+sel.dataset.i].act=sel.value;renderFindings();verdict();}));
+ $$('#findingList textarea').forEach(t=>t.addEventListener('input',()=>{
+  findings[+t.dataset.why].pushWhy=t.value;verdict();}));}
+$('#addFinding').addEventListener('submit',e=>{e.preventDefault();
+ const t=$('#newTitle').value.trim();if(!t)return;
+ findings.push({sev:$('#newSev').value,title:t,loc:$('#newLoc').value.trim()||'file:baris belum diisi',
+  why:'Temuan Anda sendiri — reviewer wajib spesifik: apa yang salah, kenapa penting, cara memperbaiki.',act:''});
+ $('#newTitle').value='';$('#newLoc').value='';renderFindings();verdict();});
+
+/* --- Red flags --- */
+const FLAGS=['Melewati review karena “ini sederhana”','Mengabaikan masalah Critical',
+ 'Lanjut dengan masalah Important yang belum diperbaiki','Berargumen melawan feedback teknis yang valid'];
+$('#flags').innerHTML=FLAGS.map((f,i)=>'<label class="flag"><input type="checkbox" data-flag="'+i+'"><span>'+esc(f)+'</span></label>').join('');
+$$('#flags input').forEach(c=>c.addEventListener('change',()=>{
+ c.closest('.flag').classList.toggle('on',c.checked);verdict();}));
+
+/* --- Gerbang vonis --- */
+let dispatched=false;
+function resolved(f){return f.act==='fix'||f.act==='later'||(f.act==='pushback'&&(f.pushWhy||'').trim().length>=8);}
+function verdict(){
+ const gate=$('#gate'),v=$('#gateVerdict'),r=$('#gateReason');
+ const flagged=$$('#flags input').filter(c=>c.checked).length;
+ $('#flagAlert').classList.toggle('show',flagged>0);
+ if(flagged)$('#flagAlert').innerHTML='<b>'+flagged+' red flag aktif.</b> Gerbang terkunci: sumber melarang ini tanpa pengecualian.';
+ if(flagged){gate.className='gate no';v.textContent='No — terkunci red flag';
+  r.textContent='Lepas red flag di atas dulu; melewati review karena terburu-buru adalah cara masalah merembet.';return;}
+ if(!dispatched){gate.className='gate';v.textContent='Belum direview';
+  r.textContent='Dispatch reviewer dulu; vonis hanya boleh keluar setelah kode benar-benar dibaca.';return;}
+ const crit=findings.filter(f=>f.sev==='critical'&&!resolved(f));
+ const imp=findings.filter(f=>f.sev==='important'&&!resolved(f));
+ const min=findings.filter(f=>f.sev==='minor'&&!resolved(f));
+ const badPush=findings.filter(f=>f.act==='pushback'&&!resolved(f));
+ if(crit.length){gate.className='gate no';v.textContent='No';
+  r.textContent=crit.length+' Critical belum beres — perbaiki segera, jangan merge. '+(badPush.length?'Bantahan tanpa alasan teknis tidak dihitung.':'');}
+ else if(imp.length){gate.className='gate fix';v.textContent='With fixes';
+  r.textContent=imp.length+' Important harus diperbaiki sebelum lanjut'+(min.length?', '+min.length+' Minor dicatat untuk nanti':'')+'. Inti implementasi dinilai setelah itu.';}
+ else{gate.className='gate yes';v.textContent='Yes';
+  r.textContent='Tidak ada Critical/Important terbuka'+(min.length?' ('+min.length+' Minor belum dicatat tindakannya — catat untuk nanti)':'')+'. Siap lanjut ke tugas berikutnya / merge.';}}
+verdict();
+
+let timer=null;
+$('#dispatch').addEventListener('click',()=>{
+ if(!render())return;
+ dispatched=false;verdict();
+ $('#reviewCard').classList.remove('hidden');$('#actCard').classList.add('hidden');
+ $('#findings').classList.add('hidden');
+ const items=$$('#areas li');items.forEach(li=>{li.className='';li.querySelector('.st').textContent='MENUNGGU';});
+ $('#reviewCard').scrollIntoView({behavior:'smooth',block:'start'});
+ let i=0;clearInterval(timer);
+ const stepFn=()=>{if(i>0){items[i-1].className='done';items[i-1].querySelector('.st').textContent='DICEK';}
+  if(i>=items.length){clearInterval(timer);dispatched=true;renderFindings();
+   $('#findings').classList.remove('hidden');$('#actCard').classList.remove('hidden');verdict();return;}
+  items[i].className='run';items[i].querySelector('.st').textContent='MEMBACA DIFF…';i++;};
+ stepFn();timer=setInterval(stepFn,650);});
 </script></body></html>

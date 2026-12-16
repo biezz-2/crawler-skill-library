@@ -1,126 +1,222 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Supabase Postgres Best Practices — demo CSL</title><style>
-:root{--paper:#edf4ee;--ink:#16241b;--acc:#1e7a4c;--acc2:#8fe3b4;--card:#fbfffc;--line:#c4dccb;--mut:#50665a;--stage:#0d2818;--stageink:#eafff2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
+<title>Supabase Postgres Best Practices — demo CSL</title>
+<style>
+:root{--bg:#f4f6f4;--ink:#17211a;--mut:#5b6b60;--line:#d7e0d8;--card:#fff;--acc:#1e7a4c;--acc2:#3ecf8e;--dark:#0e1a13;--dark2:#15241b;--bad:#b3382e;--good:#1e7a4c;--warn:#9a6a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 28px 36px}
+@media(max-width:700px){.wrap{padding:16px 14px 28px}}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:8px;white-space:nowrap}
+h1{font-size:clamp(26px,4vw,40px);margin:8px 0 6px;line-height:1.08;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:920px;margin:0}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+h2{font-size:19px;margin:30px 0 4px}h2 .no{color:var(--acc);font-family:ui-monospace,monospace;font-size:14px;margin-right:8px}
+.lede{color:var(--mut);margin:0 0 14px;max-width:920px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--dark);color:#eafff2;border-color:var(--dark)}
+.verdict{margin-top:10px;font-size:14px;color:var(--mut)}.verdict b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
+th{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);background:#eef3ee}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f0f7f1}tbody tr.on{background:#e2f4e8;box-shadow:inset 3px 0 0 var(--acc)}
+.imp{font:700 11px ui-monospace,monospace;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.imp.crit{background:#fbe7e4;color:var(--bad)}.imp.high{background:#fdf0d8;color:var(--warn)}.imp.med{background:#e6eefb;color:#2b4f9e}.imp.low{background:#eceff0;color:var(--mut)}
+.explorer{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+@media(max-width:900px){.explorer{grid-template-columns:1fr}}
+.search{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font:14px system-ui;background:var(--card);margin-bottom:10px}
+.search:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
+.rules{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rule{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 13px;cursor:pointer;font:14px system-ui;color:var(--ink)}
+.rule:last-child{border-bottom:0}.rule:hover{background:#f0f7f1}.rule.on{background:#e2f4e8;box-shadow:inset 3px 0 0 var(--acc)}
+.rule code{color:var(--acc);font-weight:700;word-break:break-all}
+.rule small{display:block;color:var(--mut);margin-top:1px}
+.count{font:600 12px ui-monospace,monospace;color:var(--mut);margin:8px 2px}
+.detail{background:var(--dark);color:#e6f2ea;border-radius:14px;padding:20px 22px;position:sticky;top:14px}
+@media(max-width:900px){.detail{position:static}}
+.detail .fn{font:700 13px ui-monospace,monospace;color:var(--acc2);word-break:break-all}
+.detail h3{margin:6px 0 4px;font-size:20px;line-height:1.25}
+.detail p{color:#b9cec0;margin:0 0 14px;font-size:14px}
+.sql{border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--dark2);overflow-x:auto}
+.sql .tag{font:700 10px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+.sql.bad .tag{color:#ff9d94}.sql.good .tag{color:var(--acc2)}
+.sql pre{margin:0;font:13px/1.6 ui-monospace,monospace;white-space:pre;color:#eafff2}
+.detail .meta{font-size:12.5px;color:#8fae9a;border-top:1px solid #24382c;margin-top:14px;padding-top:10px}
+.sims{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.sims{grid-template-columns:1fr}}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.sim h3{margin:0 0 2px;font-size:16px}.sim p{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+.sim label{font:700 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;margin-top:12px}
+.sim label output{color:var(--ink);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 2px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;margin-top:12px;font-size:13px}
+.bar-row .lab{font-family:ui-monospace,monospace;font-size:12px}
+.bar{height:16px;background:#edf1ed;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.bar i.b{background:var(--bad)}.bar i.g{background:var(--acc2)}
+.bar-row .val{font:700 12.5px ui-monospace,monospace;text-align:right}
+.plan{margin-top:14px;background:var(--dark);color:#cfe8d8;border-radius:10px;padding:11px 13px;font:12.5px/1.65 ui-monospace,monospace;overflow-x:auto;white-space:pre}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:13.5px}
+.step b{display:block;font-family:ui-monospace,monospace;color:var(--acc);font-size:12px;margin-bottom:4px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--mut);font-size:13px;line-height:1.65}
 footer a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Supabase Postgres Best Practices</h1><p class="sub">Optimasi performa dan praktik terbaik Postgres dari Supabase: indeks, pooling koneksi, batching, pagination, locking, monitoring, desain skema, dan keamanan privilege, dalam puluhan berkas rules/. [VERIFIED frontmatter: author supabase, license MIT]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Postgres · indeks · pooling · RLS</div>
-<h2>Query cepat dimulai dari skema</h2>
+<div class="wrap">
+<header>
+<span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>Supabase Postgres Best Practices</h1>
+<p class="sub">Panduan optimasi performa Postgres dari Supabase (author <code>supabase</code>, versi 1.0.0, lisensi MIT): 30 berkas aturan di <code>rules/</code> dalam 8 kategori terprioritas dampak, plus <code>AGENTS.md</code> sebagai dokumen kompilasi penuh. Tiap berkas aturan berisi penjelasan singkat, contoh SQL yang keliru, contoh yang benar, dan kadang keluaran <code>EXPLAIN</code>. Demo ini memetakan struktur itu apa adanya dan membuatnya bisa dijelajahi — ringkasan Bahasa Indonesia orisinal, bukan salinan teks sumber.</p>
+<div class="chips" id="when" role="group" aria-label="Kapan skill ini dipakai"></div>
+<p class="verdict" id="verdict">Centang situasi yang sedang kamu hadapi — skill ini dirujuk saat menulis/meninjau query, skema, atau konfigurasi Postgres.</p>
+</header>
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Indeks query</b><span>tipe indeks sesuai pola akses</span></div></div><div class="item"><span class="n">2</span><div><b>Connection pooling</b><span>batas koneksi dan timeout idle</span></div></div><div class="item"><span class="n">3</span><div><b>N+1 &amp; batch</b><span>batch insert, hindari query beruntun</span></div></div><div class="item"><span class="n">4</span><div><b>Pagination</b><span>keyset, bukan offset besar</span></div></div><div class="item"><span class="n">5</span><div><b>Locking</b><span>skip locked, transaksi pendek</span></div></div><div class="item"><span class="n">6</span><div><b>Monitoring</b><span>explain analyze, pg_stat_statements</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<h2><span class="no">01</span>Kategori aturan menurut prioritas</h2>
+<p class="lede">Urutan dan label dampak persis seperti tabel di <code>SKILL.md</code> sumber. Klik baris untuk menyaring penjelajah aturan di bawah; klik lagi untuk melepas saringan.</p>
+<div style="overflow-x:auto"><table id="cats"><thead><tr><th>#</th><th>Kategori</th><th>Dampak</th><th>Awalan berkas</th><th>Aturan</th></tr></thead><tbody></tbody></table></div>
+
+<h2><span class="no">02</span>Penjelajah 30 aturan</h2>
+<p class="lede">Nama berkas persis inventaris <code>rules/</code> sumber (dibuka 2026-12-16). Klik aturan untuk melihat pola keliru → benar dalam SQL singkat tulisan sendiri; dua aturan bertanda ★ ringkasannya diverifikasi dari isi berkas sumbernya langsung, sisanya disimpulkan dari nama berkas + kategori.</p>
+<div class="explorer">
+<div>
+<input class="search" id="q" type="search" placeholder="Cari aturan… mis. indeks, pooling, rls, lock" aria-label="Cari aturan">
+<div class="rules" id="rules"></div>
+<p class="count" id="count"></p>
+</div>
+<aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+
+<h2><span class="no">03</span>Simulator: kenapa indeks dan keyset menang</h2>
+<p class="lede">Dua aturan teratas dibuat terukur. Angka adalah model ilustratif dari pola <code>EXPLAIN</code> di sumber (seq scan membaca seluruh tabel; index scan menyentuh baris yang cocok; <code>OFFSET</code> memindai baris yang dilewati) — bukan benchmark database nyata.</p>
+<div class="sims">
+<section class="sim">
+<h3><code>query-missing-indexes</code> ★ — indeks di kolom WHERE/JOIN</h3>
+<p>Filter <code>customer_id = 123</code> mengembalikan 100 baris. Tanpa indeks Postgres memindai semua baris; dengan indeks ia melompat langsung. Sumber menyebut dampaknya 100–1000× pada tabel besar.</p>
+<label for="rows">Baris di tabel orders <output id="rowsOut"></output></label>
+<input type="range" id="rows" min="4" max="7" step="0.01" value="5.7">
+<div class="bar-row"><span class="lab">Seq Scan</span><div class="bar"><i class="b" id="barSeq"></i></div><span class="val" id="valSeq"></span></div>
+<div class="bar-row"><span class="lab">Index Scan</span><div class="bar"><i class="g" id="barIdx"></i></div><span class="val" id="valIdx"></span></div>
+<div class="plan" id="plan"></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Profil query lambat dengan explain analyze</li><li>Tambah indeks sesuai pola akses</li><li>Atur pooling dan batas koneksi</li><li>Batch dan paginasi yang benar</li><li>Pantau pg_stat_statements berkelanjutan</li></ol>
-<div class="note"><b>Contoh pakai.</b> Endpoint daftar lambat diperbaiki dengan indeks komposit dan pagination keyset.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada database yang disentuh; kategori aturannya yang dipetakan.</div>
-<div class="note"><b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: supabase</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/supabase-postgres-best-practices">github.com/julianromli/ai-skills/skills/supabase-postgres-best-practices</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/supabase-postgres-best-practices.md.</footer>
+<section class="sim">
+<h3><code>data-pagination</code> ★ — keyset, bukan OFFSET dalam</h3>
+<p>Halaman berisi 20 baris. <code>OFFSET</code> memindai semua baris yang dilewati sehingga makin dalam makin lambat; kursor keyset (<code>where id &gt; terakhir</code>) selalu menyentuh 20 baris — O(1) di kedalaman berapa pun.</p>
+<label for="page">Halaman ke- <output id="pageOut"></output></label>
+<input type="range" id="page" min="0" max="4" step="0.01" value="2">
+<div class="bar-row"><span class="lab">OFFSET</span><div class="bar"><i class="b" id="barOff"></i></div><span class="val" id="valOff"></span></div>
+<div class="bar-row"><span class="lab">Keyset</span><div class="bar"><i class="g" id="barKey"></i></div><span class="val" id="valKey"></span></div>
+<div class="plan" id="pageSql"></div>
+<p class="note">Urutan multi-kolom: kursor harus memuat semua kolom urutan, mis. <code>where (created_at, id) &gt; ($1, $2)</code>.</p>
+</section>
+</div>
+
+<h2><span class="no">04</span>Alur kerja</h2>
+<div class="flow">
+<div class="step"><b>LANGKAH 1</b>Profil query lambat dengan <code>EXPLAIN ANALYZE</code>, cari seq scan di tabel besar.</div>
+<div class="step"><b>LANGKAH 2</b>Tambah indeks sesuai pola akses: kolom WHERE/JOIN, komposit, parsial, atau covering.</div>
+<div class="step"><b>LANGKAH 3</b>Atur pooling dan batas koneksi agar klien serverless tidak menghabiskan koneksi.</div>
+<div class="step"><b>LANGKAH 4</b>Batch insert/upsert dan paginasi keyset; hindari N+1 dan OFFSET dalam.</div>
+<div class="step"><b>LANGKAH 5</b>Pantau berkelanjutan lewat <code>pg_stat_statements</code> dan vacuum/analyze berkala.</div>
+</div>
+<p class="note" style="margin-top:12px"><b>Contoh pakai.</b> Endpoint daftar lambat diperbaiki dengan indeks komposit dan pagination keyset. <b>Jebakan umum:</b> indeks di semua kolom tanpa pola akses, OFFSET besar untuk halaman dalam, transaksi panjang yang mengunci baris.</p>
+
+<footer>
+<b>Sumber:</b> <a href="https://github.com/julianromli/ai-skills/tree/main/skills/supabase-postgres-best-practices">github.com/julianromli/ai-skills/skills/supabase-postgres-best-practices</a>
+— dibuka 2026-12-16: <code>SKILL.md</code>, inventaris <code>rules/</code> (30 berkas), dan isi <code>query-missing-indexes.md</code> + <code>data-pagination.md</code>. Clone riset sebelumnya HEAD <code>b5f7deb</code> (2026-12-15).<br>
+<b>Lisensi:</b> MIT (frontmatter <code>SKILL.md</code>), author supabase, versi 1.0.0.<br>
+<b>Deviasi demo:</b> tidak ada database yang disentuh; struktur kategori/aturan dipetakan 1:1, teks diringkas orisinal Bahasa Indonesia, SQL contoh ditulis ulang singkat, angka simulator model ilustratif. Dossier: <code>research/supabase-postgres-best-practices.md</code>.
+</footer>
+</div>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const CATS=[
+[1,"Performa Query","CRITICAL","query-","crit"],
+[2,"Manajemen Koneksi","CRITICAL","conn-","crit"],
+[3,"Keamanan & RLS","CRITICAL","security-","crit"],
+[4,"Desain Skema","HIGH","schema-","high"],
+[5,"Konkurensi & Locking","MEDIUM-HIGH","lock-","high"],
+[6,"Pola Akses Data","MEDIUM","data-","med"],
+[7,"Monitoring & Diagnostik","LOW-MEDIUM","monitor-","low"],
+[8,"Fitur Lanjutan","LOW","advanced-","low"]];
+// [berkas, judul ID, ringkasan ID, keliru, benar, terverifikasi?]
+const R=[
+["query-missing-indexes","Indeks di kolom WHERE dan JOIN","Filter/join di kolom tanpa indeks memaksa seq scan penuh yang makin berat seiring tabel tumbuh. Indeks sisi foreign key selalu.","select * from orders\nwhere customer_id = 123;\n-- Seq Scan, cost s.d. 25000","create index orders_customer_id_idx\n  on orders (customer_id);\n-- Index Scan, cost ~8",1],
+["query-composite-indexes","Indeks komposit sesuai urutan filter","Satu indeks multi-kolom melayani filter gabungan; kolom kesetaraan dulu, lalu kolom rentang/urutan.","-- dua indeks terpisah,\n-- planner tetap menyaring ulang","create index on orders\n  (customer_id, created_at desc);"],
+["query-covering-indexes","Indeks covering dengan INCLUDE","Kolom yang hanya dibaca dimasukkan lewat INCLUDE agar index-only scan tanpa menyentuh heap.","create index on orders (customer_id);\n-- tetap fetch heap utk total","create index on orders (customer_id)\n  include (total, status);"],
+["query-partial-indexes","Indeks parsial untuk subset baris","Indeks hanya atas baris yang benar-benar diquery: lebih kecil, lebih cepat dirawat.","create index on orders (created_at);\n-- semua baris, termasuk arsip","create index on orders (created_at)\n  where status = 'pending';"],
+["query-index-types","Pilih tipe indeks yang tepat","B-tree untuk kesetaraan/rentang; GIN untuk array/JSONB/full-text; GiST untuk geometri/rentang.","-- b-tree untuk pencarian\n-- kandungan array: tak terpakai","create index on docs using gin (tags);"],
+["conn-pooling","Pooling koneksi (PgBouncer/Supavisor)","Koneksi Postgres mahal; pooler menampung banyak klien di sedikit koneksi server, krusial untuk serverless.","-- tiap fungsi serverless\n-- membuka koneksi langsung","-- arahkan aplikasi ke port pooler\n-- mode transaction"],
+["conn-limits","Batasi jumlah koneksi","max_connections besar menggerus memori per koneksi; batasi dan antrekan lewat pooler.","max_connections = 1000\n-- RAM habis untuk koneksi idle","max_connections = 100\n-- sisanya antre di pooler"],
+["conn-idle-timeout","Timeout koneksi & transaksi idle","Koneksi idle dalam transaksi menahan lock dan mencegah vacuum; putus dengan timeout.","-- transaksi terbuka lupa commit\n-- lock tertahan berjam-jam","set idle_in_transaction_session_timeout\n  = '60s';"],
+["conn-prepared-statements","Prepared statement vs pooler","Di mode transaction pooling, prepared statement bernama bisa bentrok antar klien; sesuaikan strategi.","prepare q as select ...;\n-- error di pooler transaction","-- pakai query berparameter\n-- tanpa prepare bernama"],
+["security-rls-basics","Dasar Row-Level Security","Aktifkan RLS dan tulis policy per operasi; tanpa policy, akses ditolak secara default.","-- tabel publik tanpa RLS:\n-- semua baris terbaca anon","alter table notes enable\n  row level security;\ncreate policy \"milik sendiri\"\n  on notes for select\n  using (auth.uid() = user_id);"],
+["security-rls-performance","Policy RLS yang tidak lambat","Bungkus auth.uid() dalam (select ...) agar dievaluasi sekali, dan indeks kolom policy.","using (auth.uid() = user_id)\n-- dievaluasi per baris","using ((select auth.uid()) = user_id)\n-- + indeks di user_id"],
+["security-privileges","Privilege seminimal mungkin","Cabut hak luas dari peran publik/anon; beri hanya yang dibutuhkan per tabel dan skema.","grant all on all tables\n  to anon;","grant select on products to anon;\nrevoke all on orders from anon;"],
+["schema-primary-keys","Primary key yang ringkas","PK monoton (bigint identity / UUIDv7) menjaga insert lokal di B-tree dan indeks sekunder kecil.","id uuid default gen_random_uuid()\n-- insert acak, fragmentasi indeks","id bigint generated always\n  as identity primary key"],
+["schema-data-types","Tipe data yang tepat","timestamptz bukan timestamp polos, numeric untuk uang, text tanpa batas artifisial.","harga float, dibuat timestamp\n-- galat pembulatan & zona waktu","harga numeric(12,2),\ndibuat timestamptz default now()"],
+["schema-foreign-key-indexes","Indeks di foreign key","Postgres tidak membuat indeks FK otomatis; tanpa itu delete/update induk memindai tabel anak.","-- FK tanpa indeks:\n-- delete customer = seq scan orders","create index on orders (customer_id);"],
+["schema-lowercase-identifiers","Identifier huruf kecil","Nama berhuruf besar memaksa kutip ganda di semua query; snake_case kecil konsisten.","create table \"OrderItems\" (...)\n-- wajib \"OrderItems\" selamanya","create table order_items (...)"],
+["schema-partitioning","Partisi tabel sangat besar","Partisi per rentang waktu membuat pruning, arsip, dan vacuum per potongan jauh lebih ringan.","-- satu tabel log 500 jt baris\n-- vacuum & query ikut berat","create table logs (...)\n  partition by range (created_at);"],
+["lock-short-transactions","Transaksi sependek mungkin","Transaksi panjang menahan lock dan snapshot; kerjakan di luar, commit cepat di dalam.","begin; -- panggil API eksternal\n-- ... baru update; commit;","-- panggil API dulu, lalu\nbegin; update ...; commit;"],
+["lock-skip-locked","SKIP LOCKED untuk antrean kerja","Worker mengambil job tanpa saling menunggu baris yang sedang dikunci worker lain.","select ... for update;\n-- worker lain ikut mengantre","select ... for update\n  skip locked limit 1;"],
+["lock-deadlock-prevention","Cegah deadlock dengan urutan lock","Kunci baris dalam urutan konsisten (mis. id menaik) di semua transaksi.","-- txn A kunci 1 lalu 2,\n-- txn B kunci 2 lalu 1: deadlock","-- selalu urut id menaik\norder by id for update"],
+["lock-advisory","Advisory lock untuk kunci aplikasi","Kunci logis di level aplikasi (mis. satu cron saja) tanpa tabel kunci buatan sendiri.","-- tabel locks + polling\n-- rawan basi saat proses mati","select pg_try_advisory_lock(42);"],
+["data-n-plus-one","Hindari query N+1","Satu query join/IN menggantikan satu query per baris dari loop aplikasi.","-- loop: select per order_id\n-- 100 order = 101 query","select ... from orders o\njoin items i on i.order_id = o.id;"],
+["data-batch-inserts","Insert massal dalam batch","Satu INSERT multi-baris / COPY jauh lebih cepat daripada insert satu-satu dalam loop.","-- 10.000 insert terpisah\n-- 10.000 round-trip","insert into t values (...),(...),...\n-- atau COPY dari stdin"],
+["data-pagination","Paginasi keyset, bukan OFFSET","OFFSET memindai baris yang dilewati; kursor keyset O(1) di kedalaman berapa pun.","select * from products\norder by id limit 20 offset 199980;\n-- memindai 200.000 baris","select * from products\nwhere id > 199980\norder by id limit 20;"],
+["data-upsert","Upsert atomik ON CONFLICT","Insert-or-update satu pernyataan atomik, bukan cek-lalu-tulis yang balapan.","-- select dulu, lalu insert/update\n-- race antar request","insert into t (...) values (...)\non conflict (id) do update\n  set ...;"],
+["monitor-explain-analyze","Baca EXPLAIN ANALYZE","Lihat rencana nyata: seq scan, estimasi meleset, dan node termahal sebelum mengoptimasi.","-- menebak-nebak indeks\n-- tanpa melihat rencana query","explain (analyze, buffers)\nselect ...;"],
+["monitor-pg-stat-statements","Pantau query termahal","pg_stat_statements meranking query menurut total waktu: optimasi yang paling berdampak dulu.","-- mengoptimasi query yang\n-- terasa lambat, bukan termahal","select query, total_exec_time\nfrom pg_stat_statements\norder by 2 desc limit 10;"],
+["monitor-vacuum-analyze","Vacuum & analyze berkala","Statistik basi menyesatkan planner; dead tuple menumpuk tanpa vacuum (autovacuum disetel).","-- autovacuum dimatikan\n-- tabel membengkak, plan kacau","-- biarkan autovacuum jalan;\nanalyze orders; -- setelah muat besar"],
+["advanced-jsonb-indexing","Indeks GIN untuk JSONB","Query kandungan JSONB butuh indeks GIN agar tidak seq scan seluruh dokumen.","where data @> '{\"a\":1}'\n-- tanpa indeks: seq scan","create index on t using gin (data);"],
+["advanced-full-text-search","Full-text search dengan tsvector","Kolom tsvector terindeks GIN menggantikan LIKE '%kata%' yang tak bisa memakai indeks.","where body ilike '%postgres%'\n-- seq scan selalu","where tsv @@ plainto_tsquery('postgres')\n-- + indeks GIN di tsv"]];
+const WHEN=["Menulis query SQL","Merancang skema","Memasang indeks / optimasi query","Meninjau masalah performa DB","Mengatur pooling / scaling koneksi","Bekerja dengan Row-Level Security"];
+const $=s=>document.querySelector(s);
+let filterCat=null,selected=R[0][0];
+const when=$("#when");
+WHEN.forEach(w=>{const b=document.createElement("button");b.className="chip";b.textContent=w;b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");
+  const n=when.querySelectorAll('[aria-pressed=true]').length;
+  $("#verdict").innerHTML=n?("<b>"+n+" situasi cocok.</b> Rujuk kategori prioritas di bawah, mulai dari dampak CRITICAL."):"Centang situasi yang sedang kamu hadapi — skill ini dirujuk saat menulis/meninjau query, skema, atau konfigurasi Postgres.";};
+ when.appendChild(b);});
+const tb=$("#cats tbody");
+CATS.forEach(c=>{const n=R.filter(r=>r[0].startsWith(c[3])).length;
+ const tr=document.createElement("tr");tr.dataset.prefix=c[3];
+ tr.innerHTML="<td>"+c[0]+"</td><td><b>"+c[1]+"</b></td><td><span class='imp "+c[4]+"'>"+c[2]+"</span></td><td><code>"+c[3]+"</code></td><td>"+n+" berkas</td>";
+ tr.onclick=()=>{filterCat=filterCat===c[3]?null:c[3];
+  tb.querySelectorAll("tr").forEach(x=>x.classList.toggle("on",x.dataset.prefix===filterCat));renderRules();};
+ tb.appendChild(tr);});
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function renderRules(){const q=$("#q").value.trim().toLowerCase();
+ const list=R.filter(r=>(!filterCat||r[0].startsWith(filterCat))&&(!q||(r[0]+" "+r[1]+" "+r[2]).toLowerCase().includes(q)));
+ $("#rules").innerHTML=list.length?list.map(r=>"<button class='rule"+(r[0]===selected?" on":"")+"' data-f='"+r[0]+"'><span><code>rules/"+r[0]+".md</code>"+(r[5]?" ★":"")+"<small>"+r[1]+"</small></span></button>").join(""):"<p style='padding:14px;color:var(--mut)'>Tidak ada aturan cocok. Longgarkan kata kunci / saringan kategori.</p>";
+ $("#count").textContent="Menampilkan "+list.length+" dari 30 aturan"+(filterCat?" · kategori "+filterCat:"");
+ document.querySelectorAll(".rule").forEach(b=>b.onclick=()=>{selected=b.dataset.f;renderRules();renderDetail();});}
+function renderDetail(){const r=R.find(x=>x[0]===selected);
+ const c=CATS.find(x=>r[0].startsWith(x[3]));
+ $("#detail").innerHTML="<div class='fn'>rules/"+r[0]+".md"+(r[5]?" ★ isi diverifikasi":"")+"</div><h3>"+r[1]+"</h3><p>"+r[2]+"</p>"
+ +"<div class='sql bad'><span class='tag'>Keliru</span><pre>"+esc(r[3])+"</pre></div>"
+ +"<div class='sql good'><span class='tag'>Benar</span><pre>"+esc(r[4])+"</pre></div>"
+ +"<div class='meta'>Kategori #"+c[0]+" "+c[1]+" · dampak kategori "+c[2]+(r[0]==="data-pagination"?" · dampak berkas MEDIUM-HIGH":"")+(r[5]?" · ringkasan dari isi berkas sumber":" · ringkasan dari nama berkas + kategori, SQL tulisan sendiri")+"</div>";}
+$("#q").addEventListener("input",renderRules);
+renderRules();renderDetail();
+const fmt=n=>Math.round(n).toLocaleString("id-ID");
+function simIndex(){const rows=Math.pow(10,+$("#rows").value),hit=100;
+ $("#rowsOut").textContent=fmt(rows)+" baris";
+ const seqCost=rows/40,idxCost=8.44;
+ $("#barSeq").style.width="100%";$("#barIdx").style.width=Math.max(1.2,Math.log10(idxCost)/Math.log10(seqCost)*100)+"%";
+ $("#valSeq").textContent=fmt(rows)+" dipindai";$("#valIdx").textContent=fmt(hit)+" baris";
+ $("#plan").textContent="Seq Scan on orders  (cost=0.00.."+seqCost.toFixed(2)+" rows="+hit+")\nIndex Scan using orders_customer_id_idx\n  (cost=0.42.."+idxCost+" rows="+hit+")\n→ cost turun ~"+fmt(seqCost/idxCost)+"× pada ukuran ini";}
+function simPage(){const page=Math.max(1,Math.round(Math.pow(10,+$("#page").value))),per=20,off=(page-1)*per;
+ $("#pageOut").textContent=fmt(page);
+ $("#barOff").style.width="100%";$("#barKey").style.width=Math.max(1.2,per/(off+per)*100)+"%";
+ $("#valOff").textContent=fmt(off+per)+" dipindai";$("#valKey").textContent=per+" baris";
+ $("#pageSql").textContent="-- OFFSET: lewati "+fmt(off)+" baris dulu\nselect * from products order by id\nlimit 20 offset "+off+";\n-- Keyset: lompat via indeks\nselect * from products where id > "+off+"\norder by id limit 20;";}
+$("#rows").addEventListener("input",simIndex);$("#page").addEventListener("input",simPage);
+simIndex();simPage();
 </script></body></html>

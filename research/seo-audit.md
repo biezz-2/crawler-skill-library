@@ -39,18 +39,34 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/seo-audit/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Kenapa tidak ranking? Periksa berurutan" — Teknis · on-page · internasional. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/seo-audit/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang gelombang 4 (2026-12-16) setelah demo lama dinilai AI slop
+(template kartu generik, interaksi hanya menggeser highlight, nol parameter
+sumber). Sumber dibaca ulang penuh hari itu (versi skill 1.2.0). Demo baru
+konsol audit interaktif Bahasa Indonesia: penilaian awal + metode schema
+(peringatan false-negative `web_fetch`/`curl`), masukan per lapisan
+prioritas 1–5 dengan ambang persis sumber (≤3 klik; LCP <2,5 dtk, INP
+<200 ms, CLS <0,1; title 50–60 dan meta 150–160 karakter dihitung saat
+mengetik; satu H1; kata kunci di 100 kata pertama; aturan hreflang
+self-reference/timbal-balik/`x-default`/kode valid/kanonis per locale),
+laporan langsung format keluaran sumber (prioritas teratas maks. 5, temuan
+masalah·dampak·bukti·perbaikan·prioritas, rencana aksi kritis/berdampak
+tinggi/quick wins/jangka panjang), salin/unduh Markdown, dan 4 skenario
+(traffic turun, e-commerce faceted, multi-bahasa hreflang rusak, sehat).
+Terverifikasi Chromium headless: skor/temuan 33/15, 30/15, 53/8, 100/0;
+overflow nol 360/390/1200. Bukti + vonis:
+`docs/screenshots/referensi-gelombang4/seo-audit/BANDING.md`
+(lama-desktop, baru-desktop 1200×800 = `demos/seo-audit/screenshot.png`,
+baru-mobile 390×844).
 
 ## Deviasi dari 1:1 + alasan
 
-1. Tidak ada situs yang diaudit; kerangka prioritasnya yang ditampilkan.
-2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
+1. Tidak ada crawl situs nyata; kondisi dimasukkan manual/skenario lalu
+   dinilai kerangka, ambang, dan format keluaran sumber.
+2. Skor kesehatan 0–100 adalah ringkasan demo; sumber tidak memberi skor
+   numerik (urutan prioritas dan dampaknya dari sumber).
+3. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
-3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
+4. Berkas pendukung sumber (referensi, evals) tidak disalin ke
    perpustakaan; tautan sumber di atas adalah rujukan resminya.
 
 ## Yang tidak terverifikasi

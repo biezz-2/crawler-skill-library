@@ -40,15 +40,33 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/systematic-debugging/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Empat fase, tanpa menebak" — Hukum besi: akar masalah sebelum perbaikan. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/systematic-debugging/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang 2026-12-16 (referensi gelombang 4); sumber dibuka ulang hari
+itu (SKILL.md + root-cause-tracing.md + defense-in-depth.md +
+condition-based-waiting.md). Demo lama dinilai AI slop: 5 kartu langkah yang
+di-highlight bergantian plus CSS sisa template tak terpakai
+(browser/sidebar/film/morph/dll.), tanpa bug yang diproses. Demo baru lab
+investigasi interaktif: skenario fiktif total belanja `NaN` saat kupon
+dikosongkan (refactor `parseKupon` return 0 → undefined), kode bug dijalankan
+nyata di browser, empat fase dikunci berurutan sesuai hukum besi — reproduksi
+3×, diff terakhir, instrumentasi 5 batas komponen, penelusuran mundur 5 lapis,
+analisis pola bekerja vs rusak, hipotesis "X karena Y" + uji satu variabel,
+tes gagal dulu, pilihan perbaikan dinilai (gejala/sekalian ditolak, sumber
+hijau), regresi 6 tes, defense-in-depth 4 lapis diuji tembus. Jalan pintas
+dihitung sebagai percobaan gagal; 3× memicu panel pertanyakan arsitektur.
+Ditambah detektor red flag heuristik dan lab condition-based waiting timer
+sungguhan (tidur tebakan 50 ms 3/10 vs waitFor polling 10 ms timeout 5000 ms
+10/10). Screenshot `demos/systematic-debugging/screenshot.png` (1200×800)
+diperbarui; bukti banding + verifikasi (alur 10/10, overflow 390 = 0, konsol
+bersih) di
+`docs/screenshots/referensi-gelombang4/systematic-debugging/BANDING.md`.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Demo menampilkan empat fasenya; skrip pendukung sumber tidak dijalankan.
+1. Skenario/kode/commit/angka lab fiktif orisinal; yang direplikasi hukum
+   besi, empat fase + kriteria selesainya, aturan 3+ perbaikan,
+   red flag/rasionalisasi, dan parameter teknik pendukung. Skrip
+   `find-polluter.sh` dan uji tekanan sumber tidak dijalankan/direplikasi
+   sebagai interaksi.
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
