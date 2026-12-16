@@ -12,7 +12,7 @@ plus `screenshot.png`-nya), flow, dan status verifikasi yang jujur. Statis, tanp
 ## Isi katalog saat ini
 
 127 entri: **web-ui 42 · video 23 · referensi 23 · motion-3d 22 · histori 17**.
-114 `verified`, 13 `partial`; fidelitas 116 "1:1 dengan deviasi tercatat",
+113 `verified`, 14 `partial`; fidelitas 116 "1:1 dengan deviasi tercatat",
 11 "partial terhalang", 0 terverifikasi 1:1 penuh.
 
 Catatan hitungan: daftar awal user menyebut 40 tautan; hitungan uniknya **43**
