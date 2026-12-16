@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game Browser One-Shot Three.js — pola satu prompt, demo sepeda prosedural</title>
+<title>Game Browser One-Shot Three.js — pola satu prompt, game sepeda Three.js playable</title>
 <style>
 *{box-sizing:border-box}:root{--ink:#20301f;--mut:#5f705c;--paper:#f7f3df;--sun:#e8a812;--green:#3e7d32;--red:#c23b2e;--line:#ddd3ae}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -11,12 +11,14 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;margin:18px 0 10px;letter-s
 h1 em{color:var(--green);font-style:normal}
 .lede{font-size:16.5px;line-height:1.6;max-width:50em;color:#3a4a38;margin:0 0 18px}
 .stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:18px}
-.scene{position:relative;border:2px solid var(--ink);background:#a8d8ea;overflow:hidden}
-canvas{display:block;width:100%;height:auto}
-.hud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:8px;font:800 14px ui-monospace,monospace;color:#20301f}
+.scene{position:relative;border:2px solid var(--ink);background:#9fd4ee;overflow:hidden;aspect-ratio:920/540}
+.scene canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:8px;font:800 14px ui-monospace,monospace;color:#20301f;pointer-events:none}
 .hud span{background:#f7f3dfd9;border:1.5px solid var(--ink);padding:5px 10px;border-radius:99px}
 .msg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#20301fe8;color:#f7f3df;
  padding:16px 22px;border-radius:12px;text-align:center;font-weight:700;line-height:1.5;display:none;max-width:86%}
+.flash{position:absolute;inset:0;background:radial-gradient(transparent 55%,rgba(194,59,46,.55));opacity:0;pointer-events:none;transition:opacity .12s}
+.stats{position:absolute;left:12px;bottom:10px;font:700 11px ui-monospace,monospace;color:#20301f;background:#f7f3dfb8;border:1px solid var(--ink);padding:4px 9px;border-radius:99px;pointer-events:none}
 .panel{background:#fffdf0;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
 .panel h2{margin:0;font-size:21px}.panel p{margin:0;font-size:14.5px;line-height:1.6;color:#3a4a38}
 .zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
@@ -25,7 +27,7 @@ blockquote footer{margin-top:8px;font:700 11px ui-monospace,monospace;color:var(
 .controls{display:flex;gap:8px;flex-wrap:wrap}
 button{font:700 14px system-ui,sans-serif;padding:11px 16px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--green)}button.primary{background:var(--green);border-color:var(--green);color:#fff}
-button.pad{flex:1;font-size:20px;padding:14px 0}
+button.pad{flex:1;font-size:20px;padding:14px 0;touch-action:none}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
 .card{border-top:3px solid var(--green);padding:14px 2px}.card h2{font-size:19px;margin:0 0 10px}
@@ -33,15 +35,18 @@ button.pad{flex:1;font-size:20px;padding:14px 0}
 code{font-family:ui-monospace,monospace;font-size:13px;background:#efe7c8;padding:1px 5px}
 footer.page{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;line-height:1.6;color:var(--mut)}
 @media(max-width:840px){.stage{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<header class="top"><span>Klaster game browser one-shot · Three.js · satu entri pola</span><span class="badge">Playable · prosedural</span></header>
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body><div class="wrap">
+<header class="top"><span>Klaster game browser one-shot · Three.js · satu entri pola</span><span class="badge">Three.js r160 · playable</span></header>
 <h1>Satu paragraf prompt, <em>satu game yang bisa dimainkan</em>.</h1>
-<p class="lede">Galeri Astra penuh klaim “one-shot”: game browser @theo, balap formula Three.js @mindblown_ai, RPG gotik dan dunia sepeda @TokenGremlin, scene Three.js @norio. Entri ini tidak meniru satu pun game itu — ia membuktikan polanya: dunia prosedural tanpa aset, loop jelas, kontrol langsung. Di bawah: bersepeda di jalan tanah berkelok melewati ladang bunga matahari, tiang listrik, dan pulau kastel melayang. Kumpulkan bunga, hindari batu.</p>
+<p class="lede">Galeri Astra penuh klaim “one-shot”: game browser @theo, balap formula Three.js @mindblown_ai, RPG gotik dan dunia sepeda @TokenGremlin, scene Three.js @norio. Entri ini tidak meniru satu pun game itu — ia membuktikan polanya dengan game Three.js sungguhan: dunia prosedural dari primitif tanpa satu pun file aset, ladang bunga matahari ter-<i>instance</i>, jalan tanah berkelok, tiang listrik berkabel, pulau kastel melayang, pesepeda berjubah merah. Kumpulkan bunga, hindari batu.</p>
 <div class="stage">
-<div class="scene">
-<canvas id="cv" width="920" height="540" aria-label="Game sepeda prosedural: jalan tanah, ladang bunga matahari, kastel melayang"></canvas>
+<div class="scene" id="scene">
 <div class="hud"><span id="score">Skor 0</span><span id="dist">0 m</span><span id="lives">♥♥♥</span></div>
+<div class="flash" id="flash"></div>
 <div class="msg" id="msg"></div>
+<div class="stats" id="stats">Three.js r160 · memuat…</div>
 </div>
 <aside class="panel">
 <span class="zone">Prompt yang dibagikan penulis</span>
@@ -52,14 +57,14 @@ footer.page{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;fo
 <p><b>Pola promptnya:</b> genre + stack + daftar elemen visual konkret + satu tuntutan mutu. Median prompt di galeri hanya 161 karakter — bukan spesifikasi teknis panjang.</p>
 <div class="controls"><button class="primary" id="start">Mulai / ulang</button><button id="pause">Jeda</button></div>
 <div class="controls"><button class="pad" id="left" aria-label="Ke kiri">◀</button><button class="pad" id="right" aria-label="Ke kanan">▶</button></div>
-<p>Kontrol: <b>← →</b> atau <b>A/D</b>, tombol di atas untuk sentuh. Kecepatan naik tiap 250 m. Tabrakan batu = hilang satu hati.</p>
+<p>Kontrol: <b>← →</b> atau <b>A/D</b>, tombol di atas untuk sentuh. Kecepatan naik tiap 250 m. Bunga matahari bonus +25 skor, tabrakan batu = hilang satu hati.</p>
 </aside></div>
 
 <div class="cols">
 <section class="card"><h2>Resep pola one-shot (yang bisa diulang)</h2><ol>
-<li><b>Satu file, stack disebut di prompt:</b> Three.js via CDN import map versi dipin, atau canvas seperti demo offline ini.</li>
-<li><b>Dunia dari primitif:</b> bukit, tiang, bunga, kastel semua geometri berkode — nol file aset, nol lisensi gambar.</li>
-<li><b>Dunia bergerak, pemain diam:</b> objek didaur ulang (object pool), kecepatan naik perlahan.</li>
+<li><b>Satu file, stack disebut di prompt:</b> Three.js via import map versi dipin (demo ini: r160 di-<i>vendor</i> lokal <code>vendor/three.module.min.js</code>, MIT, agar tetap jalan offline).</li>
+<li><b>Dunia dari primitif:</b> bukit, tiang, bunga, kastel, pesepeda semua geometri berkode — nol file aset, nol lisensi gambar.</li>
+<li><b>Dunia bergerak, pemain diam:</b> segmen jalan, bunga, pohon, tiang didaur ulang (object pool + <code>InstancedMesh</code>), kecepatan naik perlahan, fog menyamarkan ujung dunia.</li>
 <li><b>Loop 10 detik pertama jelas:</b> kumpulkan X, hindari Y, skor terlihat, kalah mungkin.</li>
 <li><b>Verifikasi dimainkan:</b> buka, main 60 detik, cek tabrakan/skor/game-over — bukan percaya video.</li></ol></section>
 <section class="card"><h2>Klaster sumber (metadata galeri)</h2><ul>
@@ -69,175 +74,458 @@ footer.page{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;fo
 <li>@norio — scene Three.js “under 40 minutes, one shot”, penulis sendiri mencatat sign terbalik &amp; Z-fighting.</li>
 <li>Klaim waktu/quota/model adalah klaim penulis; belum terverifikasi.</li></ul></section>
 <section class="card"><h2>Batas jujur</h2><ul>
-<li>Game ini orisinal prosedural canvas (offline), <b>bukan</b> game penulis mana pun dan bukan Three.js — stack aslinya dicatat, demo memilih canvas agar satu file tanpa CDN.</li>
+<li>Game ini orisinal prosedural Three.js, <b>bukan</b> game penulis mana pun; elemen visualnya mengikuti daftar di prompt @TokenGremlin, bukan aset/level-nya.</li>
 <li>Tidak ada IP pihak ketiga: kastel generik, tanpa merek game balap.</li>
-<li>Fidelitas: <b>partial terhalang</b> — game/video sumber tidak dimainkan/ditonton; yang direkreasi polanya.</li></ul></section>
+<li>Fidelitas: <b>partial terhalang</b> — game/video sumber tidak dimainkan/ditonton; yang direkreasi polanya. Cek ulang 2026-12-16: <code>data.json</code> galeri kini menjawab HTTP 402, jadi metadata tidak bisa diverifikasi ulang dari sumber hidup.</li></ul></section>
 </div>
-<footer class="page">Atribusi: metadata galeri Astra (data.json diperbarui 2026-12-13, dibuka 2026-12-15) untuk @theo, @mindblown_ai, @TokenGremlin, @norio, @skirano. Prompt dikutip pendek berkredit sesuai dossier <code>research/oneshot-threejs-browser-game.md</code>; video/game penulis tidak disalin.</footer>
+<footer class="page">Atribusi: metadata galeri Astra (data.json diperbarui 2026-12-13, dibuka 2026-12-15; dicek ulang 2026-12-16 → HTTP 402) untuk @theo, @mindblown_ai, @TokenGremlin, @norio, @skirano. Prompt dikutip pendek berkredit sesuai dossier <code>research/oneshot-threejs-browser-game.md</code>; video/game penulis tidak disalin. Three.js r160 © Three.js Authors, lisensi MIT di <code>vendor/LICENSE</code>.</footer>
 </div>
-<script>
-const cv=document.getElementById('cv'),x=cv.getContext('2d'),$=id=>document.getElementById(id);
-let run=false,paused=false,over=false,t=0,dist=0,attract=0,score=0,lives=3,speed=3.2,px=0,steer=0,spawn=0,last=0;
-/* Object pool item: 14 objek dibuat sekali, dipakai ulang tiap spawn
-   (klaim SKILL.md langkah 4 kini benar-benar dibuktikan demo). */
-const POOL=Array.from({length:14},()=>({active:false,z:0,lane:0,type:'flower'}));
-function reset(){dist=0;score=0;lives=3;speed=3.2;px=0;POOL.forEach(it=>it.active=false);spawn=0;over=false;paused=false;run=true;$('pause').textContent='Jeda';$('msg').style.display='none';}
-/* Jarak dunia untuk menggambar: mode atraksi memakai attract sendiri,
-   HUD dist tetap 0 m sampai permainan dimulai. */
-const world=()=>run?dist:attract;
-function roadCenter(z){const d=world();return 460+Math.sin((d+z)*0.012)*120+Math.sin((d+z)*0.004)*60;}
-function draw(){
- const W=920,H=540,horizon=210;
- const sky=x.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,'#4ea8e0');sky.addColorStop(.6,'#9fd4ee');sky.addColorStop(1,'#dff2e4');
- x.fillStyle=sky;x.fillRect(0,0,W,horizon+2);
- // pulau kastel melayang
- const cx=690+Math.sin(t*.0004)*8,cy=86+Math.sin(t*.0011)*5;
- x.fillStyle='#8a7a5c';x.beginPath();x.moveTo(cx-72,cy+34);x.lineTo(cx+72,cy+34);x.lineTo(cx+18,cy+86);x.lineTo(cx-24,cy+86);x.closePath();x.fill();
- x.fillStyle='#5d8a4a';x.fillRect(cx-78,cy+24,156,14);
- x.fillStyle='#e8e0cc';x.fillRect(cx-34,cy-34,68,60);x.fillRect(cx-58,cy-14,22,40);x.fillRect(cx+38,cy-20,22,46);
- x.fillStyle='#7a4a8a';
- [[-38,76,-34,-66],[-62,30,-14,-36],[34,30,-20,-42]].forEach(r=>{
-   x.beginPath();x.moveTo(cx+r[0],cy+r[2]);x.lineTo(cx+r[0]+r[1]/2,cy+r[3]);
-   x.lineTo(cx+r[0]+r[1],cy+r[2]);x.closePath();x.fill();});
- x.fillStyle='#3a2f4a';x.fillRect(cx-7,cy+2,14,24);
- x.fillStyle='#ffd968';[[-24,-18],[16,-24],[-50,-2],[46,-8],[0,-46]].forEach(w=>x.fillRect(cx+w[0],cy+w[1],6,9));
- x.strokeStyle='#3a2f4a';x.lineWidth=2.4;x.beginPath();x.moveTo(cx-4,cy-66);x.lineTo(cx-4,cy-86);x.stroke();
- x.fillStyle='#c23b2e';x.beginPath();x.moveTo(cx-4,cy-86);
- x.quadraticCurveTo(cx+12,cy-82+Math.sin(t*.01)*3,cx+24,cy-78);x.lineTo(cx-4,cy-72);x.closePath();x.fill();
- const sun=x.createRadialGradient(128,74,8,128,74,120);
- sun.addColorStop(0,'rgba(255,236,170,.95)');sun.addColorStop(.25,'rgba(255,214,110,.55)');sun.addColorStop(1,'rgba(255,214,110,0)');
- x.fillStyle=sun;x.fillRect(0,0,300,220);
- x.fillStyle='#fff3c4';x.beginPath();x.arc(128,74,30,0,7);x.fill();
- // awan volumetrik sederhana: gumpalan bertumpuk + bayangan bawah, hanyut pelan
- [[150,58,1],[430,42,.8],[600,120,.62],[60,132,.7]].forEach((c,i)=>{
-   const drift=((t*.006*(i+1))%1100)-90, bx=c[0]+drift*.12, sc=c[2];
-   x.fillStyle='rgba(140,175,205,.8)';
-   [[0,10,58,17],[38,14,44,14],[-42,14,40,13]].forEach(o=>{x.beginPath();x.ellipse(bx+o[0]*sc,c[1]+o[1]*sc,o[2]*sc,o[3]*sc,0,0,7);x.fill();});
-   x.fillStyle='rgba(255,255,255,.94)';
-   [[0,0,56,20],[36,4,42,16],[-40,5,38,15],[8,-13,34,16]].forEach(o=>{x.beginPath();x.ellipse(bx+o[0]*sc,c[1]+o[1]*sc,o[2]*sc,o[3]*sc,0,0,7);x.fill();});});
- // bukit dua lapis: jauh pucat berkabut, dekat hijau pekat
- x.fillStyle='#a9cfa0';x.beginPath();x.moveTo(0,horizon);
- for(let i=0;i<=W;i+=40)x.lineTo(i,horizon-58-Math.sin(i*.007+5)*30-Math.sin(i*.003)*16);
- x.lineTo(W,horizon);x.closePath();x.fill();
- x.fillStyle='#6fa85c';x.beginPath();x.moveTo(0,horizon);
- for(let i=0;i<=W;i+=40)x.lineTo(i,horizon-26-Math.sin(i*.011+2)*22-Math.sin(i*.004)*14);
- x.lineTo(W,horizon);x.closePath();x.fill();
- const fld=x.createLinearGradient(0,horizon,0,H);fld.addColorStop(0,'#8fc473');fld.addColorStop(1,'#5d9c4a');
- x.fillStyle=fld;x.fillRect(0,horizon,W,H-horizon);
- // ladang: baris bunga matahari perspektif
- for(let row=0;row<16;row++){
-   const z=((row*46+(world()*8)%46))/736, yy=horizon+Math.pow(z,1.7)*(H-horizon), sc=.25+z*1.5;
-   const rc=roadCenter(z*520), rw=26+z*250;
-   for(let s=-1;s<=1;s+=2)for(let k=0;k<7;k++){
-     const fx=rc+s*(rw+34+k*(30+z*66)+((row*37+k*53)%23)), fy=yy+((k*29+row*13)%17)-8;
-     if(fx<-20||fx>W+20)continue;
-     x.strokeStyle='#3e7d32';x.lineWidth=2*sc;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx,fy-15*sc);x.stroke();
-     x.fillStyle='#e8a812';for(let p=0;p<8;p++){const a=p/8*6.283;
-       x.beginPath();x.ellipse(fx+Math.cos(a)*6*sc,fy-18*sc+Math.sin(a)*6*sc,4.6*sc,2.6*sc,a,0,7);x.fill();}
-     x.fillStyle='#6b4423';x.beginPath();x.arc(fx,fy-18*sc,4.4*sc,0,7);x.fill();
-   }
+
+<script type="module">
+import * as THREE from 'three';
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+/* RNG ber-seed: tata letak dunia bisa direproduksi (?seed=) untuk QA/screenshot. */
+let seed=(parseInt(q.get('seed'))||20261216)>>>0;
+const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
+const rr=(a,b)=>a+rnd()*(b-a);
+
+/* ---------- renderer / scene: setting eksplisit (SKILL langkah 6) ---------- */
+const sceneEl=$('scene');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+sceneEl.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xcfe8dd,55,165);
+const camera=new THREE.PerspectiveCamera(58,920/540,.1,420);
+const hemi=new THREE.HemisphereLight(0xbfe3ff,0x6f9c52,.95);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1cf,2.5);
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-26;sun.shadow.camera.right=26;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-14;
+sun.shadow.camera.near=1;sun.shadow.camera.far=90;sun.shadow.bias=-0.0006;
+scene.add(sun,sun.target);
+
+/* Langit gradien (shader dome) — warna horizon = warna fog. */
+const sky=new THREE.Mesh(new THREE.SphereGeometry(300,24,14),new THREE.ShaderMaterial({
+ side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 vP;void main(){float h=normalize(vP).y;
+  vec3 c=mix(vec3(.81,.91,.87),vec3(.36,.66,.90),smoothstep(0.,.5,h));
+  c=mix(c,vec3(.98,.93,.78),pow(max(0.,1.-abs(h-.03)*6.),2.)*.55);
+  gl_FragColor=vec4(c,1.);}`}));
+scene.add(sky);
+/* Matahari + glow prosedural (canvas radial). */
+function glowTexture(inner,outer){const c=document.createElement('canvas');c.width=c.height=128;
+ const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,2,64,64,64);
+ gr.addColorStop(0,inner);gr.addColorStop(1,outer);g.fillStyle=gr;g.fillRect(0,0,128,128);
+ return new THREE.CanvasTexture(c);}
+const sunSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture('rgba(255,246,200,1)','rgba(255,214,110,0)'),depthWrite:false,fog:false}));
+sunSprite.scale.set(90,90,1);scene.add(sunSprite);
+
+/* ---------- util geometri ---------- */
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.92,metalness:0,...o});
+function merged(parts){ /* gabung primitif tertransformasi jadi satu geometri */
+ let pos=[],nor=[],uv=[];
+ for(const[geo,m4]of parts){const g=geo.toNonIndexed();g.applyMatrix4(m4);
+  pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);
+  if(g.attributes.uv)uv.push(...g.attributes.uv.array);}
+ const out=new THREE.BufferGeometry();
+ out.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ out.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+ if(uv.length)out.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ return out;}
+const T=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx)=>new THREE.Matrix4()
+ .compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz));
+function tubeBetween(a,b,r,mat){const d=new THREE.Vector3().subVectors(b,a),len=d.length();
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,8),mat);
+ m.position.copy(a).addScaledVector(d,.5);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;return m;}
+function setTube(m,a,b){const d=new THREE.Vector3().subVectors(b,a);
+ m.scale.set(1,d.length(),1);m.position.copy(a).addScaledVector(d,.5);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+/* ---------- lintasan: jalan tanah berkelok ---------- */
+const curve=s=>Math.sin(s*.012)*7+Math.sin(s*.0043+1.7)*5;
+const curveSlope=s=>(curve(s+2)-curve(s-2))/4;
+function dirtTexture(){const c=document.createElement('canvas');c.width=c.height=256;
+ const g=c.getContext('2d');g.fillStyle='#c39a5e';g.fillRect(0,0,256,256);
+ for(let i=0;i<2600;i++){g.fillStyle=['#b3894e','#d2ab72','#a87f47','#dcbc86'][i%4];
+  g.fillRect(rnd()*256,rnd()*256,2.4,2.4);}
+ g.fillStyle='rgba(120,88,48,.5)';g.fillRect(52,0,26,256);g.fillRect(178,0,26,256); /* bekas roda */
+ g.fillStyle='rgba(90,64,34,.65)';g.fillRect(0,0,7,256);g.fillRect(249,0,7,256);   /* tepi */
+ for(let i=0;i<70;i++){g.fillStyle='#8d8578';g.beginPath();
+  g.arc(rnd()<.5?rr(2,14):rr(242,254),rnd()*256,rr(1.6,3.4),0,7);g.fill();}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
+const SEG=4,SEG_N=42,SPAN=SEG*SEG_N;
+const roadMats=[M(0xffffff,{map:dirtTexture()}),M(0xf2e4c8,{map:dirtTexture()})];
+const roadGeo=new THREE.PlaneGeometry(7.4,SEG+.35);
+const roadSegs=[];
+for(let i=0;i<SEG_N;i++){const m=new THREE.Mesh(roadGeo,roadMats[i%2]);
+ m.rotation.x=-Math.PI/2;m.receiveShadow=true;m.userData.s=i*SEG;scene.add(m);roadSegs.push(m);}
+/* Tanah dasar + petak ladang */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(420,420),M(0x74ad54));
+ground.rotation.x=-Math.PI/2;ground.position.y=-.06;ground.receiveShadow=true;scene.add(ground);
+const patchGeo=new THREE.PlaneGeometry(1,1);
+const patches=new THREE.InstancedMesh(patchGeo,M(0xffffff),36);
+patches.receiveShadow=true;scene.add(patches);
+const patchData=Array.from({length:36},(_,i)=>({s:i*(SPAN/36)+rr(0,4),
+ side:i%2?1:-1,off:rr(16,44),w:rr(16,34),l:rr(12,26),
+ col:new THREE.Color().setHSL(rr(.19,.3),rr(.45,.65),rr(.34,.48))}));
+patchData.forEach((p,i)=>patches.setColorAt(i,p.col));
+
+/* ---------- ladang bunga matahari (InstancedMesh) ---------- */
+const FLOWERS=170;
+const stemGeo=merged([[new THREE.CylinderGeometry(.035,.05,1.5,6),T(0,.75,0)],
+ [new THREE.ConeGeometry(.3,.7,6),T(.22,.62,0,0,0,-1.1,1,1,.35)]]); /* batang + daun */
+const petalParts=[];for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
+ petalParts.push([new THREE.ConeGeometry(.11,.42,5),
+  T(Math.cos(a)*.34,1.58+Math.sin(a)*.34,0,0,0,a-Math.PI/2,1,1,.38)]);}
+const petalGeo=merged(petalParts);
+const centerGeo=merged([[new THREE.CylinderGeometry(.27,.27,.1,14),T(0,1.58,.03,Math.PI/2)],
+ [new THREE.SphereGeometry(.2,10,8),T(0,1.58,.06,0,0,0,1,1,.55)]]);
+const stems=new THREE.InstancedMesh(stemGeo,M(0x3e7d32),FLOWERS);
+const petals=new THREE.InstancedMesh(petalGeo,M(0xf2b01e,{emissive:0x6b4a00,emissiveIntensity:.35}),FLOWERS);
+const centers=new THREE.InstancedMesh(centerGeo,M(0x6b4423),FLOWERS);
+stems.castShadow=true;scene.add(stems,petals,centers);
+const flowerData=Array.from({length:FLOWERS},()=>({s:rr(0,SPAN),
+ side:rnd()<.5?-1:1,off:rr(5.2,30),sc:rr(.85,1.6),ph:rr(0,6.28),tilt:rr(-.16,.16)}));
+/* Rumpun rumput */
+const GRASS=240,grass=new THREE.InstancedMesh(
+ merged([[new THREE.ConeGeometry(.24,.75,6),T(0,.34,0)],
+         [new THREE.ConeGeometry(.17,.55,6),T(.2,.25,.08,0,0,-.4)],
+         [new THREE.ConeGeometry(.15,.5,6),T(-.18,.23,-.05,0,0,.45)]]),M(0xffffff),GRASS);
+scene.add(grass);
+const grassData=Array.from({length:GRASS},()=>({s:rr(0,SPAN),side:rnd()<.5?-1:1,
+ off:rr(4.1,26),sc:rr(.7,1.7),ph:rr(0,6.28)}));
+grassData.forEach((g,i)=>grass.setColorAt(i,new THREE.Color().setHSL(rr(.26,.34),.6,rr(.3,.45))));
+
+/* ---------- bukit, pohon, tiang listrik ---------- */
+const hills=[];
+for(let i=0;i<16;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),
+  M(new THREE.Color().setHSL(rr(.28,.36),.5,rr(.3,.42)).getHex(),{flatShading:true}));
+ h.scale.set(rr(26,52),rr(7,15),rr(20,36));h.userData={s:i*(SPAN/16)+rr(0,8),
+ side:i%2?1:-1,off:rr(48,86)};scene.add(h);hills.push(h);}
+const trunkMat=M(0x6b4a2f),leafMats=[M(0x4a8a3c,{flatShading:true}),M(0x5da04a,{flatShading:true}),M(0x3e7d32,{flatShading:true})];
+const trees=[];
+for(let i=0;i<18;i++){const g=new THREE.Group();
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.26,1.9,7),trunkMat);
+ trunk.position.y=.95;trunk.castShadow=true;g.add(trunk);
+ const fol=new THREE.Mesh(merged([0,1,2].map(k=>
+  [new THREE.IcosahedronGeometry(rr(.95,1.45),0),T(rr(-.55,.55),2.3+k*.72,rr(-.55,.55))])),leafMats[i%3]);
+ fol.castShadow=true;g.add(fol);
+ const sc=rr(.9,1.7);g.scale.setScalar(sc);
+ g.userData={s:i*(SPAN/18)+rr(0,6),side:rnd()<.5?-1:1,off:rr(8,30)};
+ scene.add(g);trees.push(g);}
+const poleGeo=merged([[new THREE.CylinderGeometry(.13,.19,8.6,8),T(0,4.3,0)],
+ [new THREE.BoxGeometry(2.7,.18,.18),T(0,7.9,0)],[new THREE.BoxGeometry(2,.15,.15),T(0,7.05,0)],
+ [new THREE.CylinderGeometry(.09,.09,.34,6),T(-1.2,8.12,0)],
+ [new THREE.CylinderGeometry(.09,.09,.34,6),T(1.2,8.12,0)],
+ [new THREE.CylinderGeometry(.09,.09,.34,6),T(0,8.12,0)]]);
+const poleMat=M(0x4a3826),poles=[];
+for(let i=0;i<10;i++){const p=new THREE.Mesh(poleGeo,poleMat);p.castShadow=true;
+ p.userData.s=i*18;scene.add(p);poles.push(p);}
+/* Kabel catenary antar tiang (2 jalur, diperbarui tiap frame) */
+const WIRE_PTS=10,wirePos=new Float32Array(2*9*(WIRE_PTS-1)*2*3);
+const wireGeo=new THREE.BufferGeometry();
+wireGeo.setAttribute('position',new THREE.BufferAttribute(wirePos,3));
+scene.add(new THREE.LineSegments(wireGeo,new THREE.LineBasicMaterial({color:0x2c241c})));
+
+/* ---------- awan + pulau kastel melayang ---------- */
+const cloudMat=M(0xffffff,{flatShading:true,emissive:0x8899aa,emissiveIntensity:.25});
+const clouds=[];
+for(let i=0;i<9;i++){const parts=[];const n=4+Math.floor(rnd()*3);
+ for(let k=0;k<n;k++)parts.push([new THREE.SphereGeometry(rr(1.6,3.2),10,8),
+  T(k*rr(1.8,2.6)-n,rr(-.4,.7),rr(-1,1),0,0,0,1,.55,1)]);
+ const c=new THREE.Mesh(merged(parts),cloudMat);
+ c.userData={x:rr(-90,90),y:rr(24,42),z:rr(-170,-60),v:rr(.25,.7)};
+ scene.add(c);clouds.push(c);}
+function buildCastle(){const g=new THREE.Group();
+ const rock=new THREE.Mesh(new THREE.ConeGeometry(9.5,19,9),M(0x8a7a5c,{flatShading:true}));
+ rock.rotation.x=Math.PI;rock.position.y=-9;g.add(rock);
+ const top=new THREE.Mesh(new THREE.CylinderGeometry(11.4,10.2,2,9),M(0x5d9c4a,{flatShading:true}));
+ top.position.y=.6;g.add(top);
+ const wall=M(0xe8e0cc),roof=M(0x7a4a8a,{flatShading:true}),win=M(0xffd968,{emissive:0xffb52e,emissiveIntensity:1.6});
+ const keep=new THREE.Mesh(new THREE.BoxGeometry(9,10,8),wall);keep.position.y=6.4;g.add(keep);
+ const keepRoof=new THREE.Mesh(new THREE.ConeGeometry(7.4,5.4,4),roof);
+ keepRoof.position.y=14.1;keepRoof.rotation.y=Math.PI/4;g.add(keepRoof);
+ [[-6.4,-2.6,13],[6.4,-2.6,11],[-6.4,3.4,9.5],[6.4,3.4,15]].forEach(([x,z,h])=>{
+  const tw=new THREE.Mesh(new THREE.CylinderGeometry(2,2.3,h,10),wall);
+  tw.position.set(x,h/2+1.4,z);g.add(tw);
+  const rf=new THREE.Mesh(new THREE.ConeGeometry(2.9,4.4,10),roof);
+  rf.position.set(x,h+3.6,z);g.add(rf);});
+ const wins=[];for(let i=0;i<14;i++)wins.push([new THREE.PlaneGeometry(.85,1.3),T(rr(-3.6,3.6),rr(3.4,10),4.03)]);
+ g.add(new THREE.Mesh(merged(wins),win));
+ const door=new THREE.Mesh(new THREE.PlaneGeometry(2,3.4),M(0x3a2f4a));
+ door.position.set(0,3.1,4.03);g.add(door);
+ const pines=[];for(let i=0;i<6;i++){const a=rr(0,6.28);
+  pines.push([new THREE.ConeGeometry(1.1,3,7),T(Math.cos(a)*9,3,Math.sin(a)*9)]);}
+ g.add(new THREE.Mesh(merged(pines),M(0x3e7d32,{flatShading:true})));
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,4.6,6),M(0x3a2f4a));
+ pole.position.y=18.6;g.add(pole);
+ const flagGeo=new THREE.PlaneGeometry(2.6,1.1,8,1);flagGeo.translate(1.3,0,0);
+ const flag=new THREE.Mesh(flagGeo,M(0xc23b2e,{side:THREE.DoubleSide}));
+ flag.position.y=20.3;g.add(flag);g.userData.flag=flag;
+ const fall=new THREE.Mesh(new THREE.PlaneGeometry(2.6,17),
+  new THREE.MeshBasicMaterial({color:0xbfe6ff,transparent:true,opacity:.4,side:THREE.DoubleSide,depthWrite:false}));
+ fall.position.set(3.5,-8,7.5);g.add(fall);
+ return g;}
+const castle=buildCastle();scene.add(castle);
+/* Pegunungan jauh */
+const mounts=[];
+for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(rr(34,58),rr(26,46),6),
+ M(0x7fa8a0,{flatShading:true}));m.userData={x:-150+i*48+rr(-8,8)};
+ scene.add(m);mounts.push(m);}
+
+/* ---------- pesepeda berjubah merah (primitif) ---------- */
+const rider=new THREE.Group();rider.scale.setScalar(1.14);scene.add(rider);
+const skin=M(0xe8b48a),shirt=M(0x31597a),pants=M(0x26303a),frameMat=M(0x8a2f24,{roughness:.5,metalness:.35});
+function wheel(){const g=new THREE.Group();
+ const tire=new THREE.Mesh(new THREE.TorusGeometry(.42,.05,10,28),M(0x22262b,{roughness:.6}));
+ tire.castShadow=true;g.add(tire);
+ const sp=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+  sp.push(0,0,0,Math.cos(a)*.4,Math.sin(a)*.4,0);}
+ const sg=new THREE.BufferGeometry();
+ sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+ g.add(new THREE.LineSegments(sg,new THREE.LineBasicMaterial({color:0xb9c2c9})));
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.12,8),frameMat);
+ hub.rotation.z=Math.PI/2;g.add(hub);return g;}
+const wheelF=wheel(),wheelR=wheel();
+wheelF.position.set(0,.42,-.64);wheelR.position.set(0,.42,.58);
+rider.add(wheelF,wheelR);
+const crank=V(0,.42,.04),seat=V(0,1.04,.34),headTube=V(0,1.02,-.54);
+[[crank,seat],[seat,headTube],[headTube,crank],[crank,V(0,.42,.58)],
+ [seat,V(0,.42,.58)],[headTube,V(0,.42,-.64)]].forEach(([a,b])=>rider.add(tubeBetween(a,b,.035,frameMat)));
+const bar=tubeBetween(V(-.3,1.08,-.56),V(.3,1.08,-.56),.028,M(0x333a42,{metalness:.5,roughness:.4}));
+rider.add(bar);
+const saddle=new THREE.Mesh(new THREE.BoxGeometry(.2,.07,.34),M(0x4a3220));
+saddle.position.copy(seat).y+=.05;rider.add(saddle);
+const body=new THREE.Group();rider.add(body);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.215,.52,6,12),shirt);
+torso.position.set(0,1.38,.08);torso.rotation.x=.72;torso.castShadow=true;body.add(torso);
+const hips=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),pants);
+hips.position.set(0,1.14,.32);hips.scale.set(1,.82,1);body.add(hips);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.195,16,12),skin);
+head.position.set(0,1.76,-.16);head.castShadow=true;body.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),M(0x3a2a1c));
+hair.position.set(0,1.8,-.1);hair.scale.set(1,.82,1);body.add(hair);
+const hatMat=M(0xe8dcc0);
+const brim=new THREE.Mesh(new THREE.CylinderGeometry(.34,.36,.035,20),hatMat);
+brim.position.set(0,1.9,-.17);brim.rotation.x=.14;body.add(brim);
+const crown=new THREE.Mesh(new THREE.CylinderGeometry(.17,.2,.17,16),hatMat);
+crown.position.set(0,1.99,-.19);crown.rotation.x=.14;body.add(crown);
+[-1,1].forEach(s=>{ /* lengan ke setang */
+ body.add(tubeBetween(V(s*.23,1.56,-.02),V(s*.32,1.3,-.3),.075,shirt));
+ body.add(tubeBetween(V(s*.32,1.3,-.3),V(s*.29,1.08,-.55),.06,skin));});
+const legGeo=new THREE.CylinderGeometry(.085,.07,1,8),shinGeo=new THREE.CylinderGeometry(.065,.05,1,8);
+const legs=[-1,1].map(s=>{const thigh=new THREE.Mesh(legGeo,pants),
+ shin=new THREE.Mesh(shinGeo,skin),shoe=new THREE.Mesh(new THREE.BoxGeometry(.11,.07,.3),M(0xf0ead8));
+ thigh.castShadow=shin.castShadow=true;body.add(thigh,shin,shoe);return{s,thigh,shin,shoe};});
+/* Jubah merah: plane berombak tiap frame */
+const capeGeo=new THREE.PlaneGeometry(.6,.95,7,10);capeGeo.translate(0,-.475,0);
+const capeBase=capeGeo.attributes.position.array.slice();
+const cape=new THREE.Mesh(capeGeo,M(0xc23b2e,{side:THREE.DoubleSide,roughness:.85}));
+cape.position.set(0,1.6,.16);cape.rotation.x=-1.28;cape.castShadow=true;body.add(cape);
+/* Debu roda belakang */
+const DUST=110,dustPos=new Float32Array(DUST*3),dustVel=[];
+const dustGeo=new THREE.BufferGeometry();
+dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd8bc8a,size:.14,
+ transparent:true,opacity:.75,depthWrite:false}));
+scene.add(dust);
+for(let i=0;i<DUST;i++){dustVel.push({life:rnd(),vx:0,vy:0,vz:0});dustPos[i*3+1]=-5;}
+
+/* ---------- item pool: bunga bonus / batu (14 objek, dipakai ulang) ---------- */
+const POOL_N=18,pool=[];
+const rockGeo=new THREE.DodecahedronGeometry(.58,0),rockMat=M(0x7d7d78,{flatShading:true});
+for(let i=0;i<POOL_N;i++){const g=new THREE.Group();
+ const bonus=new THREE.Group();
+ const bStem=new THREE.Mesh(stemGeo,M(0x3e7d32));bStem.scale.setScalar(1.25);bonus.add(bStem);
+ const bHead=new THREE.Group();bHead.position.y=1.98;
+ const bPetals=new THREE.Mesh(petalGeo,M(0xffc21e,{emissive:0x8a5c00,emissiveIntensity:.55}));
+ bPetals.position.y=-1.58;bPetals.scale.setScalar(1.45);bHead.add(bPetals);
+ const bCenter=new THREE.Mesh(centerGeo,M(0x6b4423));
+ bCenter.position.y=-1.58;bCenter.scale.setScalar(1.45);bHead.add(bCenter);
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({
+  map:glowTexture('rgba(255,220,120,.9)','rgba(255,190,60,0)'),depthWrite:false,transparent:true}));
+ glow.scale.set(3.4,3.4,1);bHead.add(glow);bonus.add(bHead);
+ const rock=new THREE.Group();
+ const r1=new THREE.Mesh(rockGeo,rockMat);r1.position.y=.42;r1.castShadow=true;rock.add(r1);
+ const r2=new THREE.Mesh(rockGeo,M(0x9a9a94,{flatShading:true}));
+ r2.scale.setScalar(.55);r2.position.set(.5,.24,.25);r2.castShadow=true;rock.add(r2);
+ g.add(bonus,rock);g.visible=false;scene.add(g);
+ pool.push({g,bonus,bHead,rock,active:false,s:0,lane:0,type:'flower',hit:false});}
+
+/* ---------- state permainan ---------- */
+let run=false,paused=false,over=false,dist=0,attract=0,score=0,lives=3,
+ speed=9,px=0,steer=0,spawnT=0,invuln=0,shake=0,pedal=0,tGlob=0;
+const LANES=[-0.72,0,0.72];
+function reset(){dist=0;score=0;lives=3;speed=9;px=0;spawnT=.4;over=false;paused=false;run=true;
+ pool.forEach(it=>{it.active=false;it.g.visible=false;});
+ $('pause').textContent='Jeda';$('msg').style.display='none';}
+function resize(){const w=sceneEl.clientWidth,h=sceneEl.clientHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+
+const dummy=new THREE.Object3D(),camX={v:curve(0)};
+function placeOnTrack(obj,s,off,y=0){obj.position.set(curve(s)+off,y,-(s-(run?dist:attract)));}
+function updateWorld(dt){
+ const d=run?dist:attract;
+ for(const seg of roadSegs){while(seg.userData.s<d-SEG*2)seg.userData.s+=SPAN;
+  const s=seg.userData.s;seg.position.set(curve(s),0,-(s-d));
+  seg.rotation.z=0;seg.rotation.y=-Math.atan(curveSlope(s));}
+ ground.position.set(curve(d+40),-.06,-60);
+ patchData.forEach((p,i)=>{while(p.s<d-30)p.s+=SPAN;
+  dummy.position.set(curve(p.s)+p.side*p.off,-.03,-(p.s-d));
+  dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.set(p.w,p.l,1);
+  dummy.updateMatrix();patches.setMatrixAt(i,dummy.matrix);});
+ patches.instanceMatrix.needsUpdate=true;
+ flowerData.forEach((f,i)=>{while(f.s<d-14)f.s+=SPAN;
+  dummy.position.set(curve(f.s)+f.side*f.off,0,-(f.s-d));
+  dummy.rotation.set(f.tilt,0,Math.sin(tGlob*1.6+f.ph)*.07);
+  dummy.scale.setScalar(f.sc);dummy.updateMatrix();
+  stems.setMatrixAt(i,dummy.matrix);petals.setMatrixAt(i,dummy.matrix);
+  centers.setMatrixAt(i,dummy.matrix);});
+ stems.instanceMatrix.needsUpdate=petals.instanceMatrix.needsUpdate=
+  centers.instanceMatrix.needsUpdate=true;
+ grassData.forEach((g,i)=>{while(g.s<d-12)g.s+=SPAN;
+  dummy.position.set(curve(g.s)+g.side*g.off,0,-(g.s-d));
+  dummy.rotation.set(0,g.ph,Math.sin(tGlob*2.2+g.ph)*.09);
+  dummy.scale.setScalar(g.sc);dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix);});
+ grass.instanceMatrix.needsUpdate=true;
+ for(const h of hills){while(h.userData.s<d-60)h.userData.s+=SPAN;
+  placeOnTrack(h,h.userData.s,h.userData.side*h.userData.off,-1.5);}
+ for(const tr of trees){while(tr.userData.s<d-16)tr.userData.s+=SPAN;
+  placeOnTrack(tr,tr.userData.s,tr.userData.side*tr.userData.off);
+  tr.rotation.y=tr.userData.s;}
+ const sorted=[...poles].sort((a,b)=>a.userData.s-b.userData.s);
+ for(const p of poles){while(p.userData.s<d-20)p.userData.s+=180;
+  placeOnTrack(p,p.userData.s,7.3);p.rotation.y=-Math.atan(curveSlope(p.userData.s));}
+ sorted.sort((a,b)=>a.userData.s-b.userData.s);
+ let wi=0;
+ for(let k=0;k<sorted.length-1;k++)for(const side of[-1.2,1.2]){
+  const a=sorted[k].position,b=sorted[k+1].position;
+  for(let j=0;j<WIRE_PTS-1;j++){for(const tt of[j/(WIRE_PTS-1),(j+1)/(WIRE_PTS-1)]){
+   wirePos[wi++]=a.x+(b.x-a.x)*tt+side;wirePos[wi++]=8.28-Math.sin(tt*Math.PI)*1.15;
+   wirePos[wi++]=a.z+(b.z-a.z)*tt;}}}
+ wireGeo.attributes.position.needsUpdate=true;
+ for(const c of clouds){c.position.set(camX.v+c.userData.x,c.userData.y,c.userData.z);
+  c.userData.x+=c.userData.v*dt;if(c.userData.x>110)c.userData.x=-110;}
+ castle.position.set(camX.v+27,15+Math.sin(tGlob*.5)*1.1,-90);castle.scale.setScalar(1.3);
+ castle.rotation.y=Math.sin(tGlob*.12)*.14-.18;
+ const fp=castle.userData.flag.geometry.attributes.position;
+ for(let i=0;i<fp.count;i++){const x=fp.getX(i);
+  fp.setZ(i,Math.sin(tGlob*7+x*2.2)*.16*(x/2.6));}
+ fp.needsUpdate=true;
+ mounts.forEach((m,i)=>m.position.set(camX.v+m.userData.x,9,-185));
+ sunSprite.position.set(camX.v-72,44,-190);
+ sky.position.set(camX.v,0,-40);
+}
+function updateRider(dt){
+ const d=run?dist:attract,sp=run&&!over?speed:8;
+ pedal+=dt*sp*1.55;
+ const bob=Math.abs(Math.sin(pedal))*.035;
+ rider.position.set(curve(d)+px*2.45,bob,0);
+ rider.rotation.y=-Math.atan(curveSlope(d))*.85;
+ rider.rotation.z=THREE.MathUtils.lerp(rider.rotation.z,-steer*.16,dt*7);
+ body.position.y=Math.sin(pedal*2)*.02;
+ wheelF.rotation.x-=dt*sp/.42;wheelR.rotation.x-=dt*sp/.42;
+ for(const L of legs){const ph=pedal+(L.s>0?0:Math.PI);
+  const foot=V(L.s*.17,.42+Math.sin(ph)*.24,.04+Math.cos(ph)*.24);
+  const hip=V(L.s*.14,1.12,.3);
+  const knee=hip.clone().lerp(foot,.52);knee.z-=.3;knee.x+=L.s*.1;knee.y+=.08;
+  setTube(L.thigh,hip,knee);setTube(L.shin,knee,foot);
+  L.shoe.position.copy(foot);L.shoe.position.y-=.03;}
+ const cp=capeGeo.attributes.position;
+ for(let i=0;i<cp.count;i++){const x=capeBase[i*3],y=capeBase[i*3+1],k=-y/.95;
+  cp.setZ(i,Math.sin(tGlob*9-y*5+x*3)*.13*k+Math.sin(tGlob*13+x*6)*.05*k);
+  cp.setX(i,x*(1+k*.35)+Math.sin(tGlob*6+y*3)*.05*k);}
+ cp.needsUpdate=true;capeGeo.computeVertexNormals();
+ cape.rotation.x=-1.28-Math.min(.3,sp*.01)+Math.sin(tGlob*5)*.05;
+ rider.visible=!(invuln>0&&Math.floor(tGlob*14)%2===0);
+ /* debu */
+ for(let i=0;i<DUST;i++){const p=dustVel[i];p.life-=dt*1.4;
+  if(p.life<=0){p.life=rr(.5,1);
+   dustPos[i*3]=rider.position.x+rr(-.15,.15);dustPos[i*3+1]=rr(.05,.3);
+   dustPos[i*3+2]=.75;p.vx=rr(-.4,.4);p.vy=rr(.4,1.1);p.vz=rr(2.2,4);}
+  dustPos[i*3]+=p.vx*dt;dustPos[i*3+1]+=p.vy*dt;dustPos[i*3+2]+=p.vz*dt;}
+ dustGeo.attributes.position.needsUpdate=true;
+}
+function updateItems(dt){
+ for(const it of pool){if(!it.active)continue;
+  const rel=it.s-dist;
+  it.g.position.set(curve(it.s)+it.lane*2.45,0,-rel);
+  if(it.type==='flower'){it.bHead.rotation.z+=dt*2.4;
+   it.bonus.position.y=Math.sin(tGlob*3+it.s)*.07;}
+  else it.rock.rotation.y=it.s;
+  if(run&&!over&&!it.hit&&Math.abs(rel)<1.0&&Math.abs(it.lane-px)<.42){
+   it.hit=true;it.active=false;it.g.visible=false;
+   if(it.type==='flower')score+=25;
+   else if(invuln<=0){lives--;invuln=1.1;shake=.55;
+    $('flash').style.opacity=1;setTimeout(()=>$('flash').style.opacity=0,160);
+    if(lives<=0){over=true;const m=$('msg');
+     m.innerHTML='Selesai! Skor '+score+' · '+Math.floor(dist)+' m<br>Klik “Mulai / ulang” untuk main lagi.';
+     m.style.display='block';}}}
+  if(rel<-8){it.active=false;it.g.visible=false;}}
+}
+let last=Date.now(),fpsN=0,fpsT=0,fps=0;
+let rafId=0;
+function frame(){rafId=requestAnimationFrame(frame);const now=Date.now();
+ const dt=Math.max(0,Math.min(.05,(now-last)/1000||.016));last=now;
+ fpsN++;fpsT+=dt;if(fpsT>=.5){fps=Math.round(fpsN/fpsT);fpsN=0;fpsT=0;}
+ stepGame(dt);renderer.render(scene,camera);updateHud();}
+function stepGame(dt){
+ if(!paused){tGlob+=dt;
+  if(run&&!over){dist+=speed*dt;speed=Math.min(21,9+Math.floor(dist/250)*1.35);
+   px=THREE.MathUtils.clamp(px+steer*dt*2.1,-1,1);
+   invuln=Math.max(0,invuln-dt);spawnT-=dt;
+   if(spawnT<=0){spawnT=rr(.65,1.15);
+    const it=pool.find(o=>!o.active);
+    if(it){it.active=true;it.hit=false;it.s=dist+85;
+     it.lane=LANES[Math.floor(rnd()*3)];
+     it.type=rnd()<.55?'flower':'rock';
+     it.bonus.visible=it.type==='flower';it.rock.visible=it.type==='rock';
+     it.g.visible=true;}}}
+  else if(!run)attract+=8*dt;
+  updateWorld(dt);updateRider(dt);updateItems(dt);
+  const d=run?dist:attract;
+  const targetX=curve(d)+px*1.35;
+  camX.v=THREE.MathUtils.lerp(camX.v,targetX,1-Math.exp(-dt*3.2));
+  shake=Math.max(0,shake-dt*1.6);
+  camera.position.set(camX.v+rr(-1,1)*shake*.14,3.75+Math.sin(tGlob*1.7)*.07+rr(-1,1)*shake*.1,7.7);
+  camera.lookAt(curve(d+20)+px*1.1,1.2,-20);
+  sun.position.set(camX.v-24,34,14);sun.target.position.set(camX.v,0,-16);
  }
- // jalan tanah berkelok (strip perspektif)
- for(let i=24;i>=0;i--){
-   const z0=i/25,z1=(i+1)/25;
-   const y0=horizon+Math.pow(z0,1.7)*(H-horizon),y1=horizon+Math.pow(z1,1.7)*(H-horizon);
-   const c0=roadCenter(z0*520),c1=roadCenter(z1*520),w0=24+z0*248,w1=24+z1*248;
-   x.fillStyle=i%2?'#c9a468':'#bd975c';
-   x.beginPath();x.moveTo(c0-w0,y0);x.lineTo(c0+w0,y0);x.lineTo(c1+w1,y1);x.lineTo(c1-w1,y1);x.closePath();x.fill();
- }
- // tiang listrik kanan jalan + kabel
- x.strokeStyle='#33261a';
- let prev=null;
- for(let i=0;i<7;i++){
-   const z=((i*120+(world()*8)%120))/840, yy=horizon+Math.pow(z,1.7)*(H-horizon), sc=.2+z*1.6;
-   const pxp=roadCenter(z*520)+44+z*300, top=yy-118*sc;
-   x.lineWidth=5.5*sc;x.beginPath();x.moveTo(pxp,yy);x.lineTo(pxp,top);x.stroke();
-   x.lineWidth=3*sc;x.beginPath();x.moveTo(pxp-26*sc,top+10*sc);x.lineTo(pxp+26*sc,top+10*sc);x.stroke();
-   if(prev){x.lineWidth=1.4;x.beginPath();
-     x.moveTo(prev[0]-26*prev[2],prev[1]+10*prev[2]);
-     x.quadraticCurveTo((prev[0]+pxp)/2,Math.max(prev[1],top)+26,pxp-26*sc,top+10*sc);x.stroke();
-     x.beginPath();x.moveTo(prev[0]+26*prev[2],prev[1]+10*prev[2]);
-     x.quadraticCurveTo((prev[0]+pxp)/2,Math.max(prev[1],top)+26,pxp+26*sc,top+10*sc);x.stroke();}
-   prev=[pxp,top,sc];
- }
- // item: bunga bonus / batu
- POOL.forEach(it=>{if(!it.active)return;
-   const z=it.z, yy=horizon+Math.pow(z,1.7)*(H-horizon), sc=.25+z*1.7;
-   const ix=roadCenter(z*520)+it.lane*(16+z*170);
-   if(it.type==='flower'){
-     x.fillStyle='#e8a812';for(let p=0;p<8;p++){const a=p/8*6.283+t*.004;
-       x.beginPath();x.ellipse(ix+Math.cos(a)*11*sc,yy-16*sc+Math.sin(a)*11*sc,8*sc,4.4*sc,a,0,7);x.fill();}
-     x.fillStyle='#6b4423';x.beginPath();x.arc(ix,yy-16*sc,7.5*sc,0,7);x.fill();
-   }else{
-     x.fillStyle='#7d7d78';x.beginPath();
-     x.moveTo(ix-20*sc,yy);x.lineTo(ix-12*sc,yy-20*sc);x.lineTo(ix+6*sc,yy-26*sc);
-     x.lineTo(ix+20*sc,yy-8*sc);x.lineTo(ix+16*sc,yy);x.closePath();x.fill();
-     x.fillStyle='#9a9a94';x.beginPath();x.moveTo(ix-12*sc,yy-20*sc);x.lineTo(ix+6*sc,yy-26*sc);x.lineTo(ix+2*sc,yy-10*sc);x.closePath();x.fill();
-   }
- });
- // pesepeda (tampak belakang, jubah merah berkibar)
- const bx=roadCenter(500)+px*185,by=452,ped=Math.sin(t*.02)*10,lean=steer*10;
- x.save();x.translate(bx,by);x.scale(1.55,1.55);x.rotate(lean*.004);
- x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(0,44,44,9,0,0,7);x.fill();
- x.fillStyle='#c23b2e';x.beginPath();x.moveTo(-6,-58);
- x.quadraticCurveTo(-64,-30+Math.sin(t*.012)*9,-50,18);x.quadraticCurveTo(-16,-6,-2,-2);
- x.lineTo(8,-40);x.closePath();x.fill(); // jubah
- x.strokeStyle='#26303a';x.lineWidth=5;x.lineCap='round';
- x.beginPath();x.moveTo(0,6);x.lineTo(-13,30+ped*.4);x.stroke(); // kaki kiri
- x.beginPath();x.moveTo(0,6);x.lineTo(13,30-ped*.4);x.stroke();
- x.strokeStyle='#8a2f24';x.lineWidth=6;
- x.beginPath();x.moveTo(0,-52);x.lineTo(-24,-34);x.stroke();
- x.beginPath();x.moveTo(0,-52);x.lineTo(24,-34);x.stroke(); // lengan ke setang
- x.strokeStyle='#26303a';x.lineWidth=4;
- x.beginPath();x.moveTo(-26,-32);x.lineTo(26,-32);x.stroke(); // setang
- x.fillStyle='#31597a';x.beginPath();x.moveTo(-13,-58);x.lineTo(13,-58);x.lineTo(9,-6);x.lineTo(-9,-6);x.closePath();x.fill(); // badan
- x.fillStyle='#e8b48a';x.beginPath();x.arc(0,-70,12,0,7);x.fill(); // kepala
- x.fillStyle='#e8dcc0';x.beginPath();x.ellipse(0,-78,19,6,0,0,7);x.fill(); // topi jerami
- x.fillRect(-10,-88,20,11);
- x.strokeStyle='#26303a';x.lineWidth=4;
- x.beginPath();x.ellipse(-13,36,7,17,0,0,7);x.stroke();
- x.beginPath();x.ellipse(13,36,7,17,0,0,7);x.stroke();
- x.lineWidth=3.4;x.beginPath();x.moveTo(-13,36);x.lineTo(0,4);x.lineTo(13,36);x.stroke();
- x.restore();
+}
+function updateHud(){
  $('score').textContent='Skor '+score;
- $('dist').textContent=Math.floor(dist)+' m · '+speed.toFixed(1)+'×';
+ $('dist').textContent=Math.floor(dist)+' m · '+Math.round((run?speed:8)*3.6)+' km/j';
  $('lives').textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(3-Math.max(0,lives));
+ $('stats').textContent='Three.js r160 · '+renderer.info.render.calls+' draw call · '+
+  Math.round(renderer.info.render.triangles/1000)+'k segitiga'+(fps?' · '+fps+' fps':'');
 }
-function step(ts){
- requestAnimationFrame(step);
- const dt=Math.min(50,ts-last||16);last=ts;
- if(run&&!paused&&!over){
-   t+=dt;dist+=speed*dt/90;speed=3.2+Math.floor(dist/250)*.45;
-   px=Math.max(-1,Math.min(1,px+steer*dt*.0022));
-   spawn-=dt;
-   if(spawn<=0){spawn=650+Math.random()*500;
-     const it=POOL.find(o=>!o.active);
-     if(it){it.active=true;it.z=0.02;it.lane=[-0.72,0,0.72][Math.floor(Math.random()*3)];
-       it.type=Math.random()<.55?'flower':'rock';}}
-   POOL.forEach(it=>{if(!it.active)return;it.z+=dt*.00042*speed;
-     if(it.z>0.97){it.active=false;
-       if(Math.abs(it.lane-px)<0.42){
-         if(it.type==='flower')score+=25;
-         else{lives--;if(lives<=0){over=true;
-           const m=$('msg');m.innerHTML='Selesai! Skor '+score+' · '+Math.floor(dist)+' m<br>Klik “Mulai / ulang” untuk main lagi.';
-           m.style.display='block';}}
-       }
-     }});
- }else if(!run){t+=dt;attract+=dt*.012;} // mode atraksi: HUD tetap 0 m
- draw();
-}
-requestAnimationFrame(step);
+rafId=requestAnimationFrame(frame);
 const keys={};
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
- steer=(keys['arrowright']||keys['d']?1:0)-(keys['arrowleft']||keys['a']?1:0);
+function setSteer(){steer=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);}
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;setSteer();
  if(['arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;
- steer=(keys['arrowright']||keys['d']?1:0)-(keys['arrowleft']||keys['a']?1:0);});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;setSteer();});
 function hold(id,v){const b=$(id);
  b.addEventListener('pointerdown',e=>{e.preventDefault();steer=v;});
- ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>steer=0));}
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{steer=0;setSteer();}));}
 hold('left',-1);hold('right',1);
 $('start').onclick=reset;
-if(new URLSearchParams(location.search).has('play'))reset(); // ?play = langsung main (screenshot/QA)
+if(q.has('play'))reset(); /* ?play = langsung main (screenshot/QA) */
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Lanjut':'Jeda';};
+/* Hook QA: keadaan permainan bisa dibaca/diuji dari konsol & headless. */
+window.__game={scene,camera,rider,canvas:renderer.domElement,
+ step:dt=>{stepGame(dt);renderer.render(scene,camera);updateHud();},stepSim:dt=>stepGame(dt),halt:()=>cancelAnimationFrame(rafId),resizeTo:(w,h)=>{renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();},get state(){return{run,paused,over,dist,score,lives,speed,px,
+ active:pool.filter(i=>i.active).length};},reset,
+ setSteer:v=>steer=v,spawn:(type,lane, ahead=30)=>{const it=pool.find(o=>!o.active);
+  if(it){it.active=true;it.hit=false;it.s=dist+ahead;it.lane=lane;it.type=type;
+   it.bonus.visible=type==='flower';it.rock.visible=type==='rock';it.g.visible=true;}}};
 </script></body></html>

@@ -1,9 +1,12 @@
 # Deep Dive — Blender Lost Architecture (Crystal Palace @Dimillian)
 
-Status fidelitas: **partial terhalang** — item galeri hanya metadata;
-video sumber tidak ditonton dan tidak dibandingkan frame-nya, prompt
-penulis tidak ada. Yang dibangun: workflow rekonstruksi dari sumber
-sejarah publik + demo prosedural orisinal, bukan rekreasi scene penulis.
+Status fidelitas: **partial terhalang** — video sumber tidak ditonton
+dan tidak dibandingkan frame-nya, prompt verbatim dan file .blend
+penulis tidak publik. Yang dibangun: berkas bukti + workflow dari
+sumber sejarah publik + demo prosedural orisinal berlabel distorsi,
+bukan rekreasi scene penulis. Koreksi audit ulang 2026-12-16 di
+bawah menggantikan klaim dimensi audit 2026-12-15 (168 kaki/456 kaki
+itu konteks Sydenham/Wikipedia, bukan Hyde Park 1851).
 
 ## Sumber yang benar-benar dibuka (2026-12-15)
 
@@ -89,3 +92,58 @@ besar terakhir. Demo lama salah label "tinggi transept 33 m /
 terakhir pada slider, atap ridge-and-furrow digambar pita segitiga
 bukan gerigi. Vonis tetap **partial terhalang**: video penulis
 tidak disalin/ditonton untuk perbandingan frame.
+
+## Audit ulang 2026-12-16 (menggantikan koreksi 2026-12-15)
+
+Sumber dicek ulang via pencarian web (browser.open gagal di VM,
+hasil pencarian yang dipakai; video X tetap tidak ditonton/disalin):
+
+- [VERIFIED metadata] Post asli teridentifikasi:
+  https://x.com/Dimillian/status/2131468152685121921 (@Dimillian,
+  2026-12-11). Indeks sekunder motif
+  (https://createmotion.io/motions/x-2131468152685121921/) dan
+  BeatAPI (https://beatapi.io/prompts/gpt-6-3-astra/astra63-crystal-palace-blender)
+  cocok dengan metadata galeri: 60 dtk, 3840×1608, Blender.
+- [LIKELY — sekunder "creator-stated workflow", prompt verbatim
+  tidak diterbitkan] Persistent mode; model diminta rekonstruksi
+  fotorealistik dengan dokumen referensi seperlunya; animasi
+  konduktor + crowd melambai diperbaiki memakai referensi video
+  manusia nyata yang dicari model sendiri; build scene ±4 jam;
+  render frame 4K Blender Cycles 10+ jam.
+- [GUESS — satu ulasan sekunder xtracticle] Urutan shot: burung di
+  fountain → bangunan → water lily → hall besar → punggung
+  konduktor → concert hall. Belum ditonton, tidak dipakai sebagai
+  fakta; demo hanya menggambar fountain+burung dan siluet
+  konduktor/crowd berlabel "dilaporkan, bukan frame".
+- [VERIFIED via hasil pencarian Britannica] Hyde Park 1851:
+  badan 1.848×408 kaki, transept tengah 108 kaki (33 m). Angka
+  168 kaki adalah transept Sydenham yang diperbesar (lebar
+  120 kaki, bangunan 1.608 kaki) setelah pindah 1852–54 —
+  didukung textbookofarchitecture.com (tier 24/44/64 kaki, nave
+  72 kaki, vault transept springing 68 kaki, crown ±104–108 kaki;
+  Sydenham transept 120×168 kaki). Kalimat Wikipedia "transept
+  72 kaki, puncak 168 kaki" dan denah 456 kaki (77×19) dicatat
+  sebagai sengketa tercampur konteks, bukan dipakai demo.
+  **Audit 2026-12-15 yang "memperbaiki" demo ke 51 m/168 kaki
+  adalah keliru untuk Hyde Park; demo kini 108 kaki/408 kaki.**
+- Demo dibangun ulang sebagai berkas bukti: tabel klaim/bukti/
+  status, kartu koreksi dimensi, workflow, deviasi; canvas
+  elevasi oblique 77 bay, tier 24/44/64 kaki, transept 72×108
+  kaki rusuk naik terakhir (≥62 bay), elm, siluet konduktor+crowd,
+  fountain+burung, mode ref/wire/render, slider, parallax ±34 px.
+  Distorsi berlabel: vertikal ±5×, lebar transept ±4×.
+- Uji: `node --check` skrip inline OK; screenshot desktop
+  1280×900 (`demos/blender-lost-architecture/screenshot.png`,
+  sha256 9d1b09cc…) dan mobile 390×844 dilihat manual — label
+  tanpa tabrakan matahari/teks, readout 77/77 bay.
+  `data/catalog.json` tidak diedit, tidak commit, biezz-pc tidak
+  disentuh.
+
+### Deviasi tersisa (2026-12-16)
+
+1. Canvas 2D prosedural, bukan Blender/Cycles; panel per bay,
+   bukan 293.000 pane; interior hanya siluet.
+2. Video/prompt/.blend penulis tidak terjangkau untuk perbandingan
+   frame — penghalang persis status **partial terhalang**.
+3. Workflow kreator dan urutan shot dari sumber sekunder
+   [LIKELY]/[GUESS], bukan verifikasi langsung.

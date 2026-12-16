@@ -1,283 +1,1080 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nano Banana Render (Nanode) — render Blender tanpa VRAM lokal (rekreasi)</title>
+<title>Nano Banana Render (Nanode) — add-on Blender, simulasi lokal</title>
+<meta name="description" content="Rekreasi lokal alur Nanode AI Render Engine v2.9.5 (Kovname/nano-banana-render): blockout/Depth-Mist/Eevee di Blender jadi render Nano Banana 3 s.d. 8K RGBA dan video Omni 720p. Simulasi, bukan render cloud.">
 <style>
 *{box-sizing:border-box}
-:root{--bg:#1b1b1e;--panel:#26262b;--panel2:#2f2f36;--paper:#ececf0;--mut:#a7a7b3;--acc:#e8873a;--yel:#f2c33d;--line:#ffffff22}
-body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,"Segoe UI",sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:22px 18px 40px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.top .badge{background:var(--yel);color:#2a2005;border-radius:99px;padding:6px 13px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:18px 0 8px;letter-spacing:-.02em}
-h1 em{color:var(--yel);font-style:normal}
-.lede{max-width:55em;line-height:1.55;color:#dcdce4;margin:0 0 18px}
-.stats{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);margin-bottom:18px}
-.stat{flex:1 1 15%;min-width:120px;padding:11px 14px;border-right:1px dashed var(--line)}
-.stat:last-child{border-right:0}.stat b{display:block;font-size:21px;color:var(--yel)}
-.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.95fr);gap:16px}
-@media(max-width:860px){.stage{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.view{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#111}
-.view canvas{display:block;width:100%;height:auto}
-.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.panel h2{margin:0;font-size:18px}.panel p{margin:0;font-size:14px;line-height:1.55;color:#d5d5df}
-.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-.row{display:flex;gap:7px;flex-wrap:wrap}
-button{font:700 13px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--paper);cursor:pointer}
-button:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#2a1503;border-color:var(--acc)}
-button.primary{background:var(--yel);color:#2a2005;border-color:var(--yel);font-size:15px;padding:12px 16px}
-button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-select,input[type=text]{width:100%;font:600 14px Inter,system-ui,sans-serif;padding:10px;border-radius:9px;border:1.5px solid var(--line);background:#1b1b1e;color:var(--paper)}
-label{font-size:13px;color:#d5d5df;display:flex;flex-direction:column;gap:6px}
-.queue{display:flex;flex-direction:column;gap:8px}
-.job{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#1f1f24;font-size:13.5px}
-.job .bar{height:7px;background:#ffffff1c;border-radius:99px;overflow:hidden;margin-top:7px}
-.job .bar i{display:block;height:100%;background:var(--yel);width:0%}
-.job small{color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
-th{font:700 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
-.card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
-.card h2{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
-.card p,.card li{font-size:14px;line-height:1.55;color:#d5d5df}.card ul{margin:6px 0;padding-left:18px}
-code{font-family:ui-monospace,monospace;font-size:12.5px;color:#f2c98a}
-.note{font-size:13px;color:var(--mut);line-height:1.55;margin-top:18px}
-</style></head><body><div class="wrap">
-<div class="top"><span>Motion &amp; 3D · Add-on Blender 4.5–5.2 · GPL-3.0</span><span class="badge">Simulasi lokal</span></div>
-<h1>Blockout Blender → render AI, <em>0 GB VRAM lokal*</em></h1>
-<p class="lede"><b>Nanode AI Render Engine</b> (repo Kovname/nano-banana-render, v2.9.5): render engine + panel native di Blender yang mengubah blockout, pass Depth/Mist, dan render Eevee jadi gambar/video AI lewat Nano Banana 3 &amp; Gemini Omni 1.2 di cloud — kamera dan geometri terkunci, hasil masuk Render History, Image Editor, Video Sequencer. Panel di bawah meniru alur antreannya secara lokal; <b>tidak ada panggilan cloud sungguhan</b>.</p>
-<div class="stats">
-<div class="stat"><b>8K</b><span>8192px maks (klaim)</span></div>
-<div class="stat"><b>0 GB</b><span>VRAM lokal (klaim)</span></div>
-<div class="stat"><b>RGBA</b><span>alpha transparan native</span></div>
-<div class="stat"><b>100</b><span>kredit starter</span></div>
-<div class="stat"><b>720p</b><span>video Omni 4–10 dtk</span></div>
-<div class="stat"><b>60 FPS</b><span>efek reveal GPU</span></div>
+:root{
+  /* Palet tema gelap Blender (default) — panel, header editor, aksen oranye Blender */
+  --bg:#191919;--topbar:#232323;--panel:#2b2b2b;--panel2:#303030;--header:#232323;
+  --inset:#1e1e1e;--btn:#3d3d3d;--btn-hi:#4a4a4a;--line:#1a1a1a;--line2:#ffffff14;
+  --text:#e6e6e6;--mut:#9d9d9d;--dim:#7a7a7a;--orange:#e87d0d;--orange2:#f5792a;
+  --sel:#4772b3;--yel:#f2c33d;--green:#7fc97f;--red:#e06c5c;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:13px/1.45 Inter,system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:#f2c98a}
+button,select,input,textarea{font:inherit;color:var(--text)}
+:focus-visible{outline:2px solid var(--orange2);outline-offset:1px}
+.wrap{max-width:1440px;margin:auto;padding:14px 16px 44px}
+.eyebrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font:700 10.5px ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mut)}
+.eyebrow .badge{background:var(--yel);color:#2a2005;border-radius:3px;padding:3px 9px;letter-spacing:.1em}
+h1{font-size:clamp(24px,3.2vw,36px);line-height:1.08;margin:10px 0 6px;letter-spacing:-.015em;font-weight:750}
+h1 em{color:var(--orange2);font-style:normal}
+.lede{max-width:78em;color:#cfcfcf;margin:0 0 14px;font-size:14px}
+.lede b{color:#fff}
+
+/* ============ Jendela Blender ============ */
+.blender{border:1px solid #000;border-radius:8px;overflow:hidden;background:var(--panel);
+  box-shadow:0 18px 50px #000a}
+.menubar{display:flex;align-items:center;gap:2px;background:var(--topbar);
+  padding:0 10px;height:34px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.menubar .logo{width:18px;height:18px;border-radius:50%;flex:none;margin-right:6px;
+  background:radial-gradient(circle at 62% 38%,#f5a623 0 34%,#265787 36% 62%,#1d1d1d 64%)}
+.menubar .menu{padding:4px 8px;border-radius:3px;color:#ddd}
+.menubar .menu:hover{background:var(--btn)}
+.menubar .tabs{display:flex;gap:2px;margin-left:14px}
+.menubar .tab{padding:5px 11px;border-radius:4px 4px 0 0;color:var(--mut);background:#2a2a2a}
+.menubar .tab.on{background:var(--panel);color:#fff}
+.menubar .spacer{flex:1}
+.menubar .file{color:var(--dim);font-size:12px}
+.menubar .nanode-chip{display:flex;align-items:center;gap:7px;background:#33270f;
+  border:1px solid #6b4d12;color:#f2c98a;border-radius:4px;padding:3px 9px;font-size:12px;margin-left:10px}
+.menubar .nanode-chip b{color:var(--yel)}
+.workarea{display:grid;grid-template-columns:44px minmax(0,1fr) 218px 332px;min-height:468px}
+@media(max-width:1180px){.workarea{grid-template-columns:44px minmax(0,1fr) 320px}.outliner{display:none}}
+@media(max-width:820px){.workarea{grid-template-columns:minmax(0,1fr)}.workarea>.toolbar{display:none}
+  .props{border-left:0;border-top:1px solid var(--line)}}
+
+/* toolbar kiri */
+.toolbar{background:var(--panel);border-right:1px solid var(--line);padding:6px 5px;
+  display:flex;flex-direction:column;gap:3px;align-items:center}
+.toolbar button{width:32px;height:32px;border:0;border-radius:4px;background:transparent;
+  color:#c9c9c9;cursor:pointer;display:grid;place-items:center;padding:0}
+.toolbar button:hover{background:var(--btn)}
+.toolbar button.on{background:var(--sel);color:#fff}
+.toolbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* viewport */
+.viewport-col{display:flex;flex-direction:column;min-width:0;background:#2a2a2a}
+.editor-head{display:flex;align-items:center;gap:10px;background:var(--header);
+  padding:5px 10px;font-size:12px;color:#ddd;white-space:nowrap;overflow:hidden}
+.editor-head .mode{background:var(--btn);border-radius:3px;padding:3px 9px}
+.editor-head .m{color:var(--mut)}
+.editor-head .spacer{flex:1}
+.shading{display:flex;gap:2px}
+.shading button{width:26px;height:22px;border:0;border-radius:3px;background:transparent;cursor:pointer;padding:3px}
+.shading button.on{background:var(--sel)}
+.shading i{display:block;width:100%;height:100%;border-radius:50%}
+.sh-wire i{background:radial-gradient(circle at 35% 32%,#888,#333 70%);box-shadow:inset 0 0 0 1.5px #999}
+.sh-solid i{background:radial-gradient(circle at 35% 32%,#cfcfcf,#6a6a6a 72%)}
+.sh-mat i{background:radial-gradient(circle at 35% 32%,#f2c98a,#8a4d16 72%)}
+.sh-render i{background:radial-gradient(circle at 35% 32%,#fff2d8,#d98a3d 55%,#4a2c3c)}
+.viewport{position:relative;flex:1;min-height:396px;overflow:hidden;
+  background:linear-gradient(180deg,#3d3d3d,#2b2b2b 72%)}
+.viewport canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#finalWrap{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+#finalWrap.checker{background:
+  repeating-conic-gradient(#3a3a3a 0 25%,#2c2c2c 0 50%) 0 0/26px 26px}
+#waveCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#maskCv{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:crosshair;touch-action:none}
+.cam-frame{position:absolute;inset:7% 9%;border:1.5px dashed #f5792acc;pointer-events:none}
+.cam-frame span{position:absolute;top:-19px;left:0;font:700 10.5px ui-monospace,monospace;
+  color:var(--orange2);letter-spacing:.06em}
+.hud{position:absolute;left:10px;bottom:9px;font:11.5px ui-monospace,monospace;color:#e8e8e8;
+  background:#101010b8;border-radius:4px;padding:5px 9px;pointer-events:none;max-width:92%}
+.hud b{color:var(--yel)}
+.viewport .axis{position:absolute;right:12px;top:10px;font:700 11px ui-monospace,monospace;
+  color:#ffffff99;text-align:right;pointer-events:none;line-height:1.5}
+.axis .x{color:#e06c5c}.axis .y{color:#7fc97f}.axis .z{color:#6aa6e0}
+.smartpt{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid var(--yel);
+  border-radius:50%;pointer-events:none;box-shadow:0 0 0 1.5px #0008}
+.smartpt::after{content:attr(data-n);position:absolute;left:15px;top:-7px;background:#101010d9;
+  color:var(--yel);font:700 10px ui-monospace,monospace;padding:1px 5px;border-radius:3px;white-space:nowrap}
+.viewport-foot{display:flex;gap:14px;align-items:center;background:var(--header);
+  padding:5px 10px;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden}
+.viewport-foot b{color:#ddd;font-weight:600}
+
+/* outliner */
+.outliner{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.outliner .editor-head{border-bottom:1px solid var(--line)}
+.out-tree{padding:7px 6px;font-size:12.5px;overflow:auto}
+.out-row{display:flex;align-items:center;gap:6px;padding:3.5px 7px;border-radius:3px;color:#ddd}
+.out-row:hover{background:#ffffff10}
+.out-row.sel{background:var(--sel);color:#fff}
+.out-row .ic{width:15px;text-align:center;flex:none;font-size:11px}
+.out-row .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out-row button{border:0;background:transparent;color:var(--mut);cursor:pointer;padding:1px 3px;font-size:12px}
+.out-row button.off{color:#555}
+.out-row.indent{margin-left:17px}
+.out-foot{margin-top:auto;padding:9px 11px;border-top:1px solid var(--line);color:var(--mut);font-size:11.5px}
+
+/* panel properti / Nanode */
+.props{background:var(--panel);border-left:1px solid var(--line);display:flex;min-width:0}
+.props-icons{width:36px;flex:none;background:#262626;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;padding:7px 0;gap:4px}
+.props-icons button{width:27px;height:27px;border:0;border-radius:4px;background:transparent;
+  color:#bdbdbd;cursor:pointer;font-size:14px;padding:0}
+.props-icons button.on{background:var(--btn);color:var(--orange2)}
+.props-body{flex:1;overflow-y:auto;max-height:640px;padding:0 0 12px;min-width:0}
+@media(max-width:820px){.props-body{max-height:none}}
+.psec{border-bottom:1px solid var(--line)}
+.psec>h3{margin:0;padding:8px 12px 7px;font-size:12.5px;font-weight:650;color:#eee;
+  display:flex;align-items:center;gap:7px;background:#2e2e2e;cursor:pointer;user-select:none}
+.psec>h3 .chev{color:var(--mut);font-size:10px;transition:transform .15s}
+.psec.closed>h3 .chev{transform:rotate(-90deg)}
+.psec.closed .pbody{display:none}
+.psec>h3 .tag{margin-left:auto;font:700 9.5px ui-monospace,monospace;letter-spacing:.08em;
+  color:#2a2005;background:var(--yel);border-radius:3px;padding:2px 6px}
+.pbody{padding:10px 20px 12px 12px;display:flex;flex-direction:column;gap:9px}
+.frow{display:flex;align-items:center;gap:8px}
+.frow>label{width:64px;flex:none;color:var(--mut);font-size:12px;text-align:right}
+.frow .grow{flex:1;min-width:0}
+select,input[type=text],textarea{width:100%;background:var(--inset);border:1px solid #111;
+  border-radius:4px;padding:6px 8px;font-size:12.5px}
+textarea{resize:vertical;min-height:44px;line-height:1.4}
+.seg{display:flex;background:var(--inset);border:1px solid #111;border-radius:4px;overflow:hidden}
+.seg button{flex:1;min-width:0;border:0;background:transparent;color:var(--mut);padding:6px 2px;
+  font-size:11px;line-height:1.2;overflow-wrap:anywhere;cursor:pointer;border-right:1px solid #111}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--sel);color:#fff}
+.seg button:disabled{opacity:.32;cursor:not-allowed}
+#bgSeg button{white-space:nowrap;font-size:9.5px;padding:6px 0}
+.seg button small{display:block;font-size:9.5px;opacity:.85}
+.btn{background:var(--btn);border:1px solid #1c1c1c;border-radius:4px;padding:7px 11px;
+  font-size:12.5px;cursor:pointer;color:#eee}
+.btn:hover{background:var(--btn-hi)}
+.btn.on{background:var(--sel);color:#fff}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--orange);border-color:#9a5206;color:#fff;font-weight:700;
+  font-size:14px;padding:11px 14px;width:100%}
+.btn.primary:hover{background:var(--orange2)}
+.btn.primary:disabled{background:#5a4632;color:#cbb}
+.costline{background:var(--inset);border:1px solid #111;border-radius:4px;padding:8px 10px;
+  font-size:12.5px;color:#ddd}
+.costline b{color:var(--yel);font-size:15px}
+.costline .sub{color:var(--mut);font-size:11.5px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#ddd;cursor:pointer}
+.check input{margin-top:2px;accent-color:var(--orange)}
+.check small{display:block;color:var(--mut);font-size:11.5px}
+.queue{display:flex;flex-direction:column;gap:7px}
+.job{background:var(--inset);border:1px solid #111;border-radius:4px;padding:8px 10px;font-size:12px}
+.job .jt{display:flex;justify-content:space-between;gap:8px}
+.job .jt b{color:#fff}
+.job .st{color:var(--yel);font:700 10.5px ui-monospace,monospace;letter-spacing:.05em}
+.job .st.done{color:var(--green)}
+.job small{color:var(--mut);display:block;margin-top:2px;word-break:break-word}
+.job .bar{height:6px;background:#ffffff1a;border-radius:3px;overflow:hidden;margin-top:7px}
+.job .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--yel));
+  transition:width .25s linear}
+.empty{color:var(--dim);font-size:12px;margin:0}
+.hist{display:flex;gap:7px;flex-wrap:wrap}
+.hist figure{margin:0;width:82px;cursor:pointer}
+.hist img{width:82px;height:58px;object-fit:cover;border-radius:4px;border:1.5px solid #111;display:block;background:#222}
+.hist figure.on img{border-color:var(--orange2)}
+.hist figcaption{font:10px ui-monospace,monospace;color:var(--mut);margin-top:3px;line-height:1.35}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.hint{font-size:11.5px;color:var(--mut);margin:0;line-height:1.5}
+.hint b{color:#ddd}
+
+/* timeline / sequencer */
+.timeline{background:var(--panel);border-top:1px solid var(--line)}
+.tl-head{display:flex;gap:12px;align-items:center;background:var(--header);
+  padding:5px 10px;font-size:12px;color:#ddd;white-space:nowrap;overflow:hidden}
+.tl-head .m{color:var(--mut)}
+.tl-head button{background:var(--btn);border:1px solid #1c1c1c;border-radius:3px;
+  color:#eee;padding:3px 10px;cursor:pointer;font-size:12px}
+.tl-body{position:relative;height:96px;background:#262626;overflow:hidden}
+.tl-ruler{position:absolute;left:118px;right:0;top:0;height:20px;border-bottom:1px solid var(--line);
+  font:10px ui-monospace,monospace;color:var(--dim)}
+.tl-ruler span{position:absolute;top:4px;transform:translateX(-50%)}
+.tl-labels{position:absolute;left:0;top:20px;width:118px;bottom:0;border-right:1px solid var(--line);
+  font-size:11.5px;color:#ccc}
+.tl-labels div{height:25px;padding:5px 10px;border-bottom:1px solid #ffffff0d;white-space:nowrap;overflow:hidden}
+.tl-tracks{position:absolute;left:118px;right:0;top:20px;bottom:0}
+.tl-track{position:relative;height:25px;border-bottom:1px solid #ffffff0d;
+  background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 10%)}
+.strip{position:absolute;top:3px;height:19px;border-radius:3px;font-size:11px;color:#fff;
+  padding:2px 8px;white-space:nowrap;overflow:hidden;border:1px solid #0007}
+.strip.guide{background:#3f6d9e}.strip.omni{background:#7a4d9e}.strip.audio{background:#3f7d5a}
+#playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--sel);left:118px;z-index:3}
+#playhead::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top:7px solid var(--sel)}
+
+/* bagian bawah */
+.below{max-width:1180px;margin:26px auto 0}
+.below h2{font-size:19px;margin:26px 0 8px}
+.below p,.below li{color:#cfcfcf;font-size:14px;line-height:1.6}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);
+  border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line2)}
+th{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:#262626}
+td code{color:#f2c98a;font-size:12px}
+ol.flow{padding-left:20px;margin:6px 0}
+ol.flow li{margin-bottom:7px}
+.honest{border:1px solid #6b4d12;background:#2a2110;border-radius:6px;padding:13px 16px;margin-top:22px}
+.honest h2{margin-top:0;color:var(--yel)}
+.honest p,.honest li{color:#e8dcc0}
+.note{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body><div class="wrap">
+<div class="eyebrow"><span>Motion &amp; 3D · Add-on Blender 4.5–5.2 · GPL-3.0 · Kovname</span>
+<span class="badge">Simulasi lokal — bukan render cloud</span></div>
+<h1>Nanode: blockout Blender jadi render AI, <em>0 GB VRAM lokal*</em></h1>
+<p class="lede"><b>Nano Banana Render</b> (Nanode AI Render Engine v2.9.5) memasang render engine +
+panel native di Blender: blockout, pass Depth/Mist, atau render Eevee dikirim sebagai panduan
+kamera-terkunci ke Nano Banana 3 (s.d. 8K, alpha RGBA native) dan Gemini Omni 1.2 Flash
+(video 720p), hasil kembali ke Render Result, Render History, dan Video Sequencer.
+Jendela di bawah meniru alur itu dengan scene 3D sungguhan di browser — ganti pass, model,
+resolusi, lalu tekan <b>Render (F12)</b>. Tidak ada panggilan cloud, kredit, atau Blender asli.</p>
+
+<div class="blender" id="blender">
+  <div class="menubar">
+    <span class="logo" aria-hidden="true"></span>
+    <span class="menu">File</span><span class="menu">Edit</span><span class="menu">Render</span>
+    <span class="menu">Window</span><span class="menu">Help</span>
+    <div class="tabs"><span class="tab">Layout</span><span class="tab">Modeling</span>
+      <span class="tab on">Rendering</span><span class="tab">Compositing</span>
+      <span class="tab">Video Editing</span></div>
+    <span class="spacer"></span>
+    <span class="file">parfum_amber_blockout.blend</span>
+    <span class="nanode-chip">Nanode v2.9.5 · <b id="chipBalance">100 kredit</b></span>
+  </div>
+
+  <div class="workarea">
+    <nav class="toolbar" aria-label="Toolbar viewport">
+      <button class="on" title="Select Box"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
+      <button title="Cursor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
+      <button title="Move"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3M3 12l3 3M21 12l-3-3m3 3-3 3"/></svg></button>
+      <button title="Rotate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg></button>
+      <button title="Scale"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="9" height="9"/><path d="M13 13l7 7M20 15v5h-5"/></svg></button>
+      <button title="Transform"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><path d="M5 12h14M12 5v14"/></svg></button>
+      <button title="Annotate"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg></button>
+      <button title="Measure"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM8 16l2 2M12 12l2 2M16 8l2 2"/></svg></button>
+    </nav>
+
+    <section class="viewport-col">
+      <div class="editor-head">
+        <span class="mode">Object Mode</span><span class="m">View</span><span class="m">Select</span>
+        <span class="m">Add</span><span class="m">Object</span>
+        <span class="spacer"></span><span class="m" id="shadingLabel">Material Preview</span>
+        <div class="shading" role="group" aria-label="Viewport shading">
+          <button class="sh-wire" data-shade="blockout" title="Wireframe / Blockout"><i></i></button>
+          <button class="sh-solid" data-shade="depth" title="Solid / Depth-Mist"><i></i></button>
+          <button class="sh-mat on" data-shade="eevee" title="Material Preview / Eevee Draft"><i></i></button>
+          <button class="sh-render" data-shade="final" title="Rendered / hasil Nano Banana"><i></i></button>
+        </div>
+      </div>
+      <div class="viewport" id="viewport">
+        <div id="finalWrap"></div>
+        <canvas id="waveCv"></canvas>
+        <canvas id="maskCv" aria-label="Lukis masker inpaint"></canvas>
+        <div class="cam-frame"><span>CAMERA.001 · TERKUNCI · 50MM</span></div>
+        <div class="axis"><span class="z">Z</span> <span class="y">Y</span> <span class="x">X</span></div>
+        <div class="hud" id="hud"></div>
+      </div>
+      <div class="viewport-foot">
+        <span>Engine: <b>Nano Banana</b></span><span>Pass: <b id="footPass">Eevee Draft</b></span>
+        <span>OCIO: <b>AgX</b></span><span>Film: <b id="footFilm">Opaque</b></span>
+        <span style="margin-left:auto">Geometri + kamera sama di semua pass — yang berubah material &amp; cahaya</span>
+      </div>
+    </section>
+
+    <aside class="outliner" aria-label="Outliner">
+      <div class="editor-head"><span>Outliner</span><span class="m">View Layer</span></div>
+      <div class="out-tree" id="outTree"></div>
+      <div class="out-foot">Klik mata untuk sembunyikan objek dari pass panduan. Objek tersembunyi
+      tidak ikut terkirim sebagai panduan — sama seperti render visibility di Blender.</div>
+    </aside>
+
+    <aside class="props" aria-label="Panel Nanode">
+      <div class="props-icons">
+        <button title="Tool">🛠</button><button class="on" title="Render Properties">▣</button>
+        <button title="Output Properties">🖨</button><button title="View Layer">▦</button>
+        <button title="Scene">◎</button><button title="World">◐</button>
+        <button title="Object">⬔</button><button title="Material">●</button>
+      </div>
+      <div class="props-body">
+        <section class="psec"><h3><span class="chev">▾</span>Render Engine<span class="tag">NANODE</span></h3>
+          <div class="pbody">
+            <div class="frow"><label for="engine">Engine</label><div class="grow">
+              <select id="engine"><option>Nano Banana</option><option>EEVEE</option><option>Cycles</option></select></div></div>
+            <div class="frow"><label for="model">Model</label><div class="grow">
+              <select id="model"></select></div></div>
+            <div class="frow"><label>Pass panduan</label><div class="grow">
+              <div class="seg" id="passSeg">
+                <button data-pass="depth">Depth Map<small>Mist</small></button>
+                <button data-pass="eevee" class="on">Regular<small>Eevee</small></button>
+                <button data-pass="blockout">Blockout<small>abu-abu</small></button>
+              </div></div></div>
+            <div class="frow"><label for="prompt">Prompt</label><div class="grow">
+              <textarea id="prompt">botol parfum amber di podium travertine, cahaya sore hangat, label kosong</textarea></div></div>
+            <p class="hint">Prompt cukup subjek/gaya — kamera &amp; geometri datang dari pass panduan.
+            Coba kata <b>malam</b>, <b>teal</b>, atau <b>merah muda</b>: palet hasil simulasi mengikuti.</p>
+            <label class="check"><input type="checkbox" id="styleRef">
+              <span>Style reference terpasang<small>Ambil gaya/cahaya referensi, jangan salin subjek atau komposisinya.</small></span></label>
+          </div></section>
+
+        <section class="psec"><h3><span class="chev">▾</span>Output</h3>
+          <div class="pbody">
+            <div class="frow"><label>Resolusi</label><div class="grow">
+              <div class="seg" id="resSeg"></div></div></div>
+            <div class="frow"><label>Background</label><div class="grow">
+              <div class="seg" id="bgSeg">
+                <button data-bg="auto" class="on">Auto</button>
+                <button data-bg="opaque">Opaque</button>
+                <button data-bg="rgba">Transparent<small>RGBA</small></button>
+              </div></div></div>
+            <p class="hint" id="bgHint">Auto mengikuti <b>Film &gt; Transparent</b> (saat ini mati → opaque).</p>
+            <label class="check"><input type="checkbox" id="filmTransparent">
+              <span>Film &gt; Transparent<small>Pengaturan Blender asli yang dibaca mode Auto.</small></span></label>
+            <label class="check"><input type="checkbox" id="byok">
+              <span>BYOK — kunci Gemini sendiri<small>Melewati kredit Nanode; biaya pindah ke kuota Google API-mu.</small></span></label>
+            <div class="costline" id="costLine"></div>
+            <button class="btn primary" id="renderBtn">Render (F12)</button>
+          </div></section>
+
+        <section class="psec"><h3><span class="chev">▾</span>Antrean Job &amp; Render History</h3>
+          <div class="pbody">
+            <div class="queue" id="queue"><p class="empty">Belum ada job. Saldo 100 kredit starter
+            (setelah login Google, klaim penulis).</p></div>
+            <div class="hist" id="hist"></div>
+            <p class="hint">Klik thumbnail History untuk memulihkan hasil itu ke Render Result.
+            Kredit direservasi sebelum job dan refund otomatis bila API/safety gagal — klaim README, belum diuji akun.</p>
+          </div></section>
+
+        <section class="psec"><h3><span class="chev">▾</span>Nanode AI Editor</h3>
+          <div class="pbody">
+            <div class="grid2">
+              <button class="btn" id="upscaleBtn">Direct Upscale → 4K</button>
+              <button class="btn" id="removeBgBtn">Remove Background</button>
+              <button class="btn" id="smartBtn">Smart Points</button>
+              <button class="btn" id="inpaintBtn">Inpaint Masker</button>
+            </div>
+            <p class="hint" id="editorHint">Upscale mempertahankan komposisi, cahaya, dan alpha.
+            Smart Points: klik titik di viewport. Inpaint: lukis masker, lalu terapkan.</p>
+            <button class="btn" id="applyInpaint" style="display:none">Terapkan Inpaint (job baru)</button>
+          </div></section>
+
+        <section class="psec"><h3><span class="chev">▾</span>Omni Engine — Video</h3>
+          <div class="pbody">
+            <div class="frow"><label>Model</label><div class="grow">
+              <select disabled><option>Gemini Omni 1.2 Flash · 720p</option></select></div></div>
+            <div class="frow"><label>Durasi</label><div class="grow">
+              <div class="seg" id="durSeg">
+                <button data-dur="4" class="on">4 dtk</button><button data-dur="6">6 dtk</button>
+                <button data-dur="8">8 dtk</button><button data-dur="10">10 dtk</button>
+              </div></div></div>
+            <div class="frow"><label>Aspek</label><div class="grow">
+              <div class="seg" id="aspSeg">
+                <button data-asp="16:9" class="on">16:9</button><button data-asp="9:16">9:16</button>
+              </div></div></div>
+            <button class="btn" id="omniBtn">Capture Guide Eevee → Render Video ke Sequencer</button>
+            <p class="hint">Guide animasi Eevee/Workbench di-render ulang kamera-terkunci dengan
+            audio tersinkron; strip masuk Video Sequencer di bawah.</p>
+          </div></section>
+
+        <section class="psec closed"><h3><span class="chev">▾</span>AI Texturing</h3>
+          <div class="pbody">
+            <p class="hint">Tekstur PBR/stylized diproyeksikan dari kamera ortografik multi-sudut
+            ke mesh. Di simulasi ini: tekstur travertine podium digenerate prosedural.</p>
+            <button class="btn" id="textureBtn">Generate Tekstur Podium (PBR)</button>
+          </div></section>
+      </div>
+    </aside>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-head"><span>Video Sequencer</span><span class="m">Channel 1–3</span>
+      <button id="playBtn">▶ Putar guide</button>
+      <span class="m" id="tlInfo">Frame 1 / 240 · 24 fps · strip Omni muncul setelah render video</span>
+    </div>
+    <div class="tl-body" id="tlBody">
+      <div class="tl-ruler" id="tlRuler"></div>
+      <div class="tl-labels"><div>Omni 720p</div><div>Guide Eevee</div><div>Audio</div></div>
+      <div class="tl-tracks">
+        <div class="tl-track" id="trackOmni"></div>
+        <div class="tl-track"><div class="strip guide" style="left:2%;width:40%">guide_eevee_0001-0096.png</div></div>
+        <div class="tl-track" id="trackAudio"></div>
+      </div>
+      <div id="playhead"></div>
+    </div>
+  </div>
 </div>
-<div class="stage">
-<div class="view"><canvas id="view" width="760" height="520" aria-label="Viewport adegan prosedural dan hasil render simulasi"></canvas></div>
-<aside class="panel">
-<div><div class="zone">Render Engine · Nano Banana</div><h2>Panel Nanode (tiruan)</h2></div>
-<label>Pass panduan
-<select id="pass"><option value="eevee">Eevee Draft → Commercial Shot</option>
-<option value="depth">Depth / Mist → Photoreal</option>
-<option value="blockout">Blockout abu-abu</option></select></label>
-<label>Prompt gaya (hanya subjek/gaya, kamera terkunci)
-<input type="text" id="prompt" value="botol parfum amber, cahaya sore, label kosong"></label>
-<div><div class="zone">Resolusi Nano Banana 3</div><div class="row" id="res" style="margin-top:7px"></div></div>
-<div><div class="zone">Background</div><div class="row" id="bg" style="margin-top:7px"></div></div>
-<div class="row"><button id="byok">BYOK: kunci Gemini sendiri</button></div>
-<p id="cost"></p>
-<button class="primary" id="renderBtn">Render (F12) — masuk antrean</button>
-<div><div class="zone">Antrean job · kredit reservasi atomik, refund otomatis bila gagal*</div>
-<div class="queue" id="queue" style="margin-top:8px"><p style="color:var(--mut)">Belum ada job. Saldo: <b id="balance">100</b> kredit starter.</p></div></div>
-</aside></div>
-<div class="cols">
-<div class="card"><h2>Model gambar (README v2.9.5)</h2>
-<table><tr><th>Model</th><th>Output</th><th>Kredit</th></tr>
-<tr><td><b>Nano Banana 3</b> gemini-nano-banana-3</td><td>1K/2K/4K/8K, RGBA</td><td>10/15/60/120</td></tr>
-<tr><td>Nano Banana 2.1</td><td>1K/2K/4K</td><td>10/15/60</td></tr>
-<tr><td>Nano Banana 2 Lite</td><td>1K draft murah</td><td>5</td></tr>
-<tr><td>Nano Banana 2</td><td>1K/2K/4K</td><td>10/15/60</td></tr>
-<tr><td>Nano Banana Pro</td><td>1K/2K/4K detail</td><td>30/45/60</td></tr>
-<tr><td>Nano Banana (legacy)</td><td>1K</td><td>10</td></tr></table>
-<p>Video: Gemini Omni 1.2 Flash 720p, 4/6/8/10 dtk, 16:9 &amp; 9:16, audio tersinkron.</p></div>
-<div class="card"><h2>Workflow Blender</h2><ul>
-<li><b>Render Engine</b>: Depth/Mist atau Eevee → render jadi, F12, Render Result OCIO AgX/Filmic 1:1.</li>
-<li><b>AI Editor</b>: inpaint masker, Smart Points, Remove Background, Direct Upscale 2K/4K/8K.</li>
-<li><b>Omni Engine</b>: guide animasi Eevee/Workbench → video kamera terkunci ke Sequencer.</li>
-<li><b>AI Texturing</b>: tekstur PBR/stylized dari kamera ortografik multi-sudut.</li>
-<li>Reveal wave atas-ke-bawah 60 FPS saat hasil tiba (bisa dimatikan di Preferences).</li></ul></div>
-<div class="card"><h2>Jebakan &amp; jujur-jujuran</h2><ul>
-<li>“Tanpa VRAM” = inferensi di cloud Google; tetap butuh internet + kredit/BYOK. Scene .blend tidak diunggah (klaim penulis).</li>
-<li>8K = 120 kredit sekali tembak; iterasi di 1K (10) lalu Direct Upscale.</li>
-<li>Hasil AI bisa menggeser detail geometri halus — kunci kamera bukan jaminan pixel-identik.</li>
-<li>Add-on GPL-3.0, tapi layanan Nanode + model Google berbayar/berkuota; harga berubah, cek nanode.tech/pricing.</li>
-<li>*Reservasi/refund adalah klaim README, belum kami uji dengan akun sungguhan.</li></ul></div>
+
+<div class="below">
+  <h2>Model &amp; kredit — persis tabel README v2.9.5</h2>
+  <table><tr><th>Model Nanode</th><th>Model Google</th><th>Output</th><th>Kredit</th></tr>
+  <tr><td><b>Nano Banana 3</b> (default)</td><td><code>gemini-nano-banana-3</code></td><td>1K / 2K / 4K / 8K, RGBA native</td><td>10 / 15 / 60 / 120</td></tr>
+  <tr><td>Nano Banana 2.1</td><td><code>gemini-nano-banana-2.1</code></td><td>1K / 2K / 4K</td><td>10 / 15 / 60</td></tr>
+  <tr><td>Nano Banana 2 Lite</td><td><code>gemini-3.1-flash-lite-image</code></td><td>1K draft termurah</td><td>5</td></tr>
+  <tr><td>Nano Banana 2</td><td><code>gemini-3.1-flash-image</code></td><td>1K / 2K / 4K</td><td>10 / 15 / 60</td></tr>
+  <tr><td>Nano Banana Pro</td><td><code>gemini-3-pro-image</code></td><td>1K / 2K / 4K detail studio</td><td>30 / 45 / 60</td></tr>
+  <tr><td>Nano Banana (legacy)</td><td><code>gemini-2.5-flash-image</code></td><td>1K</td><td>10</td></tr></table>
+  <p>Akun baru menerima 100 kredit starter setelah login Google; paket kredit dan harga per kredit
+  ada di nanode.tech/pricing dan bisa berubah. BYOK kunci Gemini pribadi melewati kredit Nanode
+  sepenuhnya. Biaya persis ditampilkan sebelum setiap job — panel di atas meniru perilaku itu.</p>
+
+  <div class="cols">
+    <div><h2>Alur kerja yang dirancang penulisnya</h2>
+    <ol class="flow">
+      <li><b>Kunci kamera &amp; geometri.</b> Susun blockout/komposisi final. Depth Map (Mist) untuk
+      bentuk kuat, Regular/Eevee bila warna dan material awal ingin dipertahankan.</li>
+      <li><b>Iterasi murah di 1K.</b> 10 kredit per draft (atau 2 Lite, 5 kredit). Naik resolusi
+      hanya setelah komposisi dan prompt beres.</li>
+      <li><b>Atur background.</b> Auto mengikuti Film &gt; Transparent; Transparent memberi PNG
+      RGBA alpha native — prompt cukup menyebut subjeknya.</li>
+      <li><b>Render F12.</b> Job masuk antrean, hasil terungkap gelombang aurora atas-ke-bawah
+      60 FPS (bisa dimatikan) ke Render Result OCIO AgX/Filmic, tersimpan di Render History.</li>
+      <li><b>Perbaiki di AI Editor.</b> Inpaint masker, Smart Points, Remove Background, atau
+      Direct Upscale 2K/4K/8K tanpa mengubah komposisi.</li>
+      <li><b>Video bila perlu.</b> Omni Engine mengubah guide animasi jadi video 720p
+      kamera-terkunci di Sequencer; AI Texturing memproyeksikan tekstur ke mesh.</li>
+    </ol></div>
+    <div><h2>Jebakan yang sering kejadian</h2>
+    <ol class="flow">
+      <li><b>Langsung 8K.</b> 120 kredit sekali tembak untuk komposisi yang belum tentu benar.</li>
+      <li><b>Mengira GPL-3.0 = gratis.</b> Add-on-nya open-source; inferensi cloud tetap
+      kredit/BYOK + internet. “0 GB VRAM” artinya GPU-nya di cloud Google.</li>
+      <li><b>Prompt mengulang seluruh adegan.</b> Kamera/geometri sudah dari pass panduan;
+      prompt untuk subjek, material, cahaya, gaya.</li>
+      <li><b>Janji pixel-identik ke klien.</b> Detail halus (teks label, pola) bisa bergeser
+      antar-render meski kamera terkunci. Periksa di zoom 100%.</li>
+      <li><b>Style reference menyalin subjek.</b> Referensi untuk gaya, bukan komposisi.</li>
+    </ol></div>
+  </div>
+
+  <div class="honest"><h2>Jujur-jujuran demo ini</h2>
+  <ul>
+    <li>Ini <b>simulasi lokal</b>: scene botol prosedural three.js, panel tiruan Blender, antrean
+    dan kredit pura-pura. Tidak ada Blender, cloud Nanode, atau model Google yang dipanggil;
+    “hasil final” adalah material/cahaya kaya pada geometri yang sama, bukan keluaran AI.</li>
+    <li>Klaim penulis yang <b>belum kami uji</b> dengan akun/Blender sungguhan: 0 GB VRAM lokal,
+    8K 8192px, alpha terjaga end-to-end, reveal &lt;0,12 ms/frame, OCIO 1:1, reservasi/refund
+    kredit, dan “.blend tidak diunggah”.</li>
+    <li>Workflow Omni, AI Editor, dan Texturing direkreasi sebagai interaksi panel + strip
+    Sequencer, bukan pipeline video/tekstur sungguhan.</li>
+  </ul></div>
+
+  <p class="note">Sumber: <a href="https://github.com/Kovname/nano-banana-render">github.com/Kovname/nano-banana-render</a>
+  (Nanode AI Render Engine v2.9.5, GPL-3.0, Blender 4.5–5.2) · situs &amp; harga: nanode.tech ·
+  dossier: <code>research/nano-banana-render.md</code>. *Tanda bintang = klaim penulis.
+  Scene, panel, dan teks demo ditulis sendiri; tidak menyalin kode add-on.</p>
 </div>
-<p class="note">Sumber: <a href="https://github.com/Kovname/nano-banana-render" style="color:#f2c98a">github.com/Kovname/nano-banana-render</a> (Nanode v2.9.5, GPL-3.0). Demo: adegan + reveal prosedural lokal, bukan render cloud dan bukan tangkapan Blender asli. Dossier: research/nano-banana-render.md.</p>
 </div>
-<script>
-const RES=[["1K",1024,10],["2K",2048,15],["4K",4096,60],["8K",8192,120]];
-const BGS=[["auto","Auto (ikut Film > Transparent)"],["opaque","Opaque"],["rgba","Transparent (RGBA)"]];
-let res="1K",bg="auto",byok=false,balance=100,jobs=[],reveal=1,currentPass="eevee";
-const view=document.getElementById('view'),ctx=view.getContext('2d');
-function scene(g,W,H,mode,alpha){
- const fin=mode==="final",dep=mode==="depth",blk=mode==="blockout";
- if(alpha){const s=22;for(let y=0;y<H/s;y++)for(let x=0;x<W/s;x++){
-   g.fillStyle=(x+y)%2?"#3a3a40":"#2c2c31";g.fillRect(x*s,y*s,s,s)}}
- else if(dep){const gr=g.createLinearGradient(0,0,0,H);
-   gr.addColorStop(0,"#050507");gr.addColorStop(1,"#17171c");g.fillStyle=gr;g.fillRect(0,0,W,H)}
- else if(blk){g.fillStyle="#3f3f46";g.fillRect(0,0,W,H);
-   g.strokeStyle="#ffffff14";g.lineWidth=1;
-   for(let x=0;x<=W;x+=38){g.beginPath();g.moveTo(x,42);g.lineTo(x,H-38);g.stroke()}
-   for(let y=42;y<=H-38;y+=38){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
- else{ /* Eevee draft lebih datar, final lebih kaya cahaya — geometri sama */
-   const gr=g.createLinearGradient(0,0,0,H);
-   if(fin){gr.addColorStop(0,"#241631");gr.addColorStop(.55,"#7a3b2c");gr.addColorStop(1,"#d98a3d")}
-   else{gr.addColorStop(0,"#3a2b40");gr.addColorStop(.6,"#6e4234");gr.addColorStop(1,"#a96a38")}
-   g.fillStyle=gr;g.fillRect(0,0,W,H);
-   if(fin){const rg=g.createRadialGradient(598,124,8,598,124,150);
-     rg.addColorStop(0,"rgba(246,214,92,.55)");rg.addColorStop(1,"rgba(246,214,92,0)");
-     g.fillStyle=rg;g.fillRect(430,0,330,300)}
-   g.fillStyle=fin?"#f8dc6e":"#e3c15c";g.beginPath();g.arc(598,124,42,0,7);g.fill();
-   /* lengkung studio + bukit pasir halus (bezier, bukan segitiga) */
-   g.strokeStyle=fin?"rgba(255,220,170,.5)":"rgba(255,220,170,.28)";g.lineWidth=fin?3:2;
-   g.beginPath();g.arc(380,470,300,Math.PI*1.08,Math.PI*1.92);g.stroke();
-   const dune=(y,c,amp)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,H-38);
-     g.bezierCurveTo(150,y-amp,300,y+amp,470,y-10);
-     g.bezierCurveTo(600,y-amp*.7,690,y+8,W,y-26);
-     g.lineTo(W,H-38);g.closePath();g.fill()};
-   dune(372,fin?"#4a2c3c":"#453040",34);
-   dune(414,fin?"#5d3626":"#54382c",22);
- }
- /* bayangan kontak */
- if(!alpha&&!dep){g.fillStyle="rgba(0,0,0,.35)";g.beginPath();
-   g.ellipse(380,478,150,16,0,0,7);g.fill()}
- /* podium silinder */
- const pod=dep?"#8f8f98":blk?"#62626b":fin?"#9c6636":"#7d5636";
- const podTop=dep?"#b5b5be":blk?"#767680":fin?"#c08347":"#97703f";
- g.fillStyle=pod;g.fillRect(272,404,216,66);
- g.fillStyle=podTop;g.beginPath();g.ellipse(380,404,108,17,0,0,7);g.fill();
- g.fillStyle=pod;g.beginPath();g.ellipse(380,470,108,17,0,0,Math.PI);g.fill();
- if(fin&&!alpha){g.fillStyle="rgba(255,190,110,.35)";g.beginPath();
-   g.ellipse(380,404,108,17,0,Math.PI,Math.PI*2);g.fill()}
- /* kapsul terkunci posisi di SEMUA pass (showcase Eevee: capsule locked) */
- [[222,382,-.5],[528,376,.45],[500,420,-.25]].forEach(([x,y,r],i)=>{
-   g.save();g.translate(x,y);g.rotate(r);
-   const c1=dep?"#d6d6de":blk?"#8a8a92":(i%2?"#57b6d9":"#f2a0b5");
-   const c2=dep?"#a9a9b2":blk?"#75757e":"#f4efe2";
-   g.fillStyle=c1;g.beginPath();g.roundRect(-27,-11,54,22,11);g.fill();
-   g.save();g.beginPath();g.roundRect(-27,-11,54,22,11);g.clip();
-   g.fillStyle=c2;g.fillRect(0,-11,27,22);
-   if(fin){g.fillStyle="rgba(255,255,255,.45)";g.fillRect(-24,-9,48,5)}
-   g.restore();g.restore()});
- /* botol parfum: bahu melengkung, leher, tutup logam, kaca amber */
- const bx=380;
- g.beginPath();
- g.moveTo(bx-56,404);g.lineTo(bx-56,286);
- g.bezierCurveTo(bx-56,252,bx-30,240,bx-17,232);
- g.lineTo(bx-17,214);g.lineTo(bx+17,214);g.lineTo(bx+17,232);
- g.bezierCurveTo(bx+30,240,bx+56,252,bx+56,286);
- g.lineTo(bx+56,404);g.closePath();
- if(dep)g.fillStyle="#ececf2";else if(blk)g.fillStyle="#8a8a92";
- else{const gg=g.createLinearGradient(bx-56,0,bx+56,0);
-   gg.addColorStop(0,fin?"#8a4d16":"#7d4a1e");gg.addColorStop(.32,fin?"#e89a3c":"#c07c34");
-   gg.addColorStop(.55,fin?"#f7c46a":"#d99a4a");gg.addColorStop(1,fin?"#7a3f12":"#6e421c");
-   g.fillStyle=gg}
- g.fill();
- if(blk){g.strokeStyle="#ffffff33";g.lineWidth=1;
-   for(let y=248;y<404;y+=26){g.beginPath();g.moveTo(bx-56,y);g.lineTo(bx+56,y);g.stroke()}}
- /* tutup */
- const cap=dep?"#c9c9d2":blk?"#6d6d76":null;
- if(cap)g.fillStyle=cap;
- else{const cg=g.createLinearGradient(bx-31,0,bx+31,0);
-   cg.addColorStop(0,"#17141c");cg.addColorStop(.45,fin?"#4c4356":"#3a3442");cg.addColorStop(1,"#141118");
-   g.fillStyle=cg}
- g.beginPath();g.roundRect(bx-31,156,62,60,9);g.fill();
- if(fin){g.fillStyle="rgba(255,255,255,.28)";g.fillRect(bx-24,162,7,48)}
- if(!dep&&!blk){
-   /* highlight kaca + label */
-   g.fillStyle=fin?"rgba(255,255,255,.55)":"rgba(255,255,255,.3)";
-   g.beginPath();g.roundRect(bx-44,262,15,122,8);g.fill();
-   g.fillStyle="rgba(255,255,255,.18)";g.beginPath();g.roundRect(bx+34,270,8,104,4);g.fill();
-   g.fillStyle="#f6f0e0";g.beginPath();g.roundRect(bx-34,302,68,60,6);g.fill();
-   g.strokeStyle="#c9a86a";g.lineWidth=1.5;g.stroke();
-   g.fillStyle="#7a4d1e";g.textAlign="center";
-   g.font="700 12px Georgia,serif";g.fillText("AMBER",bx,328);
-   g.font="8.5px ui-monospace,monospace";g.fillText("EAU DE PARFUM",bx,344);
-   g.textAlign="left";
-   if(fin){g.fillStyle="rgba(255,240,200,.9)";
-     [[292,206],[478,238],[452,168]].forEach(([x,y])=>{
-       g.beginPath();g.moveTo(x,y-9);g.lineTo(x+2.4,y-2.4);g.lineTo(x+9,y);
-       g.lineTo(x+2.4,y+2.4);g.lineTo(x,y+9);g.lineTo(x-2.4,y+2.4);
-       g.lineTo(x-9,y);g.lineTo(x-2.4,y-2.4);g.closePath();g.fill()})}
- }
- if(dep){const gr=g.createLinearGradient(0,120,0,482);
-   gr.addColorStop(0,"rgba(255,255,255,.22)");gr.addColorStop(1,"rgba(0,0,0,.5)");
-   g.fillStyle=gr;g.fillRect(0,0,W,H)}
- /* tanda kamera terkunci */
- g.strokeStyle=blk?"#f2c33d":"rgba(255,255,255,.55)";g.lineWidth=2;
- [[18,58,1,1],[W-18,58,-1,1],[18,H-56,1,-1],[W-18,H-56,-1,-1]].forEach(([x,y,dx,dy])=>{
-   g.beginPath();g.moveTo(x+22*dx,y);g.lineTo(x,y);g.lineTo(x,y+22*dy);g.stroke()});
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params=new URLSearchParams(location.search);
+
+/* ================= Data persis README v2.9.5 ================= */
+const MODELS=[
+ {id:'nb3', name:'Nano Banana 3', google:'gemini-nano-banana-3', tiers:[['1K',1024,10],['2K',2048,15],['4K',4096,60],['8K',8192,120]]},
+ {id:'nb21',name:'Nano Banana 2.1',google:'gemini-nano-banana-2.1',tiers:[['1K',1024,10],['2K',2048,15],['4K',4096,60]]},
+ {id:'nb2lite',name:'Nano Banana 2 Lite',google:'gemini-3.1-flash-lite-image',tiers:[['1K',1024,5]]},
+ {id:'nb2', name:'Nano Banana 2', google:'gemini-3.1-flash-image', tiers:[['1K',1024,10],['2K',2048,15],['4K',4096,60]]},
+ {id:'nbpro',name:'Nano Banana Pro',google:'gemini-3-pro-image', tiers:[['1K',1024,30],['2K',2048,45],['4K',4096,60]]},
+ {id:'nb1', name:'Nano Banana (legacy)',google:'gemini-2.5-flash-image',tiers:[['1K',1024,10]]},
+];
+const PASS_LABEL={eevee:'Eevee Draft',depth:'Depth / Mist',blockout:'Blockout',final:'Render Result'};
+let model=MODELS[0], res='1K', pass='eevee', bg='auto', byok=false, balance=100;
+let reveal=-1, hasFinal=false, textured=true, jobSeq=0, processing=false, omniDur=4, omniAsp='16:9';
+const jobs=[], history=[];
+const tier=()=>model.tiers.find(t=>t[0]===res)||model.tiers[0];
+const cost=()=>byok?0:tier()[2];
+const alphaOn=()=>bg==='rgba'||(bg==='auto'&&$('#filmTransparent').checked);
+
+/* ================= Scene 3D: satu geometri, empat pass =================
+   Prinsip sumber: kamera + geometri terkunci; pass panduan (blockout /
+   Depth-Mist / Eevee) dan hasil final memakai siluet yang persis sama.
+   Yang berubah hanya material, cahaya, dan latar yang "dicat" model. */
+const viewport=$('#viewport');
+function makeRenderer(alpha){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha,preserveDrawingBuffer:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure=1.05; r.domElement.className='gl';
+  return r;
 }
-function render(){
- const W=view.width,H=view.height,alpha=bg==="rgba";
- scene(ctx,W,H,currentPass==="depth"?"depth":currentPass==="blockout"?"blockout":"eevee",false);
- if(reveal<1){ // hasil final terungkap gelombang atas->bawah
-   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H*reveal);ctx.clip();
-   scene(ctx,W,H,"final",alpha);ctx.restore();
-   const y=H*reveal;const gr=ctx.createLinearGradient(0,y-26,0,y+8);
-   gr.addColorStop(0,"rgba(87,182,217,0)");gr.addColorStop(.75,"rgba(87,182,217,.85)");gr.addColorStop(1,"rgba(242,195,61,.95)");
-   ctx.fillStyle=gr;ctx.fillRect(0,y-26,W,34);
- } else if(reveal===1&&jobs.some(j=>j.done)){scene(ctx,W,H,"final",alpha)}
- // HUD viewport ala Blender
- ctx.fillStyle="rgba(10,10,12,.72)";ctx.fillRect(0,0,W,42);
- ctx.fillStyle="#ececf0";ctx.font="700 13px ui-monospace,monospace";
- const passName={eevee:"Eevee Draft",depth:"Depth / Mist",blockout:"Blockout"}[currentPass];
- ctx.fillText(`Nano Banana · ${passName} · ${res} ${RES.find(r=>r[0]===res)[1]}px · ${bg==="rgba"?"RGBA":bg==="auto"?"Auto":"Opaque"} · VRAM 0 GB*`,16,27);
- ctx.fillStyle="rgba(10,10,12,.72)";ctx.fillRect(0,H-38,W,38);
- ctx.fillStyle="#a7a7b3";ctx.font="12px ui-monospace,monospace";
- ctx.fillText(reveal<1?"Reveal 60 FPS: gelombang aurora mengungkap hasil…":
-   jobs.some(j=>j.done)?"Render Result · OCIO AgX 1:1 · tersimpan ke Render History (simulasi)":
-   "Tekan Render (F12): job masuk antrean, kredit direservasi, hasil terungkap dari atas.",16,H-15);
+const baseR=makeRenderer(false), finalR=makeRenderer(true);
+viewport.prepend(baseR.domElement);
+$('#finalWrap').append(finalR.domElement);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(36,1.5,.1,60);
+camera.position.set(0,2.2,9.4); camera.lookAt(0,1.62,0); /* terkunci, tidak ada orbit */
+
+const hemi=new THREE.HemisphereLight(0xfff2e0,0x4a3428,.9); scene.add(hemi);
+const key=new THREE.DirectionalLight(0xffe3b8,2.4);
+key.position.set(5,7,6); key.castShadow=true;
+key.shadow.mapSize.set(512,512); key.shadow.camera.left=-5;key.shadow.camera.right=5;
+key.shadow.camera.top=6;key.shadow.camera.bottom=-2; key.shadow.bias=-.0004;
+scene.add(key);
+const rim=new THREE.PointLight(0xff9a3d,18,14,1.8); rim.position.set(-3.6,3.4,-1.4); scene.add(rim);
+const fill=new THREE.PointLight(0xffe0c0,5,16,2); fill.position.set(-4,2.4,5); scene.add(fill);
+
+function canvasTex(w,h,draw){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  t.anisotropy=4;return t;
 }
-const resEl=document.getElementById('res');
-RES.forEach(([n,px,cr])=>{const b=document.createElement('button');b.dataset.n=n;
- b.textContent=`${n} · ${cr} kr`;b.title=px+"px sisi panjang";
- b.onclick=()=>{res=n;sync()};resEl.append(b)});
-const bgEl=document.getElementById('bg');
-BGS.forEach(([n,label])=>{const b=document.createElement('button');b.dataset.n=n;b.textContent=label;
- b.onclick=()=>{bg=n;sync();render()};bgEl.append(b)});
-document.getElementById('pass').onchange=e=>{currentPass=e.target.value;reveal=1.01;render()};
-document.getElementById('byok').onclick=e=>{byok=!byok;e.target.classList.toggle('on',byok);sync()};
-function cost(){return byok?0:RES.find(r=>r[0]===res)[2]}
-function sync(){
- resEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===res));
- bgEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===bg));
- const c=cost();
- document.getElementById('cost').innerHTML=byok?
-  `BYOK aktif: <b>0 kredit Nanode</b> — biaya pindah ke kuota Gemini API milikmu.`:
-  `Biaya job ini: <b>${c} kredit</b> · saldo <b>${balance}</b> · biaya persis ditampilkan sebelum job jalan (klaim README).`;
- document.getElementById('renderBtn').disabled=!byok&&balance<c;
- document.getElementById('renderBtn').textContent=!byok&&balance<c?
-  `Kredit kurang untuk ${res} (${c}) — turunkan resolusi atau BYOK`:"Render (F12) — masuk antrean";
-}
-let jobSeq=0;
-let processing=false;
-function processQueue(){
- if(processing)return;
- const job=[...jobs].reverse().find(j=>!j.done);
- if(!job)return;
- processing=true;reveal=0;render();
- const iv=setInterval(()=>{job.prog+=Math.random()*16+7;
-   if(job.prog>=100){job.prog=100;job.done=true;clearInterval(iv);processing=false;
-     if(matchMedia('(prefers-reduced-motion: reduce)').matches){reveal=1;render();}
-     else{const t0=performance.now();
-       (function wave(now){reveal=Math.min(1,(now-t0)/1400);render();
-         if(reveal<1)requestAnimationFrame(wave)})(t0);}
-     drawQueue();processQueue();return;}
-   drawQueue()},260);
-}
-document.getElementById('renderBtn').onclick=()=>{
- const c=cost();if(!byok)balance-=c;
- const job={id:++jobSeq,res,pass:currentPass,bg,prompt:document.getElementById('prompt').value,
-   cost:c,prog:0,done:false};
- jobs.unshift(job);drawQueue();sync();processQueue();
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const travertine=canvasTex(512,512,(g,w,h)=>{
+  g.fillStyle='#cbb59a';g.fillRect(0,0,w,h);
+  for(let i=0;i<260;i++){const y=rnd()*h;g.strokeStyle=`rgba(${140+rnd()*60|0},${110+rnd()*40|0},${80+rnd()*30|0},${.12+rnd()*.25})`;
+    g.lineWidth=.6+rnd()*2.2;g.beginPath();g.moveTo(0,y);
+    g.bezierCurveTo(w*.3,y+rnd()*8-4,w*.7,y+rnd()*8-4,w,y+rnd()*6-3);g.stroke()}
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(90,70,50,${rnd()*.18})`;
+    g.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1)}
+});
+travertine.wrapS=travertine.wrapT=THREE.RepeatWrapping;travertine.repeat.set(2,1);
+const labelTex=canvasTex(512,384,(g,w,h)=>{
+  g.fillStyle='#f6efdd';g.fillRect(0,0,w,h);
+  g.strokeStyle='#b98d4f';g.lineWidth=5;g.strokeRect(22,22,w-44,h-44);
+  g.fillStyle='#6e451a';g.textAlign='center';
+  g.font='700 74px Georgia,serif';g.fillText('AMBER',w/2,158);
+  g.font='600 30px Georgia,serif';g.fillText('N o . 0 9',w/2,216);
+  g.font='24px ui-monospace,monospace';g.fillStyle='#8a6a3d';
+  g.fillText('EAU DE PARFUM',w/2,286);g.fillText('50 ml e',w/2,326);
+});
+const PALETTES={
+  amber:{top:'#2c1830',mid:'#8a3b2c',bot:'#cf8438',disc:'#f8dc6e',rim:0xff9a3d,hemi:0xfff2e0},
+  malam:{top:'#0a1026',mid:'#1d2c52',bot:'#4a5a8a',disc:'#e8ecf8',rim:0x8ab4ff,hemi:0xdfe8ff},
+  teal:{top:'#0b2b2e',mid:'#14655e',bot:'#3fae9a',disc:'#d8f4e4',rim:0x3fd9c0,hemi:0xe2fff4},
+  pink:{top:'#33182b',mid:'#8a3d63',bot:'#e08ab0',disc:'#ffe3ee',rim:0xff8ab8,hemi:0xffeef4},
 };
-function drawQueue(){
- const q=document.getElementById('queue');
- if(!jobs.length){q.innerHTML=`<p style="color:var(--mut)">Belum ada job. Saldo: <b>${balance}</b> kredit starter.</p>`;return}
- q.innerHTML=jobs.map(j=>`<div class="job"><b>Job #${j.id}</b> · ${j.res} · ${j.pass} · ${j.bg==="rgba"?"RGBA":j.bg==="auto"?"Auto":"Opaque"} · ${j.cost} kredit
-  <br><small>“${j.prompt.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}” — ${j.done?"selesai → Render History":j.prog>0?"cloud: Nano Banana 3 (simulasi lokal)":"mengantre"}</small>
-  <div class="bar"><i style="width:${j.prog}%"></i></div></div>`).join("")+
-  `<p style="color:var(--mut);margin:2px 0 0">Saldo tersisa: <b>${balance}</b> kredit.</p>`;
+let palette=PALETTES.amber;
+function backdropTex(p){return canvasTex(64,512,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h);
+  gr.addColorStop(0,p.top);gr.addColorStop(.55,p.mid);gr.addColorStop(1,p.bot);
+  g.fillStyle=gr;g.fillRect(0,0,w,h);})}
+let finalBackdropTex=backdropTex(palette);
+
+const M={
+  std:(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m}),
+  grey:new THREE.MeshStandardMaterial({color:0x8a8a8a,roughness:.95}),
+  greyD:new THREE.MeshStandardMaterial({color:0x6f6f6f,roughness:.95}),
+};
+const meshes=[];
+function reg(mesh,name,icon,eevee,final,blockout=M.grey,group=null){
+  mesh.castShadow=true;mesh.receiveShadow=true;
+  mesh.userData={name,icon,eevee,final,blockout,group};
+  scene.add(mesh);meshes.push(mesh);return mesh;
 }
-if(new URLSearchParams(location.search).has('final')){ /* QA screenshot: keadaan selesai */
- jobs=[{id:1,res:'1K',pass:'eevee',bg,prompt:document.getElementById('prompt').value,cost:10,prog:100,done:true}];
- jobSeq=1;balance=90;reveal=1;drawQueue();}
-sync();render();
-</script></body></html>
+function cyclorama(){
+  const prof=[[4.6,0],[1.5,0],[-1.4,0]];
+  for(let i=1;i<=10;i++){const a=i/10*Math.PI/2;
+    prof.push([-1.4-Math.sin(a)*1.5,(1-Math.cos(a))*1.5])}
+  prof.push([-2.9,3.4],[-2.9,6.4]);
+  const W=15,pos=[],uv=[],idx=[];
+  prof.forEach(([z,y],j)=>{pos.push(-W/2,y,z,W/2,y,z);uv.push(0,j/(prof.length-1),1,j/(prof.length-1))});
+  for(let j=0;j<prof.length-1;j++){const a=j*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  return new THREE.Mesh(g);
+}
+const backdrop=reg(cyclorama(),'Backdrop_Studio','▦',
+  M.std(0x9a7a63,.95),
+  new THREE.MeshStandardMaterial({map:finalBackdropTex,roughness:.92}),
+  M.greyD,'bg');
+backdrop.castShadow=false;
+const archMatE=M.std(0xb08a68,.9), archMatF=M.std(0xd9b48c,.72);
+const arch=reg(new THREE.Mesh(new THREE.TorusGeometry(2.05,.15,20,64,Math.PI)),'Lengkung','⬔',
+  archMatE,archMatF); arch.position.set(0,1.95,-1.7);
+[-2.05,2.05].forEach((x,i)=>{
+  const col=reg(new THREE.Mesh(new THREE.CylinderGeometry(.15,.17,1.95,24)),
+    'Kolom_'+(i+1),'⬔',archMatE,archMatF);
+  col.position.set(x,.97,-1.7);});
+const disc=reg(new THREE.Mesh(new THREE.CircleGeometry(.5,48)),'Cakram_Cahaya','◎',
+  M.std(0xe3c15c,.9),
+  new THREE.MeshBasicMaterial({color:palette.disc}),M.greyD,'bg');
+disc.position.set(1.3,3.05,-2.82); disc.castShadow=false;
+const podium=reg(new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.08,1.06,56)),'Podium_Travertine','⬔',
+  M.std(0xa8896a,.92),
+  new THREE.MeshStandardMaterial({map:travertine,roughness:.62}));
+podium.position.y=.53;
+const podiumTop=reg(new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.07,56)),'Podium_Tepi','⬔',
+  M.std(0xb59672,.9),
+  new THREE.MeshStandardMaterial({map:travertine,roughness:.5}));
+podiumTop.position.y=1.09;
+const bottlePts=[[0,0],[.4,0],[.44,.05],[.44,.78],[.42,.95],[.3,1.1],[.17,1.18],[.16,1.3]]
+  .map(p=>new THREE.Vector2(p[0],p[1]));
+const glassF=new THREE.MeshPhysicalMaterial({color:0xd9822e,roughness:.07,metalness:0,
+  transparent:true,opacity:.38,clearcoat:1,clearcoatRoughness:.08,
+  emissive:0x5a2c05,emissiveIntensity:.18});
+const bottle=reg(new THREE.Mesh(new THREE.LatheGeometry(bottlePts,56)),'Botol_Amber','⬔',
+  M.std(0xb97a34,.55),glassF);
+bottle.position.y=1.13;
+const liquidPts=[[0,.02],[.37,.02],[.4,.08],[.4,.72],[.36,.86],[0,.86]]
+  .map(p=>new THREE.Vector2(p[0],p[1]));
+const liquid=reg(new THREE.Mesh(new THREE.LatheGeometry(liquidPts,48)),'Cairan','⬔',
+  M.std(0x9a5a1e,.6),
+  new THREE.MeshStandardMaterial({color:0xa85a10,roughness:.16,
+    emissive:0x6e3203,emissiveIntensity:.4}));
+liquid.position.y=1.14;
+const neck=reg(new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.16,32)),'Leher_Emas','⬔',
+  M.std(0xc9a24d,.45,.6),
+  new THREE.MeshStandardMaterial({color:0xd9ab4a,roughness:.22,metalness:.95}));
+neck.position.y=2.47;
+const cap=reg(new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.46,40)),'Tutup_Kayu','⬔',
+  M.std(0x3a2c22,.8),
+  new THREE.MeshStandardMaterial({color:0x2c2018,roughness:.38,metalness:.15}));
+cap.position.y=2.78;
+const capTop=reg(new THREE.Mesh(new THREE.CylinderGeometry(.27,.24,.05,40)),'Tutup_Atas','⬔',
+  M.std(0x453527,.8),cap.userData.final); capTop.position.y=3.03;
+const label=reg(new THREE.Mesh(
+  new THREE.CylinderGeometry(.452,.452,.56,40,1,true,-.72,1.44)),'Label','▦',
+  new THREE.MeshStandardMaterial({map:labelTex,roughness:.85}),
+  new THREE.MeshStandardMaterial({map:labelTex,roughness:.55}));
+label.position.y=1.62; label.castShadow=false;
+const sphere1=reg(new THREE.Mesh(new THREE.SphereGeometry(.36,40,28)),'Bola_Batu','⬔',
+  M.std(0x9a8a76,.9),new THREE.MeshStandardMaterial({map:travertine,roughness:.7}));
+sphere1.position.set(-1.68,.34,.7);sphere1.scale.setScalar(.94);
+const sphere2=reg(new THREE.Mesh(new THREE.SphereGeometry(.22,36,24)),'Bola_Kecil','⬔',
+  M.std(0x8a7460,.9),M.std(0xb08a68,.55));
+sphere2.position.set(1.78,.22,.85);
+const block=reg(new THREE.Mesh(new THREE.BoxGeometry(.55,1.15,.4)),'Balok_Travertine','⬔',
+  M.std(0xa8896a,.92),new THREE.MeshStandardMaterial({map:travertine,roughness:.66}));
+block.position.set(2.15,.58,-.35); block.rotation.y=-.28;
+const vasePts=[[0,0],[.2,0],[.26,.14],[.22,.42],[.13,.58],[.14,.68]]
+  .map(p=>new THREE.Vector2(p[0],p[1]));
+const vase=reg(new THREE.Mesh(new THREE.LatheGeometry(vasePts,40)),'Vas','⬔',
+  M.std(0x7d6a58,.85),M.std(0x9a7c5e,.42));
+vase.position.set(-2.08,0,-.5);
+for(let i=0;i<6;i++){
+  const lean=(i-2.5)*.16, h=1.15+((i*37)%40)/100;
+  const curve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-2.08,.6,-.5),
+    new THREE.Vector3(-2.08+lean*.5,.6+h*.55,-.5),
+    new THREE.Vector3(-2.08+lean*1.5,.6+h,-.5)]);
+  reg(new THREE.Mesh(new THREE.TubeGeometry(curve,12,.014,6)),
+    'Tangkai_'+(i+1),'╱',M.std(0xa8906a,.95),M.std(0xc9ab7d,.9));
+  const bud=reg(new THREE.Mesh(new THREE.SphereGeometry(.055,12,10)),
+    'Kuncup_'+(i+1),'●',M.std(0xbfae8e,.95),M.std(0xe3d3ae,.9));
+  bud.position.set(-2.08+lean*1.5,.62+h,-.5); bud.scale.y=1.9;
+}
+const grid=new THREE.GridHelper(12,24,0x777777,0x555555);
+grid.position.y=.012; grid.visible=false; scene.add(grid);
+const wires=[];
+[bottle,podium,arch,cap].forEach(m=>{
+  const w=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,24),
+    new THREE.LineBasicMaterial({color:0xcccccc,transparent:true,opacity:.4}));
+  w.position.copy(m.position);w.rotation.copy(m.rotation);w.visible=false;
+  scene.add(w);wires.push(w);});
+const dustGeo=new THREE.BufferGeometry();
+{const p=[];for(let i=0;i<80;i++)p.push((rnd()-.5)*5.5,.4+rnd()*3.4,(rnd()-.5)*2.4);
+ dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));}
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xffe9bb,size:.025,
+  transparent:true,opacity:.45,depthWrite:false}));
+dust.visible=false;scene.add(dust);
+const depthMat=new THREE.ShaderMaterial({
+  vertexShader:`varying float vZ;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);
+    vZ=-mv.z;gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying float vZ;void main(){
+    float d=clamp(1.-(vZ-4.6)/7.5,0.,1.);gl_FragColor=vec4(vec3(pow(d,1.35)),1.);}`});
+
+/* sprite glow di belakang cakram (final saja) */
+const glowTex=canvasTex(256,256,(g,w,h)=>{
+  const gr=g.createRadialGradient(128,128,4,128,128,128);
+  gr.addColorStop(0,'rgba(255,226,150,.85)');gr.addColorStop(.4,'rgba(255,180,90,.32)');
+  gr.addColorStop(1,'rgba(255,180,90,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
+  blending:THREE.AdditiveBlending,depthWrite:false}));
+glow.position.set(1.3,3.05,-2.7);glow.scale.set(2.8,2.8,1);glow.visible=false;scene.add(glow);
+const retouch=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
+  blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8}));
+retouch.scale.set(1.5,1.5,1);retouch.visible=false;scene.add(retouch);
+
+const SUBJECT=new Set(['Botol_Amber','Cairan','Leher_Emas','Tutup_Kayu','Tutup_Atas',
+  'Label','Podium_Travertine','Podium_Tepi']);
+const userHidden=new Set();
+function applyMode(mode,cutout=false){
+  scene.overrideMaterial = mode==='depth' ? depthMat : null;
+  meshes.forEach(m=>{
+    m.material=m.userData[mode==='depth'?'eevee':mode];
+    m.visible=!userHidden.has(m) && !(cutout&&!SUBJECT.has(m.userData.name));
+  });
+  grid.visible=mode==='blockout';
+  wires.forEach(w=>w.visible=mode==='blockout');
+  dust.visible=mode==='final'&&!cutout;
+  glow.visible=mode==='final'&&!cutout;
+  retouch.visible=mode==='final'&&retouch.userData.on===true;
+  if(mode==='final'){hemi.intensity=.55;key.intensity=2.7;rim.intensity=24;fill.intensity=4;
+    hemi.color.set(palette.hemi);rim.color.set(palette.rim);
+    scene.background=cutout?null:new THREE.Color(palette.mid);}
+  else if(mode==='eevee'){hemi.intensity=1.05;key.intensity=1.55;rim.intensity=4;fill.intensity=3;
+    hemi.color.set(0xfff2e0);scene.background=new THREE.Color(0x57473c);}
+  else if(mode==='depth'){scene.background=new THREE.Color(0x050505);}
+  else{hemi.intensity=1.15;key.intensity=1.2;rim.intensity=0;fill.intensity=2;
+    scene.background=new THREE.Color(0x3f3f3f);}
+}
+function sizeRenderers(){
+  const w=viewport.clientWidth,h=viewport.clientHeight;
+  if(!w||!h)return;
+  [baseR,finalR].forEach(r=>r.setSize(w,h,false));
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  const wc=$('#waveCv'),mc=$('#maskCv');
+  [wc,mc].forEach(c=>{c.width=w*devicePixelRatio;c.height=h*devicePixelRatio});
+}
+function drawWave(){
+  const c=$('#waveCv'),g=c.getContext('2d'),W=c.width,H=c.height;
+  g.clearRect(0,0,W,H);
+  const wrap=$('#finalWrap');
+  if(reveal<0){wrap.style.visibility='hidden';return}
+  wrap.style.visibility='visible';
+  wrap.classList.toggle('checker',alphaOn());
+  if(reveal>=1){wrap.style.clipPath='none';return}
+  const y=reveal*H,amp=10*devicePixelRatio,pts=[];
+  for(let x=0;x<=W;x+=W/48)pts.push([x,y+Math.sin(x/W*Math.PI*5+reveal*9)*amp]);
+  wrap.style.clipPath=`polygon(0 0,100% 0,`+
+    pts.slice().reverse().map(([x,yy])=>`${x/W*100}% ${yy/H*100}%`).join(',')+')';
+  /* pita aurora mengikuti gelombang — efek reveal v2.9.5 */
+  const gr=g.createLinearGradient(0,y-46*devicePixelRatio,0,y+10*devicePixelRatio);
+  gr.addColorStop(0,'rgba(87,182,217,0)');gr.addColorStop(.72,'rgba(87,182,217,.5)');
+  gr.addColorStop(.92,'rgba(242,195,61,.9)');gr.addColorStop(1,'rgba(255,240,200,.95)');
+  g.fillStyle=gr;g.beginPath();g.moveTo(0,pts[0][1]-46*devicePixelRatio);
+  pts.forEach(([x,yy])=>g.lineTo(x,yy-46*devicePixelRatio));
+  pts.slice().reverse().forEach(([x,yy])=>g.lineTo(x,yy+6*devicePixelRatio));
+  g.closePath();g.fill();
+}
+let sigBase='',sigFinal='';
+function draw(){
+  sizeRenderers();
+  /* cache: reveal hanya mengubah clip CSS, bukan piksel WebGL */
+  const common=[viewport.clientWidth,viewport.clientHeight,
+    [...userHidden].map(m=>m.userData.name).join(','),textured,
+    Math.round(key.position.x*2),retouch.userData.on?retouch.position.x.toFixed(2):0].join('|');
+  const sb=pass+'|'+common;
+  if(sb!==sigBase){sigBase=sb;applyMode(pass,false);baseR.render(scene,camera)}
+  if(reveal>=0){
+    const sf='final|'+alphaOn()+'|'+palette.top+'|'+common;
+    if(sf!==sigFinal){sigFinal=sf;applyMode('final',alphaOn());
+      if(alphaOn())finalR.setClearColor(0x000000,0);
+      finalR.render(scene,camera);}
+  }
+  drawWave(); updateHud();
+}
+function updateHud(){
+  const showing=reveal>=1?'Render Result':PASS_LABEL[pass];
+  $('#hud').innerHTML=`<b>${showing}</b> · ${model.name} · ${res} ${tier()[1]}px · `+
+    `${alphaOn()?'RGBA alpha':bg==='auto'?'Auto → opaque':'Opaque'} · VRAM lokal 0 GB*`+
+    (reveal>=0&&reveal<1?' · reveal aurora 60 FPS':'');
+  $('#footPass').textContent=PASS_LABEL[pass];
+  $('#footFilm').textContent=$('#filmTransparent').checked?'Transparent':'Opaque';
+  $('#shadingLabel').textContent={eevee:'Material Preview',depth:'Solid (Depth/Mist)',
+    blockout:'Wireframe (Blockout)',final:'Rendered (Nano Banana)'}[pass];
+}
+new ResizeObserver(()=>draw()).observe(viewport);
+
+/* ================= Outliner ================= */
+const OUT=[
+ ['Scene Collection','▦',null,0],['Camera.001','▷',null,1],['Sun','☀',null,1],
+ ['Botol_Amber','⬔',[bottle,liquid,neck,cap,capTop,label],1],
+ ['Podium_Travertine','⬔',[podium,podiumTop],1],
+ ['Backdrop_Studio','▦',[backdrop,disc],1],
+ ['Lengkung + Kolom','⬔',[arch,...meshes.filter(m=>m.userData.name.startsWith('Kolom'))],1],
+ ['Vas + Tangkai','⬔',[vase,...meshes.filter(m=>/Tangkai|Kuncup/.test(m.userData.name))],1],
+ ['Bola & Balok','⬔',[sphere1,sphere2,block],1],
+];
+$('#outTree').innerHTML=OUT.map(([nm,ic,ms,ind],i)=>
+ `<div class="out-row ${ind?'indent':''} ${nm==='Botol_Amber'?'sel':''}">
+   <span class="ic">${ic}</span><span class="nm">${nm}</span>
+   ${ms?`<button data-out="${i}" title="Sembunyikan/tampilkan di pass panduan">👁</button>`:''}
+  </div>`).join('');
+$$('#outTree [data-out]').forEach(b=>b.onclick=()=>{
+  const ms=OUT[+b.dataset.out][2],hide=!ms.every(m=>userHidden.has(m));
+  ms.forEach(m=>hide?userHidden.add(m):userHidden.delete(m));
+  b.textContent=hide?'◌':'👁';b.classList.toggle('off',hide);draw();
+});
+
+/* ================= Panel: model, resolusi, background ================= */
+$('#model').innerHTML=MODELS.map((m,i)=>
+  `<option value="${i}">${m.name} — ${m.google}</option>`).join('');
+const RES_ALL=[['1K',1024],['2K',2048],['4K',4096],['8K',8192]];
+function buildRes(){
+  $('#resSeg').innerHTML=RES_ALL.map(([n,px])=>{
+    const t=model.tiers.find(t=>t[0]===n);
+    return `<button data-res="${n}" ${t?'':'disabled title="Tidak tersedia di model ini"'}
+      class="${n===res?'on':''}">${n}<small>${t?t[2]+' kr':'—'}</small></button>`}).join('');
+  $$('#resSeg button').forEach(b=>b.onclick=()=>{res=b.dataset.res;sync();draw()});
+}
+function paletteFromPrompt(txt){
+  const t=txt.toLowerCase();
+  if(/malam|moon|midnight|biru tua/.test(t))return PALETTES.malam;
+  if(/teal|toska|hijau|mint/.test(t))return PALETTES.teal;
+  if(/merah muda|pink|rose/.test(t))return PALETTES.pink;
+  return PALETTES.amber;
+}
+function applyPalette(p){
+  palette=p;finalBackdropTex=backdropTex(p);
+  backdrop.userData.final.map=finalBackdropTex;backdrop.userData.final.needsUpdate=true;
+  disc.userData.final.color.set(p.disc);
+}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function sync(){
+  buildRes();
+  $$('#passSeg button').forEach(b=>b.classList.toggle('on',b.dataset.pass===pass));
+  $$('#bgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.bg===bg));
+  $$('.shading button').forEach(b=>{
+    b.classList.toggle('on',b.dataset.shade===pass);
+    if(b.dataset.shade==='final'){b.disabled=!hasFinal;b.style.opacity=hasFinal?1:.35;
+      b.title=hasFinal?'Rendered / hasil Nano Banana':'Rendered — render dulu (F12)'}});
+  const engine=$('#engine').value, c=cost(), afford=byok||balance>=c;
+  $('#chipBalance').textContent=byok?'BYOK aktif':balance+' kredit';
+  $('#bgHint').innerHTML=bg==='auto'
+    ?`Auto mengikuti <b>Film &gt; Transparent</b> (saat ini ${$('#filmTransparent').checked?'menyala → RGBA':'mati → opaque'}).`
+    :bg==='rgba'?'Alpha native RGBA PNG — prompt cukup menyebut subjeknya.'
+    :'Gambar penuh tanpa alpha.';
+  $('#costLine').innerHTML=engine!=='Nano Banana'
+    ?`Engine <b>${esc(engine)}</b> dipilih — panel Nanode hanya aktif pada engine Nano Banana.`
+    :byok?`Biaya job ini: <b>0 kredit Nanode</b><div class="sub">BYOK — biaya ke kuota Gemini API-mu · ${res} ${tier()[1]}px sisi panjang</div>`
+    :`Biaya job ini: <b>${c} kredit</b> · saldo ${balance} → ${balance-c}
+      <div class="sub">${model.name} ${res} (${tier()[1]}px) · biaya persis tampil sebelum job jalan*</div>`;
+  const btn=$('#renderBtn');
+  btn.disabled=engine!=='Nano Banana'||!afford;
+  btn.textContent=engine!=='Nano Banana'?`Render ${engine} (di luar simulasi Nanode)`
+    :!afford?`Kredit kurang untuk ${res} (${c}) — turunkan resolusi atau BYOK`
+    :`Render (F12) — ${byok?'BYOK':c+' kredit'}`;
+  updateHud();
+}
+$('#model').onchange=e=>{model=MODELS[+e.target.value];
+  if(!model.tiers.some(t=>t[0]===res))res=model.tiers[0][0];sync();draw()};
+$('#engine').onchange=sync;
+$$('#passSeg button').forEach(b=>b.onclick=()=>setPass(b.dataset.pass));
+$$('.shading button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.shade==='final'){if(hasFinal){reveal=1;draw()}return}
+  setPass(b.dataset.shade)});
+function setPass(p){pass=p;reveal=-1;sync();draw()}
+$$('#bgSeg button').forEach(b=>b.onclick=()=>{bg=b.dataset.bg;sync();draw()});
+$('#filmTransparent').onchange=()=>{sync();draw()};
+$('#byok').onchange=e=>{byok=e.target.checked;sync()};
+$$('.psec>h3').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('closed'));
+$$('.toolbar button').forEach(b=>b.onclick=()=>{
+  $$('.toolbar button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+
+/* ================= Antrean job serial + reveal + history ================= */
+function drawQueue(){
+  const q=$('#queue');
+  if(!jobs.length){q.innerHTML=`<p class="empty">Belum ada job. Saldo ${balance} kredit starter
+    (setelah login Google, klaim penulis).</p>`;return}
+  q.innerHTML=jobs.map(j=>`<div class="job"><div class="jt">
+    <b>#${j.id} ${esc(j.title)}</b><span class="st ${j.done?'done':''}">${
+      j.done?'SELESAI':j.prog>0?'CLOUD…':'MENGANTRE'}</span></div>
+    <small>${esc(j.detail)} · ${j.cost} kredit${j.byok?' (BYOK)':''}</small>
+    <div class="bar"><i style="width:${j.prog}%"></i></div></div>`).join('')+
+    `<p class="empty">Saldo tersisa: <b style="color:var(--yel)">${balance}</b> kredit.</p>`;
+}
+function drawHist(){
+  $('#hist').innerHTML=history.map((h,i)=>
+   `<figure data-h="${i}" class="${i===0?'on':''}" title="Pulihkan ke Render Result">
+     <img src="${h.img}" alt="Hasil render ${esc(h.label)}">
+     <figcaption>${esc(h.label)}</figcaption></figure>`).join('');
+  $$('#hist figure').forEach(f=>f.onclick=()=>{
+    const h=history[+f.dataset.h];bg=h.bg;applyPalette(h.palette);
+    reveal=1;hasFinal=true;sync();draw();
+    $$('#hist figure').forEach(x=>x.classList.toggle('on',x===f));});
+}
+function animateReveal(done){
+  if(reduced){reveal=1;draw();done&&done();return}
+  const t0=performance.now();
+  (function step(now){
+    reveal=Math.min(1,(now-t0)/1500);draw();
+    if(reveal<1)requestAnimationFrame(step);else done&&done();
+  })(t0);
+}
+function finishJob(job){
+  job.done=true;job.prog=100;processing=false;
+  if(job.kind==='omni'){addOmniStrip(job);drawQueue();processQueue();return}
+  if(job.kind==='removebg')bg='rgba';
+  applyPalette(job.palette);hasFinal=true;
+  reveal=0;sync();draw();
+  animateReveal(()=>{
+    const img=finalR.domElement.toDataURL('image/png');
+    history.unshift({img,bg,palette:job.palette,
+      label:`#${job.id} ${job.resLabel} ${alphaOn()?'RGBA':model.name}`});
+    drawHist();drawQueue();processQueue();
+  });
+  drawQueue();
+}
+function processQueue(){
+  if(processing)return;
+  const job=[...jobs].reverse().find(j=>!j.done);
+  if(!job)return;
+  processing=true;job.prog=Math.max(job.prog,4);drawQueue();
+  const iv=setInterval(()=>{
+    job.prog=Math.min(100,job.prog+8+(job.id*7)%9);
+    if(job.prog>=100){clearInterval(iv);finishJob(job);return}
+    drawQueue();
+  },240);
+}
+function enqueue(job){
+  job.id=++jobSeq;job.prog=0;job.done=false;job.byok=byok;
+  if(!byok)balance-=job.cost;
+  jobs.unshift(job);drawQueue();sync();processQueue();
+  return job;
+}
+$('#renderBtn').onclick=()=>{
+  const prompt=$('#prompt').value.trim()||'(tanpa prompt)';
+  const pts=$$('.smartpt').length;
+  enqueue({kind:'render',title:`${model.name} ${res}`,cost:cost(),resLabel:res,
+    palette:paletteFromPrompt(prompt),
+    detail:`${PASS_LABEL[pass]} → ${alphaOn()?'RGBA':bg} · “${prompt}”`+
+      ($('#styleRef').checked?' · style ref':'')+(pts?` · ${pts} smart point`:'')});
+};
+/* AI Editor */
+$('#upscaleBtn').onclick=()=>{
+  if(!hasFinal){$('#editorHint').innerHTML='<b>Render dulu</b> — Direct Upscale bekerja pada hasil di Render History.';return}
+  const t=model.tiers.find(t=>t[0]==='4K')||MODELS[0].tiers[2];
+  if(!byok&&balance<t[2]){$('#editorHint').innerHTML=`<b>Kredit kurang</b> untuk upscale 4K (${t[2]}).`;return}
+  res=model.tiers.some(x=>x[0]==='4K')?'4K':res;
+  enqueue({kind:'upscale',title:'Direct Upscale → 4K',cost:byok?0:t[2],resLabel:'4K',
+    palette,detail:'task UPSCALE · komposisi, cahaya, alpha dipertahankan'});
+};
+$('#removeBgBtn').onclick=()=>{
+  if(!hasFinal){$('#editorHint').innerHTML='<b>Render dulu</b> — Remove Background bekerja pada hasil.';return}
+  if(!byok&&balance<cost()){$('#editorHint').innerHTML='<b>Kredit kurang</b> untuk cutout.';return}
+  enqueue({kind:'removebg',title:'Remove Background',cost:cost(),resLabel:res,
+    palette,detail:'cutout RGBA sekali klik · tarif standar model aktif'});
+};
+let smartMode=false;
+$('#smartBtn').onclick=e=>{
+  smartMode=!smartMode;e.target.classList.toggle('on',smartMode);
+  $('#editorHint').innerHTML=smartMode
+    ?'<b>Smart Points aktif:</b> klik titik di viewport (maks 5) untuk edit lokal terarah.'
+    :'Smart Points mati.';
+};
+viewport.addEventListener('click',e=>{
+  if(!smartMode||e.target.closest('button'))return;
+  if($$('.smartpt').length>=5)return;
+  const r=viewport.getBoundingClientRect(),d=document.createElement('div');
+  d.className='smartpt';d.dataset.n='SP'+($$('.smartpt').length+1);
+  d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';
+  viewport.append(d);
+});
+let inpaintMode=false,maskCentroid=null;
+$('#inpaintBtn').onclick=e=>{
+  inpaintMode=!inpaintMode;e.target.classList.toggle('on',inpaintMode);
+  const mc=$('#maskCv');mc.style.display=inpaintMode?'block':'none';
+  $('#applyInpaint').style.display=inpaintMode?'block':'none';
+  $('#editorHint').innerHTML=inpaintMode
+    ?'<b>Inpaint:</b> lukis masker di area yang mau diganti, lalu Terapkan.'
+    :'Inpaint mati.';
+};
+{const mc=$('#maskCv');let down=false;
+ const pos=e=>{const r=mc.getBoundingClientRect();
+   return[(e.clientX-r.left)/r.width*mc.width,(e.clientY-r.top)/r.height*mc.height]};
+ mc.addEventListener('pointerdown',e=>{down=true;mc.setPointerCapture(e.pointerId);paint(e)});
+ mc.addEventListener('pointermove',e=>down&&paint(e));
+ mc.addEventListener('pointerup',()=>down=false);
+ function paint(e){const g=mc.getContext('2d'),[x,y]=pos(e);
+   g.fillStyle='rgba(242,195,61,.55)';g.beginPath();
+   g.arc(x,y,26*devicePixelRatio,0,7);g.fill();
+   maskCentroid=[x/mc.width,y/mc.height];}
+}
+$('#applyInpaint').onclick=()=>{
+  if(!maskCentroid){$('#editorHint').innerHTML='<b>Lukis masker dulu</b> sebelum menerapkan.';return}
+  if(!byok&&balance<cost()){$('#editorHint').innerHTML='<b>Kredit kurang</b> untuk inpaint.';return}
+  /* centroid layar → posisi sprite retouch kasar di bidang botol */
+  retouch.position.set((maskCentroid[0]-.5)*4.4,3.4-maskCentroid[1]*3.2,.6);
+  retouch.userData.on=true;
+  $('#maskCv').getContext('2d').clearRect(0,0,9999,9999);
+  maskCentroid=null;$('#inpaintBtn').click();
+  enqueue({kind:'inpaint',title:'Inpaint masker',cost:cost(),resLabel:res,
+    palette,detail:'area termasker digenerate ulang, sisanya dipertahankan'});
+};
+$('#textureBtn').onclick=e=>{
+  textured=!textured;
+  [podium,podiumTop,sphere1,block].forEach(m=>{
+    m.userData.final.map=textured?travertine:null;
+    m.userData.final.color.set(textured?0xffffff:0xcbb59a);
+    m.userData.final.needsUpdate=true;});
+  e.target.textContent=textured?'Hapus Tekstur Podium':'Generate Tekstur Podium (PBR)';
+  if(hasFinal)draw();
+};
+/* Omni video + sequencer */
+$$('#durSeg button').forEach(b=>b.onclick=()=>{omniDur=+b.dataset.dur;
+  $$('#durSeg button').forEach(x=>x.classList.toggle('on',x===b))});
+$$('#aspSeg button').forEach(b=>b.onclick=()=>{omniAsp=b.dataset.asp;
+  $$('#aspSeg button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#omniBtn').onclick=()=>{
+  enqueue({kind:'omni',title:`Omni 1.2 Flash ${omniDur} dtk`,cost:0,resLabel:'720p',
+    palette,detail:`guide Eevee → video 720p ${omniAsp}, audio tersinkron · biaya video tidak dicatat di README, simulasi 0 kredit`});
+};
+function addOmniStrip(job){
+  const w=omniDur/10*40;
+  $('#trackOmni').innerHTML=`<div class="strip omni" style="left:2%;width:${w}%">omni_${omniAsp.replace(':','x')}_720p.mp4</div>`;
+  $('#trackAudio').innerHTML=`<div class="strip audio" style="left:2%;width:${w}%">audio tersinkron</div>`;
+  $('#tlInfo').textContent=`Strip Omni ${omniDur} dtk ${omniAsp} masuk Sequencer · kamera terkunci ke guide`;
+  playGuide(omniDur);
+}
+let playing=false;
+function playGuide(durSec,seekT=null){
+  if(playing&&seekT===null)return;playing=true;
+  const tracks=$('#tlBody'),t0=performance.now();
+  const total=Math.min(durSec,6)*1000;
+  (function step(now){
+    const p=seekT!==null?seekT:Math.min(1,(now-t0)/total);
+    const x=118+(tracks.clientWidth-118)*(.02+p*.4);
+    $('#playhead').style.left=x+'px';
+    $('#tlInfo').textContent=`Frame ${1+Math.round(p*96)} / 240 · guide Eevee diputar, cahaya menyapu, kamera terkunci`;
+    key.position.x=4.5-p*7; dust.rotation.y=p*.6;
+    if(reveal>=0)draw();else{applyMode(pass,false);baseR.render(scene,camera)}
+    if(seekT!==null){playing=false;return}
+    if(p<1&&!reduced)requestAnimationFrame(step);
+    else{playing=false;key.position.x=4.5;dust.rotation.y=0;draw()}
+  })(t0);
+}
+$('#playBtn').onclick=()=>playGuide(4);
+/* ruler timeline */
+$('#tlRuler').innerHTML=[1,25,49,73,97,121,145,169,193,217,240].map(f=>
+  `<span style="left:${(f-1)/239*100}%">${f}</span>`).join('');
+
+/* ================= QA / rekaman deterministik ================= */
+window.__seek=t=>{
+  /* 0–1.2 Eevee · 1.2–3 job cloud · 3–4.6 reveal aurora · 4.6–5.6 final ·
+     5.6–6.4 RGBA checker · 6.4–8 Omni strip + playhead */
+  pass='eevee';hasFinal=t>=3;
+  if(t<1.2){reveal=-1;jobs.length=0;balance=100}
+  else if(t<3){reveal=-1;balance=90;
+    jobs.length=0;jobs.push({id:1,title:'Nano Banana 3 1K',detail:'Eevee Draft → opaque',
+      cost:10,prog:Math.round((t-1.2)/1.8*100),done:false});}
+  else{jobs.length=0;balance=90;
+    jobs.push({id:1,title:'Nano Banana 3 1K',detail:'Eevee Draft → opaque',
+      cost:10,prog:100,done:true});}
+  bg=(t>=5.6&&t<6.4)?'rgba':'opaque';
+  reveal=t<3?-1:t<4.6?(t-3)/1.6:1;
+  if(t>=6.4){omniDur=4;omniAsp='16:9';
+    $('#trackOmni').innerHTML='<div class="strip omni" style="left:2%;width:16%">omni_16x9_720p.mp4</div>';
+    $('#trackAudio').innerHTML='<div class="strip audio" style="left:2%;width:16%">audio tersinkron</div>';
+    playGuide(4,(t-6.4)/1.6);
+  }
+  drawQueue();sync();draw();
+};
+if(params.has('final')||params.get('pass')==='final'){
+  hasFinal=true;reveal=1;balance=90;
+  jobs.push({id:1,title:'Nano Banana 3 1K',detail:'Eevee Draft → opaque · “botol parfum amber”',
+    cost:10,prog:100,done:true});jobSeq=1;
+  requestAnimationFrame(()=>{draw();
+    history.unshift({img:finalR.domElement.toDataURL('image/png'),bg:'auto',
+      palette,label:'#1 1K Nano Banana 3'});drawHist();});
+}else if(['depth','blockout','eevee'].includes(params.get('pass'))){
+  pass=params.get('pass');
+}
+if(params.get('bg')==='rgba'){bg='rgba';if(reveal<0){hasFinal=true;reveal=1}}
+sync();drawQueue();draw();
+window.__ready=true;
+window.__state=()=>({reveal,pass,bg,balance,hasFinal,
+  clip:document.querySelector('#finalWrap').style.clipPath});
+</script>
+</body></html>

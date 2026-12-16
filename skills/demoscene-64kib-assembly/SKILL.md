@@ -34,10 +34,11 @@ modern — nilainya di disiplin kreatifnya.
 
 ## Anggaran dulu, kode kemudian
 
-Pecah 65.536 byte sebelum baris pertama, contoh proporsi demo library:
-kode efek+shader ±38%, synth musik+skor ±24%, generator tekstur/mesh
-±18%, tabel+data ±12%, unpacker ±8%. Ukur file final tiap iterasi —
-yang dihitung kompetisi adalah byte file executable, bukan kode sumber.
+Pecah 65.536 byte sebelum baris pertama (kode efek, synth+skor,
+generator, tabel, unpacker) dan ukur file final tiap iterasi — yang
+dihitung kompetisi adalah byte file executable, bukan kode sumber.
+Demo library membuktikannya harfiah: satu file HTML/JS 19.957 byte
+mentah (8.626 gzip) berisi intro penuh 38,4 detik.
 
 ## Teknik inti (terdokumentasi komunitas)
 
@@ -82,8 +83,11 @@ yang dihitung kompetisi adalah byte file executable, bukan kode sumber.
 
 - Batas: 64 KiB = 65.536 byte; kategori tetangga 4K = 4.096 byte.
 - Item sumber: 38,4 dtk, ARM assembly, chip M5 (klaim penulis).
-- Demo library: canvas 320×200, tabel sinus 1024 entri, palet 256
-  warna prosedural, tiga efek (plasma/tunnel/starfield+scroller).
+- Demo library: intro satu file 19.957 byte (<65.536), canvas
+  1280×720, timeline 38,4 dtk = 24 bar @150 BPM, tujuh adegan
+  (boot, plasma+copper, tunnel XOR, rotozoomer, starfield+3D+
+  scroller, vector balls, end card), musik synth WebAudio nol
+  sampel, tabel sinus 1024 entri, nol aset tersimpan.
 
 ## QA / verifikasi
 

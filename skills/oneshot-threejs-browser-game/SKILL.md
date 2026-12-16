@@ -41,9 +41,9 @@ konkret + satu tuntutan mutu. Median prompt galeri 161 karakter.
 3. **Dunia dari primitif.** Bukit, tiang, bunga, kastel = geometri
    berkode dalam Group. Nol file aset = nol lisensi, nol loading.
 4. **Dunia bergerak, pemain diam.** Objek didaur ulang (object
-   pool; demo entri ini: pool 14 item bunga/batu yang dipakai ulang,
-   bukan push/filter array), kecepatan naik dengan jarak, fog
-   menyamarkan ujung dunia.
+   pool; demo entri ini: pool 18 item bunga/batu + 170 bunga matahari
+   dan 240 rumput `InstancedMesh`, bukan push/filter array),
+   kecepatan naik dengan jarak, fog menyamarkan ujung dunia.
 5. **Loop 10 detik.** Kumpulkan X (+skor), hindari Y (−nyawa),
    HUD skor/jarak/nyawa, keadaan kalah + restart. Kontrol keyboard
    + sentuh sejak awal.
@@ -54,11 +54,13 @@ konkret + satu tuntutan mutu. Median prompt galeri 161 karakter.
 
 ## Parameter acuan demo entri ini
 
-- Canvas prosedural offline (bukan Three.js — deviasi tercatat):
-  jalan tanah sin berkelok, ladang bunga matahari perspektif,
-  tiang listrik + kabel, pulau kastel melayang, jubah merah.
-- Item spawn 650–1.150 ms dari pool 14 objek, lajur −0,72/0/0,72, bunga +25,
-  batu −1 hati (3 hati), kecepatan 3,2 + 0,45 tiap 250 m.
+- Three.js r160 di-vendor lokal (import map, MIT): jalan tanah
+  berkelok 42 segmen, 170 bunga matahari instanced, tiang listrik +
+  kabel catenary, pulau kastel melayang, pesepeda berjubah merah
+  mengayuh; ±185 draw call, ±105k segitiga, bayangan + ACES.
+- Item spawn 650–1.150 ms dari pool 18 objek di 85 m depan, lajur
+  −0,72/0/0,72, bunga +25, batu −1 hati (3 hati), kecepatan
+  9 m/dtk + 1,35 tiap 250 m (maks 21).
 
 ## Output
 

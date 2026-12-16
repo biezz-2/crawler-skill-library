@@ -1,277 +1,1485 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nano Banana 3 Live2D Rig — 25 bagian RGBA beranimasi (rekreasi)</title>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live2D Rig Viewer · Nano Banana 3 × WebGL2 (rekreasi)</title>
 <style>
-*{box-sizing:border-box}
-:root{--bg:#0d1620;--panel:#16222e;--paper:#eaf2f8;--mut:#9db4c6;--acc:#57b6d9;--pink:#f2a0b5;--line:#ffffff26}
-body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,"Segoe UI",sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:16px 18px 40px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.top .badge{background:var(--acc);color:#07202e;border-radius:99px;padding:6px 13px}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.02;margin:12px 0 6px;letter-spacing:-.02em}
-h1 em{color:var(--acc);font-style:normal}
-.lede{max-width:62em;line-height:1.5;color:#d7e5ef;margin:0 0 12px;font-size:14.5px}
-.stats{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);margin-bottom:14px}
-.stat{flex:1 1 15%;min-width:110px;padding:7px 13px;border-right:1px dashed var(--line)}
-.stat:last-child{border-right:0}.stat b{display:inline;font-size:19px;color:var(--acc);margin-right:7px}
-.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.stage{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,1fr);gap:16px;align-items:start}
-@media(max-width:860px){.stage{grid-template-columns:1fr}}
-.view{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(600px 420px at 50% 30%,#1d3a4d,#0d1620)}
-.view svg{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
-.view svg:active{cursor:grabbing}
-.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:11px}
-.panel h2{margin:0;font-size:18px}.panel p{margin:0;font-size:13.5px;line-height:1.55;color:#cfdfeb}
-.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-.row{display:flex;gap:7px;flex-wrap:wrap}
-button{font:700 13px Inter,system-ui,sans-serif;padding:8px 11px;border:1.5px solid var(--line);border-radius:9px;background:#1e2f3f;color:var(--paper);cursor:pointer}
-button:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#07202e;border-color:var(--acc)}
-label{font-size:13px;color:#cfdfeb;display:flex;align-items:center;gap:8px}
-label span{min-width:150px}input[type=range]{accent-color:var(--acc);flex:1}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:7px;margin-top:10px}
-.parts button{text-align:left;font-weight:600;font-size:12.5px;padding:8px 10px}
-.parts button.off{opacity:.38;text-decoration:line-through}
-.parts b{color:var(--acc);font-family:ui-monospace,monospace}
-h2.sec{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 4px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
-.card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
-.card h2{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
-.card p,.card li{font-size:14px;line-height:1.55;color:#cfdfeb}.card ul{margin:6px 0;padding-left:18px}
-code{font-family:ui-monospace,monospace;font-size:12.5px;color:#9fd8e8}
-.note{font-size:13px;color:var(--mut);line-height:1.55;margin-top:10px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div class="wrap">
-<div class="top"><span>Motion &amp; 3D · WebGL2 di aslinya · MIT</span><span class="badge">Rekreasi prosedural</span></div>
-<h1>Satu potret → <em>25 bagian RGBA</em> → rig hidup</h1>
-<p class="lede"><b>nano-banana-3-live2d-rig</b> oleh fanhhh1103: potret master 2K di Google Flow dibelah in-place oleh Nano Banana 3, diekstrak jadi 25 bagian transparan pixel-locked, lalu dianimasikan viewer WebGL2 zero-dependency. Karakter di bawah 25 lapis SVG gambar sendiri, tampil utuh kepala→ekor dua sirip. <b>Drag kiri</b> tatapan+putar kepala, <b>klik</b> lompat, <b>drag kanan/scroll</b> pan &amp; zoom — persis kontrol aslinya.</p>
-<div class="stats">
-<div class="stat"><b>25</b><span>bagian RGBA</span></div>
-<div class="stat"><b>7</b><span>ekspresi</span></div>
-<div class="stat"><b>6</b><span>motion</span></div>
-<div class="stat"><b>~500</b><span>baris WebGL2</span></div>
-<div class="stat"><b>2K</b><span>master Flow*</span></div>
-<div class="stat"><b>MIT</b><span>lisensi repo</span></div>
-</div>
-<div class="stage">
-<div class="view"><svg id="rig" viewBox="0 0 640 540" role="img" aria-label="Karakter berlapis 25 bagian, drag untuk tatapan dan rotasi">
-<defs><radialGradient id="halo" cx="50%" cy="38%"><stop offset="0%" stop-color="#2a5a78"/><stop offset="100%" stop-color="#0d1620" stop-opacity="0"/></radialGradient>
-<clipPath id="clipL"><ellipse cx="284" cy="228" rx="19" ry="23"/></clipPath>
-<clipPath id="clipR"><ellipse cx="356" cy="228" rx="19" ry="23"/></clipPath></defs>
-<circle cx="320" cy="262" r="248" fill="url(#halo)"/>
-<g id="cam"><g id="root"></g></g>
-<text x="20" y="522" fill="#9db4c6" font-family="ui-monospace,monospace" font-size="12.5" id="hud">drag kiri: tatapan + putar · klik: lompat · drag kanan/scroll: pan-zoom · R/M/E</text>
-</svg></div>
-<aside class="panel">
-<div><div class="zone">Ekspresi (7)</div><div class="row" id="exprs" style="margin-top:7px"></div></div>
-<div><div class="zone">Motion (6)</div><div class="row" id="motions" style="margin-top:7px"></div></div>
-<label><span>Layer Split (E) · slider tambahan demo</span><input type="range" id="split" min="0" max="100" value="0"><b id="splitVal">0%</b></label>
-<label><span>Spring rambut · tambahan demo</span><input type="range" id="spring" min="20" max="200" value="100"><b id="springVal">1,0×</b></label>
-<div class="row"><button id="meshBtn">Show Mesh (M)</button><button id="resetBtn">Reset View (R)</button><button id="allBtn">Tampilkan semua bagian</button></div>
-<p id="status">Ekspresi Normal, karakter utuh dalam satu frame. Kontrol sama dengan viewer asli: drag kiri = gaze + rotasi kepala 2.5D, klik = hop, drag kanan/scroll = pan &amp; zoom kamera, R reset, M mesh, E layer split.</p>
-<p>*Klaim penulis: master dibuat di Google Flow 2K “0 credits”. Kuota Flow berubah; cek akunmu sendiri.</p>
-</aside></div>
-<h2 class="sec">Daftar 25 bagian — klik untuk sembunyi/tampil (urutan kedalaman belakang → depan)</h2>
-<p class="note">Pemetaan 25 bagian dinyatakan eksplisit: per mata ada lapisan <b>mata tertutup tersendiri</b> (<code>closed_eye_l/r</code>) sesuai README; hiasan kepala + pita satu lapis, poni + side lock satu lapis <code>front_hair</code> — total tetap 25. Iris di-clip ke sklera (clipPath SVG, padanan stencil WebGL2 asli); alis 3 parameter (tinggi, tilt, lengkung + kopling kedip); Show Mesh menggambar outline mengikuti siluet tiap bagian.</p>
-<div class="parts" id="parts"></div>
-<div class="cols">
-<div class="card"><h2>Alur 3 langkah</h2><ul>
-<li><b>Master 2K</b> — karakter hadap depan di latar green-screen <code>#00FF00</code>.</li>
-<li><b>Belah in-place</b> — di editor Flow pada gambar yang sama: body, back_hair, whale_tail, front_hair, headdress_ears, head_clean; turunan closed_eyes, open_mouth, blank_skin. Daerah tersembunyi di-inpaint pixel-locked.</li>
-<li><b>Ekstrak + rig</b> — <code>scripts/build_rig_assets.py</code> (PIL+NumPy) → 25 PNG tight-crop despilled + <code>rig_manifest.json</code>; <code>viewer/engine.js</code> + <code>rig.js</code> menggerakkannya.</li></ul></div>
-<div class="card"><h2>Mesin viewer asli</h2><ul>
-<li>Mesh segitiga deformable WebGL2 murni, nol library.</li>
-<li>Stencil buffer untuk clip pupil di sklera.</li>
-<li>Putar wajah silinder 2.5D, paralaks mata/alis/mulut terkunci tengkorak.</li>
-<li>Alis 3 parameter: tinggi, tilt, lengkung kuadratik + kopling kedip.</li>
-<li>Spring-damper orde-2: poni, side lock, rambut belakang, ahoge, telinga sirip, ekor dua sirip, bounce dada/lompat.</li>
-<li>Wireframe mengikuti siluet alpha; exploded view Layer Split.</li></ul></div>
-<div class="card"><h2>Jebakan</h2><ul>
-<li>Karakter contoh repo adalah maskot paus DeepSeek — hak karakternya bukan MIT repo; buat karaktermu sendiri.</li>
-<li>Format rig kustom, bukan <code>.moc3</code> Live2D resmi; jangan janji kompatibel VTube Studio.</li>
-<li>Green-screen bocor ke tepi rambut terang: despill + edge-bleed wajib dicek.</li>
-<li>Jalankan lewat server statis (<code>python3 -m http.server 8000</code>), bukan file://, agar aset termuat.</li></ul></div>
-</div>
-<p class="note">Sumber: <a href="https://github.com/fanhhh1103/nano-banana-3-live2d-rig" style="color:#9fd8e8">github.com/fanhhh1103/nano-banana-3-live2d-rig</a> (MIT). Demo: 25 lapis SVG prosedural + spring sederhana, bukan WebGL2 dan bukan aset karakter repo. Ekstraktor Python dan compose_audio dijelaskan, tidak direkreasi. Dossier: research/nano-banana-live2d-rig.md.</p>
+:root{
+  --bg-deep:#070b14; --panel-bg:rgba(11,17,30,.78); --panel-border:rgba(96,165,250,.22);
+  --accent:#38bdf8; --accent-pink:#f472b6; --text-main:#eef4ff; --text-dim:#8ba0c2;
+  --btn-bg:rgba(20,30,50,.85); --btn-hover:rgba(34,52,86,.95);
+}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg-deep);color:var(--text-main);
+  font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;font-size:13px}
+#app{position:relative;width:100vw;height:100vh;overflow:hidden}
+#stage-bg{position:absolute;inset:0;transition:background .35s ease;z-index:0}
+#stage-bg.bg-deepsea{background:
+  radial-gradient(circle at 50% 42%,rgba(36,78,148,.28) 0%,rgba(10,18,36,.85) 56%,#050811 100%),
+  linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px);
+  background-size:100% 100%,36px 36px,36px 36px}
+#stage-bg.bg-dark{background:
+  radial-gradient(circle at 50% 45%,rgba(62,34,72,.26) 0%,rgba(12,10,18,.94) 64%,#06060b 100%),
+  linear-gradient(rgba(244,114,182,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(244,114,182,.04) 1px,transparent 1px);
+  background-size:100% 100%,36px 36px,36px 36px}
+#stage-bg.bg-cream{background:radial-gradient(circle at 50% 45%,#fffdf8 0%,#f1efe8 75%,#e5e1d6 100%)}
+#stage-bg.bg-green{background:#00ff00}
+#gl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:grab;touch-action:none}
+#gl-canvas:active{cursor:grabbing}
+#thought-bubble{position:absolute;left:52%;top:13%;max-width:290px;z-index:5;padding:10px 16px;
+  border-radius:16px;background:rgba(10,18,34,.92);border:1px solid rgba(56,189,248,.65);
+  box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 22px rgba(56,189,248,.28);backdrop-filter:blur(10px);
+  font-family:ui-monospace,monospace;font-size:12.5px;color:#e0f2fe;pointer-events:none;opacity:0}
+#thought-bubble .dots{color:#38bdf8;font-weight:700;letter-spacing:2px}
+#thought-bubble .sub{display:block;font-size:10.5px;color:#94a3b8;margin-top:3px}
+#split-banner{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:6;
+  padding:9px 20px;border-radius:999px;background:rgba(9,16,30,.92);
+  border:1px solid rgba(56,189,248,.55);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 18px rgba(56,189,248,.22);
+  backdrop-filter:blur(10px);color:#e0f2fe;font-size:12.5px;font-weight:600;letter-spacing:.35px;
+  opacity:0;pointer-events:none;white-space:nowrap}
+#top-bar{position:absolute;top:14px;left:16px;right:320px;z-index:10;display:flex;
+  align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+#top-bar>*{pointer-events:auto}
+.brand-card{display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--panel-bg);
+  border:1px solid var(--panel-border);border-radius:14px;backdrop-filter:blur(12px)}
+.brand-title{font-weight:700;font-size:13.5px;line-height:1.25;color:#f8fafc;white-space:nowrap}
+.brand-sub{font-size:10.5px;color:var(--accent);margin-top:2px;font-weight:500;white-space:nowrap}
+.fps-pill{padding:5px 10px;border-radius:10px;background:rgba(56,189,248,.12);
+  border:1px solid rgba(56,189,248,.3);font-family:ui-monospace,monospace;font-size:11px;
+  color:#7dd3fc;text-align:center;line-height:1.2}
+.fps-pill strong{display:block;font-size:13px;color:#fff}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:780px}
+.pill-btn{padding:7px 13px;border-radius:999px;border:1px solid rgba(148,163,184,.24);
+  background:var(--panel-bg);color:var(--text-dim);font-size:12px;font-weight:600;cursor:pointer;
+  backdrop-filter:blur(10px);transition:all .16s ease;font-family:inherit}
+.pill-btn:hover{border-color:rgba(56,189,248,.6);color:#fff}
+.pill-btn.active{background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(56,189,248,.16));
+  border-color:rgba(56,189,248,.8);color:#fff;box-shadow:0 0 14px rgba(56,189,248,.25)}
+.pill-btn.pink-active.active{background:linear-gradient(135deg,rgba(236,72,153,.32),rgba(244,114,182,.18));
+  border-color:rgba(244,114,182,.85);box-shadow:0 0 14px rgba(244,114,182,.28)}
+#left-panel{position:absolute;top:82px;left:16px;width:176px;z-index:10;display:flex;
+  flex-direction:column;gap:11px}
+.card{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:14px;
+  padding:11px;backdrop-filter:blur(12px)}
+.card-head{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px}
+.btn-stack{display:flex;flex-direction:column;gap:6px}
+.action-btn{width:100%;text-align:left;padding:8px 11px;border-radius:9px;
+  border:1px solid rgba(148,163,184,.15);background:var(--btn-bg);color:#dbeafe;font-size:12.5px;
+  font-weight:600;cursor:pointer;transition:all .15s ease;display:flex;align-items:center;
+  justify-content:space-between;font-family:inherit}
+.action-btn:hover{background:var(--btn-hover);border-color:rgba(56,189,248,.45)}
+.action-btn.active{background:linear-gradient(90deg,#0ea5e9,#38bdf8);border-color:#7dd3fc;
+  color:#031526;box-shadow:0 3px 14px rgba(14,165,233,.35)}
+.action-btn.motion-active{background:linear-gradient(90deg,#ec4899,#f472b6);border-color:#fbcfe8;
+  color:#fff;box-shadow:0 3px 14px rgba(236,72,153,.38)}
+.action-btn .tag{font-size:10px;opacity:.72;font-family:ui-monospace,monospace}
+.hint-box{font-size:10.5px;line-height:1.5;color:var(--text-dim);padding:2px 4px}
+.hint-box a{color:#7dd3fc}
+#right-panel{position:absolute;top:0;right:0;bottom:0;width:304px;z-index:10;
+  background:rgba(8,13,24,.88);border-left:1px solid var(--panel-border);backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;padding:14px 14px 12px;gap:10px;overflow-y:auto}
+#right-panel::-webkit-scrollbar{width:5px}
+#right-panel::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:3px}
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:4px;
+  border-bottom:1px solid rgba(148,163,184,.14)}
+.panel-header h2{font-size:13.5px;font-weight:700;color:#f8fafc}
+.mini-reset{padding:4px 10px;border-radius:7px;border:1px solid rgba(148,163,184,.26);
+  background:rgba(30,41,59,.7);color:#cbd5e1;font-size:11px;cursor:pointer;font-family:inherit}
+.mini-reset:hover{border-color:var(--accent);color:#fff}
+.param-group{background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.14);
+  border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:7px}
+.group-title{font-size:10.5px;font-weight:700;letter-spacing:.55px;color:var(--accent-pink);margin-bottom:1px}
+.slider-row{display:grid;grid-template-columns:92px 1fr 38px;align-items:center;gap:8px;
+  font-size:11.5px;color:#cbd5e1}
+.slider-row input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;
+  border-radius:4px;background:rgba(148,163,184,.25);outline:none}
+.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;
+  border-radius:50%;background:#38bdf8;border:2px solid #f0f9ff;
+  box-shadow:0 0 8px rgba(56,189,248,.6);cursor:pointer}
+.slider-row .val{font-family:ui-monospace,monospace;font-size:10.5px;text-align:right;color:#93c5fd}
+#layer-list{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow-y:auto;padding-right:2px}
+#layer-list::-webkit-scrollbar{width:4px}
+#layer-list::-webkit-scrollbar-thumb{background:rgba(56,189,248,.3);border-radius:3px}
+.layer-item{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:8px;
+  background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.12);cursor:pointer}
+.layer-item:hover{border-color:rgba(56,189,248,.45)}
+.layer-item input[type=checkbox]{accent-color:#38bdf8;width:13px;height:13px;cursor:pointer}
+.layer-thumb{width:24px;height:24px;border-radius:5px;object-fit:contain;
+  background:repeating-conic-gradient(#1e293b 0% 25%,#0f172a 0% 50%) 50%/8px 8px;
+  border:1px solid rgba(255,255,255,.1)}
+.layer-name{flex:1;font-size:11.5px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layer-grid{font-family:ui-monospace,monospace;font-size:10px;color:#64748b}
+#loading{position:absolute;inset:0;z-index:50;background:#070b14;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;font-size:14px;color:#93c5fd;transition:opacity .35s ease}
+#loading.hidden{opacity:0;pointer-events:none}
+@media(max-width:900px){
+  #right-panel{display:none}
+  #top-bar{right:16px}
+  #left-panel{width:148px;top:118px}
+  .toolbar{justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage-bg" class="bg-deepsea"></div>
+  <canvas id="gl-canvas"></canvas>
+
+  <div id="thought-bubble">
+    <span class="dots">( • • • )</span> Thinking for <span id="think-sec">487</span>s…
+    <span class="sub">Server is busy. Please try again later.</span>
+  </div>
+  <div id="split-banner">Nano Banana 3 Layer Decomposition · 2.5D Live Mesh Stack</div>
+
+  <div id="top-bar">
+    <div class="brand-card">
+      <div>
+        <div class="brand-title">Live2D Rig Viewer</div>
+        <div class="brand-sub">Nano Banana 3 Parts × WebGL2 · rekreasi</div>
+      </div>
+      <div class="fps-pill"><strong id="fps-val">60</strong>FPS</div>
+    </div>
+    <div class="toolbar">
+      <button class="pill-btn active" id="btn-gaze">Drag Gaze</button>
+      <button class="pill-btn active" id="btn-blink">Auto Blink</button>
+      <button class="pill-btn active" id="btn-breath">Breathing</button>
+      <button class="pill-btn active" id="btn-physics">Physics</button>
+      <button class="pill-btn pink-active" id="btn-mesh">Show Mesh</button>
+      <button class="pill-btn pink-active" id="btn-split">Layer Split</button>
+      <button class="pill-btn" id="btn-bg">BG: Deep Sea</button>
+      <button class="pill-btn" id="btn-reset-view">Reset View</button>
+    </div>
+  </div>
+
+  <aside id="left-panel">
+    <div class="card">
+      <div class="card-head">Expressions</div>
+      <div class="btn-stack" id="expr-buttons">
+        <button class="action-btn active" data-expr="normal">Normal</button>
+        <button class="action-btn" data-expr="pout">Pout <span class="tag">ツン</span></button>
+        <button class="action-btn" data-expr="blush">Blush <span class="tag">照れ</span></button>
+        <button class="action-btn" data-expr="wink">Wink</button>
+        <button class="action-btn" data-expr="surprised">Surprised</button>
+        <button class="action-btn" data-expr="sleepy">Sleepy</button>
+        <button class="action-btn" data-expr="thinking">Thinking <span class="tag">487s</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">Motions</div>
+      <div class="btn-stack" id="motion-buttons">
+        <button class="action-btn" data-motion="nod">Nod</button>
+        <button class="action-btn" data-motion="tilt">Head Tilt</button>
+        <button class="action-btn" data-motion="talk">Talk</button>
+        <button class="action-btn" data-motion="breeze">Ocean Breeze</button>
+        <button class="action-btn" data-motion="bounce">Bounce</button>
+        <button class="action-btn" data-motion="tailwag">Tail Wag</button>
+      </div>
+    </div>
+    <div class="hint-box">
+      Click: Bounce · Drag: Gaze &amp; Head<br>
+      Right-Drag: Pan · Wheel: Zoom<br>
+      Keys: [E] Split · [M] Mesh · [R] Reset<br>
+      Rekreasi prosedural: 25 bagian dilukis sendiri, bukan aset repo/maskot DeepSeek.
+      Sumber: <a href="https://github.com/fanhhh1103/nano-banana-3-live2d-rig">fanhhh1103 (MIT)</a>
+    </div>
+  </aside>
+
+  <aside id="right-panel">
+    <div class="panel-header">
+      <h2>Parameter Controls</h2>
+      <button class="mini-reset" id="btn-reset-params">Reset</button>
+    </div>
+    <div class="param-group">
+      <div class="group-title">HEAD ANGLE</div>
+      <div class="slider-row"><label>Head X (Yaw)</label><input type="range" id="p-headX" min="-30" max="30" step="0.5" value="0"><span class="val" id="v-headX">0.0</span></div>
+      <div class="slider-row"><label>Head Y (Pitch)</label><input type="range" id="p-headY" min="-30" max="30" step="0.5" value="0"><span class="val" id="v-headY">0.0</span></div>
+      <div class="slider-row"><label>Head Z (Roll)</label><input type="range" id="p-headZ" min="-25" max="25" step="0.5" value="0"><span class="val" id="v-headZ">0.0</span></div>
+    </div>
+    <div class="param-group">
+      <div class="group-title">EYES &amp; FACE</div>
+      <div class="slider-row"><label>Left Eye Open</label><input type="range" id="p-eyeL" min="0" max="1" step="0.01" value="1"><span class="val" id="v-eyeL">1.00</span></div>
+      <div class="slider-row"><label>Right Eye Open</label><input type="range" id="p-eyeR" min="0" max="1" step="0.01" value="1"><span class="val" id="v-eyeR">1.00</span></div>
+      <div class="slider-row"><label>Gaze X</label><input type="range" id="p-gazeX" min="-1" max="1" step="0.01" value="0"><span class="val" id="v-gazeX">0.00</span></div>
+      <div class="slider-row"><label>Gaze Y</label><input type="range" id="p-gazeY" min="-1" max="1" step="0.01" value="0"><span class="val" id="v-gazeY">0.00</span></div>
+      <div class="slider-row"><label>Eyebrows</label><input type="range" id="p-brow" min="-1" max="1" step="0.01" value="0"><span class="val" id="v-brow">0.00</span></div>
+      <div class="slider-row"><label>Mouth Open</label><input type="range" id="p-mouth" min="0" max="1" step="0.01" value="0"><span class="val" id="v-mouth">0.00</span></div>
+      <div class="slider-row"><label>Cheek Blush</label><input type="range" id="p-blush" min="0" max="1" step="0.01" value="0.18"><span class="val" id="v-blush">0.18</span></div>
+    </div>
+    <div class="param-group">
+      <div class="group-title">BODY &amp; PHYSICS</div>
+      <div class="slider-row"><label>Body X</label><input type="range" id="p-bodyX" min="-15" max="15" step="0.5" value="0"><span class="val" id="v-bodyX">0.0</span></div>
+      <div class="slider-row"><label>Body Z</label><input type="range" id="p-bodyZ" min="-12" max="12" step="0.5" value="0"><span class="val" id="v-bodyZ">0.0</span></div>
+      <div class="slider-row"><label>Breathing</label><input type="range" id="p-breath" min="0" max="1" step="0.01" value="0.45"><span class="val" id="v-breath">0.45</span></div>
+      <div class="slider-row"><label>Physics Scale</label><input type="range" id="p-physScale" min="0" max="1.6" step="0.05" value="1"><span class="val" id="v-physScale">1.00</span></div>
+      <div class="slider-row"><label>Hair Sway</label><input type="range" id="p-hairSway" min="0" max="1.5" step="0.05" value="0.7"><span class="val" id="v-hairSway">0.70</span></div>
+      <div class="slider-row"><label>Tail Wag</label><input type="range" id="p-tailWag" min="0" max="1.5" step="0.05" value="0.55"><span class="val" id="v-tailWag">0.55</span></div>
+      <div class="slider-row"><label>Wind</label><input type="range" id="p-wind" min="-1" max="1" step="0.02" value="0"><span class="val" id="v-wind">0.00</span></div>
+    </div>
+    <div class="param-group">
+      <div class="group-title">PART LAYERS (NANO BANANA 3)</div>
+      <div id="layer-list"></div>
+    </div>
+  </aside>
+
+  <div id="loading">Loading Nano Banana 3 Live2D layers…</div>
 </div>
 <script>
-// 25 bagian sesuai rincian README (belakang -> depan), gambar prosedural sendiri.
-// Pemetaan: mata tertutup per mata terpisah; headdress+pita 1 lapis; front_hair = poni+side lock.
-const PARTS=[
-["whale_tail","Ekor paus dua sirip",`<path d="M320 448 q-150 8 -205 -52 q78 2 108 -44 q14 58 97 68 q83 -10 97 -68 q30 46 108 44 q-55 60 -205 52z" fill="#4a90b8"/><path d="M320 448 q-84 2 -140 -34 M320 448 q84 2 140 -34 M320 420 v28" stroke="#2c5f7e" stroke-width="5" fill="none"/>`],
-["back_hair","Rambut belakang bergelombang",`<path d="M214 186 q-30 128 4 232 q24 -30 42 -8 q-8 -104 4 -176zM426 186 q30 128 -4 232 q-24 -30 -42 -8 q8 -104 -4 -176z" fill="#274b63"/>`],
-["body","Gaun maid + badan",`<path d="M260 326 q60 -25 120 0 l32 146 q-92 29 -184 0z" fill="#22303e"/><path d="M284 332 q36 -13 72 0 l13 94 q-49 17 -98 0z" fill="#eef2f4"/><path d="M260 326 q60 -25 120 0 l6 25 q-66 -23 -132 0z" fill="#57b6d9"/><path d="M320 344 l-20 -11 q-4 17 6 24zM320 344 l20 -11 q4 17 -6 24z" fill="#f2a0b5"/><circle cx="320" cy="346" r="7" fill="#e57f9c"/>`],
-["fin_ear_l","Telinga sirip paus kiri",`<path d="M240 172 q-50 -32 -74 0 q36 24 72 20z" fill="#57b6d9"/><path d="M234 178 q-32 -14 -54 -2" stroke="#2c5f7e" stroke-width="4" fill="none"/>`],
-["fin_ear_r","Telinga sirip paus kanan",`<path d="M400 172 q50 -32 74 0 q-36 24 -72 20z" fill="#57b6d9"/><path d="M406 178 q32 -14 54 -2" stroke="#2c5f7e" stroke-width="4" fill="none"/>`],
-["headdress","Hiasan kepala maid + pita",`<path d="M246 132 q6 -34 30 -40 q4 -14 20 -12 q8 -12 24 -10 q16 -2 24 10 q16 -2 20 12 q24 6 30 40 q-74 -26 -148 0z" fill="#eef2f4"/><path d="M252 124 q68 -24 136 0" stroke="#c9d6de" stroke-width="4" fill="none"/><path d="M320 88 l-32 -17 q-6 25 9 36zM320 88 l32 -17 q6 25 -9 36z" fill="#f2a0b5"/><circle cx="320" cy="90" r="9" fill="#e57f9c"/><path d="M258 128 q-8 26 2 44 l12 -6 q-8 -18 -4 -34zM382 128 q8 26 -2 44 l-12 -6 q8 -18 4 -34z" fill="#f2a0b5"/>`],
-["face_base","Wajah dasar kulit bersih",`<ellipse cx="320" cy="214" rx="84" ry="94" fill="#f8dcc4"/><ellipse cx="263" cy="260" rx="17" ry="10" fill="#f6b8b0" opacity=".65"/><ellipse cx="377" cy="260" rx="17" ry="10" fill="#f6b8b0" opacity=".65"/>`],
-["sclera_l","Sklera mata kiri",`<ellipse cx="284" cy="228" rx="19" ry="23" fill="#fff"/>`],
-["iris_l","Iris + pupil kiri (clip sklera)",`<g clip-path="url(#clipL)"><g class="gaze"><circle cx="284" cy="230" r="12.5" fill="#2e7fb8"/><circle cx="284" cy="231" r="6" fill="#12242e"/><circle cx="288" cy="224" r="3.6" fill="#fff"/></g></g>`],
-["eyelid_l","Kulit kelopak kiri (kedip)",`<path d="M263 228 q21 -26 42 0 q-21 10 -42 0z" fill="#f8dcc4"/>`],
-["lash_l","Bulu mata atas kiri",`<path d="M263 224 q21 -25 42 -2" stroke="#22303e" stroke-width="6" fill="none" stroke-linecap="round"/>`],
-["closed_eye_l","Mata tertutup kiri",`<path d="M264 230 q20 12 40 0" stroke="#22303e" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M272 238 l-4 6 M284 241 l0 7 M296 238 l4 6" stroke="#22303e" stroke-width="3.5" stroke-linecap="round"/>`],
-["sclera_r","Sklera mata kanan",`<ellipse cx="356" cy="228" rx="19" ry="23" fill="#fff"/>`],
-["iris_r","Iris + pupil kanan (clip sklera)",`<g clip-path="url(#clipR)"><g class="gaze"><circle cx="356" cy="230" r="12.5" fill="#2e7fb8"/><circle cx="356" cy="231" r="6" fill="#12242e"/><circle cx="360" cy="224" r="3.6" fill="#fff"/></g></g>`],
-["eyelid_r","Kulit kelopak kanan (kedip)",`<path d="M335 228 q21 -26 42 0 q-21 10 -42 0z" fill="#f8dcc4"/>`],
-["lash_r","Bulu mata atas kanan",`<path d="M335 224 q21 -25 42 -2" stroke="#22303e" stroke-width="6" fill="none" stroke-linecap="round"/>`],
-["closed_eye_r","Mata tertutup kanan",`<path d="M336 230 q20 12 40 0" stroke="#22303e" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M344 238 l-4 6 M356 241 l0 7 M368 238 l4 6" stroke="#22303e" stroke-width="3.5" stroke-linecap="round"/>`],
-["brow_l","Alis kiri (3 parameter)",`<path class="browpath" d="M264 196 q20 -12 40 -3" stroke="#4a3a30" stroke-width="5.5" fill="none" stroke-linecap="round"/>`],
-["brow_r","Alis kanan (3 parameter)",`<path class="browpath" d="M336 193 q20 -9 40 3" stroke="#4a3a30" stroke-width="5.5" fill="none" stroke-linecap="round"/>`],
-["mouth_closed","Mulut tertutup",`<path d="M306 280 q14 10 28 0" stroke="#a34a52" stroke-width="5" fill="none" stroke-linecap="round"/>`],
-["mouth_open","Mulut terbuka",`<ellipse cx="320" cy="286" rx="14" ry="17" fill="#8c3a44"/><ellipse cx="320" cy="295" rx="9" ry="7" fill="#e57f9c"/>`],
-["mouth_pout","Mulut cemberut",`<circle cx="320" cy="286" r="8" fill="none" stroke="#a34a52" stroke-width="5"/>`],
-["mouth_surprised","Mulut terkejut",`<ellipse cx="320" cy="288" rx="10" ry="14" fill="#8c3a44"/>`],
-["front_hair","Poni depan + side lock",`<path d="M234 204 q-6 -90 86 -94 q92 4 86 94 q-22 -42 -43 -17 q-8 -33 -43 -35 q-35 2 -43 35 q-21 -25 -43 17z" fill="#31597a"/><path d="M238 194 q-15 94 8 164 q19 -68 9 -146zM402 194 q15 94 -8 164 q-19 -68 -9 -146z" fill="#31597a"/>`],
-["ahoge","Ahoge memantul",`<path d="M320 108 q4 -42 42 -50 q-28 15 -28 42" stroke="#31597a" stroke-width="9" fill="none" stroke-linecap="round"/>`]];
-const CENTER={whale_tail:[320,440],back_hair:[320,320],body:[320,400],fin_ear_l:[205,172],fin_ear_r:[435,172],headdress:[320,105],face_base:[320,214],front_hair:[320,180],ahoge:[340,80],
-sclera_l:[284,228],iris_l:[284,228],eyelid_l:[284,220],lash_l:[284,218],closed_eye_l:[284,232],
-sclera_r:[356,228],iris_r:[356,228],eyelid_r:[356,220],lash_r:[356,218],closed_eye_r:[356,232],
-brow_l:[284,194],brow_r:[356,194],mouth_closed:[320,284],mouth_open:[320,286],mouth_pout:[320,286],mouth_surprised:[320,288]};
-const root=document.getElementById('root'),NS="http://www.w3.org/2000/svg";
-const els={},meshEls={};
-PARTS.forEach(([id,name,svg],i)=>{const g=document.createElementNS(NS,'g');
- g.dataset.id=id;g.innerHTML=svg;root.append(g);els[id]=g;
- const m=document.createElementNS(NS,'g');m.style.display='none';m.innerHTML=svg;
- m.querySelectorAll('*').forEach(n=>{n.setAttribute('fill','none');
-  n.setAttribute('stroke','#57b6d9');n.setAttribute('stroke-width','1.1');
-  n.setAttribute('stroke-dasharray','4 3');n.removeAttribute('opacity')});
- root.append(m);meshEls[id]=m});
-const mouths=["mouth_closed","mouth_open","mouth_pout","mouth_surprised"];
-const P=new URLSearchParams(location.search);
-let expr=P.get('expr')||"Normal",motion=P.get('motion')||null,split=+(P.get('split')||0)/100,
- mesh=P.get('mesh')==='1',springK=1;
-const frozen=P.has('freeze'),freezeBase=100000;
-let motionT=frozen?freezeBase:performance.now();
-let tx=0,ty=0,hx=0,hy=0,vx=0,vy=0,hop=0,hopV=0,blink=0,
- nextBlink=frozen?Infinity:performance.now()+1800,talk=0;
-let panX=0,panY=0,zoom=1;
-const EXPRS={Normal:{mouth:"mouth_closed",brow:0,tilt:0,curve:-12,blush:.65,eye:1},
-Pout:{mouth:"mouth_pout",brow:5,tilt:9,curve:-4,blush:.8,eye:.85},
-Blush:{mouth:"mouth_closed",brow:-3,tilt:-4,curve:-16,blush:1,eye:.7},
-Wink:{mouth:"mouth_open",brow:-4,tilt:-6,curve:-15,blush:.9,eye:1,wink:true},
-Surprised:{mouth:"mouth_surprised",brow:-11,tilt:0,curve:-20,blush:.5,eye:1.18},
-Sleepy:{mouth:"mouth_pout",brow:3,tilt:3,curve:-6,blush:.55,eye:.28},
-"Thinking (487s)":{mouth:"mouth_closed",brow:7,tilt:11,curve:-3,blush:.4,eye:.55,think:true}};
-if(!EXPRS[expr])expr="Normal";
-const exprsEl=document.getElementById('exprs');
-Object.keys(EXPRS).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.dataset.n=n;
- b.onclick=()=>{expr=n;sync();setStatus("Ekspresi "+n+(n.startsWith("Thinking")?" — easter egg DeepSeek di repo asli.":"."))};exprsEl.append(b)});
-const MOTIONS=["Nod","Head Tilt","Talk","Ocean Breeze","Bounce","Tail Wag"];
-const motionsEl=document.getElementById('motions');
-MOTIONS.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.dataset.n=n;
- b.onclick=()=>{motion=n;motionT=frozen?freezeBase:performance.now();sync();setStatus("Motion "+n+" dimainkan.")};motionsEl.append(b)});
-if(motion&&!MOTIONS.includes(motion))motion=null;
-const partsEl=document.getElementById('parts');
-PARTS.forEach(([id,name],i)=>{const b=document.createElement('button');b.dataset.id=id;
- b.innerHTML=`<b>${String(i+1).padStart(2,"0")}</b> ${name} <span style="color:#9db4c6">${id}</span>`;
- b.onclick=()=>{const off=els[id].style.display!=="none";
-  els[id].style.display=off?"none":"";meshEls[id].dataset.hidden=off?"1":"";
-  b.classList.toggle('off',off)};partsEl.append(b)});
-function setStatus(t){document.getElementById('status').textContent=t}
-function sync(){exprsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===expr));
- motionsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===motion));
- document.getElementById('meshBtn').classList.toggle('on',mesh)}
-const splitEl=document.getElementById('split');
-splitEl.value=split*100;document.getElementById('splitVal').textContent=Math.round(split*100)+"%";
-splitEl.oninput=e=>{split=+e.target.value/100;
- document.getElementById('splitVal').textContent=e.target.value+"%"};
-document.getElementById('spring').oninput=e=>{springK=+e.target.value/100;
- document.getElementById('springVal').textContent=springK.toFixed(1).replace(".",",")+"×"};
-document.getElementById('meshBtn').onclick=()=>{mesh=!mesh;sync();
- setStatus(mesh?"Show Mesh: outline mengikuti siluet tiap bagian (di aslinya mesh segitiga WebGL2 mengikuti siluet alpha).":"Mesh dimatikan.")};
-function resetView(){tx=ty=0;panX=panY=0;zoom=1;split=0;splitEl.value=0;
- document.getElementById('splitVal').textContent="0%";expr="Normal";motion=null;sync();
- setStatus("View direset (R): tatapan, pan, zoom, split, ekspresi, motion kembali awal.")}
-document.getElementById('resetBtn').onclick=resetView;
-document.getElementById('allBtn').onclick=()=>{PARTS.forEach(([id])=>{els[id].style.display="";meshEls[id].dataset.hidden=""});
- partsEl.querySelectorAll('button').forEach(b=>b.classList.remove('off'))};
-/* Kontrol asli: drag kiri gaze+rotasi, klik hop, drag kanan pan, scroll zoom */
-const svg=document.getElementById('rig');
-let drag=null;
-svg.addEventListener('contextmenu',e=>e.preventDefault());
-svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);
- drag={btn:e.button,x:e.clientX,y:e.clientY,moved:0,t:performance.now()};
- if(e.button===0)aim(e)});
-function aim(e){const r=svg.getBoundingClientRect();
- tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2.4));
- ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2.4))}
-svg.addEventListener('pointermove',e=>{if(!drag)return;
- const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);
- if(drag.btn===2||drag.btn===1){const r=svg.getBoundingClientRect();
-  panX+=dx/r.width*640;panY+=dy/r.height*540;drag.x=e.clientX;drag.y=e.clientY}
- else aim(e)});
-svg.addEventListener('pointerup',e=>{if(drag&&drag.btn===0&&drag.moved<6&&performance.now()-drag.t<350){
-  hopV=-9;setStatus("Hop! Klik = reaksi lompat, spring ekor & rambut menyusul.")}drag=null});
-svg.addEventListener('wheel',e=>{e.preventDefault();
- zoom=Math.max(.5,Math.min(2.5,zoom*Math.exp(-e.deltaY*.0012)))},{passive:false});
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
- const k=e.key.toLowerCase();
- if(k==="e"){split=split>0?0:1;splitEl.value=split*100;
-  document.getElementById('splitVal').textContent=(split*100)+"%"}
- if(k==="m")document.getElementById('meshBtn').click();
- if(k==="r")resetView()});
-let last=performance.now();
-function frame(nowReal){
- const now=frozen?freezeBase+380:nowReal;
- const dt=frozen?1:Math.min(50,nowReal-last)/16.7;last=nowReal;
- const k=.045*springK,damp=.86;
- vx=(vx+(tx-hx)*k*dt)*Math.pow(damp,dt);vy=(vy+(ty-hy)*k*dt)*Math.pow(damp,dt);
- hx+=vx*dt;hy+=vy*dt;
- hopV+=.55*dt;hop+=hopV*dt;if(hop>0){hop=0;hopV*=-.35;if(Math.abs(hopV)<1)hopV=0}
- if(now>nextBlink){blink=1;nextBlink=now+2200+Math.random()*2600}
- blink=Math.max(0,blink-.14*dt);
- const blinkCurve=Math.sin(Math.min(1,blink)*Math.PI);
- const E=EXPRS[expr];let nod=0,tilt=0,breeze=0,bounce=0,wag=0;
- if(motion){const t=(now-motionT)/1000;
-  if(motion==="Nod")nod=Math.sin(t*7)*Math.exp(-t*1.4)*14;
-  if(motion==="Head Tilt")tilt=Math.sin(Math.min(1,t/1.6)*Math.PI)*13;
-  if(motion==="Talk")talk=t<2.6?1:0;
-  if(motion==="Ocean Breeze")breeze=Math.sin(t*2.2)*Math.min(1,t)*16;
-  if(motion==="Bounce")bounce=-Math.abs(Math.sin(t*6))*Math.exp(-t*1.1)*26;
-  if(motion==="Tail Wag")wag=Math.sin(t*9)*Math.exp(-t*.9)*10;
-  if(t>3.4&&!frozen){motion=null;talk=0;sync()}}
- const breathe=Math.sin(now/900)*2.2;
- const headX=hx*17,headY=hy*11+nod,headR=hx*6+tilt;
- const closedL=Math.max(blinkCurve,E.eye<.4?.92:0);
- const closedR=Math.max(blinkCurve,E.eye<.4?.92:0,E.wink?1:0);
- const mouth=talk?(Math.sin(now/70)>0?"mouth_open":"mouth_closed"):E.mouth;
- mouths.forEach(m=>els[m].style.opacity=m===mouth?1:0);
- els.closed_eye_l.style.opacity=closedL;els.closed_eye_r.style.opacity=closedR;
- [["sclera_l","iris_l","lash_l",closedL],["sclera_r","iris_r","lash_r",closedR]]
-  .forEach(([s,i,l,c])=>{els[s].style.opacity=1-c*.92;els[i].style.opacity=1-c*.92;els[l].style.opacity=1-c});
- /* alis 3 parameter: tinggi + lengkung kuadratik + kopling kedip (tilt di transform) */
- const browY=E.brow+blinkCurve*2.5,curve=E.curve+blinkCurve*4;
- els.brow_l.querySelector('.browpath').setAttribute('d',`M264 ${196+browY} q20 ${curve} 40 -3`);
- els.brow_r.querySelector('.browpath').setAttribute('d',`M336 ${193+browY} q20 ${curve+3} 40 3`);
- /* gaze iris di dalam clip sklera */
- document.querySelectorAll('.gaze').forEach(g=>
-  g.setAttribute('transform',`translate(${hx*6.5} ${hy*4.5})`));
- document.getElementById('cam').setAttribute('transform',
-  `translate(${320+panX} ${270+panY}) scale(${zoom}) translate(-320 -270)`);
- PARTS.forEach(([id],i)=>{
-  const depth=(i-12)/12,c=CENTER[id]||[320,240];
-  let x=(c[0]-320)*split*.55+depth*split*36;
-  let y=(c[1]-270)*split*.38-Math.abs(depth)*split*22+breathe*(id==="body"?.5:1)+hop+bounce;
-  let r=0,sx=1,sy=1,extra="";
-  const headParts=["fin_ear_l","fin_ear_r","headdress","face_base","sclera_l","iris_l","eyelid_l","lash_l","closed_eye_l","sclera_r","iris_r","eyelid_r","lash_r","closed_eye_r","brow_l","brow_r",...mouths,"front_hair","ahoge"];
-  if(headParts.includes(id)){x+=headX;y+=headY;r=headR}
-  if(id==="back_hair"){x+=hx*-9+breeze*.7;r=hx*-3+breeze*.14}
-  if(id==="front_hair"){x+=vx*-26+breeze;r=vx*-7+breeze*.2}
-  if(id==="ahoge"){r=vx*-22+Math.sin(now/300)*3}
-  if(id==="whale_tail"){r=wag+vx*8;y+=Math.sin(now/700)*2}
-  if(id==="brow_l")extra=` rotate(${E.tilt} 284 196)`;
-  if(id==="brow_r")extra=` rotate(${-E.tilt} 356 196)`;
-  if(id==="eyelid_l")sy=.25+closedL*1.35;
-  if(id==="eyelid_r")sy=.25+closedR*1.35;
-  const tr=`translate(${320+x} ${280+y}) rotate(${r}) scale(${sx} ${sy}) translate(-320 -280)${extra}`;
-  els[id].setAttribute('transform',tr);
-  meshEls[id].setAttribute('transform',tr);
-  meshEls[id].style.display=(mesh&&!meshEls[id].dataset.hidden)?'':'none';
- });
- document.getElementById('hud').textContent=
-  `ekspresi ${expr} · kepala ${headR.toFixed(1)}° · split ${Math.round(split*100)}% · zoom ${zoom.toFixed(2)}× · spring ${springK.toFixed(1).replace(".",",")}×`+
-  (E.think?" · berpikir… 487s":"");
- requestAnimationFrame(frame);
+"use strict";
+/* Rekreasi prosedural viewer fanhhh1103/nano-banana-3-live2d-rig (MIT).
+   Stack sama: WebGL2 zero-dependency, mesh segitiga deformable per bagian,
+   stencil buffer untuk clip iris di sklera, spring-damper orde-2, layer split.
+   Karakter 25 bagian dilukis sendiri di canvas (bukan aset repo / maskot DeepSeek). */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+let seed=1234567; const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+const MW=1200, MH=1600;               // kanvas master (rasio sama 1752x2336)
+const CX=575;                          // sumbu karakter
+
+/* ---------- alat lukis ---------- */
+function smoothPath(c,pts,close){
+  c.beginPath();
+  const n=pts.length;
+  if(close){
+    let mx=(pts[0][0]+pts[n-1][0])/2,my=(pts[0][1]+pts[n-1][1])/2;
+    c.moveTo(mx,my);
+    for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n];
+      c.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}
+    c.closePath();
+  }else{
+    c.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<n-1;i++){const p=pts[i],q=pts[i+1];
+      c.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}
+    c.lineTo(pts[n-1][0],pts[n-1][1]);
+  }
 }
-sync();requestAnimationFrame(frame);
-</script></body></html>
+function vgrad(c,y0,y1,stops){const g=c.createLinearGradient(0,y0,0,y1);
+  for(const [o,col] of stops)g.addColorStop(o,col);return g}
+function shape(c,pts,fill,stroke,lw){
+  smoothPath(c,pts,true);c.fillStyle=fill;c.fill();
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||3;c.lineJoin="round";c.stroke()}
+}
+function strand(c,x,y,len,sway,col,w,alpha){
+  c.save();c.globalAlpha=alpha;c.strokeStyle=col;c.lineWidth=w;c.lineCap="round";
+  c.beginPath();c.moveTo(x,y);
+  c.bezierCurveTo(x+sway*.3,y+len*.35,x-sway*.4,y+len*.7,x+sway,y+len);
+  c.stroke();c.restore();
+}
+const HAIR=[[0,"#24457c"],[.35,"#2e63a8"],[.68,"#3f8fc4"],[.9,"#63c3dd"],[1,"#a5e6f2"]];
+const HAIR_D="rgba(16,34,66,.55)", HAIR_L="rgba(190,235,250,.5)";
+function hairStrands(c,x0,x1,y0,len,count,spread){
+  for(let i=0;i<count;i++){
+    const t=rnd(),x=lerp(x0,x1,t),top=y0+rnd()*120;
+    const l=len*(0.55+rnd()*0.6),sw=(rnd()-.5)*spread+(t-.5)*70;
+    strand(c,x,top,l,sw,rnd()<.45?HAIR_D:HAIR_L,2+rnd()*4.5,.10+rnd()*.22);
+  }
+}
+function scallops(c,x0,x1,y,r,fill,stroke){
+  // pita frill: deret busur ke bawah, tepi atas rata tertutup garment
+  const n=Math.max(3,Math.round((x1-x0)/(r*1.7))),w=(x1-x0)/n;
+  c.save();c.beginPath();c.moveTo(x0,y-r);
+  for(let i=0;i<n;i++){
+    const xa=x0+i*w,xb=xa+w;
+    c.quadraticCurveTo(xa+w*0.12,y+r*0.95,xa+w/2,y+r*0.95);
+    c.quadraticCurveTo(xb-w*0.12,y+r*0.95,xb,y-r);
+  }
+  c.lineTo(x1,y-r*1.6);c.lineTo(x0,y-r*1.6);c.closePath();
+  c.fillStyle=fill;c.fill();
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=2.2;c.stroke()}
+  c.strokeStyle="rgba(130,160,190,.45)";c.lineWidth=2;
+  for(let i=1;i<n;i++){const x=x0+i*w;
+    c.beginPath();c.moveTo(x,y-r*0.7);c.quadraticCurveTo(x+3,y+r*0.3,x,y+r*0.8);c.stroke()}
+  c.restore();
+}
+
+/* ---------- 25 pelukis bagian (koordinat master) ---------- */
+const PAINT={
+whale_tail(c){
+  // tangkai melengkung dari belakang rok ke kanan-atas, sirip dua cuping
+  const pts=[[735,1010],[800,940],[880,850],[935,745],[955,650],[930,560],[965,500],
+    [1015,560],[1065,520],[1125,545],[1100,640],[1045,690],[1005,760],[975,860],
+    [920,955],[845,1025],[770,1045]];
+  shape(c,pts,vgrad(c,480,1050,[[0,"#7fa8d4"],[.4,"#4a6fa5"],[1,"#2c4470"]]),
+    "rgba(18,32,58,.6)",4);
+  c.save();smoothPath(c,pts,true);c.clip();
+  // perut terang sisi bawah
+  c.fillStyle="rgba(196,220,242,.55)";
+  c.beginPath();c.moveTo(735,1010);c.quadraticCurveTo(900,1010,975,860);
+  c.quadraticCurveTo(920,975,845,1025);c.quadraticCurveTo(770,1045,735,1010);c.fill();
+  // garis ridge sirip
+  c.strokeStyle="rgba(20,40,74,.45)";c.lineWidth=4;c.lineCap="round";
+  for(const [x,y] of [[975,600],[1010,585],[1050,600]]){
+    c.beginPath();c.moveTo(985,690);c.quadraticCurveTo(x,y+40,x,y);c.stroke()}
+  c.strokeStyle="rgba(220,240,255,.5)";c.lineWidth=7;
+  c.beginPath();c.moveTo(905,830);c.quadraticCurveTo(950,720,950,610);c.stroke();
+  c.restore();
+},
+back_hair(c){
+  const pts=[[CX,112],[442,142],[378,222],[348,348],[382,462],[338,588],[384,700],
+    [348,822],[414,902],[388,1018],[470,952],[512,1052],[575,968],[640,1058],
+    [684,954],[764,1024],[740,904],[806,820],[770,698],[816,586],[772,460],
+    [806,346],[776,220],[710,140]];
+  shape(c,pts,vgrad(c,105,1060,HAIR),"rgba(14,30,60,.55)",4);
+  c.save();smoothPath(c,pts,true);c.clip();
+  hairStrands(c,365,790,135,800,170,110);
+  const g=c.createRadialGradient(CX,330,90,CX,330,450);
+  g.addColorStop(0,"rgba(10,24,50,.36)");g.addColorStop(1,"rgba(10,24,50,0)");
+  c.fillStyle=g;c.fillRect(300,100,580,990);
+  // bayangan tepi dalam
+  c.strokeStyle="rgba(12,28,58,.5)";c.lineWidth=26;
+  smoothPath(c,pts,true);c.stroke();
+  c.strokeStyle="rgba(200,240,255,.55)";c.lineWidth=10;c.lineCap="round";
+  c.beginPath();c.arc(CX,305,172,Math.PI*1.18,Math.PI*1.72);c.stroke();
+  // keriting ujung
+  c.strokeStyle="rgba(165,230,242,.75)";c.lineWidth=7;
+  for(const [x,y] of [[430,985],[545,1015],[660,990],[735,960]]){
+    c.beginPath();c.arc(x,y,26,Math.PI*0.1,Math.PI*1.5);c.stroke()}
+  c.restore();
+},
+body(c){
+  const navy=vgrad(c,450,1220,[[0,"#2b3d63"],[.5,"#1e2c4c"],[1,"#131e36"]]);
+  const white=vgrad(c,450,1190,[[0,"#ffffff"],[.7,"#f2f5f8"],[1,"#d5dfe9"]]);
+  const skin=vgrad(c,400,920,[[0,"#ffe9d6"],[1,"#f7cfae"]]);
+  const line="rgba(16,26,48,.55)";
+  // kaki berstoking + sepatu Mary Jane
+  for(const sd of[-1,1]){
+    const lx=CX+sd*64;
+    const leg=[[lx-34,1100],[lx+34,1100],[lx+27,1290],[lx+21,1412],
+      [lx-21,1412],[lx-27,1290]];
+    shape(c,leg,white,line,3);
+    c.save();smoothPath(c,leg,true);c.clip();
+    c.fillStyle="rgba(120,150,180,.30)";
+    c.fillRect(lx+(sd<0?-34:10),1100,24,320);
+    c.fillStyle="rgba(90,120,155,.35)";c.fillRect(lx-34,1100,68,16);
+    c.restore();
+    shape(c,[[lx-38,1452],[lx-30,1406],[lx+30,1406],[lx+44,1444],[lx+40,1474],
+      [lx-32,1474]],"#22335a",line,3.5);
+    c.strokeStyle="#0f1a30";c.lineWidth=8;
+    c.beginPath();c.moveTo(lx-30,1426);c.quadraticCurveTo(lx,1416,lx+34,1426);c.stroke();
+    c.fillStyle="rgba(255,255,255,.8)";
+    c.beginPath();c.ellipse(lx-9,1448,15,6,-.3,0,Math.PI*2);c.fill();
+  }
+  // rok lonceng lebar
+  const skirt=[[452,730],[698,730],[806,1000],[872,1168],[706,1226],[CX,1202],
+    [444,1226],[278,1168],[344,1000]];
+  shape(c,skirt,navy,line,4);
+  c.save();smoothPath(c,skirt,true);c.clip();
+  for(let i=0;i<17;i++){const x=300+i*35;
+    strand(c,x,780,420,(x-CX)*.18,i%2?"rgba(0,0,0,.32)":"rgba(150,190,235,.20)",10,.5)}
+  c.strokeStyle="rgba(232,190,110,.9)";c.lineWidth=4;
+  c.beginPath();c.moveTo(300,1126);c.quadraticCurveTo(CX,1212,852,1126);c.stroke();
+  c.restore();
+  scallops(c,292,860,1196,22,white,line);
+  for(const bx of[378,772]){
+    shape(c,[[bx,1104],[bx-36,1082],[bx-32,1126]],"#e8be6e",line,2.5);
+    shape(c,[[bx,1104],[bx+36,1082],[bx+32,1126]],"#e8be6e",line,2.5);
+    c.beginPath();c.arc(bx,1104,9,0,Math.PI*2);c.fillStyle="#e8be6e";c.fill();
+  }
+  // celemek trapesium, hem melengkung
+  const apron=[[484,566],[666,566],[696,800],[724,1036],[648,1108],[CX,1088],
+    [502,1108],[426,1036],[454,800]];
+  shape(c,apron,white,line,3.5);
+  c.save();smoothPath(c,apron,true);c.clip();
+  for(let i=0;i<10;i++){const x=458+i*26;
+    strand(c,x,650,430,(x-CX)*.12,"rgba(140,165,190,.32)",7,.5)}
+  const ag=c.createLinearGradient(420,0,730,0);
+  ag.addColorStop(0,"rgba(120,150,180,.30)");ag.addColorStop(.25,"rgba(120,150,180,0)");
+  ag.addColorStop(.75,"rgba(120,150,180,0)");ag.addColorStop(1,"rgba(120,150,180,.30)");
+  c.fillStyle=ag;c.fillRect(420,560,310,560);
+  c.restore();
+  scallops(c,440,712,1076,18,white,line);
+  c.save();c.translate(652,982);c.fillStyle="#33507e";
+  c.beginPath();c.ellipse(0,0,30,17,-.15,0,Math.PI*2);c.fill();
+  shape(c,[[26,-6],[48,-24],[44,2],[52,10],[28,8]],"#33507e");
+  c.fillStyle="#fff";c.beginPath();c.arc(-16,-4,3.4,0,Math.PI*2);c.fill();
+  c.restore();
+  // lengan: puff di luar rambut, lengan bawah miring keluar, tangan di sisi rok
+  for(const sd of[-1,1]){
+    const sx=CX+sd*150;
+    shape(c,[[sx-62,516],[sx+62,496],[sx+80,612],[sx-44,652]],white,line,3.5);
+    c.save();c.strokeStyle="rgba(140,165,190,.5)";c.lineWidth=4;
+    c.beginPath();c.moveTo(sx-40,540);c.quadraticCurveTo(sx,590,sx-30,640);c.stroke();
+    c.beginPath();c.moveTo(sx+44,526);c.quadraticCurveTo(sx+58,580,sx+40,632);c.stroke();
+    c.restore();
+    shape(c,[[sx-48,618],[sx+72,594],[sx+66,650],[sx-40,668]],navy,line,3);
+    shape(c,[[sx-34,656],[sx+48,642],[sx+sd*44,846],[sx+sd*14,874],
+      [sx-16,848]],skin,line,3);
+    c.beginPath();c.ellipse(sx+sd*28,880,22,31,sd*.2,0,Math.PI*2);
+    c.fillStyle=skin;c.fill();c.strokeStyle=line;c.lineWidth=3;c.stroke();
+    c.strokeStyle="rgba(190,130,100,.6)";c.lineWidth=2.4;
+    for(let f=-1;f<2;f++){c.beginPath();
+      c.moveTo(sx+sd*28+f*9,896);c.lineTo(sx+sd*28+f*10,912);c.stroke()}
+  }
+  // leher + badan atas + tali celemek
+  shape(c,[[548,405],[602,405],[606,478],[544,478]],skin,line,3);
+  c.fillStyle="rgba(214,150,110,.45)";c.fillRect(548,405,54,26);
+  const bodice=[[466,478],[684,478],[704,640],[692,752],[458,752],[446,640]];
+  shape(c,bodice,navy,line,4);
+  const bib=[[502,494],[648,494],[662,648],[648,748],[502,748],[488,648]];
+  shape(c,bib,white,line,3);
+  scallops(c,494,658,522,13,white,line);
+  c.fillStyle="#22335a";
+  for(const by of[592,646,700]){c.beginPath();c.arc(CX,by,8,0,Math.PI*2);c.fill()}
+  shape(c,[[500,478],[CX,540],[650,478],[664,512],[CX,580],[486,512]],white,line,3);
+  shape(c,[[CX,528],[512,496],[506,556]],"#1e2c4c",line,3);
+  shape(c,[[CX,528],[638,496],[644,556]],"#1e2c4c",line,3);
+  c.beginPath();c.arc(CX,530,15,0,Math.PI*2);c.fillStyle="#16233f";c.fill();
+  c.beginPath();c.arc(CX,552,11,0,Math.PI*2);
+  const gem=c.createRadialGradient(CX-4,548,2,CX,552,12);
+  gem.addColorStop(0,"#bdf3ff");gem.addColorStop(1,"#1899c2");
+  c.fillStyle=gem;c.fill();c.strokeStyle="#0d5a78";c.lineWidth=2.5;c.stroke();
+  c.fillStyle="#101b31";c.fillRect(454,728,242,36);
+  c.strokeStyle="rgba(232,190,110,.95)";c.lineWidth=3.5;
+  c.beginPath();c.moveTo(454,730);c.lineTo(696,730);
+  c.moveTo(454,762);c.lineTo(696,762);c.stroke();
+  c.beginPath();c.arc(CX,746,10,0,Math.PI*2);c.fillStyle="#e8be6e";c.fill();
+},
+ear_left(c){finEar(c,-1)}, ear_right(c){finEar(c,1)},
+maid_headdress(c){
+  const white=vgrad(c,100,285,[[0,"#ffffff"],[1,"#d3e0ea"]]);
+  const line="rgba(90,120,150,.55)";
+  shape(c,[[698,208],[766,170],[774,232]],"#3f8fc4","rgba(20,50,90,.5)",3);
+  shape(c,[[698,218],[756,260],[720,284]],"#2e6fae","rgba(20,50,90,.5)",3);
+  c.save();c.strokeStyle=white;c.lineWidth=34;c.lineCap="round";
+  c.beginPath();c.arc(CX,306,164,Math.PI*1.12,Math.PI*1.88);c.stroke();
+  c.strokeStyle="rgba(130,160,190,.5)";c.lineWidth=4;
+  c.beginPath();c.arc(CX,306,148,Math.PI*1.14,Math.PI*1.86);c.stroke();c.restore();
+  for(let i=0;i<=16;i++){
+    const a=Math.PI*(1.09+0.82*i/16),x=CX+Math.cos(a)*188,y=306+Math.sin(a)*188;
+    c.beginPath();c.arc(x,y,21,0,Math.PI*2);c.fillStyle=white;c.fill();
+    c.strokeStyle=line;c.lineWidth=2.2;c.stroke();
+    c.beginPath();c.arc(x,y,11,Math.PI*.15,Math.PI*.85);
+    c.strokeStyle="rgba(140,170,200,.65)";c.lineWidth=2.6;c.stroke();
+  }
+  c.beginPath();c.arc(700,214,15,0,Math.PI*2);c.fillStyle="#57b6d9";c.fill();
+  c.strokeStyle="rgba(20,50,90,.5)";c.lineWidth=3;c.stroke();
+},
+face_base(c){
+  const pts=[[CX,178],[668,205],[700,292],[678,382],[622,442],[CX,458],[528,442],
+    [472,382],[450,292],[482,205]];
+  const g=c.createRadialGradient(CX,300,60,CX,320,270);
+  g.addColorStop(0,"#fff3e4");g.addColorStop(.72,"#ffe3cb");g.addColorStop(1,"#f6c9a4");
+  shape(c,pts,g,"rgba(196,140,105,.45)",3);
+  c.save();smoothPath(c,pts,true);c.clip();
+  // bayangan poni di dahi + rahang
+  const sh=vgrad(c,175,300,[[0,"rgba(214,150,110,.38)"],[1,"rgba(214,150,110,0)"]]);
+  c.fillStyle=sh;c.fillRect(440,170,270,140);
+  c.fillStyle="rgba(240,170,130,.30)";
+  c.beginPath();c.ellipse(CX,452,86,26,0,0,Math.PI*2);c.fill();
+  // hidung mungil
+  c.strokeStyle="rgba(205,140,105,.75)";c.lineWidth=3.4;c.lineCap="round";
+  c.beginPath();c.moveTo(578,352);c.quadraticCurveTo(584,364,574,368);c.stroke();
+  c.restore();
+},
+front_hair(c){
+  const fill=vgrad(c,115,840,HAIR), line="rgba(14,30,60,.55)";
+  for(const sd of[-1,1]){
+    const x0=CX+sd*112;
+    // tiga untaian kunci samping
+    for(let k=0;k<3;k++){
+      const ox=x0+sd*(k*20-14),len=520-k*66,wdt=30-k*5;
+      const pts=[[ox-wdt,262],[ox+wdt,262],[ox+sd*16,430],[ox-sd*8,590],
+        [ox+sd*20,262+len-70],[ox+sd*2,262+len],[ox-sd*22,262+len-88],
+        [ox-sd*14,560],[ox+sd*6,420]];
+      shape(c,pts,fill,line,3);
+      c.save();smoothPath(c,pts,true);c.clip();
+      hairStrands(c,ox-24,ox+24,280,len-90,12,30);
+      c.restore();
+    }
+  }
+  const bangs=[[446,308],[438,208],[492,140],[CX,122],[660,140],[712,208],[704,308],
+    [672,246],[652,330],[618,262],[596,336],[CX,272],[554,336],[532,262],
+    [498,330],[478,246]];
+  shape(c,bangs,fill,line,3.5);
+  c.save();smoothPath(c,bangs,true);c.clip();
+  hairStrands(c,450,705,135,175,70,50);
+  c.strokeStyle="rgba(205,242,255,.6)";c.lineWidth=11;c.lineCap="round";
+  c.beginPath();c.arc(CX,322,160,Math.PI*1.22,Math.PI*1.78);c.stroke();
+  c.strokeStyle="rgba(16,34,66,.35)";c.lineWidth=15;
+  c.beginPath();c.arc(CX,336,172,Math.PI*1.25,Math.PI*1.75);c.stroke();
+  // belahan tengah
+  c.strokeStyle="rgba(14,30,60,.55)";c.lineWidth=4;
+  c.beginPath();c.moveTo(CX,128);c.quadraticCurveTo(CX-4,196,CX,262);c.stroke();
+  c.restore();
+},
+ahoge(c){
+  const pts=[[544,170],[536,96],[572,52],[646,42],[688,72],[618,66],[578,92],[564,170]];
+  shape(c,pts,vgrad(c,38,175,[[0,"#7fd2e8"],[1,"#2e63a8"]]),"rgba(14,30,60,.5)",3);
+  c.strokeStyle="rgba(225,248,255,.7)";c.lineWidth=5;c.lineCap="round";
+  c.beginPath();c.moveTo(550,152);c.quadraticCurveTo(550,84,620,56);c.stroke();
+}};
+function finEar(c,s){
+  const px=CX+s*104;
+  const pts=[[px,286],[px+s*96,306],[px+s*142,352],[px+s*78,362],
+    [px+s*104,392],[px+s*40,394],[px,368]];
+  shape(c,pts,vgrad(c,280,400,[[0,"#2c4470"],[.55,"#4a6fa5"],[1,"#8fb6d9"]]),
+    "rgba(18,32,58,.6)",3.5);
+  c.save();smoothPath(c,pts,true);c.clip();
+  c.fillStyle="rgba(210,232,248,.55)";
+  c.beginPath();c.moveTo(px,368);c.quadraticCurveTo(px+s*76,388,px+s*128,356);
+  c.quadraticCurveTo(px+s*66,348,px,336);c.closePath();c.fill();
+  c.strokeStyle="rgba(20,40,74,.45)";c.lineWidth=3.2;
+  for(let i=1;i<4;i++){c.beginPath();c.moveTo(px+s*6,332);
+    c.quadraticCurveTo(px+s*(34+i*22),322+i*7,px+s*(58+i*26),342+i*12);c.stroke()}
+  c.restore();
+}
+function eyePainters(side){ // side -1 kiri, +1 kanan; pusat mata
+  const ex=CX+side*53, ey=318;
+  return {
+  sclera(c){
+    const pts=[[ex-30,ey+2],[ex-16,ey-30],[ex+14,ey-34],[ex+30,ey-4],[ex+16,ey+30],
+      [ex-14,ey+32]];
+    shape(c,pts,vgrad(c,ey-36,ey+36,[[0,"#dfe9f2"],[.3,"#ffffff"],[1,"#f4e9e2"]]),
+      "rgba(120,90,90,.35)",2.5);
+    c.save();smoothPath(c,pts,true);c.clip();
+    c.fillStyle="rgba(90,130,170,.30)";c.fillRect(ex-32,ey-38,64,20);
+    c.fillStyle="rgba(246,170,160,.35)";
+    c.beginPath();c.ellipse(ex-side*24,ey+8,8,13,0,0,Math.PI*2);c.fill();
+    c.restore();
+  },
+  iris(c){
+    const g=c.createRadialGradient(ex,ey+8,4,ex,ey,32);
+    g.addColorStop(0,"#0d2c52");g.addColorStop(.38,"#155e9e");
+    g.addColorStop(.72,"#2fa3d8");g.addColorStop(.92,"#8fe0f2");g.addColorStop(1,"#0d3a66");
+    c.beginPath();c.ellipse(ex,ey+2,21,29,0,0,Math.PI*2);c.fillStyle=g;c.fill();
+    c.save();c.beginPath();c.ellipse(ex,ey+2,21,29,0,0,Math.PI*2);c.clip();
+    c.strokeStyle="rgba(190,240,255,.55)";c.lineWidth=2.2;
+    for(let i=0;i<14;i++){const a=i/14*Math.PI*2;
+      c.beginPath();c.moveTo(ex+Math.cos(a)*7,ey+2+Math.sin(a)*10);
+      c.lineTo(ex+Math.cos(a)*20,ey+2+Math.sin(a)*28);c.stroke()}
+    c.fillStyle="rgba(8,20,44,.55)";c.fillRect(ex-22,ey-30,44,17);
+    c.restore();
+    c.beginPath();c.ellipse(ex,ey+2,9.5,14,0,0,Math.PI*2);
+    c.fillStyle="#081426";c.fill();
+    c.fillStyle="#fff";
+    c.beginPath();c.arc(ex-7,ey-9,6,0,Math.PI*2);c.fill();
+    c.beginPath();c.arc(ex+8,ey+13,3.6,0,Math.PI*2);c.fill();
+    c.fillStyle="rgba(255,255,255,.85)";
+    c.beginPath();c.ellipse(ex,ey+25,11,4.5,0,0,Math.PI);c.fill();
+  },
+  lid(c){
+    const pts=[[ex-32,ey-16],[ex-14,ey-42],[ex+18,ey-42],[ex+32,ey-14],
+      [ex+14,ey-24],[ex-16,ey-24]];
+    shape(c,pts,vgrad(c,ey-44,ey-12,[[0,"#ffe9d6"],[1,"#f8d2b2"]]));
+  },
+  lash(c){
+    c.strokeStyle="#1c2438";c.lineCap="round";
+    c.lineWidth=9;c.beginPath();
+    c.moveTo(ex-side*30,ey-2);
+    c.quadraticCurveTo(ex,ey-40,ex+side*29,ey-8);c.stroke();
+    c.lineWidth=6;c.beginPath(); // sayap luar
+    c.moveTo(ex+side*27,ey-9);c.quadraticCurveTo(ex+side*38,ey-16,ex+side*42,ey-26);c.stroke();
+    c.lineWidth=3.4;c.strokeStyle="rgba(28,36,56,.75)";
+    c.beginPath();c.moveTo(ex-side*24,ey+22);
+    c.quadraticCurveTo(ex,ey+34,ex+side*24,ey+20);c.stroke();
+    for(const d of[-14,0,14]){c.beginPath();
+      c.moveTo(ex+d,ey+29-Math.abs(d)*.18);c.lineTo(ex+d*1.15,ey+37);c.stroke()}
+    // lipatan kelopak
+    c.strokeStyle="rgba(190,130,105,.55)";c.lineWidth=3;
+    c.beginPath();c.moveTo(ex-24,ey-30);
+    c.quadraticCurveTo(ex,ey-44,ex+24,ey-30);c.stroke();
+  },
+  closed(c){
+    c.strokeStyle="#1c2438";c.lineCap="round";c.lineWidth=7.5;
+    c.beginPath();c.moveTo(ex-27,ey-2);
+    c.quadraticCurveTo(ex,ey+17,ex+27,ey-2);c.stroke();
+    c.lineWidth=4;
+    for(const d of[-17,0,17]){c.beginPath();
+      c.moveTo(ex+d,ey+9-Math.abs(d)*.14);c.lineTo(ex+d*1.12,ey+19);c.stroke()}
+  }};
+}
+const EL=eyePainters(-1), ER=eyePainters(1);
+PAINT.eye_left_sclera=EL.sclera; PAINT.eye_left_iris=EL.iris; PAINT.eye_left_lid=EL.lid;
+PAINT.eye_left_lash=EL.lash; PAINT.eye_left_closed=EL.closed;
+PAINT.eye_right_sclera=ER.sclera; PAINT.eye_right_iris=ER.iris; PAINT.eye_right_lid=ER.lid;
+PAINT.eye_right_lash=ER.lash; PAINT.eye_right_closed=ER.closed;
+function browPainter(side){const bx=CX+side*53,by=262;return c=>{
+  const pts=[[bx-34,by+4],[bx-12,by-8],[bx+20,by-9],[bx+35,by-1],[bx+18,by+2],
+    [bx-14,by+4]];
+  shape(c,pts,"rgba(38,44,74,.96)");
+  c.strokeStyle="rgba(52,64,96,.5)";c.lineWidth=2.4;c.lineCap="round";
+  for(let i=0;i<7;i++){const x=bx-28+i*9;
+    c.beginPath();c.moveTo(x,by+3);c.lineTo(x+6,by-5);c.stroke()}
+}}
+PAINT.brow_left=browPainter(-1); PAINT.brow_right=browPainter(1);
+PAINT.mouth_closed=c=>{
+  c.strokeStyle="#b45a5e";c.lineWidth=5;c.lineCap="round";
+  c.beginPath();c.moveTo(CX-17,392);c.quadraticCurveTo(CX,404,CX+17,392);c.stroke();
+  c.fillStyle="rgba(244,150,155,.55)";
+  c.beginPath();c.ellipse(CX,401,13,4.5,0,0,Math.PI);c.fill();
+};
+PAINT.mouth_open=c=>{
+  const pts=[[CX-20,384],[CX+20,384],[CX+15,416],[CX,426],[CX-15,416]];
+  shape(c,pts,vgrad(c,382,428,[[0,"#7c2d38"],[1,"#a8434e"]]),"rgba(120,50,55,.6)",3);
+  c.save();smoothPath(c,pts,true);c.clip();
+  c.fillStyle="#fff";c.fillRect(CX-20,382,40,10);
+  c.fillStyle="#f28b96";
+  c.beginPath();c.ellipse(CX,420,14,9,0,0,Math.PI*2);c.fill();
+  c.restore();
+};
+PAINT.mouth_pout=c=>{
+  c.strokeStyle="#b45a5e";c.lineWidth=5.5;c.lineCap="round";c.lineJoin="round";
+  c.beginPath();c.moveTo(CX-16,398);c.lineTo(CX-5,388);c.lineTo(CX+3,397);
+  c.lineTo(CX+12,388);c.lineTo(CX+18,396);c.stroke();
+  c.fillStyle="rgba(244,150,155,.5)";
+  c.beginPath();c.ellipse(CX+2,402,11,4,0,0,Math.PI);c.fill();
+};
+PAINT.mouth_surprised=c=>{
+  const g=c.createRadialGradient(CX,398,3,CX,400,20);
+  g.addColorStop(0,"#5e222c");g.addColorStop(1,"#9c3d49");
+  c.beginPath();c.ellipse(CX,400,13,18,0,0,Math.PI*2);c.fillStyle=g;c.fill();
+  c.strokeStyle="rgba(120,50,55,.65)";c.lineWidth=3.5;c.stroke();
+  c.fillStyle="#f28b96";
+  c.beginPath();c.ellipse(CX,411,8,6,0,0,Math.PI*2);c.fill();
+};
+
+/* ---------- definisi 25 bagian (urutan, grid, explodeZ = manifest asli) ---------- */
+// [id,label,cols,rows,explodeZ,bbox x,y,w,h,hideInList]
+const PART_DEFS=[
+["whale_tail","Whale Tail",24,24,-3.4,[700,470,460,590],0],
+["back_hair","Back Wavy Hair",28,32,-2.3,[325,100,510,975],0],
+["body","Maid Dress & Body",30,36,-1.2,[262,395,640,1095],0],
+["ear_left","Left Whale Ear",14,14,-0.4,[285,255,190,160],0],
+["ear_right","Right Whale Ear",14,14,-0.4,[675,255,190,160],0],
+["maid_headdress","Maid Headdress",22,16,0.2,[385,95,405,200],0],
+["face_base","Face Skin Base",32,32,0.8,[442,168,266,298],0],
+["eye_left_sclera","Left Eye",14,14,1.45,[486,276,72,80],0],
+["eye_left_iris","Left Iris",12,12,1.5,[494,282,56,72],1],
+["eye_left_lid","Left Eyelid Skin",14,12,1.53,[484,268,76,52],1],
+["eye_left_lash","Left Lashes",14,12,1.55,[472,262,96,100],1],
+["eye_left_closed","Left Eye Closed",14,12,1.55,[488,296,68,52],1],
+["eye_right_sclera","Right Eye",14,14,1.45,[592,276,72,80],0],
+["eye_right_iris","Right Iris",12,12,1.5,[600,282,56,72],1],
+["eye_right_lid","Right Eyelid Skin",14,12,1.53,[590,268,76,52],1],
+["eye_right_lash","Right Lashes",14,12,1.55,[582,262,96,100],1],
+["eye_right_closed","Right Eye Closed",14,12,1.55,[594,296,68,52],1],
+["brow_left","Left Eyebrow",12,8,2.55,[480,244,84,32],1],
+["brow_right","Right Eyebrow",12,8,2.55,[586,244,84,32],1],
+["mouth_closed","Mouth",12,8,1.6,[550,382,52,32],0],
+["mouth_open","Mouth Open",12,10,1.6,[546,376,60,58],1],
+["mouth_pout","Mouth Pout",12,8,1.6,[550,380,52,34],1],
+["mouth_surprised","Mouth Surprised",12,10,1.6,[554,376,44,52],1],
+["front_hair","Front Hair & Bangs",30,30,2.4,[398,118,356,700],0],
+["ahoge","Ahoge (Cowlick)",16,16,3.1,[512,32,186,150],0],
+];
+function paintPart(def){
+  const [x,y,w,h]=def[5];
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const c=cv.getContext("2d");c.translate(-x,-y);
+  seed=987654+def[0].length*131+def[0].charCodeAt(0)*17;
+  PAINT[def[0]](c);
+  return cv;
+}
+
+/* ---------- engine WebGL2 (tulis sendiri, stack sama dengan aslinya) ---------- */
+class Spring1D{
+  constructor(stiff,damp){this.k=stiff;this.c=damp;this.x=0;this.v=0}
+  step(target,dt,force){
+    const a=this.k*(target-this.x)-this.c*this.v+(force||0);
+    this.v+=a*dt;this.x+=this.v*dt;return this.x;
+  }
+}
+const VS=`#version 300 es
+layout(location=0) in vec2 a_pos; layout(location=1) in vec2 a_uv;
+uniform mat4 u_mvp; uniform float u_z;
+out vec2 v_uv;
+void main(){v_uv=a_uv;gl_Position=u_mvp*vec4(a_pos,u_z,1.0);}`;
+const FS=`#version 300 es
+precision highp float;
+uniform sampler2D u_tex; uniform float u_alpha; uniform vec4 u_tint;
+uniform float u_blush; uniform vec2 u_blushL; uniform vec2 u_blushR; uniform vec2 u_blushRad;
+in vec2 v_uv; out vec4 o;
+void main(){
+  vec4 c=texture(u_tex,v_uv);
+  vec3 rgb=c.rgb;
+  if(u_blush>0.001){
+    vec2 dL=(v_uv-u_blushL)/u_blushRad; vec2 dR=(v_uv-u_blushR)/u_blushRad;
+    float g=exp(-dot(dL,dL)*2.2)+exp(-dot(dR,dR)*2.2);
+    float hatch=sin((v_uv.x+v_uv.y)*420.0)*0.5+0.5;
+    float amt=clamp(g*u_blush*0.5,0.0,0.55)*(0.82+0.18*hatch);
+    rgb=mix(rgb,vec3(0.98,0.45,0.50),amt);
+  }
+  float a=c.a*u_alpha*u_tint.a;
+  if(a<0.004) discard;
+  o=vec4(rgb*u_tint.rgb,a);
+}`;
+function mat4Mul(a,b){const o=new Float32Array(16);
+  for(let cI=0;cI<4;cI++)for(let r=0;r<4;r++){
+    o[cI*4+r]=a[r]*b[cI*4]+a[4+r]*b[cI*4+1]+a[8+r]*b[cI*4+2]+a[12+r]*b[cI*4+3]}
+  return o}
+const mIdent=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+const mTrans=(x,y,z)=>{const m=mIdent();m[12]=x;m[13]=y;m[14]=z;return m};
+const mScale=(x,y,z)=>new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]);
+const mRotY=a=>{const c=Math.cos(a),s=Math.sin(a);
+  return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])};
+const mRotX=a=>{const c=Math.cos(a),s=Math.sin(a);
+  return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])};
+function mPersp(fov,asp,near,far){const f=1/Math.tan(fov/2),m=new Float32Array(16);
+  m[0]=f/asp;m[5]=f;m[10]=(far+near)/(near-far);m[11]=-1;
+  m[14]=2*far*near/(near-far);return m}
+
+class Engine{
+  constructor(canvas){
+    this.canvas=canvas;
+    const gl=canvas.getContext("webgl2",{alpha:true,stencil:true,antialias:true});
+    if(!gl)throw new Error("WebGL2 tidak tersedia");
+    this.gl=gl;this.layers=new Map();this.showMesh=false;
+    this.zoom=1.60;this.panX=-0.30;this.panY=-0.58;this.explodeT=0;
+    const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);
+      gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))
+        throw new Error(gl.getShaderInfoLog(s));return s};
+    const prog=gl.createProgram();
+    gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));
+    gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));
+    gl.linkProgram(prog);this.prog=prog;
+    this.loc={};
+    for(const n of["u_mvp","u_z","u_tex","u_alpha","u_tint","u_blush",
+      "u_blushL","u_blushR","u_blushRad"])
+      this.loc[n]=gl.getUniformLocation(prog,n);
+  }
+  addLayer(def,img){
+    const gl=this.gl,[id,label,cols,rows,explodeZ,bbox]=def;
+    const tex=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    // sampel alpha untuk wireframe mengikuti siluet
+    const sc=document.createElement("canvas");sc.width=cols+1;sc.height=rows+1;
+    const sctx=sc.getContext("2d",{willReadFrequently:true});
+    sctx.drawImage(img,0,0,cols+1,rows+1);
+    const alpha=sctx.getImageData(0,0,cols+1,rows+1).data;
+    const nv=(cols+1)*(rows+1);
+    const base=new Float32Array(nv*2),uv=new Float32Array(nv*2);
+    const asp=MW/MH;
+    for(let r=0;r<=rows;r++)for(let cI=0;cI<=cols;cI++){
+      const i=r*(cols+1)+cI,u=cI/cols,v=r/rows;
+      const mx=bbox[0]+u*bbox[2],my=bbox[1]+v*bbox[3];
+      base[i*2]=(mx/MW*2-1)*asp; base[i*2+1]=1-my/MH*2;
+      uv[i*2]=u;uv[i*2+1]=v;
+    }
+    const idx=[],wire=[];
+    const at=(cI,r)=>r*(cols+1)+cI;
+    for(let r=0;r<rows;r++)for(let cI=0;cI<cols;cI++){
+      const a=at(cI,r),b=at(cI+1,r),d=at(cI,r+1),e=at(cI+1,r+1);
+      idx.push(a,d,b,b,d,e);
+      const aAvg=(alpha[a*4+3]+alpha[b*4+3]+alpha[d*4+3]+alpha[e*4+3])/4;
+      if(aAvg>26)wire.push(a,b,b,e,e,d,d,a,a,e);
+    }
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    const posBuf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER,base.slice(),gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const uvBuf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,uvBuf);
+    gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);
+    const idxBuf=gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+    const wireVao=gl.createVertexArray();gl.bindVertexArray(wireVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER,posBuf);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,uvBuf);
+    gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);
+    const wireBuf=gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,wireBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(wire),gl.STATIC_DRAW);
+    const border=new Uint16Array([at(0,0),at(cols,0),at(cols,0),at(cols,rows),
+      at(cols,rows),at(0,rows),at(0,rows),at(0,0)]);
+    const borderBuf=gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,borderBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,border,gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    const layer={def,id,tex,cols,rows,explodeZ,bbox,base,
+      pos:base.slice(),vao,wireVao,posBuf,idxBuf,wireBuf,borderBuf,
+      idxCount:idx.length,wireCount:wire.length,visible:true,
+      deform(fn){
+        const out=[0,0];
+        for(let r=0;r<=rows;r++)for(let cI=0;cI<=cols;cI++){
+          const i=r*(cols+1)+cI;
+          fn(base[i*2],base[i*2+1],cI/cols,r/rows,out);
+          this.pos[i*2]=out[0];this.pos[i*2+1]=out[1];
+        }
+      }};
+    this.layers.set(id,layer);return layer;
+  }
+  resize(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    const w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);
+    if(this.canvas.width!==w||this.canvas.height!==h){
+      this.canvas.width=w;this.canvas.height=h}
+    this.gl.viewport(0,0,w,h);
+  }
+  mvp(){
+    const asp=innerWidth/innerHeight,et=this.explodeT;
+    const dist=3.28/this.zoom;
+    let mv=mTrans(this.panX-et*0.04,this.panY,-dist);
+    mv=mat4Mul(mv,mRotY(-et*0.42));
+    mv=mat4Mul(mv,mRotX(et*0.10));
+    const zs=1-et*0.16;
+    mv=mat4Mul(mv,mScale(zs,zs,1));
+    return mat4Mul(mPersp(0.72,asp,0.1,20),mv);
+  }
+  drawLayer(layer,alpha,z,tint,blush){
+    const gl=this.gl;
+    gl.bindVertexArray(layer.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER,layer.posBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER,0,layer.pos);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,layer.idxBuf);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,layer.tex);
+    gl.uniform1i(this.loc.u_tex,0);
+    gl.uniform1f(this.loc.u_alpha,alpha);
+    gl.uniform1f(this.loc.u_z,z);
+    gl.uniform4fv(this.loc.u_tint,tint||[1,1,1,1]);
+    if(blush){
+      gl.uniform1f(this.loc.u_blush,blush.amount);
+      gl.uniform2fv(this.loc.u_blushL,blush.left);
+      gl.uniform2fv(this.loc.u_blushR,blush.right);
+      gl.uniform2fv(this.loc.u_blushRad,blush.radius);
+    }else gl.uniform1f(this.loc.u_blush,0);
+    gl.drawElements(gl.TRIANGLES,layer.idxCount,gl.UNSIGNED_SHORT,0);
+  }
+  render(drawList,blushCfg){
+    const gl=this.gl;this.resize();
+    gl.clearColor(0,0,0,0);gl.clearStencil(0);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(this.prog);
+    gl.uniformMatrix4fv(this.loc.u_mvp,false,this.mvp());
+    const et=this.explodeT;
+    for(const item of drawList){
+      const layer=this.layers.get(item.id);
+      if(!layer||!layer.visible||item.alpha<=0.004)continue;
+      const z=et*layer.explodeZ*0.14;
+      if(item.writeStencil){
+        gl.enable(gl.STENCIL_TEST);gl.stencilMask(0xFF);
+        gl.stencilFunc(gl.ALWAYS,1,0xFF);
+        gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);
+      }else if(item.useStencil){
+        gl.enable(gl.STENCIL_TEST);gl.stencilMask(0x00);
+        gl.stencilFunc(gl.EQUAL,1,0xFF);
+        gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);
+      }else gl.disable(gl.STENCIL_TEST);
+      this.drawLayer(layer,item.alpha,z,null,
+        item.applyBlush?{amount:item.blushAmount,...blushCfg}:null);
+      if(et>0.03&&!item.noBorder){
+        gl.disable(gl.STENCIL_TEST);
+        gl.bindVertexArray(layer.wireVao);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,layer.borderBuf);
+        gl.uniform1f(this.loc.u_alpha,et*0.85);
+        gl.uniform1f(this.loc.u_z,z+0.002);
+        gl.uniform4fv(this.loc.u_tint,[0.35,0.85,1,1]);
+        gl.uniform1f(this.loc.u_blush,0);
+        gl.drawElements(gl.LINES,8,gl.UNSIGNED_SHORT,0);
+      }
+    }
+    if(this.showMesh){
+      gl.disable(gl.STENCIL_TEST);
+      for(const item of drawList){
+        const layer=this.layers.get(item.id);
+        if(!layer||!layer.visible||item.alpha<=0.15||item.hideWire)continue;
+        const z=et*layer.explodeZ*0.14+0.004;
+        gl.bindVertexArray(layer.wireVao);
+        gl.bindBuffer(gl.ARRAY_BUFFER,layer.posBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER,0,layer.pos);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,layer.wireBuf);
+        gl.uniform1f(this.loc.u_alpha,0.5);
+        gl.uniform1f(this.loc.u_z,z);
+        gl.uniform4fv(this.loc.u_tint,[0.35,0.85,1,1]);
+        gl.uniform1f(this.loc.u_blush,0);
+        gl.drawElements(gl.LINES,layer.wireCount,gl.UNSIGNED_SHORT,0);
+      }
+    }
+    gl.bindVertexArray(null);
+  }
+}
+
+/* ---------- rig: ekspresi, motion, fisika, deformasi ---------- */
+const EXPRESSIONS={
+normal:{eyeL:1,eyeR:1,brow:0,browAng:0,browArch:0,browAsym:0,mouth:0,blush:.16,
+  headX:0,headY:0,headZ:0,gazeX:0,gazeY:0,earDrop:0,mouthPout:0,mouthSurp:0,pupilScale:1},
+pout:{eyeL:.85,eyeR:.85,brow:-.58,browAng:-.82,browArch:-.35,browAsym:0,mouth:0,blush:.48,
+  headX:6.5,headY:-2.5,headZ:-6.5,gazeX:-.28,gazeY:.04,earDrop:-.45,mouthPout:1,mouthSurp:0,pupilScale:.98},
+blush:{eyeL:.9,eyeR:.9,brow:.18,browAng:.72,browArch:.45,browAsym:0,mouth:0,blush:.92,
+  headX:-5.5,headY:-4.5,headZ:7.5,gazeX:.28,gazeY:-.1,earDrop:-.3,mouthPout:0,mouthSurp:0,pupilScale:1.03},
+wink:{eyeL:1,eyeR:0,brow:.35,browAng:0,browArch:.35,browAsym:0,mouth:.95,blush:.36,
+  headX:5.5,headY:2,headZ:8.5,gazeX:-.06,gazeY:.02,earDrop:.28,mouthPout:0,mouthSurp:0,pupilScale:1.02},
+surprised:{eyeL:1.07,eyeR:1.07,brow:.92,browAng:.06,browArch:.85,browAsym:0,mouth:.95,blush:.22,
+  headX:0,headY:5.5,headZ:-1.8,gazeX:0,gazeY:.03,earDrop:.65,mouthPout:0,mouthSurp:1,pupilScale:.91},
+sleepy:{eyeL:0,eyeR:0,brow:-.18,browAng:.32,browArch:.22,browAsym:0,mouth:0,blush:.3,
+  headX:-2,headY:-5.5,headZ:9,gazeX:0,gazeY:-.08,earDrop:-.55,mouthPout:0,mouthSurp:0,pupilScale:1},
+thinking:{eyeL:.88,eyeR:.95,brow:-.18,browAng:-.32,browArch:-.1,browAsym:.45,mouth:0,blush:.14,
+  headX:8.5,headY:5,headZ:-7.5,gazeX:.34,gazeY:.15,earDrop:-.22,mouthPout:1,mouthSurp:0,pupilScale:.97},
+};
+const ASP=MW/MH;
+const MX=x=>(x/MW*2-1)*ASP, MY=y=>1-y/MH*2;
+const A={
+  neck:[MX(CX),MY(448)], head:[MX(CX),MY(302)],
+  eyeL:[MX(CX-53),MY(318)], eyeR:[MX(CX+53),MY(318)],
+  browL:[MX(CX-53),MY(260)], browR:[MX(CX+53),MY(260)],
+  mouth:[MX(CX),MY(396)], earL:[MX(CX-108),MY(330)], earR:[MX(CX+108),MY(330)],
+  ahoge:[MX(552),MY(162)], tail:[MX(770),MY(985)], waist:[MX(CX),MY(745)],
+  faceW:250/MW*2*ASP, faceH:280/MH*2,
+};
+// blush UV di dalam bbox face_base [442,168,266,298]
+const BLUSH={left:[(505-442)/266,(372-168)/298],
+  right:[(645-442)/266,(372-168)/298],radius:[0.17,0.09]};
+
+function rot(x,y,px,py,rad){const dx=x-px,dy=y-py,c=Math.cos(rad),s=Math.sin(rad);
+  return[px+dx*c-dy*s,py+dx*s+dy*c]}
+
+function main(){
+  const canvas=document.getElementById("gl-canvas");
+  const engine=new Engine(canvas);
+  const thumbs={};
+  for(const def of PART_DEFS){
+    const img=paintPart(def);
+    engine.addLayer(def,img);
+    const tc=document.createElement("canvas");tc.width=48;tc.height=48;
+    const tctx=tc.getContext("2d");
+    const sc=Math.min(48/img.width,48/img.height);
+    tctx.drawImage(img,(48-img.width*sc)/2,(48-img.height*sc)/2,
+      img.width*sc,img.height*sc);
+    thumbs[def[0]]=tc.toDataURL();
+  }
+  // daftar layer (teratas dulu, sub-bagian tersembunyi seperti aslinya)
+  const listEl=document.getElementById("layer-list");
+  for(const def of [...PART_DEFS].filter(d=>!d[6]).reverse()){
+    const row=document.createElement("label");row.className="layer-item";
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=true;
+    cb.addEventListener("change",()=>{
+      engine.layers.get(def[0]).visible=cb.checked;
+      // sub-bagian mata/mulut mengikuti induknya
+      const links={eye_left_sclera:["eye_left_iris","eye_left_lid","eye_left_lash","eye_left_closed"],
+        eye_right_sclera:["eye_right_iris","eye_right_lid","eye_right_lash","eye_right_closed"],
+        mouth_closed:["mouth_open","mouth_pout","mouth_surprised"]};
+      for(const lid of links[def[0]]||[])engine.layers.get(lid).visible=cb.checked;
+    });
+    const thumb=document.createElement("img");thumb.className="layer-thumb";
+    thumb.src=thumbs[def[0]];thumb.alt="";
+    const nm=document.createElement("span");nm.className="layer-name";nm.textContent=def[1];
+    const gr=document.createElement("span");gr.className="layer-grid";
+    gr.textContent=def[2]+"×"+def[3];
+    row.append(cb,thumb,nm,gr);listEl.appendChild(row);
+  }
+
+  const state={headX:0,headY:0,headZ:0,eyeL:1,eyeR:1,gazeX:0,gazeY:0,brow:0,
+    mouth:0,blush:.16,bodyX:0,bodyZ:0,breath:.45,physScale:1,hairSway:.7,
+    tailWag:.55,wind:0,earDrop:0,mouthPout:0,mouthSurp:0,browAng:0,browArch:0,
+    browAsym:0,pupilScale:1,explodeTarget:0};
+  const target={...state};
+  const toggles={dragGaze:true,autoBlink:true,breathing:true,physics:true,
+    showMesh:false,layerSplit:false};
+  let activeExpr="normal",activeMotion=null,motionTime=0,manualOverride=false;
+  let thinkingTimer=487,thoughtAlpha=0,splitBannerAlpha=0,pointerTarget=null;
+  const sp={bangsX:new Spring1D(135,11.5),bangsY:new Spring1D(160,13),
+    sideL:new Spring1D(92,8.2),sideR:new Spring1D(88,8),
+    backHair:new Spring1D(52,5.8),backTip:new Spring1D(34,4.4),
+    ahoge:new Spring1D(115,5.2),earL:new Spring1D(105,8.5),earR:new Spring1D(105,8.5),
+    tailBase:new Spring1D(44,4.8),tailTip:new Spring1D(28,3.6),
+    chestY:new Spring1D(140,10),hopY:new Spring1D(180,12.5)};
+  let prevHX=0,prevHY=0,prevHZ=0,prevBX=0;
+  let blinkCountdown=2.4,blinkPhase=0,blinkValue=1;
+
+  const sliderIds=["headX","headY","headZ","eyeL","eyeR","gazeX","gazeY","brow",
+    "mouth","blush","bodyX","bodyZ","breath","physScale","hairSway","tailWag","wind"];
+  const sliders={},valLabels={};
+  for(const k of sliderIds){
+    sliders[k]=document.getElementById("p-"+k);
+    valLabels[k]=document.getElementById("v-"+k);
+    sliders[k].addEventListener("input",()=>{
+      const v=parseFloat(sliders[k].value);target[k]=v;state[k]=v;
+      if(k==="brow"){target.browAng=v<0?v*.85:0;target.browArch=v*.7;
+        state.browAng=target.browAng;state.browArch=target.browArch}
+      if(["headX","headY","headZ","eyeL","eyeR","mouth","brow"].includes(k))
+        manualOverride=true;
+    });
+  }
+  function syncSliders(){
+    for(const k of sliderIds){
+      if(document.activeElement!==sliders[k])sliders[k].value=state[k];
+      valLabels[k].textContent=state[k].toFixed(
+        ["headX","headY","headZ","bodyX","bodyZ"].includes(k)?1:2);
+    }
+  }
+  const exprBtns=document.querySelectorAll("#expr-buttons .action-btn");
+  const motionBtns=document.querySelectorAll("#motion-buttons .action-btn");
+  const thoughtBubble=document.getElementById("thought-bubble");
+  const thinkSec=document.getElementById("think-sec");
+  const splitBanner=document.getElementById("split-banner");
+  function setExpression(name){
+    if(!EXPRESSIONS[name])return;
+    activeExpr=name;manualOverride=false;
+    Object.assign(target,EXPRESSIONS[name]);
+    sp.ahoge.v+=name==="surprised"?14:name==="pout"?-9:5;
+    sp.earL.v+=name==="surprised"?8:-3;sp.earR.v+=name==="surprised"?8:-3;
+    exprBtns.forEach(b=>b.classList.toggle("active",b.dataset.expr===name));
+  }
+  exprBtns.forEach(b=>b.addEventListener("click",()=>setExpression(b.dataset.expr)));
+  function triggerMotion(name){
+    if(activeMotion===name&&["talk","breeze","tailwag"].includes(name)){
+      activeMotion=null;
+      motionBtns.forEach(b=>b.classList.remove("motion-active"));return;
+    }
+    activeMotion=name;motionTime=0;
+    if(name==="bounce"){sp.hopY.v=1.95;sp.chestY.v=-1.1;sp.ahoge.v+=16;sp.tailBase.v+=8}
+    motionBtns.forEach(b=>b.classList.toggle("motion-active",b.dataset.motion===name));
+  }
+  motionBtns.forEach(b=>b.addEventListener("click",()=>triggerMotion(b.dataset.motion)));
+  const bindToggle=(id,key,onChange)=>{
+    const btn=document.getElementById(id);
+    btn.addEventListener("click",()=>{toggles[key]=!toggles[key];
+      btn.classList.toggle("active",toggles[key]);
+      if(onChange)onChange(toggles[key])});
+    return btn;
+  };
+  bindToggle("btn-gaze","dragGaze");bindToggle("btn-blink","autoBlink");
+  bindToggle("btn-breath","breathing");bindToggle("btn-physics","physics");
+  const btnMesh=bindToggle("btn-mesh","showMesh",v=>engine.showMesh=v);
+  const btnSplit=bindToggle("btn-split","layerSplit",
+    v=>state.explodeTarget=v?1:0);
+  const bgThemes=[["bg-deepsea","BG: Deep Sea"],["bg-dark","BG: Dark"],
+    ["bg-cream","BG: Studio"],["bg-green","BG: Chroma"]];
+  let bgIdx=0;const stageBg=document.getElementById("stage-bg");
+  const btnBg=document.getElementById("btn-bg");
+  function setBg(i){bgIdx=((i%bgThemes.length)+bgThemes.length)%bgThemes.length;
+    stageBg.className=bgThemes[bgIdx][0];btnBg.textContent=bgThemes[bgIdx][1]}
+  btnBg.addEventListener("click",()=>setBg(bgIdx+1));
+  function resetView(){engine.zoom=1.60;engine.panX=-0.30;engine.panY=-0.58}
+  document.getElementById("btn-reset-view").addEventListener("click",resetView);
+  document.getElementById("btn-reset-params").addEventListener("click",()=>{
+    activeMotion=null;motionBtns.forEach(b=>b.classList.remove("motion-active"));
+    target.wind=0;state.wind=0;target.bodyX=0;target.bodyZ=0;
+    setExpression("normal");
+  });
+  // pointer: drag kiri gaze+kepala, klik hop, drag kanan pan, roda zoom
+  let dragging=false,rightDragging=false,dragStart=[0,0],dragMoved=false;
+  function gazeFromPointer(e){
+    const r=canvas.getBoundingClientRect();
+    const nx=clamp(((e.clientX-r.left)/r.width)*2-1,-1,1);
+    const ny=clamp(1-((e.clientY-r.top)/r.height)*2,-1,1);
+    pointerTarget={headX:nx*20,headY:ny*15,headZ:-nx*6,
+      gazeX:clamp(nx*.82,-.82,.82),gazeY:clamp(ny*.78,-.78,.78),
+      bodyX:nx*5,bodyZ:-nx*3};
+  }
+  canvas.addEventListener("contextmenu",e=>e.preventDefault());
+  canvas.addEventListener("pointerdown",e=>{
+    canvas.setPointerCapture(e.pointerId);
+    dragStart=[e.clientX,e.clientY];dragMoved=false;
+    if(e.button===2)rightDragging=true;
+    else{dragging=true;if(toggles.dragGaze)gazeFromPointer(e)}
+  });
+  canvas.addEventListener("pointermove",e=>{
+    if(Math.hypot(e.clientX-dragStart[0],e.clientY-dragStart[1])>4)dragMoved=true;
+    if(rightDragging){
+      engine.panX+=(e.movementX/canvas.clientHeight)*2.2/engine.zoom;
+      engine.panY-=(e.movementY/canvas.clientHeight)*2.2/engine.zoom;
+    }else if(dragging&&toggles.dragGaze)gazeFromPointer(e);
+  });
+  canvas.addEventListener("pointerup",()=>{
+    if(dragging&&!dragMoved)triggerMotion("bounce");
+    dragging=false;rightDragging=false;pointerTarget=null;
+  });
+  canvas.addEventListener("wheel",e=>{e.preventDefault();
+    engine.zoom=clamp(engine.zoom*(e.deltaY>0?0.92:1.08),0.55,2.8);
+  },{passive:false});
+  addEventListener("keydown",e=>{
+    const k=e.key.toLowerCase();
+    if(k==="r")resetView(); if(k==="m")btnMesh.click(); if(k==="e")btnSplit.click();
+  });
+
+  let simTime=0,renderEnabled=true;
+  function step(dt){
+    simTime+=dt;
+    engine.explodeT=lerp(engine.explodeT,state.explodeTarget,1-Math.exp(-dt*5.2));
+    if(Math.abs(engine.explodeT-state.explodeTarget)<0.001)
+      engine.explodeT=state.explodeTarget;
+    thoughtAlpha=lerp(thoughtAlpha,activeExpr==="thinking"?1:0,1-Math.exp(-dt*12));
+    thoughtBubble.style.opacity=thoughtAlpha<0.01?"0":thoughtAlpha.toFixed(3);
+    thoughtBubble.style.transform=
+      `translateY(${((1-thoughtAlpha)*8).toFixed(1)}px) scale(${(0.95+0.05*thoughtAlpha).toFixed(3)})`;
+    const dstSplit=engine.explodeT>0.15?smooth(0.15,0.55,engine.explodeT):0;
+    splitBannerAlpha=lerp(splitBannerAlpha,dstSplit,1-Math.exp(-dt*12));
+    splitBanner.style.opacity=splitBannerAlpha<0.01?"0":splitBannerAlpha.toFixed(3);
+    splitBanner.style.transform=
+      `translateX(-50%) translateY(${((1-splitBannerAlpha)*14).toFixed(1)}px)`;
+
+    const idleHX=Math.sin(simTime*0.72)*1.6+Math.sin(simTime*0.31)*0.9;
+    const idleHY=Math.sin(simTime*0.53+1.1)*1.1;
+    const idleHZ=Math.sin(simTime*0.61+0.5)*1.2;
+    if(toggles.breathing)state.breath=0.5+0.5*Math.sin(simTime*2.15);
+
+    let mHX=0,mHY=0,mHZ=0,mMouth=0,mWind=0,mBX=0,mBZ=0,mTail=0;
+    const endMotion=()=>{activeMotion=null;
+      motionBtns.forEach(b=>b.classList.remove("motion-active"))};
+    if(activeMotion){
+      motionTime+=dt;const t=motionTime;
+      if(activeMotion==="nod"){
+        const env=smooth(0,0.12,t)*(1-smooth(1.3,1.8,t));
+        mHY=-Math.sin(t*9.5)*14*env; if(t>1.85)endMotion();
+      }else if(activeMotion==="tilt"){
+        const env=smooth(0,0.25,t)*(1-smooth(2.0,2.5,t));
+        mHZ=18.5*env;mHX=-6*env;mHY=4*env;mBZ=4.2*env; if(t>2.6)endMotion();
+      }else if(activeMotion==="talk"){
+        mMouth=clamp(Math.max(0,Math.sin(t*11.5)*.55+Math.sin(t*19.3)*.32+.28)*.92,0,1);
+        mHY=Math.sin(t*4.8)*3.8;mHZ=Math.sin(t*2.7)*3.2;mHX=Math.sin(t*1.9)*3.5;
+      }else if(activeMotion==="breeze"){
+        mWind=0.72+0.28*Math.sin(t*2.4);mHZ=Math.sin(t*1.8)*2.2;
+      }else if(activeMotion==="bounce"){ if(t>1.05)endMotion();
+      }else if(activeMotion==="tailwag"){
+        mTail=1;mBZ=Math.sin(t*5.2)*2.4;mHZ=-Math.sin(t*5.2)*3;
+      }
+    }
+    let thinkGX=0,thinkGY=0,thinkAhoge=0;
+    if(activeExpr==="thinking"){
+      thinkingTimer+=dt;thinkSec.textContent=String(Math.floor(thinkingTimer));
+      thinkGX=Math.sin(simTime*1.4)*0.22;thinkGY=Math.cos(simTime*0.9)*0.14;
+      thinkAhoge=Math.sin(simTime*9)*0.22;
+    }
+    if(toggles.autoBlink&&activeExpr!=="sleepy"){
+      blinkCountdown-=dt;
+      if(blinkCountdown<=0&&blinkPhase===0)blinkPhase=0.001;
+      if(blinkPhase>0){
+        blinkPhase+=dt;const dur=0.165;
+        if(blinkPhase<dur*0.36)blinkValue=1-smooth(0,dur*0.36,blinkPhase);
+        else if(blinkPhase<dur)blinkValue=smooth(dur*0.36,dur,blinkPhase);
+        else{blinkPhase=0;blinkValue=1;blinkCountdown=2.6+Math.random()*2.4}
+      }else blinkValue=1;
+    }else blinkValue=1;
+
+    if(!manualOverride){
+      const rate=1-Math.exp(-dt*9);
+      const dstHX=(pointerTarget?pointerTarget.headX:target.headX)+idleHX+mHX;
+      const dstHY=(pointerTarget?pointerTarget.headY:target.headY)+idleHY+mHY;
+      const dstHZ=(pointerTarget?pointerTarget.headZ:target.headZ)+idleHZ+mHZ;
+      const dstGX=(pointerTarget?pointerTarget.gazeX:target.gazeX)+thinkGX;
+      const dstGY=(pointerTarget?pointerTarget.gazeY:target.gazeY)+thinkGY;
+      const dstBX=(pointerTarget?pointerTarget.bodyX:target.bodyX)+mBX+dstHX*0.16;
+      const dstBZ=(pointerTarget?pointerTarget.bodyZ:target.bodyZ)+mBZ+dstHZ*0.22;
+      state.headX=lerp(state.headX,clamp(dstHX,-30,30),rate);
+      state.headY=lerp(state.headY,clamp(dstHY,-30,30),rate);
+      state.headZ=lerp(state.headZ,clamp(dstHZ,-25,25),rate);
+      const gr=1-Math.exp(-dt*14);
+      state.gazeX=lerp(state.gazeX,clamp(dstGX,-1,1),gr);
+      state.gazeY=lerp(state.gazeY,clamp(dstGY,-1,1),gr);
+      state.bodyX=lerp(state.bodyX,clamp(dstBX,-15,15),rate*0.7);
+      state.bodyZ=lerp(state.bodyZ,clamp(dstBZ,-12,12),rate*0.7);
+      state.brow=lerp(state.brow,target.brow,rate);
+      state.blush=lerp(state.blush,target.blush,rate);
+      state.mouth=lerp(state.mouth,Math.max(target.mouth,mMouth),1-Math.exp(-dt*18));
+      const eyeRate=1-Math.exp(-dt*(blinkPhase>0?44:18));
+      state.eyeL=lerp(state.eyeL,target.eyeL*blinkValue,eyeRate);
+      state.eyeR=lerp(state.eyeR,
+        target.eyeR*(activeExpr==="wink"?1:blinkValue),eyeRate);
+      state.earDrop=lerp(state.earDrop,target.earDrop,rate);
+      state.mouthPout=lerp(state.mouthPout,target.mouthPout,rate*1.4);
+      state.mouthSurp=lerp(state.mouthSurp,target.mouthSurp,rate*1.4);
+      state.browAng=lerp(state.browAng,target.browAng,rate);
+      state.browArch=lerp(state.browArch,target.browArch,rate);
+      state.browAsym=lerp(state.browAsym,target.browAsym,rate);
+      state.pupilScale=lerp(state.pupilScale,target.pupilScale,rate);
+    }
+    const effWind=clamp(state.wind+mWind,-1.2,1.2);
+    const dHX=(state.headX-prevHX)/Math.max(dt,0.004);
+    const dHY=(state.headY-prevHY)/Math.max(dt,0.004);
+    const dHZ=(state.headZ-prevHZ)/Math.max(dt,0.004);
+    const dBX=(state.bodyX-prevBX)/Math.max(dt,0.004);
+    prevHX=state.headX;prevHY=state.headY;prevHZ=state.headZ;prevBX=state.bodyX;
+    const pScale=toggles.physics?state.physScale:0;
+    const hSway=state.hairSway*pScale,tWag=state.tailWag*pScale;
+    const gust=effWind*(0.85+0.25*Math.sin(simTime*5.2));
+    const swayIdle=Math.sin(simTime*1.9)*0.012;
+    const hop=sp.hopY.step(0,dt);
+    const chest=sp.chestY.step(0,dt,-hop*6.5);
+    const bangsSX=sp.bangsX.step(gust*0.055+swayIdle,dt,(-dHX*0.015-dHZ*0.022)*hSway);
+    const bangsSY=sp.bangsY.step(0,dt,(-dHY*0.012-hop*2.2)*hSway);
+    const sideL=sp.sideL.step(gust*0.095+swayIdle*1.5,dt,
+      (-dHX*0.022-dHZ*0.032-dBX*0.02)*hSway);
+    const sideR=sp.sideR.step(gust*0.095-swayIdle*1.3,dt,
+      (-dHX*0.02-dHZ*0.03-dBX*0.02)*hSway);
+    const backS=sp.backHair.step(gust*0.13+Math.sin(simTime*1.45)*0.018,dt,
+      (-dHX*0.025-dHZ*0.038-dBX*0.03)*hSway);
+    const backTip=sp.backTip.step(backS*1.45+Math.sin(simTime*2.3+0.8)*0.016,dt,0);
+    const ahogeA=sp.ahoge.step(gust*0.35+thinkAhoge+Math.sin(simTime*2.5)*0.04,dt,
+      (-dHZ*0.06-dHX*0.035-hop*9)*pScale);
+    const earLS=sp.earL.step(state.earDrop*0.22+Math.sin(simTime*1.8)*0.015,dt,
+      (-dHY*0.012-hop*4)*pScale);
+    const earRS=sp.earR.step(state.earDrop*0.22+Math.sin(simTime*1.8+0.4)*0.015,dt,
+      (-dHY*0.012-hop*4)*pScale);
+    const wagFreq=mTail>0.5?6.2:2.1, wagAmp=(mTail>0.5?0.28:0.085)*tWag;
+    const tailTgt=Math.sin(simTime*wagFreq)*wagAmp+gust*0.08;
+    const tailBaseA=sp.tailBase.step(tailTgt,dt,(-dBX*0.025-dHZ*0.015)*tWag);
+    const tailTipA=sp.tailTip.step(
+      tailBaseA*1.55+Math.sin(simTime*wagFreq-1.15)*wagAmp*0.9,dt,0);
+
+    const ax=state.headX*Math.PI/180,ay=state.headY*Math.PI/180,
+          az=state.headZ*Math.PI/180;
+    const sinX=Math.sin(ax),sinY=Math.sin(ay);
+    const breathShift=(state.breath-0.5)*0.018;
+    const bodyShiftX=sinX*0.028+Math.sin(state.bodyX*Math.PI/180)*0.09;
+    const bodyShiftY=breathShift*0.65+hop*0.10;
+    const bzRad=state.bodyZ*Math.PI/180;
+    function tBody(x,y){
+      let[rx,ry]=rot(x,y,A.waist[0],A.waist[1],bzRad*0.72);
+      return[rx+bodyShiftX,ry+bodyShiftY];
+    }
+    function tHead(x,y,zDepth){
+      const[npX,npY]=tBody(A.neck[0],A.neck[1]);
+      let lx=x-A.neck[0]+sinX*0.068*(zDepth||0);
+      let ly=y-A.neck[1]+sinY*0.052*(zDepth||0)+breathShift*0.45;
+      const c=Math.cos(az),s=Math.sin(az);
+      return[npX+lx*c-ly*s,npY+lx*s+ly*c];
+    }
+    function faceOffset(bx,by){
+      const nu=clamp((bx-A.head[0])/(A.faceW*0.52),-1.2,1.2);
+      const nv=clamp((by-A.head[1])/(A.faceH*0.52),-1.2,1.2);
+      const cosU=Math.cos(clamp(nu,-1,1)*Math.PI/2);
+      const cosV=Math.cos(clamp(nv,-1,1)*Math.PI/2);
+      const depth=lerp(0.35,cosU*cosV,0.45);
+      return[A.head[0]+(bx-A.head[0])*(1-0.06*sinX*nu)
+          +sinX*(0.048*depth+0.012),
+        by+sinY*(0.038*depth+0.008)-Math.abs(sinX)*0.005*(1-cosU)];
+    }
+    function featureProj(center,depth){
+      const[sx,sy]=faceOffset(center[0],center[1]);
+      const dx=sx-center[0],dy=sy-center[1];
+      return(x,y)=>tHead(x+dx,y+dy,depth);
+    }
+    const L=id=>engine.layers.get(id);
+    L("whale_tail").deform((bx,by,lu,lv,out)=>{
+      const dist=clamp(Math.hypot(bx-A.tail[0],by-A.tail[1])/0.58,0,1.3);
+      const ang=tailBaseA*dist+tailTipA*dist*dist*0.65;
+      let[tx,ty]=rot(bx,by,A.tail[0],A.tail[1],ang);
+      tx-=sinX*0.022;[tx,ty]=tBody(tx,ty);out[0]=tx;out[1]=ty;
+    });
+    L("back_hair").deform((bx,by,lu,lv,out)=>{
+      const w1=lv*lv,w2=lv*lv*lv;
+      const wave=Math.sin(lv*4.2-simTime*2.6)*0.008*Math.abs(effWind)*lv;
+      const x=bx+(backS*w1+(backTip-backS)*w2+wave)*0.42;
+      const y=by+Math.abs(backS)*w1*0.04;
+      const top=clamp(1-lv*0.72,0.15,1);
+      const[hx,hy]=tHead(x,y,-1.25*top);
+      const[tx,ty]=tBody(x-sinX*0.045,y);
+      out[0]=lerp(tx,hx,top);out[1]=lerp(ty,hy,top);
+    });
+    L("body").deform((bx,by,lu,lv,out)=>{
+      const chestBand=Math.exp(-Math.pow((lv-0.34)/0.22,2));
+      const skirtW=smooth(0.45,1,lv);
+      let x=bx+(lu-0.5)*chestBand*breathShift*0.6
+        +sinX*0.015*(1-skirtW)+skirtW*skirtW*(backS*0.14+effWind*0.025);
+      let y=by+chestBand*(breathShift*1.25+chest*0.022);
+      x+=(1-smooth(0,0.16,lv))*sinX*0.016;
+      const[tx,ty]=tBody(x,y);out[0]=tx;out[1]=ty;
+    });
+    for(const[side,id,pivot,spring]of[[-1,"ear_left",A.earL,earLS],
+                                       [1,"ear_right",A.earR,earRS]]){
+      L(id).deform((bx,by,lu,lv,out)=>{
+        const dist=clamp(Math.hypot(bx-pivot[0],by-pivot[1])/0.22,0,1.2);
+        const ang=side*spring*(0.7+0.5*dist);
+        let[ex,ey]=rot(bx,by,pivot[0],pivot[1],ang);
+        ex=pivot[0]+(ex-pivot[0])*(1-side*sinX*0.22);
+        const[hx,hy]=tHead(ex,ey,-0.3);out[0]=hx;out[1]=hy;
+      });
+    }
+    L("maid_headdress").deform((bx,by,lu,lv,out)=>{
+      const[hx,hy]=tHead(bx+bangsSX*0.08*(1-lv),by+bangsSY*0.04,0.22);
+      out[0]=hx;out[1]=hy;
+    });
+    L("face_base").deform((bx,by,lu,lv,out)=>{
+      let px=bx;
+      if(state.mouthPout>0.01){
+        const cheekY=Math.exp(-Math.pow((lv-0.74)/0.15,2));
+        px+=(lu-0.5)*2*cheekY*state.mouthPout*0.007;
+      }
+      const[fx,fy]=faceOffset(px,by);
+      const[hx,hy]=tHead(fx,fy,0.12);out[0]=hx;out[1]=hy;
+    });
+    function eyeGroup(side,center,openAmt){
+      const pre=side<0?"eye_left":"eye_right";
+      const scaleX=1-clamp(side*sinX,-0.5,0.5)*0.08;
+      const proj=featureProj(center,0.19);
+      const squash=clamp(openAmt,0.06,1.12);
+      const lowerY=center[1]-0.017;
+      const gazeLid=clamp(state.gazeY,-1,1)*0.0022*smooth(0.25,0.9,squash);
+      const closeFrac=clamp((1-squash)/0.84,0,1.08);
+      const upperDrop=closeFrac*(0.014+0.0055)
+        -Math.max(0,squash-1)*0.024-gazeLid;
+      const scY=squash<=1?lerp(0.08,1,clamp((squash-0.12)/0.88,0,1)):squash;
+      L(pre+"_sclera").deform((bx,by,lu,lv,out)=>{
+        const ex=center[0]+(bx-center[0])*scaleX;
+        const ey=lowerY+(by-lowerY)*scY+gazeLid*(1-lv)*0.6;
+        const[hx,hy]=proj(ex,ey);out[0]=hx;out[1]=hy;
+      });
+      L(pre+"_iris").deform((bx,by,lu,lv,out)=>{
+        let ex=center[0]+(bx-center[0])*scaleX*state.pupilScale
+          +state.gazeX*0.0075;
+        let ey=center[1]+(by-center[1])*state.pupilScale+state.gazeY*0.0072;
+        if(squash<0.95)ey-=(0.95-squash)*0.004;
+        const[hx,hy]=proj(ex,ey);out[0]=hx;out[1]=hy;
+      });
+      for(const suf of["_lid","_lash"]){
+        L(pre+suf).deform((bx,by,lu,lv,out)=>{
+          const ex=center[0]+(bx-center[0])*scaleX;
+          const flat=suf==="_lash"
+            ?clamp(1-squash,0,0.45)*Math.sin(lu*Math.PI)*0.0035:0;
+          const[hx,hy]=proj(ex,by-upperDrop-flat);out[0]=hx;out[1]=hy;
+        });
+      }
+      const settle=(1-clamp(openAmt/0.16,0,1))*0.0016;
+      L(pre+"_closed").deform((bx,by,lu,lv,out)=>{
+        const ex=center[0]+(bx-center[0])*scaleX;
+        const[hx,hy]=proj(ex,by-settle);out[0]=hx;out[1]=hy;
+      });
+    }
+    eyeGroup(-1,A.eyeL,state.eyeL);
+    eyeGroup(1,A.eyeR,state.eyeR);
+    for(const[side,id,center]of[[-1,"brow_left",A.browL],[1,"brow_right",A.browR]]){
+      const proj=featureProj(center,0.22);
+      const myEye=side<0?state.eyeL:state.eyeR;
+      const scaleX=1-clamp(side*sinX,-0.5,0.5)*0.14;
+      const asymShift=state.browAsym*(side<0?-0.0045:0.0065);
+      const asymTilt=state.browAsym*(side<0?-0.065:0.055);
+      const blinkFollow=-(1-clamp(myEye,0,1))*0.0034;
+      const winkRelax=(side>0&&state.eyeR<0.3&&state.eyeL>0.7)?-0.003:0;
+      const yOff=state.brow*0.0115+asymShift+blinkFollow+winkRelax;
+      const ang=-side*state.browAng*0.155+asymTilt;
+      const archAmp=state.browArch*0.0065
+        +state.browAsym*(side<0?-0.0018:0.0024);
+      L(id).deform((bx,by,lu,lv,out)=>{
+        const sx=center[0]+(bx-center[0])*scaleX;
+        const sy=by+yOff+Math.sin(lu*Math.PI)*archAmp;
+        const[px,py]=rot(sx,sy,center[0],center[1]+yOff,ang);
+        const[hx,hy]=proj(px,py);out[0]=hx;out[1]=hy;
+      });
+    }
+    for(const id of["mouth_closed","mouth_pout"]){
+      L(id).deform((bx,by,lu,lv,out)=>{
+        const[fx,fy]=faceOffset(bx,by);
+        const[hx,hy]=tHead(fx,fy,0.22);out[0]=hx;out[1]=hy;
+      });
+    }
+    L("mouth_open").deform((bx,by,lu,lv,out)=>{
+      const mx=A.mouth[0]+(bx-A.mouth[0])*(0.86+state.mouth*0.18);
+      const my=A.mouth[1]+(by-A.mouth[1])*(0.28+state.mouth*0.78);
+      const[fx,fy]=faceOffset(mx,my);
+      const[hx,hy]=tHead(fx,fy,0.23);out[0]=hx;out[1]=hy;
+    });
+    L("mouth_surprised").deform((bx,by,lu,lv,out)=>{
+      const s=0.72+state.mouth*0.32;
+      const mx=A.mouth[0]+(bx-A.mouth[0])*s;
+      const my=A.mouth[1]+(by-A.mouth[1])*s;
+      const[fx,fy]=faceOffset(mx,my);
+      const[hx,hy]=tHead(fx,fy,0.23);out[0]=hx;out[1]=hy;
+    });
+    L("front_hair").deform((bx,by,lu,lv,out)=>{
+      const isL=smooth(0.42,0.12,lu),isR=smooth(0.58,0.88,lu);
+      const centerMask=clamp(1-isL-isR,0,1),w=lv*lv;
+      const flutter=Math.sin(lv*6.5-simTime*4.2+lu*5)*0.005*Math.abs(effWind)*lv;
+      const dx=centerMask*bangsSX*0.34*w+isL*sideL*0.44*w
+        +isR*sideR*0.44*w+flutter;
+      const z=0.56*centerMask+0.34*(1-centerMask);
+      const[hx,hy]=tHead(bx+dx,by+bangsSY*0.16*w,z);
+      out[0]=hx;out[1]=hy;
+    });
+    L("ahoge").deform((bx,by,lu,lv,out)=>{
+      const dist=clamp(Math.hypot(bx-A.ahoge[0],by-A.ahoge[1])/0.22,0,1.3);
+      const[px,py]=rot(bx,by,A.ahoge[0],A.ahoge[1],ahogeA*(0.55+0.65*dist));
+      const[hx,hy]=tHead(px,py,0.3);out[0]=hx;out[1]=hy;
+    });
+
+    const eyeLOpen=smooth(0.10,0.22,state.eyeL);
+    const eyeLClosed=1-smooth(0.08,0.19,state.eyeL);
+    const eyeROpen=smooth(0.10,0.22,state.eyeR);
+    const eyeRClosed=1-smooth(0.08,0.19,state.eyeR);
+    const lidLA=eyeLOpen*smooth(0.97,0.86,state.eyeL);
+    const lidRA=eyeROpen*smooth(0.97,0.86,state.eyeR);
+    const openTotal=smooth(0.10,0.24,state.mouth),closedTotal=1-openTotal;
+    const poutW=smooth(0.15,0.75,state.mouthPout);
+    const surpW=smooth(0.15,0.75,state.mouthSurp);
+    const drawList=[
+      {id:"whale_tail",alpha:1},{id:"back_hair",alpha:1},{id:"body",alpha:1},
+      {id:"ear_left",alpha:1},{id:"ear_right",alpha:1},
+      {id:"maid_headdress",alpha:1},
+      {id:"face_base",alpha:1,applyBlush:true,blushAmount:state.blush},
+      {id:"eye_left_sclera",alpha:eyeLOpen,writeStencil:true,noBorder:true,hideWire:true},
+      {id:"eye_left_iris",alpha:eyeLOpen,useStencil:true,noBorder:true,hideWire:true},
+      {id:"eye_left_lid",alpha:lidLA,noBorder:true,hideWire:true},
+      {id:"eye_left_lash",alpha:eyeLOpen,noBorder:true,hideWire:true},
+      {id:"eye_left_closed",alpha:eyeLClosed,noBorder:true,hideWire:true},
+      {id:"eye_right_sclera",alpha:eyeROpen,writeStencil:true,noBorder:true,hideWire:true},
+      {id:"eye_right_iris",alpha:eyeROpen,useStencil:true,noBorder:true,hideWire:true},
+      {id:"eye_right_lid",alpha:lidRA,noBorder:true,hideWire:true},
+      {id:"eye_right_lash",alpha:eyeROpen,noBorder:true,hideWire:true},
+      {id:"eye_right_closed",alpha:eyeRClosed,noBorder:true,hideWire:true},
+      {id:"mouth_closed",alpha:closedTotal*(1-poutW),noBorder:true,hideWire:true},
+      {id:"mouth_pout",alpha:closedTotal*poutW,noBorder:true,hideWire:true},
+      {id:"mouth_open",alpha:openTotal*(1-surpW),noBorder:true,hideWire:true},
+      {id:"mouth_surprised",alpha:openTotal*surpW,noBorder:true,hideWire:true},
+      {id:"front_hair",alpha:1},
+      {id:"brow_left",alpha:0.85,noBorder:true,hideWire:true},
+      {id:"brow_right",alpha:0.85,noBorder:true,hideWire:true},
+      {id:"ahoge",alpha:1},
+    ];
+    if(renderEnabled)engine.render(drawList,BLUSH);
+    syncSliders();
+  }
+
+  // parameter URL untuk QA/screenshot deterministik: ?expr=wink&motion=tailwag
+  // &split=1&mesh=1&bg=2&cam=full&freeze=2.5 (detik simulasi, tanpa RAF)
+  const Q=new URLSearchParams(location.search);
+  if(Q.get("expr"))setExpression(Q.get("expr"));
+  if(Q.get("motion"))triggerMotion(Q.get("motion"));
+  if(Q.get("split")==="1")btnSplit.click();
+  if(Q.get("mesh")==="1")btnMesh.click();
+  if(Q.get("bg"))setBg(parseInt(Q.get("bg"),10)||0);
+  if(Q.get("cam")==="full"){engine.zoom=0.95;engine.panX=-0.34;engine.panY=0.02}
+  if(Q.get("gaze")){
+    const[gx,gy]=Q.get("gaze").split(",").map(Number);
+    pointerTarget={headX:(gx||0)*20,headY:(gy||0)*15,headZ:-(gx||0)*6,
+      gazeX:clamp((gx||0)*.82,-.82,.82),gazeY:clamp((gy||0)*.78,-.78,.78),
+      bodyX:(gx||0)*5,bodyZ:-(gx||0)*3};
+  }
+  document.getElementById("loading").classList.add("hidden");
+  const fpsEl=document.getElementById("fps-val");
+  if(Q.has("freeze")){
+    const secs=parseFloat(Q.get("freeze"))||0;
+    const steps=Math.max(1,Math.round(secs*60));
+    renderEnabled=false;
+    const expr2=Q.get("expr2"),switchAt=parseFloat(Q.get("at")||"1e9");
+    for(let i=0;i<steps;i++){
+      if(expr2&&simTime>=switchAt&&activeExpr!==expr2)setExpression(expr2);
+      step(1/60);
+    }
+    renderEnabled=true;step(1/60);
+    fpsEl.textContent="60";
+  }else{
+    let last=performance.now(),acc=0,frames=0;
+    const frame=ts=>{
+      requestAnimationFrame(frame);
+      const dt=clamp((ts-last)/1000,0.001,0.05);last=ts;
+      acc+=dt;frames++;
+      if(acc>=0.35){fpsEl.textContent=String(Math.round(frames/acc));acc=0;frames=0}
+      step(dt);
+    };
+    requestAnimationFrame(frame);
+  }
+}
+try{main()}catch(err){
+  const el=document.getElementById("loading");
+  el.classList.remove("hidden");el.textContent="Error: "+err.message;
+  console.error(err);
+}
+</script>
+</body>
+</html>

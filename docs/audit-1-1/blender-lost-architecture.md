@@ -51,3 +51,19 @@ sejarah publik, bukan rekreasi scene Blender @Dimillian.
 **Partial terhalang**, jujur dan sekarang akurat secara sejarah.
 Naik kelas hanya bila video/file penulis bisa dibandingkan frame
 per frame secara sah.
+
+## Addendum audit ulang 2026-12-16
+
+Koreksi di atas soal transept 168 kaki/51 m **keliru untuk Hyde
+Park**: Britannica dan sumber arsitektur lain memberi transept
+Hyde Park 108 kaki (33 m), lebar badan 408 kaki; 168 kaki adalah
+transept Sydenham yang diperbesar. Demo, dossier, dan skill sudah
+diperbaiki ke 108/408 kaki, demo dibangun ulang jadi berkas bukti
+(tabel klaim/bukti/status) + prosedural berlabel distorsi
+(vertikal ±5×, lebar transept ±4×), screenshot.png diperbarui
+1280×900. Post asli teridentifikasi
+x.com/Dimillian/status/2131468152685121921; workflow kreator
+(Persistent mode, referensi video untuk konduktor/crowd, build
+±4 jam, render Cycles 4K 10+ jam) hanya dari sumber sekunder
+[LIKELY]. Video tetap tidak ditonton — vonis **partial terhalang**
+tetap. Detail: `research/blender-lost-architecture.md`.

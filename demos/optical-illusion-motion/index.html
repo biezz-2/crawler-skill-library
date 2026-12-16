@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ilusi Optik Gerak — gambar diam yang terlihat bergerak</title>
+<title>Ilusi Optik Gerak — jeda videonya, anjingnya hilang</title>
 <style>
 *{box-sizing:border-box}:root{--ink:#191922;--mut:#5c5c6e;--paper:#f4f2ea;--acc:#b03a5b;--line:#d9d4c4}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -9,10 +9,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-ap
 .top .badge{background:var(--acc);color:#fff;border-radius:99px;padding:6px 14px}
 h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;margin:18px 0 10px;letter-spacing:-.02em;max-width:16em}
 h1 em{color:var(--acc);font-style:normal}
-.lede{font-size:16.5px;line-height:1.6;max-width:50em;color:#38384a;margin:0 0 14px}
+.lede{font-size:16.5px;line-height:1.6;max-width:52em;color:#38384a;margin:0 0 14px}
 .warn{border:1.5px solid var(--acc);background:#fbeef2;padding:10px 14px;font-size:14px;line-height:1.55;margin-bottom:18px;max-width:62em}
 .stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px}
-.scene{position:relative;border:2px solid var(--ink);background:#888;overflow:hidden}
+.scene{position:relative;border:2px solid var(--ink);background:#14121f;overflow:hidden}
 canvas{display:block;width:100%;height:auto}
 .tag{position:absolute;left:12px;top:12px;background:#191922e6;color:#f4f2ea;font:700 11px ui-monospace,monospace;letter-spacing:.13em;padding:7px 11px;border-radius:99px;text-transform:uppercase}
 .panel{background:#fffdf6;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -30,25 +30,35 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .card ul,.card ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.65;color:#38384a}
 code{font-family:ui-monospace,monospace;font-size:13px;background:#ece7d8;padding:1px 5px}
 footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+body.embed{margin:0;background:#14121f}body.embed .wrap{padding:0;max-width:none}
+body.embed .top,body.embed h1,body.embed .lede,body.embed .warn,body.embed .panel,body.embed .cols,body.embed footer,body.embed .tag{display:none}
+body.embed .stage{display:block}body.embed .scene{border:0}
 @media(max-width:840px){.stage{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
-<header class="top"><span>Ilusi optik gerak · persepsi · prosedural canvas</span><span class="badge">Motion-3D · diam tapi bergerak</span></header>
-<h1>Gambarnya diam. <em>Yang bergerak sistem visualmu.</em></h1>
-<p class="lede">Item galeri @Elizaveta_ai: “Pause the video. The dog disappears…” — ilusi gerak viral yang di-shot ulang model. Karya penulisnya tidak disalin di sini. Sebagai gantinya tiga mekanisme persepsi klasik digambar prosedural sendiri, lengkap dengan kontrol untuk membuktikan triknya: balik urutan terang, buat simetris, atau bekukan adaptasi.</p>
-<p class="warn"><b>Peringatan fotosensitivitas:</b> pola kontras tinggi berulang dan spiral berputar bisa tidak nyaman bagi sebagian orang (migrain fotosensitif/epilepsi). Berhenti dan alihkan pandangan bila pusing. Ilusi ketiga benar-benar berputar selama adaptasi.</p>
+<header class="top"><span>Ilusi optik gerak · form-from-motion · prosedural canvas</span><span class="badge">Motion-3D · jeda = hilang</span></header>
+<h1>Jeda videonya. <em>Anjingnya hilang.</em></h1>
+<p class="lede">Item galeri @Elizaveta_ai: “Pause the video. The dog disappears” — ilusi viral yang di-shot ulang model: ribuan garis warna-warni bergerak, dan seekor anjing hanya terlihat <b>selama gerakannya berjalan</b>. Karya penulisnya tidak disalin; siluet anjing dan susunan garis di sini digambar prosedural sendiri mengikuti mekanisme yang sama: <b>form-from-motion</b>. Tekan <b>Jeda</b> — anjing lenyap jadi noise. Tiga mekanisme persepsi klasik lain ada sebagai pendukung.</p>
+<p class="warn"><b>Peringatan fotosensitivitas:</b> pola kontras tinggi berulang dan spiral berputar bisa tidak nyaman bagi sebagian orang (migrain fotosensitif/epilepsi). Berhenti dan alihkan pandangan bila pusing. Ilusi anjing bergerak lembut bolak-balik; ilusi keempat benar-benar berputar selama adaptasi.</p>
 <div class="stage">
-<div class="scene"><canvas id="cv" width="920" height="560" aria-label="Canvas ilusi optik gerak"></canvas><span class="tag" id="tag">Peripheral drift · gambar diam</span></div>
+<div class="scene"><canvas id="cv" width="920" height="560" aria-label="Canvas ilusi optik gerak"></canvas><span class="tag" id="tag">Form-from-motion · bergerak</span></div>
 <aside class="panel">
 <span class="zone">Pilih ilusi</span>
 <div class="controls" role="group" aria-label="Pilih ilusi">
-<button data-ilusi="drift" class="on">1 · Peripheral drift</button>
-<button data-ilusi="snakes">2 · Cincin 4 nada</button>
-<button data-ilusi="after">3 · Motion aftereffect</button>
+<button data-ilusi="anjing" class="on">1 · Anjing hilang saat jeda</button>
+<button data-ilusi="drift">2 · Peripheral drift</button>
+<button data-ilusi="snakes">3 · Cincin 4 nada</button>
+<button data-ilusi="after">4 · Motion aftereffect</button>
 </div>
-<h2 id="title">Peripheral drift: tatap titik tengah</h2>
-<p id="explain">Cincin-cincin ini <b>tidak bergerak sama sekali</b>. Tatap titik merah di tengah: cincin di tepi penglihatan tampak merayap. Gerakkan mata — yang baru saja kamu tatap berhenti, yang lain mulai. Urutan terang yang timpang (lonjakan tajam, pudar perlahan) dibaca detektor gerak sebagai gerakan.</p>
-<div id="driftCtl">
+<h2 id="title">Form-from-motion: anjing dari gerakan serempak</h2>
+<p id="explain">2.800 garis pendek warna-warni, warna/arah/panjang acak — distribusinya <b>sama persis</b> di dalam dan di luar siluet anjing, jadi satu frame diam tidak menyimpan anjingnya. Bedanya hanya gerakan: garis di dalam siluet bergeser <b>serempak</b> bolak-balik, garis latar bergerak acak arah dan fasenya. Sistem visual mengelompokkan gerakan serempak jadi bentuk. Jeda — pengelompokan itu runtuh, tinggal confetti.</p>
+<div id="anjingCtl">
+<div class="controls"><button id="jeda">Jeda — anjing hilang</button><button id="siluet">Tampilkan siluet</button><button id="arahWarna">Bukti: warnai arah gerak</button></div>
+<label for="kecepatan">Kecepatan <span id="kecepatanVal">1,0×</span></label>
+<input id="kecepatan" type="range" min="40" max="220" value="100">
+<p id="rmNoteAnjing" hidden><b>prefers-reduced-motion aktif:</b> animasi mulai dalam keadaan jeda; tekan Putar untuk melihat anjingnya.</p>
+</div>
+<div id="driftCtl" style="display:none">
 <label for="kontras">Kontras pola <span id="kontrasVal">100%</span></label>
 <input id="kontras" type="range" min="15" max="100" value="100">
 <div class="controls"><button id="balik">Balik arah urutan</button><button id="simetris">Buat simetris (drift berhenti)</button></div>
@@ -59,36 +69,87 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-si
 <div class="controls"><button id="mulaiAfter">Mulai adaptasi 15 detik</button><button id="berhentiAfter">Berhenti</button></div>
 <p id="rmNote" hidden><b>prefers-reduced-motion aktif:</b> adaptasi hanya berputar bila kamu menekan Mulai; tombol Berhenti menghentikannya kapan pun.</p>
 </div>
-<p id="bukti"><b>Bukti diam:</b> tidak ada animasi pada ilusi 1–2 — canvas digambar sekali per perubahan kontrol. Screenshot pun “bergerak”.</p>
+<p id="bukti"><b>Bukti:</b> mode “warnai arah gerak” mewarnai garis menurut arah gesernya saat ini — anjing muncul sebagai satu warna serempak. Mode siluet menunjukkan mask proseduralnya. Screenshot frame mana pun tidak menunjukkan anjing.</p>
 </aside></div>
 
 <div class="cols">
 <section class="card"><h2>Kenapa bisa? (ringkas sumber publik)</h2><ul>
-<li><b>Peripheral drift</b> dilaporkan Fraser &amp; Wilcox (1979); Faubert &amp; Herbert (1999) menunjukkan efeknya kuat di luar pusat tatapan dan menamainya.</li>
-<li><b>Urutan 4 nada</b> hitam → abu gelap → putih → abu terang adalah temuan Kitaoka &amp; Ashida (2003), dasar “rotating snakes”. Di sini digambar ulang prosedural dengan susunan sendiri, bukan menyalin karya Kitaoka.</li>
-<li>Penjelasan utama: tingkat terang diproses dengan jeda milidetik berbeda; kedip/gerakan mata kecil (mikrosakade) mengubah jeda itu jadi sinyal gerak palsu (Otero-Millan dkk. 2012).</li>
+<li><b>Form-from-motion / motion-defined form:</b> bentuk yang didefinisikan murni oleh perbedaan gerakan terhadap latar; tanpa gerakan, figur dan latar tak terpisahkan. Ini mekanisme ilusi anjing viral @Elizaveta_ai menurut liputan sekundernya.</li>
+<li><b>Peripheral drift</b> dilaporkan Fraser &amp; Wilcox (1979); Faubert &amp; Herbert (1999) menunjukkan efeknya kuat di luar pusat tatapan.</li>
+<li><b>Urutan 4 nada</b> hitam → abu gelap → putih → abu terang adalah temuan Kitaoka &amp; Ashida (2003), dasar “rotating snakes”. Di sini susunan sendiri, bukan salinan karya Kitaoka.</li>
 <li><b>Motion aftereffect:</b> neuron arah gerak beradaptasi; pola diam sesudahnya tampak bergerak berlawanan (ilusi air terjun).</li></ul></section>
-<section class="card"><h2>Resep membuat ilusi gerak sendiri</h2><ol>
-<li>Pilih mekanisme dulu (drift tepi, urutan nada, adaptasi), bukan “gambar keren”.</li>
-<li>Unit berulang kecil, kontras tinggi, urutan terang <b>timpang</b> — simetris membunuh drift.</li>
-<li>Sediakan titik fiksasi dan instruksi tatap; efek hidup di perifer.</li>
-<li>Sediakan kontrol pembuktian: balik urutan, turunkan kontras, bekukan.</li>
-<li>Uji di ukuran tampil sebenarnya; efek melemah bila terlalu kecil/besar.</li>
-<li>Beri peringatan fotosensitivitas dan jalan keluar (tombol berhenti).</li></ol></section>
+<section class="card"><h2>Resep form-from-motion sendiri</h2><ol>
+<li>Gambar mask siluet (poligon gabungan), jangan pakai karya orang.</li>
+<li>Tabur elemen acak merata di seluruh frame; warna/ukuran/orientasi <b>tidak boleh</b> bergantung posisi di dalam/luar mask — itu yang membuat frame diam bersih.</li>
+<li>Elemen dalam mask: satu gerakan koheren (di sini geser sinus horizontal amplitudo 18 px, periode 1,6 dtk).</li>
+<li>Elemen latar: amplitudo dan periode sama, arah+ fase acak — jumlah gerak setara, koherensinya yang beda.</li>
+<li>Sediakan kontrol bukti: jeda, tampilkan mask, warnai arah gerak.</li>
+<li>Beri peringatan fotosensitivitas dan hormati prefers-reduced-motion.</li></ol></section>
 <section class="card"><h2>Batas jujur</h2><ul>
-<li>Deskripsi galeri terpotong (“The dog disappears…”), tanpa prompt, video 14,1 dtk tidak ditonton; teknik persis penulis tidak diketahui.</li>
-<li>Tidak ada anjing, tidak ada frame penulis — tiga mekanisme publik digambar sendiri.</li>
-<li>Efek bergantung mata/ukuran layar tiap orang; sebagian orang tidak melihat drift sama sekali. Itu normal, bukan demo rusak.</li>
+<li>Video penulis (14,1 dtk) tidak ditonton frame-nya dan tidak disalin; mekanisme disimpulkan dari metadata galeri + liputan sekunder yang sepakat (anjing terlihat hanya saat bergerak, ribuan bentuk warna-warni).</li>
+<li>Siluet, palet, jumlah garis, dan pola gerak di sini buatan sendiri — bukan rekonstruksi 1:1 frame penulis. Anjing penulis dilaporkan berlari; di sini siluetnya diam, garisnya yang bergerak serempak.</li>
+<li>Kekuatan efek bergantung ukuran layar dan mata tiap orang.</li>
 <li>Fidelitas: <b>partial terhalang</b>.</li></ul></section>
 </div>
-<footer>Atribusi: kandidat galeri Astra @Elizaveta_ai (Elizaveta Zabrodskaya), metadata data.json 2026-12-13 dibuka 2026-12-15. Teknik: Fraser &amp; Wilcox 1979; Faubert &amp; Herbert 1999; Kitaoka &amp; Ashida 2003; Backus &amp; Oruç, Journal of Vision 2005 — rincian URL di dossier <code>research/optical-illusion-motion.md</code>.</footer>
+<footer>Atribusi: kandidat galeri Astra @Elizaveta_ai (Elizaveta Zabrodskaya), metadata data.json 2026-12-13; mekanisme dicek ulang 2026-12-16 dari liputan sekunder. Teknik pendukung: Fraser &amp; Wilcox 1979; Faubert &amp; Herbert 1999; Kitaoka &amp; Ashida 2003; Backus &amp; Oruç, Journal of Vision 2005 — rincian URL di dossier <code>research/optical-illusion-motion.md</code>.</footer>
 </div>
 <script>
 const cv=document.getElementById('cv'),x=cv.getContext('2d'),$=id=>document.getElementById(id);
-let ilusi='drift',arah=1,simetris=false,kontras=1,afterState='siap',afterT=0,raf=null,last=0;
-const W=920,H=560;
-function shade(v){ // v 0..1 -> abu dengan kontras diskala
- const g=Math.round(128+(v*255-128)*kontras);return `rgb(${g},${g},${g})`;}
+const W=920,H=560,qs=new URLSearchParams(location.search);
+let ilusi='anjing',arah=1,simetris=false,kontras=1,afterState='siap',afterT=0,raf=null,last=0;
+let anjingJalan=true,anjingT=0,kecepatan=1,tampilSiluet=false,warnaiArah=false;
+if(qs.get('embed'))document.body.classList.add('embed');
+
+/* --- Ilusi 1: form-from-motion (anjing) --- */
+// Siluet anjing berlari, gabungan poligon buatan sendiri (koordinat canvas 920x560)
+const POLYS=[
+ [[322,258],[392,228],[540,220],[618,240],[646,282],[628,330],[556,352],[452,354],[386,340],[330,308]],
+ [[592,252],[640,200],[692,184],[730,198],[736,236],[706,272],[656,284],[618,278]],
+ [[720,208],[790,224],[794,246],[734,258],[714,240]],
+ [[652,196],[618,138],[664,168],[692,196]],
+ [[336,262],[272,196],[224,146],[240,134],[300,190],[352,238]],
+ [[592,318],[632,326],[676,392],[742,438],[750,460],[722,466],[648,420],[600,362]],
+ [[556,332],[592,340],[620,404],[636,458],[612,464],[576,412],[550,366]],
+ [[348,322],[398,336],[352,410],[272,466],[248,456],[318,388],[334,348]],
+ [[396,340],[434,350],[398,424],[344,474],[322,460],[372,396]]];
+function diDalam(px,py){for(const p of POLYS){let c=false;
+ for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];
+  if(((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi))c=!c;}
+ if(c)return true;}return false;}
+function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+ t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const rng=mulberry32(20261216);
+const PALET=['#ff5964','#ffb340','#ffe74c','#6bf178','#35a7ff','#b388ff','#ff8fab','#4dd0e1','#f4f1de','#ff7b54'];
+const SEGS=[];
+for(let i=0;i<2800;i++){const px=rng()*W,py=rng()*H;
+ SEGS.push({x:px,y:py,anjing:diDalam(px,py),sudut:rng()*Math.PI,
+  panjang:10+rng()*10,lebar:4+rng()*2.5,warna:PALET[(rng()*PALET.length)|0],
+  arahAcak:rng()*2*Math.PI,fase:rng()*2*Math.PI});}
+const AMP=18,OMEGA=2*Math.PI/1.6; // amplitudo px, periode 1,6 dtk
+function gambarAnjing(t){ // t detik
+ x.fillStyle='#14121f';x.fillRect(0,0,W,H);
+ x.lineCap='round';
+ for(const s of SEGS){
+  let dx,dy,vx,vy;
+  if(s.anjing){dx=AMP*Math.sin(OMEGA*t);dy=0;vx=Math.cos(OMEGA*t);vy=0;}
+  else{const f=OMEGA*t+s.fase;dx=AMP*Math.sin(f)*Math.cos(s.arahAcak);
+   dy=AMP*Math.sin(f)*Math.sin(s.arahAcak);
+   vx=Math.cos(f)*Math.cos(s.arahAcak);vy=Math.cos(f)*Math.sin(s.arahAcak);}
+  const cx=s.x+dx,cy=s.y+dy,hx=Math.cos(s.sudut)*s.panjang/2,hy=Math.sin(s.sudut)*s.panjang/2;
+  x.strokeStyle=warnaiArah?`hsl(${(Math.atan2(vy,vx)*180/Math.PI+360)%360} 90% 60%)`:s.warna;
+  x.lineWidth=s.lebar;x.beginPath();x.moveTo(cx-hx,cy-hy);x.lineTo(cx+hx,cy+hy);x.stroke();}
+ if(tampilSiluet){x.strokeStyle='#ffffff';x.lineWidth=2.5;
+  for(const p of POLYS){x.beginPath();p.forEach(([px,py],i)=>i?x.lineTo(px,py):x.moveTo(px,py));
+   x.closePath();x.stroke();}}
+ $('tag').textContent='Form-from-motion · '+(anjingJalan?'bergerak — anjing terlihat':'jeda — anjing hilang');
+}
+function putarAnjing(ts){
+ if(ilusi!=='anjing'||!anjingJalan)return;
+ if(last)anjingT+=(ts-last)/1000*kecepatan;last=ts;
+ gambarAnjing(anjingT);raf=requestAnimationFrame(putarAnjing);}
+
+/* --- Ilusi pendukung --- */
+function shade(v){const g=Math.round(128+(v*255-128)*kontras);return `rgb(${g},${g},${g})`;}
 function fixation(cx,cy){x.fillStyle='#c23b2e';x.beginPath();x.arc(cx,cy,7,0,7);x.fill();
  x.strokeStyle='#fff';x.lineWidth=2;x.stroke();}
 function drawDrift(){
@@ -98,52 +159,32 @@ function drawDrift(){
   for(let ring=0;ring<3;ring++){
    const r0=26+ring*30,r1=r0+26,seg=28;
    for(let i=0;i<seg;i++){
-     const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2;
-     // ramp timpang: lonjakan tajam lalu pudar perlahan (sawtooth)
-     const steps=7;
+     const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2,steps=7;
      for(let s=0;s<steps;s++){
-       const f=s/steps;
-       let v=simetris?Math.abs(f*2-1):(arah>0?f:1-f);
-       if(ri%2)v=1-v; // cincin tetangga berlawanan arah
-       x.fillStyle=shade(v);
-       x.beginPath();
+       const f=s/steps;let v=simetris?Math.abs(f*2-1):(arah>0?f:1-f);
+       if(ri%2)v=1-v;x.fillStyle=shade(v);x.beginPath();
        x.arc(cx,cy,r1,a0+(a1-a0)*f,a0+(a1-a0)*(f+1/steps)+.01);
        x.arc(cx,cy,r0,a0+(a1-a0)*(f+1/steps)+.01,a0+(a1-a0)*f,true);
-       x.closePath();x.fill();
-     }
-   }
-  }
- });
+       x.closePath();x.fill();}}}});
  fixation(460,280);
- $('tag').textContent='Peripheral drift · gambar diam'+(simetris?' · simetris':'');
-}
+ $('tag').textContent='Peripheral drift · gambar diam'+(simetris?' · simetris':'');}
 function drawSnakes(){
  x.fillStyle='#7a7a7a';x.fillRect(0,0,W,H);
- const tones=['#111111','#2e4a8a','#ffffff','#f2e39a']; // hitam, biru gelap, putih, kuning terang
- const discs=[];
+ const tones=['#111111','#2e4a8a','#ffffff','#f2e39a'],discs=[];
  for(let r=0;r<3;r++)for(let c=0;c<4;c++)discs.push([130+c*220,105+r*175]);
  discs.forEach(([cx,cy],di)=>{
   for(let ring=0;ring<3;ring++){
    const r0=18+ring*24,r1=r0+21,seg=16;
    for(let i=0;i<seg;i++){
      const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2;
-     // tiap segmen: 4 nada berurutan; arah bergantian per cincin
      for(let s=0;s<4;s++){
-       const idx=(di+ring)%2? (3-s):s;
-       x.fillStyle=tones[idx];
-       const f0=s/4,f1=(s+1)/4;
-       x.beginPath();
+       x.fillStyle=tones[(di+ring)%2?(3-s):s];
+       const f0=s/4,f1=(s+1)/4;x.beginPath();
        x.arc(cx,cy,r1,a0+(a1-a0)*f0,a0+(a1-a0)*f1+.008);
        x.arc(cx,cy,r0,a0+(a1-a0)*f1+.008,a0+(a1-a0)*f0,true);
-       x.closePath();x.fill();
-     }
-   }
-  }
-  x.fillStyle='#7a7a7a';x.beginPath();x.arc(cx,cy,15,0,7);x.fill();
- });
- fixation(460,280);
- $('tag').textContent='Cincin 4 nada · gambar diam';
-}
+       x.closePath();x.fill();}}}
+  x.fillStyle='#7a7a7a';x.beginPath();x.arc(cx,cy,15,0,7);x.fill();});
+ fixation(460,280);$('tag').textContent='Cincin 4 nada · gambar diam';}
 function drawAfter(rot){
  x.fillStyle='#20202a';x.fillRect(0,0,W,H);
  const cx=460,cy=280;
@@ -151,50 +192,67 @@ function drawAfter(rot){
    const r0=34+ring*36,r1=r0+33,seg=24;
    for(let i=0;i<seg;i++){
      const a0=rot+i/seg*Math.PI*2+(ring%2?.13:0),a1=rot+(i+1)/seg*Math.PI*2+(ring%2?.13:0);
-     x.fillStyle=i%2?'#e8e4d8':'#3a3a4a';
-     x.beginPath();x.arc(cx,cy,r1,a0,a1+.01);x.arc(cx,cy,r0,a1+.01,a0,true);x.closePath();x.fill();
-   }
- }
+     x.fillStyle=i%2?'#e8e4d8':'#3a3a4a';x.beginPath();
+     x.arc(cx,cy,r1,a0,a1+.01);x.arc(cx,cy,r0,a1+.01,a0,true);x.closePath();x.fill();}}
  fixation(cx,cy);
  $('tag').textContent=afterState==='adaptasi'?'Adaptasi · spiral berputar nyata':
-   afterState==='uji'?'Pola uji · diam, tampak berputar balik':'Motion aftereffect · siap';
-}
+   afterState==='uji'?'Pola uji · diam, tampak berputar balik':'Motion aftereffect · siap';}
 function draw(){
- cancelAnimationFrame(raf);
- if(ilusi==='drift')drawDrift();
+ cancelAnimationFrame(raf);last=0;
+ if(ilusi==='anjing'){gambarAnjing(anjingT);
+  if(anjingJalan)raf=requestAnimationFrame(putarAnjing);}
+ else if(ilusi==='drift')drawDrift();
  else if(ilusi==='snakes')drawSnakes();
- else drawAfter(0);
-}
+ else drawAfter(0);}
 const teks={
+ anjing:['Form-from-motion: anjing dari gerakan serempak','2.800 garis pendek warna-warni, warna/arah/panjang acak — distribusinya <b>sama persis</b> di dalam dan di luar siluet anjing, jadi satu frame diam tidak menyimpan anjingnya. Bedanya hanya gerakan: garis di dalam siluet bergeser <b>serempak</b> bolak-balik, garis latar bergerak acak arah dan fasenya. Sistem visual mengelompokkan gerakan serempak jadi bentuk. Jeda — pengelompokan itu runtuh, tinggal confetti.'],
  drift:['Peripheral drift: tatap titik tengah','Cincin-cincin ini <b>tidak bergerak sama sekali</b>. Tatap titik merah di tengah: cincin di tepi penglihatan tampak merayap. Gerakkan mata — yang baru saja kamu tatap berhenti, yang lain mulai. Urutan terang yang timpang (lonjakan tajam, pudar perlahan) dibaca detektor gerak sebagai gerakan.'],
  snakes:['Cincin 4 nada: urutan terang yang mengemudi','Tiap segmen mengulang hitam → biru gelap → putih → kuning terang. Arah putaran semu mengikuti urutan nada itu; warna hanya kendaraan, yang bekerja <b>terangnya</b>. Tatap satu cakram: ia melambat; cakram tetangga berputar. Susunan digambar prosedural sendiri mengikuti prinsip Kitaoka &amp; Ashida (2003).'],
- after:['Motion aftereffect: adaptasi lalu uji','Berbeda dari dua sebelumnya, spiral ini <b>benar-benar berputar</b> selama 15 detik adaptasi. Neuron arah gerakmu beradaptasi; saat pola uji diam muncul, ia tampak berputar berlawanan. Ini ilusi air terjun dalam bentuk cincin.']};
+ after:['Motion aftereffect: adaptasi lalu uji','Berbeda dari ilusi 2–3, spiral ini <b>benar-benar berputar</b> selama 15 detik adaptasi. Neuron arah gerakmu beradaptasi; saat pola uji diam muncul, ia tampak berputar berlawanan. Ini ilusi air terjun dalam bentuk cincin.']};
+const buktiTeks={
+ anjing:'<b>Bukti:</b> mode “warnai arah gerak” mewarnai garis menurut arah gesernya saat ini — anjing muncul sebagai satu warna serempak. Mode siluet menunjukkan mask proseduralnya. Screenshot frame mana pun tidak menunjukkan anjing.',
+ drift:'<b>Bukti diam:</b> tidak ada animasi — canvas digambar sekali per perubahan kontrol. Screenshot pun “bergerak”.',
+ snakes:'<b>Bukti diam:</b> tidak ada animasi — canvas digambar sekali per perubahan kontrol. Screenshot pun “bergerak”.',
+ after:'<b>Bukti:</b> fase uji digambar sekali dan diam; gerak balik yang kamu lihat murni adaptasi.'};
 document.querySelectorAll('[data-ilusi]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-ilusi]').forEach(o=>o.classList.remove('on'));
  b.classList.add('on');ilusi=b.dataset.ilusi;afterState='siap';
  $('title').textContent=teks[ilusi][0];$('explain').innerHTML=teks[ilusi][1];
+ $('anjingCtl').style.display=ilusi==='anjing'?'block':'none';
  $('driftCtl').style.display=ilusi==='drift'?'block':'none';
  $('afterCtl').style.display=ilusi==='after'?'block':'none';
- $('bukti').innerHTML=ilusi==='after'
-   ?'<b>Bukti:</b> fase uji digambar sekali dan diam; gerak balik yang kamu lihat murni adaptasi.'
-   :'<b>Bukti diam:</b> tidak ada animasi pada ilusi 1–2 — canvas digambar sekali per perubahan kontrol. Screenshot pun “bergerak”.';
- draw();});
+ $('bukti').innerHTML=buktiTeks[ilusi];draw();});
+$('jeda').onclick=e=>{anjingJalan=!anjingJalan;
+ e.target.textContent=anjingJalan?'Jeda — anjing hilang':'Putar — anjing muncul';
+ e.target.classList.toggle('on',!anjingJalan);draw();};
+$('siluet').onclick=e=>{tampilSiluet=!tampilSiluet;
+ e.target.classList.toggle('on',tampilSiluet);if(!anjingJalan)gambarAnjing(anjingT);};
+$('arahWarna').onclick=e=>{warnaiArah=!warnaiArah;
+ e.target.classList.toggle('on',warnaiArah);if(!anjingJalan)gambarAnjing(anjingT);};
+$('kecepatan').oninput=e=>{kecepatan=e.target.value/100;
+ $('kecepatanVal').textContent=kecepatan.toFixed(1).replace('.',',')+'×';};
 $('kontras').oninput=e=>{kontras=e.target.value/100;$('kontrasVal').textContent=e.target.value+'%';drawDrift();};
 $('balik').onclick=()=>{arah*=-1;simetris=false;$('simetris').classList.remove('on');drawDrift();};
 $('simetris').onclick=e=>{simetris=!simetris;e.target.classList.toggle('on',simetris);drawDrift();};
 $('mulaiAfter').onclick=()=>{
  afterState='adaptasi';afterT=0;last=performance.now();
- const step=ts=>{
-   const dt=ts-last;last=ts;afterT+=dt;
+ const step=ts=>{const dt=ts-last;last=ts;afterT+=dt;
    if(afterState==='adaptasi'){
      $('timer').textContent=Math.max(0,(15000-afterT)/1000).toFixed(1).replace('.',',')+' dtk';
      drawAfter(afterT*.0016);
      if(afterT>=15000){afterState='uji';$('timer').textContent='UJI — diam';
        drawAfter(afterT*.0016);return;}
-     raf=requestAnimationFrame(step);
-   }};
+     raf=requestAnimationFrame(step);}};
  cancelAnimationFrame(raf);raf=requestAnimationFrame(step);};
-$('berhentiAfter').onclick=()=>{cancelAnimationFrame(raf);afterState='siap';afterT=0;$('timer').textContent='15,0 dtk';drawAfter(0);};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('rmNote').hidden=false;
-draw();
+$('berhentiAfter').onclick=()=>{cancelAnimationFrame(raf);afterState='siap';afterT=0;
+ $('timer').textContent='15,0 dtk';drawAfter(0);};
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){$('rmNote').hidden=false;$('rmNoteAnjing').hidden=false;anjingJalan=false;
+ $('jeda').textContent='Putar — anjing muncul';$('jeda').classList.add('on');}
+if(qs.has('frame')){ // render deterministik satu frame (untuk capture MP4/QA)
+ anjingJalan=false;anjingT=parseFloat(qs.get('frame'))/1000;
+ if(qs.get('siluet'))tampilSiluet=true;
+ if(qs.get('arah'))warnaiArah=true;
+ gambarAnjing(anjingT);}
+else draw();
 </script></body></html>

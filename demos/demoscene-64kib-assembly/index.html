@@ -1,117 +1,240 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demoscene 64 KiB Assembly — intro prosedural (rekonstruksi)</title>
+<title>Demoscene 64 KiB — intro prosedural 38,4 detik</title>
 <style>
-*{box-sizing:border-box}:root{--bg:#07090f;--panel:#10141f;--ink:#e8f2ff;--mut:#8fa3bf;--acc:#39ff88;--amber:#ffb02e;--cyan:#35d3ff;--line:#ffffff24}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif}
-.wrap{max-width:1160px;margin:auto;padding:24px 20px 44px}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.badge{background:var(--acc);color:#04150a;border-radius:99px;padding:6px 14px}
-h1{font-size:clamp(36px,6vw,62px);line-height:1.02;margin:20px 0 10px;letter-spacing:-.02em}h1 em{color:var(--acc);font-style:normal;font-family:ui-monospace,monospace}
-.lede{max-width:48em;line-height:1.55;color:#c6d4ea;margin:0 0 20px}.lede b{color:var(--amber)}
-.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.9fr);gap:18px}
-@media(max-width:860px){.stage{grid-template-columns:1fr}}
-.screen{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
-canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;background:var(--panel);border-top:1px solid var(--line)}
-button{font:750 14px Inter,system-ui;background:#1a2233;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
-button.act{background:var(--acc);color:#04150a;border-color:var(--acc)}
-button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.mono{font:700 12px ui-monospace,monospace;color:var(--mut);margin-left:auto}
-.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:18px}
-.panel h2{margin:0 0 6px;font-size:20px}.panel p{color:#b9c9e0;line-height:1.5;font-size:14px;margin:0 0 14px}
-.meter{height:22px;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex}
-.meter i{display:block;height:100%}
-.legend{font:600 12px ui-monospace,monospace;color:var(--mut);line-height:1.9;margin-top:8px}
-.legend b{color:var(--ink)}
-.tech{border-top:1px dashed var(--line);padding:11px 0}
-.tech h3{margin:0 0 3px;font-size:15px;color:var(--cyan)}.tech p{margin:0;font-size:13.5px}
-code{font-family:ui-monospace,monospace;color:var(--acc);font-size:.92em}
-.note{margin-top:16px;border-left:4px solid var(--amber);padding:10px 14px;background:#ffffff08;line-height:1.55;font-size:14px;color:#dbe7f7}
-</style></head><body><div class="wrap">
-<div class="top"><span>Galeri Astra · kandidat gelombang dua · @0x00B1</span><span class="badge">Rekonstruksi konsep</span></div>
-<h1>Seluruh intro dalam <em>65.536 byte</em></h1>
-<p class="lede">Item galeri: demo <b>64 KiB ditulis seluruhnya dalam ARM assembly</b> untuk chip M5 (klaim penulis). Kategori 64k intro demoscene: tidak ada gambar, model, atau musik tersimpan — semuanya <b>dihitung saat jalan</b> dari rumus. Tiga efek klasik di bawah digambar prosedural per piksel, persis prinsipnya.</p>
-<div class="stage">
-<section class="screen" aria-label="Intro demoscene prosedural">
-<canvas id="cv" width="320" height="200"></canvas>
-<div class="bar">
-<button data-fx="plasma" class="act">Plasma</button><button data-fx="tunnel">Tunnel</button><button data-fx="star">Starfield + scroller</button>
-<button id="pause">⏸ Jeda</button><span class="mono" id="fps">320×200 · prosedural</span>
-</div></section>
-<aside class="panel"><h2>Anggaran 64 KiB</h2>
-<p>Satu frame 1080p mentah = 6.220.800 byte, ±95× batasnya. Maka anggaran dihabiskan untuk resep, bukan hasil:</p>
-<div class="meter" aria-label="Meter anggaran ukuran">
-<i style="width:38%;background:#39ff88"></i><i style="width:24%;background:#35d3ff"></i><i style="width:18%;background:#ffb02e"></i><i style="width:12%;background:#ff5d8f"></i><i style="width:8%;background:#5b6b82"></i></div>
-<div class="legend"><b>38%</b> kode efek+shader · <b>24%</b> synth musik+skor<br><b>18%</b> generator tekstur/mesh · <b>12%</b> tabel+data terkompresi<br><b>8%</b> unpacker executable compression</div>
-<div class="tech"><h3>Generate, jangan simpan</h3><p>Tekstur, mesh, animasi, dan musik disintesis saat startup dari parameter kecil — pola fr-08 (.the .product, 2000, tepat 65.536 byte).</p></div>
-<div class="tech"><h3>Tabel sinus</h3><p>Mesin lama terlalu lambat untuk <code>sin()</code> per piksel: hitung 256 nilai sekali, lalu lookup. Plasma/tunnel/scroller di sini semua jumlah gelombang sinus.</p></div>
-<div class="tech"><h3>Executable compression</h3><p>File = data terpaket + unpacker kecil (kkrunchy untuk 64K, Crinkler untuk 4K/1K di Windows).</p></div>
-<div class="tech"><h3>Assembly tangan</h3><p>Instruksi ARM/AArch64 dipilih per byte: konstanta dimuat hemat, loop digabung, register dipakai ulang — disiplin yang sama diklaim item galeri.</p></div>
-</aside></div>
-<p class="note"><b>Batas jujur:</b> video dan klaim “one-shot, assembly lebih baik dari penulisnya” serta model “GPT-6.3 Astra” belum terverifikasi; kode sumber intro @0x00B1 tidak dibagikan di galeri (tanpa prompt). Demo ini canvas JavaScript, bukan ARM assembly dan bukan 64 KiB — ia mendemonstrasikan teknik size-coding komunitas demoscene yang terdokumentasi publik.</p>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#05070c;color:#e8f2ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fa3bf;flex-wrap:wrap}
+header b{color:#e8f2ff}.badge{color:#04150a;background:#39ff88;border-radius:99px;padding:5px 12px;font-weight:800;letter-spacing:.08em}
+main{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 12px}
+#stage{position:relative;width:min(100%,calc((100dvh - 168px)*16/9));aspect-ratio:16/9;background:#000;border:1px solid #ffffff2a;box-shadow:0 18px 60px #000c}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bar{display:flex;align-items:center;gap:10px;padding:10px 16px 4px;flex-wrap:wrap}
+button{font:700 13px ui-monospace,monospace;background:#141b29;color:#e8f2ff;border:1px solid #ffffff33;border-radius:99px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:#39ff88}button:focus-visible{outline:3px solid #35d3ff;outline-offset:2px}
+button.on{background:#39ff88;color:#04150a;border-color:#39ff88}
+#prog{flex:1;min-width:140px;height:10px;background:#141b29;border:1px solid #ffffff26;border-radius:99px;position:relative;cursor:pointer}
+#fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#35d3ff,#39ff88,#ffb02e);border-radius:99px}
+.tick{position:absolute;top:-3px;width:2px;height:14px;background:#ffffff55}
+#meta{font-size:12px;color:#8fa3bf;white-space:nowrap}#meta b{color:#39ff88}
+footer{padding:4px 16px 12px;font-size:12px;line-height:1.55;color:#8fa3bf}
+footer b{color:#ffb02e}
+body.clean header,body.clean #bar,body.clean footer{display:none}
+body.clean main{padding:0}body.clean #stage{width:100%;border:0;box-shadow:none}
+</style></head><body>
+<header><span><b>Demoscene 64K intro</b> · rekonstruksi prosedural · sumber klaim @0x00B1</span><span class="badge" id="sizeBadge">menghitung byte…</span></header>
+<main><div id="stage"><canvas id="cv" width="1280" height="720" aria-label="Intro demoscene prosedural 38,4 detik: boot, plasma, tunnel, rotozoomer, starfield 3D, vector balls"></canvas></div></main>
+<div id="bar">
+<button id="play">⏸ Jeda</button><button id="restart">↺ Ulang</button>
+<button id="sound" aria-pressed="false">🔊 Putar + musik synth</button>
+<div id="prog" role="slider" aria-label="Posisi intro" aria-valuemin="0" aria-valuemax="38.4" aria-valuenow="0" tabindex="0"><div id="fill"></div></div>
+<span id="meta"><b id="scene">BOOT</b> · <span id="clock">0,0 / 38,4 dtk</span> · <span id="fps">— fps</span></span>
 </div>
+<footer><b>Batas jujur:</b> item sumber mengklaim demo 64 KiB one-shot seluruhnya ARM assembly untuk M5 (video 38,4 dtk, 1280×720) — klaim, model, dan isi intro aslinya belum terverifikasi, kode sumbernya tidak dibagikan. Ini bukan assembly: satu file HTML/JS yang <b>benar-benar di bawah 65.536 byte</b> (angka di kanan atas = ukuran file ini), tanpa aset gambar/audio/font — visual, tekstur, dan musik synth semuanya dihitung dari rumus saat jalan, timeline 24 bar @150 BPM persis 38,4 detik.</footer>
 <script>
-const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=320,H=200;
-const img=g.createImageData(W,H),px=img.data;
-const SIN=new Float32Array(1024);for(let i=0;i<1024;i++)SIN[i]=Math.sin(i/1024*Math.PI*2);
-const sin=x=>SIN[(((x*163)|0)%1024+1024)%1024];
-const PAL=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;PAL.push([128+127*Math.sin(a),128+127*Math.sin(a+2.1),128+127*Math.sin(a+4.2)])}
-let fx='plasma',run=true,t0=performance.now(),frames=0,lastFps=t0;
-const stars=Array.from({length:220},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));
-const MSG='GREETINGS DARI GELOMBANG DUA *** 64 KIB = 65536 BYTE *** TIDAK ADA GAMBAR TERSIMPAN, SEMUA DIHITUNG *** PLASMA + TUNNEL + SCROLLER DARI RUMUS SINUS *** ';
-function plasma(t){
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const v=sin(x*.021+t)+sin(y*.027-t*.8)+sin((x+y)*.013+t*.6)+sin(Math.hypot(x-W/2,y-H/2)*.045-t*1.4);
-  const c=PAL[((v*32+t*40)|0)&255],o=(y*W+x)*4;
-  px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=255;
- }
+'use strict';
+/* Ukuran nyata file ini, diisi setelah penulisan final (5 digit, panjang tetap). */
+const FILE_BYTES=19957, GZIP_BYTES=8626, LIMIT=65536, DUR=38.4, BPM=150;
+const cv=document.getElementById('cv'), g=cv.getContext('2d'), W=1280, H=720;
+const BW=480, BH=270, buf=document.createElement('canvas'); buf.width=BW; buf.height=BH;
+const bg=buf.getContext('2d'), img=bg.createImageData(BW,BH), px=img.data;
+/* --- generate, jangan simpan: tabel sinus, palet, tekstur, sprite --- */
+const SIN=new Float32Array(1024); for(let i=0;i<1024;i++)SIN[i]=Math.sin(i/1024*6.2831853);
+const sin=x=>SIN[(((x*162.974)|0)%1024+1024)%1024], cos=x=>sin(x+1.5707963);
+function palette(stops){const p=[];for(let i=0;i<256;i++){const u=i/255*(stops.length-1),j=Math.min(stops.length-2,u|0),f=u-j,a=stops[j],b=stops[j+1];
+ p.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]);}return p;}
+const PAL_PLASMA=palette([[5,8,28],[10,40,90],[0,120,140],[20,200,130],[150,230,90],[255,190,60],[255,90,90],[30,10,60]]);
+const PAL_TUNNEL=palette([[2,2,16],[30,10,80],[90,20,160],[200,40,170],[255,120,80],[255,220,150]]);
+let seed=0x64b1; const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+const RD=new Float32Array(BW*BH);for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)RD[y*BW+x]=Math.hypot(x-BW/2,y-BH/2);
+const stars=Array.from({length:340},()=>({a:rnd()*6.283,r:.06+rnd()*.94,s:.25+rnd()}));
+const TEX=new Uint8ClampedArray(128*128*4);
+for(let y=0;y<128;y++)for(let x=0;x<128;x++){const dx=x-64,dy=y-64,r=Math.hypot(dx,dy),
+ chk=((x>>4)^(y>>4))&1, ring=(r|0)%24<12, c=chk?(ring?[57,255,136]:[10,60,90]):(ring?[255,176,46]:[24,16,64]),o=(y*128+x)*4;
+ TEX[o]=c[0];TEX[o+1]=c[1];TEX[o+2]=c[2];TEX[o+3]=255;}
+const ball=document.createElement('canvas');ball.width=ball.height=96;
+{const b=ball.getContext('2d'),gr=b.createRadialGradient(34,30,4,48,48,48);
+ gr.addColorStop(0,'#ffffff');gr.addColorStop(.25,'#9be8ff');gr.addColorStop(.6,'#1e7fd6');gr.addColorStop(1,'#061a3d');
+ b.fillStyle=gr;b.beginPath();b.arc(48,48,47,0,6.283);b.fill();}
+const ico=(()=>{const t=(1+Math.sqrt(5))/2,v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]]
+ .map(p=>{const l=Math.hypot(...p);return p.map(x=>x/l);}),e=[];
+ for(let i=0;i<12;i++)for(let j=i+1;j<12;j++){const d=Math.hypot(v[i][0]-v[j][0],v[i][1]-v[j][1],v[i][2]-v[j][2]);if(d<1.2)e.push([i,j]);}
+ return{v,e};})();
+const SCENES=[[0,'BOOT / GENERATE'],[3.2,'PLASMA + COPPER'],[9.6,'TUNNEL XOR'],[16,'ROTOZOOMER'],[22.4,'STARFIELD + 3D + SCROLLER'],[28.8,'VECTOR BALLS'],[35.2,'END / UKURAN NYATA']];
+const fmt=n=>n.toLocaleString('id-ID');
+document.getElementById('sizeBadge').textContent=`file ini ${fmt(FILE_BYTES)} / ${fmt(LIMIT)} byte (${(FILE_BYTES/LIMIT*100).toFixed(1).replace('.',',')}%)`;
+const prog=document.getElementById('prog');
+SCENES.slice(1).forEach(([t])=>{const d=document.createElement('div');d.className='tick';d.style.left=(t/DUR*100)+'%';prog.appendChild(d);});
+/* --- efek per piksel --- */
+function plasma(t){for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){
+ const v=sin(x*.018+t*1.1)+sin(y*.024-t*.9)+sin((x+y)*.011+t*.7)+sin(RD[y*BW+x]*.038-t*1.6);
+ const c=PAL_PLASMA[((v*30+t*36)|0)&255],o=(y*BW+x)*4;px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=255;}
+ bg.putImageData(img,0,0);g.imageSmoothingEnabled=false;g.drawImage(buf,0,0,W,H);}
+function tunnel(t){const cx=BW/2+sin(t*.8)*44,cy=BH/2+sin(t*1.1)*26;
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const dx=x-cx,dy=(y-cy)*1.3,r=Math.hypot(dx,dy)+1,a=Math.atan2(dy,dx);
+  const u=((a/3.14159*64+t*26)|0)&63,v=((820/r+t*110)|0)&63,chk=((u>>3)^(v>>3))&1;
+  const c=PAL_TUNNEL[((u*2+v*3)|0)&255],k=(chk?1:.32)*Math.max(0,1-r/300),o=(y*BW+x)*4;
+  px[o]=c[0]*k;px[o+1]=c[1]*k;px[o+2]=c[2]*k;px[o+3]=255;}
+ bg.putImageData(img,0,0);g.imageSmoothingEnabled=false;g.drawImage(buf,0,0,W,H);}
+function roto(t){const z=1.15+sin(t*.9)*.75,a=t*.55,ca=cos(a)*z,sa=sin(a)*z;
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const dx=x-BW/2,dy=y-BH/2;
+  const u=((dx*ca-dy*sa+t*46)|0)&127,v=((dx*sa+dy*ca+t*30)|0)&127,s=(v*128+u)*4,o=(y*BW+x)*4;
+  const sh=.55+.45*sin(RD[y*BW+x]*.02-t*2);
+  px[o]=TEX[s]*sh;px[o+1]=TEX[s+1]*sh;px[o+2]=TEX[s+2]*sh;px[o+3]=255;}
+ bg.putImageData(img,0,0);g.imageSmoothingEnabled=false;g.drawImage(buf,0,0,W,H);}
+function text(str,x,y,size,color,align='center',weight=800){g.font=`${weight} ${size}px ui-monospace,monospace`;
+ g.textAlign=align;g.textBaseline='middle';g.fillStyle=color;g.fillText(str,x,y);}
+function caption(str,t){g.fillStyle='rgba(3,5,10,.72)';g.fillRect(0,H-64,W,64);
+ text(str,W/2,H-32,25,'#e8f2ff');const beat=(t*2.5)%1;
+ g.fillStyle='#39ff88';g.fillRect(0,H-64,W*Math.max(0,1-beat)*.12,3);}
+function copper(t){for(let i=0;i<7;i++){const y=H*.16+i*44+sin(t*2.2+i*.8)*26;
+ const gr=g.createLinearGradient(0,y-16,0,y+16),hue=['#ff5d8f','#ffb02e','#39ff88','#35d3ff'][i%4];
+ gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,hue);gr.addColorStop(1,'rgba(0,0,0,0)');
+ g.globalAlpha=.5;g.fillStyle=gr;g.fillRect(0,y-16,W,32);g.globalAlpha=1;}}
+const BOOT=['> generate sine table ........ 1024 entri','> generate palette ........... 256 warna dari 3 sinus',
+ '> generate texture ........... 128x128 rumus XOR+ring','> generate synth pattern ..... 24 bar @150 BPM, nol sampel',
+ '> load assets ................ 0 file','> ukuran file ini ............ '+fmt(FILE_BYTES)+' / '+fmt(LIMIT)+' byte'];
+function boot(t){g.fillStyle='#04060a';g.fillRect(0,0,W,H);
+ text('64K INTRO',70,92,64,'#39ff88','left');text('semua dihitung, tidak ada yang disimpan',72,146,24,'#8fa3bf','left',600);
+ BOOT.forEach((l,i)=>{const on=t>.35+i*.42;if(on)text(l,72,220+i*44,26,i===5?'#ffb02e':'#c6d4ea','left',600);});
+ const p=Math.min(1,t/3);g.strokeStyle='#ffffff44';g.strokeRect(72,510,760,26);
+ g.fillStyle='#39ff88';for(let i=0;i<p*38;i++)g.fillRect(76+i*20,514,16,18);
+ let hs='';seed=0x64b1+((t*8)|0);for(let i=0;i<48;i++)hs+=(rnd()*256|0).toString(16).padStart(2,'0')+' ';
+ text(hs.slice(0,72),72,592,19,'#39506e','left',600);
+ text(fmt(Math.min(FILE_BYTES,FILE_BYTES*t/3)|0)+' byte',W-72,523,34,'#e8f2ff','right');}
+const MSG='GREETINGS UNTUK SEMUA SIZE-CODER *** FR-08 .THE .PRODUCT 65.536 BYTE TEPAT *** GENERATE JANGAN SIMPAN *** PLASMA TUNNEL ROTOZOOMER DARI RUMUS *** MUSIK SYNTH NOL SAMPEL *** ';
+function star3d(t){g.fillStyle='#02040a';g.fillRect(0,0,W,H);
+ for(const s of stars){const z=1-((t*.14*s.s+s.r)%1),r=(1-z)*620,x=W/2+cos(s.a)*r*1.5,y=H/2+sin(s.a)*r*.82;
+  if(x<0||x>W||y<0||y>H)continue;const b=60+195*(1-z);g.fillStyle=`rgb(${b*.75|0},${b*.88|0},${b|0})`;
+  const sz=1+(1-z)*3.4;g.fillRect(x,y,sz,sz);}
+ const rx=t*.8,ry=t*1.13,pts=ico.v.map(([x,y,z])=>{
+  let y1=y*cos(rx)-z*sin(rx),z1=y*sin(rx)+z*cos(rx),x2=x*cos(ry)+z1*sin(ry),z2=-x*sin(ry)+z1*cos(ry);
+  const s=400/(2.6+z2);return[W/2+x2*s,H/2-40+y1*s,z2];});
+ g.lineWidth=3;for(const[a,b]of ico.e){const d=(pts[a][2]+pts[b][2])/2;
+  g.strokeStyle=d<0?'#39ff88':'#166b4a';g.beginPath();g.moveTo(pts[a][0],pts[a][1]);g.lineTo(pts[b][0],pts[b][1]);g.stroke();}
+ for(const p of pts){g.fillStyle='#ffb02e';g.beginPath();g.arc(p[0],p[1],5,0,6.283);g.fill();}
+ g.font='800 34px ui-monospace,monospace';g.textAlign='left';g.textBaseline='middle';
+ const cw=20.4,off=(t*230)%(MSG.length*cw);
+ for(let i=0;i<MSG.length;i++){let x=((i*cw-off)%(MSG.length*cw)+MSG.length*cw)%(MSG.length*cw);
+  if(x>W)continue;g.fillStyle=i%9?'#39ff88':'#ffb02e';g.fillText(MSG[i],x,H-96+sin(x*.012+t*4)*26);}}
+function balls(t){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0a1030');gr.addColorStop(.72,'#160a2e');gr.addColorStop(1,'#05070c');
+ g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.strokeStyle='#35d3ff55';g.lineWidth=2;
+ for(let i=0;i<=12;i++){g.beginPath();g.moveTo(W/2+(i-6)*46,H*.74);g.lineTo(W/2+(i-6)*230,H);g.stroke();}
+ for(let i=0;i<6;i++){const y=H*.74+Math.pow(i/6,1.7)*H*.26;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+ const items=[];for(let j=0;j<5;j++)for(let i=0;i<9;i++){
+  const ph=sin(t*2.6+i*.75+j*.9),x=150+i*122+sin(t+i)*10,y=190+j*76+ph*46,s=72+ph*24+j*8;items.push({x,y,s,j});}
+ items.sort((a,b)=>a.j-b.j);
+ for(const b of items){g.globalAlpha=.28;g.drawImage(ball,b.x-b.s/2,H*.86-b.s*.16,b.s,b.s*.32);g.globalAlpha=1;
+  g.drawImage(ball,b.x-b.s/2,b.y-b.s/2,b.s,b.s);}
+ caption('VECTOR BALLS // SPRITE DIGENERATE, POSISI SINUS',t);}
+function endcard(t){g.fillStyle='#04060a';g.fillRect(0,0,W,H);copper(t);g.fillStyle='rgba(3,5,10,.78)';g.fillRect(150,120,W-300,480);
+ text('65.536',W/2,238,190,'#e8f2ff');text('batasnya. file ini:',W/2,356,30,'#8fa3bf','center',600);
+ text(fmt(FILE_BYTES)+' byte mentah · '+fmt(GZIP_BYTES)+' byte gzip',W/2,420,44,'#39ff88');
+ text('visual + musik: 100% rumus · aset tersimpan: 0',W/2,492,28,'#c6d4ea','center',600);
+ text('rekonstruksi konsep dari klaim @0x00B1 — bukan ARM assembly, intro aslinya tidak dibagikan',W/2,556,21,'#8fa3bf','center',600);
+ if((t*2|0)%2===0)text('THE END',W/2,640,34,'#ffb02e');}
+function draw(t){
+ t=Math.max(0,Math.min(DUR-.001,t));const bar=t/1.6;
+ if(t<3.2)boot(t);
+ else if(t<9.6){plasma(t);copper(t);const pulse=1+Math.max(0,1-(t*2.5%1))*.045;
+  g.save();g.translate(W/2,H/2-30);g.scale(pulse,pulse);
+  text('64 KiB',6,6,196,'#ff2e88');text('64 KiB',-6,-6,196,'#35d3ff');text('64 KiB',0,0,196,'#ffffff');g.restore();
+  text('SATU INTRO · NOL ASET · SEMUA DIHITUNG',W/2,H/2+118,34,'#0a1410');
+  text('SATU INTRO · NOL ASET · SEMUA DIHITUNG',W/2,H/2+115,34,'#ffffff');}
+ else if(t<16){tunnel(t);caption('TUNNEL // SUDUT + 820/RADIUS → CHECKER XOR',t);}
+ else if(t<22.4){roto(t);caption('ROTOZOOMER // TEKSTUR 128×128 DIGENERATE SEKALI',t);}
+ else if(t<28.8)star3d(t);
+ else if(t<35.2)balls(t);
+ else endcard(t);
+ /* flash transisi tiap bar + fade ujung */
+ const bf=bar%1;if(t>=3.2&&bf<.07){g.fillStyle=`rgba(255,255,255,${(0.07-bf)*2.4})`;g.fillRect(0,0,W,H);}
+ const fade=Math.min(1,t/.25,(DUR-t)/.5);if(fade<1){g.fillStyle=`rgba(0,0,0,${1-Math.max(0,fade)})`;g.fillRect(0,0,W,H);}
 }
-function tunnel(t){
- const cx=W/2+sin(t*.7)*36,cy=H/2+sin(t*.9)*22;
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const dx=x-cx,dy=(y-cy)*1.25,r=Math.hypot(dx,dy)+1,a=Math.atan2(dy,dx);
-  const u=((a/Math.PI*64+t*30)|0)&63,v=((900/r+t*90)|0)&63;
-  const chk=((u>>3)^(v>>3))&1,shade=Math.max(0,1-r/260);
-  const c=PAL[(u*4+v)&255],o=(y*W+x)*4,k=chk?shade:shade*.35;
-  px[o]=c[0]*k;px[o+1]=c[1]*k;px[o+2]=c[2]*k;px[o+3]=255;
- }
+/* --- musik synth: pola data kecil, nol sampel --- */
+const CHORDS=[[45,[0,3,7,12]],[41,[0,4,7,12]],[48,[0,4,7,12]],[43,[0,4,7,12]]]; /* Am F C G (MIDI root) */
+const LEAD=[12,-1,15,-1,19,-1,15,-1, 17,-1,15,-1,12,-1,-1,-1, 16,-1,19,-1,24,-1,19,-1, 22,-1,19,-1,17,-1,15,-1];
+const f=m=>440*Math.pow(2,(m-69)/12);
+function tone(ctx,dest,midi,at,dur,type,vol,slideTo){const o=ctx.createOscillator(),gn=ctx.createGain();
+ o.type=type;o.frequency.setValueAtTime(f(midi),at);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(f(slideTo),at+dur);
+ gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(vol,at+.008);
+ gn.gain.exponentialRampToValueAtTime(.0001,at+dur);
+ o.connect(gn).connect(dest);o.start(at);o.stop(at+dur+.02);}
+function noise(ctx,dest,at,dur,vol,hp){const len=Math.max(1,ctx.sampleRate*dur|0),b=ctx.createBuffer(1,len,ctx.sampleRate),
+ d=b.getChannelData(0);let s=12345;for(let i=0;i<len;i++){s=(s*1103515245+12345)&0x7fffffff;d[i]=s/0x40000000-1;}
+ const src=ctx.createBufferSource();src.buffer=b;const fl=ctx.createBiquadFilter();
+ fl.type=hp?'highpass':'bandpass';fl.frequency.value=hp?6000:1800;
+ const gn=ctx.createGain();gn.gain.setValueAtTime(vol,at);gn.gain.exponentialRampToValueAtTime(.0001,at+dur);
+ src.connect(fl).connect(gn).connect(dest);src.start(at);}
+function scheduleStep(ctx,dest,step,at){ /* step 16th = 0,1 dtk @150 BPM */
+ const bar=(step/16)|0,s=step%16,[root,tones]=CHORDS[bar%4];
+ if(bar>=2&&bar<22){ /* musik penuh setelah boot, berhenti di end card */
+  if(s%4===0)tone(ctx,dest,29,at,.16,'sine',.5,17);                 /* kick: drop sinus */
+  if(s===4||s===12)noise(ctx,dest,at,.12,.16,false);                 /* snare */
+  if(s%2===0)noise(ctx,dest,at,.035,s%4===2?.10:.05,true);          /* hat */
+  if(s%2===0)tone(ctx,dest,root-12+(s===14?12:0),at,.17,'square',.16);/* bass */
+  tone(ctx,dest,root+12+tones[[0,1,2,3,2,1][s%6]],at,.09,'triangle',.11);/* arp */
+  const lead=LEAD[((bar-2)%4)*16+s];if(bar>=6&&lead>0)tone(ctx,dest,root+12+lead,at,.22,'square',.07);
+ } else if(bar<2&&s%4===0)tone(ctx,dest,root,at,.3,'triangle',.08);  /* boot: denyut pelan */
 }
-function starfield(t){
- px.fill(0);for(let i=3;i<px.length;i+=4)px[i]=255;
- for(const s of stars){
-  s.z-=.006;if(s.z<=.02){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1}
-  const x=(s.x/s.z*.5+.5)*W,y=(s.y/s.z*.5+.5)*H,b=255*(1-s.z);
-  if(x<0||x>=W||y<0||y>=H)continue;
-  const o=((y|0)*W+(x|0))*4;px[o]=b;px[o+1]=b;px[o+2]=255;
- }
- g.putImageData(img,0,0);
- g.font='700 17px ui-monospace,monospace';
- const off=(t*90)%(MSG.length*10.2);
- for(let i=0;i<MSG.length;i++){
-  const x=W+((i*10.2-off)%(MSG.length*10.2)+MSG.length*10.2)%(MSG.length*10.2)-MSG.length*10.2;
-  if(x<-20||x>W)continue;
-  const y=H-34+sin(x*.03+t*3)*12;
-  g.fillStyle='#39ff88';g.fillText(MSG[i],x,y);
- }
- g.fillStyle='#ffb02e';g.font='800 26px ui-monospace,monospace';
- g.fillText('64 KiB',18,42);g.font='700 12px ui-monospace,monospace';g.fillStyle='#8fa3bf';
- g.fillText('ARM ASSEMBLY · REKONSTRUKSI',18,62);
-}
-function frame(now){
- const t=(now-t0)/1000;
- if(run){
-  if(fx==='plasma'){plasma(t);g.putImageData(img,0,0)}
-  else if(fx==='tunnel'){tunnel(t);g.putImageData(img,0,0)}
-  else starfield(t);
-  frames++;if(now-lastFps>1000){document.getElementById('fps').textContent=`320×200 · ${frames} fps · prosedural`;frames=0;lastFps=now}
- }
+/* --- mode capture/render untuk screenshot + MP4 (deterministik) --- */
+const Q=new URLSearchParams(location.search);
+if(Q.has('t')){document.body.classList.add('clean');draw(parseFloat(Q.get('t'))||0);}
+else if(Q.has('render')){document.body.classList.add('clean');
+ const[a,b,fps]=Q.get('render').split(',').map(Number),frames=[];cv.width=960;cv.height=540;g.setTransform(.75,0,0,.75,0,0);
+ for(let i=a;i<b;i++){draw(i/fps);frames.push(cv.toDataURL('image/jpeg',.88));}
+ document.body.textContent=JSON.stringify(frames);}
+else if(Q.has('audio')){document.body.classList.add('clean');
+ const sr=44100,ctx=new OfflineAudioContext(2,sr*DUR,sr),master=ctx.createGain();master.gain.value=.8;
+ const comp=ctx.createDynamicsCompressor();master.connect(comp).connect(ctx.destination);
+ for(let s=0;s<DUR*10;s++)scheduleStep(ctx,master,s,s*.1);
+ ctx.startRendering().then(buf=>{const n=buf.length,bytes=new Uint8Array(44+n*4),v=new DataView(bytes.buffer);
+  const ws=(o,str)=>{for(let i=0;i<str.length;i++)bytes[o+i]=str.charCodeAt(i);};
+  ws(0,'RIFF');v.setUint32(4,36+n*4,true);ws(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);
+  v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);
+  ws(36,'data');v.setUint32(40,n*4,true);const L=buf.getChannelData(0),R=buf.getChannelData(1);
+  for(let i=0;i<n;i++){v.setInt16(44+i*4,Math.max(-1,Math.min(1,L[i]))*32767,true);
+   v.setInt16(46+i*4,Math.max(-1,Math.min(1,R[i]))*32767,true);}
+  let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode(...bytes.subarray(i,i+32768));
+  document.body.textContent=btoa(bin);});}
+else{
+ let playing=true,base=performance.now(),pausedAt=0,actx=null,audioOn=false,audioStart=0,nextStep=0,schedTimer=null;
+ const playBtn=document.getElementById('play'),soundBtn=document.getElementById('sound');
+ const nowT=()=>audioOn&&actx?actx.currentTime-audioStart:(performance.now()-base)/1000;
+ function scheduler(){while(nextStep<DUR*10&&audioStart+nextStep*.1<actx.currentTime+.15){
+  scheduleStep(actx,actx._master,nextStep,audioStart+nextStep*.1);nextStep++;}}
+ function startAudio(){if(!actx){actx=new(window.AudioContext||window.webkitAudioContext)();
+   actx._master=actx.createGain();actx._master.gain.value=.8;
+   const comp=actx.createDynamicsCompressor();actx._master.connect(comp).connect(actx.destination);}
+  actx.resume();audioOn=true;audioStart=actx.currentTime+.06;nextStep=0;
+  clearInterval(schedTimer);schedTimer=setInterval(scheduler,25);scheduler();
+  playing=true;playBtn.textContent='⏸ Jeda';
+  soundBtn.textContent='🔇 Musik synth: nyala (klik = ulang dari awal)';soundBtn.classList.add('on');
+  soundBtn.setAttribute('aria-pressed','true');}
+ function restart(){if(audioOn)startAudio();else{base=performance.now();playing=true;playBtn.textContent='⏸ Jeda';}}
+ soundBtn.onclick=startAudio;
+ document.getElementById('restart').onclick=restart;
+ playBtn.onclick=()=>{const t=nowT();
+  if(t>=DUR-.05){restart();return;}
+  if(playing){playing=false;pausedAt=t;if(actx&&audioOn)actx.suspend();playBtn.textContent='▶ Jalan';}
+  else{playing=true;if(actx&&audioOn)actx.resume();else base=performance.now()-pausedAt*1000;playBtn.textContent='⏸ Jeda';}};
+ function seek(t){t=Math.max(0,Math.min(DUR-.01,t));
+  if(audioOn){startAudio();audioStart=actx.currentTime+.06-t;nextStep=Math.ceil(t*10);}
+  else{base=performance.now()-t*1000;pausedAt=t;}draw(t);}
+ prog.onclick=e=>{const r=prog.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR);};
+ prog.onkeydown=e=>{if(e.key==='ArrowRight')seek(nowT()+1.6);if(e.key==='ArrowLeft')seek(nowT()-1.6);};
+ let frames=0,lastFps=performance.now();
+ function frame(now){let t=playing?nowT():pausedAt;
+  if(t>=DUR){t=DUR-.001;if(playing){playing=false;pausedAt=t;playBtn.textContent='↺ Putar ulang';
+   clearInterval(schedTimer);}}
+  draw(t);
+  document.getElementById('fill').style.width=(t/DUR*100)+'%';
+  prog.setAttribute('aria-valuenow',t.toFixed(1));
+  document.getElementById('clock').textContent=t.toFixed(1).replace('.',',')+' / 38,4 dtk';
+  document.getElementById('scene').textContent=[...SCENES].reverse().find(([s])=>t>=s)[1];
+  frames++;if(now-lastFps>1000){document.getElementById('fps').textContent=frames+' fps';frames=0;lastFps=now;}
+  requestAnimationFrame(frame);}
  requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
-document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{
- fx=b.dataset.fx;document.querySelectorAll('[data-fx]').forEach(x=>x.classList.toggle('act',x===b));
-});
-const pb=document.getElementById('pause');
-pb.onclick=()=>{run=!run;pb.textContent=run?'⏸ Jeda':'▶ Jalan'};
 </script></body></html>

@@ -88,3 +88,60 @@ preseden dengan atribusi, kode/asetnya tidak disalin. Video item milik
 **1:1 dengan deviasi tercatat** — sesuai bahan yang dibuka: batas
 64 KiB dan teknik size-coding terdokumentasi; klaim item sendiri tetap
 belum terverifikasi dan dinyatakan begitu.
+
+## Bangun ulang 2026-12-16 (menggantikan demo lama)
+
+Penilaian demo lama: **slop** — artikel dashboard dengan tiga efek
+yang diganti manual, tanpa timeline intro, tanpa musik, meter anggaran
+berproporsi karangan, dan tidak membuktikan batas ukuran apa pun.
+
+Sumber dibuka ulang 2026-12-16 via pencarian web (fetch halaman
+langsung gagal di alat): hasil pencarian menguatkan metadata lama —
+Allen Goodman @0x00B1, 11 Des 2026, kutipan persis "gpt-6.3 astra is
+the first model that writes better assembly than me, e.g., one-shot
+64KiB demo written entirely in ARM assembly for an M5", video
+1280×720 ±38 dtk, prompt tidak dibagikan. Isi visual intro asli tetap
+tidak terlihat; tidak ada yang dikarang tentang adegannya.
+
+Demo baru = intro prosedural nyata satu file, bukan artikel:
+
+- **Ukuran jujur dan terbukti**: `index.html` 19.957 byte mentah
+  (30,5% dari 65.536), 8.626 byte gzip -9 — benar-benar di bawah batas
+  kategori 64K. Angka itu ditampilkan di UI dan end card dari konstanta
+  yang diverifikasi terhadap `wc -c` file final. Bukan executable ARM;
+  yang dibuktikan disiplin anggarannya, bukan platformnya.
+- **Timing jujur**: timeline persis 38,4 detik = durasi video sumber,
+  24 bar @150 BPM (1 bar = 1,6 dtk), adegan terkunci ke bar:
+  boot/generate 0–3,2 · plasma+copper 3,2–9,6 · tunnel XOR 9,6–16 ·
+  rotozoomer 16–22,4 · starfield+wireframe ikosahedron+scroller
+  22,4–28,8 · vector balls 28,8–35,2 · end card ukuran nyata
+  35,2–38,4. Flash transisi tiap bar, pulse judul tiap beat.
+- **Generate, jangan simpan, harfiah**: nol aset gambar/audio/font.
+  Tabel sinus 1024 entri, tabel jarak radial, palet 256 dari stop
+  gradien, tekstur rotozoomer 128×128 rumus XOR+ring, sprite bola
+  radial-gradient, bintang seeded, ikosahedron dari rasio emas —
+  semuanya dihitung saat jalan. Buffer efek per piksel 480×270
+  diskalakan ke canvas 1280×720 (resolusi video sumber).
+- **Musik synth nyata**: WebAudio, nol sampel — kick drop sinus,
+  snare/hat noise terfilter, bass square, arp triangle, lead square,
+  progresi Am–F–C–G, pola 16th @150 BPM disinkronkan ke jam audio
+  (klik "Putar + musik synth" mengulang dari awal agar sinkron;
+  autoplay bersuara dilarang browser, dinyatakan di UI).
+- `example.mp4`: render deterministik fungsi `draw(t)` yang sama,
+  1.152 frame @30 fps, MP4 final 854×480 + WAV sintesis dari skor yang sama
+  persis (headless Chrome tidak menunggu OfflineAudioContext, jadi
+  audio MP4 disintesis ulang dari data pola yang identik — bunyi
+  osilatornya pendekatan, nadanya sama).
+
+Deviasi tersisa dari 1:1:
+
+1. HTML/JS canvas menggantikan ARM assembly M5 (kode sumber tidak
+   dibagikan, target tidak tersedia) — tetapi file-nya sendiri kini
+   memenuhi batas 65.536 byte yang sama.
+2. Adegan efek klasik komunitas menggantikan isi intro penulis yang
+   tidak diketahui; yang 1:1 adalah durasi, resolusi, batas ukuran,
+   dan prinsip proseduralnya.
+3. Musik baru mulai setelah klik (kebijakan autoplay), visual jalan
+   bisu sejak muat.
+4. Buffer per piksel 480×270, bukan 1280×720 penuh (praktik demoscene
+   resolusi rendah; dinyatakan di sini, bukan diklaim native).

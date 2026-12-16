@@ -1,12 +1,14 @@
 ---
 name: optical-illusion-motion
-description: Ilusi optik gerak prosedural — peripheral drift, cincin urutan 4 nada (prinsip Kitaoka & Ashida), motion aftereffect; gambar diam yang tampak bergerak, titik fiksasi, kontrol pembuktian (balik urutan, simetris, kontras), peringatan fotosensitivitas. Kandidat galeri Astra @Elizaveta_ai; dossier research/optical-illusion-motion.md.
+description: Ilusi optik gerak prosedural — form-from-motion (anjing hanya terlihat saat bergerak, jeda = hilang jadi noise), peripheral drift, cincin urutan 4 nada (prinsip Kitaoka & Ashida), motion aftereffect; kontrol pembuktian (jeda, siluet, warnai arah gerak, balik urutan, simetris, kontras), peringatan fotosensitivitas. Kandidat galeri Astra @Elizaveta_ai; dossier research/optical-illusion-motion.md.
 ---
 
 # Optical Illusion Motion
 
 Motion design yang geraknya terjadi di sistem visual penonton,
-bukan di file. Tiga mekanisme klasik, digambar prosedural sendiri —
+bukan di file. Mekanisme utama entri ini form-from-motion (anjing
+viral @Elizaveta_ai: jeda video, anjingnya hilang), ditambah tiga
+mekanisme klasik pendukung. Semua digambar prosedural sendiri —
 bukan menyalin karya penulis ilusi mana pun.
 
 ## Kapan dipakai
@@ -15,8 +17,13 @@ Pembuka video/poster interaktif, demo persepsi, halaman edukasi,
 loop sosial yang "bergerak" padahal diam. Hindari untuk UI
 fungsional dan audiens fotosensitif tanpa peringatan.
 
-## Tiga mekanisme
+## Empat mekanisme
 
+0. **Form-from-motion / motion-defined form**: siluet hanya ada
+   sebagai perbedaan gerakan. Elemen acak ditabur merata (warna/
+   ukuran/orientasi sama di dalam dan luar siluet — frame diam
+   bersih), elemen dalam siluet bergerak koheren, latar bergerak
+   acak dengan amplitudo sama. Jeda = bentuk runtuh jadi noise.
 1. **Peripheral drift** (Fraser & Wilcox 1979; Faubert & Herbert
    1999): unit berulang dengan ramp terang timpang (lonjakan tajam,
    pudar perlahan). Diam di pusat tatapan, merayap di perifer.
@@ -46,6 +53,10 @@ gerak palsu (Otero-Millan dkk. 2012; Backus & Oruç 2005).
 
 ## Parameter acuan demo entri ini
 
+- Anjing: siluet 9 poligon buatan sendiri, 2.800 segmen garis
+  10–20 px palet 10 warna (seed tetap), geser sinus serempak
+  amplitudo 18 px periode 1,6 dtk; latar arah+fase acak amplitudo
+  sama. Kontrol jeda/siluet/warnai-arah/kecepatan 0,4–2,2×.
 - Drift: 6 cincin × 3 gelang, 28 segmen, ramp sawtooth 7 langkah,
   cincin tetangga arah berlawanan, slider kontras 15–100%.
 - 4 nada: 12 cakram × 3 gelang, 16 segmen, nada #111/#2e4a8a/
@@ -59,6 +70,9 @@ gerak palsu (Otero-Millan dkk. 2012; Backus & Oruç 2005).
 
 ## QA / verifikasi
 
+- Form-from-motion: jeda menghilangkan bentuk; mode warnai arah
+  gerak memunculkan siluet satu warna; cakupan terang dalam vs luar
+  siluet pada frame diam setara (demo: 0,337 vs 0,318).
 - Tatap titik fiksasi 10 dtk: perifer bergerak, pusat diam.
 - Balik urutan membalik arah; simetris menghentikan drift.
 - Sebagian orang tidak melihat efek — catat sebagai variasi normal,
@@ -75,6 +89,7 @@ gerak palsu (Otero-Millan dkk. 2012; Backus & Oruç 2005).
 
 ## Lisensi & atribusi
 
-Kandidat: @Elizaveta_ai di galeri Astra, metadata saja (deskripsi
-terpotong, tanpa prompt) — karyanya tidak disalin. Teknik dari
-literatur publik di dossier. Fidelitas: partial terhalang.
+Kandidat: @Elizaveta_ai di galeri Astra, metadata terpotong tanpa
+prompt; mekanisme form-from-motion dari liputan sekunder sepakat
+(dossier), frame penulis tidak ditonton/disalin. Fidelitas:
+partial terhalang.

@@ -2,9 +2,15 @@
 
 Status fidelitas: **partial terhalang** — game/video sumber tidak
 dimainkan/ditonton; yang direkreasi pola prompt + arsitektur satu
-file, dibuktikan dengan game prosedural orisinal yang playable.
+file, dibuktikan dengan game Three.js orisinal yang playable
+(dibangun ulang 2026-12-16, menggantikan demo canvas 2D lama).
 
-## Sumber yang benar-benar dibuka (2026-12-15)
+## Sumber yang benar-benar dibuka (2026-12-15; dicek ulang 2026-12-16)
+
+- [VERIFIED 2026-12-16] Cek ulang https://gpt6-3-library.vercel.app/data.json
+  kini menjawab **HTTP 402 Payment Required** — metadata klaster tidak
+  bisa lagi diverifikasi dari sumber hidup; catatan 2026-12-15 di bawah
+  adalah bukti terakhir yang dibuka langsung.
 
 - [VERIFIED] https://gpt6-3-library.vercel.app/data.json (updated
   2026-12-13, 528 item). Klaster terbaca:
@@ -56,16 +62,28 @@ diambil. Demo memakai elemen visual dari prompt @TokenGremlin
 pulau kastel melayang, jubah merah) sebagai daftar elemen — bukan
 aset atau level penulis.
 
-## Parameter demo (terukur dari demo sendiri)
+## Parameter demo (terukur dari demo sendiri, bangun ulang 2026-12-16)
 
-- Canvas 920×540 prosedural offline (bukan Three.js; deviasi di bawah).
-- Jalan sin berkelok, strip perspektif 25 segmen; bunga matahari
-  16 baris perspektif; 7 tiang listrik + kabel catenary; kastel
-  melayang beranimasi; pesepeda tampak belakang, pedal + jubah.
-- Gameplay: lajur −0,72/0/0,72, spawn item 650–1.150 ms, bunga
-  +25 skor, batu −1 dari 3 hati, kecepatan 3,2 +0,45/250 m,
-  kontrol ←/→/A/D + tombol sentuh, jeda, game-over + restart,
-  mode atraksi sebelum mulai.
+- Three.js r160 nyata, di-vendor lokal (`demos/oneshot-threejs-browser-game/vendor/three.module.min.js`,
+  MIT, import map) — jalan offline lewat http(s); modul ES tidak bisa
+  dimuat dari `file://` (CORS), sama seperti demo vendor lain.
+- Dunia primitif prosedural nol aset: jalan tanah berkelok 42 segmen
+  daur ulang (tekstur tanah canvas prosedural), 170 bunga matahari
+  `InstancedMesh` (batang/kelopak/inti), 240 rumpun rumput instanced,
+  16 bukit, 18 pohon, 10 tiang listrik + kabel catenary 2 jalur,
+  awan gumpalan, pulau kastel melayang (bendera berkibar, air terjun),
+  pesepeda primitif (roda berputar, kaki mengayuh, jubah merah
+  berombak vertex), debu roda, bayangan PCFSoft, ACES tone mapping,
+  fog = warna horizon. Terukur headless: ±185 draw call, ±105k segitiga.
+- Gameplay: lajur −0,72/0/0,72, pool 18 item spawn 650–1.150 ms di
+  85 m depan, bunga +25 skor, batu −1 dari 3 hati (invuln 1,1 dtk),
+  kecepatan 9 m/dtk +1,35/250 m (maks 21), kontrol ←/→/A/D + tombol
+  sentuh, jeda, game-over + restart, mode atraksi sebelum mulai,
+  `?play`, `?seed=` reproduksibel, hook QA `window.__game`.
+- Verifikasi dimainkan (CDP headless SwiftShader, langkah deterministik
+  `__game.stepSim`): bunga lajur pemain +25 skor; 3 batu → hati 3→0 →
+  pesan game-over; steer kanan px→1, kiri px→−1; konsol bersih.
+  Screenshot 1200×800 + `example.mp4` dari frame canvas asli.
 
 ## Lisensi
 
@@ -80,10 +98,12 @@ generik, tanpa merek balap). Three.js MIT bila dipakai versi CDN.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Canvas 2D, bukan Three.js: satu file offline tanpa CDN; stack
-   asli dicatat di skill (import map versi dipin).
+1. ~~Canvas 2D, bukan Three.js~~ — deviasi ini **dihapus** 2026-12-16:
+   demo kini Three.js r160 sungguhan (vendor lokal, bukan CDN).
 2. Satu game pola, bukan rekreasi Slopwater/balap/RPG/scene penulis.
 3. Fisika sepeda disederhanakan jadi lajur + kemiringan badan.
+4. Sumber hidup kini HTTP 402 (2026-12-16): metadata hanya dari
+   pembukaan 2026-12-15, tidak terverifikasi ulang.
 
 ## Status fidelitas
 

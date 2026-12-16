@@ -68,4 +68,4 @@ bisa di-host di mana saja. Opsional `scripts/compose_audio.py` untuk soundtrack/
 - Membuka viewer via file://: aset gagal termuat; wajib server statis.
 - Mengira ini Live2D resmi: ini rig gaya Live2D kustom; ekspor Cubism adalah pekerjaan lain.
 
-Fidelitas entri ini: 1:1 dengan deviasi tercatat (demo SVG prosedural, bukan WebGL2/aset repo).
+Fidelitas entri ini: 1:1 dengan deviasi tercatat (demo WebGL2 rekonstruksi sendiri: UI/parameter/grid mengikuti viewer+manifest asli, karakter 25 bagian dilukis canvas sendiri, bukan aset repo/maskot DeepSeek).
