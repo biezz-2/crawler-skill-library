@@ -1,126 +1,402 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Browser — demo CSL</title><style>
-:root{--paper:#eef2f5;--ink:#14202b;--acc:#1d6fb8;--acc2:#7fd1f0;--card:#ffffff;--line:#c9d6e0;--mut:#54687a;--stage:#0a1f33;--stageink:#eaf4fc}
+<title>Agent Browser — demo CSL</title>
+<style>
+:root{--paper:#eef3ef;--ink:#14231a;--acc:#177245;--acc2:#35b26f;--card:#fff;--line:#c8d8cc;--mut:#4d6355;--term:#0d2818;--termink:#d9f2e2;--err:#b3261e}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+header,main,footer{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:4px}
 .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
 .badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+.sim{display:inline-block;margin-top:10px;background:#fff3d6;border:1px solid #e3b341;color:#6b4a00;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+h1{font-size:clamp(27px,4vw,42px);margin:8px 0 6px;line-height:1.05;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:920px;line-height:1.55;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;padding-top:16px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+.grid>*,.cols>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--acc)}
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.bbar{display:flex;gap:7px;align-items:center;background:#e6ede7;padding:9px 12px;font:12px ui-monospace,monospace}
+.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#445;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbody{padding:20px;min-height:340px;position:relative}
+.bbody h2{margin:0 0 4px;font-size:24px}.bbody .lede{color:var(--mut);margin:0 0 16px;font-size:14px}
+.field{margin:12px 0;position:relative}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid #b9c9bc;border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+.check{display:flex;gap:9px;align-items:center;font-size:14px;margin:14px 0;position:relative}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:9px;padding:11px 22px;font:600 15px system-ui;cursor:pointer;position:relative}
+.link{color:var(--acc);font-size:14px;cursor:pointer;text-decoration:underline;position:relative}
+.hl{outline:3px solid var(--acc2)!important;outline-offset:2px}
+.anno{position:absolute;top:-9px;left:-9px;background:var(--err);color:#fff;font:800 11px ui-monospace,monospace;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;z-index:2}
+.alert{background:#fdecea;border:1px solid #f0b3ae;color:#7a1a14;border-radius:9px;padding:10px 12px;font-size:14px;margin:12px 0}
+.ok{background:#e6f5ea;border:1px solid #a9d8b8;color:#14532d;border-radius:9px;padding:10px 12px;font-size:14px;margin:12px 0}
+.closed{display:grid;place-items:center;min-height:300px;color:var(--mut);text-align:center;padding:20px}
+.term{background:var(--term);color:var(--termink);border-radius:12px;padding:14px;font:13px/1.55 ui-monospace,monospace}
+.log{height:300px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+.log .cmd{color:#fff;font-weight:700}.log .err{color:#ffb3ab}.log .dim{opacity:.65}.log .good{color:#8ce8b0}
+.cmdrow{display:flex;gap:8px;margin-top:10px}
+.cmdrow input{flex:1;min-width:0;background:#081a0f;color:#fff;border:1px solid #2c5c3d;border-radius:8px;padding:10px 12px;font:13px ui-monospace,monospace}
+button{font:600 14px system-ui;padding:9px 16px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{font:12px ui-monospace,monospace;background:#e6f5ea;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:5px 11px;cursor:pointer}
+.snap{font:13px/1.6 ui-monospace,monospace;background:#f4f8f5;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word;min-height:90px}
+.snap button{all:unset;cursor:pointer;color:var(--acc);font-weight:800}
+.checklist{list-style:none;margin:0;padding:0;line-height:1.5;font-size:14px}
+.checklist li{padding:5px 0 5px 30px;position:relative;color:var(--mut)}
+.checklist li::before{content:"○";position:absolute;left:4px;font-weight:800}
+.checklist li.done{color:var(--ink)}.checklist li.done::before{content:"✓";color:var(--acc)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}@media(max-width:920px){.cols{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+code{font:12.5px ui-monospace,monospace;background:#eef4ef;border-radius:5px;padding:1px 5px;word-break:break-word}
+.toggles label{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;padding:7px 0;cursor:pointer}
+.toggles input{margin-top:3px;accent-color:var(--acc);width:17px;height:17px;flex:0 0 17px}
+.note{font-size:13.5px;line-height:1.6;color:var(--mut)}.note b{color:var(--ink)}
+ol.flow{margin:0;padding-left:20px;line-height:1.55;font-size:14.5px}ol.flow li{margin:6px 0}
+#test-result{display:none;margin-top:14px;font:700 14px ui-monospace,monospace}
+footer{color:var(--mut);font-size:13px;line-height:1.65;padding-top:4px}footer a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media(max-width:560px){.badge{display:inline-block;margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Agent Browser</h1><p class="sub">Skill otomasi browser untuk agen: navigasi, isi formulir, klik, screenshot, dan ekstraksi data lewat CLI dengan snapshot aksesibilitas ber-ref (@e1, @e2) agar interaksi tidak bergantung selector rapuh. [VERIFIED frontmatter + struktur SKILL.md sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">CLI otomasi browser · snapshot @ref</div>
-<h2>Snapshot memberi ref stabil untuk tiap elemen</h2>
-
-<div class="browser"><div class="bbar"><span class="dot" style="background:#e4572e"></span><span class="dot" style="background:#e9b44c"></span><span class="dot" style="background:#35b26f"></span><span class="url">toko.contoh/checkout</span></div><div class="bbody"><div class="field"><span class="ref">@e1</span>Input email — @e1 — diisi dari snapshot, bukan tebak selector</div><div class="field"><span class="ref">@e2</span>Input kata sandi — @e2 — kredensial tidak ditulis ke log</div><div class="field"><span class="ref">@e3</span>Tombol Bayar — @e3 — klik setelah snapshot ulang</div><div class="field"><span class="ref">@e4</span>Status pesanan — teks dibaca untuk verifikasi akhir</div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<h1>Agent Browser</h1>
+<p class="sub">CLI otomasi browser untuk agen: navigasi, isi formulir, klik, screenshot, dan ekstraksi data lewat snapshot aksesibilitas ber-ref (<code>@e1</code>, <code>@e2</code>) agar interaksi tidak bergantung pada selector rapuh. Alur inti skill dijalankan di bawah ini, bukan sekadar digambar.</p>
+<span class="sim">SIMULASI JUJUR: CLI asli, Chrome/CDP, dan jaringan tidak dijalankan. Halaman <code>app.contoh</code> hidup lokal di demo ini; perintah yang kamu ketik benar-benar mengubah halamannya, dan ref basi benar-benar ditolak.</span>
+</header>
+<main>
+<div class="grid">
+<section class="panel" aria-label="Halaman simulasi">
+<h3>Halaman target (simulasi lokal)</h3>
+<div class="browser"><div class="bbar"><span class="dot" style="background:#e4572e"></span><span class="dot" style="background:#e9b44c"></span><span class="dot" style="background:#35b26f"></span><span class="url" id="urlbar">about:blank — sesi belum dibuka</span></div>
+<div class="bbody" id="page"></div></div>
+<div class="controls">
+<button id="guided" type="button">Langkah berikut: open</button>
+<button id="playall" type="button" class="ghost">Jalankan alur inti penuh</button>
+<button id="reset" type="button" class="ghost">Ulang dari awal</button>
+</div>
+<p class="note">Alur inti skill: <b>navigate → snapshot → interact → re-snapshot</b>, lalu verifikasi dan tutup sesi. Tombol langkah menjalankan perintah yang sama persis dengan yang bisa kamu ketik sendiri di terminal.</p>
+<h3 style="margin-top:18px">Bukti selesai (tercentang dari state nyata)</h3>
+<ul class="checklist" id="checklist">
+<li data-k="navigate">Navigasi: <code>open</code> membuka halaman</li>
+<li data-k="snapshot">Snapshot: <code>snapshot -i</code> memberi ref <code>@eN</code></li>
+<li data-k="interact">Interaksi lewat ref: <code>fill</code>/<code>click</code> mengubah halaman</li>
+<li data-k="resnapshot">Re-snapshot setelah halaman berubah (ref lama gugur)</li>
+<li data-k="verify">Verifikasi: <code>get text</code> / <code>diff snapshot</code> membaca hasil</li>
+<li data-k="close">Sesi ditutup: <code>close</code> (tidak ada proses bocor)</li>
+</ul>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Buka URL target dan tunggu halaman stabil</li><li>Ambil snapshot; catat ref elemen yang akan disentuh</li><li>Rangkai perintah (buka + tunggu + snapshot) dalam satu panggilan bila bisa</li><li>Untuk login: pakai state terautentikasi yang tersimpan, jangan ketik ulang kredensial</li><li>Verifikasi hasil dari teks/status halaman, bukan dari asumsi klik berhasil</li></ol>
-<div class="note"><b>Contoh pakai.</b> Agen membuka halaman checkout, mengisi formulir dari ref snapshot, lalu membaca nomor pesanan sebagai bukti selesai.</div>
-<div class="note"><b>Deviasi demo.</b> CLI asli tidak dijalankan di demo (butuh browser + paket eksternal); demo memvisualkan snapshot @ref dan urutan interaksinya dengan markup sendiri.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/agent-browser">github.com/julianromli/ai-skills/skills/agent-browser</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/agent-browser.md.</footer>
+<section class="panel" aria-label="Terminal agent-browser simulasi">
+<h3>Terminal — ketik perintah agent-browser</h3>
+<div class="term"><div class="log" id="log" aria-live="polite"></div>
+<form class="cmdrow" id="cmdform"><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Perintah agent-browser" placeholder="agent-browser open https://app.contoh/login">
+<button type="submit">Jalankan</button></form></div>
+<div class="chips" id="chips"></div>
+<h3 style="margin-top:18px">Snapshot terakhir <span id="snapmeta" style="letter-spacing:0;text-transform:none;color:var(--mut)"></span></h3>
+<div class="snap" id="snap">Belum ada snapshot. Buka halaman, lalu jalankan <b>agent-browser snapshot -i</b>. Klik ref di sini untuk menyorot elemennya (<code>highlight @eN</code>).</div>
+<div id="test-result" role="status"></div>
+</section>
+</div>
+<div class="cols">
+<section class="panel">
+<h3>Autentikasi — 5 jalur skill</h3>
+<table>
+<tr><td><b>1. Impor dari Chrome pengguna</b><br><code>agent-browser --auto-connect state save ./auth.json</code> lalu <code>--state ./auth.json open …/dashboard</code></td></tr>
+<tr><td><b>2. Profil persisten</b><br><code>agent-browser --profile ~/.myapp open …/login</code> — login sekali, run berikutnya sudah terautentikasi</td></tr>
+<tr><td><b>3. Nama sesi</b><br><code>agent-browser --session-name myapp open …</code> — cookie + localStorage tersimpan/restore otomatis saat <code>close</code></td></tr>
+<tr><td><b>4. Auth vault</b><br><code>echo "$PASSWORD" | agent-browser auth save myapp --url …/login --username user --password-stdin</code>, lalu <code>agent-browser auth login myapp</code> (LLM tidak melihat kata sandi)</td></tr>
+<tr><td><b>5. State file manual</b><br><code>agent-browser state save ./auth.json</code> / <code>state load ./auth.json</code></td></tr>
+</table>
+<p class="note"><b>Peringatan skill:</b> state file berisi token sesi plaintext — masukkan ke <code>.gitignore</code>, hapus bila tak perlu, atau enkripsi dengan <code>AGENT_BROWSER_ENCRYPTION_KEY</code>. Di demo ini jalur 5 bisa dicoba nyata: login → <code>state save ./auth.json</code> → <code>close</code> → <code>open https://app.contoh/dashboard</code> langsung masuk; tanpa state, dashboard melempar balik ke login. Vault juga bisa: <code>auth save myapp …</code> lalu <code>auth login myapp</code>.</p>
+</section>
+<section class="panel toggles">
+<h3>Keamanan opt-in skill — saklar ini berfungsi</h3>
+<label><input type="checkbox" id="tg-boundaries"><span><b>Content boundaries</b> (<code>--content-boundaries</code>): output snapshot dibungkus penanda nonce agar LLM membedakan output alat dari konten halaman yang tak tepercaya.</span></label>
+<label><input type="checkbox" id="tg-allowlist"><span><b>Domain allowlist</b> (<code>AGENT_BROWSER_ALLOWED_DOMAINS="app.contoh,*.app.contoh"</code>): coba <code>open https://situs-lain.contoh</code> — navigasi ditolak.</span></label>
+<label><input type="checkbox" id="tg-policy"><span><b>Action policy</b> (<code>policy.json</code>: default deny, allow navigate/snapshot/scroll/wait/get): <code>click</code> dan <code>fill</code> ditolak selama saklar menyala.</span></label>
+<p class="note">Tanpa saklar, skill memang tanpa pembatasan (semua fitur keamanan opt-in). Batas lain dari skill: <code>AGENT_BROWSER_MAX_OUTPUT</code> mencegah banjir konteks; timeout default 25 detik, halaman lambat ditangani <code>wait --load networkidle</code> / <code>wait @eN</code> / <code>wait --text</code>, bukan tidur tetap.</p>
+<h3 style="margin-top:16px">Jebakan yang didemokan</h3>
+<ol class="flow">
+<li>Mengklik ref lama setelah halaman berubah — coba <code>fill @e1 "x"</code> tepat setelah login berhasil, sebelum snapshot ulang: ditolak sebagai ref basi.</li>
+<li>Menulis kredensial ke log — echo terminal demo menyamarkan nilai <code>fill</code> ke kolom kata sandi.</li>
+<li>Menganggap klik berhasil — checklist hanya penuh setelah <code>get text</code>/<code>diff snapshot</code> membaca status akhir.</li>
+</ol>
+</section>
+</div>
+<section class="panel" style="margin-top:20px">
+<h3>Perintah esensial skill (yang didukung parser demo ditandai ✓)</h3>
+<table>
+<tr><th>Kelompok</th><th>Perintah</th></tr>
+<tr><td>Navigasi ✓</td><td><code>open &lt;url&gt;</code> (alias goto/navigate) · <code>close</code> · <code>close --all</code></td></tr>
+<tr><td>Snapshot ✓</td><td><code>snapshot -i</code> interaktif ber-ref · <code>snapshot -i --json</code> · (<code>snapshot -s "#selector"</code> di CLI asli)</td></tr>
+<tr><td>Interaksi ✓</td><td><code>click @e1</code> · <code>fill @e2 "teks"</code> (bersihkan lalu ketik) · <code>type</code> · <code>select @e1 "opsi"</code> · <code>check @e1</code> · <code>press Enter</code> · <code>scroll down 500</code></td></tr>
+<tr><td>Ambil info ✓</td><td><code>get text @e1</code> · <code>get text body</code> · <code>get url</code> · <code>get title</code></td></tr>
+<tr><td>Tunggu ✓</td><td><code>wait --load networkidle</code> · <code>wait @e1</code> · <code>wait --url "**/dashboard"</code> · <code>wait --text "Selamat"</code> · <code>wait 2000</code></td></tr>
+<tr><td>Rantai ✓</td><td><code>open … &amp;&amp; wait --load networkidle &amp;&amp; snapshot -i</code> — rantai hanya bila output tengah tak perlu dibaca; batch JSON CLI asli untuk urutan yang sudah pasti</td></tr>
+<tr><td>Verifikasi ✓</td><td><code>diff snapshot</code> (+ tambah / − hilang) · <code>screenshot --annotate</code> label [N] ↔ <code>@eN</code></td></tr>
+<tr><td>Locator semantik ✓</td><td><code>find label "Email" fill "user@test.com"</code> · <code>find text "Masuk" click</code> · <code>find role button click --name "Masuk"</code></td></tr>
+<tr><td>Di luar demo</td><td>network/HAR, dialog, clipboard, viewport/device, stream, eval, iframe, iOS simulator, engine Lightpanda, dashboard port 4848 — ada di SKILL.md sumber, tidak disimulasikan di sini</td></tr>
+</table>
+<p class="note"><b>Contoh pakai.</b> Agen membuka halaman login, mengambil snapshot, mengisi formulir dari ref, menunggu networkidle, snapshot ulang, lalu membaca teks selamat datang sebagai bukti selesai — persis alur terpandu di atas. Instalasi asli: <code>npm i -g agent-browser</code> / <code>brew install agent-browser</code> / <code>cargo install agent-browser</code>, lalu <code>agent-browser install</code> mengunduh Chrome (CDP langsung).</p>
+</section>
+</main>
+<footer>
+<b>Deviasi demo.</b> CLI asli tidak dijalankan (butuh Chrome/CDP + paket eksternal); mesin perintah, halaman, dan penolakan ref basi di demo ini implementasi orisinal lokal yang dinyatakan terbuka sebagai simulasi. Teks SKILL.md diringkas orisinal berbahasa Indonesia; yang persis hanya nama perintah/flag dan angka parameter. Referensi pendukung sumber (authentication, commands, profiling, proxy-support, session-management, snapshot-refs, video-recording) dan templat .sh tidak disalin.<br>
+<b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder skill) — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin.<br>
+Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/agent-browser">github.com/julianromli/ai-skills/skills/agent-browser</a> (SKILL.md dibaca 2026-12-16). Dossier: research/agent-browser.md.
+</footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+const $=s=>document.querySelector(s);
+const FAST=new URLSearchParams(location.search).has("fast")||new URLSearchParams(location.search).has("test")||new URLSearchParams(location.search).has("done");
+const PAGES={
+ login:{url:"https://app.contoh/login",title:"Masuk — App Contoh",els:[
+  {ref:"@e1",role:"textbox",name:"Email",kind:"email"},
+  {ref:"@e2",role:"textbox",name:"Kata sandi",kind:"password"},
+  {ref:"@e3",role:"button",name:"Masuk",kind:"submit"},
+  {ref:"@e4",role:"checkbox",name:"Ingat saya",kind:"remember"},
+  {ref:"@e5",role:"combobox",name:"Bahasa",kind:"lang"},
+  {ref:"@e6",role:"link",name:"Lupa kata sandi?",kind:"forgot"}]},
+ forgot:{url:"https://app.contoh/lupa-kata-sandi",title:"Lupa kata sandi — App Contoh",els:[
+  {ref:"@e1",role:"textbox",name:"Email",kind:"email"},
+  {ref:"@e2",role:"button",name:"Kirim tautan reset",kind:"reset"},
+  {ref:"@e3",role:"link",name:"Kembali masuk",kind:"back"}]},
+ dashboard:{url:"https://app.contoh/dashboard",title:"Dashboard — App Contoh",els:[
+  {ref:"@e1",role:"link",name:"Beranda",kind:"home"},
+  {ref:"@e2",role:"button",name:"Keluar",kind:"logout"},
+  {ref:"@e3",role:"searchbox",name:"Cari",kind:"search"},
+  {ref:"@e4",role:"button",name:"Cari",kind:"dosearch"}]}};
+let S;
+function fresh(){return{open:false,page:null,gen:0,snapGen:-1,lastSnap:[],values:{email:"",password:"",remember:false,lang:"Indonesia",search:""},loggedIn:false,authSaved:false,vault:false,pending:null,alert:"",notice:"",searchResult:"",annotate:false,checks:{},interacted:false};}
+S=fresh();
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function log(txt,cls){const el=document.createElement("div");if(cls)el.className=cls;el.textContent=txt;$("#log").appendChild(el);$("#log").scrollTop=1e9;}
+function check(k){S.checks[k]=true;document.querySelectorAll("#checklist li").forEach(li=>li.classList.toggle("done",!!S.checks[li.dataset.k]));}
+function els(){return S.page?PAGES[S.page].els:[];}
+function treeLines(){return els().map(e=>{let extra="";
+ if(e.kind==="email"||e.kind==="search")extra=S.values[e.kind]?` value="${S.values[e.kind]}"`:"";
+ if(e.kind==="password")extra=S.values.password?' value="••••••••"':"";
+ if(e.kind==="remember")extra=S.values.remember?" [checked]":"";
+ if(e.kind==="lang")extra=` value="${S.values.lang}"`;
+ return `${e.ref} [${e.role}] "${e.name}"${extra}`;});}
+function pageText(){if(!S.open)return"";
+ if(S.page==="login")return`Masuk ke App Contoh. Email. Kata sandi. Masuk. Ingat saya. Bahasa: ${S.values.lang}. Lupa kata sandi? ${S.alert}`;
+ if(S.page==="forgot")return`Lupa kata sandi. Email. Kirim tautan reset. Kembali masuk. ${S.notice}`;
+ return`Dashboard. Selamat datang, ${S.values.email||"pengguna@contoh.id"}. Beranda. Keluar. Cari. ${S.searchResult}`;}
+function render(){const p=$("#page");
+ $("#urlbar").textContent=S.open?PAGES[S.page].url:"about:blank — sesi belum dibuka";
+ if(!S.open){p.innerHTML=`<div class="closed"><div><b>Browser tertutup.</b><br>Jalankan <code>agent-browser open https://app.contoh/login</code></div></div>`;return;}
+ const anno=i=>S.annotate?`<span class="anno">${i+1}</span>`:"";
+ if(S.page==="login")p.innerHTML=`<h2>Masuk ke App Contoh</h2><p class="lede">Halaman fiktif lokal untuk latihan ref.</p>
+  ${S.alert?`<div class="alert" role="alert">${esc(S.alert)}</div>`:""}
+  <div class="field" data-kind="email">${anno(0)}<label for="f-email">Email</label><input id="f-email" type="email" value="${esc(S.values.email)}" placeholder="pengguna@contoh.id"></div>
+  <div class="field" data-kind="password">${anno(1)}<label for="f-pass">Kata sandi</label><input id="f-pass" type="password" value="${esc(S.values.password)}"></div>
+  <div style="position:relative;display:inline-block">${anno(2)}<button class="btn" data-kind="submit" type="button">Masuk</button></div>
+  <label class="check" data-kind="remember">${anno(3)}<input type="checkbox" id="f-rem" ${S.values.remember?"checked":""}> Ingat saya</label>
+  <div class="field" data-kind="lang">${anno(4)}<label for="f-lang">Bahasa</label><select id="f-lang"><option ${S.values.lang==="Indonesia"?"selected":""}>Indonesia</option><option ${S.values.lang==="English"?"selected":""}>English</option></select></div>
+  <span style="position:relative;display:inline-block">${anno(5)}<a class="link" data-kind="forgot">Lupa kata sandi?</a></span>`;
+ else if(S.page==="forgot")p.innerHTML=`<h2>Lupa kata sandi</h2><p class="lede">Kami kirim tautan reset ke emailmu.</p>
+  ${S.notice?`<div class="ok">${esc(S.notice)}</div>`:""}
+  <div class="field" data-kind="email">${anno(0)}<label for="f-email">Email</label><input id="f-email" type="email" value="${esc(S.values.email)}"></div>
+  <div style="position:relative;display:inline-block">${anno(1)}<button class="btn" data-kind="reset" type="button">Kirim tautan reset</button></div>
+  <p><span style="position:relative;display:inline-block">${anno(2)}<a class="link" data-kind="back">Kembali masuk</a></span></p>`;
+ else p.innerHTML=`<h2>Dashboard</h2><p class="lede">Selamat datang, <b>${esc(S.values.email||"pengguna@contoh.id")}</b>.</p>
+  <p><span style="position:relative;display:inline-block;margin-right:18px">${anno(0)}<a class="link" data-kind="home">Beranda</a></span>
+  <span style="position:relative;display:inline-block">${anno(1)}<button class="btn" data-kind="logout" type="button">Keluar</button></span></p>
+  <div class="field" data-kind="search">${anno(2)}<label for="f-search">Cari</label><input id="f-search" type="search" value="${esc(S.values.search)}" placeholder="Kata kunci"></div>
+  <div style="position:relative;display:inline-block">${anno(3)}<button class="btn" data-kind="dosearch" type="button">Cari</button></div>
+  ${S.searchResult?`<div class="ok" style="margin-top:16px">${esc(S.searchResult)}</div>`:""}`;
+ const em=$("#f-email"),pw=$("#f-pass"),se=$("#f-search"),rm=$("#f-rem"),lg=$("#f-lang");
+ if(em)em.oninput=()=>S.values.email=em.value;
+ if(pw)pw.oninput=()=>S.values.password=pw.value;
+ if(se)se.oninput=()=>S.values.search=se.value;
+ if(rm)rm.onchange=()=>S.values.remember=rm.checked;
+ if(lg)lg.onchange=()=>S.values.lang=lg.value;
+ p.querySelectorAll("[data-kind]").forEach(n=>{if(n.tagName==="BUTTON"||n.tagName==="A")n.onclick=()=>{log("(klik manual di halaman simulasi — agen seharusnya memakai click @eN)","dim");activate(n.dataset.kind);};});}
+function goto(page,why){S.page=page;S.gen++;S.alert="";if(page!=="forgot")S.notice="";render();if(why)log(why,"dim");}
+function activate(kind){
+ if(kind==="submit"){
+  if(!S.values.email.includes("@")||!S.values.password){S.alert="Email atau kata sandi belum lengkap.";S.gen++;render();log('halaman berubah: alert "Email atau kata sandi belum lengkap." — ref lama gugur, snapshot ulang',"err");return;}
+  log("submit terkirim, menunggu networkidle…","dim");
+  S.pending=new Promise(res=>setTimeout(()=>{S.loggedIn=true;S.pending=null;goto("dashboard","navigasi → https://app.contoh/dashboard (ref lama gugur)");res();},FAST?10:650));}
+ else if(kind==="forgot")goto("forgot","navigasi → https://app.contoh/lupa-kata-sandi (ref lama gugur)");
+ else if(kind==="back")goto("login","navigasi → https://app.contoh/login (ref lama gugur)");
+ else if(kind==="reset"){S.notice=S.values.email.includes("@")?`Tautan reset terkirim ke ${S.values.email} (simulasi, tidak ada email nyata).`:"Isi email yang valid dulu.";S.gen++;render();log("halaman berubah — ref lama gugur, snapshot ulang","dim");}
+ else if(kind==="logout"){S.loggedIn=false;S.searchResult="";goto("login","keluar → https://app.contoh/login (ref lama gugur)");}
+ else if(kind==="home"){S.searchResult="";S.gen++;render();log("tetap di dashboard; konten dimuat ulang — ref lama gugur","dim");}
+ else if(kind==="dosearch"){S.searchResult=S.values.search?`Hasil untuk "${S.values.search}": 3 item ditemukan (data fiktif lokal).`:"Kata kunci kosong.";S.gen++;render();log("hasil pencarian tampil — ref lama gugur, snapshot ulang","dim");}}
+function tokenize(s){const out=[];let cur="",q=null;for(const c of s){if(q){if(c===q)q=null;else cur+=c;}else if(c==='"'||c==="'")q=c;else if(/\s/.test(c)){if(cur){out.push(cur);cur="";}}else cur+=c;}if(cur)out.push(cur);return out;}
+function splitChain(s){const parts=[];let cur="",q=null;for(let i=0;i<s.length;i++){const c=s[i];if(q){cur+=c;if(c===q)q=null;}else if(c==='"'||c==="'"){q=c;cur+=c;}else if(c==="&"&&s[i+1]==="&"){parts.push(cur.trim());cur="";i++;}else cur+=c;}if(cur.trim())parts.push(cur.trim());return parts;}
+function maskEcho(cmd){return cmd.replace(/(fill|type)\s+(@e\d+)\s+("[^"]*"|'[^']*')/g,(m,v,r)=>{const el=els().find(e=>e.ref===r);return el&&el.kind==="password"?`${v} ${r} "••••••••"`:m;});}
+function needOpen(){if(!S.open){log("error: belum ada sesi browser — jalankan open dulu","err");return false;}return true;}
+function resolveRef(ref){if(!needOpen())return null;
+ if(S.snapGen<0){log("error: belum ada snapshot — jalankan snapshot -i untuk mendapat ref","err");return null;}
+ if(S.snapGen!==S.gen){log(`error: ref ${ref} basi — halaman berubah sejak snapshot terakhir. Jalankan snapshot -i lagi (ref lifecycle skill).`,"err");return null;}
+ const el=els().find(e=>e.ref===ref);
+ if(!el){log(`error: ref ${ref} tidak ada di snapshot terakhir (${els().map(e=>e.ref).join(", ")})`,"err");return null;}
+ return el;}
+function policyBlocks(verb){if($("#tg-policy").checked&&["click","fill","type","check","select"].includes(verb)){
+ log(`error: action policy menolak "${verb}" (default deny; allow: navigate, snapshot, scroll, wait, get)`,"err");return true;}return false;}
+async function execOne(raw){
+ const cmd=raw.trim().replace(/^agent-browser\s+/,"").replace(/^npx\s+agent-browser\s+/,"");
+ const t=tokenize(cmd);if(!t.length)return true;
+ const verb=t[0];
+ if(verb==="help"){log("perintah demo: open, snapshot -i [--json], fill/type/click/check/select @eN, press, scroll, get text/url/title, wait, diff snapshot, screenshot [--annotate], highlight @eN, find label/text/role …, state save/load, auth save/login, session list, close [--all]","dim");return true;}
+ if(["open","goto","navigate"].includes(verb)){
+  const url=t.find(x=>x.startsWith("http"))||t[t.length-1];
+  let host="";try{host=new URL(url).hostname;}catch(e){log(`error: URL tidak valid: ${url}`,"err");return false;}
+  if($("#tg-allowlist").checked&&!(host==="app.contoh"||host.endsWith(".app.contoh"))){log(`error: domain allowlist menolak ${host} (diizinkan: app.contoh, *.app.contoh)`,"err");return false;}
+  if(host!=="app.contoh"){log(`error: simulasi hanya punya halaman app.contoh (login, lupa-kata-sandi, dashboard); ${url} tidak dimuat`,"err");return false;}
+  const page=url.includes("dashboard")?"dashboard":url.includes("lupa")?"forgot":"login";
+  S.open=true;
+  if(page==="dashboard"&&!S.loggedIn&&!S.authSaved){goto("login");log("redirect: dashboard butuh login/state tersimpan → https://app.contoh/login","err");}
+  else{if(page==="dashboard"&&S.authSaved)S.loggedIn=true;goto(page);log(`terbuka: ${PAGES[page].url} — "${PAGES[page].title}"`,"good");}
+  check("navigate");return true;}
+ if(verb==="close"){if(!S.open){log("sesi sudah tertutup","dim");return true;}
+  S.open=false;S.page=null;S.snapGen=-1;S.annotate=false;render();log("browser ditutup; daemon sesi dibersihkan (simulasi)","good");check("close");return true;}
+ if(verb==="session"){log(S.open?"sesi aktif: default → "+PAGES[S.page].url:"tidak ada sesi aktif","dim");return true;}
+ if(verb==="snapshot"){if(!needOpen())return false;
+  const lines=treeLines();const wasStale=S.snapGen>=0&&S.snapGen!==S.gen;
+  if(t.includes("--json"))log(JSON.stringify({url:PAGES[S.page].url,elements:els().map(e=>({ref:e.ref,role:e.role,name:e.name}))}));
+  else{if($("#tg-boundaries").checked)log(`--- AGENT_BROWSER_PAGE_CONTENT nonce=${Math.random().toString(16).slice(2,10)} origin=https://app.contoh ---`,"dim");
+   lines.forEach(l=>log(l));
+   if($("#tg-boundaries").checked)log("--- END_AGENT_BROWSER_PAGE_CONTENT ---","dim");}
+  S.lastSnap=lines;S.snapGen=S.gen;
+  $("#snap").innerHTML=lines.map(l=>esc(l).replace(/^(@e\d+)/,'<button type="button" data-ref="$1">$1</button>')).join("\n");
+  $("#snap").querySelectorAll("button").forEach(b=>b.onclick=()=>run(`agent-browser highlight ${b.dataset.ref}`));
+  $("#snapmeta").textContent=`· ${PAGES[S.page].url} · generasi ${S.gen}`;
+  check("snapshot");if(wasStale&&S.interacted)check("resnapshot");return true;}
+ if(["fill","type","click","check","select","highlight"].includes(verb)){
+  if(policyBlocks(verb))return false;
+  const el=resolveRef(t[1]||"");if(!el)return false;
+  if(verb==="highlight"){document.querySelectorAll(".hl").forEach(n=>n.classList.remove("hl"));
+   const n=document.querySelector(`[data-kind="${el.kind}"]`);const target=n&&(n.querySelector("input,select")||n);
+   if(target){target.classList.add("hl");target.scrollIntoView({block:"nearest"});}
+   log(`highlight ${el.ref} [${el.role}] "${el.name}"`,"dim");return true;}
+  if(verb==="fill"||verb==="type"){
+   if(!["email","password","search"].includes(el.kind)){log(`error: ${el.ref} [${el.role}] bukan kolom teks`,"err");return false;}
+   const val=t.slice(2).join(" ");S.values[el.kind]=verb==="fill"?val:S.values[el.kind]+val;S.interacted=true;render();
+   log(`${verb} ${el.ref} ← ${el.kind==="password"?"••••••••":JSON.stringify(val)}`,"good");check("interact");return true;}
+  if(verb==="check"){if(el.kind!=="remember"){log(`error: ${el.ref} bukan checkbox`,"err");return false;}
+   S.values.remember=true;S.interacted=true;render();log(`check ${el.ref} "Ingat saya"`,"good");check("interact");return true;}
+  if(verb==="select"){if(el.kind!=="lang"){log(`error: ${el.ref} bukan combobox`,"err");return false;}
+   const val=t.slice(2).join(" ");if(!["Indonesia","English"].includes(val)){log(`error: opsi "${val}" tidak ada (Indonesia, English)`,"err");return false;}
+   S.values.lang=val;S.interacted=true;render();log(`select ${el.ref} ← "${val}"`,"good");check("interact");return true;}
+  S.interacted=true;check("interact");log(`click ${el.ref} [${el.role}] "${el.name}"`,"good");activate(el.kind);return true;}
+ if(verb==="press"){log(`press ${t[1]||"Enter"} (simulasi: tidak ada elemen fokus yang berubah)`,"dim");return true;}
+ if(verb==="scroll"){log(`scroll ${t.slice(1).join(" ")||"down 500"} (simulasi)`,"dim");return true;}
+ if(verb==="get"){if(!needOpen())return false;
+  if(t[1]==="url"){log(PAGES[S.page].url);return true;}
+  if(t[1]==="title"){log(PAGES[S.page].title);return true;}
+  if(t[1]==="text"){
+   if(t[2]==="body"){log(pageText());if(S.page==="dashboard")check("verify");return true;}
+   const el=resolveRef(t[2]||"");if(!el)return false;
+   log(el.kind==="password"?"••••••••":(typeof S.values[el.kind]==="string"&&S.values[el.kind]?S.values[el.kind]:el.name));
+   if(S.page==="dashboard")check("verify");return true;}
+  log("error: get text|url|title","err");return false;}
+ if(verb==="wait"){if(S.pending)await S.pending;
+  if(t.includes("--load")){log("networkidle tercapai (simulasi)","good");return true;}
+  if(t.includes("--url")){const pat=t[t.indexOf("--url")+1]||"";const ok=S.open&&PAGES[S.page].url.includes(pat.replace(/\*\*/g,""));
+   log(ok?`URL cocok ${pat}: ${PAGES[S.page].url}`:`error: URL ${S.open?PAGES[S.page].url:"-"} tidak cocok ${pat}`,ok?"good":"err");return ok;}
+  if(t.includes("--text")){const txt=t.slice(t.indexOf("--text")+1).join(" ");const ok=pageText().includes(txt);
+   log(ok?`teks ditemukan: "${txt}"`:`error: teks "${txt}" tidak ada di halaman`,ok?"good":"err");if(ok&&S.page==="dashboard")check("verify");return ok;}
+  if(t[1]&&t[1].startsWith("@")){const el=resolveRef(t[1]);if(el)log(`${el.ref} terlihat`,"good");return !!el;}
+  const ms=Math.min(parseInt(t[1])||0,3000);await new Promise(r=>setTimeout(r,FAST?5:ms));log(`wait ${ms}ms selesai`,"dim");return true;}
+ if(verb==="diff"){if(!needOpen())return false;
+  if(!S.lastSnap.length){log("error: belum ada snapshot pembanding — snapshot -i dulu","err");return false;}
+  const now=treeLines();const minus=S.lastSnap.filter(l=>!now.includes(l)),plus=now.filter(l=>!S.lastSnap.includes(l));
+  if(!minus.length&&!plus.length)log("diff snapshot: tidak ada perubahan");
+  minus.forEach(l=>log("- "+l,"err"));plus.forEach(l=>log("+ "+l,"good"));
+  if(S.page==="dashboard")check("verify");return true;}
+ if(verb==="screenshot"){if(!needOpen())return false;
+  if(t.includes("--annotate")){S.annotate=true;render();
+   log("screenshot --annotate (simulasi, tidak ada berkas ditulis). Legenda:");
+   els().forEach((e,i)=>log(`  [${i+1}] ${e.ref} ${e.role} "${e.name}"`));
+   log("label [N] memetakan ke @eN; ref ikut ter-cache","dim");}
+  else log(`screenshot ${t[1]||"page.png"} (simulasi, tidak ada berkas ditulis) — viewport default skill 1280x720`,"dim");
+  return true;}
+ if(verb==="find"){if(!needOpen())return false;
+  let el=null,rest=[];
+  if(t[1]==="label"||t[1]==="text"){el=els().find(e=>e.name===t[2]||e.name.startsWith(t[2]||"~"));rest=t.slice(3);}
+  else if(t[1]==="role"){const nm=t[t.indexOf("--name")+1];el=els().find(e=>e.role===t[2]&&(!nm||e.name===nm));
+   rest=t.slice(3).filter((x,i,a)=>x!=="--name"&&a[i-1]!=="--name");}
+  if(!el){log("error: locator semantik tidak menemukan elemen","err");return false;}
+  log(`locator semantik → ${el.ref} [${el.role}] "${el.name}" (ref tetap cara utama)`,"dim");
+  if(S.snapGen!==S.gen){S.snapGen=S.gen;S.lastSnap=treeLines();}
+  return execOne(`agent-browser ${rest.join(" ").replace(/^(\w+)/,"$1 "+el.ref)}`);}
+ if(verb==="state"){
+  if(t[1]==="save"){if(!S.loggedIn){log("error: belum login — state kosong tidak disimpan","err");return false;}
+   S.authSaved=true;log(`state tersimpan ke ${t[2]||"./auth.json"} (simulasi di memori demo). Peringatan: berkas asli berisi token plaintext — .gitignore + enkripsi.`,"good");return true;}
+  if(t[1]==="load"){if(!S.authSaved){log("error: tidak ada state tersimpan di demo ini — login lalu state save dulu","err");return false;}
+   S.loggedIn=true;log("state dimuat; sesi berikutnya sudah terautentikasi","good");return true;}
+  if(t[1]==="list"){log(S.authSaved?"auth.json (simulasi)":"tidak ada state tersimpan","dim");return true;}
+  log("error: state save|load|list","err");return false;}
+ if(verb==="auth"){
+  if(t[1]==="save"){S.vault=true;log(`auth vault: profil "${t[2]||"myapp"}" tersimpan terenkripsi (simulasi; kata sandi via --password-stdin, tidak masuk log)`,"good");return true;}
+  if(t[1]==="login"){if(!S.vault){log("error: profil vault belum ada — auth save dulu","err");return false;}
+   S.open=true;S.loggedIn=true;if(!S.values.email)S.values.email="pengguna@contoh.id";
+   goto("dashboard");log("auth login berhasil tanpa LLM melihat kata sandi → dashboard","good");check("navigate");return true;}
+  if(t[1]==="list"){log(S.vault?"myapp":"vault kosong","dim");return true;}
+  log("error: auth save|login|list","err");return false;}
+ log(`error: perintah "${verb}" tidak didukung parser demo. Ketik help. (CLI asli punya lebih banyak: network, dialog, eval, …)`,"err");return false;}
+async function run(raw){for(const part of splitChain(raw)){
+  log("$ "+maskEcho(part.startsWith("agent-browser")||part.startsWith("npx")?part:"agent-browser "+part),"cmd");
+  const ok=await execOne(part);
+  if(!ok&&splitChain(raw).length>1){log("rantai && berhenti di perintah yang gagal","err");break;}}}
+const GUIDED=[
+ ["open","agent-browser open https://app.contoh/login"],
+ ["snapshot -i","agent-browser snapshot -i"],
+ ["fill @e1",'agent-browser fill @e1 "pengguna@contoh.id"'],
+ ["fill @e2 (tersamar)",'agent-browser fill @e2 "kata-sandi-demo"'],
+ ["click @e3 Masuk","agent-browser click @e3"],
+ ["wait --load networkidle","agent-browser wait --load networkidle"],
+ ["diff snapshot (verifikasi perubahan)","agent-browser diff snapshot"],
+ ["snapshot -i ulang","agent-browser snapshot -i"],
+ ["get text body (verifikasi)","agent-browser get text body"],
+ ["state save ./auth.json","agent-browser state save ./auth.json"],
+ ["close","agent-browser close"]];
+let step=0;
+function guidedLabel(){$("#guided").textContent=step<GUIDED.length?`Langkah ${step+1}/${GUIDED.length}: ${GUIDED[step][0]}`:"Alur inti selesai";
+ $("#guided").disabled=step>=GUIDED.length;}
+$("#guided").onclick=async()=>{if(step>=GUIDED.length)return;await run(GUIDED[step][1]);step++;guidedLabel();};
+$("#playall").onclick=async()=>{while(step<GUIDED.length){await run(GUIDED[step][1]);step++;guidedLabel();if(!FAST)await new Promise(r=>setTimeout(r,450));}};
+$("#reset").onclick=()=>{const keep={authSaved:S.authSaved,vault:S.vault};S=fresh();S.authSaved=keep.authSaved;S.vault=keep.vault;step=0;
+ $("#log").innerHTML="";$("#snap").textContent="Belum ada snapshot.";$("#snapmeta").textContent="";
+ document.querySelectorAll("#checklist li").forEach(li=>li.classList.remove("done"));render();guidedLabel();
+ log("demo diulang. State/vault yang sudah disimpan tetap ada (seperti berkas di disk).","dim");};
+$("#cmdform").onsubmit=e=>{e.preventDefault();const v=$("#cmd").value.trim();if(!v)return;$("#cmd").value="";run(v);};
+const CHIPS=["agent-browser open https://app.contoh/login && agent-browser wait --load networkidle && agent-browser snapshot -i",
+ "agent-browser snapshot -i --json","agent-browser screenshot --annotate",'agent-browser find label "Email" fill "pengguna@contoh.id"',
+ "agent-browser get url",'agent-browser wait --text "Selamat datang"',"agent-browser open https://situs-lain.contoh","help"];
+CHIPS.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c.length>64?c.slice(0,64)+"…":c;b.title=c;
+ b.onclick=()=>{$("#cmd").value=c;$("#cmd").focus();};$("#chips").appendChild(b);});
+render();guidedLabel();
+log("agent-browser (simulasi lokal CSL). Ketik help, pakai chip, atau jalankan alur inti terpandu.","dim");
+async function selfTest(){const out=[];const t=(name,cond)=>out.push([name,!!cond]);
+ await run("agent-browser open https://app.contoh/login");t("open login",S.open&&S.page==="login");
+ await run("agent-browser snapshot -i");t("snapshot refs @e1..@e6",S.snapGen===S.gen&&els().length===6);
+ await run('agent-browser fill @e1 "pengguna@contoh.id"');t("fill email mengubah input",document.querySelector("#f-email").value==="pengguna@contoh.id");
+ await run('agent-browser fill @e2 "kata-sandi-demo"');t("fill password",S.values.password==="kata-sandi-demo");
+ t("echo password tersamar",!$("#log").textContent.includes("kata-sandi-demo"));
+ await run("agent-browser click @e3");await run("agent-browser wait --load networkidle");
+ t("login → dashboard",S.page==="dashboard");
+ await run('agent-browser fill @e1 "x"');t("ref basi ditolak",$("#log").textContent.includes("basi"));
+ await run("agent-browser diff snapshot");t("diff ada baris +",$("#log").textContent.includes("+ @e"));
+ await run("agent-browser snapshot -i");t("re-snapshot dashboard",S.snapGen===S.gen&&els().length===4);
+ await run("agent-browser get text body");t("verifikasi teks selamat datang",$("#log").textContent.includes("Selamat datang, pengguna@contoh.id"));
+ await run("agent-browser state save ./auth.json");t("state save",S.authSaved);
+ $("#tg-allowlist").checked=true;await run("agent-browser open https://situs-lain.contoh");
+ t("allowlist menolak domain lain",$("#log").textContent.includes("allowlist menolak"));$("#tg-allowlist").checked=false;
+ $("#tg-policy").checked=true;await run("agent-browser click @e2");
+ t("policy menolak click",$("#log").textContent.includes("action policy menolak"));$("#tg-policy").checked=false;
+ await run("agent-browser close");t("close",!S.open);
+ await run("agent-browser open https://app.contoh/dashboard");t("state reuse → dashboard langsung",S.page==="dashboard");
+ const pass=out.filter(x=>x[1]).length;const el=$("#test-result");el.style.display="block";
+ el.textContent=`SELF-TEST ${pass}/${out.length} ${pass===out.length?"PASS":"FAIL: "+out.filter(x=>!x[1]).map(x=>x[0]).join(", ")}`;
+ el.style.color=pass===out.length?"var(--acc)":"var(--err)";document.title=`SELF-TEST ${pass}/${out.length}`;}
+const params=new URLSearchParams(location.search);
+if(params.has("test"))selfTest();
+else if(params.has("done"))(async()=>{while(step<8){await run(GUIDED[step][1]);step++;guidedLabel();}})();
 </script></body></html>

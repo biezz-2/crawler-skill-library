@@ -97,3 +97,6 @@ frame-per-frame tanpa menyalin video penulis — tidak dilakukan. Bug demo
 diperbaiki: hitungan goresan 5→6 dan panel tebakan kini menunggu huruf utuh
 (E/A dua goresan) sebelum menampilkan huruf+keyakinan. Kata/keyakinan tetap
 karangan berlabel; klaim item tetap belum terverifikasi.
+
+## Gelombang 2 referensi (2026-12-16)
+Sumber galeri dicek ulang: HTTP 402, tidak terverifikasi ulang, video penulis tidak dibuka/disalin. Demo lama dinilai bukan slop generik (simulasi berlabel jujur) tetapi kurang kendali video. Ditambah: play/jeda, scrub timeline, kecepatan 0,5/1/2×, mode audio/video/gabungan yang benar-benar mengubah tampilan+log, log per goresan sinkron waktu. Kata/keyakinan tetap karangan berlabel; fidelitas tetap 1:1 dengan deviasi tercatat.

@@ -36,14 +36,18 @@ code{font-family:ui-monospace,monospace;color:var(--teal)}
 <section class="screen" aria-label="Simulasi pena menulis tanpa tinta terlihat">
 <canvas id="cv" width="760" height="470"></canvas>
 <div class="bar">
-<button id="replay">↻ Putar ulang goresan</button>
+<button id="playpause">⏸ Jeda</button>
+<button class="ghost" id="replay">↻ Ulang</button>
+<label class="mono" style="margin:0">kecepatan <select id="speed"><option>0.5</option><option selected>1</option><option>2</option></select>×</label>
+<label class="mono" style="margin:0">mode <select id="mode"><option value="gabungan" selected>audio+video</option><option value="audio">audio saja</option><option value="video">video saja</option></select></label>
 <button class="ghost" id="reveal">Ungkap kata asli</button>
+<input type="range" id="scrub" min="0" max="1000" value="0" style="flex:1;min-width:140px" aria-label="Geser timeline">
 <span class="mono" id="status">goresan 1/6 · mendengar gesekan…</span>
 </div></section>
 <aside class="panel"><h2>Tebakan transkrip</h2>
 <p>Keyakinan naik setelah tiap goresan selesai — dan huruf terakhir sengaja ambigu, seperti di riset aslinya.</p>
 <div class="guess" id="guess"></div>
-<div id="rows"></div>
+<div id="rows"></div><h2 style="margin-top:14px">Log per goresan</h2><div id="log" class="mono" style="margin:0;line-height:1.7"></div>
 <div class="limit"><h3>Benchmark nyata: manusia &gt;80%, model &lt;10%</h3>
 <p>The Unwritten Benchmark (tugas <i>acousto-kinematic word inference</i>): manusia akurat &gt;80% per huruf, GPT-4o/Gemini 2.5-Pro di bawah 10%, dan menggabungkan audio+video sering justru menurunkan performa model.</p></div>
 <div class="limit"><h3>Sensor khusus jauh lebih kuat</h3>
@@ -61,7 +65,7 @@ const LETTERS=[
 ];
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=760,H=470;
 const OX=90,OY=110,SCALE=1.55,GAP=118;
-let start=performance.now()-5600,revealed=false;
+let start=performance.now()-5600,revealed=false,paused=false,pauseAt=0,speed=1,mode='gabungan',scrubEl=null;
 const flat=[];LETTERS.forEach((L,li)=>L.strokes.forEach(s=>flat.push({li,pts:s})));
 const DUR=1500,GAPMS=420,total=flat.length*(DUR+GAPMS);
 function pt(li,p){return[OX+li*GAP+p[0]*SCALE,OY+p[1]*SCALE]}
@@ -78,7 +82,7 @@ function drawStroke(li,pts,frac,style,width){
  g.stroke();return tip;
 }
 function frame(now){
- const el=Math.min(now-start,total+600);
+ const el=Math.min((paused?pauseAt:(now-start)*speed),total+600); if(scrubEl&&document.activeElement!==scrubEl)scrubEl.value=Math.round(Math.min(el,total)/total*1000);
  g.fillStyle='#fffdf4';g.fillRect(0,0,W,H);
  g.strokeStyle='#e3dcc6';g.lineWidth=1;
  for(let y=70;y<H-90;y+=34){g.beginPath();g.moveTo(40,y);g.lineTo(W-40,y);g.stroke()}
@@ -88,7 +92,7 @@ function frame(now){
  flat.forEach((s,i)=>{
   const t=(el-i*(DUR+GAPMS))/DUR;
   if(t>=1){doneStrokes++;drawStroke(s.li,s.pts,1,revealed?'#23201a':'#d8d2c0',revealed?5:2)}
-  else if(t>0){curLi=s.li;tip=drawStroke(s.li,s.pts,t,revealed?'#23201a':'#b9b29c',revealed?5:2.5)}
+  else if(t>0){curLi=s.li;tip=drawStroke(s.li,s.pts,t,revealed?'#23201a':(mode==='audio'?'rgba(0,0,0,0)':'#b9b29c'),revealed?5:2.5)}
  });
  if(tip&&el<total){
   const[x,y]=tip;
@@ -107,7 +111,7 @@ function frame(now){
   g.fillStyle=active?'#0f766e':'#c9c2ab';g.fillRect(x,wy-h/2,3,h);
  }
  g.fillStyle='#8a8271';g.font='700 11px ui-monospace,monospace';
- g.fillText('AUDIO: GESEKAN PENA DI KERTAS',40,wy-34);
+ g.fillText(mode==='video'?'AUDIO DIMATIKAN (mode video saja)':'AUDIO: GESEKAN PENA DI KERTAS',40,wy-34); if(mode==='video'){g.fillStyle='rgba(236,231,216,.85)';g.fillRect(40,wy-26,W-80,52)}
  updatePanel(doneStrokes,el);
  requestAnimationFrame(frame);
 }
@@ -122,6 +126,7 @@ function updatePanel(done,el){
   return `<div class="row ${on&&L.conf<.65?'low':''}"><span>huruf ${i+1}</span><span class="meter"><i style="width:${pct}%"></i></span><span>${on?pct+'%':'…'}</span></div>
   <div class="row" style="border:0;padding-top:0;color:#8a8271"><span></span><span>alternatif: ${on?L.alt:'—'}</span><span></span></div>`;
  }).join('');
+ document.getElementById('log').innerHTML=flat.map((st,i)=>{const t0=(i*(DUR+GAPMS)/1000).toFixed(1);const dn=i<done;return `<div>${dn?'✓':'·'} ${t0}s goresan ${i+1} → huruf ${st.li+1}${dn?' selesai':''}</div>`}).join('')+`<div style="color:#c2410c">mode ${mode}: ${mode==='gabungan'?'audio+video (benchmark: sering menurunkan model)':mode==='audio'?'hanya gesekan, tanpa gerak':'hanya gerak, tanpa suara'}</div>`;
  document.getElementById('status').textContent=el>=total
   ?'selesai · 6 goresan · transkrip tebakan: PENA (A ambigu)'
   :`goresan ${Math.min(done+1,6)}/6 · mendengar gesekan…`;
@@ -130,5 +135,12 @@ document.getElementById('replay').onclick=()=>{start=performance.now();lastDone=
  document.getElementById('reveal').textContent='Ungkap kata asli'};
 document.getElementById('reveal').onclick=e=>{revealed=!revealed;lastDone=-1;
  e.target.textContent=revealed?'Sembunyikan tinta lagi':'Ungkap kata asli'};
+scrubEl=document.getElementById('scrub');
+scrubEl.oninput=e=>{const t=e.target.value/1000*total;start=performance.now()-t/speed;pauseAt=t;lastDone=-1};
+document.getElementById('playpause').onclick=e=>{paused=!paused;if(paused)pauseAt=(performance.now()-start)*speed;else start=performance.now()-pauseAt/speed;e.target.textContent=paused?'▶ Putar':'⏸ Jeda'};
+document.getElementById('speed').onchange=e=>{const now=performance.now(),el=paused?pauseAt:now-start;speed=+e.target.value;start=now-el/speed;pauseAt=el/speed};
+document.getElementById('mode').onchange=e=>{mode=e.target.value;lastDone=-1};
+// kecepatan diterapkan lewat skala waktu frame
+const _raf=requestAnimationFrame;
 requestAnimationFrame(frame);
 </script></body></html>

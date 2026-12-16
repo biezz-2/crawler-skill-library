@@ -1,126 +1,413 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Convex Best Practices — demo CSL</title><style>
-:root{--paper:#f1eef8;--ink:#221a38;--acc:#6d3fd4;--acc2:#c4a8ff;--card:#fdfcff;--line:#d6cdee;--mut:#625a7d;--stage:#1b1035;--stageink:#f0eaff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+<title>Convex Best Practices — Auditor Kode · demo CSL</title>
+<style>
+:root{--bg:#0e0b16;--panel:#171126;--panel2:#1e1733;--line:#32265a;--ink:#f0eaff;--mut:#a99fd0;--acc:#a678ff;--ok:#3ddc97;--warn:#ffb454;--err:#ff6b81;--code:#120d20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1240px;margin:auto;padding:20px 26px}
 .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
 .badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+h1{font-size:clamp(26px,4vw,40px);margin:8px 0 6px;line-height:1.08}
+.sub{color:var(--mut);max-width:940px;line-height:1.55;margin:0}
+.sub code,footer code{color:var(--acc);font-family:ui-monospace,monospace;font-size:.92em}
+.zen{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.zen span{font:600 12px ui-monospace,monospace;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;color:var(--mut)}
+.zen b{color:var(--acc)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 14px}
+button{font:600 14px system-ui,sans-serif;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button.act{background:var(--acc);border-color:var(--acc);color:#160d2b}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:15px;padding-right:15px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 12px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.filebar{display:flex;justify-content:space-between;gap:10px;font:12px ui-monospace,monospace;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
+.editor{display:flex;background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gutter{padding:14px 0;text-align:right;font:13px/1.55 ui-monospace,monospace;color:#5f5490;user-select:none;min-width:44px;border-right:1px solid var(--line);overflow:hidden}
+.gutter div{padding:0 10px 0 0}.gutter div.hl{background:rgba(255,107,129,.22);color:#ffd7dd;font-weight:700}
+textarea{flex:1;min-width:0;min-height:460px;background:transparent;border:0;outline:0;resize:vertical;color:#e9e2ff;padding:14px 16px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:auto}
+.score{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.ring{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),#2a1f4d 0)}
+.ring i{width:72px;height:72px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:800 24px ui-monospace,monospace;font-style:normal}
+.score p{margin:2px 0;color:var(--mut);line-height:1.5;font-size:14px}.score b{color:var(--ink)}
+.finding{width:100%;text-align:left;border-radius:12px;padding:12px 14px;margin:0 0 10px;display:block;font-weight:400}
+.finding .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sev{font:700 10px ui-monospace,monospace;letter-spacing:.1em;border-radius:5px;padding:2px 7px;text-transform:uppercase}
+.sev.error{background:rgba(255,107,129,.18);color:var(--err)}.sev.warn{background:rgba(255,180,84,.16);color:var(--warn)}
+.finding code{font:12px ui-monospace,monospace;color:var(--acc)}
+.finding .ln{font:12px ui-monospace,monospace;color:var(--mut);margin-left:auto}
+.finding p{margin:7px 0 0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.finding.sel{border-color:var(--acc);background:#241a45}
+.empty{border:1px dashed var(--ok);border-radius:12px;padding:16px;color:var(--ok);line-height:1.55}
+.fix{margin-top:14px;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fix h4{margin:0 0 8px;font-size:14px}.fix p{margin:0 0 10px;color:var(--mut);font-size:13.5px;line-height:1.55}
+.fix pre{margin:0;overflow:auto;font:12.5px/1.55 ui-monospace,monospace;color:#cdbfff;white-space:pre}
+.rules{display:grid;gap:7px;margin-top:4px}
+.rule{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:var(--mut);line-height:1.45}
+.rule .st{font:700 11px ui-monospace,monospace;flex:0 0 52px}
+.rule.pass .st{color:var(--ok)}.rule.fail .st{color:var(--err)}.rule.na .st{color:#6b5fa3}
+.rule code{color:var(--ink);font-family:ui-monospace,monospace;font-size:12.5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:920px){.cols{grid-template-columns:1fr}}
+.note{color:var(--mut);font-size:13.5px;line-height:1.6}.note a{color:var(--acc)}
+footer{color:var(--mut);font-size:13px;line-height:1.65;padding-top:4px}footer a{color:var(--acc)}
+@media(max-width:560px){.cat{display:block;margin-bottom:8px}.badge{margin-left:0}textarea{font-size:12px;padding:12px 10px}.gutter{min-width:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Convex Best Practices</h1><p class="sub">Panduan membangun aplikasi Convex siap produksi: organisasi fungsi, pola query, validasi argumen/return, TypeScript, penanganan error, optimistic concurrency control, dan filosofi Zen of Convex. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Convex · Zen of Convex · OCC</div>
-<h2>Fungsi terorganisasi, query tervalidasi</h2>
+<h1>Convex Best Practices — auditor kode</h1>
+<p class="sub">Skill ini bukan daftar tips untuk dibaca sekilas: ia aturan yang ditegakkan
+<code>@convex-dev/eslint-plugin</code> plus pola produksi (validator args/returns, indeks,
+<code>ConvexError</code>, OCC, internal vs publik). Tempel kode Convex-mu di editor, audit
+menjalankan aturan skill itu baris demi baris, lalu terapkan perbaikan amannya.</p>
+<div class="zen" aria-label="Zen of Convex">
+<span><b>1</b> Convex urus yang sulit</span><span><b>2</b> Fungsi adalah API</span>
+<span><b>3</b> Skema adalah kebenaran</span><span><b>4</b> TypeScript di mana-mana</span>
+<span><b>5</b> Query itu reaktif</span></div></header>
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Organisasi fungsi</b><span>query/mutation/action terpisah jelas</span></div></div><div class="item"><span class="n">2</span><div><b>Validasi argumen &amp; return</b><span>skema di setiap fungsi publik</span></div></div><div class="item"><span class="n">3</span><div><b>Pola query</b><span>indeks, bukan pindai penuh</span></div></div><div class="item"><span class="n">4</span><div><b>Konflik tulis (OCC)</b><span>hindari tulis yang saling menimpa</span></div></div><div class="item"><span class="n">5</span><div><b>Internal vs publik</b><span>fungsi internal tidak terekspos klien</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main>
+<div class="toolbar" role="tablist" aria-label="Contoh kode">
+<button type="button" data-preset="buruk" class="act">Kode bermasalah</button>
+<button type="button" data-preset="crud">CRUD sesuai skill</button>
+<button type="button" data-preset="occ">OCC &amp; konflik tulis</button>
+<span style="flex:1"></span>
+<button type="button" id="fixall">Terapkan perbaikan aman</button>
+<button type="button" id="audit" class="act">Audit ulang</button>
+</div>
+
+<div class="grid">
+<section class="card">
+<div class="filebar"><span id="filename">convex/tasks.ts — sunting bebas, audit berjalan otomatis</span><span id="loc"></span></div>
+<div class="editor"><div class="gutter" id="gutter" aria-hidden="true"></div>
+<textarea id="code" spellcheck="false" aria-label="Kode Convex yang diaudit"></textarea></div>
+<p class="note" style="margin:12px 0 0">Analisis statis lokal di browser (heuristik regex per
+aturan skill, bukan parser TypeScript penuh dan bukan backend Convex). Klik temuan untuk
+melompat ke barisnya.</p>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Baca Zen of Convex sebagai kompas desain</li><li>Organisasi fungsi per domain</li><li>Validasi argumen dan nilai return</li><li>Tulis query berbasis indeks</li><li>Pisahkan fungsi internal dari publik</li></ol>
-<div class="note"><b>Contoh pakai.</b> CRUD tugas dengan validasi skema dan query berindeks per pemilik.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada backend Convex yang dijalankan; demo memetakan lima keputusan arsitekturnya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
+
+<section class="card" aria-live="polite">
+<h3>Hasil audit</h3>
+<div class="score"><div class="ring" id="ring"><i id="score">–</i></div>
+<p id="summary">Memuat…</p></div>
+<div id="findings"></div>
+<div class="fix" id="fixbox" hidden><h4 id="fixtitle"></h4><p id="fixwhy"></p><pre id="fixcode"></pre></div>
+</section>
+</div>
+
+<div class="cols">
+<section class="card"><h3>Daftar periksa aturan skill</h3><div class="rules" id="rules"></div></section>
+<section class="card"><h3>Di luar kode: aturan agen &amp; rujukan</h3>
+<p class="note">Dua aturan skill tidak bisa diaudit dari potongan kode: <b>jangan jalankan
+<code>npx convex deploy</code></b> dan <b>jangan jalankan perintah git</b> kecuali diperintah
+eksplisit. Sebelum implementasi, skill mewajibkan membaca dokumentasi terbaru, bukan
+mengasumsikan: <a href="https://docs.convex.dev/understanding/best-practices/">best practices</a>,
+<a href="https://docs.convex.dev/functions/error-handling">error handling</a>,
+<a href="https://docs.convex.dev/error#1">write conflicts</a>,
+<a href="https://docs.convex.dev/eslint">ESLint plugin</a>,
+<a href="https://docs.convex.dev/llms.txt">llms.txt</a>.</p>
+<p class="note"><b>Deviasi demo.</b> Tidak ada deployment Convex yang dijalankan; yang
+direplikasi 1:1 adalah himpunan aturannya (4 aturan ESLint + validator, indeks, error,
+OCC, internal/publik, TypeScript) sebagai auditor yang benar-benar memeriksa kode masukan.
+Contoh kode preset ditulis orisinal untuk demo ini.</p>
+<p class="note"><b>Lisensi.</b> Repo sumber tanpa lisensi eksplisit (tanpa LICENSE,
+terverifikasi 2026-12-16) — ringkasan orisinal + atribusi, teks sumber tidak disalin.</p>
+</section></div>
+</main>
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/convex-best-practices">github.com/julianromli/ai-skills/skills/convex-best-practices</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/convex-best-practices.md.</footer>
+(SKILL.md dibaca ulang 2026-12-16). Demo implementasi orisinal perpustakaan; bukan salinan
+kode/teks sumber. Dossier: research/convex-best-practices.md.</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+/* ===== Auditor: aturan diturunkan dari SKILL.md sumber ===== */
+const RULES=[
+ {id:"old-syntax",code:"no-old-registered-function-syntax",label:"Sintaks objek dengan handler, bukan fungsi lama"},
+ {id:"args",code:"require-argument-validators",label:"args: {} di semua fungsi terdaftar"},
+ {id:"returns",code:"returns validator",label:"Validator returns di semua fungsi"},
+ {id:"table-ids",code:"explicit-table-ids",label:"Nama tabel eksplisit di operasi db"},
+ {id:"runtime",code:"import-wrong-runtime",label:"Tanpa impor Node di runtime Convex"},
+ {id:"index",code:"withIndex",label:"Indeks, bukan .filter() memindai tabel"},
+ {id:"convex-error",code:"ConvexError",label:"Error untuk pengguna memakai ConvexError"},
+ {id:"null",code:"null check",label:"Hasil db.get diperiksa null sebelum dipakai"},
+ {id:"occ-read",code:"OCC: patch langsung",label:"Tidak membaca dulu bila bisa patch langsung"},
+ {id:"idempotent",code:"OCC: idempoten",label:"Mutation aman diulang (early return)"},
+ {id:"parallel",code:"OCC: Promise.all",label:"Update independen paralel, bukan await berurutan"},
+ {id:"internal",code:"internal vs publik",label:"Operasi sensitif memakai fungsi internal"},
+ {id:"types",code:"Id<T> / Doc<T>",label:"ID bertipe v.id()/Id<>, bukan string/any"},
+];
+const PRESETS={
+buruk:`import { query, mutation } from "./_generated/server";
+import { v } from "convex/values";
+import { readFileSync } from "fs";
+
+export const listMine = query(async (ctx, args) => {
+  const all = await ctx.db.query("tasks").collect();
+  return all.filter((t) => t.ownerId === args.ownerId);
+});
+
+export const rename = mutation({
+  handler: async (ctx, args) => {
+    const task = await ctx.db.get(args.taskId);
+    if (task.title === args.title) return;
+    await ctx.db.patch(args.taskId, { title: args.title });
+  },
+});
+
+export const finish = mutation({
+  args: { taskId: v.string() },
+  handler: async (ctx, args) => {
+    const task = await ctx.db.get(args.taskId);
+    if (!task) throw new Error("Task not found");
+    await ctx.db.patch(args.taskId, { status: "completed" });
+  },
+});
+
+export const purgeAll = mutation({
+  args: {},
+  handler: async (ctx) => {
+    for (const t of await ctx.db.query("tasks").collect()) {
+      await ctx.db.delete(t._id);
+    }
+  },
+});
+`,
+crud:`import { query, mutation, internalMutation } from "./_generated/server";
+import { v, ConvexError } from "convex/values";
+
+const taskOut = v.object({
+  _id: v.id("tasks"),
+  _creationTime: v.number(),
+  title: v.string(),
+  completed: v.boolean(),
+  ownerId: v.id("users"),
+});
+
+export const listMine = query({
+  args: { ownerId: v.id("users") },
+  returns: v.array(taskOut),
+  handler: async (ctx, args) => {
+    return await ctx.db
+      .query("tasks")
+      .withIndex("by_owner", (q) => q.eq("ownerId", args.ownerId))
+      .order("desc")
+      .collect();
+  },
+});
+
+export const create = mutation({
+  args: { title: v.string(), ownerId: v.id("users") },
+  returns: v.id("tasks"),
+  handler: async (ctx, args) => {
+    return await ctx.db.insert("tasks", {
+      title: args.title,
+      completed: false,
+      ownerId: args.ownerId,
+    });
+  },
+});
+
+export const rename = mutation({
+  args: { taskId: v.id("tasks"), title: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const task = await ctx.db.get("tasks", args.taskId);
+    if (!task) {
+      throw new ConvexError({ code: "NOT_FOUND", message: "Task not found" });
+    }
+    await ctx.db.patch("tasks", args.taskId, { title: args.title });
+    return null;
+  },
+});
+
+export const purgeAll = internalMutation({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx) => {
+    const rows = await ctx.db.query("tasks").collect();
+    await Promise.all(rows.map((t) => ctx.db.delete("tasks", t._id)));
+    return null;
+  },
+});
+`,
+occ:`import { mutation } from "./_generated/server";
+import { v } from "convex/values";
+
+// Idempoten: retry setelah konflik OCC tidak menulis ulang.
+export const complete = mutation({
+  args: { taskId: v.id("tasks") },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const task = await ctx.db.get("tasks", args.taskId);
+    if (!task || task.status === "completed") return null;
+    await ctx.db.patch("tasks", args.taskId, {
+      status: "completed",
+      completedAt: Date.now(),
+    });
+    return null;
+  },
+});
+
+// Patch langsung tanpa membaca: jendela konflik lebih kecil.
+export const editNote = mutation({
+  args: { id: v.id("notes"), content: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    await ctx.db.patch("notes", args.id, { content: args.content });
+    return null;
+  },
+});
+
+// Belum optimal: await berurutan di dalam loop.
+export const reorder = mutation({
+  args: { itemIds: v.array(v.id("items")) },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    for (let i = 0; i < args.itemIds.length; i++) {
+      await ctx.db.patch("items", args.itemIds[i], { order: i });
+    }
+    return null;
+  },
+});
+`};
+function lineOf(code,idx){return code.slice(0,idx).split("\n").length}
+function fnBlocks(code){
+  const out=[];const re=/export const (\w+)\s*=\s*(internalQuery|internalMutation|internalAction|query|mutation|action)\s*\(/g;let m;
+  while((m=re.exec(code))){
+    let depth=0,end=code.length;
+    for(let i=m.index;i<code.length;i++){const c=code[i];if(c==="("||c==="{")depth++;if(c===")"||c==="}"){depth--;if(depth===0&&i>m.index){end=i+1;break}}}
+    out.push({name:m[1],kind:m[2],start:m.index,end,body:code.slice(m.index,end),line:lineOf(code,m.index)});
+  }return out;
+}
+const FIX={
+ "old-syntax":{t:"Pakai sintaks objek",w:"Plugin ESLint mewajibkan bentuk objek agar args/returns bisa divalidasi saat build.",c:`export const listMine = query({\n  args: { ownerId: v.id("users") },\n  returns: v.array(taskOut),\n  handler: async (ctx, args) => { /* ... */ },\n});`},
+ "args":{t:"Tambahkan validator args",w:"Tanpa args, klien bisa mengirim apa saja; args:{} pun wajib untuk fungsi tanpa argumen.",c:`args: { taskId: v.id("tasks"), title: v.string() },`},
+ "returns":{t:"Tambahkan validator returns",w:"Return validator mengunci kontrak API dan menangkap kebocoran field internal.",c:`returns: v.null(), // atau v.id("tasks"), v.array(...), v.union(..., v.null())`},
+ "table-ids":{t:"Sebutkan nama tabel",w:"explicit-table-ids: operasi db menyebut tabelnya agar Id dari tabel lain tertolak tipe.",c:`await ctx.db.get("tasks", args.taskId);\nawait ctx.db.patch("tasks", args.taskId, { title });`},
+ "runtime":{t:"Pindahkan ke action Node",w:"Query/mutation berjalan di runtime Convex, bukan Node; impor fs/path hanya di action \"use node\".",c:`"use node";\n// file action terpisah, dipanggil dari mutation lewat scheduler`},
+ "index":{t:"Definisikan indeks lalu withIndex",w:".filter() membaca seluruh tabel; indeks membaca hanya baris yang cocok dan tetap reaktif.",c:`// schema.ts: .index("by_owner", ["ownerId"])\n.withIndex("by_owner", (q) => q.eq("ownerId", args.ownerId))`},
+ "convex-error":{t:"Lempar ConvexError",w:"Error biasa tersamar jadi \"Server Error\" di klien; ConvexError membawa code+message yang aman ditampilkan.",c:`throw new ConvexError({ code: "NOT_FOUND", message: "Task not found" });`},
+ "null":{t:"Periksa null dulu",w:"Id bisa menunjuk dokumen yang sudah terhapus; db.get mengembalikan null, bukan melempar.",c:`const task = await ctx.db.get("tasks", args.taskId);\nif (!task) throw new ConvexError({ code: "NOT_FOUND", message: "..." });`},
+ "occ-read":{t:"Patch langsung bila bisa",w:"Membaca lalu menulis memperlebar jendela konflik OCC; patch langsung melempar sendiri bila dokumen tidak ada.",c:`await ctx.db.patch("notes", args.id, { content: args.content });`},
+ "idempotent":{t:"Buat mutation idempoten",w:"Convex mengulang mutation saat konflik tulis; early return membuat pengulangan tidak berefek ganda.",c:`if (!task || task.status === "completed") return null;`},
+ "parallel":{t:"Paralelkan dengan Promise.all",w:"Update independen yang di-await berurutan menahan transaksi lebih lama dan mengundang konflik.",c:`await Promise.all(ids.map((id, i) =>\n  ctx.db.patch("items", id, { order: i })));`},
+ "internal":{t:"Jadikan fungsi internal",w:"Fungsi publik terekspos ke semua klien; operasi sensitif harus internalMutation/internalQuery.",c:`export const purgeAll = internalMutation({ args: {}, returns: v.null(), handler });`},
+ "types":{t:"Pakai v.id() / Id<T>",w:"v.string() menerima id tabel mana pun; v.id(\"tasks\") dan Id<\"tasks\"> mengunci tabelnya di tipe.",c:`args: { taskId: v.id("tasks") }\ntype TaskId = Id<"tasks">; type Task = Doc<"tasks">;`},
+};
+function audit(code){
+  const findings=[];const add=(rule,sev,idx,msg)=>findings.push({rule,sev,line:lineOf(code,idx),msg});
+  const fns=fnBlocks(code);
+  let m;
+  const nodeRe=/from\s+["'](node:)?(fs|path|os|child_process|crypto)["']/g;
+  while((m=nodeRe.exec(code)))add("runtime","error",m.index,`Impor Node "${m[2]}" di runtime Convex — pindahkan ke action "use node".`);
+  for(const f of fns){
+    const head=f.body.slice(0,Math.min(f.body.length,400));
+    if(new RegExp(f.kind+"\\s*\\(\\s*(async\\s*)?\\(").test(f.body)||new RegExp(f.kind+"\\s*\\(\\s*async").test(f.body))
+      add("old-syntax","error",f.start,`"${f.name}" memakai sintaks fungsi lama; ubah ke objek { args, returns, handler }.`);
+    else{
+      if(!/\bargs\s*:/.test(head))add("args","error",f.start,`"${f.name}" tanpa validator args (wajib, termasuk args: {}).`);
+      if(!/\breturns\s*:/.test(f.body.split("handler")[0]))add("returns","error",f.start,`"${f.name}" tanpa validator returns.`);
+    }
+    if(!f.kind.startsWith("internal")&&/(purge|deleteAll|admin|wipe|reset)/i.test(f.name))
+      add("internal","error",f.start,`"${f.name}" terdengar sensitif tetapi publik — jadikan internal${f.kind==="query"?"Query":"Mutation"}.`);
+    const getM=/ctx\.db\.get\(\s*("[^"]+"\s*,\s*)?([^)]+)\)/.exec(f.body);
+    const hasPatch=/ctx\.db\.patch\(/.test(f.body);
+    const hasNullCheck=/if\s*\(\s*!/.test(f.body);
+    if(getM&&hasPatch&&!hasNullCheck&&!/status|completed/.test(f.body))
+      add("occ-read","warn",f.start+getM.index,`"${f.name}" membaca sebelum patch tanpa perlu — patch langsung mempersempit jendela konflik OCC.`);
+    if(/status:\s*"completed"|completed:\s*true/.test(f.body)&&!/if\s*\([^)]*(completed|status)/.test(f.body))
+      add("idempotent","warn",f.start,`"${f.name}" menandai selesai tanpa early return — retry OCC menulis ulang.`);
+    const loopM=/for\s*\([^)]*\)\s*\{[^}]*await\s+ctx\.db\./s.exec(f.body);
+    if(loopM)add("parallel","warn",f.start+loopM.index,`"${f.name}" await operasi db berurutan di loop — pakai Promise.all.`);
+  }
+  const dbRe=/ctx\.db\.(get|patch|delete|replace)\(\s*(?!")/g;
+  while((m=dbRe.exec(code)))add("table-ids","error",m.index,`db.${m[1]} tanpa nama tabel eksplisit (explicit-table-ids).`);
+  const filterRe=/\.filter\(/g;
+  while((m=filterRe.exec(code)))add("index","error",m.index,".filter() memindai hasil query — definisikan indeks di skema dan pakai withIndex.");
+  const errRe=/throw new Error\(/g;
+  while((m=errRe.exec(code)))add("convex-error","warn",m.index,"throw new Error tersamar di klien — pakai ConvexError({code, message}).");
+  const getVarRe=/const (\w+) = await ctx\.db\.get\(/g;
+  while((m=getVarRe.exec(code))){
+    let rest=code.slice(m.index,m.index+900);const nx=rest.indexOf("\nexport const",10);if(nx>0)rest=rest.slice(0,nx);
+    const use=new RegExp("\\b"+m[1]+"\\.[A-Za-z]").exec(rest.slice(m[0].length));
+    const guard=new RegExp("if\\s*\\(\\s*!"+m[1]+"\\b|"+m[1]+"\\s*\\?\\.|"+m[1]+"\\s*&&").test(rest);
+    if(use&&!guard)add("null","error",m.index,`"${m[1]}" dari db.get dipakai tanpa pemeriksaan null.`);
+  }
+  const idStrRe=/(\w*[Ii]d)\s*:\s*v\.string\(\)/g;
+  while((m=idStrRe.exec(code)))add("types","warn",m.index,`"${m[1]}" divalidasi v.string() — pakai v.id("tabel").`);
+  const anyRe=/:\s*any\b/g;
+  while((m=anyRe.exec(code)))add("types","warn",m.index,"Tipe any membuang keamanan tipe ujung-ke-ujung (Id<T>/Doc<T>).");
+  findings.sort((a,b)=>a.line-b.line);
+  const errs=findings.filter(f=>f.sev==="error").length,warns=findings.length-errs;
+  const score=Math.max(0,100-errs*11-warns*6);
+  const failed=new Set(findings.map(f=>f.rule));
+  const applicable=new Set(RULES.map(r=>r.id));
+  if(!fns.length){applicable.delete("args");applicable.delete("returns");applicable.delete("old-syntax");applicable.delete("internal")}
+  return {findings,score,errs,warns,failed,applicable,fns:fns.length};
+}
+function autofix(code){
+  let out=code,n=0;
+  out=out.replace(/throw new Error\("([^"]+)"\)/g,(s,msg)=>{n++;return `throw new ConvexError({ code: "ERROR", message: "${msg}" })`});
+  if(n&&!/ConvexError/.test(code))out=out.replace(/(import \{[^}]*\} from "convex\/values";)/,'$1\nimport { ConvexError } from "convex/values";');
+  if(n&&!/from "convex\/values"/.test(out))out='import { ConvexError } from "convex/values";\n'+out;
+  out=out.replace(/ctx\.db\.(get|patch|delete|replace)\(\s*(args\.(\w+?)Id|(\w+?)\._id)/g,(s,op,arg,a,b)=>{
+    const base=(a||b||"").replace(/s$/,"");if(base.length<3)return s;n++;return `ctx.db.${op}("${base}s", ${arg}`});
+  out=out.replace(/(export const \w+ = (?:query|mutation|action|internalQuery|internalMutation|internalAction)\(\{\n)(\s*)(handler:)/g,(s,h,sp,hd)=>{n++;return h+sp+"args: {},\n"+sp+"returns: v.null(),\n"+sp+hd});
+  out=out.replace(/(args: \{[^}]*\},\n)(\s*)(handler:)/g,(s,h,sp,hd)=>{n++;return h+sp+"returns: v.null(),\n"+sp+hd});
+  return {code:out,n};
+}
+/* ===== UI ===== */
+const $=s=>document.querySelector(s);
+const ta=$("#code"),gut=$("#gutter");let selLine=-1,last=null;
+function renderGutter(){
+  const lines=ta.value.split("\n").length;
+  gut.innerHTML=Array.from({length:lines},(_,i)=>`<div class="${i+1===selLine?"hl":""}">${i+1}</div>`).join("");
+  gut.scrollTop=ta.scrollTop;$("#loc").textContent=lines+" baris";
+}
+function run(){
+  last=audit(ta.value);renderGutter();
+  const {findings,score,errs,warns,failed,applicable,fns}=last;
+  $("#score").textContent=score;
+  const ring=$("#ring");ring.style.setProperty("--p",score);
+  ring.style.background=`conic-gradient(${score>=85?"var(--ok)":score>=55?"var(--warn)":"var(--err)"} ${score}%,#2a1f4d 0)`;
+  $("#summary").innerHTML=`<b>${fns} fungsi terdaftar</b> diaudit terhadap ${RULES.length} aturan skill.<br>`+
+    (findings.length?`<b>${errs} error</b> · <b>${warns} peringatan</b>. Skor = 100 − 11×error − 6×peringatan.`
+      :`<b>Bersih.</b> Semua aturan yang berlaku lolos — pola ini siap produksi menurut skill.`);
+  $("#findings").innerHTML=findings.length?findings.map((f,i)=>
+    `<button type="button" class="finding" data-i="${i}"><span class="top">`+
+    `<span class="sev ${f.sev}">${f.sev==="error"?"error":"peringatan"}</span>`+
+    `<code>${RULES.find(r=>r.id===f.rule).code}</code><span class="ln">baris ${f.line}</span></span>`+
+    `<p>${f.msg}</p></button>`).join("")
+    :`<div class="empty">Tidak ada temuan. Validator lengkap, query berindeks, error bertipe, operasi sensitif internal.</div>`;
+  document.querySelectorAll(".finding").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".finding").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+    const f=findings[+b.dataset.i];selLine=f.line;renderGutter();
+    const lines=ta.value.split("\n");const pos=lines.slice(0,f.line-1).join("\n").length+(f.line>1?1:0);
+    ta.focus();ta.setSelectionRange(pos,pos+lines[f.line-1].length);
+    ta.scrollTop=Math.max(0,(f.line-4)*20.15);gut.scrollTop=ta.scrollTop;
+    const fx=FIX[f.rule];$("#fixbox").hidden=false;$("#fixtitle").textContent="Perbaikan: "+fx.t;
+    $("#fixwhy").textContent=fx.w;$("#fixcode").textContent=fx.c;
+  }));
+  $("#rules").innerHTML=RULES.map(r=>{
+    const st=!applicable.has(r.id)?"na":failed.has(r.id)?"fail":"pass";
+    return `<div class="rule ${st}"><span class="st">${st==="pass"?"LOLOS":st==="fail"?"GAGAL":"—"}</span><span><code>${r.code}</code> — ${r.label}</span></div>`}).join("");
+  $("#fixall").disabled=!findings.some(f=>["convex-error","table-ids","args","returns"].includes(f.rule));
+}
+let deb;ta.addEventListener("input",()=>{selLine=-1;$("#fixbox").hidden=true;renderGutter();clearTimeout(deb);deb=setTimeout(run,350)});
+ta.addEventListener("scroll",()=>{gut.scrollTop=ta.scrollTop});
+$("#audit").addEventListener("click",run);
+$("#fixall").addEventListener("click",()=>{
+  const r=autofix(ta.value);
+  if(r.n){ta.value=r.code;selLine=-1;run();
+    $("#summary").innerHTML+=`<br><b>${r.n} perbaikan aman diterapkan</b> (validator kosong, nama tabel dari nama Id, ConvexError). Sisanya butuh keputusan desain — klik temuannya.`;}
+});
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-preset]").forEach(x=>x.classList.remove("act"));b.classList.add("act");
+  ta.value=PRESETS[b.dataset.preset];selLine=-1;$("#fixbox").hidden=true;ta.scrollTop=0;run();
+}));
+const q=new URLSearchParams(location.search);
+ta.value=PRESETS[q.get("preset")]||PRESETS.buruk;
+document.querySelectorAll("[data-preset]").forEach(x=>x.classList.toggle("act",x.dataset.preset===(q.get("preset")||"buruk")));
+run();if(q.get("fix")==="1")$("#fixall").click();
+window.__audit=audit;window.__autofix=autofix;window.__PRESETS=PRESETS;
 </script></body></html>

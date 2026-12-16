@@ -1,216 +1,322 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nano Banana Prompt Recommend Skill — agen pencari prompt (rekreasi)</title>
+<title>nano-banana-pro-prompts-recommend-skill — sesi agen (rekreasi)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101820;color:#e8eef4;font-family:Verdana,Geneva,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:20px 20px 44px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#8fa8bc}
-.badge{background:#ffd94d;color:#241d0e;border-radius:99px;padding:6px 14px}
-h1{font-family:Georgia,serif;font-size:clamp(27px,3.6vw,38px);line-height:1.04;margin:11px 0 6px}h1 em{color:#ffd94d}
-.lede{font-size:14.5px;line-height:1.55;max-width:56em;color:#c4d4e2;margin:0}
-.flow{display:flex;flex-wrap:wrap;border:1.5px solid #35506a;margin:14px 0;background:#0c141c}
-.step{flex:1 1 130px;padding:9px 11px;border-right:1px dashed #35506a;font-size:12px;line-height:1.4;color:#a9bfd2}
-.step:last-child{border:0}.step b{display:block;color:#ffd94d;font-size:12.5px;margin-bottom:2px}
-.ask{display:flex;gap:10px;flex-wrap:wrap}
-input[type=text],textarea,select{padding:13px 16px;border:2px solid #35506a;border-radius:12px;background:#0c141c;color:#fff;font:15px Verdana,sans-serif}
-input[type=text]{flex:1 1 320px}textarea{width:100%;min-height:84px;resize:vertical}
-.go{background:#ffd94d;color:#241d0e;border:0;border-radius:12px;padding:13px 24px;font:700 15px Verdana,sans-serif;cursor:pointer}
-.ghost{background:transparent;color:#c4d4e2;border:1.5px solid #35506a;border-radius:12px;padding:13px 18px;font:700 13.5px Verdana,sans-serif;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffd94d;outline-offset:2px}
-.ex{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 2px}
-.ex button{border:1.5px solid #35506a;background:transparent;color:#c4d4e2;border-radius:99px;padding:7px 13px;font:12.5px Verdana,sans-serif;cursor:pointer}
-.ex button:hover{border-color:#ffd94d;color:#ffd94d}
-.illus{display:none;margin-top:12px;border:1.5px dashed #35506a;padding:14px;background:#0c141c}
-.illus.open{display:block}.illus p{margin:0 0 9px;font-size:13.5px;color:#a9bfd2;line-height:1.55}
-.banner{display:none;margin-top:14px;border-left:5px solid #ffd94d;background:#1a1608;padding:11px 15px;font-size:13.5px;line-height:1.55;color:#ffe9a3}
-.banner.show{display:block}
-.clarify{display:none;margin-top:14px;border:2px dashed #35506a;padding:16px;background:#0c141c}
-.clarify.show{display:block}.clarify h2{font-family:Georgia,serif;margin:0 0 6px;font-size:20px;color:#ffd94d}
-.clarify p{margin:0 0 10px;font-size:13.5px;color:#a9bfd2;line-height:1.55}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
-.card{border:2px solid #35506a;background:#16222e;padding:12px;color:inherit;transition:border-color .2s,box-shadow .2s}
-.card.sel{border-color:#ffd94d;box-shadow:4px 4px 0 #8a6d1f}
-.rank{font:700 11px ui-monospace,monospace;letter-spacing:.13em;color:#ffd94d;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
-.sample{margin:10px 0;border:1.5px solid #35506a;position:relative;overflow:hidden}
-.sample svg{display:block;width:100%;height:82px}
-.sample figcaption{position:absolute;left:0;right:0;bottom:0;background:#0c141cd9;color:#ffd94d;font:700 10.5px ui-monospace,monospace;letter-spacing:.06em;padding:5px 9px}
-.card h3{font-family:Georgia,serif;font-size:19px;margin:4px 0 6px;line-height:1.25}
-.card p{font-size:13.5px;line-height:1.5;color:#c4d4e2;margin:0 0 9px}
-.preview{background:#0c141c;border:1px solid #35506a;padding:9px 11px;font:12px/1.55 ui-monospace,monospace;color:#ffe9a3;margin-bottom:9px}
-.preview small{display:block;color:#8fa8bc;margin-top:4px}
-.score{height:8px;background:#0c141c}.score i{display:block;height:100%;background:#7ac47a}
-.meta{font-size:12px;color:#8fa8bc;margin-top:8px;line-height:1.55}
-.meta .off{color:#5f7488;text-decoration:line-through}
-.pick{margin-top:11px;width:100%;background:transparent;border:2px solid #ffd94d;color:#ffd94d;border-radius:10px;padding:10px;font:700 13.5px Verdana,sans-serif;cursor:pointer}
-.pick:hover,.card.sel .pick{background:#ffd94d;color:#241d0e}
-.attrib{display:none;margin-top:13px;font-size:13px;color:#8fa8bc;border-top:1px dashed #35506a;padding-top:10px}
-.attrib.show{display:block}.attrib b{color:#c4d4e2}
-.remix{margin-top:16px;border:2px dashed #8a6d1f;background:#171208;padding:15px;display:none}
-.remix.open{display:block}.remix h2{font-family:Georgia,serif;margin:0 0 6px;font-size:23px}
-.remix p{color:#c8b083;line-height:1.55;margin:0;font-size:13.5px}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin-top:6px}
-.remix label{display:block;font-size:12.5px;color:#c8b083;margin:10px 0 5px}
-.remix input,.remix select{width:100%;padding:11px 13px;border:1.5px solid #8a6d1f;border-radius:10px;background:#100c06;color:#fff;font:14.5px Verdana,sans-serif}
-.remix code{display:block;margin-top:14px;background:#100c06;border:1px solid #8a6d1f;padding:14px;font:13px/1.65 ui-monospace,monospace;white-space:pre-wrap;color:#ffe9a3}
-.empty{border:2px dashed #35506a;padding:20px;margin-top:16px;display:none;line-height:1.6;color:#a9bfd2}
-.empty.show{display:block}.empty h2{font-family:Georgia,serif;color:#ffd94d;margin:0 0 8px;font-size:21px}
-.empty code{display:block;background:#0c141c;border:1px solid #35506a;padding:13px;font:13px/1.65 ui-monospace,monospace;white-space:pre-wrap;color:#ffe9a3;margin-top:11px}
-details.manifest{margin-top:20px;border:1.5px solid #35506a;padding:14px 17px;background:#0c141c}
-details.manifest summary{cursor:pointer;font:700 13px ui-monospace,monospace;letter-spacing:.08em;color:#ffd94d;text-transform:uppercase}
-.mrows{margin-top:12px}
-.mrow{display:grid;grid-template-columns:230px 1fr 70px;gap:12px;align-items:center;font-size:12.5px;padding:3px 0;color:#c4d4e2}
-.mrow .f{font-family:ui-monospace,monospace;font-size:11.5px;color:#8fa8bc}
-.bar{height:10px;background:#1d2c3a}.bar i{display:block;height:100%;background:#ffd94d}
-.notes{margin-top:16px;font-size:13px;line-height:1.65;color:#8fa8bc}
-.notes li{margin-bottom:5px}
-footer{margin-top:22px;font-size:13px;line-height:1.65;color:#8fa8bc}footer a{color:#ffd94d}
-@media(max-width:640px){.mrow{grid-template-columns:150px 1fr 56px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+:root{--ink:#211d16;--paper:#fffef0;--yel:#ffe66d;--mut:#6f675a;--line:#ddd5bd;--card:#fff}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:18px 18px 40px}
+.front{font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1.5px solid var(--ink);background:var(--card);padding:12px 16px;white-space:pre-wrap;word-break:break-word}
+.front b{background:var(--yel);padding:0 4px}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:16px 0 6px;letter-spacing:-.01em}
+h1 mark{background:var(--yel);padding:0 6px}
+.lede{max-width:62em;color:#463f33;margin:0 0 4px}
+.grid>*{min-width:0}.chat{min-width:0}.msg{min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;margin-top:16px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.chat{border:1.5px solid var(--ink);background:#fbf7e6;box-shadow:6px 6px 0 var(--yel)}
+.chatbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding:9px 14px;font:700 11.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--card)}
+.msgs{padding:16px 16px 6px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:92%;padding:12px 15px;border:1.5px solid var(--ink)}
+.msg.user{align-self:flex-end;background:var(--yel)}
+.msg.agent{align-self:flex-start;background:var(--card);width:100%}
+.msg .who{font:700 10.5px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.msg p{margin:0 0 8px}.msg p:last-child{margin-bottom:0}
+.trace{background:var(--ink);color:#f3ecd7;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:11px 14px;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+.trace .cmd{color:var(--yel)}
+.trace .dim{color:#b7ab8d}
+.trace .bad{color:#ffb59d}
+.rec{border:1.5px solid var(--ink);margin:12px 0;background:var(--card)}
+.rec.sel{outline:3px solid var(--yel);outline-offset:-3px}
+.rec .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px 0}
+.rec h3{margin:0;font-size:18px}
+.rec .cat{font:11px ui-monospace,monospace;color:var(--mut)}
+.sample{margin:10px 14px 0;border:1.5px solid var(--ink);position:relative;overflow:hidden;background:#eee}
+.sample svg{display:block;width:100%;height:168px}
+.sample figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(33,29,22,.88);color:var(--yel);font:700 10px ui-monospace,monospace;letter-spacing:.05em;padding:4px 9px}
+.rec .bd{padding:10px 14px 14px}
+.rec .bd p{margin:0 0 8px;font-size:14px}
+blockquote.pv{margin:0 0 8px;border-left:4px solid var(--yel);background:#fbf7e6;padding:8px 12px;font:13px/1.6 ui-monospace,monospace}
+.hits{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hits span{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:99px;padding:2px 9px;background:#fbf7e6}
+.refline{font-size:13.5px;margin:0 0 8px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);padding:10px 18px;font-weight:700}
+.btn:hover{background:#3a3428}
+.btn.yel{background:var(--yel);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.composer{border-top:1.5px solid var(--ink);background:var(--card);padding:14px 16px}
+.composer form{display:flex;gap:9px;flex-wrap:wrap}
+input[type=text],textarea,select{padding:11px 13px;border:1.5px solid var(--ink);background:var(--paper);font:inherit;color:var(--ink)}
+#q{flex:1 1 260px;min-width:0}
+textarea{width:100%;min-height:86px;resize:vertical;margin-top:9px;display:none}
+textarea.open{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chips button{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:6px 12px;font-size:12.5px}
+.chips button:hover{background:var(--yel)}
+.hint{font-size:12.5px;color:var(--mut);margin:9px 0 0}
+.foot{border-top:1px dashed var(--mut);margin-top:14px;padding-top:9px;font-size:13.5px}
+.side{display:flex;flex-direction:column;gap:16px}
+.panel{border:1.5px solid var(--ink);background:var(--card);padding:14px 16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel .sub{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.mrow{display:grid;grid-template-columns:1fr 64px;gap:4px 10px;font-size:12.5px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.mrow .f{font:11px ui-monospace,monospace;color:var(--mut)}
+.mrow .n{text-align:right;font-family:ui-monospace,monospace}
+.mbar{grid-column:1/-1;height:6px;background:#f0e9d2}
+.mbar i{display:block;height:100%;background:var(--ink)}
+.panel code,.panel pre{font:12px/1.6 ui-monospace,monospace}
+.panel pre{background:var(--ink);color:#f3ecd7;padding:10px 12px;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.panel ul{margin:6px 0;padding-left:18px;font-size:13.5px}
+.panel li{margin-bottom:5px}
+label.fl{display:block;font-size:12.5px;font-weight:700;margin:11px 0 4px}
+.remix input[type=text],.remix select{width:100%}
+.out{background:var(--ink);color:#ffe9a3;font:13px/1.65 ui-monospace,monospace;padding:13px 15px;white-space:pre-wrap;word-break:break-word;margin:10px 0}
+.notes{margin-top:18px;font-size:13.5px;color:#463f33;line-height:1.65}
+.notes li{margin-bottom:6px}
+footer{margin-top:20px;font-size:13px;color:var(--mut);line-height:1.65}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body><div class="wrap">
-<div class="top"><span>Referensi · skill agen pencari prompt</span><span class="badge">Rekreasi — indeks sampel lokal</span></div>
-<h1>Sebut kebutuhanmu, agen <em>mencarikan promptnya</em>.</h1>
-<p class="lede">Bukan galeri untuk dijelajahi manusia: agen membaca <code>manifest.json</code>, memetakan sinyal kata ke kategori, meng-grep JSON kategori (tidak pernah memuat utuh), lalu menyajikan <b>maksimal 3 rekomendasi</b> + gambar sampel wajib. Demo: indeks sampel 12 entri buatan kami, slot sampel dilabeli jujur.</p>
 
-<div class="flow" aria-label="Alur skill asli">
-<div class="step"><b>Step 0</b>Cek kesegaran references (&gt;24 jam → tarik ulang)</div>
-<div class="step"><b>Step 0.5</b>Deteksi mode ilustrasi konten</div>
-<div class="step"><b>Step 1</b>Klarifikasi permintaan kabur</div>
-<div class="step"><b>Step 2</b>Peta sinyal → kategori, grep JSON</div>
-<div class="step"><b>Step 3</b>Maks 3 hasil + gambar sampel wajib</div>
-<div class="step"><b>Step 4–5</b>Tidak cocok → prompt custom berlabel AI; dipilih → remix</div></div>
+<div class="front">---
+name: <b>nano-banana-pro-prompts-recommend-skill</b>
+description: Recommend suitable prompts from 10,000+ Nano Banana Pro image generation prompts based on user needs.
+platforms: [openclaw, claude-code, cursor, codex, gemini-cli]
+--- <span style="color:#6f675a">(frontmatter SKILL.md sumber, dipersingkat)</span></div>
 
-<form class="ask" id="ask"><input type="text" id="q" placeholder="mis. thumbnail youtube review teknologi yang mencolok" aria-label="Kebutuhan gambar">
-<button class="go" type="submit">Cari rekomendasi</button>
-<button class="ghost" type="button" id="illusBtn">Step 0.5 · tempel artikel/skrip</button></form>
-<div class="illus" id="illus"><p><b>Mode ilustrasi konten (Step 0.5):</b> tempel artikel/skrip, agen mendeteksi mode ini dari sinyal “ilustrasi untuk artikel/video…”, mengambil topiknya, lalu merekomendasikan template gaya untuk di-remix.</p>
-<textarea id="article" placeholder="Tempel artikel atau skrip di sini… mis. Ilustrasi untuk artikel tentang kedai kopi kecil yang bertahan di tengah gempuran ritel besar."></textarea>
-<div class="ex"><button type="button" id="illusGo">Cari template ilustrasi dari teks ini</button></div></div>
-<div class="ex" id="ex"></div>
-<div class="banner" id="banner" role="status"></div>
+<h1>Skill ini bukan galeri. Ia <mark>sesi agen</mark>: kamu sebut kebutuhan, agen meng-grep perpustakaan.</h1>
+<p class="lede">Rekreasi permukaan aslinya — percakapan agen + trace perintah (<code>setup.js --check</code>, <code>cat manifest.json</code>, <code>grep</code> berkas kategori) + keluaran markdown persis format Step 3/5 SKILL.md. Indeks yang dicari di demo adalah <b>sampel 23 entri buatan kami</b> (2 per kategori manifest + 1 tanpa gambar sampel untuk membuktikan aturan skip); 15.866 prompt komunitas dan gambar sampelnya tidak disalin.</p>
 
-<section class="clarify" id="clarify"><h2>Step 1 — Klarifikasi dulu, jangan menebak</h2>
-<p>Permintaanmu terlalu kabur untuk dipetakan ke kategori manifest. Skill asli menanyakan minimum: <b>jenis gambar</b>, <b>topik</b>, dan audiens (opsional). Pilih jenisnya, atau tulis ulang kebutuhanmu lebih spesifik:</p>
-<div class="ex" id="clarifyChips"></div></section>
+<div class="grid">
+<section class="chat" aria-label="Sesi agen">
+<div class="chatbar"><span>Agen · skill terpasang</span><span id="modeTag">Mode 1 · Direct Search</span></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="composer">
+<form id="ask"><input type="text" id="q" aria-label="Kebutuhan gambar" placeholder="Sebut kebutuhanmu dalam satu kalimat…">
+<button class="btn yel" type="submit">Kirim ke agen</button>
+<button class="btn ghost" type="button" id="illusBtn">Mode 2 · tempel artikel/skrip</button></form>
+<textarea id="article" aria-label="Artikel atau skrip" placeholder="Tempel artikel/skrip/podcast notes di sini, lalu kirim — agen mendeteksi mode ilustrasi konten (Step 0.5)."></textarea>
+<div class="chips" id="chips"></div>
+<p class="hint">Empat chip pertama = contoh persis README sumber (diterjemahkan). Coba juga permintaan kabur (“gambar bagus”) untuk Step 1, atau kebutuhan sangat spesifik tanpa padanan untuk Step 4.</p>
+</div>
+</section>
 
-<div class="results" id="results" aria-live="polite"></div>
-<div class="empty" id="empty"></div>
-<p class="attrib" id="attrib">Footer atribusi wajib tiap respons skill asli: <b>Prompts curated from the open community by YouMind.com</b></p>
+<aside class="side">
+<div class="panel"><h2>references/manifest.json — persis repo</h2>
+<p class="sub">updatedAt 2026-11-28T07:14:32Z · totalPrompts <b>15.866</b> · 11 kategori. Urutan &amp; judul sesuai berkas; jumlah kategori 23.101 &gt; total karena prompt multi-kategori. Tabel README membulatkannya (10.000+/3.600+/…).</p>
+<div id="mrows"></div></div>
 
-<section class="remix" id="remix"><h2>Step 5 — Remix template terpilih</h2>
-<p>Skill asli tidak me-remix sebelum pengguna memilih nomor. Keadaan awal demo = contoh setelah memilih <b id="chosen" style="color:#ffd94d"></b>; klik “Pilih nomor…” di kartu lain untuk mengganti. Pertanyaan personalisasi di bawah mengikuti sumber (tokoh, setting, mood), keluarannya prompt Inggris siap generate.</p>
-<div class="rgrid">
-<div><label for="topic">Topik / produkmu</label><input id="topic" value="review laptop tipis untuk kreator"></div>
-<div><label for="gender">Tokoh dalam gambar</label><select id="gender"><option>tanpa tokoh manusia</option><option>perempuan</option><option>laki-laki</option><option>pasangan</option><option>kelompok beragam</option></select></div>
-<div><label for="setting">Setting</label><input id="setting" value="studio gelap, lampu rim kuning"></div>
-<div><label for="mood">Suasana / mood</label><input id="mood" value="mencolok, kontras tinggi, penasaran"></div></div>
-<code id="out"></code></section>
+<div class="panel"><h2>Pasang skill aslinya</h2>
+<pre>clawhub install nano-banana-pro-prompts-recommend
+npx skills i YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill
+npx openskills install YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill</pre>
+<p class="sub">postinstall mengunduh references dari GitHub; tanpa kredensial. Sinkron komunitas 2×/hari (00:00 &amp; 12:00 UTC, klaim README). Model generate disebut README <code>gemini-3-pro-image-preview</code> (klaim penulis). Tidak dijalankan di demo offline ini.</p></div>
 
-<details class="manifest"><summary>Manifest asli repo — 15.866 prompt, 11 berkas kategori (28 Nov 2026) · klik untuk batang</summary>
-<div class="mrows" id="mrows"></div>
-<p class="meta">Jumlah per kategori (23.101) melebihi total karena satu prompt bisa masuk beberapa kategori. Angka persis dari manifest.json repo dibaca 2026-12-15; tabel README membulatkannya (10.000+/3.600+/…) — demo memakai angka manifest, bukan tabel README.</p></details>
+<div class="panel"><h2>Aturan inti SKILL.md</h2><ul>
+<li><b>Gambar sampel wajib</b> — <code>sourceMedia[0]</code> selalu dikirim; kosong → prompt dilewati.</li>
+<li><b>Maksimal 3</b> rekomendasi, hanya template asli; remix tidak dibuat sebelum pengguna memilih.</li>
+<li><b>Tidak pernah memuat JSON kategori utuh</b> — grep kata kunci saja (hemat token).</li>
+<li>Pratinjau prompt ≤100 karakter + tautan galeri; prompt utuh dipegang agen untuk Step 5.</li>
+<li>Footer atribusi satu baris di <b>setiap</b> respons yang menyajikan prompt.</li>
+<li>Tidak cocok → prompt custom wajib berlabel buatan AI.</li></ul></div>
+</aside>
+</div>
 
 <ul class="notes">
-<li><b>Skor cocok demo</b> = hitungan kata kunci transparan sebagai <b>pengganti penilaian agen</b>; skill asli meng-grep JSON kategori lalu agen menilai relevansinya (“semantic search” README praktiknya grep + penilaian agen).</li>
-<li><b>Ketegangan sumber dicatat:</b> README Mode 1 menjanjikan prompt Inggris persis untuk disalin, SKILL.md sumber membatasi tampilan ke pratinjau ≤100 karakter + tautan galeri (prompt utuh dipegang agen untuk remix). Demo mengikuti SKILL.md.</li>
-<li>Instalasi sumber: <code>clawhub install nano-banana-pro-prompts-recommend</code>, <code>npx skills i YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill</code>, atau manual <code>npx openskills install</code> (termasuk Windsurf); model generate disebut README <code>gemini-3-pro-image-preview</code>. Tidak dijalankan di demo offline ini.</li>
+<li><b>Penilaian relevansi:</b> skill asli = grep + penilaian agen. Demo menggantinya dengan skor kata kunci transparan (chip “cocok:” di tiap kartu) — pengganti yang dilabeli, bukan “semantic search” seperti klaim README.</li>
+<li><b>Ketegangan sumber dicatat:</b> README Mode 1 menjanjikan “prompt Inggris persis untuk disalin”, SKILL.md membatasi tampilan ke pratinjau ≤100 karakter + tautan galeri. Demo mengikuti SKILL.md.</li>
+<li><b>Step 0 jujur:</b> snapshot manifest demo bertanggal 28 Nov 2026, jadi cek kesegaran di trace memang melaporkan basi &gt;24 jam; demo offline tidak menarik ulang (skill asli menarik dari GitHub ~30 detik).</li>
 </ul>
-
-<footer>Sumber: <a href="https://github.com/YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill">github.com/YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill</a>. README menyatakan lisensi MIT, tetapi berkas LICENSE tidak ada di repo (badge-nya menaut ke berkas yang hilang) — dicatat di dossier. Prompt/gambar komunitas tidak disalin ke demo ini.</footer>
+<footer>Sumber: <a href="https://github.com/YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill">github.com/YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill</a> @6ec1d81. README menyatakan lisensi MIT © YouMind, tetapi berkas LICENSE tidak ada di repo (badge menaut ke berkas hilang) — dicatat di dossier. Prompt &amp; gambar komunitas tidak disalin; slot sampel di demo adalah ilustrasi prosedural berlabel.</footer>
 </div>
 <script>
-const MANIFEST=[["social-media-post",9891],["product-marketing",5784],["profile-avatar",2166],["poster-flyer",1052],["others",1108],["game-asset",733],["comic-storyboard",705],["infographic-edu-visual",607],["ecommerce-main-image",584],["app-web-design",240],["youtube-thumbnail",231]];
-document.getElementById('mrows').innerHTML=MANIFEST.map(([n,c])=>`<div class="mrow"><span>${n} <span class="f">${n}.json</span></span><span class="bar"><i style="width:${Math.round(c/9891*100)}%"></i></span><span>${c.toLocaleString('id-ID')}</span></div>`).join('');
-/* Indeks sampel 12 entri buatan sendiri; prompt pratinjau juga susunan demo. */
-const IDX=[
-{t:"Avatar clay stop-motion",cat:"profile-avatar",kw:"avatar profil headshot selfie wajah boneka clay lucu",d:"Potret jadi boneka tanah liat; cocok foto profil yang beda.",ref:true,hue:28,shape:"face",pv:"Clay stop-motion portrait of the reference photo, soft studio light, pastel backdrop, handcrafted texture…"},
-{t:"Avatar golden hour pasangan",cat:"profile-avatar",kw:"avatar profil pasangan couple golden hour romantis foto",d:"Potret pasangan cahaya senja.",ref:true,hue:36,shape:"face",pv:"Golden-hour couple portrait, warm rim light, shallow depth of field, gentle film grain, romantic mood…"},
-{t:"Thumbnail review teknologi kontras tinggi",cat:"youtube-thumbnail",kw:"youtube thumbnail video cover review teknologi gadget mencolok klik",d:"Wajah kaget + produk besar + teks 3 kata.",ref:false,hue:48,shape:"play",pv:"Bold YouTube thumbnail, shocked presenter holding a huge gadget, three-word headline, saturated yellow…"},
-{t:"Infografik bento 8 modul",cat:"infographic-edu-visual",kw:"infografik diagram chart data edukasi bento modul penjelasan",d:"Data padat jadi kisi modul kaca.",ref:false,hue:200,shape:"grid",pv:"Bento-grid infographic with eight glass modules, clean charts, one accent color, readable labels…"},
-{t:"Poster iklan gaya kereta",cat:"poster-flyer",kw:"poster flyer banner acara iklan buku promosi kopi",d:"Poster gantung kereta Jepang, tipografi besar.",ref:false,hue:12,shape:"poster",pv:"Japanese train hanging poster, oversized vertical typography, flat illustration, limited palette…"},
-{t:"Foto produk latar putih e-commerce",cat:"ecommerce-main-image",kw:"produk ecommerce listing jualan latar putih katalog toko online",d:"Gambar utama marketplace bersih.",ref:true,hue:150,shape:"box",pv:"E-commerce hero shot on pure white background, soft shadow, product centered, crisp commercial light…"},
-{t:"Marketing produk lifestyle",cat:"product-marketing",kw:"produk marketing iklan kampanye promo brand lifestyle kopi kedai",d:"Produk dalam adegan hidup, bukan latar polos.",ref:true,hue:90,shape:"box",pv:"Lifestyle product campaign photo, product in a lived-in scene, morning window light, candid hands…"},
-{t:"Panel komik storyboard 4 kotak",cat:"comic-storyboard",kw:"komik manga storyboard panel cerita sequential",d:"Empat panel berurutan satu adegan.",ref:false,hue:265,shape:"grid",pv:"Four-panel comic storyboard, consistent characters, clear sequential action, ink outlines…"},
-{t:"Aset game sprite karakter",cat:"game-asset",kw:"game sprite karakter item aset pixel",d:"Sprite karakter siap pakai.",ref:false,hue:130,shape:"pixel",pv:"Game character sprite sheet, front and side views, transparent background, consistent palette…"},
-{t:"Mockup UI aplikasi",cat:"app-web-design",kw:"app ui web interface mockup aplikasi desain layar",d:"Layar aplikasi dalam bingkai ponsel.",ref:false,hue:215,shape:"phone",pv:"Mobile app UI mockup in a phone frame, dark interface, one accent color, realistic status bar…"},
-{t:"Postingan media sosial viral",cat:"social-media-post",kw:"instagram twitter sosial post viral konten feed video",d:"Visual feed yang menghentikan scroll.",ref:false,hue:320,shape:"poster",pv:"Scroll-stopping social post visual, huge subject, minimal text, high contrast, square crop…"},
-{t:"Kartu kutipan potret",cat:"social-media-post",kw:"kutipan quote kartu motivasi tokoh kata bijak",d:"Kutipan serif emas + potret sepertiga bingkai.",ref:false,hue:44,shape:"face",pv:"Quote card with gold serif type and a portrait occupying one third of the frame, dark backdrop…"}];
-const RELATED={"youtube-thumbnail":["social-media-post","infographic-edu-visual"],"profile-avatar":["social-media-post"],"poster-flyer":["social-media-post","product-marketing"]};
-function sampleSVG(e){const h=e.hue;const shapes={
- face:`<circle cx="150" cy="52" r="30" fill="hsl(${h},70%,72%)"/><path d="M96 104 q54 -34 108 0 v14 H96z" fill="hsl(${h},55%,45%)"/>`,
- play:`<rect x="118" y="26" width="64" height="52" rx="10" fill="hsl(${h},85%,55%)"/><path d="M142 40 l24 12 -24 12z" fill="#101820"/>`,
- grid:`<g fill="hsl(${h},60%,55%)"><rect x="70" y="22" width="74" height="34" rx="6"/><rect x="152" y="22" width="78" height="34" rx="6" opacity=".7"/><rect x="70" y="64" width="74" height="34" rx="6" opacity=".7"/><rect x="152" y="64" width="78" height="34" rx="6"/></g>`,
- poster:`<rect x="112" y="14" width="76" height="92" fill="hsl(${h},70%,55%)"/><rect x="124" y="28" width="52" height="9" fill="#101820"/><rect x="124" y="44" width="38" height="9" fill="#101820" opacity=".7"/><circle cx="150" cy="82" r="14" fill="#f5efe3"/>`,
- box:`<path d="M110 44 l40 -18 40 18 v44 l-40 18 -40 -18z" fill="hsl(${h},55%,50%)"/><path d="M110 44 l40 18 40 -18 M150 62 v44" stroke="#101820" stroke-width="3" fill="none"/>`,
- pixel:`<g fill="hsl(${h},65%,55%)">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>((r+c)%2?`<rect x="${118+c*16}" y="${24+r*16}" width="15" height="15"/>`:'')).join('')).join('')}</g>`,
- phone:`<rect x="124" y="12" width="52" height="96" rx="10" fill="none" stroke="hsl(${h},70%,65%)" stroke-width="4"/><rect x="134" y="28" width="32" height="8" fill="hsl(${h},70%,65%)"/><rect x="134" y="44" width="32" height="26" rx="4" fill="hsl(${h},55%,40%)"/>`};
- return `<svg viewBox="0 0 300 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="118" fill="hsl(${h},38%,16%)"/><circle cx="262" cy="18" r="42" fill="hsl(${h},60%,28%)"/>${shapes[e.shape]||shapes.poster}</svg>`}
+"use strict";
 const $=id=>document.getElementById(id);
-const EXAMPLES=["avatar lucu untuk profil","thumbnail youtube review teknologi","poster acara kopi","foto produk untuk jualan online","infografik data penjualan","gambar bagus"];
-EXAMPLES.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;
- b.onclick=()=>{$('q').value=s;search()};$('ex').appendChild(b)});
-['Avatar / profil','Poster acara','Thumbnail YouTube','Foto produk jualan','Infografik data'].forEach(s=>{
- const b=document.createElement('button');b.type='button';b.textContent=s;
- b.onclick=()=>{$('q').value=s.toLowerCase();search()};$('clarifyChips').appendChild(b)});
-$('illusBtn').onclick=()=>$('illus').classList.toggle('open');
-$('illusGo').onclick=()=>{const t=$('article').value.trim();
- if(t.length<20){banner('Tempel teks artikel/skrip yang lebih panjang dulu (Step 0.5 butuh topik terbaca).');return}
- search(t,true)};
-function banner(t){$('banner').textContent=t;$('banner').classList.toggle('show',!!t)}
-let chosen=null;
-const STOP=new Set('untuk yang dan atau dari dengan ini itu gambar buat tolong carikan prompt ilustrasi artikel video tentang'.split(' '));
-function tokens(s){return s.toLowerCase().split(/[^a-z0-9-]+/).filter(w=>w.length>2&&!STOP.has(w))}
-function search(raw,illustration){
- const q=(raw!==undefined?raw:$('q').value).trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* Manifest persis references/manifest.json repo (dibaca 2026-12-16) */
+const MANIFEST=[
+["profile-avatar","Profile / Avatar",2166],["social-media-post","Social Media Post",9891],
+["infographic-edu-visual","Infographic / Edu Visual",607],["youtube-thumbnail","YouTube Thumbnail",231],
+["comic-storyboard","Comic / Storyboard",705],["product-marketing","Product Marketing",5784],
+["ecommerce-main-image","E-commerce Main Image",584],["game-asset","Game Asset",733],
+["poster-flyer","Poster / Flyer",1052],["app-web-design","App / Web Design",240],
+["others","Uncategorized",1108]];
+$("mrows").innerHTML=MANIFEST.map(([slug,title,n])=>
+`<div class="mrow"><span>${title}<br><span class="f">${slug}.json</span></span><span class="n">${n.toLocaleString("id-ID")}</span><span class="mbar"><i style="width:${Math.max(2,Math.round(n/9891*100))}%"></i></span></div>`).join("");
+/* Indeks sampel buatan demo: 2 per kategori + 1 tanpa sourceMedia (aturan skip).
+   Judul/deskripsi/prompt susunan kami, bukan salinan perpustakaan. */
+const IDX=[
+{t:"Avatar clay stop-motion",cat:"profile-avatar",kw:"avatar profil headshot selfie wajah boneka clay lucu potret",d:"Potret jadi boneka tanah liat buatan tangan; foto profil yang langsung beda.",ref:true,person:1,hue:28,shape:"face",pv:"Clay stop-motion portrait based on the reference photo, soft studio light, pastel backdrop, visible handcrafted fingerprints in the clay, shallow depth of field"},
+{t:"Avatar golden hour pasangan",cat:"profile-avatar",kw:"avatar profil pasangan couple golden hour romantis senja potret",d:"Potret pasangan cahaya senja, hangat dan sinematik.",ref:true,person:1,hue:36,shape:"face",pv:"Golden-hour couple portrait, warm rim light, shallow depth of field, gentle film grain, romantic mood, city bokeh behind"},
+{t:"Postingan feed kontras ekstrem",cat:"social-media-post",kw:"instagram twitter sosial post viral konten feed scroll blog sampul perjalanan cover artikel",d:"Visual feed yang menghentikan scroll: subjek raksasa, teks minim.",ref:false,hue:320,shape:"poster",pv:"Scroll-stopping social media post visual, huge central subject, minimal text, extreme contrast, square crop, bold color blocking"},
+{t:"Kartu kutipan potret emas",cat:"social-media-post",kw:"kutipan quote kartu motivasi tokoh kata bijak instagram",d:"Kutipan serif emas, potret menempati sepertiga bingkai.",ref:false,person:1,hue:44,shape:"face",pv:"Quote card with elegant gold serif typography and a portrait occupying one third of the frame, dark textured backdrop"},
+{t:"Infografik bento 8 modul",cat:"infographic-edu-visual",kw:"infografik diagram chart data edukasi bento modul penjelasan statistik",d:"Data padat jadi kisi modul kaca yang terbaca sekilas.",ref:false,hue:200,shape:"grid",pv:"Bento-grid infographic with eight glass modules, clean charts and icons, one accent color, crisp readable labels, generous white space"},
+{t:"Diagram alur proses bertahap",cat:"infographic-edu-visual",kw:"infografik diagram alur proses flowchart tahapan edukasi penjelasan",d:"Alur bertahap dengan panah dan ikon konsisten.",ref:false,hue:170,shape:"grid",pv:"Step-by-step process flow diagram, numbered stages connected by arrows, consistent flat icons, clean educational layout"},
+{t:"Thumbnail review teknologi kontras tinggi",cat:"youtube-thumbnail",kw:"youtube thumbnail video cover review teknologi gadget mencolok klik laptop",d:"Wajah kaget + produk besar + teks tiga kata.",ref:false,person:1,hue:48,shape:"play",pv:"Bold YouTube thumbnail, shocked presenter holding an oversized gadget, three-word headline in heavy type, saturated yellow background, extreme contrast"},
+{t:"Thumbnail tutorial sebelum-sesudah",cat:"youtube-thumbnail",kw:"youtube thumbnail tutorial sebelum sesudah transformasi video cover",d:"Belah dua bingkai: kondisi awal vs hasil akhir.",ref:false,hue:95,shape:"play",pv:"Split-screen before-and-after YouTube thumbnail, dramatic transformation, big arrow between halves, readable two-word headline"},
+{t:"Panel komik storyboard 4 kotak",cat:"comic-storyboard",kw:"komik manga storyboard panel cerita sequential adegan",d:"Empat panel berurutan, karakter konsisten.",ref:false,person:1,hue:265,shape:"grid",pv:"Four-panel comic storyboard, consistent characters across panels, clear sequential action, clean ink outlines, expressive faces"},
+{t:"Storyboard film noir satu adegan",cat:"comic-storyboard",kw:"storyboard film noir adegan kamera sinematik panel",d:"Satu adegan dipecah jadi shot list visual.",ref:false,hue:230,shape:"grid",pv:"Film noir storyboard sequence, high-contrast shadows, venetian blind light stripes, cinematic camera angles labeled per panel"},
+{t:"Marketing produk lifestyle pagi",cat:"product-marketing",kw:"produk marketing iklan kampanye promo brand lifestyle kopi kedai",d:"Produk dalam adegan hidup, bukan latar polos.",ref:true,hue:90,shape:"box",pv:"Lifestyle product campaign photo, product inside a lived-in morning scene, window light, candid hands reaching in, warm brand palette"},
+{t:"Iklan produk melayang dinamis",cat:"product-marketing",kw:"produk marketing iklan melayang dinamis kampanye minuman segar",d:"Produk melayang dengan cipratan dan gerak.",ref:true,hue:190,shape:"box",pv:"Dynamic floating product advertisement, splashing liquid frozen mid-air, ingredients orbiting the product, studio gradient background"},
+{t:"Foto produk latar putih e-commerce",cat:"ecommerce-main-image",kw:"produk ecommerce listing jualan latar putih katalog toko online marketplace",d:"Gambar utama marketplace yang bersih.",ref:true,hue:150,shape:"box",pv:"E-commerce hero shot on pure white background, soft natural shadow, product perfectly centered, crisp commercial lighting"},
+{t:"Foto produk skala pemakaian",cat:"ecommerce-main-image",kw:"produk ecommerce listing skala ukuran tangan jualan katalog",d:"Produk di tangan agar skala terbaca pembeli.",ref:true,person:1,hue:20,shape:"box",pv:"E-commerce listing photo showing the product held in a hand for scale, neutral background, honest colors, sharp detail"},
+{t:"Sprite karakter game 4 arah",cat:"game-asset",kw:"game sprite karakter item aset pixel arah jalan",d:"Sprite karakter siap pakai, empat arah hadap.",ref:false,hue:130,shape:"pixel",pv:"Game character sprite sheet, four facing directions, transparent background, consistent palette and proportions, clean pixel edges"},
+{t:"Ikon item game inventaris",cat:"game-asset",kw:"game item ikon inventaris aset senjata potion",d:"Set ikon item gaya seragam untuk inventaris.",ref:false,hue:280,shape:"pixel",pv:"Game inventory item icon set, uniform style and lighting, transparent background, readable silhouettes at small size"},
+{t:"Poster gantung gaya kereta",cat:"poster-flyer",kw:"poster flyer banner acara iklan promosi tipografi",d:"Poster gantung kereta Jepang, tipografi vertikal besar.",ref:false,hue:12,shape:"poster",pv:"Japanese train hanging poster, oversized vertical typography, flat illustration, limited two-color palette, generous margins"},
+{t:"Poster festival musik malam",cat:"poster-flyer",kw:"poster flyer festival musik acara konser malam banner",d:"Poster konser neon di atas kota malam.",ref:false,hue:300,shape:"poster",pv:"Music festival poster, neon glow over a night city skyline, bold stacked headline, lineup in small clean type at the bottom"},
+{t:"Mockup UI aplikasi gelap",cat:"app-web-design",kw:"app ui web interface mockup aplikasi desain layar ponsel",d:"Layar aplikasi dalam bingkai ponsel, tema gelap.",ref:false,hue:215,shape:"phone",pv:"Mobile app UI mockup in a realistic phone frame, dark interface, one accent color, believable status bar and content"},
+{t:"Landing page web hero bersih",cat:"app-web-design",kw:"web landing page hero ui desain situs interface",d:"Hero landing page dengan ruang napas besar.",ref:false,hue:160,shape:"phone",pv:"Clean SaaS landing page hero section, large headline, product screenshot below the fold line, lots of white space"},
+{t:"Kolase tekstur abstrak",cat:"others",kw:"abstrak tekstur kolase eksperimen warna latar",d:"Kolase tekstur untuk latar eksperimental.",ref:false,hue:340,shape:"poster",pv:"Abstract texture collage, torn paper edges, layered grain, experimental color field, no text"},
+{t:"Pola batik geometris modern",cat:"others",kw:"batik pola pattern geometris kain motif tradisional",d:"Motif tradisional dibaca ulang geometris.",ref:false,hue:32,shape:"grid",pv:"Modern geometric batik pattern, repeating motif, indigo and ochre palette, seamless tile, flat vector feel"},
+/* Tanpa sourceMedia: wajib dilewati agen walau cocok kata kunci */
+{t:"Thumbnail misteri tanpa sampel",cat:"youtube-thumbnail",kw:"youtube thumbnail misteri video cover klik",d:"Entri uji aturan skip: tidak punya gambar sampel.",ref:false,hue:0,shape:"play",pv:"Mystery YouTube thumbnail with a hidden object under a cloth, question mark headline",noMedia:true}];
+/* Peta sinyal kata -> kategori: heuristik SKILL.md + sinonim Indonesia demo */
+const SIGNALS=[
+["profile-avatar","avatar profil headshot selfie wajah potret pasangan"],
+["infographic-edu-visual","infografik diagram chart data statistik edukasi alur"],
+["youtube-thumbnail","youtube thumbnail video cover sampul"],
+["product-marketing","marketing iklan kampanye promo brand"],
+["poster-flyer","poster flyer banner acara konser festival"],
+["ecommerce-main-image","ecommerce listing jualan marketplace katalog toko"],
+["game-asset","game sprite karakter aset inventaris"],
+["comic-storyboard","komik manga storyboard panel"],
+["app-web-design","app ui web interface mockup aplikasi landing"],
+["social-media-post","instagram twitter sosial post viral feed kutipan"]];
+const STOP=new Set("untuk yang dan atau dari dengan ini itu gambar buat tolong carikan cari bantu prompt ilustrasi artikel video tentang saya aku mau perlu butuh the a an for of to me my".split(" "));
+const tokens=s=>s.toLowerCase().split(/[^a-z0-9-]+/).filter(w=>w.length>2&&!STOP.has(w));
+function sampleSVG(e){const h=e.hue,S={
+face:`<circle cx="150" cy="46" r="27" fill="hsl(${h},70%,72%)"/><path d="M98 104 q52 -32 104 0 v12 H98z" fill="hsl(${h},55%,45%)"/>`,
+play:`<rect x="116" y="24" width="68" height="54" rx="10" fill="hsl(${h},85%,52%)"/><path d="M141 38 l26 13 -26 13z" fill="#211d16"/>`,
+grid:`<g fill="hsl(${h},55%,50%)"><rect x="66" y="20" width="78" height="34" rx="6"/><rect x="152" y="20" width="82" height="34" rx="6" opacity=".65"/><rect x="66" y="62" width="78" height="34" rx="6" opacity=".65"/><rect x="152" y="62" width="82" height="34" rx="6"/></g>`,
+poster:`<rect x="113" y="12" width="74" height="94" fill="hsl(${h},65%,52%)"/><rect x="125" y="26" width="50" height="9" fill="#211d16"/><rect x="125" y="42" width="36" height="9" fill="#211d16" opacity=".65"/><circle cx="150" cy="82" r="13" fill="#fffef0"/>`,
+box:`<path d="M110 42 l40 -18 40 18 v46 l-40 18 -40 -18z" fill="hsl(${h},50%,48%)"/><path d="M110 42 l40 18 40 -18 M150 60 v46" stroke="#211d16" stroke-width="3" fill="none"/>`,
+pixel:`<g fill="hsl(${h},60%,48%)">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>(r+c)%2?`<rect x="${118+c*16}" y="${22+r*16}" width="15" height="15"/>`:"").join("")).join("")}</g>`,
+phone:`<rect x="125" y="10" width="50" height="98" rx="10" fill="none" stroke="hsl(${h},65%,45%)" stroke-width="4"/><rect x="135" y="26" width="30" height="8" fill="hsl(${h},65%,45%)"/><rect x="135" y="42" width="30" height="28" rx="4" fill="hsl(${h},50%,38%)"/>`};
+return `<svg viewBox="0 0 300 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="118" fill="hsl(${h},42%,86%)"/><circle cx="264" cy="14" r="44" fill="hsl(${h},60%,70%)"/><circle cx="30" cy="108" r="34" fill="hsl(${h},55%,74%)"/>${S[e.shape]||S.poster}</svg>`}
+const FOOTER=`<div class="foot">Prompts curated from the open community by <a href="https://youmind.com">YouMind.com</a> ❤️</div>`;
+let lastResults=[],contentMode=false,contentTopic="";
+function addMsg(who,html){const d=document.createElement("div");d.className="msg "+who;
+ d.innerHTML=`<div class="who">${who==="user"?"Kamu":"Agen"}</div>`+html;$("msgs").appendChild(d);return d}
+function trace(lines){return `<div class="trace">${lines.join("\n")}</div>`}
+function step0(){return trace([
+`<span class="cmd">$ node scripts/setup.js --check</span>  <span class="dim"># Step 0, wajib tiap kali</span>`,
+`references/manifest.json updatedAt 2026-11-28T07:14:32Z → <span class="bad">basi &gt;24 jam</span>`,
+`<span class="dim">skill asli: tarik ulang dari GitHub (~30 dtk). Demo offline: lanjut dengan snapshot lokal, dilabeli.</span>`,
+`<span class="cmd">$ cat references/manifest.json</span>  <span class="dim"># 11 kategori, totalPrompts 15866</span>`])}
+function search(raw,fromContent){
+ const q=raw.trim();if(!q)return;
+ contentMode=!!fromContent||(/ilustrasi untuk|artikel|skrip|script|podcast/i.test(q)&&q.length>70);
+ $("modeTag").textContent=contentMode?"Mode 2 · Content Illustration":"Mode 1 · Direct Search";
+ addMsg("user",`<p>${esc(q.length>420?q.slice(0,420)+"…":q)}</p>`);
  const words=tokens(q);
- $('empty').className='empty';$('clarify').className='clarify';banner('');
- const illus=illustration||/ilustrasi untuk|artikel|skrip|script/i.test(q)&&q.length>60;
- if(illus)banner('Step 0.5 terdeteksi: mode ilustrasi konten. Topik diambil dari teksmu, template gaya dicari ke kategori manifest, remix setelah kamu memilih nomor.');
- /* Step 1: kabur = sinyal kategori nyaris nol */
- const scoredAll=IDX.map(e=>{let s=0;const kw=e.kw.split(' ');
-  words.forEach(w=>{if(kw.some(k=>k===w||(w.length>=4&&k.startsWith(w))))s+=3;
-   if(e.t.toLowerCase().includes(w))s+=2;if(e.cat.includes(w))s+=2});
-  return{...e,s}}).sort((a,b)=>b.s-a.s);
- if(!illus&&(!words.length||scoredAll[0].s===0&&words.length<=2)){
-  $('results').innerHTML='';$('remix').className='remix';chosen=null;
-  $('clarify').className='clarify show';$('attrib').className='attrib show';return}
- let scored=scoredAll.filter(e=>e.s>0).slice(0,3);
- if(scored.length&&scored.length<3){const rel=(RELATED[scored[0].cat]||[]);
-  for(const cat of rel){const e=scoredAll.find(x=>x.cat===cat&&!scored.some(y=>y.t===x.t));
-   if(e&&scored.length<3)scored.push({...e,fill:true})}
-  for(const e of scoredAll)if(scored.length<3&&!scored.some(y=>y.t===e.t))scored.push({...e,fill:true})}
- if(!scored.length){ /* Step 4 */
-  $('results').innerHTML='';$('remix').className='remix';chosen=null;
-  $('empty').innerHTML=`<h2>Step 4 — Tidak ada template cocok: prompt custom buatan AI</h2>
-  Skill aslinya lalu membuat prompt sendiri dan <b>wajib melabelinya buatan AI, bukan dari perpustakaan</b>. Susunan demo untuk “${q.replace(/</g,'&lt;')}”:
-  <code>[BUATAN AI — bukan dari perpustakaan YouMind]\n"Create an image about ${q.replace(/</g,'&lt;')}, clear focal subject, clean composition, readable Indonesian text if any, high detail, suitable aspect ratio for the intended platform."</code>`;
-  $('empty').className='empty show';$('attrib').className='attrib show';return}
- $('results').innerHTML=scored.map((e,i)=>`<article class="card" data-t="${e.t}">
-  <div class="rank"><span>Rekomendasi ${i+1}</span><span>skor ${e.s}${e.fill?' · pelengkap':''}</span></div>
-  <figure class="sample" style="margin:10px 0">${sampleSVG(e)}<figcaption>SLOT GAMBAR SAMPEL WAJIB · gambar sampel sumber tidak disalin</figcaption></figure>
-  <h3>${e.t}</h3><p>${e.d}</p>
-  <div class="preview">“${e.pv.length>100?e.pv.slice(0,97).replace(/\s\S*$/,'')+'…':e.pv}”<small>pratinjau prompt ≤100 karakter (susunan demo) · prompt utuh dipegang agen untuk remix</small></div>
-  <div class="score"><i style="width:${Math.min(100,e.s*14)}%"></i></div>
-  <div class="meta">Kategori manifest: ${e.cat}.json${e.ref?'<br>Butuh gambar referensi':'<br>Tanpa gambar referensi'}<br><span class="off">tautan galeri</span> — sampel: nonaktif, tidak menaut ke galeri komunitas</div>
-  <button class="pick" type="button">Pilih nomor ${i+1} → remix</button></article>`).join('');
- $('attrib').className='attrib show';
- $('results').querySelectorAll('.card').forEach(c=>
-  c.querySelector('.pick').onclick=()=>choose(c.dataset.t));
- choose(scored[0].t,true);}
-function choose(t,preselect){
- chosen=IDX.find(e=>e.t===t);if(!chosen)return;
- $('results').querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.t===t));
- $('chosen').textContent=chosen.t+' ('+chosen.cat+'.json)'+(preselect?' — contoh keadaan terpilih':'');
- remix();}
-function remix(){
- if(!chosen)return;
- $('remix').className='remix open';
- const topic=$('topic').value||'…',gender=$('gender').value,
-  setting=$('setting').value||'…',mood=$('mood').value||'…';
- $('out').textContent=
-`Prompt hasil remix — bahasa Inggris untuk generate (susunan demo, bukan teks dari repo):
-"${chosen.pv.replace(/…$/,'')} Adapted for: ${topic}. Subject: ${gender}. Setting: ${setting}. Mood: ${mood}. Keep the template composition; any text in Indonesian and fully legible."
-
-— Prompts curated from the open community by YouMind.com (footer atribusi wajib skill asli)`}
-$('ask').addEventListener('submit',e=>{e.preventDefault();search()});
-['topic','gender','setting','mood'].forEach(id=>$(id).addEventListener('input',remix));
-$('q').value="thumbnail youtube review teknologi";search();
+ /* Step 2: peta sinyal -> kategori */
+ const catHits=SIGNALS.map(([cat,sig])=>({cat,hits:words.filter(w=>sig.split(" ").includes(w))}))
+   .filter(x=>x.hits.length).sort((a,b)=>b.hits.length-a.hits.length);
+ /* grep indeks sampel */
+ const scored=IDX.map(e=>{const kw=e.kw.split(" ");
+   const hits=words.filter(w=>kw.includes(w)||e.t.toLowerCase().includes(w));
+   const catBoost=catHits.some(c=>c.cat===e.cat)?2:0;
+   return{...e,hits,score:hits.length*3+catBoost}}).filter(e=>e.score>0&&e.hits.length)
+   .sort((a,b)=>b.score-a.score);
+ const skipped=scored.filter(e=>e.noMedia);
+ const results=scored.filter(e=>!e.noMedia).slice(0,3);
+ lastResults=results;
+ const grepFiles=catHits.length?catHits.slice(0,2).map(c=>`references/${c.cat}.json`):["references/others.json"];
+ const kwShown=[...new Set(words)].slice(0,5).join("\\|")||"…";
+ let head=step0();
+ if(contentMode){contentTopic=[...new Set(words)].slice(0,6).join(", ");
+  head+=`<p><b>Step 0.5</b> — mode ilustrasi konten terdeteksi. Kata topik terbaca: <b>${esc(contentTopic)}</b>. Template gaya dicari dulu; remix hanya setelah kamu memilih nomor.</p>`}
+ head+=trace([`<span class="cmd">$ grep -i "${esc(kwShown)}" ${grepFiles.join(" ")}</span>  <span class="dim"># tidak pernah memuat berkas utuh</span>`,
+  catHits.length?`sinyal kategori: ${catHits.map(c=>`${c.cat} (${c.hits.join(", ")})`).join(" · ")}`:`<span class="bad">tidak ada sinyal kategori yang jelas</span>`,
+  `indeks sampel demo: ${scored.length} entri cocok kata kunci${skipped.length?`, ${skipped.length} dilewati karena sourceMedia kosong (aturan wajib)`:""}`]);
+ /* Step 1: kabur */
+ if(!contentMode&&!catHits.length&&words.length<=3){
+  addMsg("agent",head+`<p><b>Step 1 — klarifikasi dulu, jangan menebak.</b> Minimum yang skill asli tanyakan: jenis gambar, topik, audiens (opsional).</p>
+  <form id="clarify"><label class="fl" for="cType">Jenis gambar</label>
+  <select id="cType"><option>avatar profil</option><option>poster acara</option><option>thumbnail youtube</option><option>foto produk jualan</option><option>infografik data</option><option>postingan instagram</option></select>
+  <label class="fl" for="cTopic">Topiknya apa?</label><input type="text" id="cTopic" style="width:100%" placeholder="mis. kedai kopi, review laptop, festival sekolah">
+  <label class="fl" for="cAud">Audiens (opsional)</label><input type="text" id="cAud" style="width:100%" placeholder="mis. anak kuliah, pembeli marketplace">
+  <p style="margin-top:12px"><button class="btn yel" type="submit">Lanjut cari</button></p></form>`+FOOTER);
+  $("clarify").onsubmit=e=>{e.preventDefault();
+   search(`${$("cType").value} ${$("cTopic").value} ${$("cAud").value}`.trim())};
+  return}
+ /* Step 4: tidak cocok */
+ if(!results.length){
+  addMsg("agent",head+`<p><b>Step 4 — tidak ada template cocok di perpustakaan.</b> Skill asli lalu membuat prompt sendiri dan wajib melabelinya buatan AI.</p>
+  <h3>AI-Generated Prompt</h3><div class="out">[BUATAN AI — bukan dari perpustakaan YouMind]
+"Create an image about ${esc(q)}, one clear focal subject, clean composition, legible Indonesian text if any, high detail, aspect ratio matched to the intended platform."</div>
+  <p>Catatan: prompt ini dibuat AI, bukan dari perpustakaan terkurasi; hasil bisa beragam. Mau kucari dengan kata kunci lain?</p>`+FOOTER);
+  return}
+ /* Step 3: format persis SKILL.md */
+ const cards=results.map((e,i)=>`<article class="rec" data-i="${i}">
+  <div class="hd"><h3>${i+1}. ${esc(e.t)}</h3><span class="cat">${e.cat}.json · sampel demo</span></div>
+  <figure class="sample">${sampleSVG(e)}<figcaption>SLOT sourceMedia[0] WAJIB · gambar sampel sumber tidak disalin — ilustrasi prosedural demo</figcaption></figure>
+  <div class="bd"><p><b>Description</b>: ${esc(e.d)}</p>
+  <p style="margin-bottom:4px"><b>Prompt</b> (preview):</p>
+  <blockquote class="pv">&gt; ${esc(e.pv.length>100?e.pv.slice(0,97).replace(/\s\S*$/,"")+"...":e.pv)}</blockquote>
+  <p><a href="https://youmind.com/nano-banana-pro-prompts" target="_blank" rel="noopener">View full prompt</a> <span style="color:#6f675a;font-size:12.5px">(galeri asli; id sampel demo tidak menaut ke entri komunitas)</span></p>
+  ${e.ref?`<p class="refline"><b>Requires reference image</b>: ya — siapkan foto referensimu.</p>`:""}
+  <div class="hits">${e.hits.map(h=>`<span>cocok: ${esc(h)}</span>`).join("")}</div>
+  <div class="pickrow"><button class="btn yel" type="button" data-pick="${i}">Pilih ${i+1} → remix (Step 5)</button></div>
+  </div></article>`).join("");
+ const notice=contentMode?`<p>---<br><b>Custom Prompt Generation</b>: ini template gaya dari perpustakaan. Pilih satu (balas 1/2/3), lalu ku-remix berdasarkan kontenmu; sebelum generate mungkin kutanya beberapa hal (mis. tokoh, detail adegan).</p>`:"";
+ addMsg("agent",head+`<p>Step 3 — ${results.length} rekomendasi teratas (maksimal 3, tanpa pelengkap skor nol):</p>`+cards+
+  `<p>---<br>Yang mana yang kamu mau? Balas <b>${results.map((_,i)=>i+1).join(", ")}</b> — bisa ku-customize berdasarkan kontenmu (tema, gaya, detail spesifikmu). Remix tidak dibuat sebelum kamu memilih.</p>`+notice+FOOTER);
+ document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>pick(+b.dataset.pick));
+}
+function pick(i){const e=lastResults[i];if(!e)return;
+ document.querySelectorAll(".rec").forEach((c,j)=>c.classList.toggle("sel",j===i));
+ addMsg("user",`<p>${i+1}</p>`);
+ const personFields=e.person?`<label class="fl" for="rGender">Tokohnya siapa? (template menampilkan orang)</label>
+  <select id="rGender"><option>perempuan</option><option>laki-laki</option><option>netral</option><option>pasangan</option><option>kelompok beragam</option></select>
+  <label class="fl" for="rAge">Rentang usia</label>
+  <select id="rAge"><option>muda</option><option>paruh baya</option><option>senior</option></select>
+  <label class="fl" for="rProf">Profesi / identitas</label><input type="text" id="rProf" placeholder="mis. kreator, pendiri startup, pelajar">`:"";
+ const m=addMsg("agent",`<p><b>Step 5 — remix &amp; personalisasi.</b> Hanya pertanyaan yang relevan dengan template ini (Step 5.1); template lanskap tidak ditanya gender.</p>
+ <form class="remix" id="remixForm">
+ <label class="fl" for="rTopic">Topik / produkmu (Step 5.2: tema inti konten)</label>
+ <input type="text" id="rTopic" value="${esc(contentMode?contentTopic:"review laptop tipis untuk kreator")}">
+ ${personFields}
+ <label class="fl" for="rSetting">Setting pilihan</label>
+ <input type="text" id="rSetting" value="studio gelap, lampu rim kuning">
+ <label class="fl" for="rMood">Suasana / mood</label>
+ <select id="rMood"><option>mencolok dan kontras tinggi</option><option>profesional</option><option>santai</option><option>dramatis</option><option>ceria</option></select>
+ <label class="fl" for="rElem">Elemen spesifik yang ditonjolkan</label>
+ <input type="text" id="rElem" placeholder="mis. logo kedai, grafik naik, teks tiga kata">
+ <div id="remixOut"></div>
+ <p style="margin-top:10px"><button class="btn ghost" type="button" id="copyBtn">Salin prompt hasil remix</button></p>
+ </form>`+FOOTER);
+ const render=()=>{const g=id=>$(id)?$(id).value.trim():"";
+  const subj=e.person?` Subject: ${g("rGender")}, ${g("rAge")}${g("rProf")?", "+g("rProf"):""}.`:"";
+  const prompt=`${e.pv}. Adapted for: ${g("rTopic")||"…"}${subj} Setting: ${g("rSetting")||"…"} Mood: ${g("rMood")}.${g("rElem")?" Highlight: "+g("rElem")+".":""} Keep the template lighting, composition and style; any text in Indonesian and fully legible.`;
+  $("remixOut").innerHTML=`<h3 style="margin:14px 0 4px">Customized Prompt</h3>
+  <p><b>Based on template</b>: ${esc(e.t)} <span style="color:#6f675a">(sampel demo, bukan entri perpustakaan)</span></p>
+  <p><b>Content highlights extracted</b>:</p><ul style="margin:4px 0 8px;padding-left:18px">
+  <li>Tema: ${esc(g("rTopic")||"…")}</li><li>Elemen visual: ${esc(g("rElem")||"mengikuti template")}</li><li>Mood: ${esc(g("rMood"))}</li></ul>
+  <p><b>Customized prompt (English — use for generation)</b>:</p><div class="out" id="finalPrompt">${esc(prompt)}</div>
+  <p><b>Modifications</b>: gaya/struktur template dipertahankan; subjek diganti topikmu${e.person?"; tokoh disesuaikan jawaban personalisasi":""}; setting &amp; mood dari jawabanmu. Susunan demo — agen asli me-remix prompt utuh dari JSON.</p>`;
+  return prompt};
+ render();
+ m.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",render));
+ $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(render());
+  $("copyBtn").textContent="Tersalin ✓"}catch(_){$("copyBtn").textContent="Salin manual dari kotak di atas"}};
+ m.scrollIntoView({behavior:"smooth",block:"start"});
+}
+const EXAMPLES=[
+"Carikan prompt avatar gaya cyberpunk",
+"Aku butuh prompt untuk sampul artikel blog perjalanan",
+"Cari foto produk latar putih",
+"Bantu cari thumbnail YouTube untuk video review teknologi",
+"poster acara kopi","gambar bagus"];
+EXAMPLES.forEach(s=>{const b=document.createElement("button");b.type="button";b.textContent=s;
+ b.onclick=()=>search(s);$("chips").appendChild(b)});
+$("illusBtn").onclick=()=>{$("article").classList.toggle("open");$("article").focus()};
+$("ask").onsubmit=e=>{e.preventDefault();const art=$("article");
+ if(art.classList.contains("open")&&art.value.trim().length>=20){search(art.value,true);art.value="";art.classList.remove("open")}
+ else if($("q").value.trim()){search($("q").value);$("q").value=""}};
+/* Keadaan awal + hook screenshot/uji via query string */
+const params=new URLSearchParams(location.search);
+search(params.get("q")||"Bantu cari thumbnail YouTube untuk video review teknologi");
+if(params.get("pick"))pick(Math.max(0,Math.min(lastResults.length-1,+params.get("pick")-1)));
 </script></body></html>

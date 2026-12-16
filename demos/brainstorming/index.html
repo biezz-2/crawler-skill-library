@@ -1,126 +1,425 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brainstorming — demo CSL</title><style>
-:root{--paper:#f8f1e2;--ink:#2a1e0c;--acc:#b45309;--acc2:#f5c86b;--card:#fffdf6;--line:#e6d5b4;--mut:#77644a;--stage:#241505;--stageink:#fff3da}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
+<title>Brainstorming — sesi desain sebelum implementasi · demo CSL</title>
+<style>
+:root{--paper:#f7f0df;--card:#fffdf4;--ink:#2b1d08;--mut:#7a6547;--acc:#b45309;--acc2:#f2c14e;--line:#e3d2ac;--dark:#251605;--darkink:#fff3da;--ok:#2e7d32;--bad:#b3261e;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}button{font:600 14px system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header,main,footer{max-width:1240px;margin:auto;padding:22px 28px}
+.cat{font:700 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.badge{font:600 11px var(--mono);border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4.4vw,50px);line-height:1.04;margin:10px 0 8px}
+.sub{color:var(--mut);max-width:920px;margin:0}
+.gate{margin-top:18px;background:var(--dark);color:var(--darkink);border-radius:14px;padding:16px 20px;display:flex;gap:16px;align-items:flex-start}
+.gate .lock{font:800 12px var(--mono);letter-spacing:.14em;color:var(--dark);background:var(--acc2);border-radius:8px;padding:6px 10px;white-space:nowrap;margin-top:2px}
+.gate p{margin:0;font-size:15px}.gate b{color:var(--acc2)}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:20px;padding-top:20px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
+.panel h3{margin:0 0 12px;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+ol.check{list-style:none;margin:0;padding:0;counter-reset:c}
+ol.check li{display:flex;gap:10px;padding:8px 10px;border-radius:10px;color:var(--mut);font-size:14px;line-height:1.4}
+ol.check li .n{flex:0 0 24px;height:24px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font:800 12px var(--mono);background:#fff}
+ol.check li.act{background:#fdf3d7;color:var(--ink)}ol.check li.act .n{border-color:var(--acc);color:var(--acc)}
+ol.check li.done{color:var(--ink)}ol.check li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+ol.check li.skip{opacity:.55}ol.check li.skip .n{background:var(--mut);border-color:var(--mut);color:#fff}
+.flow{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.flow svg{width:100%;height:auto;display:block}
+.flow .node{fill:#fff;stroke:var(--line)}.flow .node.act{fill:#fdf3d7;stroke:var(--acc);stroke-width:2}
+.flow .node.done{fill:#e6f2e4;stroke:var(--ok)}
+.flow text{font:600 10.5px var(--mono);fill:var(--ink)}
+.flow .edge{stroke:var(--mut);fill:none;marker-end:url(#arr)}
+.prinsip{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--mut)}
+.prinsip b{color:var(--ink)}.prinsip ul{margin:6px 0 0;padding-left:18px}.prinsip li{margin:4px 0}
+.stage{min-height:560px}
+.msg{border:1px solid var(--line);background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.msg .who{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.msg.user{background:#fdf3d7;border-color:var(--acc2);padding:10px 16px}.msg.user p{margin:2px 0}.msg.user .who{margin-bottom:2px}.msg.user .who{color:#8a5a00}
+.msg p{margin:6px 0}.msg ul{margin:6px 0;padding-left:20px}
+.msg code,.spec code{font:13px var(--mono);background:#f3e8c8;border-radius:5px;padding:1px 5px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;gap:13px;align-items:flex-start;width:100%}
+.opt:hover{border-color:var(--acc)}.opt.sel{border-color:var(--acc);background:#fdf3d7;box-shadow:0 0 0 2px var(--acc2)}
+.opt .letter{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:800 13px var(--mono)}
+.opt.sel .letter{background:var(--acc);color:#fff}
+.opt b{display:block;font-size:15px}.opt span{font-size:13.5px;color:var(--mut);line-height:1.45}
+.opt .rec{font:700 10px var(--mono);letter-spacing:.1em;color:#fff;background:var(--ok);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.trade{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:8px;font-size:13px}
+@media(max-width:640px){.trade{grid-template-columns:1fr}}
+.trade div b{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.trade .pro b{color:var(--ok)}.trade .con b{color:var(--bad)}
+.trade ul{margin:3px 0 0;padding-left:16px;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{padding:11px 20px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:#fff}
+.btn:hover{background:#92400e}.btn.ghost{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input[type=text],textarea{width:100%;font:15px system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{font:13px/1.6 var(--mono);min-height:340px;resize:vertical}
+label.f{display:block;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:14px 0 6px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:760px){.scen{grid-template-columns:1fr}}
+.scen .opt{flex-direction:column;gap:4px}
+.scan{font:13px/1.9 var(--mono);background:var(--dark);color:var(--darkink);border-radius:12px;padding:14px 18px;white-space:pre-wrap;word-break:break-word}
+.scan .ok{color:#9ccc65}.scan .warn{color:var(--acc2)}
+.companion{border:1.5px solid var(--dark);border-radius:14px;overflow:hidden;margin-top:14px}
+.companion .bar{background:var(--dark);color:var(--darkink);font:12px var(--mono);padding:9px 14px;display:flex;gap:8px;align-items:center}
+.companion .bar .url{background:rgba(255,255,255,.14);border-radius:6px;padding:3px 10px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.companion .body{padding:16px;background:#fff}
+.wires{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.wires{grid-template-columns:1fr}}
+.wire{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--card);text-align:left;width:100%}
+.wire:hover{border-color:var(--acc)}.wire.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+.wire b{display:block;margin-top:10px;font-size:14px}.wire span{font-size:12.5px;color:var(--mut)}
+.wf{border:1px solid #d8c9a3;border-radius:8px;background:#fff;padding:8px;min-height:104px}
+.wf .bar2{height:14px;border-radius:4px;background:var(--acc2);margin-bottom:7px}
+.wf .ln{height:9px;border-radius:4px;background:#e9dcba;margin:6px 0}
+.wf .cols{display:grid;grid-template-columns:52px 1fr;gap:8px}.wf .side{background:#f3e8c8;border-radius:6px;min-height:76px}
+.wf .cards{display:grid;grid-template-columns:1fr 1fr;gap:7px}.wf .cd{height:44px;border:1px solid #e3d2ac;border-radius:6px;background:#fffdf4}
+.events{font:12px/1.7 var(--mono);background:#f7f0df;border-top:1px dashed var(--line);padding:10px 14px;color:var(--mut);white-space:pre-wrap;word-break:break-all}
+.specpath{font:13px var(--mono);background:var(--dark);color:var(--acc2);border-radius:10px;padding:10px 14px;word-break:break-all}
+.review{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.review th,.review td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.review th{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);background:#fdf6e0}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
+.note{font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:16px;padding-top:12px;line-height:1.6}
+.progress{font:700 12px var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+footer{color:var(--mut);font-size:13px;line-height:1.65;padding-top:4px}
+@media(max-width:560px){.cat{display:block}.badge{display:inline-block;margin:8px 0 0}.gate{flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
 </style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Brainstorming</h1><p class="sub">Wajib dipakai sebelum kerja kreatif apa pun: menggali maksud dan kebutuhan, menyajikan desain untuk disetujui, lalu menulis spec sebelum implementasi. Dilengkapi pendamping visual di browser dan prompt peninjau spec. [VERIFIED frontmatter + checklist sumber]</p></header>
+<header>
+<span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>Brainstorming: ide jadi desain, sebelum satu baris kode pun</h1>
+<p class="sub">Demo ini <b>menjalankan</b> proses skill <code>brainstorming</code>, bukan memajang ringkasannya: periksa konteks, tawarkan pendamping visual, tanya klarifikasi <b>satu per satu</b>, usulkan 2–3 pendekatan dengan trade-off, sajikan desain per bagian untuk disetujui, tulis spec, self-review, gerbang review pengguna — dan hanya berakhir di <code>writing-plans</code>. Pilih skenario atau masukkan idemu sendiri; jawabanmu yang membentuk spec-nya.</p>
+<div class="gate"><span class="lock">HARD-GATE</span><p><b>Dilarang implementasi sebelum desain disetujui.</b> Tidak ada skill implementasi, kode, atau scaffolding sampai desain dipresentasikan dan kamu menyetujuinya — berlaku untuk <b>semua</b> proyek, termasuk yang terasa “terlalu sederhana untuk didesain” (todo list, utilitas satu fungsi, ubah config). Di situlah asumsi tak teruji paling banyak membuang kerja. Desainnya boleh pendek; persetujuannya tidak boleh dilewati.</p></div>
+</header>
 <main><div class="grid">
-<section class="stage"><div class="kick">Sebelum kerja kreatif · desain dulu</div>
-<h2>Tidak ada yang &quot;terlalu sederhana untuk didesain&quot;</h2>
-
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Gali maksud</b><span>tujuan, batasan, kriteria sukses pengguna</span></div></div><div class="item"><span class="n">2</span><div><b>Sajikan desain</b><span>bagian per bagian, minta persetujuan tiap bagian</span></div></div><div class="item"><span class="n">3</span><div><b>Tulis spec</b><span>dokumen desain jadi sumber kebenaran</span></div></div><div class="item"><span class="n">4</span><div><b>Review spec</b><span>pemeriksa khusus sebelum rencana implementasi</span></div></div><div class="item"><span class="n">5</span><div><b>Pendamping visual</b><span>mockup di browser bila pertanyaan visual</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<aside class="panel" aria-label="Checklist dan alur proses">
+<h3>Checklist — 9 langkah, berurutan</h3>
+<ol class="check" id="check"></ol>
+<div class="flow"><h3>Alur proses</h3>
+<svg viewBox="0 0 260 330" role="img" aria-label="Diagram alur: konteks, pertanyaan visual?, pendamping visual, klarifikasi, pendekatan, desain, disetujui?, spec, self-review, review pengguna, writing-plans">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#7a6547"/></marker></defs>
+<g id="fnodes"></g>
+</svg></div>
+<div class="prinsip"><b>Prinsip kunci</b><ul>
+<li>Satu pertanyaan per pesan — jangan membanjiri.</li>
+<li>Pilihan ganda lebih disukai; terbuka bila perlu.</li>
+<li>YAGNI tanpa ampun: buang fitur tak diminta.</li>
+<li>Selalu 2–3 pendekatan sebelum menetap.</li>
+<li>Validasi bertahap per bagian desain.</li>
+<li>Fleksibel: mundur dan klarifikasi bila tak masuk akal.</li>
+</ul></div>
+</aside>
+<section class="panel stage" aria-live="polite">
+<div class="progress" id="progress">Belum mulai — pilih skenario atau tulis idemu</div>
+<div id="stage" style="margin-top:14px"></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Periksa konteks proyek lebih dulu</li><li>Ajukan pertanyaan klarifikasi satu per satu</li><li>Usulkan 2-3 pendekatan dengan trade-off</li><li>Sajikan desain per bagian dan minta persetujuan</li><li>Tulis spec, review, baru lanjut ke rencana implementasi</li></ol>
-<div class="note"><b>Contoh pakai.</b> Sebelum menambah fitur ekspor, agen mengklarifikasi format dan batas ukuran, lalu spec disetujui sebelum kode ditulis.</div>
-<div class="note"><b>Deviasi demo.</b> Server pendamping visual sumber tidak dijalankan; demo menampilkan checklist dan gerbang persetujuannya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/brainstorming">github.com/julianromli/ai-skills/skills/brainstorming</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/brainstorming.md.</footer>
+</div></main>
+<footer>
+<p><b>Sumber:</b> <a href="https://github.com/julianromli/ai-skills/tree/main/skills/brainstorming">github.com/julianromli/ai-skills/skills/brainstorming</a> — SKILL.md + visual-companion.md + spec-document-reviewer-prompt.md dibaca raw 2026-12-16. <b>Lisensi:</b> tidak ada lisensi eksplisit (API GitHub: <code>license: null</code>) — demo ini implementasi orisinal berbahasa Indonesia dengan atribusi; teks/kode sumber tidak disalin.</p>
+<p><b>Deviasi tercatat:</b> (1) fasilitatornya mesin aturan deterministik di browser, bukan agen LLM — pertanyaan/pendekatan berasal dari templat skenario, bukan penalaran bebas; (2) server pendamping visual sumber (scripts/server.cjs) tidak dijalankan — panel pendamping di halaman ini meniru kontraknya (klik opsi tercatat sebagai event JSON); (3) spec tidak di-commit ke git, melainkan bisa diunduh sebagai berkas .md; (4) langkah terminal berhenti di gerbang writing-plans, skill itu sendiri tidak dijalankan. Dossier: research/brainstorming.md.</p>
+</footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CHECK=["Periksa konteks proyek","Tawarkan pendamping visual","Pertanyaan klarifikasi, satu per satu","Usulkan 2–3 pendekatan + trade-off","Sajikan desain per bagian, minta persetujuan","Tulis dokumen spec","Self-review spec","Pengguna me-review spec tertulis","Transisi ke writing-plans"];
+const FLOW=[["konteks","Periksa konteks",130,18],["visualq","Pertanyaan visual?",130,52],["companion","Tawarkan pendamping",130,86],["tanya","Klarifikasi 1-satu",130,120],["opsi","2–3 pendekatan",130,154],["desain","Sajikan desain",130,188],["setuju","Disetujui?",130,222],["spec","Tulis spec + self-review",130,256],["review","Review pengguna?",130,290],["plans","writing-plans",130,322]];
+const S={step:0,done:new Set(),skip:new Set(),scen:null,idea:"",companion:null,q:0,answers:[],approach:null,sec:0,secOk:[],spec:"",visualChoice:null,events:[]};
+function renderCheck(){ $("#check").innerHTML=CHECK.map((t,i)=>{
+ const cls=S.done.has(i)?"done":S.skip.has(i)?"skip":(i===S.step?"act":"");
+ const mark=S.done.has(i)?"✓":S.skip.has(i)?"–":(i+1);
+ return `<li class="${cls}"><span class="n">${mark}</span><span>${t}</span></li>`}).join("");
+ const nodeForStep={0:"konteks",1:"companion",2:"tanya",3:"opsi",4:"desain",5:"spec",6:"spec",7:"review",8:"plans"};
+ const doneNodes=new Set([...S.done].map(i=>nodeForStep[i]));
+ $("#fnodes").innerHTML=FLOW.map((f,i)=>{const[x,y]=[f[2],f[3]];
+  const edge=i<FLOW.length-1?`<line class="edge" x1="${x}" y1="${y+11}" x2="${x}" y2="${FLOW[i+1][3]-13}"/>`:"";
+  const cls=doneNodes.has(f[0])?"done":(nodeForStep[S.step]===f[0]?"act":"");
+  const shape=f[0].endsWith("q")||f[0]==="setuju"||f[0]==="review"
+   ?`<polygon class="node ${cls}" points="${x},${y-13} ${x+104},${y} ${x},${y+13} ${x-104},${y}"/>`
+   :f[0]==="plans"?`<rect class="node ${cls}" x="${x-86}" y="${y-12}" width="172" height="24" rx="12"/><rect class="node ${cls}" x="${x-80}" y="${y-8}" width="160" height="16" rx="8"/>`
+   :`<rect class="node ${cls}" x="${x-86}" y="${y-12}" width="172" height="24" rx="6"/>`;
+  return edge+shape+`<text x="${x}" y="${y+3.5}" text-anchor="middle">${f[1]}</text>`}).join("");
+ $("#progress").textContent=S.step>=9?"Selesai — terminal: writing-plans":`Langkah ${S.step+1} / 9 — ${CHECK[S.step]}`;
+}
+function msg(who,html,user){return `<div class="msg${user?" user":""}"><div class="who">${who}</div>${html}</div>`}
+function optBtn(letter,title,desc,attrs,rec){return `<button type="button" class="opt" ${attrs}><span class="letter">${letter}</span><span><b>${title}${rec?'<span class="rec">REKOMENDASI</span>':""}</b><span>${desc}</span></span></button>`}
+const SCEN={
+ ekspor:{judul:"Fitur ekspor CSV",topik:"ekspor-csv",visual:true,
+  konteks:["src/laporan/tabel.js — tabel laporan, 14 kolom, paginasi server","src/api/laporan.js — GET /api/laporan?halaman=&cari= (JSON)","commit terakhir: “fix: filter tanggal laporan” (2 hari lalu)","belum ada jalur ekspor apa pun; pola unduhan: belum ada"],
+  tanya:[
+   {q:"Siapa yang memakai ekspor ini, dan untuk apa persisnya?",opsi:[["Tim keuangan, rekonsiliasi bulanan","File dibuka di spreadsheet, dicocokkan dengan mutasi bank."],["Pengguna umum, arsip pribadi","Unduh sesekali, dibuka kapan-kapan."],["Sistem lain, impor terjadwal","Mesin-ke-mesin; format harus stabil dan terdokumentasi."]]},
+   {q:"Seberapa besar data sekali ekspor?",opsi:[["Di bawah 10 ribu baris","Muat di memori; respons langsung masuk akal."],["10–500 ribu baris","Perlu streaming agar server tidak kehabisan memori."],["Tidak tahu / bisa jutaan","Anggap terburuk: pekerjaan latar + tautan unduh."]]},
+   {q:"Kolom mana yang ikut?",opsi:[["Persis kolom tabel yang terlihat","Mengikuti filter aktif; yang dilihat = yang diunduh."],["Semua kolom mentah","Termasuk id internal dan timestamp."],["Pengguna memilih kolom","Fleksibel, tapi UI + validasi bertambah."]]},
+   {q:"Kriteria suksesnya apa — kapan fitur ini dianggap selesai?",opsi:[["File terbuka rapi di Excel & Sheets","Encoding dan pemisah benar, angka tidak berubah jadi teks."],["Cepat: di bawah 5 detik untuk data wajar","Angka terukur, bisa diuji."],["Tidak membebani server saat jam sibuk","Batas laju / antrean jadi syarat, bukan tambahan."]]}],
+  pendekatan:[
+   {nama:"Streaming CSV dari endpoint yang ada",rec:true,desc:"GET /api/laporan/ekspor.csv mengalirkan baris per baris mengikuti filter aktif.",pro:["Memori datar berapa pun barisnya","Satu jalur kode, pola auth/filter dipakai ulang"],con:["Koneksi terbuka selama unduhan","Tidak ada riwayat ekspor"]},
+   {nama:"Pekerjaan latar + tautan unduh",desc:"Klik ekspor → job antre → file disimpan → tautan berlaku 24 jam.",pro:["Server tidak tertahan unduhan lambat","Bisa jutaan baris"],con:["Butuh antrean, penyimpanan, kedaluwarsa","Pengguna menunggu + perlu notifikasi"]},
+   {nama:"Ekspor di sisi klien dari data tabel",desc:"Browser menyusun CSV dari baris yang sudah termuat.",pro:["Nol perubahan server","Instan untuk data kecil"],con:["Hanya halaman yang termuat — diam-diam tidak lengkap","Runtuh di data besar"]}]},
+ todo:{judul:"Todo list “sederhana”",topik:"todo-list",visual:true,
+  konteks:["repo kosong — belum ada kode, belum ada pola yang diikuti","permintaan awal: “bikin todo list aja, yang simpel”","anti-pattern terdeteksi: terasa terlalu sederhana untuk didesain"],
+  tanya:[
+   {q:"Ini untuk siapa — dan di perangkat apa dipakai?",opsi:[["Saya sendiri, satu browser","Tanpa akun; data lokal cukup."],["Saya sendiri, HP + laptop","Perlu sinkronisasi → perlu server + akun."],["Tim kecil, daftar bersama","Kolaborasi: kepemilikan, konflik edit, izin."]]},
+   {q:"Apa yang terjadi pada tugas yang selesai?",opsi:[["Coret, tetap terlihat","Riwayat pencapaian terlihat; daftar memanjang."],["Hilang ke arsip","Daftar aktif bersih; arsip bisa dibuka."],["Terhapus permanen","Paling simpel; tidak bisa dibatalkan."]]},
+   {q:"Seberapa “pintar” daftarnya?",opsi:[["Teks + centang saja (YAGNI)","Tidak ada tanggal, prioritas, label."],["Tanggal jatuh tempo + pengingat","Butuh izin notifikasi dan zona waktu yang benar."],["Prioritas + label + filter","Mulai jadi manajer proyek mini."]]},
+   {q:"Kriteria suksesnya?",opsi:[["Tambah tugas < 3 detik dari buka halaman","Kecepatan interaksi adalah fitur utamanya."],["Data tidak pernah hilang","Penyimpanan tahan refresh/crash."],["Enak dilihat, betah dipakai harian","Tata letak visual jadi pertanyaan sungguhan."]]}],
+  pendekatan:[
+   {nama:"Satu halaman + localStorage",rec:true,desc:"HTML/JS satu berkas, data di browser, tanpa server.",pro:["Selesai hari ini, nol biaya jalan","Tidak ada akun/kata sandi yang bisa bocor"],con:["Data terkunci di satu browser","Ganti perangkat = mulai dari nol"]},
+   {nama:"Aplikasi web + API kecil + SQLite",desc:"Server tipis menyimpan tugas; login sederhana.",pro:["Sinkron antarperangkat","Jalur tumbuh ke kolaborasi"],con:["Hosting, backup, auth jadi beban tetap","Berlebihan bila memang cuma sendiri"]},
+   {nama:"Pakai aplikasi todo yang sudah ada",desc:"Tidak membangun apa pun; konfigurasi alat yang ada.",pro:["Nol kode, fitur matang","Bisa batal kapan saja"],con:["Tidak belajar apa-apa","Data di layanan pihak ketiga"]}]},
+ platform:{judul:"Platform chat + file + billing + analitik",topik:"platform",visual:false,besar:true,
+  konteks:["permintaan menyebut 4 subsistem independen: chat, penyimpanan file, billing, analitik","masing-masing punya model data, risiko, dan urutan bangun sendiri","peringatan cakupan: ini terlalu besar untuk satu spec"],
+  tanya:[
+   {q:"Subsistem mana yang memberi nilai pertama bila berdiri sendiri?",opsi:[["Chat","Pengguna datang untuk berkomunikasi; sisanya menyusul."],["Penyimpanan file","Chat tanpa file terasa pincang; file bisa berdiri sendiri."],["Billing","Tanpa pembayaran tidak ada bisnis; tapi belum ada yang dibayar."]]},
+   {q:"Siapa pengguna pertamanya?",opsi:[["Tim internal kecil","Toleran, umpan balik cepat, skala kecil."],["Pelanggan berbayar sejak hari pertama","Billing dan keandalan tidak bisa menyusul."],["Publik umum, gratis dulu","Skala dan penyalahgunaan jadi soal sejak awal."]]},
+   {q:"Batasan kerasnya apa?",opsi:[["Satu pengembang, paruh waktu","Cakupan harus dipotong tanpa ampun."],["Tenggat peluncuran tetap","Tanggal menentukan fitur, bukan sebaliknya."],["Kepatuhan data (retensi, wilayah)","Arsitektur penyimpanan terkunci sejak awal."]]},
+   {q:"Kriteria sukses sub-proyek pertama?",opsi:[["10 pengguna aktif mingguan yang kembali","Retensi, bukan pendaftaran."],["Satu tim memakai tiap hari kerja","Kedalaman, bukan lebar."],["Pendapatan pertama masuk","Billing terbukti ujung-ke-ujung."]]}],
+  pendekatan:[
+   {nama:"Dekomposisi: spec per subsistem, bangun berurutan",rec:true,desc:"Chat dulu sebagai sub-proyek pertama; tiap subsistem siklus spec → rencana → implementasi sendiri.",pro:["Tiap spec muat dalam satu rencana","Keputusan billing tidak mengunci chat"],con:["Integrasi antar-subsistem dirancang belakangan","Terasa lambat di awal"]},
+   {nama:"Monolit satu spec besar",desc:"Satu dokumen mencakup keempatnya, satu rencana raksasa.",pro:["Gambaran utuh sejak awal"],con:["Spec tidak selesai-selesai; asumsi basi sebelum dibangun","Satu perubahan mengguncang semua"]},
+   {nama:"Rakit dari layanan jadi (chat API, S3, Stripe, analitik SaaS)",desc:"Beli subsistemnya, bangun perekatnya saja.",pro:["Kecepatan ke pasar","Keandalan ditanggung vendor"],con:["Biaya per pengguna tumbuh","Data tersebar di 4 vendor"]}]}
+};
+function customScen(idea){const besar=/chat|billing|pembayaran|analitik|analytics|file storage|penyimpanan file|platform/i.test(idea)&&(idea.match(/chat|billing|pembayaran|analitik|analytics|penyimpanan|platform|file/gi)||[]).length>=2;
+ return {judul:idea,topik:idea.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"ide",visual:/tampilan|layout|halaman|dashboard|ui|desain|warna/i.test(idea),besar,
+ konteks:["ide mentah dari pengguna: “"+idea+"”","konteks codebase: belum diperiksa agen sungguhan — di sesi nyata, berkas/dokumen/commit terakhir dibaca dulu di sini",besar?"peringatan cakupan: menyebut beberapa subsistem — pertimbangkan dekomposisi sebelum detail":"cakupan awal tampak muat dalam satu spec"],
+ tanya:[
+  {q:"Untuk siapa “"+idea+"” ini, dan masalah apa yang selesai karenanya?",opsi:[["Saya/tim saya sendiri","Pengguna dikenal; umpan balik langsung."],["Pengguna luar yang spesifik","Perlu kejelasan nilai sejak layar pertama."],["Publik umum","Skala, penyalahgunaan, dan dukungan ikut dipikirkan."]]},
+  {q:"Batasan terkerasnya apa?",opsi:[["Waktu — harus segera dipakai","Potong cakupan, bukan kualitas inti."],["Sumber daya — sendiri/anggaran kecil","Pilih yang paling sedikit dirawat."],["Kualitas — harus benar sejak awal","Lebih lambat, lebih sedikit utang."]]},
+  {q:"Apa yang sengaja TIDAK termasuk versi pertama? (YAGNI)",opsi:[["Semua yang tidak menyelesaikan masalah inti","Daftar “nanti” ditulis eksplisit di spec."],["Fitur lanjutan untuk pengguna mahir","Inti dulu, mahir belakangan."],["Integrasi pihak ketiga","Berdiri sendiri dulu, sambung kemudian."]]},
+  {q:"Kriteria sukses yang bisa diukur?",opsi:[["Dipakai berulang oleh pengguna sasaran","Perilaku, bukan peluncuran."],["Tugas inti selesai dalam batas waktu tertentu","Angka terukur, bisa diuji."],["Menggantikan cara lama sepenuhnya","Cara lama dimatikan = bukti."]]}],
+ pendekatan:[
+  {nama:"Versi ramping satu jalur (rekomendasi awal)",rec:true,desc:"Satu alur inti ujung-ke-ujung untuk “"+idea+"”, tanpa cabang.",pro:["Bukti nilai paling cepat","Sedikit yang dirawat"],con:["Pengguna tepi belum terlayani"]},
+  {nama:"Modular sejak awal",desc:"Unit-unit kecil berantarmuka jelas, bisa diuji sendiri-sendiri.",pro:["Tumbuh tanpa bongkar total"],con:["Biaya desain di muka lebih besar"]},
+  {nama:"Bertahap dengan gerbang validasi",desc:"Tahap 1 membuktikan asumsi paling berisiko, baru lanjut.",pro:["Berhenti murah bila asumsi salah"],con:["Hasil utuh lebih lama terlihat"]}]}}
+let transcript=[];
+function show(html){$("#stage").innerHTML=transcript.join("")+html;renderCheck();
+ const st=$("#stage");st.lastElementChild&&st.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function start(){
+ transcript=[];S.step=0;S.done.clear();S.skip.clear();S.q=0;S.answers=[];S.approach=null;S.sec=0;S.secOk=[];S.spec="";S.visualChoice=null;S.events=[];S.companion=null;
+ show(`<div class="msg"><div class="who">Fasilitator brainstorming</div>
+ <p>Kita mulai dari konteks, bukan dari kode. Pilih skenario latihan — atau tulis idemu sendiri dan jalani proses yang sama persis.</p>
+ <div class="scen">${Object.entries(SCEN).map(([k,v])=>`<button type="button" class="opt" data-scen="${k}"><b>${v.judul}</b><span>${k==="ekspor"?"Contoh katalog: klarifikasi format & batas sebelum kode.":k==="todo"?"Anti-pattern “terlalu sederhana” — tetap didesain.":"Terlalu besar satu spec — dekomposisi dulu."}</span></button>`).join("")}</div>
+ <label class="f" for="idea">Atau idemu sendiri</label>
+ <input type="text" id="idea" placeholder="mis. dashboard pemantau antrean ekspor untuk tim ops" maxlength="140">
+ <div class="row"><button type="button" class="btn" id="goIdea">Mulai dari ide ini</button>
+ <button type="button" class="btn ghost" id="skipCode" disabled title="Hard-gate">Langsung coding saja</button>
+ <span class="progress">← terkunci oleh hard-gate sampai desain disetujui</span></div></div>`);
+ document.querySelectorAll("[data-scen]").forEach(b=>b.onclick=()=>begin(SCEN[b.dataset.scen]));
+ $("#goIdea").onclick=()=>{const v=$("#idea").value.trim();if(!v){$("#idea").focus();return}S.idea=v;begin(customScen(v))};
+ $("#idea").addEventListener("keydown",e=>{if(e.key==="Enter")$("#goIdea").click()});
+}
+function begin(scen){S.scen=scen;S.step=0;
+ transcript.push(msg("Kamu",`<p>${esc(scen.judul)}</p>`,true));
+ show(`<div class="msg"><div class="who">Langkah 1 · Periksa konteks proyek</div>
+ <p>Sebelum bertanya apa pun, keadaan proyek dibaca dulu — berkas, dokumen, commit terakhir — dan cakupannya dinilai.</p>
+ <div class="scan">${scen.konteks.map((k,i)=>`<span class="${/peringatan|anti-pattern/.test(k)?"warn":"ok"}">${/peringatan|anti-pattern/.test(k)?"!":"✓"}</span> ${esc(k)}`).join("\n")}</div>
+ ${scen.besar?`<p><b>Cakupan terlalu besar untuk satu spec.</b> Jangan habiskan pertanyaan untuk detail proyek yang harus dipecah dulu: tentukan potongan independennya, hubungannya, urutan bangunnya — lalu brainstorm sub-proyek pertama lewat alur normal. Tiap sub-proyek dapat siklus spec → rencana → implementasi sendiri.</p>`:`<p>Cakupan muat dalam satu spec. Lanjut.</p>`}
+ <div class="row"><button type="button" class="btn" id="next1">Konteks dipahami — lanjut</button></div></div>`);
+ $("#next1").onclick=()=>{S.done.add(0);offerCompanion()};
+}
+function offerCompanion(){S.step=1;
+ if(!S.scen.visual){S.skip.add(1);S.done.add(1);S.companion=false;
+  transcript.push(msg("Fasilitator",`<p>Topik ini tidak melibatkan pertanyaan visual (keputusannya konseptual/teks), jadi pendamping visual tidak ditawarkan. Keputusan browser-vs-terminal dibuat <b>per pertanyaan</b>, bukan per sesi.</p>`));
+  return askQ();}
+ show(`<div class="msg"><div class="who">Langkah 2 · Tawaran pendamping visual — pesan tersendiri</div>
+ <p>Sebagian yang kita kerjakan mungkin lebih mudah dijelaskan kalau bisa saya tunjukkan di browser: mockup, diagram, perbandingan tata letak. Fitur ini masih baru dan bisa boros token. Mau coba? (Perlu membuka URL lokal.)</p>
+ <p class="note" style="border:0;margin:0;padding:0">Tawaran ini wajib jadi pesannya sendiri — tidak digabung pertanyaan klarifikasi atau ringkasan konteks. Menerima berarti pendamping <i>tersedia</i> untuk pertanyaan visual; bukan berarti semua pertanyaan lewat browser.</p>
+ <div class="opts">
+ ${optBtn("A","Ya, pakai pendamping visual","Pertanyaan tata letak/mockup ditampilkan sebagai wireframe yang bisa diklik; pilihanmu tercatat sebagai event.",'data-comp="ya"')}
+ ${optBtn("B","Tidak, teks saja","Brainstorming teks penuh; pertanyaan visual pun dijawab dengan kata-kata.",'data-comp="tidak"')}
+ </div></div>`);
+ document.querySelectorAll("[data-comp]").forEach(b=>b.onclick=()=>{
+  S.companion=b.dataset.comp==="ya";S.done.add(1);
+  transcript.push(msg("Kamu",`<p>${S.companion?"Ya, pakai pendamping visual.":"Tidak, teks saja."}</p>`,true));
+  askQ();});
+}
+function askQ(){S.step=2;const qs=S.scen.tanya;
+ if(S.q>=qs.length){S.done.add(2);return approaches()}
+ const t=qs[S.q];
+ show(`<div class="msg"><div class="who">Langkah 3 · Klarifikasi ${S.q+1}/${qs.length} — satu pertanyaan saja</div>
+ <p><b>${esc(t.q)}</b></p>
+ <div class="opts">${t.opsi.map((o,i)=>optBtn("ABC"[i],esc(o[0]),esc(o[1]),`data-q="${i}"`)).join("")}</div>
+ <label class="f" for="open">Atau jawab terbuka</label>
+ <div class="row" style="margin-top:0"><input type="text" id="open" placeholder="Jawabanmu sendiri…" style="flex:1;min-width:220px">
+ <button type="button" class="btn ghost" id="goOpen">Pakai jawaban ini</button></div>
+ <p class="note">Satu pertanyaan per pesan; pilihan ganda lebih disukai karena lebih mudah dijawab. Fokusnya: tujuan, batasan, kriteria sukses.</p></div>`);
+ const answer=(txt)=>{S.answers.push({q:t.q,a:txt});transcript.push(msg("Kamu",`<p>${esc(txt)}</p>`,true));S.q++;
+  if(S.q===2&&S.companion&&S.scen.visual)return visualQ();
+  askQ();};
+ document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>answer(t.opsi[+b.dataset.q][0]));
+ $("#goOpen").onclick=()=>{const v=$("#open").value.trim();if(v)answer(v);else $("#open").focus()};
+}
+function visualQ(){
+ const wires=[["Satu kolom","Fokus tunggal, gulir vertikal. Paling sederhana dibaca.",
+   `<div class="wf"><div class="bar2"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:65%"></div><div class="ln"></div></div>`],
+  ["Sidebar + konten","Navigasi tetap di kiri, isi di kanan. Cocok untuk banyak bagian.",
+   `<div class="wf"><div class="cols"><div class="side"></div><div><div class="bar2"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div></div></div></div>`],
+  ["Grid kartu","Ringkasan sekilas, detail saat diklik. Cocok untuk memindai banyak item.",
+   `<div class="wf"><div class="bar2"></div><div class="cards"><div class="cd"></div><div class="cd"></div><div class="cd"></div><div class="cd"></div></div></div>`]];
+ show(`<div class="msg"><div class="who">Pendamping visual · pertanyaan yang memang visual</div>
+ <p>Ujiannya: <i>apakah ini lebih mudah dipahami dengan melihat daripada membaca?</i> Tata letak — ya, browser. Klik satu wireframe; klikmu tercatat sebagai event seperti di server pendamping sumber.</p>
+ <div class="companion"><div class="bar"><span>●</span><span class="url">http://localhost:52341 — layout.html (layar terbaru yang disajikan)</span></div>
+ <div class="body"><p style="margin:0 0 12px"><b>Tata letak mana yang terasa benar untuk ${esc(S.scen.judul.toLowerCase())}?</b></p>
+ <div class="wires">${wires.map((w,i)=>`<button type="button" class="wire" data-wire="${i}">${w[2]}<b>${"ABC"[i]} · ${w[0]}</b><span>${w[1]}</span></button>`).join("")}</div></div>
+ <div class="events" id="events">state/events — (belum ada klik)</div></div>
+ <div class="row"><button type="button" class="btn" id="goWire" disabled>Pakai pilihan ini</button>
+ <span class="progress">2–4 opsi per layar · nama berkas semantik, tak pernah dipakai ulang</span></div></div>`);
+ document.querySelectorAll("[data-wire]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".wire").forEach(x=>x.classList.toggle("sel",x===b));
+  const w=wires[+b.dataset.wire];S.visualChoice=w[0];
+  S.events.push(JSON.stringify({type:"click",choice:"abc"[+b.dataset.wire],text:w[0],timestamp:Math.floor(Date.now()/1000)}));
+  $("#events").textContent="state/events\n"+S.events.join("\n");$("#goWire").disabled=false;});
+ $("#goWire").onclick=()=>{S.answers.push({q:"Tata letak (pendamping visual)",a:S.visualChoice});
+  transcript.push(msg("Kamu",`<p>Tata letak: ${esc(S.visualChoice)} <span class="progress">(tercatat di events; pesan terminal tetap umpan balik utama)</span></p>`,true));
+  askQ();};
+}
+function approaches(){S.step=3;const ap=S.scen.pendekatan;
+ show(`<div class="msg"><div class="who">Langkah 4 · 2–3 pendekatan dengan trade-off</div>
+ <p>Rekomendasi disebut duluan beserta alasannya. Pilih satu — atau tolak semuanya dan kita klarifikasi lagi.</p>
+ <div class="opts">${ap.map((a,i)=>`<button type="button" class="opt" data-ap="${i}"><span class="letter">${"ABC"[i]}</span><span><b>${esc(a.nama)}${a.rec?'<span class="rec">REKOMENDASI</span>':""}</b><span>${esc(a.desc)}</span>
+ <span class="trade"><span class="pro"><b>Pro</b><ul>${a.pro.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></span><span class="con"><b>Kontra</b><ul>${a.con.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></span></span></span></button>`).join("")}</div></div>`);
+ document.querySelectorAll("[data-ap]").forEach(b=>b.onclick=()=>{
+  S.approach=ap[+b.dataset.ap];S.done.add(3);
+  transcript.push(msg("Kamu",`<p>Pendekatan: <b>${esc(S.approach.nama)}</b></p>`,true));
+  design();});
+}
+function designSections(){const a=S.answers,ap=S.approach;
+ return [
+  ["Arsitektur",`Pendekatan terpilih: <b>${esc(ap.nama)}</b>. ${esc(ap.desc)} Sistem dipecah jadi unit-unit kecil yang masing-masing punya satu tujuan jelas, berkomunikasi lewat antarmuka yang terdefinisi, dan bisa dipahami serta diuji sendiri-sendiri. Untuk tiap unit harus bisa dijawab: apa yang dilakukannya, bagaimana memakainya, bergantung pada apa.`],
+  ["Komponen & alur data",`Masukan dari klarifikasi menjadi batas komponen: ${a.map(x=>esc(x.a)).join("; ")}. Data mengalir satu arah dari masukan pengguna ke keluaran yang disepakati; tidak ada komponen yang tahu isi perut komponen lain. Di codebase yang sudah ada: ikuti pola yang berlaku, perbaiki yang menghalangi pekerjaan ini saja — tanpa refactoring tak terkait.`],
+  ["Penanganan galat",`Kegagalan yang mungkin (masukan tak valid, batas terlampaui, layanan tak tersedia) ditangani eksplisit di batas unit, dengan pesan yang menyebut apa yang salah dan apa yang bisa dilakukan pengguna. Tidak ada kegagalan diam-diam: yang tidak lengkap harus terlihat tidak lengkap.`],
+  ["Pengujian",`Kriteria sukses dari klarifikasi (${esc(a[a.length-1]?a[a.length-1].a:"—")}) diterjemahkan jadi uji yang bisa gagal: uji unit per komponen, satu uji ujung-ke-ujung untuk alur inti, dan uji batas untuk kasus tepi yang disebut di penanganan galat.`],
+  ["Di luar cakupan (YAGNI)",`Semua yang tidak diminta dibuang dari desain ini, termasuk yang “nanti pasti perlu”. Bila nanti perlu, ia masuk lewat brainstorming berikutnya — bukan menyelinap sekarang.`]]}
+function design(){S.step=4;const secs=designSections();
+ if(S.sec>=secs.length){S.done.add(4);return writeSpec()}
+ const [t,body]=secs[S.sec];
+ show(`<div class="msg"><div class="who">Langkah 5 · Desain bagian ${S.sec+1}/${secs.length} — ${t}</div>
+ <p>${body}</p><p><b>Bagian ini sudah benar sejauh ini?</b></p>
+ <div class="row"><button type="button" class="btn" id="okSec">Ya, lanjut</button>
+ <button type="button" class="btn ghost" id="noSec">Belum — revisi</button></div>
+ <div id="revBox"></div>
+ <p class="note">Bagian diskalakan ke kompleksitasnya: beberapa kalimat bila lugas, 200–300 kata bila rumit. Persetujuan diminta sesudah <i>tiap</i> bagian; “tidak” berarti kembali dan revisi, bukan maju.</p></div>`);
+ $("#okSec").onclick=()=>{S.secOk.push(t);transcript.push(msg("Kamu",`<p>Bagian “${t}”: disetujui.</p>`,true));S.sec++;design()};
+ $("#noSec").onclick=()=>{$("#revBox").innerHTML=`<label class="f" for="rev">Apa yang harus berubah?</label>
+  <div class="row" style="margin-top:0"><input type="text" id="rev" placeholder="mis. pisahkan komponen X dari Y" style="flex:1;min-width:220px">
+  <button type="button" class="btn" id="goRev">Kirim revisi</button></div>`;$("#rev").focus();
+  $("#goRev").onclick=()=>{const v=$("#rev").value.trim()||"perlu ditinjau ulang";
+   transcript.push(msg("Kamu",`<p>Revisi bagian “${t}”: ${esc(v)}</p>`,true));
+   transcript.push(msg("Fasilitator",`<p>Dicatat dan diterapkan ke bagian “${t}”: ${esc(v)}. Fleksibel — mundur dan klarifikasi bila ada yang tidak masuk akal, sebelum maju.</p>`));
+   S.secOk.push(t+" (direvisi: "+v+")");S.sec++;design();};};
+}
+function specText(){const d=new Date(),iso=d.toISOString().slice(0,10),a=S.answers,ap=S.approach;
+ const path=`docs/superpowers/specs/${iso}-${S.scen.topik}-design.md`;
+ const body=`# Desain: ${S.scen.judul}
+
+Tanggal: ${iso}
+Status: disetujui per bagian dalam sesi brainstorming
+
+## Tujuan dan konteks
+${S.scen.konteks.map(k=>"- "+k).join("\n")}
+
+## Keputusan klarifikasi
+${a.map(x=>`- ${x.q}\n  Jawaban: ${x.a}`).join("\n")}
+
+## Pendekatan terpilih
+${ap.nama}. ${ap.desc}
+- Pro: ${ap.pro.join("; ")}.
+- Kontra yang diterima: ${ap.con.join("; ")}.
+
+## Arsitektur
+Unit-unit kecil satu tujuan, antarmuka terdefinisi, bisa diuji sendiri-sendiri.
+Tiap unit menjawab: apa yang dilakukan, bagaimana dipakai, bergantung pada apa.
+
+## Komponen dan alur data
+Batas komponen mengikuti keputusan klarifikasi di atas. Data mengalir satu arah
+dari masukan pengguna ke keluaran yang disepakati.
+
+## Penanganan galat
+Kegagalan ditangani eksplisit di batas unit dengan pesan yang bisa ditindaklanjuti.
+Tidak ada kegagalan diam-diam; hasil tidak lengkap harus terlihat tidak lengkap.
+
+## Pengujian
+Kriteria sukses diterjemahkan jadi uji yang bisa gagal: unit per komponen,
+satu ujung-ke-ujung alur inti, uji batas kasus tepi.
+
+## Di luar cakupan
+Fitur yang tidak diminta tidak termasuk versi ini (YAGNI). Penambahan berikutnya
+masuk lewat sesi brainstorming baru.
+`;
+ return {path,body}}
+function writeSpec(){S.step=5;const{path,body}=specText();S.spec=body;S.specPath=path;S.done.add(5);
+ transcript.push(msg("Fasilitator",`<p>Semua bagian disetujui. Desain tervalidasi ditulis ke <code>${esc(path)}</code> lalu di-commit — di demo ini berkasnya bisa kamu unduh dan sunting, dan suntinganmu yang akan di-review.</p>`));
+ selfReview();}
+function reviewSpec(text){
+ const rows=[];
+ const ph=text.match(/\b(TBD|TODO|FIXME|XXX)\b|\[[A-Z_ ]{3,}\]|placeholder/gi)||[];
+ rows.push(["Kelengkapan",ph.length===0,ph.length?`Ditemukan penanda belum selesai: ${[...new Set(ph)].join(", ")}`:"Tidak ada TBD/TODO/placeholder; semua bagian terisi."]);
+ const secs=["Tujuan","Pendekatan","Arsitektur","Penanganan galat","Pengujian","Di luar cakupan"];
+ const missing=secs.filter(s=>!new RegExp("^##.*"+s,"mi").test(text));
+ rows.push(["Konsistensi & bagian wajib",missing.length===0,missing.length?`Bagian hilang: ${missing.join(", ")}`:"Arsitektur cocok dengan fitur yang dijelaskan; 6 bagian wajib ada."]);
+ const amb=text.match(/\b(mungkin|sebaiknya|dll\.?|dan sebagainya|cepat|mudah|kira-kira)\b/gi)||[];
+ rows.push(["Kejelasan",amb.length===0,amb.length?`Kata ambigu (${[...new Set(amb.map(x=>x.toLowerCase()))].join(", ")}) bisa ditafsirkan dua cara — pilih satu, buat eksplisit.`:"Tidak ada persyaratan yang bisa ditafsirkan dua cara."]);
+ const subs=(text.match(/chat|billing|analitik|penyimpanan file/gi)||[]).length;
+ rows.push(["Cakupan",subs<3,subs>=3?"Menyebut beberapa subsistem independen — pecah jadi sub-proyek, satu spec per potongan.":"Fokus untuk satu rencana implementasi."]);
+ rows.push(["YAGNI",!/fitur tambahan|nanti pasti perlu|sekalian saja/i.test(text),"Tidak ada fitur tak diminta yang menyelinap."]);
+ return rows}
+function selfReview(){S.step=6;
+ show(`<div class="msg"><div class="who">Langkah 6–7 · Spec tertulis + self-review</div>
+ <div class="specpath">${esc(S.specPath)}</div>
+ <label class="f" for="spec">Isi spec (boleh disunting — review membaca teks ini apa adanya)</label>
+ <textarea id="spec" spellcheck="false">${esc(S.spec)}</textarea>
+ <div class="row"><button type="button" class="btn" id="runReview">Jalankan self-review</button>
+ <button type="button" class="btn ghost" id="dl">Unduh .md</button>
+ <button type="button" class="btn ghost" id="inject">Sisipkan “TBD” untuk menguji review</button></div>
+ <div id="revOut"></div>
+ <p class="note">Self-review membaca spec dengan mata segar: pindai placeholder, konsistensi internal, cakupan, ambiguitas. Masalah diperbaiki inline — tidak perlu review ulang, cukup perbaiki dan jalan. Kategori yang sama dipakai prompt peninjau spec sumber (kelengkapan, konsistensi, kejelasan, cakupan, YAGNI), dengan kalibrasi: hanya tandai yang benar-benar merusak rencana implementasi.</p></div>`);
+ $("#dl").onclick=()=>{const blob=new Blob([$("#spec").value],{type:"text/markdown"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=S.specPath.split("/").pop();a.click();URL.revokeObjectURL(a.href)};
+ $("#inject").onclick=()=>{$("#spec").value+="\n## Catatan\nBatas ukuran: TBD, mungkin disesuaikan dll.\n";$("#runReview").click()};
+ $("#runReview").onclick=()=>{S.spec=$("#spec").value;const rows=reviewSpec(S.spec);
+  const ok=rows.every(r=>r[1]);
+  $("#revOut").innerHTML=`<table class="review"><tr><th>Kategori</th><th>Status</th><th>Temuan</th></tr>
+  ${rows.map(r=>`<tr><td>${r[0]}</td><td class="${r[1]?"pass":"fail"}">${r[1]?"Lolos":"Perbaiki"}</td><td>${esc(r[2])}</td></tr>`).join("")}</table>
+  <p style="margin-top:12px"><b>Status review: ${ok?"Approved":"Issues Found"}</b>${ok?" — setujui kecuali ada celah serius yang membuat rencana cacat.":" — perbaiki inline di teks di atas, lalu jalankan lagi."}</p>
+  ${ok?`<div class="row"><button type="button" class="btn" id="toGate">Lanjut ke gerbang review pengguna</button></div>`:""}`;
+  if(ok)$("#toGate").onclick=()=>{S.done.add(6);userGate()};};
+}
+function userGate(){S.step=7;
+ show(`<div class="msg"><div class="who">Langkah 8 · Gerbang review pengguna</div>
+ <p>“Spec sudah ditulis dan di-commit ke <code>${esc(S.specPath)}</code>. Silakan review dan beri tahu bila ada yang ingin diubah sebelum kita menyusun rencana implementasi.”</p>
+ <p class="note" style="border:0;padding:0;margin:0">Fasilitator menunggu jawabanmu. Minta perubahan = kembali menulis spec dan mengulang lingkaran review. Hanya persetujuan yang membuka langkah terakhir.</p>
+ <div class="row"><button type="button" class="btn" id="approve">Spec disetujui</button>
+ <button type="button" class="btn ghost" id="changes">Minta perubahan</button></div></div>`);
+ $("#approve").onclick=()=>{S.done.add(7);transcript.push(msg("Kamu",`<p>Spec disetujui.</p>`,true));terminal()};
+ $("#changes").onclick=()=>{transcript.push(msg("Kamu",`<p>Ada perubahan yang diminta pada spec.</p>`,true));
+  S.done.delete(6);selfReview();};
+}
+function terminal(){S.step=8;S.done.add(8);
+ show(`<div class="msg"><div class="who">Langkah 9 · Terminal — writing-plans</div>
+ <p>Keadaan terminal brainstorming adalah memanggil skill <b>writing-plans</b> untuk membuat rencana implementasi terperinci. Bukan frontend-design, bukan mcp-builder, bukan skill implementasi lain mana pun — <b>satu-satunya</b> skill sesudah brainstorming adalah writing-plans.</p>
+ <div class="scan"><span class="ok">✓</span> konteks diperiksa · ${S.companion?"pendamping visual dipakai":"teks saja"} · ${S.answers.length} klarifikasi satu-satu
+<span class="ok">✓</span> pendekatan: ${esc(S.approach.nama)}
+<span class="ok">✓</span> desain disetujui per bagian (${S.secOk.length} bagian)
+<span class="ok">✓</span> spec: ${esc(S.specPath)} — self-review lolos, review pengguna disetujui
+<span class="warn">→</span> berikutnya: writing-plans (di luar demo ini)</div>
+ <div class="row"><button type="button" class="btn" disabled>writing-plans — gerbang tercapai, skill-nya tidak dijalankan di demo</button>
+ <button type="button" class="btn ghost" id="again">Ulangi dengan skenario lain</button></div></div>`);
+ S.step=9;renderCheck();
+ $("#again").onclick=start;
+}
+start();
+if(new URLSearchParams(location.search).get("state")==="spec"){
+ begin(SCEN.ekspor);S.done.add(0);offerCompanion();
+ document.querySelector('[data-comp="ya"]').click();
+ for(let i=0;i<4;i++){document.querySelector('[data-q="0"]').click();
+  if(S.visualChoice===null&&document.querySelector("[data-wire]")){document.querySelector('[data-wire="1"]').click();$("#goWire").click()}}
+ document.querySelector('[data-ap="0"]').click();
+ for(let i=0;i<5;i++)$("#okSec").click();
+ $("#runReview").click();
+}
+</script>
+</body></html>

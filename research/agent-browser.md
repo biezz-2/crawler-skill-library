@@ -1,67 +1,162 @@
 # Dossier: agent-browser
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
+Tanggal riset: 2026-12-15; dibangun ulang anti-slop 2026-12-16.
+Status fidelitas: **1:1 dengan deviasi tercatat**
 (identitas, alur, dan parameter kunci skill direplikasi dalam demo orisinal;
 teks/kode/aset sumber tidak disalin — lihat Deviasi).
 
 ## Sumber yang benar-benar dibuka
 
-- https://github.com/julianromli/ai-skills/tree/main/skills/agent-browser — clone dangkal repo ke `/tmp/julianromli-ai-skills` pada 2026-12-15,
-  HEAD `b5f7deba831ca12822eb580c621f648ee3a1020f` (2026-12-14) [VERIFIED].
-- Dibaca sebagai teks: `README.md` repo dan `skills/agent-browser/SKILL.md`
-  (3698 kata) beserta inventaris foldernya. Kode/skrip sumber tidak
-  dijalankan dalam riset ini.
-- Struktur SKILL.md sumber (judul bagian): Browser Automation with agent-browser; Core Workflow; Output: @e1 [input type="email"], @e2 [input type="password"], @e3 [button] "Submit"; Command Chaining; Chain open + wait + snapshot in one call; Chain multiple interactions; Navigate and capture; Handling Authentication; Connect to the user's running Chrome (they're already logged in); Use that auth state; First run: login manually or via automation; ... fill credentials, submit ...; All future runs: already authenticated; ... login flow ....
-- Berkas di folder sumber (11): `SKILL.md`, `references/authentication.md`, `references/commands.md`, `references/profiling.md`, `references/proxy-support.md`, `references/session-management.md`, `references/snapshot-refs.md`, `references/video-recording.md`, `templates/authenticated-session.sh`, `templates/capture-workflow.sh`, `templates/form-automation.sh`.
+- https://github.com/julianromli/ai-skills/tree/main/skills/agent-browser —
+  dibuka 2026-12-16; folder berisi `SKILL.md`, `references/`, `templates/`
+  [VERIFIED halaman GitHub].
+- `SKILL.md` dibaca penuh 2026-12-16 (1124 baris tampilan GitHub):
+  frontmatter `name: agent-browser`,
+  `allowed-tools: Bash(npx agent-browser:*), Bash(agent-browser:*)`.
+  Bagian: instalasi (npm/brew/cargo + `agent-browser install`, Chrome via
+  CDP), Core Workflow (navigate → snapshot → interact → re-snapshot),
+  Command Chaining (`&&`, daemon persisten), Handling Authentication
+  (5 opsi), Essential Commands, Streaming, Batch Execution, Common
+  Patterns (form, auth vault, state, session, iframe, extraction, parallel,
+  existing Chrome, dark mode, viewport, visual debugging, local files, iOS),
+  Security (content boundaries, domain allowlist, action policy, output
+  limits — semua opt-in), Diffing, Timeouts (default 25 detik), Dialogs,
+  Session Management, Ref Lifecycle, Annotated Screenshots, Semantic
+  Locators, eval, Configuration File, Deep-Dive Documentation, Browser
+  Engine Selection (chrome/lightpanda), Observability Dashboard (port 4848),
+  Ready-to-Use Templates.
+- Riset awal 2026-12-15: clone dangkal HEAD
+  `b5f7deba831ca12822eb580c621f648ee3a1020f`; 11 berkas folder sumber
+  (`SKILL.md`, 7 `references/*.md`: authentication, commands, profiling,
+  proxy-support, session-management, snapshot-refs, video-recording;
+  3 `templates/*.sh`: authenticated-session, capture-workflow,
+  form-automation). Kode/skrip sumber tidak dijalankan.
+- CLI agent-browser asli tidak dipasang/dijalankan dalam riset ini.
 
 ## Bahan persis + bukti
 
 | Bahan | Peran | Bukti |
 |---|---|---|
-| CLI agent-browser (npx) | bahan/alat skill | inventaris clone [VERIFIED] |
-| Snapshot aksesibilitas @ref | bahan/alat skill | inventaris clone [VERIFIED] |
-| Referensi: authentication, commands, profiling, proxy, session, snapshot-refs, video-recording | bahan/alat skill | inventaris clone [VERIFIED] |
+| CLI agent-browser (npx/npm/brew/cargo, Chrome via CDP) | bahan/alat skill | SKILL.md 2026-12-16 [VERIFIED] |
+| Snapshot aksesibilitas @ref (`snapshot -i`) | bahan/alat skill | SKILL.md Core Workflow [VERIFIED] |
+| Referensi: authentication, commands, profiling, proxy, session, snapshot-refs, video-recording | bahan/alat skill | inventaris clone + tabel Deep-Dive [VERIFIED] |
+| Parameter: timeout default 25 dtk, viewport default 1280x720, dashboard port 4848, CDP 9222/9229 | parameter kunci | SKILL.md [VERIFIED] |
 
 ## Ringkasan isi (orisinal, bukan salinan)
 
-Skill otomasi browser untuk agen: navigasi, isi formulir, klik, screenshot, dan ekstraksi data lewat CLI dengan snapshot aksesibilitas ber-ref (@e1, @e2) agar interaksi tidak bergantung selector rapuh. [VERIFIED frontmatter + struktur SKILL.md sumber]
+Skill otomasi browser untuk agen: navigasi, isi formulir, klik, screenshot,
+dan ekstraksi data lewat CLI dengan snapshot aksesibilitas ber-ref
+(@e1, @e2) agar interaksi tidak bergantung selector rapuh.
 
-Alur inti: Buka URL target dan tunggu halaman stabil → Ambil snapshot; catat ref elemen yang akan disentuh → Rangkai perintah (buka + tunggu + snapshot) dalam satu panggilan bila bisa → Untuk login: pakai state terautentikasi yang tersimpan, jangan ketik ulang kredensial → Verifikasi hasil dari teks/status halaman, bukan dari asumsi klik berhasil.
+Alur inti: (1) `open <url>`; (2) `snapshot -i` untuk ref elemen;
+(3) interaksi via ref (`fill`/`click`/`select`/`check`);
+(4) snapshot ulang setelah navigasi/perubahan DOM karena ref lama gugur.
+Perintah dirantai `&&` hanya bila output tengah tak perlu dibaca.
+Autentikasi 5 jalur: impor dari Chrome pengguna, profil persisten, nama sesi,
+auth vault terenkripsi, state file manual (token plaintext — gitignore/
+enkripsi). Verifikasi dengan `get text`, `wait --text/--url/--load
+networkidle`, dan `diff snapshot`. Keamanan semua opt-in: content
+boundaries, domain allowlist, action policy, batas output. Sesi bernama
+untuk paralel; selalu `close` agar daemon tidak bocor.
 
 ## Lisensi + atribusi
 
-Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin.
+Tidak ada lisensi eksplisit (tanpa LICENSE root/folder skill; frontmatter
+SKILL.md tanpa field license) [VERIFIED clone b5f7deb 2026-12-15 +
+SKILL.md dibaca 2026-12-16] — entri ini ringkasan orisinal + atribusi;
+teks sumber tidak disalin. Yang persis hanya nama perintah/flag dan angka
+parameter, yang memang harus persis agar bisa dipakai.
 
 Atribusi: skill `agent-browser` dari koleksi julianromli/ai-skills
-(https://github.com/julianromli/ai-skills), penulis per-skill sebagaimana tercatat di lisensi di atas bila ada.
-Karena lisensi tidak selalu eksplisit, entri perpustakaan ini berupa
-ringkasan orisinal berbahasa Indonesia + demo implementasi sendiri;
-tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
+(https://github.com/julianromli/ai-skills).
 
-## Demo yang dibangun (`demos/agent-browser/index.html`)
+## Vonis demo lama (AI slop) — 2026-12-16
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Snapshot memberi ref stabil untuk tiap elemen" — CLI otomasi browser · snapshot @ref. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/agent-browser/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Demo lama **slop templat, diganti total**:
+
+- Tombol "Putar urutan"/"Langkah berikut" tidak menggerakkan apa pun:
+  skripnya mencari `.item,.frame` yang tidak ada di halaman itu.
+- "Field" @e1–@e4 cuma div statis, bukan input; tidak ada snapshot,
+  aksi, atau verifikasi yang benar-benar terjadi.
+- CSS templat bersama tak terpakai (sidebar, film, morph, dither, iso,
+  swatches, grain) ikut terkirim; warna biru tidak cocok kategori referensi.
+- Screenshot lama: `docs/screenshots/referensi-gelombang2/agent-browser/lama-desktop.png`.
+
+## Demo yang dibangun ulang (`demos/agent-browser/index.html`)
+
+Simulasi jujur berlabel besar di header: CLI asli, Chrome/CDP, dan jaringan
+tidak dijalankan; halaman fiktif `app.contoh` (login / lupa-kata-sandi /
+dashboard) hidup lokal di demo. Yang nyata di dalam simulasi:
+
+- **Parser perintah**: pengguna mengetik perintah agent-browser sungguhan
+  di terminal demo — `open`, `snapshot -i [--json]`, `fill/type/click/
+  check/select/highlight @eN`, `press`, `scroll`, `get text/url/title`,
+  `wait --load networkidle|--url|--text|@eN|<ms>`, `diff snapshot`,
+  `screenshot [--annotate]` (label [N] ↔ @eN tampil di halaman),
+  `find label/text/role …`, `state save/load/list`, `auth save/login/list`,
+  `session list`, `close [--all]`, `help`, rantai `&&` berhenti saat gagal.
+- **Ref lifecycle ditegakkan**: setiap navigasi/perubahan DOM menaikkan
+  generasi halaman; memakai ref dari snapshot lama ditolak dengan pesan
+  ref basi sampai `snapshot -i` ulang — jebakan utama skill bisa dialami,
+  bukan cuma dibaca.
+- **Alur inti terpandu 11 langkah** (open → snapshot → fill @e1 → fill @e2
+  tersamar di log → click @e3 → wait networkidle → diff → snapshot ulang →
+  get text → state save → close) menjalankan perintah yang sama dengan
+  ketikan manual; checklist bukti selesai tercentang dari state nyata.
+- **Autentikasi berfungsi**: tanpa state, `open …/dashboard` redirect ke
+  login; setelah login + `state save`, dashboard langsung terbuka;
+  auth vault `auth save`/`auth login` juga jalan. 5 jalur skill ditabelkan.
+- **Saklar keamanan berfungsi**: content boundaries membungkus output
+  snapshot dengan penanda nonce; domain allowlist menolak domain lain;
+  action policy menolak click/fill. Semua default mati, sesuai skill.
+- Echo terminal menyamarkan nilai fill ke kolom kata sandi.
+- Parameter mode uji: `?test` menjalankan self-test 15 asersi di halaman,
+  `?done` menjalankan 8 langkah pertama alur inti (untuk screenshot).
+
+Verifikasi 2026-12-16 (Chromium headless shell lokal, file://):
+self-test **15/15 PASS** (open, snapshot 6 ref, fill mengubah input nyata,
+echo password tersamar, login→dashboard, ref basi ditolak, diff berbaris +,
+re-snapshot 4 ref, get text selamat datang, state save, allowlist menolak,
+policy menolak click, close, state reuse). Overflow horizontal nol di
+320/360/390/1280. Screenshot: `baru-desktop.png` (1280×900),
+`baru-mobile.png` (390×844) di folder gelombang2 di atas;
+`demos/agent-browser/screenshot.png` 1200×800 dari keadaan `?done`.
+Perbandingan lama vs baru: lama = kartu statis + tombol mati; baru =
+dashboard hasil login nyata di simulasi + terminal berisi diff/snapshot
+hasil perintah yang dijalankan.
 
 ## Deviasi dari 1:1 + alasan
 
-1. CLI asli tidak dijalankan di demo (butuh browser + paket eksternal); demo memvisualkan snapshot @ref dan urutan interaksinya dengan markup sendiri.
-2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
-   istilah teknis dan angka parameter yang memang harus persis.
-3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
-   perpustakaan; tautan sumber di atas adalah rujukan resminya.
+1. CLI asli tidak dijalankan di demo (butuh Chrome/CDP + paket eksternal);
+   diganti mesin perintah + halaman lokal orisinal, dinyatakan terbuka
+   sebagai simulasi. Perilaku error/ref-basi meniru aturan tertulis skill,
+   bukan hasil uji CLI asli.
+2. Cakupan perintah parser demo adalah subset esensial; di luar demo dan
+   dinyatakan di halaman: network/HAR, dialog, clipboard, viewport/device
+   emulation, stream, eval, iframe, iOS simulator, engine Lightpanda,
+   dashboard, batch JSON, `snapshot -s`. Itu ada di SKILL.md sumber.
+3. Halaman target fiktif `app.contoh` (login/dashboard), bukan
+   example.com/form contoh sumber; ref @e1 email, @e2 kata sandi,
+   @e3 tombol mengikuti pola contoh inti sumber.
+4. Teks SKILL.md diringkas orisinal berbahasa Indonesia, bukan verbatim,
+   kecuali istilah teknis, nama perintah/flag, dan angka parameter.
+5. Berkas pendukung sumber (referensi, templat .sh) tidak disalin;
+   tautan sumber adalah rujukan resminya.
 
 ## Yang tidak terverifikasi
 
-- Perilaku runtime alat eksternal yang dirujuk skill (bila ada) tidak
-  dijalankan dalam riset ini.
+- Perilaku runtime CLI agent-browser asli (format output persis, pesan
+  error persis, timing daemon) tidak dijalankan; demo meniru aturan
+  tertulisnya saja.
+- Klaim sumber seperti Lightpanda "10x lebih cepat/hemat memori" tidak
+  diverifikasi dan tidak diulang sebagai fakta di demo.
 - Kepemilikan hak atas aset pihak ketiga di folder sumber tidak diaudit
-  di luar berkas lisensi yang ada.
+  di luar berkas lisensi yang ada (tidak ada).
 
 ## Status fidelitas
 
-**1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
-dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+**1:1 dengan deviasi tercatat** — alur inti, ref lifecycle, 5 jalur auth,
+keamanan opt-in, dan parameter kunci setia pada SKILL.md yang dibaca penuh;
+runtime CLI/Chrome diganti simulasi lokal orisinal yang dinyatakan terbuka.
+Bukan 1:1 penuh: CLI asli tidak dijalankan dan subset perintah di atas
+tidak disimulasikan.
