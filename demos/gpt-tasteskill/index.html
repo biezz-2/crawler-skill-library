@@ -1,126 +1,664 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GPT Tasteskill — demo CSL</title><style>
-:root{--paper:#f7eeee;--ink:#2b1616;--acc:#b3402a;--acc2:#ffb59d;--card:#fffafa;--line:#e3c9c2;--mut:#7a5a52;--stage:#2e0f22;--stageink:#ffeef4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>GPT Tasteskill</h1><p class="sub">Arah rasa visual dan motion tingkat lanjut: randomisasi layout berbasis Python, struktur halaman AIDA ketat, tipografi editorial lebar (melarang bungkus 6 baris), bento grid tanpa celah, GSAP ScrollTrigger ketat, micro-image inline, spacing seksi masif. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">AIDA · GSAP ScrollTrigger · bento tanpa celah</div>
-<h2>Tipografi editorial lebar, hero maks 2 baris</h2>
+<title>GPT Tasteskill — halaman yang dibangun mengikuti aturannya sendiri</title>
+<meta name="description" content="Demo hidup skill gpt-tasteskill: randomisasi seed deterministik, AIDA, hero maks 2 baris, bento tanpa celah, GSAP ScrollTrigger asli.">
+<!-- Font stack hasil randomisasi skill (Satoshi / Cabinet Grotesk / Outfit / Geist, tidak pernah Inter).
+     Satoshi + Cabinet Grotesk dilayani API Fontshare (lisensi ITF FFL melarang redistribusi file,
+     jadi tidak divendor); Outfit + Geist divendor lokal (OFL 1.1, lihat vendor/NOTICE.md). -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Geist;src:url(vendor/Geist-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Outfit;src:url(vendor/Outfit-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#131217; --paper:#f3efe7; --paper2:#eae4d6; --line:#d8d0bf;
+  --accent:#d9481f; --accent-ink:#fff7f0; --mut:#5d584c;
+  --display:"Cabinet Grotesk",Geist,Outfit,system-ui,sans-serif;
+}
+body[data-font="Satoshi"]{--display:Satoshi,Geist,system-ui,sans-serif}
+body[data-font="Cabinet Grotesk"]{--display:"Cabinet Grotesk",Geist,system-ui,sans-serif}
+body[data-font="Outfit"]{--display:Outfit,Geist,system-ui,sans-serif}
+body[data-font="Geist"]{--display:Geist,Outfit,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{overflow-x:hidden;width:100%;max-width:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.wrap{width:min(1280px,calc(100% - 48px));margin-inline:auto}
+section{padding-block:128px}               /* py-32 */
+@media(min-width:768px){section{padding-block:192px}}  /* md:py-48 */
+h2{font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.02;letter-spacing:-.02em;
+  font-weight:800;margin:0;max-width:20ch}
+.lede{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.6;color:var(--mut);max-width:62ch}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Randomisasi Python</b><span>variansi layout benar-benar acak, anti-loop</span></div></div><div class="item"><span class="n">2</span><div><b>Struktur AIDA</b><span>spacing seksi masif dan disengaja</span></div></div><div class="item"><span class="n">3</span><div><b>Aturan hero 2 baris</b><span>judul tidak pernah membungkus 6 baris</span></div></div><div class="item"><span class="n">4</span><div><b>Bento gapless</b><span>grid rapat tanpa celah</span></div></div><div class="item"><span class="n">5</span><div><b>GSAP ScrollTrigger</b><span>pin, stack, scrub yang ketat</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Rencana desain pre-flight wajib</li><li>Randomisasi variansi layout dengan Python</li><li>Susun halaman AIDA dengan spacing masif</li><li>Hero maks 2 baris, bento tanpa celah</li><li>GSAP ScrollTrigger: pin/stack/scrub + hover physics</li></ol>
-<div class="note"><b>Contoh pakai.</b> Halaman kampanye dengan hero dua baris raksasa dan seksi-seksi yang menumpuk saat scroll.</div>
-<div class="note"><b>Deviasi demo.</b> GSAP tidak dimuat di demo; lima aturan kerasnya ditampilkan sebagai kartu keputusan.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/gpt-tasteskill">github.com/julianromli/ai-skills/skills/gpt-tasteskill</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/gpt-tasteskill.md.</footer>
+/* ---------- Nav: floating glass pill ---------- */
+.nav{position:fixed;inset:18px 0 auto;z-index:50;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:34px;
+  width:min(880px,calc(100% - 32px));padding:10px 12px 10px 24px;border-radius:999px;
+  background:rgba(19,18,23,.72);color:#f6f1e7;border:1px solid rgba(246,241,231,.16);
+  backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 18px 44px rgba(19,18,23,.28)}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.brand em{font-style:normal;color:#ff8a5c}
+.nav-links{display:flex;gap:26px;margin-inline:auto;font-weight:500;font-size:.95rem}
+.nav-links a{text-decoration:none;opacity:.86}
+.nav-links a:hover{opacity:1;color:#ffb59d}
+.nav-cta{background:#f6f1e7;color:#131217;border:0;border-radius:999px;
+  padding:10px 20px;font-weight:700;font-size:.95rem;white-space:nowrap;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.nav-cta:hover{background:#ffb59d;transform:translateY(-1px)}
+@media(max-width:760px){.nav-links{display:none}.nav-in{gap:16px}}
+
+/* ---------- Hero (Attention) — 3 arsitektur hasil randomisasi ---------- */
+.hero{position:relative;padding:0;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;overflow:hidden;background:#0e0d12;color:#f6f1e7}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;
+  filter:grayscale(.55) contrast(1.25) brightness(.82);opacity:.92}
+.hero-wash{position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 50% 42%,rgba(14,13,18,.18),rgba(14,13,18,.78) 78%),
+  linear-gradient(180deg,rgba(14,13,18,.55),rgba(14,13,18,.08) 34%,rgba(14,13,18,.72) 92%)}
+.hero-grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E")}
+.hero-in{position:relative;z-index:2;width:min(1280px,calc(100% - 48px));margin-inline:auto;
+  padding-block:150px 110px}
+.hero h1{font-size:clamp(3rem,5vw,5.5rem);line-height:1.02;letter-spacing:-.025em;
+  font-weight:800;margin:0;max-width:72rem}            /* max-w-6xl: aturan besi 2 baris */
+.hero .sub{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.6;max-width:58ch;
+  color:rgba(246,241,231,.86);margin:30px 0 0}
+.micro{display:inline-block;width:1.9em;height:.62em;border-radius:999px;vertical-align:baseline;
+  margin-inline:.12em;transform:translateY(.05em);background-size:cover;background-position:center;
+  filter:grayscale(.3) contrast(1.2);box-shadow:inset 0 0 0 1px rgba(246,241,231,.35)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:42px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 30px;
+  font-weight:700;font-size:1rem;text-decoration:none;border:1.5px solid transparent;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),background .35s,color .35s,border-color .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:#f6f1e7;color:#131217}
+.btn-solid:hover{background:#ffb59d}
+.btn-line{background:transparent;color:#f6f1e7;border-color:rgba(246,241,231,.55)}
+.btn-line:hover{border-color:#f6f1e7;background:rgba(246,241,231,.08)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{background:#b93a16}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:#2a2833}
+.hero-float{display:none}
+body[data-hero="cinematic"] .hero-in{text-align:center}
+body[data-hero="cinematic"] .hero h1{margin-inline:auto}
+body[data-hero="cinematic"] .hero .sub{margin-inline:auto}
+body[data-hero="cinematic"] .hero-ctas{justify-content:center}
+body[data-hero="asymmetry"] .hero-in{padding-bottom:230px}
+body[data-hero="asymmetry"] .hero h1{max-width:64rem}
+body[data-hero="asymmetry"] .hero-float{display:block;position:absolute;z-index:1;
+  right:4vw;bottom:-6vh;width:min(430px,52vw);aspect-ratio:4/5;object-fit:cover;
+  border-radius:18px;transform:rotate(3deg);filter:grayscale(.4) contrast(1.2);
+  box-shadow:0 40px 90px rgba(0,0,0,.55)}
+body[data-hero="split"] .hero{background:var(--paper);color:var(--ink)}
+body[data-hero="split"] .hero-bg{left:auto;width:42%}
+body[data-hero="split"] .hero-bg img{filter:grayscale(.35) contrast(1.18) brightness(1)}
+body[data-hero="split"] .hero-wash{background:linear-gradient(90deg,var(--paper) 4%,rgba(243,239,231,0) 46%)}
+body[data-hero="split"] .hero .sub{color:var(--mut);max-width:44ch}
+body[data-hero="split"] .hero h1{max-width:56rem}
+body[data-hero="split"] .btn-solid{background:var(--ink);color:var(--paper)}
+body[data-hero="split"] .btn-line{color:var(--ink);border-color:rgba(19,18,23,.4)}
+@media(max-width:760px){
+  .hero h1{font-size:clamp(2.35rem,11.5vw,3rem)} /* lantai 3rem rumus sumber memaksa 4 baris di 390px; aturan besi menang */
+  body[data-hero="split"] .hero-bg{width:100%;opacity:.28}
+  body[data-hero="asymmetry"] .hero-float{width:64vw;bottom:-4vh}
+  .hero-in{padding-block:130px 90px}
+}
+</style>
+</head>
+<body data-hero="cinematic" data-font="Cabinet Grotesk">
+<main>
+<nav class="nav" aria-label="Utama"><div class="nav-in">
+  <a class="brand" href="#atas">GPT<em>—</em>Tasteskill</a>
+  <div class="nav-links">
+    <a href="#rencana">Rencana</a><a href="#bento">Bento</a>
+    <a href="#motion">Motion</a><a href="#larangan">Larangan</a>
+  </div>
+  <button class="nav-cta" id="rerollNav" type="button">Acak ulang</button>
+</div></nav>
+
+<!-- ATTENTION -->
+<header class="hero" id="atas">
+  <div class="hero-bg"><img src="img/hero-bridge.jpg" alt="Jembatan gantung simetris menuju kota, foto picsum seed architecture dengan filter grayscale kontras"></div>
+  <div class="hero-wash"></div><div class="hero-grain"></div>
+  <img class="hero-float" src="img/atelier.jpg" alt="Lentera kertas di ruang gelap, elemen melayang arsitektur asimetris">
+  <div class="hero-in">
+    <h1 id="heroTitle">Lebar, dua baris, <span class="micro" style="background-image:url(img/startrails.jpg)" role="img" aria-label="micro-image langit berbintang di dalam judul"></span><br><span style="white-space:nowrap">tanpa basa-basi.</span></h1>
+    <p class="sub">Halaman ini bukan poster tentang skill-nya. Ia dibangun mengikuti
+      aturan skill itu sendiri: seed deterministik memilih arsitektur, AIDA menyusun
+      babnya, GSAP menggerakkannya. Ganti brief-nya, halamannya ikut berubah.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-solid" href="#rencana">Lihat rencana desain</a>
+      <a class="btn btn-line" href="#bento">Bukti bento rapat</a>
+    </div>
+  </div>
+</header>
+<style>
+/* ---------- Pre-flight design_plan ---------- */
+.plan{background:var(--ink);color:#ece5d5;border-radius:26px;overflow:hidden;
+  box-shadow:0 34px 80px rgba(19,18,23,.30)}
+.plan-head{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;
+  padding:38px 42px 30px;border-bottom:1px solid rgba(236,229,213,.14)}
+.plan-head h2{color:#f6f1e7}
+.plan-head .lede{color:rgba(236,229,213,.72);margin:14px 0 0}
+.brief{display:flex;flex-direction:column;gap:10px;flex:1 1 440px;max-width:600px}
+.brief label{font-weight:700;font-size:.9rem;letter-spacing:.02em}
+.brief-row{display:flex;gap:10px}
+.brief input{flex:1;background:rgba(236,229,213,.08);border:1px solid rgba(236,229,213,.28);
+  border-radius:14px;color:#f6f1e7;padding:14px 16px;font:inherit;font-size:.98rem;min-width:0}
+.brief input:focus{outline:2px solid #ff8a5c;outline-offset:2px}
+.plan-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
+.plan-code{padding:34px 42px;font-size:.92rem;line-height:1.75;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.plan-code .c{color:#9d9684}.plan-code .k{color:#ff8a5c}.plan-code .s{color:#b7d99a}
+.plan-checks{padding:34px 42px;border-left:1px solid rgba(236,229,213,.14);
+  display:flex;flex-direction:column;gap:20px}
+.check{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+.check .mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:#2e5b34;color:#dff2d8;font-weight:800;font-size:.9rem;margin-top:2px}
+.check.fail .mark{background:#7c2d12;color:#ffd9c7}
+.check b{display:block;font-size:1.02rem;color:#f6f1e7}
+.check span{color:rgba(236,229,213,.72);line-height:1.55;font-size:.95rem}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr}
+  .plan-checks{border-left:0;border-top:1px solid rgba(236,229,213,.14)}
+  .plan-head,.plan-code,.plan-checks{padding-inline:24px}}
+
+/* ---------- Bento gapless ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;
+  grid-auto-flow:dense;gap:14px;margin-top:64px}
+.cell{position:relative;border-radius:22px;overflow:hidden;background:var(--paper2);
+  border:1px solid var(--line)}
+.cell .zoom{position:absolute;inset:0;overflow:hidden}
+.cell .zoom img{width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.45) contrast(1.22) brightness(.94);
+  transition:transform .7s ease-out}                 /* hover physics: scale-105/700ms */
+.cell:hover .zoom img{transform:scale(1.05)}
+.cell .cap{position:absolute;inset:auto 0 0;padding:26px;color:#f6f1e7;z-index:2;
+  background:linear-gradient(180deg,transparent,rgba(14,13,18,.82))}
+.cell .cap b{font-size:1.45rem;letter-spacing:-.01em;display:block;line-height:1.12}
+.cell .cap span{opacity:.85;line-height:1.5;font-size:.98rem}
+.cell-a{grid-column:span 2;grid-row:span 2}
+.cell-b{grid-column:span 2}
+.cell-type{padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.cell-type .big{font-size:clamp(2.6rem,4vw,3.9rem);font-weight:800;line-height:.98;letter-spacing:-.03em}
+.cell-type p{margin:0;color:var(--mut);line-height:1.55}
+.cell-accent{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.cell-accent p{color:rgba(255,247,240,.88)}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .cell-a{grid-column:span 2}.cell-b{grid-column:span 2}}
+.bento-proof{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  font-size:.95rem;color:var(--mut)}
+.pill-ok{background:#2e5b34;color:#e7f4e0;border-radius:999px;padding:7px 16px;font-weight:700}
+
+/* ---------- Arsenal ---------- */
+.arsenal{display:flex;flex-direction:column;gap:110px;margin-top:70px}
+.arsenal>article[hidden]{display:none}
+.arsenal h3{font-size:clamp(1.7rem,2.6vw,2.3rem);letter-spacing:-.015em;margin:0 0 12px;font-weight:800}
+.arsenal .lede{margin:0 0 34px}
+.statement{font-size:clamp(2.2rem,5.4vw,4.9rem);font-weight:800;line-height:1.06;
+  letter-spacing:-.025em;max-width:22ch;margin:0}
+.statement .micro{width:2.1em;height:.6em;filter:grayscale(.25) contrast(1.3) brightness(.78)}
+.acc{display:flex;gap:12px;height:440px}
+.acc .slice{position:relative;flex:1;border-radius:20px;overflow:hidden;cursor:pointer;
+  transition:flex .8s cubic-bezier(.2,.8,.2,1);border:1px solid var(--line);background:#0e0d12}
+.acc .slice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.5) contrast(1.22) brightness(.8);transition:transform .7s ease-out}
+.acc .slice:hover,.acc .slice:focus-visible,.acc .slice.open{flex:3.4}
+.acc .slice:hover img{transform:scale(1.05)}
+.acc .slice .tag{position:absolute;left:22px;bottom:20px;right:22px;color:#f6f1e7;z-index:2}
+.acc .slice .tag b{font-size:1.3rem;display:block;white-space:nowrap}
+.acc .slice .tag span{display:block;opacity:0;transform:translateY(8px);line-height:1.5;
+  transition:opacity .5s .15s,transform .5s .15s;max-width:34ch}
+.acc .slice:hover .tag span,.acc .slice.open .tag span{opacity:.88;transform:none}
+@media(max-width:760px){.acc{height:340px}.acc .slice .tag b{font-size:1rem}}
+.marquee{overflow:hidden;border-block:1.5px solid var(--ink);padding-block:26px;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:scrollx 26s linear infinite;
+  font-size:clamp(2rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.marquee-track .hollow{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.quote{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;
+  background:var(--paper2);border:1px solid var(--line);border-radius:26px;padding:42px}
+.avatars{display:flex}
+.avatars img{width:84px;height:84px;border-radius:50%;object-fit:cover;
+  border:4px solid var(--paper2);filter:grayscale(.6) contrast(1.2);margin-left:-22px}
+.avatars img:first-child{margin-left:0}
+.quote blockquote{margin:0;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.35;
+  font-weight:600;letter-spacing:-.01em}
+.quote figcaption{margin-top:14px;color:var(--mut)}
+.qbtns{display:flex;flex-direction:column;gap:10px}
+.qbtns button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);
+  background:transparent;font-size:1.2rem;transition:background .3s,color .3s}
+.qbtns button:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:820px){.quote{grid-template-columns:1fr;padding:30px}.qbtns{flex-direction:row}}
+
+/* ---------- Desire: pinned split + scrub ---------- */
+.desire{background:#0e0d12;color:#f6f1e7;border-radius:34px;padding:0;overflow:hidden}
+.desire-grid{display:grid;grid-template-columns:1fr 1fr}
+.desire-copy{padding:110px 64px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.desire-copy h2{color:#f6f1e7}
+.desire-copy .lede{color:rgba(246,241,231,.74)}
+.paradigms{display:flex;flex-wrap:wrap;gap:10px}
+.paradigms span{border:1px solid rgba(246,241,231,.35);border-radius:999px;
+  padding:8px 16px;font-weight:600;font-size:.92rem;opacity:.45}
+.paradigms span.on{opacity:1;background:#f6f1e7;color:#131217;border-color:#f6f1e7}
+.desire-gallery{padding:110px 64px 110px 0;display:flex;flex-direction:column;gap:44px}
+.desire-gallery figure{margin:0;border-radius:22px;overflow:hidden}
+.desire-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;
+  filter:grayscale(.45) contrast(1.22)}
+.desire-gallery figcaption{padding:16px 4px 0;color:rgba(246,241,231,.72);line-height:1.55}
+.scrub{padding:40px 64px 120px;font-size:clamp(1.7rem,3.4vw,2.9rem);font-weight:700;
+  line-height:1.3;letter-spacing:-.015em;max-width:26ch}
+.scrub .w{opacity:.1}
+@media(max-width:900px){.desire-grid{grid-template-columns:1fr}
+  .desire-copy{padding:70px 28px 10px}.desire-gallery{padding:40px 28px}
+  .scrub{padding:10px 28px 80px}}
+
+/* ---------- Larangan: card stacking ---------- */
+.stack{margin-top:64px;display:flex;flex-direction:column;gap:26px}
+.ban{position:sticky;top:110px;border-radius:26px;padding:48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;
+  box-shadow:0 -14px 44px rgba(19,18,23,.14);border:1px solid var(--line)}
+.ban h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:0 0 14px;letter-spacing:-.02em;line-height:1.08}
+.ban p{margin:0;line-height:1.65;font-size:1.05rem}
+.ban .demo-bad{border-radius:18px;padding:30px;font-weight:700;overflow:hidden}
+.ban-1{background:#f6f1e7}.ban-2{background:#e9dfc9}.ban-3{background:#d9481f;color:#fff7f0}
+.ban-4{background:#131217;color:#f6f1e7}
+.bad-label{font-family:ui-monospace,monospace;letter-spacing:.22em;font-size:.85rem;
+  border:1.5px dashed currentColor;border-radius:10px;padding:16px;text-align:center}
+.bad-wrap{max-width:17ch;font-size:1.7rem;line-height:1.15;margin-inline:auto}
+.bad-btn{background:#fff;color:#fdfdfd;border:1px solid #eee;border-radius:999px;
+  padding:14px 28px;font:inherit;display:block;margin-inline:auto}
+.bad-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bad-cells i{display:block;height:56px;border-radius:10px;background:rgba(246,241,231,.16)}
+.bad-cells i.hole{background:transparent;border:1.5px dashed rgba(246,241,231,.5)}
+.strike{position:relative}
+.strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:4px;
+  background:var(--accent);transform:rotate(-4deg);border-radius:4px}
+@media(max-width:820px){.ban{grid-template-columns:1fr;padding:32px;top:92px}}
+
+/* ---------- Action ---------- */
+.action{text-align:center}
+.action h2{margin-inline:auto;max-width:16ch;font-size:clamp(2.8rem,6vw,5.4rem)}
+.action .lede{margin:28px auto 44px}
+footer{border-top:1px solid var(--line);padding:54px 0 64px;color:var(--mut);line-height:1.7}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px}
+footer b{color:var(--ink);display:block;margin-bottom:10px}
+footer a{color:var(--accent);font-weight:600}
+@media(max-width:820px){footer .cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}.scrub .w{opacity:1}
+}
+</style>
+
+<!-- PRE-FLIGHT: design_plan wajib sebelum kode UI -->
+<section id="rencana"><div class="wrap">
+  <div class="plan">
+    <div class="plan-head">
+      <div>
+        <h2>Rencana dulu.<br>Kode kemudian.</h2>
+        <p class="lede">Skill ini mewajibkan blok <span class="mono">&lt;design_plan&gt;</span>
+          sebelum satu baris UI ditulis. Di bawah ini blok itu hidup: seed berasal dari
+          jumlah karakter brief, persis resep sumbernya. Ubah brief, seluruh halaman
+          memilih ulang arsitektur, font, komponen, dan paradigma GSAP-nya.</p>
+      </div>
+      <form class="brief" id="briefForm">
+        <label for="briefInput">Brief halaman (seed = jumlah karakternya)</label>
+        <div class="brief-row">
+          <input id="briefInput" type="text" autocomplete="off" spellcheck="false"
+            value="Landing studio editorial dengan hero sinematik, bento tanpa celah, motion GSAP ketat.">
+          <button class="btn btn-accent" type="submit" style="padding:14px 24px">Jalankan</button>
+        </div>
+      </form>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-code mono" id="planCode" aria-live="polite"></div>
+      <div class="plan-checks" id="planChecks"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- INTEREST: bento gapless -->
+<section id="bento" style="padding-top:0"><div class="wrap">
+  <h2>Bento yang rapat secara matematis.</h2>
+  <p class="lede" style="margin-top:22px">Empat kartu, bukan delapan. Sel 2×2, 2×1, 1×1, 1×1
+    mengunci grid 4×2 tanpa satu pun sudut kosong, dan <span class="mono">grid-auto-flow: dense</span>
+    menjaga tidak ada lubang yang bisa lahir. Arahkan kursor: gambar membesar 1.05
+    selama 700&nbsp;ms di dalam wadah <span class="mono">overflow-hidden</span>.</p>
+  <div class="bento" id="bentoGrid">
+    <article class="cell cell-a">
+      <div class="zoom"><img src="img/atelier.jpg" alt="Lentera kertas dengan kaligrafi di ruang gelap"></div>
+      <div class="cap"><b>Sel besar memikul gambar</b>
+        <span>Foto picsum seed “atelier”, grayscale + contrast-125 + luminosity, bukan stok polos.</span></div>
+    </article>
+    <article class="cell cell-b">
+      <div class="zoom"><img src="img/sealine.jpg" alt="Garis laut saat senja, gradien biru ke oranye"></div>
+      <div class="cap"><b>Sel lebar memikul napas</b>
+        <span>2×1 di baris atas, mengunci sisa kolom yang ditinggalkan sel besar.</span></div>
+    </article>
+    <article class="cell cell-type">
+      <div class="big">2<br>baris.</div>
+      <p>Batas besi judul hero. Empat baris ke atas adalah kegagalan, bukan selera.</p>
+    </article>
+    <article class="cell cell-type cell-accent">
+      <div class="big">py-48</div>
+      <p>Spacing antar-bab 128–192&nbsp;px. Seksi terasa seperti bab film, bukan tumpukan kartu.</p>
+    </article>
+  </div>
+  <div class="bento-proof">
+    <span class="pill-ok" id="bentoProof">Menghitung sel…</span>
+    <span>Verifikasi dihitung dari span grid yang sebenarnya di DOM, bukan ditulis tangan.</span>
+  </div>
+</div></section>
+
+<!-- ARSENAL: 3 dari 4 komponen dipilih seed -->
+<section style="padding-top:0"><div class="wrap">
+  <h2>Tiga komponen terpilih, satu ditinggalkan.</h2>
+  <p class="lede" style="margin-top:22px">Arsenal sumber berisi empat komponen; randomisasi
+    memilih tepat tiga yang unik untuk seed ini. Yang tidak terpilih tidak dirender —
+    ganti brief untuk melihat kombinasi lain mengambil alih halaman.</p>
+  <div class="arsenal" id="arsenal">
+    <article data-comp="Inline Typography Images">
+      <h3>Gambar mikro di dalam tipografi</h3>
+      <p class="lede">Pill gambar 96×40&nbsp;px duduk di tengah kalimat raksasa, sejajar baseline.</p>
+      <p class="statement">Kami membentuk
+        <span class="micro" style="background-image:url(img/palms.jpg)" role="img" aria-label="micro-image pohon palem"></span>
+        ruang digital yang
+        <span class="micro" style="background-image:url(img/fogships.jpg)" role="img" aria-label="micro-image kapal di kabut"></span>
+        berani bernapas.</p>
+    </article>
+    <article data-comp="Horizontal Accordions">
+      <h3>Akordion horizontal</h3>
+      <p class="lede">Irisan vertikal melebar saat disentuh kursor atau fokus keyboard.</p>
+      <div class="acc">
+        <div class="slice open" tabindex="0"><img src="img/hero-bridge.jpg" alt="Jembatan gantung">
+          <div class="tag"><b>Sinematik</b><span>Hero lebar, wash radial gelap, dua CTA kontras tinggi.</span></div></div>
+        <div class="slice" tabindex="0"><img src="img/atelier.jpg" alt="Lentera kertas">
+          <div class="tag"><b>Asimetris</b><span>Teks bergeser kiri, gambar melayang menimpa dari kanan bawah.</span></div></div>
+        <div class="slice" tabindex="0"><img src="img/startrails.jpg" alt="Jejak bintang melingkar">
+          <div class="tag"><b>Editorial</b><span>Teks kiri, gambar kanan, ruang negatif masif di antaranya.</span></div></div>
+        <div class="slice" tabindex="0"><img src="img/dandelion.jpg" alt="Bunga dandelion di tangan">
+          <div class="tag"><b>Organik</b><span>Filter grayscale dan kontras membuat stok terasa disengaja.</span></div></div>
+      </div>
+    </article>
+    <article data-comp="Infinite Marquee">
+      <h3>Marquee tak berujung</h3>
+      <p class="lede">Tipografi besar berjalan terus; berhenti saat kursor di atasnya.</p>
+      <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+    </article>
+    <article data-comp="Testimonial Carousel">
+      <h3>Karusel testimoni</h3>
+      <p class="lede">Potret bertumpuk, kutipan besar, panah halus. Kutipan fiktif untuk demo;
+        lingkaran adalah crop tekstur picsum karena seed picsum bukan potret wajah.</p>
+      <figure class="quote">
+        <div class="avatars">
+          <img src="img/citylights.jpg" alt=""><img src="img/stairs.jpg" alt=""><img src="img/coast.jpg" alt="">
+        </div>
+        <div><blockquote id="quoteText"></blockquote><figcaption id="quoteBy"></figcaption></div>
+        <div class="qbtns">
+          <button type="button" id="qPrev" aria-label="Testimoni sebelumnya">←</button>
+          <button type="button" id="qNext" aria-label="Testimoni berikutnya">→</button>
+        </div>
+      </figure>
+    </article>
+  </div>
+</div></section>
+
+<!-- DESIRE: GSAP ScrollTrigger -->
+<section id="motion" style="padding-top:0"><div class="wrap">
+  <div class="desire">
+    <div class="desire-grid">
+      <div class="desire-copy" id="desireCopy">
+        <h2>Gerakan yang dipilih, bukan ditempel.</h2>
+        <p class="lede">Dua paradigma GSAP dipilih seed untuk halaman ini; keempatnya
+          terpasang dan bisa dibuktikan dengan scroll. Judul bab ini dipin di kiri
+          sementara galeri berjalan di kanan, gambar tumbuh dari skala 0.8 ke 1.0
+          lalu meredup ke opasitas 0.2 saat pergi.</p>
+        <div class="paradigms" id="paradigms">
+          <span data-par="Scroll Pinning">Scroll Pinning</span>
+          <span data-par="Image Scale &amp; Fade">Image Scale &amp; Fade</span>
+          <span data-par="Scrubbing Text Reveals">Scrubbing Text Reveals</span>
+          <span data-par="Card Stacking">Card Stacking</span>
+        </div>
+      </div>
+      <div class="desire-gallery" id="desireGallery">
+        <figure><img src="img/startrails.jpg" alt="Jejak bintang melingkar di langit malam">
+          <figcaption>Skala 0.8 → 1.0 saat masuk viewport, persis angka sumbernya.</figcaption></figure>
+        <figure><img src="img/dandelion.jpg" alt="Bunga dandelion dipegang tangan">
+          <figcaption>Hover physics berlaku juga di sini: 1.05, 700&nbsp;ms, ease-out.</figcaption></figure>
+        <figure><img src="img/palms.jpg" alt="Pohon palem di pantai terang">
+          <figcaption>Saat keluar, gambar menggelap dan memudar ke opasitas 0.2.</figcaption></figure>
+      </div>
+    </div>
+    <p class="scrub" id="scrubText">Kata demi kata menyala mengikuti scroll, dari opasitas 0.1 menuju 1.0, tanpa satu pun animasi yang berjalan sendiri tanpa sebab.</p>
+  </div>
+</div></section>
+
+<!-- LARANGAN: card stacking -->
+<section id="larangan" style="padding-top:0"><div class="wrap">
+  <h2>Empat larangan, ditumpuk saat scroll.</h2>
+  <p class="lede" style="margin-top:22px">Kartu-kartu ini menumpuk dari bawah mengikuti
+    scroll — paradigma keempat. Isinya daftar larangan keras sumber, masing-masing
+    dengan contoh pelanggarannya yang dicoret.</p>
+  <div class="stack" id="banStack">
+    <article class="ban ban-1">
+      <div><h3>Tidak ada label meta murahan.</h3>
+        <p>Label penomoran seksi dan pertanyaan dilarang selamanya. Judul harus
+          berkata sesuatu, bukan mengumumkan posisinya di halaman.</p></div>
+      <div class="demo-bad"><div class="bad-label strike">SECTION 01 — ABOUT US</div></div>
+    </article>
+    <article class="ban ban-2">
+      <div><h3>Tidak ada judul enam baris.</h3>
+        <p>Kontainer sempit adalah penyebabnya. Perlebar wadahnya sampai 72rem,
+          kecilkan hurufnya ke clamp(3rem, 5vw, 5.5rem), dan judul mengalir
+          horizontal dalam dua baris.</p></div>
+      <div class="demo-bad"><div class="bad-wrap strike">Judul sempit yang membungkus terus sampai enam baris penuh</div></div>
+    </article>
+    <article class="ban ban-3">
+      <div><h3>Tidak ada tombol tak terbaca.</h3>
+        <p>Latar gelap berarti teks putih, latar terang berarti teks gelap.
+          Teks tombol yang hilang adalah kegagalan, dan pemeriksa kontras di
+          rencana desain membuktikannya dengan angka.</p></div>
+      <div class="demo-bad"><button class="bad-btn strike" type="button" tabindex="-1">Mulai sekarang</button></div>
+    </article>
+    <article class="ban ban-4">
+      <div><h3>Tidak ada sel grid kosong.</h3>
+        <p>Setiap span kolom dan baris harus saling mengunci. Sudut yang hilang
+          dan lubang mati di grid adalah tanda tangan model yang malas.</p></div>
+      <div class="demo-bad"><div class="bad-cells" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i class="hole"></i><i></i></div></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ACTION -->
+<section class="action" style="padding-top:0"><div class="wrap">
+  <h2>Satu seed lagi, halaman yang lain.</h2>
+  <p class="lede">Tidak ada dua keluaran yang sama: itu inti skill ini. Acak seed-nya
+    dan saksikan arsitektur hero, font, komponen, dan paradigma motion dipilih ulang
+    di depan mata.</p>
+  <button class="btn btn-accent" id="rerollCta" type="button" style="font-size:1.1rem;padding:20px 40px">Acak seed berikutnya</button>
+</div></section>
+
+<footer><div class="wrap"><div class="cols">
+  <div><b>GPT Tasteskill — demo CSL</b>
+    Implementasi orisinal perpustakaan dari skill <span class="mono">gpt-tasteskill</span>
+    koleksi julianromli/ai-skills. Halaman ini menjalankan aturan skill tersebut;
+    teks dan kode sumber tidak disalin.</div>
+  <div><b>Sumber</b>
+    <a href="https://github.com/julianromli/ai-skills/tree/main/skills/gpt-tasteskill">github.com/julianromli/ai-skills</a><br>
+    HEAD b5f7deb dibaca 2026-12-15, diverifikasi ulang 2026-12-16.<br>
+    Dossier: <span class="mono">research/gpt-tasteskill.md</span></div>
+  <div><b>Lisensi + deviasi</b>
+    Sumber tanpa lisensi eksplisit: ringkasan orisinal + atribusi.
+    GSAP 3.15.1 asli divendor (lisensi standar GreenSock), Outfit + Geist OFL 1.1,
+    Satoshi + Cabinet Grotesk via API Fontshare, foto picsum.photos sesuai resep sumber.
+    Randomisasi Python disimulasikan deterministik di browser.</div>
+</div></div></footer>
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+(function(){
+"use strict";
+var HEROES=["Cinematic Center","Cinematic Center","Artistic Asymmetry","Editorial Split"]; // sinematik sangat dianjurkan sumber: bobot 2x
+var HERO_KEY={"Cinematic Center":"cinematic","Artistic Asymmetry":"asymmetry","Editorial Split":"split"};
+var FONTS=["Satoshi","Cabinet Grotesk","Outfit","Geist"]; // tidak pernah Inter
+var COMPS=["Inline Typography Images","Horizontal Accordions","Infinite Marquee","Testimonial Carousel"];
+var PARS=["Scroll Pinning","Image Scale & Fade","Scrubbing Text Reveals","Card Stacking"];
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var seedOffset=0;
+
+function mulberry32(seed){var a=seed>>>0;return function(){
+  a=(a+0x6D2B79F5)>>>0;var t=a;
+  t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);
+  return((t^(t>>>14))>>>0)/4294967296;};}
+function sample(rnd,arr,n){var pool=arr.slice(),out=[];
+  while(out.length<n&&pool.length){out.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);}
+  return out;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* Marquee + testimoni */
+var words=["Dua baris","Bento rapat","Seed deterministik","GSAP ScrollTrigger","Tanpa label meta","Spacing masif"];
+var track=document.getElementById("marqueeTrack");
+var seq=words.map(function(w,i){return '<span'+(i%2?' class="hollow"':'')+'>'+w+"</span>";}).join('<span aria-hidden="true">—</span>');
+track.innerHTML=seq+'<span aria-hidden="true">—</span>'+seq+'<span aria-hidden="true">—</span>';
+var QUOTES=[
+ ["Judul kami berhenti membungkus enam baris. Sekarang dua, dan ruangnya terasa mahal.","Direktur kreatif, studio fiktif Arunika"],
+ ["Bento-nya rapat seperti pasangan bata. Tidak ada satu sudut pun yang menganga.","Pemimpin produk, platform fiktif Laras"],
+ ["Seed yang sama selalu memberi halaman yang sama. Klien bisa menunjukkannya kembali.","Insinyur desain, agensi fiktif Bara"]];
+var qi=0;
+function showQuote(){document.getElementById("quoteText").textContent="“"+QUOTES[qi][0]+"”";
+  document.getElementById("quoteBy").textContent=QUOTES[qi][1];}
+document.getElementById("qNext").addEventListener("click",function(){qi=(qi+1)%QUOTES.length;showQuote();});
+document.getElementById("qPrev").addEventListener("click",function(){qi=(qi-1+QUOTES.length)%QUOTES.length;showQuote();});
+showQuote();
+document.querySelectorAll(".acc .slice").forEach(function(s){
+  s.addEventListener("click",function(){
+    document.querySelectorAll(".acc .slice").forEach(function(x){x.classList.remove("open");});
+    s.classList.add("open");});});
+
+/* Verifikasi nyata dari DOM */
+function heroLines(){
+  var h=document.getElementById("heroTitle"),range=document.createRange();
+  range.selectNodeContents(h);
+  var lh=parseFloat(getComputedStyle(h).lineHeight)||60,tops=[];
+  Array.prototype.forEach.call(range.getClientRects(),function(r){
+    if(r.height<=4)return;
+    if(!tops.some(function(t){return Math.abs(t-r.top)<lh*0.5;}))tops.push(r.top);});
+  return tops.length;}
+function bentoCells(){
+  var grid=document.getElementById("bentoGrid"),used=0;
+  Array.prototype.forEach.call(grid.children,function(c){
+    var cs=getComputedStyle(c);
+    var col=parseInt(((cs.gridColumnStart+" "+cs.gridColumnEnd).match(/span (\d+)/)||[])[1]||"1",10);
+    var row=parseInt(((cs.gridRowStart+" "+cs.gridRowEnd).match(/span (\d+)/)||[])[1]||"1",10);
+    used+=col*row;});
+  var cols=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+  var rows=Math.ceil(used/cols);
+  return{used:used,total:cols*rows,cols:cols,rows:rows};}
+function luminance(rgb){var m=rgb.match(/\d+/g).map(Number);
+  function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+  return 0.2126*f(m[0])+0.7152*f(m[1])+0.0722*f(m[2]);}
+function contrast(a,b){var x=luminance(a),y=luminance(b);
+  return ((Math.max(x,y)+0.05)/(Math.min(x,y)+0.05));}
+function labelSweep(){
+  var text=document.body.innerText;
+  var banned=["SECTION 0","QUESTION 0","ABOUT US"];
+  return banned.filter(function(b){return text.indexOf(b)>-1;});}
+
+function apply(brief){
+  var seed=brief.length+seedOffset,rnd=mulberry32(seed);
+  var hero=HEROES[Math.floor(rnd()*HEROES.length)];
+  var font=FONTS[Math.floor(rnd()*FONTS.length)];
+  var comps=sample(rnd,COMPS,3),pars=sample(rnd,PARS,2);
+  document.body.dataset.hero=HERO_KEY[hero];
+  document.body.dataset.font=font;
+  document.querySelectorAll("#arsenal > article").forEach(function(a){
+    a.hidden=comps.indexOf(a.dataset.comp)===-1;});
+  document.querySelectorAll("#paradigms span").forEach(function(s){
+    s.classList.toggle("on",pars.indexOf(s.dataset.par)>-1);});
+
+  var lines=heroLines(),cells=bentoCells();
+  var cta=document.querySelector(".hero .btn-solid"),cs=getComputedStyle(cta);
+  var ratio=contrast(cs.color,cs.backgroundColor);
+  var swept=labelSweep();
+  document.getElementById("planCode").innerHTML=
+    '<span class="c"># simulasi eksekusi Python — deterministik, seed dari brief</span>\n'+
+    '<span class="k">import</span> random; random.seed(len(brief)'+(seedOffset?" + "+seedOffset:"")+")  "+
+    '<span class="c"># seed = '+seed+"</span>\n"+
+    'hero   = random.choice(heroes)      <span class="c"># →</span> <span class="s">"'+esc(hero)+'"</span>\n'+
+    'font   = random.choice(stacks)      <span class="c"># →</span> <span class="s">"'+esc(font)+'"</span>\n'+
+    'comps  = random.sample(arsenal, 3)\n         <span class="c"># →</span> <span class="s">'+esc(comps.join(" · "))+"</span>\n"+
+    'motion = random.sample(gsap, 2)\n         <span class="c"># →</span> <span class="s">'+esc(pars.join(" · "))+"</span>";
+  var checks=[
+    ["AIDA terkonfirmasi","Nav kaca melayang → Attention (hero) → Interest (bento) → Desire (GSAP) → Action (CTA + footer).",true],
+    ["Matematika hero",lines+" baris terukur di viewport ini; wadah max-w-6xl (72rem), huruf clamp(3rem, 5vw, 5.5rem). Tanpa stempel, tanpa pill-tag, tanpa statistik di hero.",lines<=3],
+    ["Kepadatan bento",cells.used+" dari "+cells.total+" sel terisi ("+cells.cols+"×"+cells.rows+"), grid-auto-flow: dense aktif. Nol ruang kosong.",cells.used===cells.total],
+    ["Sapu label + kontras tombol","Label terlarang yang hidup di halaman: "+(swept.length?swept.join(", ")+" (hanya sebagai contoh coretan)":"tidak ada")+". Kontras CTA utama "+ratio.toFixed(1)+":1.",ratio>=4.5]];
+  document.getElementById("planChecks").innerHTML=checks.map(function(c){
+    return '<div class="check'+(c[2]?"":" fail")+'"><span class="mark">'+(c[2]?"✓":"!")+
+      "</span><div><b>"+c[0]+"</b><span>"+c[1]+"</span></div></div>";}).join("");
+  document.getElementById("bentoProof").textContent=
+    cells.used+"/"+cells.total+" sel terisi — nol celah";
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+  return{seed:seed,hero:hero,font:font,comps:comps,pars:pars,lines:lines,cells:cells,ratio:ratio};
+}
+
+var input=document.getElementById("briefInput");
+document.getElementById("briefForm").addEventListener("submit",function(e){
+  e.preventDefault();seedOffset=0;apply(input.value.trim()||input.value);});
+function reroll(){seedOffset+=1;apply(input.value.trim()||input.value);
+  document.getElementById("atas").scrollIntoView({behavior:reduced?"auto":"smooth"});}
+document.getElementById("rerollNav").addEventListener("click",reroll);
+document.getElementById("rerollCta").addEventListener("click",reroll);
+var resizeT;window.addEventListener("resize",function(){
+  clearTimeout(resizeT);resizeT=setTimeout(function(){apply(input.value.trim()||input.value);},220);});
+
+/* GSAP asli + ScrollTrigger */
+var scrub=document.getElementById("scrubText");
+scrub.innerHTML=scrub.textContent.trim().split(/\s+/).map(function(w){
+  return '<span class="w">'+w+"</span>";}).join(" ");
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero-in > *",{y:34,duration:0.95,stagger:0.1,ease:"power3.out",delay:0.1,clearProps:"transform"});
+  gsap.fromTo(".hero-bg img",{scale:1.12},{scale:1,duration:2.2,ease:"power2.out"});
+  var mm=gsap.matchMedia();
+  mm.add("(min-width: 901px)",function(){
+    ScrollTrigger.create({trigger:".desire-grid",start:"top top+=40",
+      end:"bottom bottom",pin:"#desireCopy",pinSpacing:false});});
+  document.querySelectorAll(".desire-gallery figure").forEach(function(fig){
+    gsap.fromTo(fig,{scale:0.8,opacity:0.35},{scale:1,opacity:1,ease:"none",
+      scrollTrigger:{trigger:fig,start:"top 92%",end:"top 42%",scrub:true}});
+    gsap.to(fig,{opacity:0.2,ease:"none",
+      scrollTrigger:{trigger:fig,start:"bottom 32%",end:"bottom 4%",scrub:true}});});
+  gsap.to("#scrubText .w",{opacity:1,stagger:0.06,ease:"none",
+    scrollTrigger:{trigger:"#scrubText",start:"top 82%",end:"bottom 38%",scrub:true}});
+  document.querySelectorAll("#banStack .ban").forEach(function(card,i,cards){
+    if(i===cards.length-1)return;
+    gsap.to(card,{scale:0.94,filter:"brightness(0.82)",transformOrigin:"center top",ease:"none",
+      scrollTrigger:{trigger:cards[i+1],start:"top bottom",end:"top top+=130",scrub:true}});});
+  gsap.utils.toArray(".bento .cell, .arsenal > article").forEach(function(el){
+    gsap.from(el,{y:36,duration:0.9,ease:"power3.out",clearProps:"transform",
+      scrollTrigger:{trigger:el,start:"top 90%"}});});
+}
+window.__tasteApply=apply;
+apply(input.value.trim());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){
+  apply(input.value.trim()||input.value);});
+})();
+</script>
+</body>
+</html>

@@ -65,3 +65,100 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang web-ui (2026-12-16): demo dibangun ulang
+
+Sumber dibuka ulang hari ini: halaman GitHub folder skill (crawl
+2026-12-16 02:45 UTC) + sparse clone repo ke scratch lokal, HEAD
+`ea6d477`. Dibaca sebagai teks: `SKILL.md`, `README.md`,
+`metadata.json`, `rules/_sections.md`, `rules/async-parallel.md`,
+`rules/bundle-barrel-imports.md`, kepala `AGENTS.md`. Screenshot
+halaman GitHub sumber tidak bisa diambil dari VM ini (Chromium
+headless: `ERR_TUNNEL_CONNECTION_FAILED`); sumber memang tidak punya
+antarmuka visual — ia dokumen Markdown + 70 berkas rule, jadi
+perbandingan 1:1 adalah struktur/isi, bukan pixel.
+
+Fakta terverifikasi dari sumber [VERIFIED]:
+
+- 70 berkas rule (72 berkas di `rules/` termasuk `_sections.md` dan
+  `_template.md`): async 6, bundle 6, server 10, client 4,
+  rerender 15, rendering 11, js 14, advanced 4. SKILL.md menyebut
+  "70 rules across 8 categories"; abstrak `metadata.json` masih
+  menyebut "40+ rules" (basi terhadap inventaris).
+- Tabel prioritas: 1 Eliminating Waterfalls CRITICAL `async-`,
+  2 Bundle Size Optimization CRITICAL `bundle-`, 3 Server-Side
+  Performance HIGH `server-`, 4 Client-Side Data Fetching
+  MEDIUM-HIGH `client-`, 5 Re-render Optimization MEDIUM
+  `rerender-`, 6 Rendering Performance MEDIUM `rendering-`,
+  7 JavaScript Performance LOW-MEDIUM `js-`, 8 Advanced Patterns
+  LOW `advanced-`.
+- `async-parallel`: impact CRITICAL, klaim "2-10× improvement",
+  contoh 3 round trip sekuensial vs `Promise.all`.
+- `bundle-barrel-imports`: impact CRITICAL, "200-800ms import cost";
+  contoh lucide-react 1.583 modul; anjuran Next.js 13.5+
+  `experimental.optimizePackageImports`.
+- README: awalnya dibuat @shuding di Vercel; build `pnpm build`
+  mengompilasi `rules/` menjadi `AGENTS.md` (3.810 baris) dengan ID
+  alfabetis per judul — urutan ID AGENTS.md berbeda dari urutan
+  Quick Reference SKILL.md.
+
+Penilaian demo lama (screenshot 1200×800 dilihat): template generik
+bersama (Georgia + teal, kartu seragam, CSS adegan tak terpakai),
+hanya 6 dari 8 kategori (js + advanced hilang), tanpa nama rule,
+tanpa level impact selain "KRITIS", judul "Waterfall dulu yang
+dibunuh" tanpa visualisasi waterfall, interaksi hanya siklus
+highlight, dan label `[VERIFIED ...]` bocor ke copy hero. Generik/
+slop — dibangun ulang.
+
+Demo baru satu berkas (`demos/react-best-practices/index.html`,
+720 baris, implementasi orisinal, tanpa aset/font eksternal —
+stack sistem menyerupai Geist):
+
+- Hero hitam ala Vercel: kutipan `_sections.md` "Waterfalls are the
+  #1 performance killer", statistik 70 rule / 8 kategori / klaim
+  2–10× / biaya barrel 200–800 ms.
+- Tabel prioritas persis struktur SKILL.md + jumlah rule per
+  kategori; klik baris melompat ke kelompok rule.
+- Simulator waterfall dashboard: garis waktu Gantt dihitung terbuka
+  di kode (model ilustratif, dinyatakan bukan benchmark; jangkar
+  800 ms = batas atas klaim barrel sumber). Delapan saklar, satu
+  per kategori (async-parallel, bundle-barrel-imports,
+  server-cache-react, client-swr-dedup, rerender-memo,
+  rendering-content-visibility, js-index-maps,
+  advanced-init-once), hemat marginal dihitung dari keadaan
+  sekarang, tombol "Terapkan berurutan 1→8", metrik siap
+  interaktif/request/bundle/respons klik, alur audit 5 langkah
+  tercentang otomatis. Kondisi awal model 2.200 ms / 9 request /
+  612 KB; semua aktif 753 ms / 6 request / 148 KB.
+- Contoh Incorrect vs Correct ditulis ulang orisinal + catatan
+  `optimizePackageImports` dari rule sumber.
+- Indeks lengkap 70 rule dengan glosarium Indonesia ringkas,
+  pencarian, dan filter kategori. Slug diverifikasi programatis
+  terhadap inventaris folder sumber: 70/70 sama persis, 0 hilang,
+  0 tambahan.
+- Bagian When to Apply / How to Use / level impact dari sumber.
+  `?semua=1` atau `?fix=1,2` memilih keadaan awal simulator.
+
+Bukti: screenshot Chromium headless dilihat —
+`docs/screenshots/react-best-practices/desktop.png` (1440×1000),
+`mobile.png` (390×844), `simulator-semua-aktif.png` (1440×2600),
+halaman penuh desktop dan mobile per potongan, keadaan
+`?fix=1,2`; screenshot demo 1200×800 diperbarui; `node --check`
+atas skrip demo lolos. Cacat ditemukan dari screenshot dan
+diperbaiki: selector `.hero-stats div`/`.metrics div` ikut mengenai
+div anak (label statistik melorot), teks batang terpotong di tepi
+kanan (label kecil dipindah ke luar batang), label lane terpotong
+(dilebarkan + dipendekkan), tabel prioritas mobile meluber
+(kolom prefix disembunyikan penuh + table-layout fixed), label
+sumbu Gantt mobile bertumpuk, ruang kosong kolom kiri simulator
+diisi ringkasan aktif + alur audit.
+
+Deviasi tersisa: tidak ada antarmuka klien yang direplikasi (sumber
+memang panduan Markdown, bukan alat) sehingga 1:1 pixel tidak
+berlaku dan tidak diklaim; angka simulator model fiktif berjangkar
+dua klaim rule sumber, bukan pengukuran; satu saklar mewakili satu
+rule contoh per kategori, 62 rule lain hanya tampil sebagai indeks;
+glosarium diterjemahkan ringkas, teks rule lengkap tidak disalin;
+nomor urut indeks mengikuti Quick Reference SKILL.md, bukan ID
+alfabetis AGENTS.md. Status fidelitas tetap **1:1 dengan deviasi
+tercatat**.

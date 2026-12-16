@@ -48,4 +48,4 @@ Kartu dashboard terasa kasar: radius dibuat konsentris, border diganti bayangan,
 
 - Sumber: https://github.com/julianromli/ai-skills/tree/main/skills/make-interfaces-feel-better
 - Lisensi: Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin.
-- Deviasi demo perpustakaan: Demo menampilkan enam dari 16 prinsip; daftar lengkap ada di dossier.
+- Deviasi demo perpustakaan: 16/16 prinsip terwujud dalam 8 spesimen interaktif Kasar/Polished (dibangun ulang 2026-12-16); font smoothing macOS dan `initial={false}` React ditampilkan sebagai nilai/kode, bukan diverifikasi runtime. Detail di dossier.

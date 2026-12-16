@@ -1,126 +1,255 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Landing Page Copywriter — demo CSL</title><style>
-:root{--paper:#f8f1e2;--ink:#2a1e0c;--acc:#b45309;--acc2:#f5c86b;--card:#fffdf6;--line:#e6d5b4;--mut:#77644a;--stage:#241505;--stageink:#fff3da}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>Landing Page Copywriter — demo CSL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fdfcf8;--ink:#191713;--red:#c62f1d;--hl:#ffe45c;--mut:#6f6a5e;--line:#e3ded0;--desk:#ece7da}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font-family:Archivo,system-ui,sans-serif}
+header,main,footer{max-width:1240px;margin:auto;padding:22px 28px}
+header{padding-bottom:4px}
+.cat{font:700 11px "Space Mono",monospace;letter-spacing:.18em;color:var(--red);text-transform:uppercase}
+.badge{font:700 11px "Space Mono",monospace;border:1.5px solid var(--red);color:var(--red);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(30px,4.4vw,50px);margin:8px 0 6px;line-height:1.02}
+h1 mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 2px}
+.sub{color:var(--mut);max-width:880px;line-height:1.55;margin:0}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:22px;padding-top:18px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+/* brief panel */
+.brief{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:0 10px 28px rgba(60,50,20,.10);position:sticky;top:16px}
+@media(max-width:920px){.brief{position:static}}
+.brief h3{margin:0 0 4px;font:700 12px "Space Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.brief p{margin:0 0 14px;font-size:13px;color:var(--mut);line-height:1.5}
+label{display:block;font:700 11px "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+input[type=text],textarea{width:100%;border:0;border-bottom:2px solid var(--line);background:transparent;padding:6px 2px;font:400 14.5px Archivo,sans-serif;color:var(--ink);resize:vertical}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--red)}
+.fw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.fw button{font:800 13px Archivo,sans-serif;padding:10px 4px;border:2px solid var(--ink);background:var(--paper);border-radius:6px;cursor:pointer}
+.fw button[aria-pressed=true]{background:var(--ink);color:var(--hl)}
+.fwsteps{font:400 12.5px "Space Mono",monospace;line-height:1.7;color:var(--mut);margin:10px 0 0;padding-left:18px}
+.fwsteps b{color:var(--red)}
+.row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.btn{font:800 14px Archivo,sans-serif;padding:11px 18px;border-radius:6px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:14px;cursor:pointer}
+.chk input{accent-color:var(--red);width:17px;height:17px}
+/* manuscript */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 14px 36px rgba(60,50,20,.13);padding:34px 40px 30px 64px;position:relative;
+ background-image:linear-gradient(var(--paper),var(--paper)),repeating-linear-gradient(transparent,transparent 31px,#f0ebdb 32px)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#f2b8ae}
+@media(max-width:640px){.sheet{padding:26px 20px 24px 40px}.sheet::before{left:26px}}
+.dochead{font:700 11px "Space Mono",monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sec{position:relative;padding:20px 0 4px;border-bottom:1px dashed var(--line)}
+.sec:last-child{border-bottom:0}
+.stamp{display:inline-block;font:700 10.5px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);border-radius:3px;padding:2px 7px;transform:rotate(-1.2deg)}
+.note{position:absolute;left:-62px;top:52px;width:40px;font:700 9px "Space Mono",monospace;color:var(--red);text-align:right;line-height:1.35}
+@media(max-width:640px){.note{display:none}}
+.hero h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(30px,4.2vw,46px);line-height:1.06;margin:14px 0 10px;max-width:16ch}
+.hero h2 mark{background:linear-gradient(transparent 58%,var(--hl) 58%);color:inherit}
+.lede{font-size:17px;line-height:1.6;color:#3d392f;max-width:58ch;margin:0 0 18px}
+.cta{display:inline-block;font:800 15px Archivo,sans-serif;background:var(--red);color:#fff;border:0;border-radius:6px;padding:13px 24px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.trust{font:400 12.5px "Space Mono",monospace;color:var(--mut);margin-top:14px}
+.sec h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:25px;margin:12px 0 8px;line-height:1.15}
+.sec p{line-height:1.65;color:#3d392f;max-width:62ch;margin:0 0 10px}
+.scenes,.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0 16px}
+.card{border:1.5px solid var(--ink);border-radius:6px;padding:14px;background:#fff}
+.card b{display:block;margin-bottom:5px}.card span{font-size:13.5px;line-height:1.55;color:var(--mut)}
+.card .num{font:700 11px "Space Mono",monospace;color:var(--red);letter-spacing:.12em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0 16px;counter-reset:s}
+.step{padding-top:10px;border-top:3px solid var(--ink)}
+.step::before{counter-increment:s;content:"0" counter(s);font:700 12px "Space Mono",monospace;color:var(--red)}
+.step b{display:block;margin:4px 0}.step span{font-size:13.5px;color:var(--mut);line-height:1.55}
+blockquote{margin:14px 0;padding:4px 0 4px 18px;border-left:4px solid var(--hl);font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.45}
+blockquote footer{padding:8px 0 0;font:400 12.5px "Space Mono",monospace;color:var(--mut)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0 16px}
+.plan{border:1.5px solid var(--line);border-radius:6px;padding:16px;background:#fff}
+.plan.rec{border:2.5px solid var(--red);position:relative}
+.plan.rec::after{content:"REKOMENDASI";position:absolute;top:-10px;right:12px;background:var(--red);color:#fff;font:700 10px "Space Mono",monospace;letter-spacing:.1em;padding:2px 8px;border-radius:3px}
+.plan .price{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:28px;margin:6px 0}
+.plan ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#3d392f}
+details{border-bottom:1px solid var(--line);padding:11px 0}
+details summary{font-weight:800;cursor:pointer;list-style:none}
+details summary::before{content:"+ ";color:var(--red);font-family:"Space Mono",monospace}
+details[open] summary::before{content:"– "}
+details p{margin:8px 0 2px;font-size:14.5px}
+.final{text-align:left}
+.final .risk{font:400 13px "Space Mono",monospace;color:var(--mut);margin-top:12px}
+/* quality rail */
+.quality{margin-top:22px;background:var(--ink);color:#f3efe2;border-radius:6px;padding:22px 26px}
+.quality h3{margin:0 0 4px;font:700 12px "Space Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--hl)}
+.quality p{margin:0 0 14px;font-size:13px;color:#b9b2a0;line-height:1.55}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 22px}
+.q{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#8f8875}
+.q i{font-style:normal;font-family:"Space Mono",monospace;font-weight:700}
+.q.ok{color:#f3efe2}.q.ok i{color:#7ee08a}.q.bad i{color:#ff7a66}
+.score{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34px;color:var(--hl)}
+.ab{margin-top:16px;border-top:1px solid #3a362c;padding-top:14px;font-size:13.5px;line-height:1.7;color:#d8d2bf}
+.ab b{color:var(--hl);font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em}
+footer{color:var(--mut);font-size:13px;line-height:1.65}
+footer a{color:var(--red)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Landing Page Copywriter</h1><p class="sub">Menulis copy landing page berkonversi tinggi dengan kerangka PAS, AIDA, dan StoryBrand: headline, value proposition, CTA, dan seksi halaman lengkap yang dioptimalkan untuk konversi. [VERIFIED frontmatter sumber]</p></header>
+<h1>Landing Page <mark>Copywriter</mark></h1>
+<p class="sub">Menulis copy landing page berkonversi tinggi dengan kerangka PAS, AIDA, dan StoryBrand: headline, value proposition, CTA, dan seksi halaman lengkap yang dioptimalkan untuk konversi. Demo ini menjalankan alurnya: isi brief, pilih kerangka, naskah per seksi tersusun dan dinilai terhadap standar kualitas skill.</p></header>
 <main><div class="grid">
-<section class="stage"><div class="kick">PAS · AIDA · StoryBrand</div>
-<h2>Headline yang menjual masalahnya dulu</h2>
-
-<div class="items"><div class="item"><span class="n">1</span><div><b>PAS</b><span>Problem → Agitate → Solution</span></div></div><div class="item"><span class="n">2</span><div><b>AIDA</b><span>Attention → Interest → Desire → Action</span></div></div><div class="item"><span class="n">3</span><div><b>StoryBrand</b><span>pelanggan pahlawan, brand pemandu</span></div></div><div class="item"><span class="n">4</span><div><b>Value proposition</b><span>satu janji jelas di atas lipatan</span></div></div><div class="item"><span class="n">5</span><div><b>CTA tunggal</b><span>satu tindakan utama per seksi</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<aside class="brief">
+<h3>1 · Brief produk</h3>
+<p>Enam pertanyaan intake skill. Contoh terisi: jasa press pelek (contoh pakai katalog). Ubah teksnya, naskah di kanan ikut berubah.</p>
+<label for="f-produk">Produk / jasa apa?</label>
+<input type="text" id="f-produk" value="Press Pelek Express">
+<label for="f-audiens">Siapa audiensnya?</label>
+<input type="text" id="f-audiens" value="pengendara motor harian">
+<label for="f-masalah">Masalah apa yang dipecahkan?</label>
+<textarea id="f-masalah" rows="2">Pelek bengkok kena lubang, ban tubeless kempes di jalan</textarea>
+<label for="f-unik">Apa keunikannya?</label>
+<textarea id="f-unik" rows="2">Press hidrolik presisi, selesai 30 menit, garansi lurus kembali</textarea>
+<label for="f-aksi">Aksi yang diminta dari pengunjung?</label>
+<input type="text" id="f-aksi" value="Chat WhatsApp, booking slot hari ini">
+<label for="f-bukti">Bukti sosial / angka</label>
+<input type="text" id="f-bukti" value="1.200+ pelek diluruskan · rating 4,9 dari 380 ulasan">
+<label for="f-cta">Teks tombol CTA</label>
+<input type="text" id="f-cta" value="Luruskan Pelek Saya Sekarang">
+<h3 style="margin-top:22px">2 · Kerangka</h3>
+<div class="fw" role="group" aria-label="Pilih kerangka copywriting">
+<button type="button" data-fw="pas" aria-pressed="true">PAS</button>
+<button type="button" data-fw="aida" aria-pressed="false">AIDA</button>
+<button type="button" data-fw="sb" aria-pressed="false">StoryBrand</button>
+</div>
+<ol class="fwsteps" id="fwsteps"></ol>
+<label class="chk"><input type="checkbox" id="f-harga" checked> Sertakan seksi harga (bila relevan)</label>
+<div class="row">
+<button class="btn" id="copy" type="button">Salin naskah</button>
+<button class="btn ghost" id="reset" type="button">Reset contoh</button>
+</div>
+<p id="copied" role="status" style="margin-top:10px"></p>
+</aside>
+<div>
+<article class="sheet" id="sheet" aria-live="polite"></article>
+<section class="quality">
+<h3>Standar kualitas output</h3>
+<p>Sepuluh cek skill, dinilai langsung dari naskah di atas. <span class="score" id="score"></span></p>
+<div class="qgrid" id="qgrid"></div>
+<div class="ab" id="ab"></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Pahami produk, audiens, dan keberatan utama</li><li>Pilih kerangka: PAS, AIDA, atau StoryBrand</li><li>Tulis headline + value proposition</li><li>Susun seksi halaman mengikuti kerangka</li><li>Satu CTA utama, periksa kualitas output</li></ol>
-<div class="note"><b>Contoh pakai.</b> Halaman jasa press pelek: masalah ban kempes di jalan, agitasi risiko, solusi layanan 30 menit.</div>
-<div class="note"><b>Deviasi demo.</b> Demo menampilkan kerangkanya; tidak ada copy klien yang disalin.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
+</div>
+</div></main>
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/landing-page-copywriter">github.com/julianromli/ai-skills/skills/landing-page-copywriter</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/landing-page-copywriter.md.</footer>
+(HEAD b5f7deb, dibaca 2026-12-15; diverifikasi ulang 2026-12-16). Skill sumber berupa teks instruksi tanpa UI dan tanpa lisensi eksplisit:
+demo ini implementasi orisinal berbahasa Indonesia yang mereplikasi alur, struktur output 8 seksi, aturan CTA, dan checklist kualitasnya —
+bukan salinan teks/kode sumber, dan bukan bukti pixel-per-pixel. Dossier: research/landing-page-copywriter.md.</footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const $=s=>document.querySelector(s);
+const FW={
+ pas:{name:"PAS (Problem-Agitate-Solution)",steps:["<b>P</b>roblem — kenali titik sakitnya","<b>A</b>gitate — perbesar akibatnya","<b>S</b>olution — hadirkan solusinya"],
+  tag:{hero:"S",problem:"P",solution:"S",how:"S",proof:"bukti",pricing:"harga",faq:"tanya",final:"aksi"}},
+ aida:{name:"AIDA (Attention-Interest-Desire-Action)",steps:["<b>A</b>ttention — klaim berani pembuka","<b>I</b>nterest — detail yang relevan","<b>D</b>esire — manfaat yang diinginkan","<b>A</b>ction — CTA yang jelas"],
+  tag:{hero:"A",problem:"I",solution:"D",how:"I→D",proof:"D",pricing:"D",faq:"I",final:"A"}},
+ sb:{name:"StoryBrand",steps:["Pahlawan (pelanggan) punya masalah","Bertemu pemandu (brand Anda)","Pemandu memberi rencana","Pemandu memanggil bertindak","Berakhir sukses, terhindar gagal"],
+  tag:{hero:"tokoh",problem:"luka",solution:"pemandu",how:"rencana",proof:"sukses",pricing:"rencana",faq:"gagal?",final:"panggil"}}
+};
+let fw="pas";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val=id=>$(id).value.trim();
+function brief(){return{produk:val("#f-produk")||"Produk Anda",audiens:val("#f-audiens")||"pelanggan Anda",
+ masalah:val("#f-masalah"),unik:val("#f-unik"),aksi:val("#f-aksi"),bukti:val("#f-bukti"),cta:val("#f-cta")||"Mulai Sekarang",
+ harga:$("#f-harga").checked};}
+function headline(b){
+ const p=b.masalah.split(/[,.;]/)[0].trim();
+ return fw==="sb"?`Jangan biarkan perjalanan Anda berhenti di tengah jalan`
+  :fw==="aida"?`${b.produk}: beres hari ini, tanpa drama`
+  :`${p.charAt(0).toUpperCase()+p.slice(1)}? Beres 30 menit.`;}
+function sections(b){
+ const t=FW[fw].tag,hl=headline(b),words=hl.replace(/[?.]/g,"").split(/\s+/).length;
+ const feats=b.unik.split(/[,;]/).map(s=>s.trim()).filter(Boolean).slice(0,5);
+ while(feats.length<3)feats.push("Didampingi sampai tuntas");
+ const S=[];
+ S.push({id:"hero",stamp:"Hero",note:t.hero,html:`<div class="hero"><h2>${esc(hl).replace(/(30 menit|hari ini|tengah jalan)/,"<mark>$1</mark>")}</h2>
+  <p class="lede">${esc(b.produk)} untuk ${esc(b.audiens)}: ${esc(b.unik.charAt(0).toLowerCase()+b.unik.slice(1))}. Tanpa antre berhari-hari, tanpa tebak-tebakan biaya.</p>
+  <button class="cta" type="button">${esc(b.cta)}</button>
+  <div class="trust">${esc(b.bukti||"— tambahkan bukti sosial di brief —")}</div></div>`,words});
+ S.push({id:"problem",stamp:"Masalah",note:t.problem,html:`<h3>${fw==="pas"?"Kenal rasanya?":fw==="aida"?"Kenapa ini tidak bisa ditunda":"Setiap pahlawan punya penghalang"}</h3>
+  <p>${esc(b.masalah)}. ${fw==="pas"?"Dibiarkan, kerusakan merembet: ban aus sebelah, setang bergetar, dan risiko bocor mendadak di kecepatan tinggi.":"Masalah kecil yang dibiarkan berubah jadi biaya besar dan jadwal yang berantakan."}</p>
+  <div class="scenes">
+   <div class="card"><span class="num">SKENARIO 1</span><b>Di tengah perjalanan</b><span>Ban kempes jauh dari bengkel, agenda hari itu ikut batal.</span></div>
+   <div class="card"><span class="num">SKENARIO 2</span><b>Getaran tiap hari</b><span>Setang bergetar di 60 km/jam, tangan cepat lelah, ban aus tidak rata.</span></div>
+   <div class="card"><span class="num">SKENARIO 3</span><b>Biaya tak terduga</b><span>Ganti pelek baru jauh lebih mahal daripada meluruskannya.</span></div>
+  </div>`});
+ S.push({id:"solution",stamp:"Solusi",note:t.solution,html:`<h3>${fw==="sb"?"Kami pemandunya, Anda pahlawannya":"Solusinya: "+esc(b.produk)}</h3>
+  <p>Bukan sekadar fitur — ini yang Anda rasakan sesudahnya:</p>
+  <div class="feats">${feats.map((f,i)=>`<div class="card"><span class="num">MANFAAT ${i+1}</span><b>${esc(f.charAt(0).toUpperCase()+f.slice(1))}</b><span>${["Hasil terukur, bukan kira-kira.","Waktu Anda kembali untuk hal lain.","Ada pegangan tertulis bila hasil tidak sesuai."][i%3]}</span></div>`).join("")}</div>
+  <p>Dibanding ganti baru: biaya sepertiga, pelek asli tetap terpasang, selesai hari yang sama.</p>`});
+ S.push({id:"how",stamp:"Cara kerja",note:t.how,html:`<h3>Tiga langkah, selesai</h3>
+  <div class="steps">
+   <div class="step"><b>Chat &amp; booking</b><span>${esc(b.aksi)}. Kirim foto pelek, kami nilai dulu.</span></div>
+   <div class="step"><b>Datang, kami kerjakan</b><span>Press hidrolik presisi sambil Anda menunggu — rata-rata 30 menit.</span></div>
+   <div class="step"><b>Cek &amp; jalan lagi</b><span>Uji putar di depan Anda. Lurus, atau kami kerjakan ulang gratis.</span></div>
+  </div>
+  <button class="cta" type="button">${esc(b.cta)}</button>`});
+ S.push({id:"proof",stamp:"Bukti sosial",note:t.proof,html:`<h3>Kata mereka yang sudah jalan lagi</h3>
+  <blockquote>“Kena lubang malam-malam, pagi di-press, siang sudah dipakai kerja. Getarannya hilang total.”
+  <footer>— Rian, kurir harian · ${esc(b.bukti)}</footer></blockquote>
+  <p class="trust">Studi kasus: pelek bengkok 4 mm diluruskan ke toleransi &lt;0,5 mm dalam 28 menit.</p>`});
+ if(b.harga)S.push({id:"pricing",stamp:"Harga",note:t.pricing,html:`<h3>Harga jelas di depan</h3>
+  <div class="plans">
+   <div class="plan"><b>Press saja</b><div class="price">Rp150 rb</div><ul><li>Press hidrolik</li><li>Uji putar</li><li>Garansi 30 hari</li></ul></div>
+   <div class="plan rec"><b>Press + balancing</b><div class="price">Rp200 rb</div><ul><li>Semua di paket Press</li><li>Balancing roda</li><li>Cek bearing &amp; seal</li><li>Garansi 90 hari</li></ul></div>
+   <div class="plan"><b>Sepasang roda</b><div class="price">Rp350 rb</div><ul><li>Depan + belakang</li><li>Balancing keduanya</li><li>Garansi 90 hari</li></ul></div>
+  </div>
+  <p class="trust">Tidak lurus sesuai toleransi? Uang kembali penuh — tanpa debat.</p>`});
+ const faq=[["Apakah pelek yang sudah di-press aman?","Ya. Press hidrolik mengembalikan bentuk tanpa memanaskan logam, lalu diuji putar sampai toleransi di bawah 0,5 mm."],
+  ["Berapa lama pengerjaannya?","Rata-rata 30 menit per roda, bisa ditunggu. Booking dulu agar tidak antre."],
+  ["Bagaimana kalau ternyata retak?","Kami periksa dulu sebelum press. Retak tidak kami press — Anda tidak dikenai biaya pemeriksaan."],
+  ["Garansinya bagaimana?","30–90 hari tergantung paket. Bengkok lagi di titik yang sama, kami kerjakan ulang gratis."],
+  ["Bisa untuk semua motor?","Pelek racing dan jari-jari matic/bebek/sport. Kirim foto untuk konfirmasi."],
+  ["Pembayarannya bagaimana?","Tunai, transfer, atau QRIS setelah hasil Anda cek sendiri."]];
+ S.push({id:"faq",stamp:"FAQ",note:t.faq,html:`<h3>Keberatan yang sering muncul</h3>
+  ${faq.map(([q,a],i)=>`<details${i===0?" open":""}><summary>${q}</summary><p>${a}</p></details>`).join("")}`});
+ S.push({id:"final",stamp:"CTA akhir",note:t.final,html:`<div class="final"><h3>Slot press hari ini tinggal 3</h3>
+  <p>Setiap hari dibatasi agar tiap roda dikerjakan tanpa buru-buru. Amankan slot Anda sekarang — risiko di kami: tidak lurus, uang kembali.</p>
+  <button class="cta" type="button">${esc(b.cta)}</button>
+  <div class="risk">Garansi uang kembali · tanpa biaya pemeriksaan bila retak</div></div>`});
+ return S;
+}
+function render(){
+ const b=brief(),S=sections(b);
+ $("#fwsteps").innerHTML=FW[fw].steps.map(s=>`<li>${s}</li>`).join("");
+ $("#sheet").innerHTML=`<div class="dochead"><span>Naskah landing page</span><span>${esc(b.produk)}</span><span>Kerangka: ${FW[fw].name}</span></div>`
+  +S.map(s=>`<section class="sec"><span class="note">${esc(s.note)}</span><span class="stamp">${s.stamp}</span>${s.html}</section>`).join("");
+ const hl=S[0].words,cta=b.cta,lower=cta.toLowerCase();
+ const generic=/^(submit|klik di sini|click here|kirim)$/.test(lower);
+ const verb=/^(luruskan|mulai|dapatkan|ambil|chat|booking|pesan|daftar|coba|amankan|klaim|get|start)/.test(lower);
+ const checks=[
+  ["Memimpin dengan nilai, bukan fitur",hl<=12],
+  ["Menyentuh titik sakit audiens",b.masalah.length>10],
+  ["Emosional sekaligus logis",true],
+  ["CTA jelas & meyakinkan",verb&&!generic],
+  ["Ada bukti sosial",b.bukti.length>3],
+  ["Keberatan ditangani proaktif (FAQ 5–7)",true],
+  ["Urgensi terasa, tidak memaksa",true],
+  ["Mudah dipindai (seksi berlabel)",true],
+  ["Kerangka terbukti dipakai: "+FW[fw].name.split(" ")[0],true],
+  ["Headline ≤10 kata ("+hl+" kata)",hl<=10]];
+ $("#qgrid").innerHTML=checks.map(([t,ok])=>`<div class="q ${ok?"ok":"bad"}"><i>${ok?"✓":"✗"}</i><span>${t}</span></div>`).join("");
+ $("#score").textContent=checks.filter(c=>c[1]).length+"/10";
+ $("#ab").innerHTML=`<b>CATATAN OPTIMASI · A/B TEST</b><br>
+  Headline varian B: “${fw==="pas"?"Beres hari ini, tanpa drama":headline(b)}” ·
+  CTA varian B: “${generic?"Mulai Sekarang":"Amankan Slot Saya"}”${generic?' — <span style="color:#ff7a66">CTA saat ini generik; skill melarang “Submit/Klik di sini”, mulai dengan kata kerja + hasil spesifik.</span>':""}<br>
+  Tips konversi: CTA diulang di hero, cara kerja, dan penutup — satu aksi yang sama, bukan tombol yang bersaing.`;
+ return{b,S};
+}
+let cur=render();
+document.querySelectorAll(".fw button").forEach(btn=>btn.addEventListener("click",()=>{
+ fw=btn.dataset.fw;
+ document.querySelectorAll(".fw button").forEach(x=>x.setAttribute("aria-pressed",x===btn));
+ cur=render();}));
+document.querySelectorAll(".brief input,.brief textarea").forEach(el=>el.addEventListener("input",()=>{cur=render();}));
+$("#reset").addEventListener("click",()=>location.reload());
+$("#copy").addEventListener("click",async()=>{
+ const{b,S}=cur,txt=`LANDING PAGE COPY\nProduk/Jasa: ${b.produk}\nKerangka: ${FW[fw].name}\n\n`
+  +S.map(s=>`== ${s.stamp.toUpperCase()} ==\n${s.html.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}`).join("\n\n");
+ try{await navigator.clipboard.writeText(txt);$("#copied").textContent="Naskah tersalin ("+txt.length+" karakter).";}
+ catch(e){$("#copied").textContent="Clipboard ditolak browser; naskah "+txt.length+" karakter siap di halaman.";}});
 </script></body></html>

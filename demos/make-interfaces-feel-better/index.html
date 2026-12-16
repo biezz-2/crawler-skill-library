@@ -1,126 +1,299 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Make Interfaces Feel Better — demo CSL</title><style>
-:root{--paper:#eef2f5;--ink:#14202b;--acc:#1d6fb8;--acc2:#7fd1f0;--card:#ffffff;--line:#c9d6e0;--mut:#54687a;--stage:#0a1f33;--stageink:#eaf4fc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Make Interfaces Feel Better</h1><p class="sub">Prinsip design engineering agar antarmuka terasa polished: radius konsentris, alignment optik, bayangan di atas border, animasi terinterupsi, stagger enter, exit halus, ikon kontekstual, font smoothing, angka tabular, dan 16 prinsip total dengan checklist review. [VERIFIED frontmatter + daftar prinsip sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">16 prinsip polish · design engineering</div>
-<h2>Detail kecil, rasa yang berbeda</h2>
+<title>Make Interfaces Feel Better — lab 16 prinsip · demo CSL</title>
+<style>
+/* Demo ini menerapkan prinsipnya sendiri: antialiased (8), tabular (9),
+   balance/pretty (10), radius konsentris (1), bayangan berlapis (3),
+   transisi spesifik bukan all (14), tanpa animasi saat load (13),
+   tekan scale .96 (12), hit area >=40px (16). */
+:root{
+ --paper:#f3efe7;--ink:#1a1712;--mut:#6b6252;--acc:#c2410c;--acc-soft:#f6e3d3;
+ --card:#fffdf8;--line:#ddd3bf;--dark:#211c15;--ok:#166534;
+ --shadow:0 1px 2px rgba(26,23,18,.06),0 4px 12px rgba(26,23,18,.07),0 16px 36px rgba(26,23,18,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+ font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1180px;margin:auto;padding-left:24px;padding-right:24px}
+header{padding-top:16px;display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.eyebrow{font:700 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(25px,3.2vw,34px);line-height:1.05;margin:6px 0 6px;
+ letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--mut);max-width:800px;font-size:14.5px;margin:0;text-wrap:pretty}
+.sub b{color:var(--ink)}
+/* segmented Kasar / Polished — hit area 40px, tekan .96 */
+.seg{display:flex;background:#e7dfcd;border-radius:14px;padding:4px;gap:4px;
+ box-shadow:inset 0 1px 3px rgba(26,23,18,.12)}
+.seg button{border:0;background:transparent;color:var(--mut);cursor:pointer;
+ font:600 14px system-ui,sans-serif;min-height:40px;padding:8px 18px;border-radius:10px;
+ transition-property:background-color,color,scale;transition-duration:.2s;
+ transition-timing-function:cubic-bezier(.2,0,0,1)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.seg button:active{scale:.96}
+main{padding-top:12px;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:14px;padding-right:14px}}
+.tile{background:var(--card);border-radius:24px;padding:14px;box-shadow:var(--shadow);
+ display:flex;flex-direction:column;gap:8px}
+.tile h2{font-size:14px;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tile h2 .no{font:700 11px ui-monospace,monospace;color:var(--acc);letter-spacing:.08em;
+ display:block;margin-bottom:3px}
+.spec{flex:1;display:grid;place-items:center;background:#faf6ec;border-radius:16px;
+ padding:9px;min-height:92px;position:relative;overflow:hidden}
+.cap{font-size:12px;line-height:1.42;overflow-wrap:anywhere;color:var(--mut);margin:0;text-wrap:pretty}
+.cap code{font:600 11.5px ui-monospace,monospace;color:var(--ink);
+ background:var(--acc-soft);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.btn{border:0;cursor:pointer;font:600 13px system-ui,sans-serif;min-height:40px;
+ padding:8px 16px;border-radius:10px;background:var(--ink);color:#fffdf8;
+ transition-property:scale,background-color;transition-duration:.15s}
+.btn:active{scale:.96}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Radius konsentris</b><span>sudut dalam = luar − padding</span></div></div><div class="item"><span class="n">2</span><div><b>Bayangan &gt; border</b><span>kedalaman lembut, bukan garis keras</span></div></div><div class="item"><span class="n">3</span><div><b>Animasi bisa diinterupsi</b><span>tidak mengunci pengguna</span></div></div><div class="item"><span class="n">4</span><div><b>Angka tabular</b><span>kolom angka tidak bergeser</span></div></div><div class="item"><span class="n">5</span><div><b>Skala saat ditekan</b><span>umpan balik sentuh yang halus</span></div></div><div class="item"><span class="n">6</span><div><b>Hit area minimum</b><span>target sentuh cukup besar</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Audit permukaan: radius, bayangan, outline gambar</li><li>Periksa tipografi: smoothing, tabular, wrapping</li><li>Atur animasi: stagger, exit, interupsi</li><li>Cek hit area dan skala tekan</li><li>Laporkan review dengan format temuan</li></ol>
-<div class="note"><b>Contoh pakai.</b> Kartu dashboard terasa kasar: radius dibuat konsentris, border diganti bayangan, angka dibuat tabular.</div>
-<div class="note"><b>Deviasi demo.</b> Demo menampilkan enam dari 16 prinsip; daftar lengkap ada di dossier.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/make-interfaces-feel-better">github.com/julianromli/ai-skills/skills/make-interfaces-feel-better</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/make-interfaces-feel-better.md.</footer>
+/* 1+3 radius konsentris & bayangan: luar 24 = dalam 16 + padding 8 */
+.nest{width:212px;max-width:100%;padding:8px;border-radius:24px;background:#fff;
+ box-shadow:0 1px 2px rgba(26,23,18,.08),0 6px 16px rgba(26,23,18,.10),0 20px 40px rgba(26,23,18,.10);
+ transition-property:border-radius,box-shadow;transition-duration:.3s}
+.nest-in{border-radius:16px;background:linear-gradient(135deg,#f59e0b,#c2410c);
+ color:#fff;padding:11px 14px;transition-property:border-radius;transition-duration:.3s}
+.nest-in b{display:block;font-size:15px}.nest-in span{font-size:12px;opacity:.85}
+body.kasar .nest{border-radius:16px;box-shadow:none;outline:2px solid #1a1712}
+body.kasar .nest-in{border-radius:16px}
+
+/* 2+16 optik & hit area */
+.playpair{display:flex;gap:26px}
+.playcell{text-align:center;font:600 11px ui-monospace,monospace;color:var(--mut)}
+.hit{width:40px;height:40px;margin:0 auto 6px;display:grid;place-items:center;
+ outline:1.5px dashed var(--acc);outline-offset:-1px;border-radius:8px}
+body.kasar .hit{outline-color:transparent}
+.playbtn{width:28px;height:28px;border:0;border-radius:50%;background:var(--ink);
+ color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;position:relative;
+ transition-property:scale;transition-duration:.15s}
+.playbtn::after{content:"";position:absolute;inset:-6px} /* hit 40 dari visual 28 */
+body.kasar .playbtn::after{inset:0}
+.playbtn:active{scale:.96}
+.tri{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;
+ border-bottom:6px solid transparent}
+.tri.optik{transform:translateX(2px)}
+
+/* 7+12 ikon kontekstual & skala tekan */
+.iconbtn{width:58px;height:58px;border:0;border-radius:20px;background:var(--acc);
+ color:#fff;cursor:pointer;position:relative;display:grid;place-items:center;
+ transition-property:scale;transition-duration:.15s;will-change:transform}
+.iconbtn:active{scale:.96}
+body.kasar .iconbtn:active{scale:.90}
+.iconbtn svg{position:absolute;width:26px;height:26px;fill:#fff;
+ transition-property:opacity,scale,filter;transition-duration:.3s;
+ transition-timing-function:cubic-bezier(.2,0,0,1)}
+.iconbtn .ic-pause{opacity:0;scale:.25;filter:blur(4px)}
+.iconbtn.playing .ic-play{opacity:0;scale:.25;filter:blur(4px)}
+.iconbtn.playing .ic-pause{opacity:1;scale:1;filter:blur(0)}
+body.kasar .iconbtn svg{transition:none;filter:none}
+
+/* 5+6 stagger masuk & exit halus */
+.stack{width:100%;max-width:212px;display:grid;gap:5px}
+.stack div{background:#fff;border-radius:9px;padding:4px 11px;font-size:12.5px;
+ box-shadow:0 1px 3px rgba(26,23,18,.10);display:flex;justify-content:space-between}
+.stack div span{color:var(--mut);font:600 11px ui-monospace,monospace}
+.stack.enter div{animation:masuk .45s cubic-bezier(.2,0,0,1) both}
+.stack.enter div:nth-child(2){animation-delay:100ms}
+.stack.enter div:nth-child(3){animation-delay:200ms}
+.stack.enter div:nth-child(4){animation-delay:300ms}
+body.kasar .stack.enter div{animation-delay:0ms}
+@keyframes masuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stack.exit div{transition-property:opacity,transform;transition-duration:.3s;
+ opacity:0;transform:translateY(6px)}
+body.kasar .stack.exit div{transform:translateY(120px)}
+
+/* 8+9+10 tipografi */
+.typo{width:212px;max-width:100%;text-align:left}
+.typo .judul{font-size:17px;font-weight:700;line-height:1.2;letter-spacing:-.01em;
+ text-wrap:balance;margin:0 0 8px}
+body.kasar .typo .judul{text-wrap:wrap}
+.timer{font:700 26px ui-monospace,monospace;letter-spacing:.02em}
+body.kasar .timer{font-variant-numeric:proportional-nums;font-family:Georgia,serif}
+.typo small{color:var(--mut);font-size:11.5px}
+
+/* 11 outline gambar: hitam/putih murni 0.1, bukan tint */
+.imgpair{display:flex;gap:12px;width:100%}
+.imgbox{flex:1;border-radius:12px;padding:10px}
+.imgbox.terang{background:#fff}.imgbox.gelap{background:var(--dark)}
+.art{height:48px;border-radius:8px;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;
+ background:radial-gradient(circle at 78% 22%,#fde68a 0 14%,transparent 15%),
+ linear-gradient(160deg,#7dd3fc 0 45%,#166534 46% 72%,#14532d 73%)}
+.imgbox.gelap .art{outline-color:rgba(255,255,255,.1)}
+body.kasar .art{outline:2px solid #64748b}
+.imgbox figcaption{font:600 10.5px ui-monospace,monospace;color:var(--mut);
+ text-align:center;margin-top:6px}
+.imgbox.gelap figcaption{color:#b8ad97}
+figure{margin:0}
+
+/* 4 animasi terinterupsi */
+.track{width:212px;max-width:100%}
+.rail{height:10px;border-radius:99px;background:#e7dfcd;position:relative;margin-bottom:14px}
+.dot{position:absolute;top:50%;left:0;width:26px;height:26px;border-radius:50%;
+ background:var(--acc);transform:translate(0,-50%);
+ transition-property:transform;transition-duration:.95s;
+ transition-timing-function:cubic-bezier(.2,0,0,1)}
+.dot.kanan{transform:translate(186px,-50%)}
+body.kasar .dot{transition:none}
+body.kasar .dot.kanan{animation:lompat .95s linear both}
+@keyframes lompat{from{transform:translate(0,-50%)}to{transform:translate(186px,-50%)}}
+
+/* 13+14+15 performa: diff kode */
+.diff{width:100%;font:11px/1.65 ui-monospace,monospace;text-align:left}
+.diff div{padding:2px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diff .plus{background:#dcfce7;color:#14532d}
+.diff .minus{background:#fee2e2;color:#7f1d1d;display:none}
+body.kasar .diff .plus{display:none}
+body.kasar .diff .minus{display:block}
+
+footer{padding-top:10px;padding-bottom:18px;color:var(--mut);font-size:13px;text-wrap:pretty}
+footer a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+ <div>
+  <div class="eyebrow">web-ui · julianromli/ai-skills · lab interaktif</div>
+  <h1>Make Interfaces Feel Better</h1>
+  <p class="sub">Bukan daftar prinsip untuk dibaca — <b>delapan spesimen yang bisa disentuh</b>,
+  mewujudkan 16 prinsip design engineering sumbernya. Geser ke <b>Kasar</b> untuk melihat
+  rasa “off”-nya, kembali ke <b>Polished</b> untuk perbaikannya.</p>
+ </div>
+ <div class="seg" role="group" aria-label="Mode perbandingan">
+  <button type="button" id="m-kasar" aria-pressed="false">Kasar</button>
+  <button type="button" id="m-polished" aria-pressed="true">Polished</button>
+ </div>
+</header>
+<main><div class="grid">
+
+ <section class="tile">
+  <h2><span class="no">01 · 03 — SURFACES</span>Radius konsentris, bayangan di atas border</h2>
+  <div class="spec"><div class="nest"><div class="nest-in"><b>Sore di Ngamprah</b><span>kartu dalam kartu</span></div></div></div>
+  <p class="cap">Luar <code>24 = 16 + 8</code>. Bayangan berlapis transparan; Kasar: radius sama + border keras 2px.</p>
+ </section>
+
+ <section class="tile">
+  <h2><span class="no">02 · 16 — SURFACES</span>Alignment optik, hit area minimum</h2>
+  <div class="spec"><div class="playpair">
+   <div class="playcell"><div class="hit"><button class="playbtn" type="button" aria-label="Putar, geometris"><span class="tri"></span></button></div>geometris</div>
+   <div class="playcell"><div class="hit"><button class="playbtn" type="button" aria-label="Putar, optik"><span class="tri optik"></span></button></div>optik +2px</div>
+  </div></div>
+  <p class="cap">Segitiga digeser <code>+2px</code> agar terlihat di tengah. Visual 28px, sentuh <code>40×40</code> (putus-putus).</p>
+ </section>
+
+ <section class="tile">
+  <h2><span class="no">07 · 12 — ANIMATIONS</span>Ikon kontekstual, skala saat ditekan</h2>
+  <div class="spec"><button class="iconbtn" id="iconbtn" type="button" aria-label="Putar atau jeda" aria-pressed="false">
+   <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+   <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button></div>
+  <p class="cap">Klik: cross-fade <code>scale .25→1</code>, <code>blur 4px→0</code>. Tekan-tahan <code>scale(.96)</code>; Kasar .90, berlebihan.</p>
+ </section>
+
+ <section class="tile">
+  <h2><span class="no">05 · 06 — ANIMATIONS</span>Stagger saat masuk, exit yang halus</h2>
+  <div class="spec" style="place-items:start center"><div style="width:100%;max-width:210px">
+   <div class="stack" id="stack">
+    <div>Lagu pertama <span>3:24</span></div><div>Lagu kedua <span>4:01</span></div>
+    <div>Lagu ketiga <span>2:58</span></div><div>Lagu keempat <span>5:12</span></div>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="btn-masuk" type="button">Masuk</button>
+    <button class="btn ghost" id="btn-keluar" type="button">Keluar</button>
+   </div></div></div>
+  <p class="cap">Masuk per potongan semantik, jeda <code>~100ms</code>. Keluar hanya <code>translateY(6px)</code> + fade.</p>
+ </section>
+
+ <section class="tile">
+  <h2><span class="no">08 · 09 · 10 — TYPE</span>Smoothing, angka tabular, wrapping</h2>
+  <div class="spec"><div class="typo">
+   <p class="judul">Judul yang seimbang di dua baris penuh</p>
+   <div class="timer" id="timer">00:00.0</div>
+   <small>timer berjalan — digit tidak menggeser layout</small>
+  </div></div>
+  <p class="cap"><code>antialiased</code> di root, <code>tabular-nums</code> untuk angka
+  dinamis, <code>text-wrap: balance</code> judul / <code>pretty</code> isi.</p>
+ </section>
+
+ <section class="tile">
+  <h2><span class="no">11 — SURFACES</span>Outline gambar yang jujur</h2>
+  <div class="spec"><div class="imgpair">
+   <figure class="imgbox terang"><div class="art" role="img" aria-label="Ilustrasi lanskap orisinal"></div><figcaption>rgba(0,0,0,.1)</figcaption></figure>
+   <figure class="imgbox gelap"><div class="art" role="img" aria-label="Ilustrasi lanskap orisinal di latar gelap"></div><figcaption>rgba(255,255,255,.1)</figcaption></figure>
+  </div></div>
+  <p class="cap">Outline <code>1px</code> hitam/putih murni 10%. Mode Kasar memakai tint
+  slate — terbaca seperti kotoran di tepi gambar.</p>
+ </section>
+
+ <section class="tile">
+  <h2><span class="no">04 — ANIMATIONS</span>Animasi yang bisa diinterupsi</h2>
+  <div class="spec"><div class="track">
+   <div class="rail"><div class="dot" id="dot"></div></div>
+   <div class="row"><button class="btn" id="btn-arah" type="button">Balik arah</button></div>
+  </div></div>
+  <p class="cap">Klik <b>Balik arah</b> di tengah jalan: transisi berbalik dari posisi kini. Kasar (keyframe) mengulang dari awal.</p>
+ </section>
+
+ <section class="tile">
+  <h2><span class="no">13 · 14 · 15 — PERFORMANCE</span>Spesifik, hemat, tanpa animasi load</h2>
+  <div class="spec"><div class="diff" aria-label="Perbandingan kode performa">
+   <div class="plus">+ initial={false}</div>
+   <div class="minus">− animasi di render pertama</div>
+   <div class="plus">+ transition-property: scale, opacity</div>
+   <div class="minus">− transition: all</div>
+   <div class="plus">+ will-change: transform</div>
+   <div class="minus">− will-change: all</div>
+  </div></div>
+  <p class="cap">Halaman ini tak beranimasi saat load. <code>will-change</code> hanya transform/opacity/filter, bila ada stutter.</p>
+ </section>
+
+</div></main>
+<footer>
+ Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/make-interfaces-feel-better">julianromli/ai-skills · make-interfaces-feel-better</a>
+ (dibaca ulang 2026-12-16). Lisensi sumber tidak eksplisit: implementasi orisinal + atribusi,
+ hanya nama prinsip &amp; nilai parameter dipertahankan. Deviasi: smoothing macOS &amp;
+ <code>initial={false}</code> React ditampilkan sebagai nilai/kode, bukan diverifikasi runtime.
+ Dossier: research/make-interfaces-feel-better.md.
+</footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const $=s=>document.querySelector(s);
+const kasar=$('#m-kasar'),polished=$('#m-polished');
+function setMode(k){
+ document.body.classList.toggle('kasar',k);
+ kasar.setAttribute('aria-pressed',k);polished.setAttribute('aria-pressed',!k);
+ const st=$('#stack');st.classList.remove('exit','enter');
+}
+kasar.addEventListener('click',()=>setMode(true));
+polished.addEventListener('click',()=>setMode(false));
+
+const icon=$('#iconbtn');
+icon.addEventListener('click',()=>{
+ const p=icon.classList.toggle('playing');
+ icon.setAttribute('aria-pressed',p);
+});
+
+const stack=$('#stack');
+$('#btn-masuk').addEventListener('click',()=>{
+ stack.classList.remove('exit','enter');void stack.offsetWidth;
+ stack.classList.add('enter');
+});
+$('#btn-keluar').addEventListener('click',()=>{
+ stack.classList.remove('enter');stack.classList.add('exit');
+});
+
+const dot=$('#dot');
+$('#btn-arah').addEventListener('click',()=>dot.classList.toggle('kanan'));
+
+/* timer tabular: digit berubah, lebar tidak */
+const t0=Date.now(),timer=$('#timer');
+setInterval(()=>{
+ const e=(Date.now()-t0)/1000,m=Math.floor(e/60),s=e%60;
+ timer.textContent=String(m).padStart(2,'0')+':'+s.toFixed(1).padStart(4,'0');
+},100);
 </script></body></html>

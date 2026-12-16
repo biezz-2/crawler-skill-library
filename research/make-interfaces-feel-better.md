@@ -39,19 +39,42 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/make-interfaces-feel-better/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Detail kecil, rasa yang berbeda" — 16 prinsip polish · design engineering. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/make-interfaces-feel-better/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang 2026-12-16 (gelombang anti-slop). Demo lama dinilai generik:
+template stage gelap + 6 kartu teks dari 16 prinsip, dengan CSS template
+tak terpakai — prinsipnya hanya *disebut*, tidak *diwujudkan*. Sumber asli
+(SKILL.md di GitHub, dibaca ulang 2026-12-16) adalah skill teks tanpa
+visual situs, jadi fidelitas diukur dari kelengkapan prinsip + nilai
+parameter persisnya, bukan kemiripan pixel dengan halaman sumber.
+
+Demo baru satu berkas: lab interaktif 8 spesimen yang mewujudkan 16/16
+prinsip, dengan toggle Kasar/Polished untuk perbandingan langsung —
+(01·03) radius konsentris 24=16+8 + bayangan berlapis vs border keras;
+(02·16) segitiga play geometris vs optik +2px, hit area 40×40 dari visual
+28px; (07·12) ikon play/pause cross-fade scale .25→1, blur 4px→0,
+cubic-bezier(.2,0,0,1), tekan scale(.96) vs .90; (05·06) stagger masuk
+~100ms, exit translateY(6px); (08·09·10) antialiased, timer tabular-nums
+berjalan, text-wrap balance/pretty; (11) outline gambar 1px
+rgba(0,0,0,.1)/rgba(255,255,255,.1) vs tint slate; (04) transisi yang bisa
+diinterupsi di tengah jalan vs keyframe yang mengulang; (13·14·15) diff
+kode initial={false}, transition-property spesifik, will-change hemat.
+Halaman demo sendiri menerapkan prinsipnya (tanpa animasi load, tanpa
+transition: all, hit area ≥40px). Screenshot
+`demos/make-interfaces-feel-better/screenshot.png` (1200×800, mode
+Polished) diambil dari demo lokal dengan Chromium headless; mode Kasar dan
+tampilan mobile 390px juga dirender dan diperiksa visual saat pembangunan.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Demo menampilkan enam dari 16 prinsip; daftar lengkap ada di dossier.
-2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
-   istilah teknis dan angka parameter yang memang harus persis.
-3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
-   perpustakaan; tautan sumber di atas adalah rujukan resminya.
+1. 16/16 prinsip terwujud, tetapi font smoothing (efek macOS) dan
+   `initial={false}` (React/AnimatePresence) ditampilkan sebagai
+   nilai/kode, bukan diverifikasi runtime di demo HTML ini.
+2. Teks SKILL.md sumber diringkas orisinal berbahasa Indonesia, bukan
+   verbatim, kecuali nama prinsip dan angka parameter yang memang harus
+   persis (lisensi sumber tidak eksplisit).
+3. Berkas pendukung sumber (animations/surfaces/typography/performance.md)
+   tidak disalin ke perpustakaan; tautan sumber di atas adalah rujukan
+   resminya. Format laporan review Before/After sumber tidak dijadikan
+   spesimen tersendiri; toggle Kasar/Polished adalah padanan interaktifnya.
 
 ## Yang tidak terverifikasi
 

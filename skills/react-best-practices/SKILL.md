@@ -1,11 +1,11 @@
 ---
 name: react-best-practices
-description: Panduan optimasi performa React dan Next.js dari Vercel Engineering: 8 kategori aturan terprioritas dari eliminasi waterfall dan bundle size (kritis) sampai pola JavaScript tingkat lanjut, dalam puluhan berkas rules/.
+description: Panduan optimasi performa React dan Next.js dari Vercel Engineering: 8 kategori aturan terprioritas dari eliminasi waterfall dan bundle size (kritis) sampai pola JavaScript tingkat lanjut, dalam 70 berkas rules/.
 ---
 
 # React Best Practices
 
-Panduan optimasi performa React dan Next.js dari Vercel Engineering: 8 kategori aturan terprioritas dari eliminasi waterfall dan bundle size (kritis) sampai pola JavaScript tingkat lanjut, dalam puluhan berkas rules/.
+Panduan optimasi performa React dan Next.js dari Vercel Engineering: 8 kategori aturan terprioritas dari eliminasi waterfall dan bundle size (kritis) sampai pola JavaScript tingkat lanjut, dalam 70 berkas rules/.
 
 Ringkasan orisinal berbahasa Indonesia dari skill `react-best-practices` di koleksi
 julianromli/ai-skills (HEAD b5f7deb, dibaca 2026-12-15). Teks sumber tidak
@@ -49,4 +49,4 @@ Halaman dashboard lambat: waterfall tiga request diubah paralel, bundle dipangka
 
 - Sumber: https://github.com/julianromli/ai-skills/tree/main/skills/react-best-practices
 - Lisensi: MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: vercel.
-- Deviasi demo perpustakaan: Demo menampilkan enam dari delapan kategori; teks aturan tidak disalin.
+- Deviasi demo perpustakaan: demo menampilkan 8/8 kategori dan indeks lengkap 70 rule; satu saklar simulator mewakili satu rule contoh per kategori dan angka simulator adalah model ilustratif, bukan benchmark; teks aturan lengkap tidak disalin.

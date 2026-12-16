@@ -1,126 +1,282 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plus-Lighter Text — demo CSL</title><style>
-:root{--paper:#f1eef8;--ink:#221a38;--acc:#6d3fd4;--acc2:#c4a8ff;--card:#fdfcff;--line:#d6cdee;--mut:#625a7d;--stage:#1b1035;--stageink:#f0eaff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Plus-Lighter Text</h1><p class="sub">Teks di atas latar berwarna memakai mix-blend-mode: plus-lighter alih-alih opacity, sehingga terbaca seperti cahaya, bukan keruh. Dilengkapi perbandingan visual biru/gelap dan caveat pemakaiannya. [VERIFIED README + judul SKILL.md sumber; tanpa frontmatter]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">mix-blend-mode: plus-lighter · bukan opacity</div>
-<h2>Teks di atas warna harus menyala, bukan keruh</h2>
+<title>Plus-Lighter Text — demo CSL</title>
+<style>
+:root{--ink:#10131c;--mut:#5a6070;--line:#dde1ea;--grey:140}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:var(--ink);
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+ max-width:1180px;margin:auto;padding:18px 24px 14px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#2456d6;text-transform:uppercase}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid #2456d6;color:#2456d6;
+ border-radius:99px;padding:2px 10px;white-space:nowrap}
+header p{margin:0;color:var(--mut);font-size:13.5px;flex:1 1 340px;line-height:1.5}
+main{max-width:1180px;margin:auto;padding:0 24px}
+@media(max-width:640px){header,main{padding-left:14px;padding-right:14px}}
 
-<div class="pl"><p><span class="dim">Opacity membuat teks</span> <span class="lit">plus-lighter membuatnya menyala</span> <span class="dim">di atas warna.</span></p></div><div class="items cols2"><div class="item"><span class="n">1</span><div><b>Aturan</b><span>ganti opacity dengan plus-lighter di latar berwarna</span></div></div><div class="item"><span class="n">2</span><div><b>Kenapa</b><span>opacity mencampur keabu-abuan; plus-lighter menambah cahaya</span></div></div><div class="item"><span class="n">3</span><div><b>Cek</b><span>kontras tetap lolos di semua warna latar</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Identifikasi teks sekunder di atas latar berwarna</li><li>Ganti opacity dengan mix-blend-mode: plus-lighter</li><li>Pilih warna teks terang yang menyala di latar itu</li><li>Cek kontras di tiap warna latar</li><li>Perhatikan caveat: latar sangat terang</li></ol>
-<div class="note"><b>Contoh pakai.</b> Caption di atas gradien ungu-oranye tetap terang dan terbaca, bukan abu keruh.</div>
-<div class="note"><b>Deviasi demo.</b> Demo menerapkan blend yang sama pada gradien sendiri; gambar referensi sumber tidak disalin.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/plus-lighter-text">github.com/julianromli/ai-skills/skills/plus-lighter-text</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/plus-lighter-text.md.</footer>
+/* ---- panggung split-screen, meniru struktur video sumber ---- */
+.stage{border-radius:14px;overflow:hidden;isolation:isolate;
+ box-shadow:0 22px 50px rgba(10,30,90,.28)}
+.half{position:relative;display:grid;place-items:center;overflow:hidden}
+.half+.half{border-top:2px solid rgba(0,0,0,.55)}
+.lbl{position:absolute;left:22px;bottom:16px;font:400 13px ui-monospace,monospace;
+ letter-spacing:.02em;color:#fff;opacity:.55;z-index:3}
+.lbl.two{line-height:1.55}
+
+/* adegan 1: gradien biru + streak diagonal bergerak */
+.blue{height:272px;
+ background:linear-gradient(118deg,#122b90 0%,#1d47c4 30%,#2c65f2 52%,#5f97f8 76%,#b3d9fe 100%)}
+.blue::before{content:"";position:absolute;inset:-40% -20%;
+ background:linear-gradient(118deg,transparent 38%,rgba(190,220,255,.50) 50%,transparent 62%);
+ animation:streak 7s ease-in-out infinite alternate}
+@keyframes streak{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+.stage.paused .blue::before{animation-play-state:paused}
+.headline{position:relative;z-index:2;text-align:center;color:#fff;
+ font-size:clamp(28px,4.6vw,52px);font-weight:500;line-height:1.16;letter-spacing:-.022em;
+ margin:0;padding:0 24px}
+.op{opacity:.5}
+.lit{mix-blend-mode:plus-lighter;color:rgb(var(--grey) var(--grey) var(--grey))}
+
+/* adegan 2: nav mono di tekstur gelap kehijauan */
+.dark{height:212px;background:
+ repeating-linear-gradient(0deg,transparent 0 44px,rgba(0,0,0,.5) 44px 45px),
+ linear-gradient(115deg,transparent 46%,rgba(0,0,0,.55) 46.2%,transparent 46.6%),
+ radial-gradient(120% 140% at 85% 10%,#1c2b20 0%,#0e1913 45%,#050f0e 100%)}
+.nav{position:relative;z-index:2;display:flex;gap:clamp(18px,4.5vw,54px);flex-wrap:wrap;
+ justify-content:center;padding:0 20px;color:#fff;
+ font:400 clamp(14px,2vw,21px) ui-monospace,monospace}
+.nav .lit{mix-blend-mode:color-dodge;mix-blend-mode:plus-lighter;
+ color:rgb(min(255,calc(var(--grey) + 65)) min(255,calc(var(--grey) + 65)) min(255,calc(var(--grey) + 65)))}
+
+/* adegan 3: caveat latar terang */
+.light{height:212px;background:linear-gradient(118deg,#d7e3fb,#eef3fe 60%,#ffffff)}
+.light .headline{color:#fff}
+.light .solid{color:#1d2b52;mix-blend-mode:normal;opacity:1}
+.light .lbl{color:#33415e;opacity:.75}
+[hidden]{display:none!important}
+
+/* ---- kontrol ---- */
+.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+ padding:16px 2px 4px}
+.tabs{display:flex;background:#e6eaf3;border-radius:99px;padding:3px}
+.tabs button{border:0;background:transparent;cursor:pointer;color:var(--mut);
+ font:600 13px system-ui,sans-serif;padding:7px 15px;border-radius:99px}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);
+ box-shadow:0 1px 5px rgba(16,25,60,.18)}
+.ctl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+input[type=range]{accent-color:#2456d6;width:170px}
+.readout{font:600 12.5px ui-monospace,monospace;color:var(--ink)}
+.ghost{border:1.5px solid var(--line);background:#fff;border-radius:99px;cursor:pointer;
+ font:600 13px system-ui,sans-serif;padding:7px 15px;color:var(--ink)}
+
+/* ---- rumus + kanal ---- */
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;padding:22px 0 6px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h2{margin:0 0 12px;font:700 11.5px ui-monospace,monospace;letter-spacing:.16em;
+ text-transform:uppercase;color:#2456d6}
+.formula{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;
+ font-size:14px;line-height:1.5}
+.formula code{font:600 13px ui-monospace,monospace;background:#eef2fb;border-radius:6px;
+ padding:3px 8px;white-space:nowrap}
+.formula span{color:var(--mut)}
+.chan{margin-top:16px;display:grid;gap:7px}
+.chan .row{display:grid;grid-template-columns:14px 1fr 118px;gap:10px;align-items:center;
+ font:600 12px ui-monospace,monospace}
+.bar{height:10px;border-radius:99px;background:#edf0f7;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px}
+.bar .bgpart{background:#9db9f2}.bar .addpart{background:#2456d6}
+pre{margin:0;background:#0d1526;color:#d7e3ff;border-radius:10px;padding:16px 18px;
+ font:13px/1.65 ui-monospace,monospace;overflow-x:auto}
+pre .c{color:#7d90b8}
+ol.flow{margin:0;padding-left:20px;line-height:1.55;color:var(--mut);font-size:14px}
+ol.flow li{margin:6px 0}ol.flow b{color:var(--ink)}
+.note{font-size:13px;line-height:1.6;color:var(--mut)}
+footer{max-width:1180px;margin:auto;padding:16px 24px 34px;color:var(--mut);
+ font-size:13px;line-height:1.65}
+footer a{color:#2456d6}
+@media(prefers-reduced-motion:reduce){.blue::before{animation:none}}
+</style></head><body>
+
+<header>
+ <span class="cat">web-ui · julianromli/ai-skills</span>
+ <h1>Plus-Lighter Text</h1>
+ <span class="badge">1:1 dengan deviasi tercatat</span>
+ <p>Teks sekunder di atas latar berwarna: jangan turunkan <span class="mono">opacity</span>
+ (hasilnya keruh), pakai <span class="mono">mix-blend-mode: plus-lighter</span> supaya teks
+ menambah cahaya dan ikut warna latarnya. Struktur split-screen di bawah meniru video sumber:
+ separuh atas opacity, separuh bawah blend, latar dan teks sama persis.</p>
+</header>
+
+<main>
+ <section class="stage" id="stage" aria-label="Perbandingan opacity versus plus-lighter">
+  <!-- Adegan 1: gradien biru -->
+  <div data-scene="blue">
+   <div class="half blue">
+    <p class="headline op">Bangun antarmuka yang<br>benar-benar ada<br>di benakmu</p>
+    <span class="lbl">opacity: 0.5</span>
+   </div>
+   <div class="half blue">
+    <p class="headline lit">Bangun antarmuka yang<br>benar-benar ada<br>di benakmu</p>
+    <span class="lbl">mix-blend-mode: plus-lighter</span>
+   </div>
+  </div>
+  <!-- Adegan 2: nav gelap -->
+  <div data-scene="dark" hidden>
+   <div class="half dark">
+    <nav class="nav op"><span>Beranda</span><span>Keahlian</span><span>Sumber terbuka</span><span>Lab</span><span>Buletin</span></nav>
+    <span class="lbl">opacity: 0.5</span>
+   </div>
+   <div class="half dark">
+    <nav class="nav"><span class="lit">Beranda</span><span class="lit">Keahlian</span><span class="lit">Sumber terbuka</span><span class="lit">Lab</span><span class="lit">Buletin</span></nav>
+    <span class="lbl two">mix-blend-mode: color-dodge<br>mix-blend-mode: plus-lighter</span>
+   </div>
+  </div>
+  <!-- Adegan 3: caveat latar terang -->
+  <div data-scene="light" hidden>
+   <div class="half light">
+    <p class="headline lit">plus-lighter di latar terang<br>terpotong ke putih, lalu hilang</p>
+    <span class="lbl">mix-blend-mode: plus-lighter — jangan dipakai di sini</span>
+   </div>
+   <div class="half light">
+    <p class="headline solid">latar terang: warna solid<br>dengan kontras tercek</p>
+    <span class="lbl">color: #1d2b52 — tanpa blend, tanpa opacity</span>
+   </div>
+  </div>
+ </section>
+
+ <div class="controls">
+  <div class="tabs" role="tablist" aria-label="Adegan">
+   <button role="tab" aria-selected="true" data-tab="blue">Gradien biru</button>
+   <button role="tab" aria-selected="false" data-tab="dark">Nav gelap</button>
+   <button role="tab" aria-selected="false" data-tab="light">Latar terang</button>
+  </div>
+  <label class="ctl">Kekuatan teks blend
+   <input type="range" id="grey" min="40" max="255" value="140"
+          aria-label="Nilai abu teks plus-lighter">
+  </label>
+  <span class="readout" id="readout"></span>
+  <button class="ghost" id="pause" type="button" aria-pressed="false">Jeda streak</button>
+ </div>
+
+ <div class="grid">
+  <section class="card">
+   <h2>Kenapa beda — rumusnya</h2>
+   <div class="formula">
+    <code>opacity</code>
+    <span><b>mencampur:</b> 0,5 × teks + 0,5 × latar. Latar menarik teks ke warnanya
+    dan kecerahan hilang — hasilnya abu kebiruan yang datar.</span>
+    <code>plus-lighter</code>
+    <span><b>menambah:</b> min(1, latar + teks) per kanal. Teks tidak pernah lebih gelap
+    dari latarnya dan mengambil warna di belakangnya, seperti cahaya.</span>
+   </div>
+   <div class="chan" id="chan" aria-label="Penjumlahan kanal warna"></div>
+   <p class="note" id="chanNote" style="margin:12px 0 0"></p>
+  </section>
+
+  <section class="card">
+   <h2>Cara pakai</h2>
+<pre><span class="c">/* teks di atas warna/gradien/tekstur */</span>
+.headline {
+  color: <span id="codeGrey">#8c8c8c</span>; <span class="c">/* abu = kekuatan */</span>
+  mix-blend-mode: plus-lighter;
+}
+<span class="c">/* fallback mesin lama, urutan penting */</span>
+.nav {
+  mix-blend-mode: color-dodge;
+  mix-blend-mode: plus-lighter;
+}
+<span class="c">/* kurung blend di permukaannya */</span>
+.stage { isolation: isolate; }</pre>
+  </section>
+
+  <section class="card">
+   <h2>Alur keputusan</h2>
+   <ol class="flow">
+    <li>Teks di latar berwarna/gradien/tekstur dan harus terbaca <b>melunak/sekunder</b>?
+    Kalau teks primer yang warnanya harus persis: warna normal, tanpa blend.</li>
+    <li>Latar <b>gelap atau nada tengah</b> → <b>plus-lighter</b>; atur abu teks sampai
+    kecerahannya pas (putih menambah paling banyak).</li>
+    <li>Latar <b>terang</b> → blend terpotong ke putih dan teks bisa hilang; pakai warna
+    solid dengan kontras tercek (adegan ketiga).</li>
+    <li>Butuh fallback mesin lama → taruh <b>color-dodge</b> tepat sebelum plus-lighter.</li>
+   </ol>
+  </section>
+
+  <section class="card">
+   <h2>Cek sebelum kirim</h2>
+   <ol class="flow">
+    <li>Bandingkan berdampingan dengan versi opacity di latar aslinya: versi blend harus
+    lebih terang dan berona latar, bukan datar/abu.</li>
+    <li>Cek kontras di titik <b>tergelap dan terterang</b> yang bisa dilewati teks,
+    termasuk latar bergerak — warna hasil blend tidak tetap.</li>
+    <li>Pastikan tidak ada opacity/filter/blend leluhur yang membuat stacking context
+    tak terduga; pakai <b>isolation: isolate</b> bila blend bocor keluar permukaan.</li>
+    <li>Batasi ke teks yang perlu saja; blend di area besar/beranimasi memakan biaya
+    compositing.</li>
+   </ol>
+  </section>
+ </div>
+</main>
+
+<footer>
+ Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/plus-lighter-text">github.com/julianromli/ai-skills/skills/plus-lighter-text</a>
+ (HEAD ea6d477, dibaca ulang 2026-12-16), berdasar pos Emil Kowalski di X
+ (<a href="https://x.com/emilkowalski/status/2132510977698783668">14 Des 2026</a>) dan video
+ perbandingannya 8,5 detik. Demo ini implementasi orisinal: gradien, tekstur, dan teks
+ Indonesia dibuat sendiri mengikuti struktur dua adegan video (split-screen, label mono di
+ kiri bawah, streak diagonal bergerak, nav mono); gambar referensi sumber tidak disalin.
+ Warna gradien disampel dari frame referensi. Nilai abu teks blend tidak dinyatakan sumber —
+ di sini bisa digeser dan memang harus dituning dengan mata. Lisensi sumber tidak eksplisit
+ (tanpa LICENSE), jadi entri ini ringkasan orisinal + atribusi. Dossier:
+ research/plus-lighter-text.md.
+</footer>
+
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const stage=$('#stage'),grey=$('#grey'),readout=$('#readout');
+
+/* latar representatif per adegan (titik tengah gradien/tekstur) untuk hitungan kanal */
+const BG={blue:[44,101,242],dark:[14,25,19],light:[232,238,252]};
+let scene='blue';
+
+function hex(v){return '#'+v.toString(16).padStart(2,'0').repeat(3)}
+function render(){
+ const g=+grey.value;
+ document.documentElement.style.setProperty('--grey',g);
+ $('#codeGrey').textContent=hex(g);
+ readout.textContent='color: '+hex(g)+' · opacity pembanding tetap 0.5';
+ const bg=BG[scene],names=['R','G','B'];
+ $('#chan').innerHTML=bg.map((b,i)=>{
+  const sum=Math.min(255,b+g),clip=b+g>255;
+  return '<div class="row"><span>'+names[i]+'</span>'+
+   '<div class="bar"><i class="bgpart" style="width:'+(b/255*100)+'%"></i>'+
+   '<i class="addpart" style="left:'+(b/255*100)+'%;width:'+((sum-b)/255*100)+'%"></i></div>'+
+   '<span>'+b+' + '+g+' = '+sum+(clip?' (terpotong)':'')+'</span></div>';
+ }).join('');
+ const op=bg.map(b=>Math.round(.5*255+.5*b)),pl=bg.map(b=>Math.min(255,b+g));
+ const hx=a=>'#'+a.map(v=>v.toString(16).padStart(2,'0')).join('');
+ $('#chanNote').textContent='Di titik latar '+hx(bg)+': opacity 0.5 menghasilkan '+hx(op)+
+  ', plus-lighter menghasilkan '+hx(pl)+'. Batang pucat = latar, batang pekat = cahaya yang ditambah teks.';
+}
+grey.addEventListener('input',render);
+
+$$('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+ scene=btn.dataset.tab;
+ $$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===btn));
+ $$('[data-scene]').forEach(el=>el.hidden=el.dataset.scene!==scene);
+ render();
+}));
+
+const pause=$('#pause');
+pause.addEventListener('click',()=>{
+ const p=stage.classList.toggle('paused');
+ pause.textContent=p?'Jalankan streak':'Jeda streak';
+ pause.setAttribute('aria-pressed',p);
+});
+render();
 </script></body></html>

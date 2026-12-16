@@ -49,4 +49,4 @@ Halaman kampanye dengan hero dua baris raksasa dan seksi-seksi yang menumpuk saa
 
 - Sumber: https://github.com/julianromli/ai-skills/tree/main/skills/gpt-tasteskill
 - Lisensi: Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin.
-- Deviasi demo perpustakaan: GSAP tidak dimuat di demo; lima aturan kerasnya ditampilkan sebagai kartu keputusan.
+- Deviasi demo perpustakaan: halaman demo menjalankan aturan skill ini sendiri (seed deterministik dari panjang brief, AIDA, bento gapless terverifikasi DOM, GSAP 3.15.1 + ScrollTrigger asli divendor); randomisasi Python disimulasikan di browser, React diganti vanilla, Satoshi/Cabinet Grotesk via API Fontshare. Detail: `research/gpt-tasteskill.md`.

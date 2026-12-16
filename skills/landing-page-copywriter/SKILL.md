@@ -48,4 +48,4 @@ Halaman jasa press pelek: masalah ban kempes di jalan, agitasi risiko, solusi la
 
 - Sumber: https://github.com/julianromli/ai-skills/tree/main/skills/landing-page-copywriter
 - Lisensi: Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin.
-- Deviasi demo perpustakaan: Demo menampilkan kerangkanya; tidak ada copy klien yang disalin.
+- Deviasi demo perpustakaan: Demo menjalankan alur skill (brief 6 pertanyaan, kerangka PAS/AIDA/StoryBrand, naskah 8 seksi, checklist kualitas) dengan contoh orisinal jasa press pelek; tidak ada copy klien atau teks sumber yang disalin.

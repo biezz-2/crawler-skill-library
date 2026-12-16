@@ -1,126 +1,720 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>React Best Practices — demo CSL</title><style>
-:root{--paper:#eaf4f2;--ink:#10262a;--acc:#0e7c86;--acc2:#8fe8dd;--card:#fbffff;--line:#bfe0da;--mut:#4d6a6e;--stage:#062a30;--stageink:#e6fffb}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>React Best Practices</h1><p class="sub">Panduan optimasi performa React dan Next.js dari Vercel Engineering: 8 kategori aturan terprioritas dari eliminasi waterfall dan bundle size (kritis) sampai pola JavaScript tingkat lanjut, dalam puluhan berkas rules/. [VERIFIED frontmatter: author vercel, license MIT]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Vercel Engineering · 8 kategori terprioritas</div>
-<h2>Waterfall dulu yang dibunuh</h2>
+<title>React Best Practices — demo CSL</title>
+<meta name="description" content="Demo interaktif skill React Best Practices dari Vercel Engineering: 70 rule, 8 kategori berprioritas, simulator waterfall.">
+<style>
+:root{
+  --ink:#0a0a0a;--paper:#fff;--mut:#666;--faint:#999;--line:#eaeaea;--line2:#d4d4d4;
+  --blue:#0070f3;--red:#e00;--orange:#f76b15;--amber:#f5a623;--yellow:#b58900;
+  --green:#0a7d4f;--soft:#fafafa;--code:#0a0a0a;
+  --sans:"Geist",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 16px}}
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Eliminasi waterfall</b><span>KRITIS — paralelkan pengambilan data</span></div></div><div class="item"><span class="n">2</span><div><b>Bundle size</b><span>KRITIS — impor dinamis, hindari barrel</span></div></div><div class="item"><span class="n">3</span><div><b>Server performance</b><span>cache, dedup, streaming</span></div></div><div class="item"><span class="n">4</span><div><b>Client fetching</b><span>SWR dedup, passive listener</span></div></div><div class="item"><span class="n">5</span><div><b>Re-render</b><span>memo dan dependensi yang tepat</span></div></div><div class="item"><span class="n">6</span><div><b>Rendering</b><span>content-visibility, hoist JSX statis</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+/* ---------- bilah demo ---------- */
+.demo-bar{border-bottom:1px solid var(--line)}
+.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:12px;padding-bottom:12px}
+.cat{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.badge{font:600 11px var(--mono);border:1px solid var(--ink);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.demo-bar .sp{flex:1}
+.demo-bar .src{font:12px var(--mono);color:var(--mut)}
+
+/* ---------- hero hitam ala Vercel ---------- */
+.hero{background:#000;color:#fff}
+.hero .wrap{padding-top:56px;padding-bottom:0}
+.eyebrow{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font:600 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3}
+.eyebrow .tri{color:#fff;font-size:15px;letter-spacing:0}
+.eyebrow b{color:#fff;font-weight:600}
+.hero h1{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:22px 0 18px;max-width:15ch}
+.hero h1 .dim{color:#737373}
+.hero .lede{color:#d4d4d4;font-size:clamp(15.5px,1.6vw,18px);line-height:1.6;max-width:720px;margin:0}
+.hero .lede b{color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #262626;margin-top:44px}
+.hero-stats>div{padding:20px 22px 24px 0;border-right:1px solid #262626}
+.hero-stats>div+div{padding-left:22px}
+.hero-stats>div:last-child{border-right:0}
+.hero-stats .n{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.hero-stats .n small{font-size:.45em;color:#737373;font-weight:600;letter-spacing:0}
+.hero-stats .l{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3;margin-top:8px;line-height:1.5}
+@media(max-width:760px){.hero-stats{grid-template-columns:1fr 1fr}.hero-stats>div:nth-child(2){border-right:0}.hero-stats>div:nth-child(3){padding-left:0}.hero .wrap{padding-top:38px}}
+
+/* ---------- judul seksi ---------- */
+section{padding:56px 0 8px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:8px}
+.sec-head .no{font:600 12px var(--mono);color:var(--faint)}
+.sec-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:0;font-weight:700}
+.sec-sub{color:var(--mut);line-height:1.6;max-width:760px;margin:0 0 26px;font-size:15px}
+.sec-sub code{font:13px var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+
+/* ---------- tabel prioritas ---------- */
+.prio{border:1px solid var(--line2);border-radius:12px;overflow-x:auto}
+.prio table{width:100%;border-collapse:collapse;font-size:14.5px}
+.prio th{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:left;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+.prio td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.prio tr:last-child td{border-bottom:0}
+.prio tbody tr{cursor:pointer;transition:background .12s}
+.prio tbody tr:hover{background:#f5f9ff}
+.prio .p{font:700 15px var(--mono);width:44px}
+.prio .cname{font-weight:600;letter-spacing:-.01em}
+.prio .cdesc{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:2px;line-height:1.45}
+.prio .prefix{font:13px var(--mono);color:var(--mut)}
+.prio .cnt{font:600 13px var(--mono);text-align:right;white-space:nowrap}
+.pill{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.08em;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.imp-CRITICAL{background:#fdecec;color:#b30000}
+.imp-HIGH{background:#fff1e5;color:#b34a00}
+.imp-MEDIUM-HIGH{background:#fff7e0;color:#8a5d00}
+.imp-MEDIUM{background:#f3f3d8;color:#6b6b00}
+.imp-LOW-MEDIUM{background:#eef2f7;color:#3d5a80}
+.imp-LOW{background:#f0f0f0;color:#555}
+@media(max-width:720px){.prio .cdesc{display:none}.prio td,.prio th{padding:11px 8px}.prio th:nth-child(4),.prio td:nth-child(4){display:none}.prio .cnt{font-size:12px}
+.prio table{table-layout:fixed}.prio th:nth-child(1){width:32px}.prio th:nth-child(3){width:100px}.prio th:nth-child(5){width:64px}
+.prio .cname{font-size:13.5px}.pill{font-size:9.5px;padding:3px 7px}}
+
+/* ---------- simulator ---------- */
+.sim{border:1px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.10)}
+.sim-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:#000;color:#fff;padding:14px 20px}
+.sim-top .t{font:600 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.sim-top .t b{color:#fff}.sim-top .t span{color:#a3a3a3}
+.sim-top .sp{flex:1}
+.btn{font:600 13.5px var(--sans);border-radius:8px;padding:8px 15px;cursor:pointer;border:1px solid #404040;background:transparent;color:#fff;transition:background .12s,transform .12s}
+.btn:hover{background:#262626}
+.btn.primary{background:#fff;color:#000;border-color:#fff}
+.btn.primary:hover{background:#e5e5e5}
+.btn:disabled{opacity:.45;cursor:default}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1fr) 348px}
+@media(max-width:960px){.sim-grid{grid-template-columns:1fr}}
+.stage{padding:22px 22px 18px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.metrics>div{padding:14px 16px;border-right:1px solid var(--line)}
+.metrics>div:last-child{border-right:0}
+.metrics .v{font-size:clamp(20px,2.4vw,29px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.metrics .v small{font-size:12px;color:var(--faint);font-weight:600}
+.metrics .k{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:7px;line-height:1.5}
+.metrics .d{font:700 11.5px var(--mono);color:var(--green);margin-top:3px;min-height:14px}
+@media(max-width:640px){.metrics{grid-template-columns:1fr 1fr}.metrics>div:nth-child(2){border-right:0}.metrics>div{border-bottom:1px solid var(--line)}.metrics>div:nth-child(3),.metrics>div:nth-child(4){border-bottom:0}}
+
+/* gantt */
+.gantt{position:relative}
+.axis{position:relative;height:18px;margin-left:168px;border-bottom:1px solid var(--line2)}
+.axis span{position:absolute;top:0;transform:translateX(-50%);font:10.5px var(--mono);color:var(--faint);white-space:nowrap}
+.axis span::after{content:"";position:absolute;left:50%;top:15px;width:1px;height:5px;background:var(--line2)}
+.lanes{position:relative;margin-top:6px}
+.grid-lines{position:absolute;top:0;bottom:0;left:168px;right:0;pointer-events:none}
+.grid-lines i{position:absolute;top:0;bottom:0;width:1px;background:#f2f2f2}
+.lane{display:flex;align-items:center;height:30px}
+.lane .lab{width:168px;flex:0 0 168px;font:12px var(--mono);color:var(--mut);padding-right:12px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .track{position:relative;flex:1;height:100%}
+.bar{position:absolute;top:6px;height:18px;border-radius:4px;min-width:3px;transition:left .65s cubic-bezier(.2,.8,.2,1),width .65s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
+.bar .bt{position:absolute;left:7px;top:50%;transform:translateY(-50%);font:600 10.5px var(--mono);color:#fff;white-space:nowrap}
+.bar.seq{background:#e5484d}
+.bar.par{background:var(--blue)}
+.bar.srv{background:#171717}
+.bar.bnd{background:#8e4ec6}
+.bar.rnd{background:#f76b15}
+.bar.js{background:#e2a63d}
+.bar.cache{background:#fff;border:1.5px dashed var(--green)}
+.bar.cache .bt{color:var(--green)}
+.bar.ghost{background:repeating-linear-gradient(45deg,#e5e5e5 0 6px,#f5f5f5 6px 12px);border:1px dashed var(--line2)}
+.bar.ghost .bt{color:var(--mut)}
+.bar.small .bt{left:calc(100% + 6px);color:var(--mut)}
+.tti-line{position:absolute;top:-4px;bottom:-2px;width:2px;background:var(--green);transition:left .65s cubic-bezier(.2,.8,.2,1);z-index:2}
+.tti-line span{position:absolute;top:-2px;left:6px;font:700 10.5px var(--mono);color:var(--green);white-space:nowrap;background:#fff;padding:1px 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 4px 148px;font:11.5px var(--mono);color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+@media(max-width:640px){.axis,.legend{margin-left:104px}.lane .lab{width:104px;flex-basis:104px;font-size:10px;white-space:normal;line-height:1.15}.grid-lines{left:104px}.stage{padding:16px 14px}
+.axis span:nth-child(even){display:none}.axis span:last-child{display:none}.bar.med .bt{left:calc(100% + 5px);color:var(--mut)}.bar .bt{font-size:9.5px;left:4px}.bar.ghost .bt{display:none}
+.audit li{flex-wrap:wrap}.audit li .note{margin-left:31px}}
+.model-note{font-size:12.5px;color:var(--mut);line-height:1.6;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.model-note b{color:var(--ink)}
+.applied{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.7;color:var(--mut)}
+.applied b{color:var(--ink)}
+.applied .mono{font-family:var(--mono);font-size:12px}
+.applied .pos{color:var(--green);font-weight:700}
+.audit{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.audit h4{margin:0 0 10px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.audit ol{margin:0;padding:0;list-style:none;counter-reset:au}
+.audit li{counter-increment:au;display:flex;gap:11px;align-items:baseline;padding:6px 0;font-size:13.5px;color:var(--mut);border-bottom:1px solid #f2f2f2}
+.audit li:last-child{border-bottom:0}
+.audit li::before{content:counter(au);font:700 11px var(--mono);width:20px;height:20px;flex:0 0 20px;border:1.5px solid var(--line2);border-radius:50%;display:grid;place-items:center;transform:translateY(4px)}
+.audit li.done{color:var(--ink)}
+.audit li.done::before{content:"✓";background:var(--green);border-color:var(--green);color:#fff}
+.audit li .note{margin-left:auto;font:600 11.5px var(--mono);color:var(--green);white-space:nowrap}
+
+/* panel perbaikan */
+.fixes{border-left:1px solid var(--line);background:var(--soft);padding:18px}
+@media(max-width:960px){.fixes{border-left:0;border-top:1px solid var(--line)}}
+.fixes h3{margin:0 0 4px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.fixes .hint{font-size:12.5px;color:var(--mut);line-height:1.55;margin:0 0 14px}
+.fix{display:flex;gap:11px;width:100%;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-family:inherit;color:inherit;transition:border-color .12s,box-shadow .12s}
+.fix:hover{border-color:var(--ink)}
+.fix[aria-pressed="true"]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.fix .num{font:700 12px var(--mono);width:22px;height:22px;flex:0 0 22px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.fix[aria-pressed="true"] .num{background:var(--ink);color:#fff}
+.fix .fb{min-width:0;flex:1}
+.fix .ft{font-weight:600;font-size:13.5px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.fix .fr{display:block;font:11px var(--mono);color:var(--blue);margin-top:2px}
+.fix .fd{display:block;font-size:12px;color:var(--mut);line-height:1.5;margin-top:3px}
+.fix .save{font:700 11.5px var(--mono);color:var(--green);white-space:nowrap;margin-top:2px}
+.fix .save.zero{color:var(--faint)}
+
+/* ---------- kode ---------- */
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.code-grid{grid-template-columns:1fr}}
+.codebox{border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
+.codebox .ch{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.codebox.bad .ch{background:#fdecec;color:#b30000}
+.codebox.good .ch{background:#e6f4ec;color:#0a5c3a}
+.codebox pre{margin:0;background:var(--code);color:#e5e5e5;padding:18px;font:13px/1.65 var(--mono);overflow-x:auto;min-height:196px}
+.codebox pre .cm{color:#737373}
+.codebox pre .kw{color:#7dd3fc}
+.codebox pre .st{color:#fbbf24}
+.code-note{font-size:13px;color:var(--mut);line-height:1.6;margin-top:12px;max-width:820px}
+
+/* ---------- indeks rule ---------- */
+.idx-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:9px;padding:0 14px;background:#fff}
+.search:focus-within{border-color:var(--ink)}
+.search span{font:600 11px var(--mono);letter-spacing:.12em;color:var(--faint)}
+.search input{flex:1;border:0;outline:0;font:14.5px var(--sans);padding:11px 0;background:transparent;color:var(--ink)}
+.idx-count{font:600 12px var(--mono);color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.chip{font:600 12px var(--mono);border:1px solid var(--line2);background:#fff;border-radius:99px;padding:6px 13px;cursor:pointer;color:var(--mut);transition:all .12s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cat-block{border-top:2px solid var(--ink);padding:18px 0 26px}
+.cat-block .cb-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:4px}
+.cat-block .cb-no{font:700 13px var(--mono);color:var(--faint)}
+.cat-block h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.cat-block .cb-prefix{font:12.5px var(--mono);color:var(--mut)}
+.cat-block .cb-desc{color:var(--mut);font-size:13.5px;line-height:1.6;margin:4px 0 14px;max-width:760px}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}
+@media(max-width:860px){.rules{grid-template-columns:1fr}}
+.rule{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rule .rid{font:11px var(--mono);color:var(--faint);flex:0 0 30px}
+.rule .rslug{font:600 13px var(--mono);color:var(--ink);word-break:break-all}
+.rule .rgloss{display:block;font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:1px;font-family:var(--sans)}
+.rule.hl{background:#f5f9ff}
+.empty-idx{color:var(--mut);font-size:14px;padding:26px 0;display:none}
+
+/* ---------- kaki ---------- */
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.when{grid-template-columns:1fr}}
+.when .w{border:1px solid var(--line);border-radius:12px;padding:20px}
+.when h3{margin:0 0 10px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.when ul{margin:0;padding-left:18px;color:var(--mut);line-height:1.65;font-size:14px}
+.when li b{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 44px;color:var(--mut);font-size:13px;line-height:1.7}
+footer .tri{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><div class="wrap">
+  <span class="cat">web-ui · julianromli/ai-skills</span>
+  <span class="badge">1:1 dengan deviasi tercatat</span>
+  <span class="sp"></span>
+  <span class="src">demo CSL — implementasi orisinal, bukan salinan sumber</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow"><span class="tri">▲</span><span><b>Vercel Engineering</b></span><span>vercel-react-best-practices</span><span>v1.0.0</span><span>MIT</span></div>
+  <h1>Waterfalls are the <span class="dim">#1 performance killer.</span></h1>
+  <p class="lede">Panduan optimasi performa React &amp; Next.js berisi <b>70 rule dalam 8 kategori</b>, diurutkan dari yang berdampak kritis — eliminasi waterfall dan ukuran bundle — sampai pola lanjutan yang inkremental. Urutannya bukan selera: <b>kerjakan dari prioritas 1</b>, ukur, baru turun.</p>
+  <div class="hero-stats">
+    <div><div class="n">70</div><div class="l">Rule individual<br>di folder rules/</div></div>
+    <div><div class="n">8</div><div class="l">Kategori berprioritas<br>CRITICAL → LOW</div></div>
+    <div><div class="n">2–10<small>×</small></div><div class="l">Klaim perbaikan async-parallel<br>di rule sumber</div></div>
+    <div><div class="n">200–800<small>ms</small></div><div class="l">Biaya impor barrel<br>di rule sumber</div></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- 1. tabel prioritas -->
+<section id="prioritas">
+  <div class="sec-head"><span class="no">01</span><h2>Kategori menurut prioritas</h2></div>
+  <p class="sec-sub">Persis struktur tabel <code>Rule Categories by Priority</code> di SKILL.md sumber, ditambah jumlah rule per kategori dari inventaris folder <code>rules/</code> (70 berkas rule + <code>_sections.md</code> + <code>_template.md</code>). Klik baris untuk melompat ke kelompok rule-nya.</p>
+  <div class="prio"><table>
+    <thead><tr><th>Prioritas</th><th>Kategori</th><th>Impact</th><th>Prefix</th><th style="text-align:right">Rule</th></tr></thead>
+    <tbody id="prio-body"></tbody>
+  </table></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Audit waterfall pengambilan data</li><li>Pangkas bundle: impor langsung, dinamis, preload</li><li>Optimasi server: cache dan dedup request</li><li>Rapikan fetching klien dan re-render</li><li>Ukur ulang sebelum mengklaim lebih cepat</li></ol>
-<div class="note"><b>Contoh pakai.</b> Halaman dashboard lambat: waterfall tiga request diubah paralel, bundle dipangkas dengan impor dinamis.</div>
-<div class="note"><b>Deviasi demo.</b> Demo menampilkan enam dari delapan kategori; teks aturan tidak disalin.</div>
-<div class="note"><b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: vercel</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/react-best-practices">github.com/julianromli/ai-skills/skills/react-best-practices</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/react-best-practices.md.</footer>
+
+<!-- 2. simulator -->
+<section id="simulator">
+  <div class="sec-head"><span class="no">02</span><h2>Simulator: satu halaman dashboard lambat</h2></div>
+  <p class="sec-sub">Contoh pakai dari katalog: dashboard dengan waterfall tiga request dan bundle gemuk. Nyalakan perbaikan <b>satu per satu mengikuti urutan prioritas</b> dan lihat garis waktu muatnya berubah. Angka adalah model ilustratif yang dihitung terbuka di kode halaman ini — bukan benchmark; dua jangkarnya dari rule sumber (impor barrel 200–800 ms, paralel 2–10×).</p>
+
+  <div class="sim">
+    <div class="sim-top">
+      <span class="t"><b>dashboard / muat awal</b> <span>— model garis waktu</span></span>
+      <span class="sp"></span>
+      <button class="btn" id="btn-reset" type="button">Kondisi awal</button>
+      <button class="btn" id="btn-all" type="button">Terapkan semua</button>
+      <button class="btn primary" id="btn-seq" type="button">Terapkan berurutan 1→8</button>
+    </div>
+    <div class="sim-grid">
+      <div class="stage">
+        <div class="metrics">
+          <div><div class="v"><span id="m-tti">–</span><small> ms</small></div><div class="k">Siap interaktif (model)</div><div class="d" id="d-tti"></div></div>
+          <div><div class="v"><span id="m-req">–</span></div><div class="k">Request jaringan</div><div class="d" id="d-req"></div></div>
+          <div><div class="v"><span id="m-bundle">–</span><small> KB</small></div><div class="k">Bundle awal</div><div class="d" id="d-bundle"></div></div>
+          <div><div class="v"><span id="m-inp">–</span><small> ms</small></div><div class="k">Respons klik (model)</div><div class="d" id="d-inp"></div></div>
+        </div>
+        <div class="gantt" id="gantt">
+          <div class="axis" id="axis"></div>
+          <div class="lanes" id="lanes"><div class="grid-lines" id="grid"></div></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#171717"></i>server</span>
+          <span><i style="background:#e5484d"></i>data sekuensial</span>
+          <span><i style="background:#0070f3"></i>data paralel</span>
+          <span><i style="background:#8e4ec6"></i>bundle</span>
+          <span><i style="background:#f76b15"></i>render</span>
+          <span><i style="background:#fff;border:1.5px dashed #0a7d4f"></i>cache hit</span>
+          <span><i style="background:repeating-linear-gradient(45deg,#e5e5e5 0 4px,#f5f5f5 4px 8px);border:1px dashed #d4d4d4"></i>ditunda</span>
+        </div>
+        <div class="applied" id="applied"></div>
+        <div class="audit"><h4>Alur audit skill — tercentang otomatis dari saklar</h4><ol id="audit-list">
+          <li data-step="0">Audit waterfall pengambilan data</li>
+          <li data-step="1">Pangkas bundle: impor langsung, dinamis, preload</li>
+          <li data-step="2">Optimasi server: cache dan dedup request</li>
+          <li data-step="3">Rapikan fetching klien dan re-render</li>
+          <li data-step="4">Ukur ulang sebelum mengklaim lebih cepat</li>
+        </ol></div>
+        <p class="model-note"><b>Cara membaca:</b> tiap batang adalah pekerjaan di jalur kritis; garis hijau adalah momen halaman siap interaktif menurut model. Perbaikan yang tidak menyentuh jalur kritis (mis. memo saat waterfall masih ada) hematnya kecil — itulah alasan urutan prioritas di skill ini. <b>Jebakan yang dihindari demo:</b> memoisasi membabi buta tanpa ukur, barrel import menarik seluruh library, mengoptimalkan yang tidak kritis lebih dulu.</p>
+      </div>
+      <aside class="fixes">
+        <h3>Perbaikan per kategori</h3>
+        <p class="hint">Satu saklar per kategori, mewakili rule contohnya. Angka hijau = hemat ms pada kondisi saat ini bila saklar itu dinyalakan sendirian dari keadaan sekarang.</p>
+        <div id="fix-list"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 3. kode -->
+<section id="kode">
+  <div class="sec-head"><span class="no">03</span><h2>Bentuk perbaikannya</h2></div>
+  <p class="sec-sub">Setiap berkas rule di sumber memakai pola yang sama: penjelasan singkat, contoh <b>Incorrect</b>, contoh <b>Correct</b>. Dua contoh di bawah ditulis ulang orisinal untuk dashboard yang sama dengan simulator.</p>
+  <div class="code-grid">
+    <div class="codebox bad"><div class="ch"><span>✕ Incorrect — waterfall + barrel</span><span>async- · bundle-</span></div>
+<pre><span class="kw">import</span> { Chart } <span class="kw">from</span> <span class="st">'ui-kit'</span> <span class="cm">// 1.583 modul ikut</span>
+
+<span class="kw">const</span> user     = <span class="kw">await</span> fetchUser()
+<span class="kw">const</span> posts    = <span class="kw">await</span> fetchPosts()
+<span class="kw">const</span> comments = <span class="kw">await</span> fetchComments()
+<span class="cm">// 3 round trip berurutan, padahal
+// tidak saling bergantung</span></pre></div>
+    <div class="codebox good"><div class="ch"><span>✓ Correct — paralel + impor dinamis</span><span>async-parallel</span></div>
+<pre><span class="kw">const</span> Chart = dynamic(
+  () =&gt; <span class="kw">import</span>(<span class="st">'ui-kit/chart'</span>))
+
+<span class="kw">const</span> [user, posts, comments] =
+  <span class="kw">await</span> Promise.all([
+    fetchUser(),
+    fetchPosts(),
+    fetchComments(),
+  ])
+<span class="cm">// 1 round trip; chart dimuat
+// saat benar-benar ditampilkan</span></pre></div>
+  </div>
+  <p class="code-note">Catatan dari rule <code style="font:12.5px var(--mono)">bundle-barrel-imports</code>: di Next.js 13.5+ jalur yang dianjurkan adalah <code style="font:12.5px var(--mono)">experimental.optimizePackageImports</code> di <code style="font:12.5px var(--mono)">next.config.js</code> — impor standar tetap, transformasi ke impor langsung terjadi saat build, dan tipe TypeScript tidak hilang seperti pada impor dalam manual.</p>
+</section>
+
+<!-- 4. indeks 70 rule -->
+<section id="indeks">
+  <div class="sec-head"><span class="no">04</span><h2>Indeks lengkap: 70 rule</h2></div>
+  <p class="sec-sub">Seluruh daftar <code>Quick Reference</code> sumber, dikelompokkan per kategori; nomor urut mengikuti urutan daftar di SKILL.md (ID di <code>AGENTS.md</code> hasil build diurutkan alfabetis per judul, jadi bisa berbeda). Glosarium satu baris diterjemahkan ringkas; penjelasan dan contoh kode lengkap ada di berkas rule masing-masing di sumber.</p>
+  <div class="idx-tools">
+    <label class="search"><span>CARI</span><input id="q" type="search" placeholder="mis. memo, cache, suspense, barrel…" autocomplete="off"></label>
+    <span class="idx-count" id="idx-count"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="idx"></div>
+  <p class="empty-idx" id="empty-idx">Tidak ada rule yang cocok. Coba kata kunci lain, atau reset filter kategori.</p>
+</section>
+
+<!-- 5. kapan dipakai -->
+<section id="kapan">
+  <div class="sec-head"><span class="no">05</span><h2>Kapan skill ini dipakai</h2></div>
+  <p class="sec-sub">Dari bagian <code>When to Apply</code> dan <code>How to Use</code> sumber.</p>
+  <div class="when">
+    <div class="w"><h3>Pemicu</h3><ul>
+      <li>Menulis komponen React / halaman Next.js baru</li>
+      <li>Mengimplementasikan <b>data fetching</b> klien atau server</li>
+      <li>Review kode untuk masalah performa</li>
+      <li>Refactor kode React/Next.js yang ada</li>
+      <li>Optimasi <b>bundle size</b> atau waktu muat</li>
+    </ul></div>
+    <div class="w"><h3>Cara memakai</h3><ul>
+      <li>Baca berkas rule individual, mis. <b>rules/async-parallel.md</b></li>
+      <li>Tiap rule: penjelasan, contoh salah, contoh benar, referensi</li>
+      <li>Dokumen lengkap terkompilasi: <b>AGENTS.md</b></li>
+      <li>Rule baru: salin <b>rules/_template.md</b>, pilih prefix area</li>
+      <li>Build ulang: <b>pnpm build</b> · validasi: <b>pnpm validate</b></li>
+    </ul></div>
+    <div class="w"><h3>Level impact rule</h3><ul>
+      <li><span class="pill imp-CRITICAL">CRITICAL</span> prioritas tertinggi, gain terbesar</li>
+      <li><span class="pill imp-HIGH">HIGH</span> perbaikan signifikan</li>
+      <li><span class="pill imp-MEDIUM-HIGH">MEDIUM-HIGH</span> gain menengah-tinggi</li>
+      <li><span class="pill imp-MEDIUM">MEDIUM</span> perbaikan moderat</li>
+      <li><span class="pill imp-LOW-MEDIUM">LOW-MEDIUM</span> gain rendah-menengah</li>
+      <li><span class="pill imp-LOW">LOW</span> perbaikan inkremental</li>
+    </ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span class="tri">▲</span> Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/react-best-practices">github.com/julianromli/ai-skills/skills/react-best-practices</a>
+  — skill <i>vercel-react-best-practices</i> v1.0.0, author vercel, lisensi MIT; awalnya dibuat @shuding di Vercel menurut README sumber.
+  Demo ini implementasi orisinal perpustakaan CSL: struktur kategori, urutan prioritas, dan daftar 70 rule mengikuti sumber; teks penjelasan diterjemahkan ringkas, contoh kode dan angka simulator ditulis sendiri dan dinyatakan sebagai model.
+  Dossier: <span style="font-family:var(--mono)">research/react-best-practices.md</span>.
+</div></footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+"use strict";
+/* ================= data: 8 kategori, 70 rule (inventaris sumber) ================= */
+const CATS=[
+ {p:1,name:"Eliminating Waterfalls",id:"Menghilangkan Waterfall",impact:"CRITICAL",prefix:"async-",
+  desc:"Waterfall adalah pembunuh performa nomor satu: tiap await sekuensial menambah latensi jaringan penuh. Menghilangkannya memberi gain terbesar.",
+  rules:[
+   ["async-cheap-condition-before-await","Cek kondisi sinkron murah sebelum menunggu flag/nilai remote"],
+   ["async-defer-await","Pindahkan await ke cabang yang benar-benar memakainya"],
+   ["async-parallel","Promise.all() untuk operasi yang tidak saling bergantung"],
+   ["async-dependencies","better-all untuk dependensi parsial"],
+   ["async-api-routes","Mulai promise lebih awal, await belakangan di API route"],
+   ["async-suspense-boundaries","Suspense untuk streaming konten"]]},
+ {p:2,name:"Bundle Size Optimization",id:"Optimasi Ukuran Bundle",impact:"CRITICAL",prefix:"bundle-",
+  desc:"Bundle awal yang lebih kecil memperbaiki Time to Interactive dan Largest Contentful Paint.",
+  rules:[
+   ["bundle-barrel-imports","Impor langsung, hindari barrel file"],
+   ["bundle-analyzable-paths","Path impor/filesystem yang bisa dianalisis statis"],
+   ["bundle-dynamic-imports","next/dynamic untuk komponen berat"],
+   ["bundle-defer-third-party","Muat analytics/logging setelah hydration"],
+   ["bundle-conditional","Muat modul hanya saat fitur diaktifkan"],
+   ["bundle-preload","Preload saat hover/focus untuk rasa cepat"]]},
+ {p:3,name:"Server-Side Performance",id:"Performa Sisi Server",impact:"HIGH",prefix:"server-",
+  desc:"Optimasi rendering dan data fetching server menghilangkan waterfall server dan memangkas waktu respons.",
+  rules:[
+   ["server-auth-actions","Autentikasi server action seperti API route"],
+   ["server-cache-react","React.cache() untuk dedup per request"],
+   ["server-cache-lru","Cache LRU lintas request"],
+   ["server-dedup-props","Hindari serialisasi duplikat di props RSC"],
+   ["server-hoist-static-io","Hoist I/O statis (font, logo) ke level modul"],
+   ["server-no-shared-module-state","Jangan simpan state request mutable di modul RSC/SSR"],
+   ["server-serialization","Minimalkan data yang dikirim ke komponen klien"],
+   ["server-parallel-fetching","Susun ulang komponen agar fetch paralel"],
+   ["server-parallel-nested-fetching","Rantai fetch bersarang per item dalam Promise.all"],
+   ["server-after-nonblocking","after() untuk operasi non-blocking"]]},
+ {p:4,name:"Client-Side Data Fetching",id:"Data Fetching Sisi Klien",impact:"MEDIUM-HIGH",prefix:"client-",
+  desc:"Dedup otomatis dan pola fetching efisien mengurangi request jaringan yang redundan.",
+  rules:[
+   ["client-swr-dedup","SWR untuk dedup request otomatis"],
+   ["client-event-listeners","Dedup event listener global"],
+   ["client-passive-event-listeners","Listener pasif untuk scroll"],
+   ["client-localstorage-schema","Versi dan minimalkan data localStorage"]]},
+ {p:5,name:"Re-render Optimization",id:"Optimasi Re-render",impact:"MEDIUM",prefix:"rerender-",
+  desc:"Mengurangi re-render yang tidak perlu memangkas komputasi terbuang dan memperbaiki responsivitas UI.",
+  rules:[
+   ["rerender-defer-reads","Jangan subscribe state yang hanya dipakai di callback"],
+   ["rerender-memo","Ekstrak kerja mahal ke komponen termemoisasi"],
+   ["rerender-memo-with-default-value","Hoist default prop non-primitif"],
+   ["rerender-dependencies","Dependensi primitif di effect"],
+   ["rerender-derived-state","Subscribe boolean turunan, bukan nilai mentah"],
+   ["rerender-derived-state-no-effect","Turunkan state saat render, bukan di effect"],
+   ["rerender-functional-setstate","setState fungsional untuk callback stabil"],
+   ["rerender-lazy-state-init","Fungsi ke useState untuk nilai mahal"],
+   ["rerender-simple-expression-in-memo","Hindari memo untuk primitif sederhana"],
+   ["rerender-split-combined-hooks","Pisah hook berdependensi independen"],
+   ["rerender-move-effect-to-event","Logika interaksi di event handler"],
+   ["rerender-transitions","startTransition untuk update tidak mendesak"],
+   ["rerender-use-deferred-value","Tunda render mahal agar input tetap responsif"],
+   ["rerender-use-ref-transient-values","Ref untuk nilai transien yang sering berubah"],
+   ["rerender-no-inline-components","Jangan definisikan komponen di dalam komponen"]]},
+ {p:6,name:"Rendering Performance",id:"Performa Rendering",impact:"MEDIUM",prefix:"rendering-",
+  desc:"Optimasi proses rendering mengurangi kerja yang harus dilakukan browser.",
+  rules:[
+   ["rendering-animate-svg-wrapper","Animasikan div pembungkus, bukan elemen SVG"],
+   ["rendering-content-visibility","content-visibility untuk daftar panjang"],
+   ["rendering-hoist-jsx","Ekstrak JSX statis ke luar komponen"],
+   ["rendering-svg-precision","Kurangi presisi koordinat SVG"],
+   ["rendering-hydration-no-flicker","Script inline untuk data khusus klien"],
+   ["rendering-hydration-suppress-warning","Tekan peringatan mismatch yang memang diharapkan"],
+   ["rendering-activity","Komponen Activity untuk show/hide"],
+   ["rendering-conditional-render","Ternary, bukan &&, untuk render kondisional"],
+   ["rendering-usetransition-loading","useTransition untuk state loading"],
+   ["rendering-resource-hints","Resource hint React DOM untuk preload"],
+   ["rendering-script-defer-async","defer/async pada tag script"]]},
+ {p:7,name:"JavaScript Performance",id:"Performa JavaScript",impact:"LOW-MEDIUM",prefix:"js-",
+  desc:"Mikro-optimasi di jalur panas bisa terakumulasi jadi perbaikan berarti.",
+  rules:[
+   ["js-batch-dom-css","Kelompokkan perubahan CSS via class/cssText"],
+   ["js-index-maps","Bangun Map untuk lookup berulang"],
+   ["js-cache-property-access","Cache properti objek di dalam loop"],
+   ["js-cache-function-results","Cache hasil fungsi di Map level modul"],
+   ["js-cache-storage","Cache bacaan localStorage/sessionStorage"],
+   ["js-combine-iterations","Gabung filter/map berurutan jadi satu loop"],
+   ["js-length-check-first","Cek panjang array sebelum perbandingan mahal"],
+   ["js-early-exit","Return lebih awal dari fungsi"],
+   ["js-hoist-regexp","Hoist pembuatan RegExp ke luar loop"],
+   ["js-min-max-loop","Loop untuk min/max, bukan sort"],
+   ["js-set-map-lookups","Set/Map untuk lookup O(1)"],
+   ["js-tosorted-immutable","toSorted() untuk imutabilitas"],
+   ["js-flatmap-filter","flatMap untuk map+filter satu lintasan"],
+   ["js-request-idle-callback","Tunda kerja non-kritis ke waktu idle browser"]]},
+ {p:8,name:"Advanced Patterns",id:"Pola Lanjutan",impact:"LOW",prefix:"advanced-",
+  desc:"Pola lanjutan untuk kasus spesifik yang butuh implementasi hati-hati.",
+  rules:[
+   ["advanced-effect-event-deps","Jangan masukkan hasil useEffectEvent ke deps effect"],
+   ["advanced-event-handler-refs","Simpan event handler di ref"],
+   ["advanced-init-once","Inisialisasi aplikasi sekali per muat"],
+   ["advanced-use-latest","useLatest untuk callback ref yang stabil"]]}
+];
+
+/* ================= tabel prioritas ================= */
+const prioBody=document.getElementById("prio-body");
+CATS.forEach(c=>{
+  const tr=document.createElement("tr");
+  tr.tabIndex=0;tr.setAttribute("role","link");
+  tr.setAttribute("aria-label","Ke kelompok "+c.name);
+  tr.innerHTML='<td class="p">'+c.p+'</td>'+
+    '<td><span class="cname">'+c.name+'</span><span class="cdesc">'+c.id+" — "+c.desc+'</span></td>'+
+    '<td><span class="pill imp-'+c.impact+'">'+c.impact+'</span></td>'+
+    '<td class="prefix">'+c.prefix+'</td>'+
+    '<td class="cnt">'+c.rules.length+' rule</td>';
+  const go=()=>{setFilter(c.p);document.getElementById("cat-"+c.p).scrollIntoView({behavior:"smooth",block:"start"});};
+  tr.addEventListener("click",go);
+  tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+  prioBody.appendChild(tr);
+});
+
+/* ================= indeks rule ================= */
+const idx=document.getElementById("idx"),chipsBox=document.getElementById("chips"),
+      qInput=document.getElementById("q"),idxCount=document.getElementById("idx-count"),
+      emptyIdx=document.getElementById("empty-idx");
+let filterCat=0;
+CATS.forEach(c=>{
+  const b=document.createElement("div");b.className="cat-block";b.id="cat-"+c.p;b.dataset.cat=c.p;
+  let rules="";
+  c.rules.forEach((r,i)=>{
+    rules+='<div class="rule" data-text="'+(r[0]+" "+r[1]).toLowerCase()+'">'+
+      '<span class="rid">'+c.p+"."+(i+1)+'</span>'+
+      '<span><span class="rslug">'+r[0]+'</span><span class="rgloss">'+r[1]+'</span></span></div>';
+  });
+  b.innerHTML='<div class="cb-head"><span class="cb-no">'+c.p+'</span><h3>'+c.name+'</h3>'+
+    '<span class="pill imp-'+c.impact+'">'+c.impact+'</span>'+
+    '<span class="cb-prefix">prefix '+c.prefix+' · '+c.rules.length+' rule</span></div>'+
+    '<p class="cb-desc">'+c.desc+'</p><div class="rules">'+rules+'</div>';
+  idx.appendChild(b);
+});
+function chip(label,val){
+  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;
+  b.setAttribute("aria-pressed",val===filterCat?"true":"false");b.dataset.val=val;
+  b.addEventListener("click",()=>setFilter(val));chipsBox.appendChild(b);return b;
+}
+chip("Semua · 70",0);
+CATS.forEach(c=>chip(c.p+" "+c.prefix+" · "+c.rules.length,c.p));
+function setFilter(v){filterCat=v;
+  chipsBox.querySelectorAll(".chip").forEach(ch=>ch.setAttribute("aria-pressed",+ch.dataset.val===v?"true":"false"));
+  applyIdx();}
+function applyIdx(){
+  const q=qInput.value.trim().toLowerCase();let shown=0;
+  idx.querySelectorAll(".cat-block").forEach(b=>{
+    let vis=0;
+    b.querySelectorAll(".rule").forEach(r=>{
+      const ok=(filterCat===0||+b.dataset.cat===filterCat)&&(!q||r.dataset.text.includes(q));
+      r.style.display=ok?"":"none";r.classList.toggle("hl",!!q&&ok);
+      if(ok)vis++;
+    });
+    b.style.display=vis?"":"none";shown+=vis;
+  });
+  idxCount.textContent=shown+" / 70 rule tampil";
+  emptyIdx.style.display=shown?"none":"block";
+}
+qInput.addEventListener("input",applyIdx);
+applyIdx();
+
+/* ================= simulator waterfall =================
+   Model terbuka (ms). Jangkar sumber: impor barrel 200–800 ms
+   (dipakai 800, batas atas, untuk library ikon besar);
+   async-parallel diklaim 2–10× di rule-nya. Sisanya asumsi
+   dashboard fiktif yang dinyatakan sebagai model. */
+const FIXES=[
+ {cat:1,rule:"async-parallel",title:"Paralelkan fetch data",
+  desc:"user, posts, comments, stats tidak saling bergantung — Promise.all, bukan await berurutan."},
+ {cat:2,rule:"bundle-barrel-imports",title:"Impor langsung + dinamis",
+  desc:"Chart tidak lagi menarik 1.583 modul barrel; dimuat saat ditampilkan, analytics setelah hydration."},
+ {cat:3,rule:"server-cache-react",title:"Dedup fetch server",
+  desc:"Layout dan page sama-sama mengambil user — React.cache() membuat request kedua jadi cache hit."},
+ {cat:4,rule:"client-swr-dedup",title:"Dedup request klien (SWR)",
+  desc:"Tiga komponen meminta data yang sama; SWR menggabungkannya jadi satu request."},
+ {cat:5,rule:"rerender-memo",title:"Memo komponen mahal",
+  desc:"Grafik dan tabel tidak render ulang tiap ketikan filter. Terasa di respons klik, bukan di muat awal."},
+ {cat:6,rule:"rendering-content-visibility",title:"content-visibility daftar panjang",
+  desc:"1.000 baris tabel: browser hanya me-render yang terlihat di viewport."},
+ {cat:7,rule:"js-index-maps",title:"Map untuk lookup berulang",
+  desc:"Join posts↔penulis memakai Map O(1), bukan find() di dalam loop."},
+ {cat:8,rule:"advanced-init-once",title:"Inisialisasi sekali saja",
+  desc:"SDK analytics tidak lagi terinisialisasi dua kali per muat halaman."}
+];
+const state=FIXES.map(()=>false);
+const SCALE=2400; /* ms maksimum sumbu */
+
+function compute(s){
+  const [par,bundle,cache,swr,memo,cv,jsmap,init]=s;
+  const seg=[];let req=0;
+  seg.push({lab:"HTML + server",start:0,dur:120,kind:"srv",txt:"120"});req++;
+  seg.push({lab:"auth check",start:120,dur:180,kind:"srv",txt:"180"});req++;
+  const dataStart=300;
+  const data=[["fetchUser",240],["fetchPosts",320],["fetchComments",280],["fetchStats",200]];
+  let dataEnd;
+  if(par){
+    data.forEach(d=>{seg.push({lab:d[0],start:dataStart,dur:d[1],kind:"par",txt:d[1]});req++;});
+    dataEnd=dataStart+Math.max(...data.map(d=>d[1]));
+  }else{
+    let t=dataStart;
+    data.forEach(d=>{seg.push({lab:d[0],start:t,dur:d[1],kind:"seq",txt:d[1]});req++;t+=d[1];});
+    dataEnd=t;
+  }
+  if(cache){seg.push({lab:"fetchUser (layout)",start:dataEnd,dur:14,kind:"cache",txt:"cache hit"});dataEnd+=14;}
+  else{seg.push({lab:"fetchUser (layout)",start:dataEnd,dur:240,kind:"seq",txt:"240"});req++;dataEnd+=240;}
+  if(!swr){seg.push({lab:"3× request sama",start:dataStart,dur:Math.max(0,dataEnd-dataStart),kind:"seq",txt:"+kontensi"});req+=2;dataEnd+=160;}
+  const bundleStart=120,bundleDur=bundle?140:800,bundleEnd=bundleStart+bundleDur;
+  seg.push({lab:bundle?"bundle awal":"bundle (barrel)",start:bundleStart,dur:bundleDur,kind:"bnd",txt:bundle?"140":"800 impor"});
+  if(bundle){
+    seg.push({lab:"chart (dinamis)",start:0,dur:0,kind:"ghost",txt:"dimuat saat tampil",ghostAfter:true});
+    seg.push({lab:"analytics",start:0,dur:0,kind:"ghost",txt:"setelah hydration",ghostAfter:true});
+  }else{
+    seg.push({lab:"analytics blocking",start:bundleEnd,dur:150,kind:"bnd",txt:"150"});
+  }
+  const ready=Math.max(dataEnd,bundle?bundleEnd:bundleEnd+150);
+  const renderDur=cv?45:260,initDur=init?70:140,jsDur=jsmap?4:60;
+  seg.push({lab:"render 1.000 baris",start:ready,dur:renderDur,kind:"rnd",txt:renderDur});
+  seg.push({lab:"init SDK"+(init?"":" ×2"),start:ready+renderDur,dur:initDur,kind:"js",txt:initDur});
+  seg.push({lab:"join data (lookup)",start:ready+renderDur+initDur,dur:jsDur,kind:"js",txt:jsDur});
+  const tti=ready+renderDur+initDur+jsDur;
+  seg.forEach(g=>{if(g.ghostAfter){g.start=tti+40;g.dur=220;}});
+  return {seg,tti,req,bundleKB:bundle?148:612,inp:memo?35:180};
+}
+const BASE=compute(FIXES.map(()=>false));
+
+const lanes=document.getElementById("lanes"),axis=document.getElementById("axis"),grid=document.getElementById("grid");
+for(let t=0;t<=SCALE;t+=400){
+  const sp=document.createElement("span");sp.style.left=(t/SCALE*100)+"%";
+  sp.textContent=t===0?"0":(t/1000).toString().replace(".",",")+" dtk";axis.appendChild(sp);
+  const i=document.createElement("i");i.style.left=(t/SCALE*100)+"%";grid.appendChild(i);
+}
+let laneEls=[];
+function render(){
+  const r=compute(state);
+  /* bangun ulang lane bila jumlah segmen berubah, selain itu animasikan posisi */
+  if(laneEls.length!==r.seg.length){
+    lanes.querySelectorAll(".lane,.tti-line").forEach(e=>e.remove());laneEls=[];
+    r.seg.forEach(g=>{
+      const lane=document.createElement("div");lane.className="lane";
+      lane.innerHTML='<span class="lab"></span><span class="track"><span class="bar"><span class="bt"></span></span></span>';
+      lanes.appendChild(lane);laneEls.push(lane);
+    });
+    const tl=document.createElement("div");tl.className="tti-line";tl.id="tti-line";
+    tl.innerHTML="<span></span>";lanes.appendChild(tl);
+  }
+  r.seg.forEach((g,i)=>{
+    const lane=laneEls[i],bar=lane.querySelector(".bar");
+    lane.querySelector(".lab").textContent=g.lab;
+    bar.className="bar "+g.kind+(g.dur<90&&g.kind!=="cache"?" small":g.dur<210?" med":"");
+    bar.style.left=(g.start/SCALE*100)+"%";
+    bar.style.width=Math.max(g.dur/SCALE*100,0.4)+"%";
+    bar.querySelector(".bt").textContent=g.txt;
+  });
+  const tl=document.getElementById("tti-line");
+  const trackW=lanes.clientWidth-(window.innerWidth<=640?104:168);
+  tl.style.left=((window.innerWidth<=640?104:168)+r.tti/SCALE*trackW)+"px";
+  const tts=tl.querySelector("span");tts.textContent="siap "+r.tti.toLocaleString("id-ID")+" ms";
+  if(r.tti>1750){tts.style.left="auto";tts.style.right="6px";}else{tts.style.left="6px";tts.style.right="auto";}
+  const set=(id,v)=>document.getElementById(id).textContent=v.toLocaleString("id-ID");
+  set("m-tti",r.tti);set("m-req",r.req);set("m-bundle",r.bundleKB);set("m-inp",r.inp);
+  const delta=(id,now,base,unit)=>{
+    const el=document.getElementById(id),d=base-now;
+    el.textContent=d>0?"−"+d.toLocaleString("id-ID")+" "+unit+" dari awal":"";
+  };
+  delta("d-tti",r.tti,BASE.tti,"ms");delta("d-req",r.req,BASE.req,"request");
+  delta("d-bundle",r.bundleKB,BASE.bundleKB,"KB");delta("d-inp",r.inp,BASE.inp,"ms");
+  /* hemat marginal tiap saklar dari keadaan sekarang */
+  FIXES.forEach((f,i)=>{
+    const el=document.getElementById("save-"+i);
+    if(state[i]){el.textContent="aktif";el.className="save";return;}
+    const trial=state.slice();trial[i]=true;
+    const save=r.tti-compute(trial).tti;
+    const inpSave=r.inp-compute(trial).inp;
+    if(save>0){el.textContent="−"+save.toLocaleString("id-ID")+" ms";el.className="save";}
+    else if(inpSave>0){el.textContent="klik −"+inpSave+" ms";el.className="save";}
+    else{el.textContent="0 ms kritis";el.className="save zero";}
+  });
+  document.querySelectorAll(".fix").forEach((el,i)=>el.setAttribute("aria-pressed",state[i]?"true":"false"));
+  const steps=[state[0],state[1],state[2],state[3]&&state[4],state.some(Boolean)];
+  document.querySelectorAll("#audit-list li").forEach((li,i)=>{
+    li.classList.toggle("done",steps[i]);
+    let n=li.querySelector(".note");
+    if(i===4&&steps[4]){if(!n){n=document.createElement("span");n.className="note";li.appendChild(n);}
+      n.textContent="model: "+BASE.tti.toLocaleString("id-ID")+" → "+r.tti.toLocaleString("id-ID")+" ms";}
+    else if(n)n.remove();
+  });
+  const on=FIXES.filter((f,i)=>state[i]);
+  document.getElementById("applied").innerHTML=on.length
+    ? "<b>"+on.length+" dari 8 perbaikan aktif</b> — "+on.map(f=>'<span class="mono">'+f.cat+". "+f.rule+"</span>").join(" · ")+
+      '<br>Total hemat model: <span class="pos">−'+(BASE.tti-r.tti).toLocaleString("id-ID")+" ms</span> siap interaktif ("+
+      (BASE.tti/r.tti).toFixed(1).replace(".",",")+"× lebih cepat dari kondisi awal), request "+BASE.req+" → "+r.req+
+      ", bundle "+BASE.bundleKB+" → "+r.bundleKB+" KB."
+    : "<b>Belum ada perbaikan aktif.</b> Nyalakan saklar 1 (async-parallel) dulu — itu prioritas CRITICAL pertama; perhatikan bagaimana hemat saklar lain berubah setelahnya.";
+}
+
+/* daftar saklar */
+const fixList=document.getElementById("fix-list");
+FIXES.forEach((f,i)=>{
+  const c=CATS[f.cat-1];
+  const b=document.createElement("button");b.type="button";b.className="fix";b.setAttribute("aria-pressed","false");
+  b.innerHTML='<span class="num">'+f.cat+'</span><span class="fb">'+
+    '<span class="ft">'+f.title+' <span class="pill imp-'+c.impact+'">'+c.impact+'</span></span>'+
+    '<span class="fr">'+f.rule+'</span>'+
+    '<span class="fd">'+f.desc+'</span></span>'+
+    '<span class="save" id="save-'+i+'"></span>';
+  b.addEventListener("click",()=>{stopSeq();state[i]=!state[i];render();});
+  fixList.appendChild(b);
+});
+
+let seqTimer=null;
+function stopSeq(){if(seqTimer){clearInterval(seqTimer);seqTimer=null;
+  document.getElementById("btn-seq").textContent="Terapkan berurutan 1→8";}}
+document.getElementById("btn-reset").addEventListener("click",()=>{stopSeq();state.fill(false);render();});
+document.getElementById("btn-all").addEventListener("click",()=>{stopSeq();state.fill(true);render();});
+document.getElementById("btn-seq").addEventListener("click",e=>{
+  if(seqTimer){stopSeq();return;}
+  state.fill(false);render();let i=0;
+  e.currentTarget.textContent="Jeda urutan";
+  seqTimer=setInterval(()=>{
+    if(i>=FIXES.length){stopSeq();return;}
+    state[i]=true;i++;render();
+    if(i>=FIXES.length)stopSeq();
+  },950);
+});
+window.addEventListener("resize",render);
+const qp=new URLSearchParams(location.search);
+if(qp.get("semua")==="1")state.fill(true);
+(qp.get("fix")||"").split(",").forEach(v=>{const i=+v-1;if(i>=0&&i<8)state[i]=true;});
+render();
+</script>
+</body>
+</html>

@@ -39,15 +39,39 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/landing-page-copywriter/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Headline yang menjual masalahnya dulu" — PAS · AIDA · StoryBrand. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/landing-page-copywriter/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang 2026-12-16 (gelombang anti-slop). Demo lama dinilai generik:
+CSS template bersama dengan adegan mati (browser/sidebar/film/morph yang tidak
+dipakai), hanya daftar 5 item + tombol "Putar urutan", dan keliru menyebut
+"CTA tunggal" padahal sumber meminta CTA diulang sepanjang halaman.
+Sumber diverifikasi ulang 2026-12-16 dari halaman GitHub SKILL.md (struktur
+sama dengan clone b5f7deb): 6 pertanyaan intake, 3 kerangka beserta langkahnya,
+format output 8 seksi (Hero, Problem, Solution, How It Works, Social Proof,
+Pricing opsional, FAQ 5–7, Final CTA) + Optimization Notes, aturan CTA
+(kata kerja, spesifik, orang pertama, urgensi, larangan "Submit/Click Here"),
+dan checklist Output Quality 10 poin. Skill sumber murni teks, tidak ada UI
+yang bisa dibandingkan pixel-per-pixel.
+
+Demo baru satu berkas menjalankan alur itu sebagai meja naskah copywriter
+(lembar manuskrip bergaris margin merah, stempel seksi, marginalia kerangka,
+stabilo): form brief 6 pertanyaan intake (contoh terisi jasa press pelek dari
+contoh pakai katalog), pemilih kerangka PAS/AIDA/StoryBrand yang mengubah
+langkah, headline, dan label marginalia tiap seksi, naskah 8 seksi yang
+tersusun langsung dari brief (headline dihitung kata terhadap batas ≤10,
+harga bisa dimatikan), panel standar kualitas 10 cek yang dinilai dari naskah
+(termasuk flag CTA generik), catatan optimasi A/B, dan tombol salin naskah
+berformat per seksi. Font Fraunces/Archivo/Space Mono via Google Fonts CDN
+dengan fallback sistem. Screenshot `demos/landing-page-copywriter/screenshot.png`
+(1200×800) dari Chromium headless lokal; tampilan mobile 390px dan seksi
+tengah/bawah diperiksa visual, marginalia yang terpotong diperbaiki.
+Uji interaksi headless: klik StoryBrand mengganti headline, CTA "Submit"
+menurunkan skor 10/10 → 9/10 dan memunculkan peringatan CTA generik.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Demo menampilkan kerangkanya; tidak ada copy klien yang disalin.
+1. Demo menjalankan kerangka dengan contoh orisinal jasa press pelek;
+   tidak ada copy klien dan tidak ada teks sumber yang disalin. Sebagian
+   cek kualitas (emosional-logis, urgensi, mudah dipindai) bersifat
+   struktural dari templat seksi, bukan penilaian semantik atas teks bebas.
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
