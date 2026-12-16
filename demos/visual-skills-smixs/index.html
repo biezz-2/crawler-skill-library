@@ -1,161 +1,368 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Visual Skills (smixs) — sutradara film AI (rekreasi)</title>
+<title>Visual Skills (smixs) — AI Film Director (rekreasi)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d0d10;color:#ece7da;font-family:Georgia,'Times New Roman',serif}
-.wrap{max-width:1160px;margin:auto;padding:26px 20px 50px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#9a927c}
-.badge{background:#ece7da;color:#0d0d10;border-radius:99px;padding:6px 14px}
-h1{font-size:clamp(34px,5.6vw,60px);line-height:1.0;margin:20px 0 10px;max-width:15em}h1 em{color:#e8b13c}
-.lede{font-size:17px;line-height:1.6;max-width:48em;color:#cfc8b4}
-.formula{border:1.5px solid #4a4436;background:#141318;padding:16px 20px;font:700 clamp(15px,2.4vw,21px) ui-monospace,monospace;text-align:center;margin:20px 0}
-.formula span{color:#e8b13c}
-.stage{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
-.panel{border:1.5px solid #4a4436;background:#141318;padding:18px}
-.panel h2{margin:0 0 6px;font-size:21px}.panel p{color:#b8b09a;line-height:1.55;font-size:14.5px;margin:0 0 12px}
-svg{display:block;width:100%;height:auto;background:#191921}
-.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-button{background:#e8b13c;color:#14100a;border:0;border-radius:99px;padding:11px 20px;font:700 14px Georgia,serif;cursor:pointer}
-button.ghost{background:transparent;color:#ece7da;border:1.5px solid #4a4436}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8b13c;outline-offset:2px}
-.timeline{display:flex;margin-top:14px;border:1.5px solid #4a4436;font:700 10.5px ui-monospace,monospace;letter-spacing:.08em}
-.timeline div{padding:8px 10px;color:#9a927c;background:#191921}
-.timeline div+div{border-left:3px solid #e8b13c}
-.timeline b{color:#e8b13c}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.shot{border:1.5px solid #4a4436;background:#141318;padding:14px;opacity:.55;transition:opacity .3s,border-color .3s}
-.shot.on{opacity:1;border-color:#e8b13c}
-.shot .t{font:700 11px ui-monospace,monospace;letter-spacing:.12em;color:#e8b13c;text-transform:uppercase}
-.shot h3{margin:6px 0;font-size:17px}.shot p{margin:0;font-size:13.5px;line-height:1.55;color:#b8b09a}
-.murch{margin-top:18px}
-.mrow{display:grid;grid-template-columns:110px 1fr 48px;gap:12px;align-items:center;font-size:14px;padding:3px 0}
-.bar{height:12px;background:#26242e}.bar i{display:block;height:100%;background:#e8b13c}
-.builder{margin-top:22px}
+/* Palet + tipografi diambil dari material asli repo: assets/dramaturgy-banner.svg
+   (gate #05080A–#13272B, aksen #8FD8CB, teks #E9EEF0, sans sistem). */
+*{box-sizing:border-box}
+body{margin:0;background:#05080a;color:#e9eef0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,'Liberation Sans',sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 20px 56px}
+a{color:#8fd8cb}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 0 0;font-size:11px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.55)}
+.badge{color:#05080a;background:#8fd8cb;border-radius:99px;padding:5px 12px;letter-spacing:.14em}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:22px 0 12px;font-weight:700}
+.lede{font-size:17px;line-height:1.65;max-width:52em;color:#c4d2d6;margin:0 0 8px}
+.lede b{color:#e9eef0}
+figure{margin:22px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12)}
+figcaption{font-size:12.5px;color:rgba(255,255,255,.5);padding:8px 2px 0;line-height:1.5}
+h2{font-size:clamp(22px,3vw,30px);margin:44px 0 6px}
+h2 .en{color:#8fd8cb}
+.sub{color:#a9bcc1;line-height:1.6;max-width:54em;margin:0 0 16px}
+.vs{display:grid;grid-template-columns:1fr 1.35fr;gap:16px}
+.card{border:1px solid rgba(255,255,255,.14);background:#0a1214;padding:18px}
+.card h3{margin:0 0 4px;font-size:15px;letter-spacing:.06em}
+.card .note{font-size:13.5px;color:#a9bcc1;line-height:1.6;margin:12px 0 0}
+pre{margin:10px 0 0;background:#05080a;border:1px solid rgba(255,255,255,.1);padding:14px;font:13.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;color:#d7e6e2;overflow-wrap:anywhere}
+.card.bad pre{color:#e0a08e}
+.banned{margin-top:16px;border:1px solid rgba(224,122,90,.45);background:rgba(224,122,90,.07);padding:14px 18px;line-height:1.7;font-size:15px}
+.banned code{font-family:ui-monospace,monospace;color:#f0b49e}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.law{border:1px solid rgba(255,255,255,.14);background:#0a1214;padding:18px}
+.law .no{font-size:11px;font-weight:700;letter-spacing:.3em;color:#8fd8cb}
+.law h3{margin:6px 0 8px;font-size:18px}
+.law p{margin:0;color:#b9c9cd;line-height:1.62;font-size:14.5px}
+.law code{font-family:ui-monospace,monospace;color:#8fd8cb;font-size:13.5px}
+.law.wide{grid-column:1/-1}
+.mrow{display:grid;grid-template-columns:104px 1fr 44px;gap:12px;align-items:center;font-size:14px;padding:2.5px 0}
+.bar{height:11px;background:rgba(255,255,255,.09)}.bar i{display:block;height:100%;background:#8fd8cb}
+.stage{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;align-items:start}.stage>*{min-width:0}
+.monitor{border:1px solid rgba(255,255,255,.16);background:#000}
+.monitor svg{display:block;width:100%;height:auto}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{background:#8fd8cb;color:#05080a;border:0;border-radius:99px;padding:11px 20px;font:700 14px inherit;cursor:pointer}
+button.ghost{background:transparent;color:#e9eef0;border:1px solid rgba(255,255,255,.3)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8fd8cb;outline-offset:2px}
+input[type=range]{flex:1;min-width:140px;accent-color:#8fd8cb}
+.tc{font:700 13px ui-monospace,monospace;color:#8fd8cb;min-width:86px}
+.timeline{display:flex;margin-top:12px;border:1px solid rgba(255,255,255,.16);font:700 10.5px ui-monospace,monospace;letter-spacing:.06em;position:relative}
+.timeline div{padding:8px 10px;color:rgba(255,255,255,.55);background:#0a1214;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.timeline div+div{border-left:2px solid #8fd8cb}
+.timeline b{color:#8fd8cb}
+#playhead{position:absolute;top:-4px;bottom:-4px;width:2px;background:#f0b49e;left:0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.shot{border:1px solid rgba(255,255,255,.14);background:#0a1214;padding:14px;opacity:.5;transition:opacity .25s,border-color .25s}
+.shot.on{opacity:1;border-color:#8fd8cb}
+.shot .t{font:700 11px ui-monospace,monospace;letter-spacing:.1em;color:#8fd8cb;text-transform:uppercase}
+.shot h3{margin:6px 0;font-size:16.5px}.shot p{margin:0;font-size:13.5px;line-height:1.58;color:#b9c9cd}
+video{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.16);background:#000;margin-top:14px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.model{border:1px solid rgba(255,255,255,.14);background:#0a1214;padding:20px 14px;text-align:center}
+.model img{height:38px;width:auto}
+.model b{display:block;margin-top:10px;font-size:16px}
+.model span{font-size:13px;color:#a9bcc1}
+.universal{grid-column:1/-1;display:flex;gap:26px;flex-wrap:wrap;justify-content:center;align-items:center;border:1px solid rgba(255,255,255,.14);background:#0a1214;padding:16px}
+.universal span{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.universal img{height:18px;width:auto}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;border:1px solid rgba(255,255,255,.14);background:#0a1214;padding:16px 18px}
+.step::before{counter-increment:s;content:counter(s);font:700 22px ui-monospace,monospace;color:#8fd8cb}
+.step p{margin:4px 0 0;color:#b9c9cd;line-height:1.6;font-size:14.5px}
+.step code{font-family:ui-monospace,monospace;color:#8fd8cb;font-size:13px}
+.gate{margin-top:16px;border:1.5px solid #8fd8cb;background:#0a1214;padding:18px}
+.gate h3{margin:0 0 4px}.gate p{color:#b9c9cd;line-height:1.6;margin:0 0 12px;font-size:14.5px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.checks label{display:flex;gap:9px;align-items:flex-start;border:1px solid rgba(255,255,255,.16);padding:12px;font-size:14px;line-height:1.45;cursor:pointer}
+.checks input{margin-top:2px;accent-color:#8fd8cb;width:17px;height:17px;flex:none}
+#gateMsg{margin:14px 0 0;font-weight:700}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9a927c;margin:14px 0 6px}
-input,select{width:100%;padding:12px 14px;border:1.5px solid #4a4436;border-radius:8px;background:#0d0d10;color:#fff;font:15px Georgia,serif}
-code{display:block;background:#0d0d10;border:1px dashed #8a6d1f;padding:16px;font:14px/1.7 ui-monospace,monospace;white-space:pre-wrap;color:#ffe9a3;min-height:180px}
-.warn{color:#e87a5a;font-size:14px;line-height:1.55;min-height:22px}
-.ok{color:#8ac47a}
-footer{margin-top:28px;font-size:13.5px;line-height:1.65;color:#9a927c}footer a{color:#e8b13c}
-@media(max-width:840px){.stage,.grid2{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
+label.f{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:14px 0 6px}
+input[type=text],select{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:#05080a;color:#fff;font:15px inherit}
+.warn{color:#f0b49e;font-size:14px;line-height:1.55;min-height:22px}
+.ok{color:#8fd8cb}
+footer{margin-top:44px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:13.5px;line-height:1.7;color:#a9bcc1}
+/* mode frame: hanya monitor, untuk render MP4 lokal per-frame */
+body.frame{overflow:hidden}.frame .wrap{max-width:none;padding:0}
+.frame .top,.frame h1,.frame .lede,.frame figure,.frame h2,.frame .sub,.frame .vs,.frame .banned,
+.frame .laws,.frame .denah,.frame .controls,.frame .timeline,.frame .shots,.frame video,
+.frame .models,.frame .steps,.frame .gate,.frame .grid2,.frame footer,.frame .mp4note{display:none!important}
+.frame .stage{display:block}.frame .monitor{border:0}
+@media(max-width:860px){.vs,.laws,.stage,.grid2{grid-template-columns:1fr}.shots,.models,.checks{grid-template-columns:1fr}.universal{gap:16px}}
 </style></head><body><div class="wrap">
-<div class="top"><span>Video · skill sutradara film AI</span><span class="badge">Rekreasi — adegan contoh diringkas</span></div>
-<h1>Dramaturgi dulu, <em>sintaks kemudian</em>.</h1>
-<p class="lede">Dua skill Claude dari Serge Shima (smixs): <b>video</b> menulis prompt video seperti sutradara + penulis skenario + editor, <b>image</b> seperti art director. Contoh README-nya: lelaki lapar, sosis terakhir di kulkas, 5 detik, tiga shot. Adegan itu yang dibedah di bawah — blocking, montage, lalu sintaks Veo-nya.</p>
-<div class="formula">Adegan = <span>keinginan</span> + <span>rintangan</span> + <span>geometri ruang</span> + <span>tatapan terkendali</span> + <span>ritme edit</span></div>
+<div class="top"><span>VISUAL SKILLS · VIDEO</span><span class="badge">REKREASI — MATERIAL ASLI REPO</span><span>REFERENCES / DRAMATURGY.MD</span></div>
+<h1>Visual Skills — AI Film Director for Your Movie</h1>
+<p class="lede">Dua Claude Skill dari Serge Shima (smixs): <b>video</b> menulis prompt video seperti sutradara + penulis skenario + editor, <b>image</b> seperti art director. Keduanya memilih model yang tepat, menerapkan sintaks persisnya, dan mengembalikan prompt siap salin-tempel. Urutan halaman ini mengikuti README repo.</p>
+<figure><img src="assets/hero.webp" alt="Visual Skills — kursi sutradara, kamera di dolly, dan sosok berpayung di jalan neon hujan" width="1600" height="674">
+<figcaption>Gambar hero asli repo (<code>assets/hero.webp</code>), CC BY 4.0 © 2026 Serge Shima.</figcaption></figure>
 
+<h2><span class="en">Dramaturgy first,</span> syntax second</h2>
+<p class="sub">Sintaks model tidak bernilai sebelum dramaturginya ada: editing, staging, kamera, cahaya, objek yang boleh masuk frame — aturan keras di dalam skill. Banner di bawah adalah berkas asli repo.</p>
+<figure style="margin-top:0"><img src="assets/dramaturgy-banner.svg" alt="Model syntax is irrelevant until you have dramaturgy — editing, staging, camera, light, objects in frame" width="1200" height="400">
+<figcaption><code>assets/dramaturgy-banner.svg</code> asli repo — palet dan tipografi demo ini diambil dari berkas ini.</figcaption></figure>
+
+<p class="sub" style="margin-top:26px">Ide yang sama, dua kolom. Hanya satu yang bisa difilmkan. (Kutipan persis README, CC BY 4.0.)</p>
+<div class="vs">
+<article class="card bad"><h3>Prompt yang ditulis semua orang</h3><span class="note">empat kata sifat, nol fakta</span>
+<pre>cinematic shot of a man in a kitchen at night, epic lighting, moody atmosphere, 4k</pre>
+<p class="note">Tanpa keinginan, rintangan, geometri, cut, gambar akhir. Model memilih kelimanya untukmu — dan memilih berbeda di tiap run.</p></article>
+<article class="card"><h3>Prompt yang ditulis skill</h3><span class="note">satu emosi · tiga shot · tiga detail · satu gambar akhir</span>
+<pre>Emotion: hunger as loneliness. Object: last sausage. Final image: fridge light dying on his face.
+
+Shot 1 · 0.0-1.6s · wide, 24mm, static
+Dark kitchen. He stands with one hand on the fridge door, not opening it. Only the wall clock moves.
+
+Cut · 1.6-3.4s · medium, 50mm, push-in
+The push starts the frame he sees the shelf is empty — that is what changed. Cold blue light, jaw sets, one stomach growl, then nothing.
+
+Cut · 3.4-5.0s · macro, 100mm
+Two fingers close on the last sausage. Half-beat hold. Door swings shut, the light dies on his face.</pre>
+<p class="note">Tiap baris fakta fisik yang bisa direkam kamera: alasan gerak, tubuh yang memikul emosi, bunyi, objek, akhir. Tidak ada yang tersisa untuk dikarang model.</p></article>
+</div>
+<div class="banned"><b>Dilarang di mana pun:</b> <code>cinematic</code> · <code>epic</code> · <code>stunning</code> · <code>masterpiece</code> · <code>beautiful lighting</code> · <code>dynamic camera</code> · <code>he is sad</code>. Masing-masing penanda detail yang gagal diciptakan penulisnya, dan tidak satu pun bisa dirender.</div>
+
+<h2>Seven laws, <span class="en">none optional</span></h2>
+<p class="sub">Tujuh hukum dari README/dramaturgy.md, diringkas bahasa sendiri. Hukum 03 ditampilkan dengan batang persis seperti tabel ASCII di repo.</p>
+<div class="laws" id="laws"></div>
+
+<h2>Adegan sosis, <span class="en">dimainkan</span></h2>
+<p class="sub">Monitor film-gate memainkan montage contoh README dengan timing persisnya: cut keras di 1,6 dan 3,4 detik, gerak halus hanya push-in di shot 2, cahaya kulkas mati di gambar akhir. Denah di kanan menunjukkan blocking-nya — koreografi keinginan: siapa mendekat ke apa. Gambar adegan adalah skema buatan demo, bukan keluaran model video.</p>
 <div class="stage">
-<section class="panel"><h2>Blocking — denah dapur, tampak atas</h2>
-<p>Kamera (segitiga) dan aktor <b>melompat lewat cut keras</b> di 1,6 dan 3,4 detik — persis montage sumber; gerak halus hanya push-in di dalam shot 2. Cahaya kulkas menyala saat rak terlihat, mati di gambar akhir. Aturan repo: blocking adalah koreografi keinginan — siapa mendekat ke apa, siapa menjauh dari apa.</p>
-<svg viewBox="0 0 560 360" role="img" aria-label="Denah blocking dapur dengan kamera dan aktor bergerak">
-<defs><linearGradient id="fridgeGlow" x1="1" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#bcd4e4" stop-opacity=".85"/><stop offset="1" stop-color="#bcd4e4" stop-opacity="0"/>
-</linearGradient></defs>
-<defs><pattern id="tiles" width="50" height="50" patternUnits="userSpaceOnUse">
-<path d="M50 0H0V50" fill="none" stroke="#1e1e28" stroke-width="1.5"/></pattern></defs>
-<rect x="30" y="30" width="500" height="300" fill="#101016" stroke="#4a4436" stroke-width="2"/>
-<rect x="30" y="30" width="500" height="300" fill="url(#tiles)"/>
-<rect x="196" y="30" width="120" height="14" fill="#24344a"/><text x="222" y="62" fill="#7d94ad" font-size="12">jendela · malam</text>
-<path d="M90 330 A90 90 0 0 1 180 240" fill="none" stroke="#4a4436" stroke-dasharray="4 5"/>
-<text x="96" y="322" fill="#9a927c" font-size="12">pintu</text>
-<polygon id="fridgeLight" points="430,66 430,144 296,214 338,52" fill="url(#fridgeGlow)" opacity="0"/>
-<rect x="430" y="30" width="100" height="120" fill="#2a3a4a"/><text x="444" y="52" fill="#bcd4e4" font-size="15">KULKAS</text>
-<line x1="438" y1="86" x2="522" y2="86" stroke="#5a7186" stroke-width="2"/>
-<g id="sausage" opacity="0"><rect x="462" y="72" width="38" height="11" rx="5.5" fill="#c96a4a"/>
-<text x="446" y="112" fill="#e8b13c" font-size="11" font-family="ui-monospace,monospace">sosis terakhir</text></g>
-<rect x="30" y="250" width="180" height="80" fill="#26242e"/><text x="48" y="296" fill="#9a927c" font-size="14">meja dapur</text>
-<circle cx="120" cy="80" r="26" fill="#141318" stroke="#9a927c"/>
-<line id="clockH" x1="120" y1="80" x2="120" y2="64" stroke="#ece7da" stroke-width="3"/>
-<line id="clockM" x1="120" y1="80" x2="136" y2="88" stroke="#e8b13c" stroke-width="2"/>
-<text x="104" y="124" fill="#9a927c" font-size="12">jam dinding</text>
-<path id="cone" d="" fill="#e8b13c" opacity=".16" stroke="#e8b13c" stroke-width="1" stroke-dasharray="5 5"/>
-<g id="cam"><path d="M0-13 L26 0 L0 13z" fill="#e8b13c"/><circle r="7" fill="#ece7da"/></g>
-<g id="actor"><circle r="15" fill="#e87a5a"/><circle cx="5" cy="-4" r="4" fill="#14100a"/></g>
-<text id="cap" x="30" y="352" fill="#e8b13c" font-size="15" font-family="ui-monospace,monospace"></text>
-</svg>
+<div>
+<div class="monitor"><svg id="gateSvg" viewBox="0 0 960 540" role="img" aria-label="Monitor montage tiga shot: dapur gelap, rak kulkas kosong, makro sosis terakhir">
+<defs>
+<radialGradient id="gateBg" cx="50%" cy="44%" r="75%"><stop offset="0" stop-color="#13272b"/><stop offset=".55" stop-color="#0a1214"/><stop offset="1" stop-color="#05080a"/></radialGradient>
+<linearGradient id="cold" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9e8" stop-opacity=".8"/><stop offset="1" stop-color="#bcd9e8" stop-opacity="0"/></linearGradient>
+<pattern id="sprocket" width="34" height="27" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="22" height="15" rx="3.5" fill="#fff" fill-opacity=".07"/></pattern>
+</defs>
+<rect width="960" height="540" fill="#000"/>
+<rect x="34" y="44" width="892" height="452" fill="url(#gateBg)"/>
+<rect x="0" y="0" width="34" height="540" fill="url(#sprocket)"/>
+<rect x="926" y="0" width="34" height="540" fill="url(#sprocket)"/>
+
+<!-- SHOT 1 wide 24mm: dapur gelap, tangan di pintu kulkas, jam bergerak -->
+<g id="scene1">
+<rect x="90" y="96" width="150" height="210" fill="#0d1c26" stroke="#2c4a5a" stroke-width="3"/>
+<line x1="165" y1="96" x2="165" y2="306" stroke="#2c4a5a" stroke-width="3"/><line x1="90" y1="201" x2="240" y2="201" stroke="#2c4a5a" stroke-width="3"/>
+<circle cx="128" cy="140" r="17" fill="#dfe9ec" opacity=".85"/>
+<rect x="34" y="420" width="892" height="76" fill="#081014"/>
+<rect x="60" y="368" width="330" height="52" fill="#12242c"/><rect x="60" y="420" width="330" height="76" fill="#0d1a20"/>
+<circle cx="470" cy="150" r="34" fill="#0a1214" stroke="#8fa8ae" stroke-width="3"/>
+<line id="clockH" x1="470" y1="150" x2="470" y2="128" stroke="#e9eef0" stroke-width="4" stroke-linecap="round"/>
+<line id="clockS" x1="470" y1="150" x2="470" y2="122" stroke="#8fd8cb" stroke-width="2" stroke-linecap="round"/>
+<rect x="716" y="110" width="168" height="386" fill="#1b3038" stroke="#39525c" stroke-width="3"/>
+<line x1="716" y1="238" x2="884" y2="238" stroke="#39525c" stroke-width="3"/>
+<rect x="730" y="262" width="7" height="86" rx="3.5" fill="#8fa8ae"/>
+<g fill="#060b0d"><circle cx="636" cy="212" r="27"/><path d="M606 496 L614 252 Q636 232 660 252 L668 496 L644 496 L638 356 L630 496 Z"/></g>
+<path d="M652 272 Q700 288 726 300" fill="none" stroke="#060b0d" stroke-width="17" stroke-linecap="round"/>
+</g>
+
+<!-- SHOT 2 medium 50mm push-in: rak kosong, cahaya dingin -->
+<g id="scene2" opacity="0"><g id="push2">
+<rect x="34" y="44" width="892" height="452" fill="#0b181d"/>
+<polygon id="coldLight" points="560,90 880,90 880,496 400,496" fill="url(#cold)" opacity=".55"/>
+<rect x="560" y="70" width="330" height="426" fill="#22404c" stroke="#4a6a76" stroke-width="4"/>
+<rect x="584" y="96" width="282" height="150" fill="#cfe0e6"/>
+<rect x="584" y="262" width="282" height="150" fill="#b9ced6"/>
+<line x1="584" y1="171" x2="866" y2="171" stroke="#7d99a4" stroke-width="5"/>
+<line x1="584" y1="337" x2="866" y2="337" stroke="#7d99a4" stroke-width="5"/>
+<g id="sausage2"><rect x="700" y="150" width="86" height="19" rx="9.5" fill="#c96a4a"/><path d="M700 159 q-12 0 -14 -8 M786 159 q12 0 14 -8" stroke="#a34e33" stroke-width="4" fill="none"/></g>
+<path d="M560 70 L470 110 L470 470 L560 496 Z" fill="#162c34" stroke="#39525c" stroke-width="3"/>
+<g fill="#060b0d"><circle cx="392" cy="238" r="52"/><path d="M318 496 L332 306 Q392 272 452 306 L466 496 Z"/></g>
+<path d="M444 196 q14 44 8 96" fill="none" stroke="#bcd9e8" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+</g></g>
+
+<!-- SHOT 3 makro 100mm: dua jari, sosis, cahaya mati -->
+<g id="scene3" opacity="0">
+<rect x="34" y="44" width="892" height="452" fill="#cfe0e6"/>
+<rect x="34" y="360" width="892" height="136" fill="#a9c2cc"/>
+<line x1="34" y1="360" x2="926" y2="360" stroke="#7d99a4" stroke-width="8"/>
+<g id="sausage3"><rect x="330" y="300" width="300" height="58" rx="29" fill="#c96a4a"/>
+<path d="M330 329 q-34 0 -40 -22 M630 329 q34 0 40 -22" stroke="#a34e33" stroke-width="9" fill="none"/>
+<path d="M380 312 q100 -14 200 0" stroke="#e08a68" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+<g id="fingers"><g fill="#e8bfa5"><rect x="428" y="44" width="52" height="238" rx="26"/><rect x="492" y="44" width="52" height="252" rx="26"/></g>
+<g fill="#f4dcc8"><ellipse cx="454" cy="258" rx="15" ry="19"/><ellipse cx="518" cy="272" rx="15" ry="19"/></g>
+<g stroke="#c99a7c" stroke-width="4" fill="none"><path d="M436 150 q18 8 36 0"/><path d="M500 164 q18 8 36 0"/></g></g>
+<rect id="dieLight" x="34" y="44" width="892" height="452" fill="#02050a" opacity="0"/>
+</g>
+
+<rect x="46" y="54" width="470" height="40" fill="#000" opacity=".45"/><rect x="46" y="446" width="250" height="40" fill="#000" opacity=".35"/><text id="hudShot" x="58" y="82" fill="#8fd8cb" font-size="19" font-weight="700" letter-spacing="3" font-family="ui-monospace,monospace">SHOT 1 · WIDE 24MM · STATIS</text>
+<circle id="recDot" cx="884" cy="76" r="8" fill="#e87a5a"/>
+<text id="hudTc" x="58" y="474" fill="#fff" fill-opacity=".75" font-size="19" font-family="ui-monospace,monospace">00:00.0 / 00:05.0</text>
+<text x="902" y="474" text-anchor="end" fill="#fff" fill-opacity=".45" font-size="15" letter-spacing="3.6" font-weight="600">EDITING · STAGING · CAMERA · LIGHT</text>
+</svg></div>
 <div class="timeline" aria-label="Linimasa montage: cut keras di 1,6 dan 3,4 detik">
-<div style="flex:32">0,0–1,6 · WIDE 24mm</div><div style="flex:36"><b>CUT 1,6</b> · MEDIUM 50mm push-in</div><div style="flex:32"><b>CUT 3,4</b> · MAKRO 100mm · 5,0</div></div>
-<div class="controls"><button id="play">Putar montage 5 detik</button><button class="ghost" id="reset">Kembali ke shot 1</button></div>
-</section>
+<div style="flex:32">0,0–1,6 · WIDE 24mm</div><div style="flex:36"><b>CUT 1,6</b> · MEDIUM 50mm push-in</div><div style="flex:32"><b>CUT 3,4</b> · MAKRO 100mm · 5,0</div>
+<span id="playhead"></span></div>
+<div class="controls">
+<button id="play">Putar montage 5 detik</button>
+<input type="range" id="scrub" min="0" max="5" step="0.01" value="0" aria-label="Geser waktu montage">
+<span class="tc" id="tcLabel">0,0 / 5,0 dtk</span></div>
+</div>
 
-<section class="panel murch"><h2>Rule of Six — Walter Murch</h2>
-<p>Prioritas memotong, dari dramaturgy.md repo. Tiap baris mengalahkan gabungan semua di bawahnya.</p>
-<div id="murch"></div>
-<p style="margin-top:12px">Kata terlarang di repo: <i>cinematic, epic, stunning, masterpiece, beautiful lighting, dynamic camera, “he is sad”</i> — semuanya penanda detail yang gagal diciptakan penulisnya.</p>
-</section></div>
-
+<aside class="card denah"><h3>Blocking — denah dapur, tampak atas</h3>
+<p class="note" style="margin:0 0 10px">Kamera (segitiga) dan aktor melompat lewat cut keras; gerak halus hanya push-in shot 2.</p>
+<svg viewBox="0 0 380 300" role="img" aria-label="Denah blocking dapur dengan kamera dan aktor" style="display:block;width:100%;height:auto;background:#0a1214">
+<rect x="16" y="16" width="348" height="238" fill="#081014" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<rect x="120" y="16" width="90" height="10" fill="#2c4a5a"/><text x="128" y="44" fill="#7d99a4" font-size="11">jendela · malam</text>
+<polygon id="fridgeGlow" points="292,44 292,108 196,160 228,30" fill="#bcd9e8" opacity="0"/>
+<rect x="292" y="16" width="72" height="92" fill="#22404c"/><text x="302" y="38" fill="#cfe0e6" font-size="12" font-weight="700">KULKAS</text>
+<g id="sausageDot" opacity="0"><rect x="314" y="58" width="30" height="9" rx="4.5" fill="#c96a4a"/>
+<text x="286" y="84" fill="#8fd8cb" font-size="10.5" font-family="ui-monospace,monospace">sosis terakhir</text></g>
+<rect x="16" y="196" width="130" height="58" fill="#12242c"/><text x="28" y="230" fill="#8fa8ae" font-size="12">meja dapur</text>
+<circle cx="76" cy="66" r="19" fill="#0a1214" stroke="#8fa8ae"/><line x1="76" y1="66" x2="76" y2="53" stroke="#e9eef0" stroke-width="3"/>
+<text x="44" y="102" fill="#8fa8ae" font-size="11">jam dinding</text>
+<path id="cone" d="" fill="#8fd8cb" opacity=".14" stroke="#8fd8cb" stroke-dasharray="4 4"/>
+<g id="camMark"><path d="M0-11 L22 0 L0 11z" fill="#8fd8cb"/><circle r="6" fill="#e9eef0"/></g>
+<g id="actorMark"><circle r="12" fill="#e87a5a"/><circle cx="4" cy="-3" r="3.5" fill="#05080a"/></g>
+<text id="denahCap" x="16" y="282" fill="#8fd8cb" font-size="13" font-family="ui-monospace,monospace"></text>
+</svg></aside>
+</div>
 <div class="shots" id="shots"></div>
+<video controls preload="metadata" poster="assets/hero.webp" src="example.mp4" aria-label="Render MP4 lokal montage lima detik dari monitor demo ini"></video>
+<p class="sub mp4note" style="margin-top:8px">MP4 di atas dirender lokal dari monitor demo ini (frame per frame, cut keras 1,6/3,4 dtk) — bukan keluaran Veo/Seedance/Kling, dan bukan bukti prompt skill menghasilkan video ini.</p>
 
-<section class="panel builder"><h2>Pembangun sintaks Veo (diringkas dari video/references/veo.md)</h2>
-<p>Urutan repo: subjek/aksi → lingkungan → kamera/lensa → cahaya → gaya → audio → durasi. Titik manis 50–200 kata. Dialog: kata kerja pengantar + tanda kutip ganda. Klip Veo 3/3.1: 4, 6, atau 8 detik.</p>
+<h2>Supported models <span class="en">(klaim README)</span></h2>
+<p class="sub">Logo asli dari <code>assets/logos/</code> repo. Versi model adalah klaim penulis, tidak diuji ke layanan mana pun di sini.</p>
+<div class="models">
+<div class="model"><img src="assets/logos/bytedance-color.svg" alt="Logo ByteDance"><b>Seedance</b><span>1.0 · 1.5 Pro · 2.0 · 2.0 Mini · 2.5 — video</span></div>
+<div class="model"><img src="assets/logos/kling-color.svg" alt="Logo Kling"><b>Kling</b><span>1.6–2.6 Pro · 3.0 · Turbo · Omni — video</span></div>
+<div class="model"><img src="assets/logos/deepmind-color.svg" alt="Logo Google DeepMind"><b>Veo</b><span>3 · 3.1 — video</span></div>
+<div class="model"><img src="assets/logos/nanobanana-color.svg" alt="Logo Nano Banana"><b>Nano Banana</b><span>3 · 2.1 · 2 Lite · 2 · Pro — gambar</span></div>
+<div class="model"><img src="assets/logos/openai-dark.svg" alt="Logo OpenAI"><b>GPT Image</b><span>2.6 &amp; 2.5 Flare/Sunburst · legacy 2 — gambar</span></div>
+<div class="model"><b style="margin-top:6px">Image skill</b><span>Style Roulette: <code>random</code> menarik medium + bahasa visual + palet; <code>extract</code> mengubah referensi jadi panduan gaya. Skrip Python lokal.</span></div>
+<div class="universal"><span style="color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.2em">UNIVERSAL-RULES</span>
+<span><img src="assets/logos/runway-dark.svg" alt="">Runway Gen-4</span>
+<span><img src="assets/logos/luma-color-dark.svg" alt="">Luma</span>
+<span><img src="assets/logos/pika-dark.svg" alt="">Pika</span>
+<span><img src="assets/logos/sora-color.svg" alt="">Sora</span></div>
+</div>
+
+<h2>How the video skill works</h2>
+<p class="sub">Badan <code>SKILL.md</code> hanya router tipis; craft-nya di berkas referensi yang wajib dimuat berurutan.</p>
+<div class="steps">
+<div class="step"><div><b>Dramaturgy</b> <code>dramaturgy.md</code><p>Rumus adegan, beats, fungsi shot, ritme. Dimuat sebelum berkas model mana pun.</p></div></div>
+<div class="step"><div><b>Universal rules</b> <code>universal-rules.md</code><p>12 aturan untuk semua model: kerangka prompt, jangkar karakter, show-don't-tell, disiplin durasi, aturan gambar akhir.</p></div></div>
+<div class="step"><div><b>Satu berkas model</b> <code>seedance.md / kling.md / veo.md</code><p>Sintaks persis, penanda multi-shot, protokol dialog, tag referensi, mode kegagalan + perbaikan.</p></div></div>
+<div class="step"><div><b>Modul tugas bila perlu</b><p>Storyboard, keyframe animatic, gramatika balap, pola genre, kerangka perbaikan prompt. Lebih dari satu klip atau &gt;15 detik juga memuat <code>retention.md</code>.</p></div></div>
+<div class="step"><div><b>Cek sebelum output</b><p>Cek dramaturgi enam poin, audit tiga detail tiap shot, cek retention. Prompt yang gagal cek yang berlaku tidak dikembalikan.</p></div></div>
+</div>
+
+<div class="gate"><h3>Six-point check — gerbang keluar</h3>
+<p>Centang keenamnya seperti skill memeriksa prompt sebelum dikirim. Gagal satu, tidak berangkat.</p>
+<div class="checks" id="checks"></div>
+<p id="gateMsg">0/6 — belum boleh dikirim.</p></div>
+
+<h2>Pembangun sintaks Veo</h2>
+<p class="sub">Diringkas dari <code>video/references/veo.md</code>: subjek/aksi → lingkungan → kamera/lensa → cahaya → gaya → audio → durasi. Titik manis 50–200 kata; dialog kata kerja pengantar + kutip ganda; klip Veo 3/3.1 berdurasi 4, 6, atau 8 detik.</p>
 <div class="grid2"><div>
-<label for="subj">Subjek + aksi</label><input id="subj" value="A man opens the fridge and stares at the last sausage on an empty shelf">
-<label for="env">Lingkungan</label><input id="env" value="dark kitchen at night, one wall clock ticking">
-<label for="cam2">Kamera / lensa</label><select id="cam2"><option>wide shot, 24mm, static</option><option selected>medium shot, 50mm, slow push-in</option><option>macro close-up, 100mm, static</option></select>
-<label for="light">Cahaya</label><input id="light" value="cold blue fridge light on his face">
-<label for="style">Gaya</label><input id="style" value="muted kitchen realism, shallow depth of field, fine film grain">
-<label for="dlg">Dialog (opsional)</label><input id="dlg" value="One left.">
-<label for="dur">Durasi</label><select id="dur"><option>4 seconds</option><option selected>6 seconds</option><option>8 seconds</option></select>
+<label class="f" for="subj">Subjek + aksi</label><input type="text" id="subj" value="A man opens the fridge and stares at the last sausage on an empty shelf">
+<label class="f" for="env">Lingkungan</label><input type="text" id="env" value="dark kitchen at night, one wall clock ticking">
+<label class="f" for="camSel">Kamera / lensa</label><select id="camSel"><option>wide shot, 24mm, static</option><option selected>medium shot, 50mm, slow push-in</option><option>macro close-up, 100mm, static</option></select>
+<label class="f" for="light">Cahaya</label><input type="text" id="light" value="cold blue fridge light on his face">
+<label class="f" for="style">Gaya</label><input type="text" id="style" value="muted kitchen realism, shallow depth of field, fine film grain">
+<label class="f" for="dlg">Dialog (opsional)</label><input type="text" id="dlg" value="One left.">
+<label class="f" for="dur">Durasi</label><select id="dur"><option>4 seconds</option><option selected>6 seconds</option><option>8 seconds</option></select>
 </div><div>
-<label>Prompt tersusun</label><code id="out"></code>
+<label class="f">Prompt tersusun</label><pre id="out" style="min-height:170px"></pre>
 <p class="warn" id="warn" aria-live="polite"></p>
-</div></div></section>
+<button class="ghost" id="copyBtn">Salin prompt</button>
+</div></div>
 
-<footer>Sumber: <a href="https://github.com/smixs/visual-skills">github.com/smixs/visual-skills</a> — Serge Shima, CC BY 4.0 (atribusi wajib; lihat NOTICE repo). Adegan sosis adalah contoh README repo, diringkas kata sendiri; denah dan pembangun prompt dibuat untuk demo ini. Klaim dukungan model (Seedance, Kling, Veo, Nano Banana, GPT Image) adalah klaim README, tidak diuji di sini.</footer>
+<h2>Install</h2>
+<pre>npx skills add smixs/visual-skills          # skills.sh — 70+ agen
+/plugin marketplace add smixs/visual-skills # plugin Claude Code
+git clone https://github.com/smixs/visual-skills.git
+cp -r visual-skills/video visual-skills/image ~/.claude/skills/</pre>
+
+<footer>Sumber: <a href="https://github.com/smixs/visual-skills">github.com/smixs/visual-skills</a> @ <code>df65a20</code> — Serge Shima, CC BY 4.0. Kredit wajib per NOTICE repo: <b>Serge Shima — https://t.me/aimastersme · https://sergeshima.com · https://aimasters.me</b>. Hero, banner, dan logo model adalah berkas asli repo; kutipan prompt contoh persis README. Monitor montage, denah, MP4, dan pembangun prompt dibuat untuk demo ini. Skill <code>image</code>, sintaks Seedance/Kling, dan retention diringkas, tidak didemokan; klaim model tidak diuji ke vendor.</footer>
 </div>
 <script>
-const SHOTS=[
-{t:"Shot 1 · 0,0–1,6 dtk · wide 24mm statis",h:"Tangan di pintu, tidak membuka",p:"Dapur gelap. Hanya jam dinding yang bergerak. Keinginan terlihat, rintangan belum.",cam:[130,272],act:[330,150],cap:"SHOT 1 — wide, statis. Yang bergerak hanya jam."},
-{t:"Cut · 1,6–3,4 dtk · medium 50mm push-in",h:"Rak kosong terlihat",p:"Push-in mulai tepat saat ia melihat rak kosong — itulah yang berubah. Rahang mengeras, satu bunyi perut, lalu sunyi.",cam:[312,252],camFrom:[262,276],act:[390,152],cap:"SHOT 2 — push-in karena ada yang berubah."},
-{t:"Cut · 3,4–5,0 dtk · makro 100mm",h:"Dua jari, sosis terakhir",p:"Jeda setengah ketukan. Pintu menutup, cahaya kulkas mati di wajahnya — gambar akhir.",cam:[430,210],act:[402,126],cap:"SHOT 3 — makro. Gambar akhir: cahaya mati."}];
-const shotsEl=document.getElementById('shots');
-shotsEl.innerHTML=SHOTS.map((s,i)=>`<article class="shot" id="shot${i}"><div class="t">${s.t}</div><h3>${s.h}</h3><p>${s.p}</p></article>`).join('');
+const LAWS=[
+["01 · LAW","The scene formula","<code>desire + obstacle + geometry + gaze + rhythm</code> — lima unsur dinamai dalam satu kalimat sebelum sepatah kata prompt ditulis: apa yang diinginkan hero sekarang, apa yang menghalangi, siapa berdiri di mana, ke mana mata dipaksa melihat, berapa lama tiap shot hidup. Kurang dari itu adalah dekorasi."],
+["02 · DETAIL","The Details Law","Tiap shot memiliki tiga fakta fisik: satu <b>tekanan lingkungan</b> (cahaya kulkas dingin, aspal basah), satu <b>mikro-aksi tubuh</b> (rahang mengunci, buku jari memutih), satu <b>jangkar suara atau motif visual</b>. “He is sad” tidak bisa dirender. Rahang bisa."],
+["03 · EDITING","Walter Murch's Rule of Six","Prioritas memotong; tiap butir mengalahkan gabungan semua di bawahnya. Memotong “demi tempo” adalah butir tiga — menyajikannya di atas emosi dan cerita persis cara bubur TikTok dibuat, dan itu perilaku bawaan tiap model.","murch"],
+["04 · SELECTION","The three-jobs rule","Shot mengubah emosi, memajukan aksi, atau menaikkan tekanan. Shot yang tidak melakukan satu pun dihapus, secantik apa pun hasilnya. “Beautiful establishing shot” bukan pekerjaan."],
+["05 · STAGING","Blocking, camera, environment","<b>Fincher</b> — tiap gerak kamera menjawab “apa yang berubah?”, selain itu kamera statis. <b>Spielberg</b> — dalam kekacauan pun penonton tahu hero, ancaman, dan jalan keluar. <b>Kurosawa</b> — satu cuaca, satu tekanan, memikul seluruh adegan."],
+["06 · RHYTHM","Montage is a staircase","<code>long → shorter → shorter → pause → impact</code>. Jeda sebelum hantaman lebih penting dari kecepatan cut. Peta beat 15/30/60/90 detik: Hook, Pressure, Crack, Impact, Aftermath. Jangan pernah lewati Crack."],
+["07 · SPEC","The shot card and the five anchors","Empat belas kolom per baris storyboard: framing, komposisi, kamera, alasan gerak, jejak mata, durasi, tipe cut, suara, cahaya. Kolom kosong adalah arahan yang hilang. Per karya tepat lima jangkar: satu emosi, satu motif, satu objek, satu patahan, satu gambar akhir."]];
 const MURCH=[["Emosi",51],["Cerita",23],["Ritme",10],["Jejak mata",7],["Bidang layar",5],["Ruang 3D",4]];
-document.getElementById('murch').innerHTML=MURCH.map(([n,v])=>`<div class="mrow"><span>${n}</span><span class="bar"><i style="width:${v*1.9}%"></i></span><span>${v}%</span></div>`).join('');
-let cur={cam:SHOTS[0].cam,act:SHOTS[0].act},anim=null;
-const LIGHT=[0,.55,.1],SAUSAGE=[0,1,1]; // cahaya kulkas: mati -> menyala -> mati di gambar akhir
-function draw(cam,act,cap){
- const c=document.getElementById('cam'),a=document.getElementById('actor');
- c.setAttribute('transform',`translate(${cam[0]},${cam[1]}) rotate(${Math.atan2(act[1]-cam[1],act[0]-cam[0])*180/Math.PI})`);
- a.setAttribute('transform',`translate(${act[0]},${act[1]})`);
- const ang=Math.atan2(act[1]-cam[1],act[0]-cam[0]),d=Math.hypot(act[0]-cam[0],act[1]-cam[1])+70;
- const p=(da)=>`${cam[0]+d*Math.cos(ang+da)},${cam[1]+d*Math.sin(ang+da)}`;
- document.getElementById('cone').setAttribute('d',`M${cam[0]},${cam[1]} L${p(-.32)} L${p(.32)}z`);
- document.getElementById('cap').textContent=cap}
-function goto(i){
- /* CUT keras antar-shot (sumber: cut di 1,6 & 3,4 dtk). Satu-satunya
-    gerak halus: push-in kamera di dalam shot 2 (1,6 dtk). */
- SHOTS.forEach((_,j)=>document.getElementById('shot'+j).classList.toggle('on',j===i));
- const to=SHOTS[i];cancelAnimationFrame(anim);
- document.getElementById('fridgeLight').setAttribute('opacity',LIGHT[i]);
- document.getElementById('sausage').setAttribute('opacity',SAUSAGE[i]);
- if(i===1&&to.camFrom){
-  const t0=performance.now(),D=1600;
-  const tick=(now)=>{const k=Math.min(1,(now-t0)/D),e=k*k*(3-2*k);
-   cur={cam:to.camFrom.map((v,j)=>v+(to.cam[j]-v)*e),act:to.act};
-   draw(cur.cam,cur.act,to.cap);if(k<1)anim=requestAnimationFrame(tick)};
-  anim=requestAnimationFrame(tick);
- }else{cur={cam:to.cam,act:to.act};draw(cur.cam,cur.act,to.cap)}}
-let timers=[];
-function play(){timers.forEach(clearTimeout);goto(0);
- timers=[setTimeout(()=>goto(1),1600),setTimeout(()=>goto(2),3400)]}
-document.getElementById('play').onclick=play;
-document.getElementById('reset').onclick=()=>{timers.forEach(clearTimeout);goto(0)};
-goto(0);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(play,500);
+document.getElementById('laws').innerHTML=LAWS.map(([no,h,p,kind])=>
+`<article class="law${kind?' wide':''}"><div class="no">${no}</div><h3>${h}</h3><p>${p}</p>${
+kind?'<div style="margin-top:12px">'+MURCH.map(([n,v])=>`<div class="mrow"><span>${n}</span><span class="bar"><i style="width:${v*1.9}%"></i></span><span>${v}%</span></div>`).join('')+'</div>':''}</article>`).join('');
+
+const SHOTS=[
+{t:"Shot 1 · 0,0–1,6 dtk · wide 24mm statis",h:"Tangan di pintu, tidak membuka",p:"Dapur gelap. Hanya jam dinding yang bergerak. Keinginan terlihat, rintangan belum.",hud:"SHOT 1 · WIDE 24MM · STATIS",cam:[86,214],act:[252,86],cap:"SHOT 1 — wide, statis. Yang bergerak hanya jam.",glow:0,sausage:0},
+{t:"Cut · 1,6–3,4 dtk · medium 50mm push-in",h:"Rak kosong terlihat",p:"Push-in mulai tepat saat ia melihat rak kosong — itulah yang berubah. Rahang mengeras, satu bunyi perut, lalu sunyi.",hud:"CUT · MEDIUM 50MM · PUSH-IN",cam:[196,196],camFrom:[158,218],act:[262,88],cap:"SHOT 2 — push-in karena ada yang berubah.",glow:.5,sausage:1},
+{t:"Cut · 3,4–5,0 dtk · makro 100mm",h:"Dua jari, sosis terakhir",p:"Jeda setengah ketukan. Pintu menutup, cahaya kulkas mati di wajahnya — gambar akhir.",hud:"CUT · MAKRO 100MM · GAMBAR AKHIR",cam:[286,168],act:[270,74],cap:"SHOT 3 — makro. Gambar akhir: cahaya mati.",glow:.12,sausage:1}];
+document.getElementById('shots').innerHTML=SHOTS.map((s,i)=>`<article class="shot" id="shot${i}"><div class="t">${s.t}</div><h3>${s.h}</h3><p>${s.p}</p></article>`).join('');
+const $=id=>document.getElementById(id);
+const fmt=t=>t.toFixed(1).replace('.',',');
+function render(t){
+ t=Math.max(0,Math.min(5,t));
+ const i=t<1.6?0:t<3.4?1:2, s=SHOTS[i];
+ [1,2,3].forEach(n=>$('scene'+n).setAttribute('opacity',n===i+1?1:0));
+ SHOTS.forEach((_,j)=>$('shot'+j).classList.toggle('on',j===i));
+ /* shot 1: jarum detik jam = satu-satunya yang bergerak */
+ const ang=(t/1.6)*300-90;
+ $('clockS').setAttribute('x2',470+27*Math.cos(ang*Math.PI/180));
+ $('clockS').setAttribute('y2',150+27*Math.sin(ang*Math.PI/180));
+ /* shot 2: push-in halus 1,6 dtk, skala 1 → 1,16 ke arah kulkas */
+ const k=i===1?Math.min(1,(t-1.6)/1.8):0, e=k*k*(3-2*k), sc=1+.16*e;
+ $('push2').setAttribute('transform',`translate(${720-720*sc},${280-280*sc}) scale(${sc})`);
+ /* shot 3: jari turun, jeda setengah ketukan, cahaya mati di akhir */
+ const f=i===2?Math.min(1,(t-3.4)/.7):0, fe=f*f*(3-2*f);
+ $('fingers').setAttribute('transform',`translate(0,${26*fe})`);
+ $('dieLight').setAttribute('opacity',i===2?Math.max(0,Math.min(.92,(t-4.35)/.65*.92)):0);
+ $('hudShot').textContent=s.hud;
+ $('hudTc').textContent=`00:0${Math.floor(t)}.${Math.floor(t%1*10)} / 00:05.0`;
+ $('recDot').setAttribute('opacity',Math.floor(t*2)%2?0.25:1);
+ /* denah: cut keras antar-shot, push-in hanya di shot 2 */
+ let cam=s.cam;
+ if(i===1&&s.camFrom)cam=s.camFrom.map((v,j)=>v+(s.cam[j]-v)*e);
+ const a=s.act, ca=Math.atan2(a[1]-cam[1],a[0]-cam[0]), d=Math.hypot(a[0]-cam[0],a[1]-cam[1])+30;
+ const pt=da=>`${cam[0]+d*Math.cos(ca+da)},${cam[1]+d*Math.sin(ca+da)}`;
+ $('cone').setAttribute('d',`M${cam[0]},${cam[1]} L${pt(-.18)} L${pt(.18)}z`);
+ $('camMark').setAttribute('transform',`translate(${cam[0]},${cam[1]}) rotate(${ca*180/Math.PI})`);
+ $('actorMark').setAttribute('transform',`translate(${a[0]},${a[1]})`);
+ $('fridgeGlow').setAttribute('opacity',i===2?s.glow*(1-Math.max(0,(t-4.35)/.65)):s.glow);
+ $('sausageDot').setAttribute('opacity',s.sausage);
+ $('denahCap').textContent=s.cap;
+ $('playhead').style.left=(t/5*100)+'%';
+ $('tcLabel').textContent=`${fmt(t)} / 5,0 dtk`;
+ if(document.activeElement!==$('scrub'))$('scrub').value=t;
+}
+let raf=null,t0=0;
+function stop(){cancelAnimationFrame(raf);raf=null;$('play').textContent='Putar montage 5 detik'}
+$('play').onclick=()=>{
+ if(raf){stop();return}
+ const start=parseFloat($('scrub').value)>=5?0:parseFloat($('scrub').value);
+ t0=performance.now()-start*1000;$('play').textContent='Jeda';
+ const tick=now=>{const t=(now-t0)/1000;render(t);
+  if(t<5)raf=requestAnimationFrame(tick);else{render(5);stop();$('play').textContent='Putar lagi'}};
+ raf=requestAnimationFrame(tick)};
+$('scrub').addEventListener('input',e=>{stop();render(parseFloat(e.target.value))});
+render(0);
+/* mode frame untuk render MP4: ?frame&t=2.5 */
+const q=new URLSearchParams(location.search);
+if(q.has('frame')){document.body.classList.add('frame');render(parseFloat(q.get('t')||0))}
+
+const CHECKS=["Rumus adegan: keinginan + rintangan + geometri + tatapan + ritme","Tiga detail fisik tiap shot (tekanan, mikro-aksi, jangkar suara)","Tiga tugas shot: emosi / aksi / tekanan — selain itu hapus","Kamera termotivasi: gerak menjawab “apa yang berubah?”","Geometri terbaca: hero, ancaman, jalan keluar jelas","Lima jangkar: emosi, motif, objek, patahan, gambar akhir"];
+$('checks').innerHTML=CHECKS.map((c,i)=>`<label><input type="checkbox" id="chk${i}"><span>${c}</span></label>`).join('');
+function gate(){const n=CHECKS.filter((_,i)=>$('chk'+i).checked).length;
+ $('gateMsg').innerHTML=n===6?'<span class="ok">6/6 — lolos gerbang. Prompt boleh dikirim.</span>':`${n}/6 — belum boleh dikirim. Gagal satu, tidak berangkat.`}
+CHECKS.forEach((_,i)=>$('chk'+i).addEventListener('change',gate));gate();
+
 const BANNED=["cinematic","epic","stunning","masterpiece","beautiful lighting","dynamic camera","he is sad"];
 function build(){
- const v=id=>document.getElementById(id).value.trim();
- const dlg=v('dlg');
- const prompt=[v('subj')+'.',v('env')+'.',v('cam2')+'.',v('light')+'.',v('style')+'.',
-  dlg?`He whispers: "${dlg}"`:'', 'Audio: fridge hum, one stomach growl, then silence.',v('dur')+'.']
+ const v=id=>$(id).value.trim(), dlg=v('dlg');
+ const prompt=[v('subj')+'.',v('env')+'.',v('camSel')+'.',v('light')+'.',v('style')+'.',
+  dlg?`He whispers: "${dlg}"`:'','Audio: fridge hum, one stomach growl, then silence.',v('dur')+'.']
   .filter(Boolean).join(' ');
- document.getElementById('out').textContent=prompt;
- const words=prompt.split(/\s+/).length,hit=BANNED.filter(b=>prompt.toLowerCase().includes(b));
- const w=document.getElementById('warn');
- if(hit.length)w.innerHTML=`Kata terlarang repo terdeteksi: <b>${hit.join(', ')}</b> — ganti dengan fakta fisik. (${words} kata)`;
- else if(words<50)w.innerHTML=`${words} kata — di bawah titik manis repo (50–200). Tambah detail fisik: tekanan lingkungan, mikro-aksi tubuh, jangkar suara.`;
- else w.innerHTML=`<span class="ok">${words} kata — dalam titik manis 50–200, tanpa kata terlarang.</span>`}
-['subj','env','cam2','light','style','dlg','dur'].forEach(id=>document.getElementById(id).addEventListener('input',build));
+ $('out').textContent=prompt;
+ const words=prompt.split(/\s+/).length, hit=BANNED.filter(b=>prompt.toLowerCase().includes(b));
+ $('warn').innerHTML=hit.length?`Kata terlarang repo terdeteksi: <b>${hit.join(', ')}</b> — ganti dengan fakta fisik. (${words} kata)`
+  :words<50?`${words} kata — di bawah titik manis repo (50–200). Tambah detail fisik: tekanan lingkungan, mikro-aksi tubuh, jangkar suara.`
+  :`<span class="ok">${words} kata — dalam titik manis 50–200, tanpa kata terlarang.</span>`}
+['subj','env','camSel','light','style','dlg','dur'].forEach(id=>$(id).addEventListener('input',build));
 build();
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copyBtn').textContent='Tersalin'}catch(e){$('copyBtn').textContent='Salin manual dari kotak di atas'}
+ setTimeout(()=>$('copyBtn').textContent='Salin prompt',1800)};
 </script></body></html>

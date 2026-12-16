@@ -65,3 +65,42 @@ diambil dari demo lokal dengan Chromium headless.
 
 **partial terhalang** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 4 video 2026-12-16 (bangun ulang demo + MP4 lokal)
+
+- Sumber dibuka ulang: halaman GitHub publik ter-fetch + clone dangkal
+  HEAD `328d3d9cfb0c31adfb540b8ca44fd886a0bb087d` (2026-12-16).
+  `SKILL.md` (120 baris) dan `references/app-formats.md` dibaca utuh
+  sebagai teks, kepala 9 skrip dibaca; skrip tidak dijalankan,
+  teks/kode tidak disalin. `cap-course-edit` terverifikasi tidak ada
+  di `skills/` clone; LICENSE root/folder tetap tidak ada.
+- Parameter yang kini terverifikasi rinci (sebelumnya hanya ringkasan):
+  pad-head 0,35/pad-tail 0,55 `--style keep` tanpa `--silence`,
+  AssemblyAI id universal-2, gumaman ≤ −6 dB, kata palsu ASR ≥ 2,4 dtk,
+  zoom manual 1,5× pecah > 50 dtk anchor 0..1, chapter ±1/1,5 menit,
+  TP ≤ −1,5 dB, HEVC 8 Mbps ≤1440p / 12 Mbps di atasnya SSIM ≥ 0,99,
+  gerbang konfirmasi (tulis pertama, volume, hapus, disk < 1,2×),
+  perbedaan format Shotbase/Cap/CleanShot X.
+- Vonis demo lama: papan 4 kartu generik + highlight urutan, parameter
+  hilang, tanpa output nyata/MP4.
+- Demo dibangun ulang (`demos/yt-tutor-video-edit/index.html`,
+  32.856 byte): meja edit monitor+timeline ZOOM/V1/SRT, transkrip
+  sintetis klik potong/pulihkan (44,0 → 40,6 dtk), slider pad, anchor
+  zoom klik monitor + pratinjau 1,5× + peringatan > 50 dtk, SRT nyata
+  10 cue maks 5 kata dengan aturan regex nama yang bisa diedit +
+  chapter + unduhan, panel LUFS/HEVC dengan peringatan clipping,
+  tab format aplikasi, 5 gerbang konfirmasi mengunci tulis, laporan
+  per bagian + unduh .md. `screenshot.png` katalog diperbarui 1200×800.
+- MP4 lokal `demos/yt-tutor-video-edit/example.mp4` (+ `poster.jpg`):
+  HEVC 1280×720 24 fps 384 frame 16,000 dtk, loudnorm dua pass
+  −28,34 → terukur −14,01 LUFS TP −3,11 dB, decode penuh OK
+  [VERIFIED ffprobe/loudnorm]. Frame prosedural + nada sintetis,
+  dilabeli bukan ekspor aplikasi asli/cap-course-edit.
+- Bukti: `docs/screenshots/video-gelombang4/yt-tutor-video-edit/`
+  (sebelum/sesudah desktop+mobile, zoom, penuh laporan, banding,
+  contact sheet frame MP4, PERBANDINGAN.md). QA menemukan grid
+  blowout mobile (483 > 390) dan memperbaikinya (375).
+- Fidelitas tetap **partial terhalang**: cap-course-edit tidak
+  termasuk repo, aplikasi/proyek nyata tidak tersedia, skrip sumber
+  tidak dijalankan, tanpa lisensi eksplisit. `data/catalog.json`
+  tidak diedit; tidak commit/push/deploy.

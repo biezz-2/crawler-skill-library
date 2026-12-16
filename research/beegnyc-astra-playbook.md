@@ -41,3 +41,40 @@ Fine-tune di chat baru dengan cut terkini.
 - Video penulis tidak diunduh/ditiru frame-nya; contoh demo prosedural.
 - Klaim Astra 6.3 adalah klaim penulis, belum verifikasi independen.
 - Lisensi: tidak dinyatakan di halaman; entri ringkasan orisinal + atribusi.
+
+## Gelombang 4 video — 2026-12-16 (partial tetap)
+
+Permukaan publik dicek ulang live (screenshot desktop 1440x900, mobile
+390x844, penuh 1440x1191 di `docs/screenshots/video-gelombang4/
+beegnyc-astra-playbook/`): header logo globe + "THE VIDEO PLAYBOOK" +
+@beegnyc, hero serif + gerbang 1/3 "Paste the post link", video launch
+film globe mosaik "across your entire market." 0:09, seksi "INSIDE THE
+PLAYBOOK" 12 prompts / 9 videos / 1 free skill dengan 3 sampel
+(storyboards 0:16, motion graphics 0:07, sound design 0:02), footer
+"BRENDAN GALVIN / THE VIDEO PLAYBOOK / 2026 / BACK UP". Gerbang follow
+TIDAK dibypass, tidak follow, isi terkunci (12 prompt + skill) tidak
+dibaca/disalin. Status tetap **partial terhalang**.
+
+Demo dibangun ulang mengikuti struktur permukaan itu persis (token
+--paper #f9f9f6, --blue #2744e6, serif Times, bound min(1250px,89vw),
+grid hero 0.85fr/1.15fr): gerbang 3 langkah jadi simulasi lokal
+(validasi format tautan, langkah follow manual, langkah unlock jujur
+menolak membuka isi terkunci), launch film 9 detik prosedural canvas
+globe mosaik berputar + `example.mp4` lokal 960x540@30 9,0 detik
+(h264, tanpa audio; frame 0/4/8 detik di folder screenshot), 3 sampel
+SVG prosedural berdurasi sesuai label. Di bawah footer sumber ada
+bagian "Demo CSL — bukan isi terkunci": tiga mode + brief builder
+orisinal dari workflow publik.
+
+Deviasi tercatat:
+- Video penulis tidak disalin/diunduh: globe mosaik demo prosedural
+  (benua gelombang, bukan peta/frame asli), teks film sama karena
+  terbaca di permukaan publik.
+- Thumbnail sampel bukan frame penulis: storyboard diganti lembar
+  storyboard tergambar, motion graphics sampul rekaman generik,
+  sound design tab kaleng tergambar.
+- Bagian mode + brief builder di bawah footer tidak ada di permukaan
+  publik terkunci; dilabeli eksplisit demo CSL.
+- Simulasi gerbang tidak memverifikasi follow dan tidak memanggil
+  /api/unlock; unlock di demo hanya mengarah ke brief builder.
+- Klaim Astra 6.3 tetap klaim penulis, belum verifikasi independen.

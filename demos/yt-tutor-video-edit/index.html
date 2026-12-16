@@ -1,126 +1,459 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YT Tutor Video Edit — demo CSL</title><style>
-:root{--paper:#ece7db;--ink:#1c1a17;--acc:#8a3324;--acc2:#e9b44c;--card:#faf6ec;--line:#d3c9b2;--mut:#6b6252;--stage:#17171c;--stageink:#f4efe4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>YT Tutor Video Edit — demo CSL</title>
+<style>
+:root{--bg:#14161a;--panel:#1d2026;--panel2:#23262e;--line:#333743;--ink:#e8e6df;--mut:#9aa0ad;--acc:#e9b44c;--red:#e0574a;--grn:#57b368;--blu:#5b8dd9;--pur:#9a7bd9;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}button{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button.primary{background:var(--acc);color:#171310;border-color:var(--acc)}
+button:disabled{opacity:.38;cursor:not-allowed}button.on{border-color:var(--acc);color:var(--acc)}
+input[type=range]{accent-color:var(--acc)}input[type=text],textarea,select{background:#121317;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px var(--mono)}
+.wrap{max-width:1240px;margin:auto;padding:18px 22px 40px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+.cat{font:700 11px var(--mono);letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.badge{font:600 11px var(--mono);border:1px solid var(--red);color:var(--red);border-radius:99px;padding:3px 10px}
+h1{font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.05}
+.sub{color:var(--mut);max-width:960px;line-height:1.55;margin:10px 0 0;font-size:14.5px}
+.warn{margin-top:12px;border:1px solid #6b5320;background:#2a2113;color:#f0d9a8;border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.5}
+.desk{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:920px){.desk{grid-template-columns:1fr}.wrap{padding:14px}}
+.desk>*,.grid2>*{min-width:0}.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 4px;font-size:16px}.card h3{margin:0 0 8px;font:700 11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--acc)}
+.hint{color:var(--mut);font-size:13px;line-height:1.5;margin:0 0 10px}
+.tc{font:700 13px var(--mono);color:var(--acc)}
+/* preview monitor */
+.monitor{background:#0b0c0e;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mbar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#101216;font:12px var(--mono);color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%}
+.screen{position:relative;aspect-ratio:16/9;background:#f4f2ec;color:#1c1a17;overflow:hidden;cursor:crosshair}
+.screen .zoomlayer{position:absolute;inset:0;transition:transform .7s cubic-bezier(.25,.8,.25,1)}
+.win{position:absolute;left:6%;top:9%;width:64%;background:#fff;border:1px solid #d8d2c4;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.16);overflow:hidden}
+.win .tbar{background:#ece8dd;padding:7px 12px;font:700 11px var(--mono);color:#6b6252}
+.win .body{padding:14px 16px;font-size:14px;line-height:1.55}
+.prompt{background:#171a21;color:#e8e6df;border-radius:8px;padding:10px 12px;font:13px var(--mono);margin-top:8px}
+.prompt b{color:var(--acc)}
+.side{position:absolute;right:5%;top:9%;width:19%;display:grid;gap:8px}
+.side div{background:#fff;border:1px solid #d8d2c4;border-radius:8px;padding:8px 10px;font:11px var(--mono);color:#6b6252}
+.cam{position:absolute;right:5%;bottom:7%;width:17%;aspect-ratio:4/3;background:linear-gradient(150deg,#31435c,#171a21);border-radius:10px;border:2px solid #fff;display:grid;place-items:center;color:#cfd8e6;font:700 10px var(--mono);letter-spacing:.1em}
+.anchor{position:absolute;width:22px;height:22px;border:2px solid var(--red);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 3px rgba(224,87,74,.25)}
+.anchor::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;background:var(--red);border-radius:50%;transform:translate(-50%,-50%)}
+.subtitle{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;font-weight:700;font-size:clamp(13px,2vw,19px);padding:5px 14px;border-radius:6px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+/* timeline */
+.tl{margin-top:14px;background:#101216;border:1px solid var(--line);border-radius:12px;padding:12px}
+.track{display:flex;align-items:center;gap:8px;margin:7px 0}
+.track .lab{font:700 10px var(--mono);color:var(--mut);width:52px;flex:0 0 52px;text-align:right}
+.lane{position:relative;flex:1;height:30px;background:#171a20;border-radius:6px}
+.clip{position:absolute;top:3px;height:24px;border-radius:5px;font:600 10.5px var(--mono);display:flex;align-items:center;padding:0 7px;overflow:hidden;white-space:nowrap;cursor:pointer;border:1px solid transparent}
+.clip.keep{background:#2c4a6e;color:#dbe8fa}.clip.cut{background:repeating-linear-gradient(45deg,#4a2320,#4a2320 7px,#3c1d1a 7px,#3c1d1a 14px);color:#f2b8b0;text-decoration:line-through}
+.clip.sub{background:#3d3358;color:#ddd2f7}.clip.zoom{background:#5c4718;color:#f6dfae}.clip.sel{border-color:#fff}
+.playhead{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red);left:0;transition:left .3s linear;z-index:3}
+.ruler{position:relative;height:16px;margin-left:60px;font:10px var(--mono);color:var(--mut)}
+.ruler span{position:absolute;transform:translateX(-50%)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:12.5px;color:var(--mut)}
+.stat b{display:block;font:800 19px var(--mono);color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+.controls label{font-size:13px;color:var(--mut)}
+/* transcript */
+.seg{display:grid;grid-template-columns:86px 1fr auto;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel2);cursor:pointer}
+.seg.sel{border-color:var(--acc)}.seg .t{font:700 11.5px var(--mono);color:var(--mut);line-height:1.5}
+.seg p{margin:0;font-size:14px;line-height:1.45}.seg .why{font-size:12px;color:var(--mut);margin-top:3px}
+.tag{font:700 10px var(--mono);border-radius:99px;padding:3px 9px;height:fit-content;white-space:nowrap}
+.tag.keep{background:#1e3325;color:#8fd6a0}.tag.cut{background:#3c1d1a;color:#f2b8b0}.tag.zoom{background:#3a2f14;color:#f6dfae}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:700 11px var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+pre.out{background:#0e0f12;border:1px solid var(--line);border-radius:10px;padding:12px;font:12.5px/1.55 var(--mono);overflow:auto;max-height:300px;white-space:pre-wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:920px){.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.gate{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.gate input{margin-top:3px;width:17px;height:17px;accent-color:var(--acc)}
+.gate small{display:block;color:var(--mut)}
+video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000}
+footer{color:var(--mut);font-size:13px;line-height:1.65;border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+@media(max-width:560px){.side{display:none}.win{width:88%;left:6%}.win .body{font-size:12px;padding:10px 12px}
+.prompt{font-size:11px;white-space:normal;overflow-wrap:anywhere}.win .body{overflow-wrap:anywhere}.cam{width:22%;bottom:16%}.subtitle{font-size:12.5px;bottom:3%}
+.mname{display:none}.mbar{font-size:10.5px;white-space:nowrap;overflow:hidden}.seg{grid-template-columns:70px 1fr}.seg .tag{grid-column:2}
+.track .lab{width:38px;flex-basis:38px}.ruler{margin-left:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><span class="cat">video · julianromli/ai-skills</span><span class="badge">partial terhalang</span>
-<h1>YT Tutor Video Edit</h1><p class="sub">Alur tutorial YouTube Faiz dari rekaman layar mentah ke video siap unggah: edit proyek Shotbase/Cap/CleanShot X (potong penanda cut, retake, gumaman, rapatkan jeda, zoom prompt), subtitle SRT maks 5 kata, chapter, audio -14 LUFS, gabung bagian, kompresi HEVC. Membutuhkan cap-course-edit yang tidak termasuk. [VERIFIED frontmatter + README sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Shotbase/Cap/CleanShot · -14 LUFS · HEVC</div>
-<h2>Dari rekaman mentah ke siap unggah</h2>
+<div class="wrap">
+<header>
+<div class="top"><span class="cat">video · julianromli/ai-skills</span><span class="badge">partial terhalang</span></div>
+<h1 style="margin-top:8px">YT Tutor Video Edit</h1>
+<p class="sub">Meja edit tutorial YouTube: proyek rekaman layar Shotbase / Cap / CleanShot X dipotong
+(penanda “cut”, retake, gumaman, jeda dirapatkan), di-zoom manual 1,5× di momen prompt, lalu subtitle
+SRT maks 5 kata, chapter, audio −14 LUFS, gabung bagian, kompresi HEVC. Semua angka di halaman ini
+parameter terverifikasi dari SKILL.md sumber; rekaman dan transkripnya sintetis orisinal.</p>
+<div class="warn"><b>Kenapa partial:</b> mesinnya, <span style="font-family:var(--mono)">cap-course-edit</span>
+(transkripsi AssemblyAI, bangun timeline, I/O Shotbase/Cap), <b>tidak termasuk repo</b> — terverifikasi
+tidak ada di clone 2026-12-16. Demo ini menjalankan logika keputusannya di browser atas data sintetis,
+bukan proyek .shotbase/.cap/.cleanshotvideo sungguhan, dan tidak menjalankan skrip sumber.</div>
+</header>
 
-<div class="film"><div class="frame" style="background:#2b2b30;color:#f4efe4"><span>SCENE 01</span><span>Potong<br><span style="opacity:.75;font-weight:400">penanda &quot;cut&quot;, retake, gumaman, jeda rapat</span></span></div><div class="frame" style="background:#e8e2d4;color:#1c1a17"><span>SCENE 02</span><span>Zoom prompt<br><span style="opacity:.75;font-weight:400">zoom ke prompt yang dibahas</span></span></div><div class="frame" style="background:#8a3324;color:#f4efe4"><span>SCENE 03</span><span>Subtitle SRT<br><span style="opacity:.75;font-weight:400">maks 5 kata per baris</span></span></div><div class="frame" style="background:#31435c;color:#f4efe4"><span>SCENE 04</span><span>Chapter + audio<br><span style="opacity:.75;font-weight:400">chapter YouTube, -14 LUFS, gabung, HEVC</span></span></div></div><div class="tl"><i id="tlbar"></i></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<div class="desk">
+<section class="card">
+<h3>Monitor · pratinjau hasil edit</h3>
+<div class="monitor">
+<div class="mbar"><span class="dot" style="background:#e0574a"></span><span class="dot" style="background:#e9b44c"></span><span class="dot" style="background:#57b368"></span>
+<span class="mname">rekaman-layar-sintetis · 2560×1440</span><span style="margin-left:auto" class="tc" id="tc">00:00.0 / 00:44.0</span></div>
+<div class="screen" id="screen" title="Klik untuk menetapkan anchor zoom (0..1 dari kiri-atas)">
+<div class="zoomlayer" id="zoomlayer">
+<div class="win"><div class="tbar">terminal — tutorial alat AI</div><div class="body">
+Hari ini kita pasang alatnya, lalu jalankan prompt pertama.
+<div class="prompt">$ <b>install alat-edit</b><br>&gt; ketik prompt ini, lalu Enter</div>
+</div></div>
+<div class="side"><div>file proyek</div><div>pengaturan</div><div>ekspor</div></div>
+<div class="cam">KAMERA</div>
+</div>
+<div class="anchor" id="anchor" style="left:38%;top:42%"></div>
+<div class="subtitle" id="subtitle">Halo, hari ini kita pasang</div>
+</div></div>
+
+<div class="tl">
+<div class="ruler" id="ruler"></div>
+<div class="track"><span class="lab">ZOOM</span><div class="lane" id="lane-zoom"></div></div>
+<div class="track"><span class="lab">V1</span><div class="lane" id="lane-v1"><div class="playhead" id="playhead"></div></div></div>
+<div class="track"><span class="lab">SRT ≤5</span><div class="lane" id="lane-srt"></div></div>
+</div>
+
+<div class="stats">
+<div class="stat">Mentah<b id="st-raw">44,0 dtk</b></div>
+<div class="stat">Hasil edit<b id="st-edited">—</b></div>
+<div class="stat">Terpotong<b id="st-cut">—</b></div>
+<div class="stat">Cue SRT<b id="st-cues">—</b></div>
+<div class="stat">Zoom<b id="st-zooms">—</b></div>
+</div>
+
+<div class="controls">
+<button class="primary" id="play" type="button">▶ Putar hasil edit</button>
+<button id="autorules" type="button">Terapkan aturan potong</button>
+<button id="restore" type="button">Pulihkan semua</button>
+</div>
+<div class="controls">
+<label>pad-head <b class="tc" id="padh-v">0,35 dtk</b> <input type="range" id="padh" min="0" max="1" step="0.05" value="0.35"></label>
+<label>pad-tail <b class="tc" id="padt-v">0,55 dtk</b> <input type="range" id="padt" min="0" max="1.2" step="0.05" value="0.55"></label>
+</div>
+<p class="hint">Default terverifikasi: jeda <b>dirapatkan, bukan dibuang semua</b>
+(<span style="font-family:var(--mono)">--pad-head 0.35 --pad-tail 0.55 --style keep</span>, tanpa
+<span style="font-family:var(--mono)">--silence</span>) — potong sunyi total membuat demo layar melompat.
+Transkripsi: AssemblyAI <span style="font-family:var(--mono)">--language id --model universal-2</span> (di cap-course-edit, tidak dijalankan di sini).</p>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Terima proyek .shotbase/.cap/.cleanshotvideo</li><li>Edit per bagian: potong dan zoom</li><li>Tulis, lalu laporkan sebelum render</li><li>Subtitle SRT + chapter</li><li>Audio -14 LUFS, gabung, kompresi HEVC</li></ol>
-<div class="note"><b>Contoh pakai.</b> Rekaman tutorial 40 menit dipotong retake-nya, diberi subtitle 5 kata dan chapter, dinormalisasi -14 LUFS.</div>
-<div class="note"><b>Deviasi demo.</b> cap-course-edit yang dibutuhkan tidak ada di repo; demo adalah papan alur empat tahapnya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
+
+<aside class="card">
+<h3>Transkrip per kata · klik segmen untuk potong / pulihkan</h3>
+<p class="hint">Potongan ditaruh di waktu kata, bukan batas segmen. Selalu potong: penanda “cut” + take
+sebelumnya, retake, gagap, “test test”, dikte saat mengetik, gumaman tunggal ≤ −6 dB, bunyi dari
+<span style="font-family:var(--mono)">review.sounds.json</span>. Jebakan ASR: “kata palsu” ≥ 2,4 dtk di dekat
+retake wajib ditranskrip ulang potongan 10–15 dtk-nya sebelum diputuskan.</p>
+<div id="segs"></div>
+</aside>
+</div>
+
+<div class="grid2">
+<section class="card" id="zoomcard">
+<h3>Zoom prompt · manual 1,5×</h3>
+<p class="hint">Hanya saat prompt terbaca di layar, mulai dari kata pertama yang membahasnya. Jangan zoom
+output AI / dashboard / halaman harga kecuali langkah setup. Satu zoom per prompt; &gt; 50 dtk dipecah.
+Anchor 0..1 dari kiri-atas — <b>klik monitor</b> untuk menggeser anchor zoom terpilih.</p>
+<div class="tabs" id="zoomtabs"></div>
+<div class="controls" style="margin-top:0">
+<button id="zoomtoggle" type="button">Pratinjau zoom 1,5×</button>
+<span class="tc" id="anchor-v">anchor x=0,38 y=0,42</span>
+</div>
+<div class="controls">
+<label>Durasi zoom <b class="tc" id="zoomdur-v">7,8 dtk</b>
+<input type="range" id="zoomdur" min="2" max="90" step="0.1" value="7.8"></label>
+</div>
+<p class="hint" id="zoomwarn"></p>
+</section>
+
+<section class="card">
+<h3>Format aplikasi · terverifikasi Nov 2026 di sumber</h3>
+<div class="tabs" id="apptabs">
+<button type="button" data-app="shotbase" class="on">Shotbase .shotbase</button>
+<button type="button" data-app="cap">Cap .cap</button>
+<button type="button" data-app="cleanshot">CleanShot X .cleanshotvideo</button>
+</div>
+<div id="appinfo" style="font-size:14px;line-height:1.6"></div>
+</section>
+</div>
+
+<div class="grid2">
+<section class="card" id="srtcard">
+<h3>Subtitle SRT maks 5 kata + chapter</h3>
+<p class="hint">Nama produk diperbaiki lewat aturan regex per video (cek tiap “cloud”: hampir selalu
+maksudnya Claude, tapi periksa kasusnya). Kata yang tak terkonfirmasi tidak ditebak — masuk laporan.
+Chapter ±1 per 1,5 menit, judul pendek menyebut alat/langkah; di demo 44 dtk ini skalanya dipadatkan.</p>
+<label style="font-size:13px;color:var(--mut)">Aturan nama (regex → pengganti, satu per baris)</label>
+<textarea id="rules" rows="3" style="width:100%;margin:6px 0 10px">\bcloud\b → Claude
+\bkap\b → Cap</textarea>
+<div class="controls" style="margin-top:0">
+<button id="dlsrt" type="button">Unduh .srt</button>
+<button id="dlchap" type="button">Unduh chapter .txt</button>
+</div>
+<pre class="out" id="srtout"></pre>
+<pre class="out" id="chapout" style="max-height:140px"></pre>
+</section>
+
+<section class="card">
+<h3>Audio −14 LUFS · gabung · HEVC</h3>
+<p class="hint">Target −14 LUFS, true peak ≤ −1,5 dB (video lama ±−28 LUFS). Di Cap mic memuncak ±−4,5 dB
+pada −32 LUFS, jadi menaikkan di aplikasi akan clipping — naikkan saat merge. Shotbase: mic dinaikkan di
+proyek, cek sinkron harus 0 ms.</p>
+<div class="controls" style="margin-top:0">
+<label>Loudness masuk <b class="tc" id="lufs-v">−28 LUFS</b>
+<input type="range" id="lufs" min="-36" max="-10" step="0.5" value="-28"></label>
+</div>
+<div class="stats" style="margin-top:4px">
+<div class="stat">Gain ke −14<b id="st-gain">+14,0 dB</b></div>
+<div class="stat">Peak sesudah gain<b id="st-peak">—</b></div>
+</div>
+<p class="hint" id="peakwarn"></p>
+<div class="controls">
+<label>Resolusi ekspor <select id="res">
+<option value="1920x1080">1920×1080</option>
+<option value="2560x1440" selected>2560×1440</option>
+<option value="3840x2160">3840×2160</option></select></label>
+<span class="tc" id="hevc-v"></span>
+</div>
+<p class="hint" id="hevcnote"></p>
+<p class="hint">Merge: salin stream video bila codec/ukuran/fps sama, selain itu crop beberapa piksel
+dan/atau encode HEVC. Offset SRT gabungan = durasi video <b>terekspor</b> bagian sebelumnya (ffprobe),
+bukan panjang config. Proyek CleanShot ±17 GB, ekspor 4–9 GB: cek disk sebelum merge.</p>
+</section>
+</div>
+
+<div class="grid2">
+<section class="card" id="gatecard">
+<h3>Gerbang konfirmasi · sebelum menulis</h3>
+<p class="hint">Yang boleh ditanyakan hanya: kebijakan zoom video ini, offset kamera bila lag, dan siapa
+yang mengekspor. Sisanya default tetap. Tindakan berikut wajib “ya” jelas dulu:</p>
+<div id="gates"></div>
+<div class="controls">
+<button class="primary" id="write" type="button" disabled>Tulis + buat laporan</button>
+<button id="dlreport" type="button" disabled>Unduh laporan .md</button>
+</div>
+<p class="hint" id="gatehint"></p>
+</section>
+
+<section class="card">
+<h3>Laporan per bagian</h3>
+<p class="hint">Sesudah menulis: panjang sebelum → sesudah, tabel potongan (waktu rekaman, waktu edit,
+apa, kenapa), potongan terberani untuk dicek pertama, zoom + waktunya, backup dan cara memulihkan.</p>
+<div id="report"><p class="hint">Belum ditulis. Selesaikan gerbang konfirmasi di kiri.</p></div>
+</section>
+</div>
+
+<section class="card" style="margin-top:16px">
+<h3>MP4 lokal · bukti rantai edit, bukan hasil skill</h3>
+<p class="hint"><span style="font-family:var(--mono)">example.mp4</span> dirender lokal (FFmpeg + frame
+prosedural orisinal) meniru hasil akhir alur ini: potongan retake/penanda dibuang, zoom 1,5× di momen
+prompt, subtitle terbakar maks 5 kata, audio dinormalisasi loudnorm ke −14 LUFS / TP −1,5 dB, encode
+HEVC. Bukan ekspor Shotbase/Cap/CleanShot dan bukan keluaran cap-course-edit.</p>
+<video controls preload="metadata" poster="poster.jpg" src="example.mp4"></video>
+</section>
+
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/yt-tutor-video-edit">github.com/julianromli/ai-skills/skills/yt-tutor-video-edit</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/yt-tutor-video-edit.md.</footer>
+(clone dangkal 2026-12-16, HEAD 328d3d9; SKILL.md + references/app-formats.md dibaca sebagai teks,
+skrip sumber tidak dijalankan). Lisensi: tidak ada LICENSE eksplisit di root/folder — ringkasan orisinal
+Bahasa Indonesia + atribusi, teks/kode/aset sumber tidak disalin. Dossier:
+<span style="font-family:var(--mono)">research/yt-tutor-video-edit.md</span>.</footer>
+</div>
+
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const RAW=44.0;
+const segs=[
+ {id:1,a:0.0,b:6.2,text:"Halo, hari ini kita pasang alat edit video.",kind:"keep",why:"Pembuka bersih.",chapter:"Pembuka"},
+ {id:2,a:6.2,b:9.8,text:"Klik tombol ini— eh salah, ulangi dari awal.",kind:"retake",why:"Retake sebelum penanda cut."},
+ {id:3,a:9.8,b:10.6,text:"cut cut",kind:"marker",why:"Penanda cut yang diucapkan."},
+ {id:4,a:10.6,b:18.4,text:"Sekarang ketik prompt ini di terminal, lalu Enter.",kind:"prompt",why:"Momen prompt: kandidat zoom 1,5×.",zoom:{x:.38,y:.42}},
+ {id:5,a:18.4,b:21.0,text:"oke… gitu…",kind:"mutter",why:"Gumaman tunggal −9 dB (≤ −6 dB)."},
+ {id:6,a:21.0,b:29.5,text:"Tunggu prosesnya selesai, lalu cek hasilnya di sini.",kind:"keep",why:"Jeda di dalam dirapatkan pad 0,35/0,55.",chapter:"Jalankan prompt"},
+ {id:7,a:29.5,b:38.0,text:"Kalau cloud error, cek lagi nama modelnya di kap.",kind:"prompt",why:"Momen prompt + nama ASR salah dengar (cloud, kap).",zoom:{x:.34,y:.55}},
+ {id:8,a:38.0,b:44.0,text:"Selesai, sekarang ekspor lalu unggah videonya.",kind:"keep",why:"Penutup.",chapter:"Ekspor dan unggah"}
+];
+const CUTKINDS=["retake","marker","mutter"];
+let cut=new Set(segs.filter(s=>CUTKINDS.includes(s.kind)).map(s=>s.id));
+let selSeg=4, selZoom=4, zoomOn=false, playing=false, playT=0, raf=null, lastTs=0;
+const fmt=(t,d=1)=>t.toFixed(d).replace(".",",");
+const tc=t=>{const m=Math.floor(t/60),s=t-m*60;return String(m).padStart(2,"0")+":"+s.toFixed(1).padStart(4,"0")};
+const srtTc=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60),ms=Math.round((t%1)*1000);
+ return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":")+","+String(ms).padStart(3,"0")};
+const pads=()=>({h:+$("#padh").value,t:+$("#padt").value});
+function kept(){return segs.filter(s=>!cut.has(s.id))}
+/* edited timeline: kept speech + pad-head/tail retained at each join */
+function editedMap(){const p=pads(),map=new Map();let cur=0;const k=kept();
+ k.forEach((s,i)=>{if(i>0)cur+=p.h+p.t;map.set(s.id,{a:cur,b:cur+(s.b-s.a)});cur+=(s.b-s.a)});
+ return{map,total:cur}}
+function applyRules(text){let out=text;
+ $("#rules").value.split("\n").forEach(line=>{const m=line.split("→");if(m.length!==2)return;
+  try{out=out.replace(new RegExp(m[0].trim(),"gi"),m[1].trim())}catch(e){}});
+ return out}
+function cues(){const{map}=editedMap(),list=[];
+ kept().forEach(s=>{const words=applyRules(s.text).split(/\s+/),e=map.get(s.id),dur=e.b-e.a;
+  for(let i=0;i<words.length;i+=5){const part=words.slice(i,i+5);
+   list.push({a:e.a+dur*i/words.length,b:e.a+dur*Math.min(i+5,words.length)/words.length,text:part.join(" ")})}});
+ return list}
+function srtText(){return cues().map((c,i)=>(i+1)+"\n"+srtTc(c.a)+" --> "+srtTc(c.b)+"\n"+c.text).join("\n\n")+"\n"}
+function chapters(){const{map}=editedMap();
+ return kept().filter(s=>s.chapter).map(s=>{const t=map.get(s.id).a;
+  return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")+" "+s.chapter})}
+function renderSegs(){$("#segs").innerHTML=segs.map(s=>{
+ const isCut=cut.has(s.id);
+ const tag=isCut?'<span class="tag cut">POTONG</span>':(s.zoom?'<span class="tag zoom">ZOOM 1,5×</span>':'<span class="tag keep">SIMPAN</span>');
+ return `<div class="seg ${s.id===selSeg?"sel":""}" data-id="${s.id}" role="button" tabindex="0">
+  <div class="t">${tc(s.a)}<br>${tc(s.b)}<br>${fmt(s.b-s.a)} dtk</div>
+  <div><p>${s.text}</p><div class="why">${s.why}</div></div>${tag}</div>`}).join("");
+ $$("#segs .seg").forEach(el=>{const act=()=>{const id=+el.dataset.id;selSeg=id;
+   cut.has(id)?cut.delete(id):cut.add(id);render()};
+  el.addEventListener("click",act);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}})})}
+function renderTimeline(){const{total}=editedMap();
+ $("#ruler").innerHTML=[0,10,20,30,40].map(t=>`<span style="left:${t/RAW*100}%">${t}d</span>`).join("");
+ $("#lane-v1").querySelectorAll(".clip").forEach(e=>e.remove());
+ segs.forEach(s=>{const d=document.createElement("div");
+  d.className="clip "+(cut.has(s.id)?"cut":"keep")+(s.id===selSeg?" sel":"");
+  d.style.left=(s.a/RAW*100)+"%";d.style.width=((s.b-s.a)/RAW*100)+"%";
+  d.textContent="#"+s.id+" "+s.kind;d.title=s.text;
+  d.addEventListener("click",()=>{selSeg=s.id;render()});
+  $("#lane-v1").appendChild(d)});
+ $("#lane-zoom").innerHTML=segs.filter(s=>s.zoom&&!cut.has(s.id)).map(s=>
+  `<div class="clip zoom" style="left:${s.a/RAW*100}%;width:${(s.b-s.a)/RAW*100}%">1,5× @ ${fmt(s.zoom.x,2)},${fmt(s.zoom.y,2)}</div>`).join("");
+ const cs=cues(),scale=total>0?RAW/total:1;
+ $("#lane-srt").innerHTML=cs.map(c=>
+  `<div class="clip sub" style="left:${c.a*scale/RAW*100}%;width:${Math.max((c.b-c.a)*scale/RAW*100,1.2)}%" title="${c.text}">${c.text.split(" ").length} kata</div>`).join("");
+ const cutDur=segs.filter(s=>cut.has(s.id)).reduce((n,s)=>n+s.b-s.a,0);
+ $("#st-edited").textContent=fmt(total)+" dtk";
+ $("#st-cut").textContent=fmt(cutDur)+" dtk";
+ $("#st-cues").textContent=cs.length;
+ $("#st-zooms").textContent=segs.filter(s=>s.zoom&&!cut.has(s.id)).length;
+ $("#srtout").textContent=srtText();
+ $("#chapout").textContent=chapters().join("\n");
+ renderHevc(total)}
+function renderZoomTabs(){$("#zoomtabs").innerHTML=segs.filter(s=>s.zoom).map(s=>
+ `<button type="button" data-z="${s.id}" class="${s.id===selZoom?"on":""}">Prompt #${s.id} · ${tc(s.a)}</button>`).join("");
+ $$("#zoomtabs button").forEach(b=>b.addEventListener("click",()=>{selZoom=+b.dataset.z;syncZoom();renderZoomTabs()}))}
+function syncZoom(){const s=segs.find(x=>x.id===selZoom);
+ $("#anchor").style.left=(s.zoom.x*100)+"%";$("#anchor").style.top=(s.zoom.y*100)+"%";
+ $("#anchor-v").textContent=`anchor x=${fmt(s.zoom.x,2)} y=${fmt(s.zoom.y,2)}`;
+ $("#zoomdur").value=(s.b-s.a).toFixed(1);zoomDur();
+ const zl=$("#zoomlayer");
+ zl.style.transformOrigin=(s.zoom.x*100)+"% "+(s.zoom.y*100)+"%";
+ zl.style.transform=zoomOn?"scale(1.5)":"scale(1)";
+ $("#zoomtoggle").classList.toggle("on",zoomOn);
+ $("#zoomtoggle").textContent=zoomOn?"Zoom aktif 1,5× — matikan":"Pratinjau zoom 1,5×"}
+function zoomDur(){const d=+$("#zoomdur").value;$("#zoomdur-v").textContent=fmt(d)+" dtk";
+ $("#zoomwarn").innerHTML=d>50
+  ?`<b style="color:var(--red)">${fmt(d)} dtk &gt; 50 dtk:</b> pecah jadi ${Math.ceil(d/50)} zoom, satu per prompt yang terbaca.`
+  :`Dalam batas: satu zoom manual 1,5× untuk prompt ini, mulai di kata pertama yang membahasnya.`}
+$("#zoomtoggle").addEventListener("click",()=>{zoomOn=!zoomOn;syncZoom()});
+$("#zoomdur").addEventListener("input",zoomDur);
+$("#screen").addEventListener("click",e=>{const r=$("#screen").getBoundingClientRect();
+ const s=segs.find(x=>x.id===selZoom);
+ s.zoom.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+ s.zoom.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+ syncZoom();renderTimeline()});
+const APPS={
+ shotbase:`<b>Shotbase</b> — zoom manual <span style="font-family:var(--mono)">zoomMode:"manual", zoom:150, zoomAnchorX/Y</span>;
+ mic terpisah <span style="font-family:var(--mono)">microphone.m4a</span> dinaikkan di tempat (simpan
+ <span style="font-family:var(--mono)">microphone.original.m4a</span>); offset AAC 0,044 dtk itu priming encoder, jangan ditambah delay.
+ Sebelum menulis: aplikasi harus tertutup. I/O lewat cap-course-edit (tidak termasuk repo).`,
+ cap:`<b>Cap</b> — semua yang bisa lewat CLI wajib lewat CLI
+ (<span style="font-family:var(--mono)">cap-cli project config get|set, validate, export-preview, export</span>);
+ dokumen harus utuh, field yang hilang reset ke default. Trim di editor <b>tidak</b> menggeser zoom —
+ zoom sesudah potongan jadi telat sebesar potongannya. Mic per segmen; naikkan loudness saat merge, bukan di aplikasi.`,
+ cleanshot:`<b>CleanShot X</b> — <span style="font-family:var(--mono)">document.json</span>: clips[] berurutan,
+ zooms[] mode 1 = manual di position (mode 0 = ikuti kursor). Tanpa CLI/validasi: edit pertama versi baru
+ di clone yang dibuka dan dicek pemiliknya. video.mov 250–500 Mbps (±17 GB/proyek), ekspor H.264 67–107 Mbps.`};
+function renderApp(k){$("#appinfo").innerHTML=APPS[k];
+ $$("#apptabs button").forEach(b=>b.classList.toggle("on",b.dataset.app===k))}
+$$("#apptabs button").forEach(b=>b.addEventListener("click",()=>renderApp(b.dataset.app)));
+function renderAudio(){const v=+$("#lufs").value,gain=-14-v,peak=-4.5+gain;
+ $("#lufs-v").textContent=fmt(v,1).replace("-","−")+" LUFS";
+ $("#st-gain").textContent="+"+fmt(gain)+" dB";
+ $("#st-peak").textContent=fmt(peak).replace("-","−")+" dB";
+ $("#peakwarn").innerHTML=peak>-1.5
+  ?`<b style="color:var(--red)">Peak ${fmt(peak)} dB melewati −1,5 dBTP:</b> gain polos akan clipping. Pakai loudnorm dua pass (ukur, lalu terapkan terukur) saat merge — bukan slider volume aplikasi.`
+  :`Peak masih di bawah −1,5 dBTP sesudah gain.`}
+$("#lufs").addEventListener("input",renderAudio);
+function renderHevc(total){const res=$("#res").value,h=+res.split("x")[1];
+ const mbps=h<=1440?8:12,size=mbps*total/8,rawLo=67*total/8,rawHi=107*total/8;
+ $("#hevc-v").textContent=`HEVC ${mbps} Mbps @ ${res}`;
+ $("#hevcnote").innerHTML=`Hasil ±<b>${fmt(size)} MB</b> untuk ${fmt(total)} dtk, banding ekspor mentah
+ 67–107 Mbps ±${fmt(rawLo,0)}–${fmt(rawHi,0)} MB (8–9× lebih kecil, SSIM ≥ 0,99; cek durasi, decode penuh,
+ SSIM di 3 titik, simpan asli sampai pemilik menghapusnya). Encoder sumber
+ <span style="font-family:var(--mono)">hevc_videotoolbox</span> (macOS).`}
+$("#res").addEventListener("change",()=>renderTimeline());
+const GATES=[
+ ["Backup proyek dibuat (clone/copy) sebelum tulis pertama","Setiap file yang diganti disimpan; pemilik bisa revert."],
+ ["Aplikasi editor tertutup","Shotbase tidak berjalan; jendela Cap/CleanShot ditutup pemiliknya."],
+ ["Tulis pertama format aplikasi ini sudah di-“ya”-kan","Format baru tidak ditulis tanpa persetujuan jelas."],
+ ["Perubahan volume audio sudah di-“ya”-kan","Naik ke −14 LUFS mengubah suara; wajib persetujuan."],
+ ["Disk bebas ≥ 1,2× jumlah bagian yang digabung","Di bawah itu merge berhenti dan minta konfirmasi."]];
+$("#gates").innerHTML=GATES.map((g,i)=>`<label class="gate"><input type="checkbox" data-g="${i}">
+<span>${g[0]}<small>${g[1]}</small></span></label>`).join("");
+function gateState(){const n=$$("#gates input:checked").length;
+ $("#write").disabled=n<GATES.length;
+ $("#gatehint").textContent=n<GATES.length?`Gerbang ${n}/${GATES.length} — menulis terkunci sampai semua terkonfirmasi.`
+  :"Semua gerbang terkonfirmasi. Menulis di demo ini hanya membuat laporan lokal."}
+$$("#gates input").forEach(c=>c.addEventListener("change",gateState));
+let reportMd="";
+$("#write").addEventListener("click",()=>{const{map,total}=editedMap();
+ const cuts=segs.filter(s=>cut.has(s.id));
+ const bold=cuts.slice().sort((a,b)=>(b.b-b.a)-(a.b-a.a))[0];
+ const rows=cuts.map(s=>`<tr><td>${tc(s.a)}–${tc(s.b)}</td><td>—</td><td>“${s.text}”</td><td>${s.why}</td></tr>`).join("");
+ const zooms=segs.filter(s=>s.zoom&&!cut.has(s.id)).map(s=>
+  `<li>Prompt #${s.id}: edit ${tc(map.get(s.id).a)}–${tc(map.get(s.id).b)}, 1,5× anchor ${fmt(s.zoom.x,2)},${fmt(s.zoom.y,2)}</li>`).join("");
+ $("#report").innerHTML=`<p style="margin:0 0 8px"><b>${fmt(RAW)} dtk → ${fmt(total)} dtk</b> ·
+  ${cuts.length} potongan · ${cues().length} cue SRT · chapter ${chapters().length}</p>
+  <table><tr><th>Waktu rekaman</th><th>Waktu edit</th><th>Apa</th><th>Kenapa</th></tr>${rows||'<tr><td colspan="4">Tidak ada potongan.</td></tr>'}</table>
+  <p style="font-size:14px;line-height:1.55"><b>Potongan terberani, cek pertama:</b>
+  ${bold?`#${bold.id} ${tc(bold.a)}–${tc(bold.b)} “${bold.text}” (${bold.why})`:"tidak ada."}</p>
+  <ul style="font-size:14px;line-height:1.6;margin:6px 0;padding-left:20px">${zooms}</ul>
+  <p class="hint">Backup: clone proyek sebelum tulis pertama; pulihkan dengan menyalin kembali file asli
+  yang disimpan. Kata tak terkonfirmasi: tidak ada di data sintetis ini (di pekerjaan nyata daftar di sini, jangan ditebak).</p>`;
+ reportMd=`# Laporan edit (demo sintetis)\n\n${fmt(RAW)} dtk -> ${fmt(total)} dtk\n\n`+
+  cuts.map(s=>`- potong ${tc(s.a)}-${tc(s.b)} "${s.text}" — ${s.why}`).join("\n")+
+  `\n\nChapter:\n`+chapters().join("\n")+"\n";
+ $("#dlreport").disabled=false});
+function download(name,text){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$("#dlsrt").addEventListener("click",()=>download("tutorial-sintetis.srt",srtText()));
+$("#dlchap").addEventListener("click",()=>download("chapter.txt",chapters().join("\n")+"\n"));
+$("#dlreport").addEventListener("click",()=>download("laporan-edit.md",reportMd));
+$("#autorules").addEventListener("click",()=>{cut=new Set(segs.filter(s=>CUTKINDS.includes(s.kind)).map(s=>s.id));render()});
+$("#restore").addEventListener("click",()=>{cut=new Set();render()});
+["padh","padt"].forEach(id=>$("#"+id).addEventListener("input",()=>{
+ $("#padh-v").textContent=fmt(+$("#padh").value,2)+" dtk";
+ $("#padt-v").textContent=fmt(+$("#padt").value,2)+" dtk";renderTimeline()}));
+$("#rules").addEventListener("input",renderTimeline);
+/* playback over edited timeline */
+function cueAt(t){return cues().find(c=>t>=c.a&&t<c.b)}
+function segAtEdited(t){const{map}=editedMap();
+ return kept().find(s=>{const e=map.get(s.id);return t>=e.a&&t<e.b})}
+function tick(ts){if(!playing)return;const{total}=editedMap();
+ if(lastTs)playT+=(ts-lastTs)/1000;lastTs=ts;
+ if(playT>=total){playT=total;stopPlay()}
+ $("#playhead").style.left=(total?playT/total*100:0)+"%";
+ $("#tc").textContent=tc(playT)+" / "+tc(total)+" (edit)";
+ const c=cueAt(playT);$("#subtitle").textContent=c?c.text:"";
+ const s=segAtEdited(playT);const wantZoom=!!(s&&s.zoom);
+ if(wantZoom&&selZoom!==s.id){selZoom=s.id;renderZoomTabs()}
+ if(wantZoom!==zoomOn){zoomOn=wantZoom;syncZoom()}
+ if(playing)raf=requestAnimationFrame(tick)}
+function stopPlay(){playing=false;lastTs=0;$("#play").textContent="▶ Putar hasil edit";
+ if(raf)cancelAnimationFrame(raf)}
+$("#play").addEventListener("click",()=>{if(playing){stopPlay();return}
+ const{total}=editedMap();if(playT>=total)playT=0;
+ playing=true;lastTs=0;$("#play").textContent="⏸ Jeda";raf=requestAnimationFrame(tick)});
+function render(){renderSegs();renderTimeline();renderZoomTabs();syncZoom()}
+render();renderApp("shotbase");renderAudio();gateState();
+/* QA presets via hash: #zoom #report */
+if(location.hash==="#zoom"){zoomOn=true;syncZoom()}
+
+if(location.hash==="#report"){$$("#gates input").forEach(c=>c.checked=true);gateState();
+ $("#write").click()}
 </script></body></html>

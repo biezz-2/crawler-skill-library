@@ -1,126 +1,543 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Faiz Editorial Film Edit — demo CSL</title><style>
-:root{--paper:#ece7db;--ink:#1c1a17;--acc:#8a3324;--acc2:#e9b44c;--card:#faf6ec;--line:#d3c9b2;--mut:#6b6252;--stage:#17171c;--stageink:#f4efe4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>Faiz Editorial Film Edit — demo CSL (rekreasi gaya)</title>
+<style>
+:root{
+ --ink:#211e1c; --cream:#f4f0e7; --paper:#e7e0d2; --ochre:#b28f4d; --oxide:#99402f;
+ --page:#ece7db; --card:#faf6ec; --line:#d3c9b2; --mut:#6b6252;
+ --sans:"Helvetica Neue",Helvetica,"Liberation Sans",Arial,sans-serif;
+ --serif:Didot,"Playfair Display",Georgia,"Liberation Serif",serif;
+ --mono:Menlo,"Liberation Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans)}
+header,main,footer{max-width:1240px;margin:auto;padding:20px 28px}
+header{padding-bottom:4px}
+.cat{font:700 11px var(--mono);letter-spacing:.18em;color:var(--oxide);text-transform:uppercase}
+.badge{font:600 11px var(--mono);border:1px solid var(--oxide);color:var(--oxide);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,46px);margin:8px 0 6px;line-height:1.04}
+h1 em{font-style:italic}
+.sub{color:var(--mut);max-width:920px;line-height:1.55;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:20px;padding-top:16px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+
+/* ---------- film stage ---------- */
+.stagewrap{background:#17171c;border-radius:16px;padding:14px;box-shadow:0 18px 44px rgba(20,16,10,.22)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;margin:auto;overflow:hidden;border-radius:6px;background:#2a2723;container-type:inline-size;--fs:1}
+.stage.f916{aspect-ratio:9/16;max-width:400px;--fs:1.55}
+.stage.f45{aspect-ratio:4/5;max-width:560px;--fs:1.28}
+.stage.f54{aspect-ratio:5/4;max-width:700px;--fs:1.12}
+.layer{position:absolute;inset:0}
+.layer svg{width:100%;height:100%;display:block}
+#grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay;z-index:40}
+.bloom{position:absolute;inset:0;pointer-events:none;z-index:30;background:
+ radial-gradient(38% 30% at 78% 18%,rgba(255,244,214,.34),transparent 70%),
+ radial-gradient(30% 26% at 16% 12%,rgba(255,240,210,.20),transparent 70%);filter:blur(6px)}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:31;background:radial-gradient(115% 100% at 50% 42%,transparent 62%,rgba(10,8,6,.28))}
+.kword{position:absolute;z-index:10;color:var(--cream);font-family:var(--sans);font-weight:700;letter-spacing:-.03em;line-height:.98;text-shadow:0 2px 14px rgba(0,0,0,.55),0 0 34px rgba(0,0,0,.38);white-space:nowrap;will-change:transform,opacity,filter}
+.kword.serif{font-family:var(--serif);font-weight:500;font-style:italic;letter-spacing:0}
+.kword.ink{color:var(--ink);text-shadow:none}
+.kword.oxide{color:var(--oxide);text-shadow:none}
+#presenterLayer{z-index:20;pointer-events:none}
+#panelLayer{z-index:15}
+#fullLayer{z-index:5}
+#collageLayer{z-index:5}
+#roomLayer{z-index:1}
+#numeral{z-index:25}
+.mono-label{position:absolute;z-index:26;line-height:1.5;font-family:var(--mono);letter-spacing:.12em;color:var(--cream);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.mono-label.ink{color:var(--ink);text-shadow:none}
+.card-label{position:absolute;z-index:26;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:700;letter-spacing:-.02em;padding:.32em .55em;box-shadow:0 10px 28px rgba(20,16,10,.25)}
+#caption{position:absolute;left:0;right:0;top:90.5%;transform:translateY(-100%);z-index:35;text-align:center;
+ font-family:var(--sans);font-weight:500;color:var(--cream);text-shadow:0 2px 9px rgba(0,0,0,.78),0 0 26px rgba(0,0,0,.62),0 1px 3px rgba(0,0,0,.8);padding:0 6%}
+#caption .w{opacity:.52;transition:opacity .12s}
+#caption .w.on{opacity:1}
+#caption .w.acc{font-family:var(--serif);font-style:italic;font-weight:500}
+#caption.inkcap{color:var(--ink);text-shadow:0 1px 10px rgba(244,240,231,.8)}
+.safe{position:absolute;inset:5% 6%;border:1px dashed rgba(244,240,231,.0);z-index:36;pointer-events:none}
+
+/* ---------- controls ---------- */
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--cream)}
+button{font:600 13px var(--sans);padding:8px 15px;border-radius:99px;border:1.5px solid var(--ochre);background:var(--ochre);color:#171310;cursor:pointer}
+button.ghost{background:transparent;color:var(--cream);border-color:rgba(244,240,231,.45)}
+button[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:#171310}
+button:hover{filter:brightness(1.07)}
+.controls .sep{width:1px;height:22px;background:rgba(244,240,231,.25);margin:0 2px}
+.tc{font:700 12px var(--mono);letter-spacing:.06em;color:var(--cream);opacity:.9}
+.scrub{position:relative;flex:1 1 100%;height:26px;margin-top:2px}
+.scrub input{width:100%;accent-color:var(--ochre);margin:0}
+.marks{position:absolute;left:0;right:0;top:16px;height:8px;pointer-events:none}
+.marks i{position:absolute;width:2px;height:8px;background:rgba(244,240,231,.55)}
+.scenes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.scenes button{padding:5px 11px;font-size:12px}
+
+/* ---------- side panel ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.panel h3{margin:0 0 10px;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--oxide)}
+ol.flow{margin:0;padding-left:20px;line-height:1.5}
+ol.flow li{margin:6px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
+.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.note a{color:var(--oxide)}
+table.params{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45}
+table.params td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.params td:first-child{font-family:var(--mono);font-size:11.5px;color:var(--oxide);padding-right:10px;white-space:nowrap}
+.swatches{display:flex;gap:6px;margin:4px 0 8px}
+.swatches div{flex:1;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.14);display:grid;place-items:end center;font:700 9px var(--mono);padding-bottom:3px}
+footer{color:var(--mut);font-size:13px;line-height:1.6;padding-top:2px}
+footer a{color:var(--oxide)}
+body.stageonly{background:#000}
+body.stageonly header,body.stageonly footer,body.stageonly .panelcol,body.stageonly .controls,body.stageonly .scenes{display:none}
+body.stageonly main{max-width:none;padding:0}
+body.stageonly .grid{grid-template-columns:1fr;padding:0}
+body.stageonly .stagewrap{border-radius:0;padding:0;box-shadow:none;background:#000}
+body.stageonly .stage{border-radius:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><span class="cat">video · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Faiz Editorial Film Edit</h1><p class="sub">Mengedit video talking-head jadi film editorial arsip lembut: B-roll arsip B&amp;W terang, kolase kertas sobek, split presenter, teks kinetik di belakang presenter, grain dan bloom ringan, caption bertiming kata, SFX transisi, dirender GPU dengan raea. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Editorial arsip · mesin raea · GPU</div>
-<h2>Presenter di atas arsip hitam-putih</h2>
+<h1>Faiz Editorial <em>Film Edit</em></h1>
+<p class="sub">Rekreasi gaya skill-nya sebagai film 18 detik yang bisa diputar: presenter talking-head, kata kinetik
+yang lewat <b>di belakang presenter</b>, split panel arsip B&amp;W terang yang masuk dari samping, B-roll arsip
+layar penuh, kolase kertas sobek, caption bertiming kata, grain halus per frame, bloom lembut, dan SFX transisi
+prosedural. Parameter visual diambil dari <span style="font-family:var(--mono);font-size:.92em">templates/style.json</span>
+sumber; semua gambar, teks, dan suara di sini orisinal — aset referensi sumber tidak disalin.</p></header>
 
-<div class="film"><div class="frame" style="background:#2b2b30;color:#f4efe4"><span>SCENE 01</span><span>B-roll arsip<br><span style="opacity:.75;font-weight:400">B&amp;W terang, kolase kertas sobek</span></span></div><div class="frame" style="background:#e8e2d4;color:#1c1a17"><span>SCENE 02</span><span>Split presenter<br><span style="opacity:.75;font-weight:400">teks kinetik di belakang presenter</span></span></div><div class="frame" style="background:#8a3324;color:#f4efe4"><span>SCENE 03</span><span>Caption per kata<br><span style="opacity:.75;font-weight:400">timing kata, grain + bloom ringan</span></span></div><div class="frame" style="background:#31435c;color:#f4efe4"><span>SCENE 04</span><span>SFX transisi<br><span style="opacity:.75;font-weight:400">suara potong yang disengaja</span></span></div></div><div class="tl"><i id="tlbar"></i></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main><div class="grid">
+<section class="stagewrap" aria-label="Pemutar film editorial">
+ <div class="stage" id="stage">
+  <div class="layer" id="roomLayer"></div>
+  <div class="layer" id="fullLayer"></div>
+  <div class="layer" id="collageLayer"></div>
+  <div id="kwords"></div><div id="kwordsFront" style="position:absolute;inset:0;z-index:22;pointer-events:none"></div>
+  <div class="layer" id="panelLayer"></div>
+  <div class="layer" id="presenterLayer"></div>
+  <div class="kword serif" id="numeral">3</div>
+  <div class="mono-label" id="credit"></div>
+  <div class="card-label" id="cardLabel">Studio Arsip,</div>
+  <div class="bloom" id="bloom"></div><div class="vig"></div>
+  <div id="caption"></div>
+  <canvas id="grain" width="480" height="270"></canvas>
+ </div>
+ <div class="controls">
+  <button id="play" type="button">Putar</button>
+  <button id="restart" type="button" class="ghost">Ulang</button>
+  <span class="tc" id="tc">00:00.0 / 00:18.0</span>
+  <span class="sep"></span>
+  <button type="button" class="ghost fmt" data-fmt="" aria-pressed="true">16:9 master</button>
+  <button type="button" class="ghost fmt" data-fmt="f916" aria-pressed="false">9:16</button>
+  <button type="button" class="ghost fmt" data-fmt="f45" aria-pressed="false">4:5</button>
+  <button type="button" class="ghost fmt" data-fmt="f54" aria-pressed="false">5:4</button>
+  <span class="sep"></span>
+  <button type="button" class="ghost tog" id="togGrain" aria-pressed="true">Grain</button>
+  <button type="button" class="ghost tog" id="togBloom" aria-pressed="true">Bloom</button>
+  <button type="button" class="ghost tog" id="togCap" aria-pressed="true">Caption</button>
+  <button type="button" class="ghost tog" id="togSfx" aria-pressed="false">SFX</button>
+  <div class="scrub"><input id="scrub" type="range" min="0" max="18" step="0.01" value="0" aria-label="Geser waktu">
+  <div class="marks" id="marks"></div></div>
+ </div>
+ <div class="scenes" id="sceneBtns"></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Pengguna pertama: setup dulu</li><li>Wawancara proyek tiap edit baru</li><li>Pelajari gaya dari referensi</li><li>Bangun edit (termasuk format 9:16, 4:5, 5:4)</li><li>Periksa ekspor itu sendiri, lalu deliver</li></ol>
-<div class="note"><b>Contoh pakai.</b> Video presenter 3 menit diubah jadi film arsip dengan teks di belakang pembicara dan caption per kata.</div>
-<div class="note"><b>Deviasi demo.</b> Mesin raea dan aset referensi (video/foto/SFX ±39 MB) tidak disalin/dijalankan; demo adalah papan cerita empat lapis gayanya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin; model YuNet di engine/models berlisensi MIT (LICENSE.yunet.txt) [VERIFIED]</div>
-</aside></div></main>
+
+<div class="panelcol">
+<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow">
+<li><b>Pengguna pertama:</b> cek lingkungan read-only, setup dengan izin per instalasi (macOS Apple Silicon, raea, font sistem).</li>
+<li><b>Wawancara proyek</b> tiap edit baru, 3 ronde: footage/platform/caption → pesan/ejaan/B-roll/aset → SFX/mask. Brief dikonfirmasi sebelum mulai.</li>
+<li><b>Pelajari gaya</b> dari style guide + 4 foto + 4 video referensi; gerak dinilai dari MP4, bukan still.</li>
+<li><b>Bangun edit:</b> transkrip per kata → rencana scene → timeline.json → mask orang → test stills momen sulit → SFX → render GPU raea, encode + cek ffmpeg.</li>
+<li><b>Format lain</b> 9:16 / 4:5 / 5:4 dari master yang disetujui: reframe face-tracking, split jadi cut layar penuh, teks ditata ulang ke safe area.</li>
+<li><b>Periksa ekspor itu sendiri</b> frame demi frame di sekitar tiap potongan, lalu deliver MP4 + proyek + SRT + CREDITS.md.</li>
+</ol>
+<div class="note"><b>Contoh pakai.</b> Rekaman presenter 81–105 detik diubah jadi film arsip: ucapan, urutan klip,
+durasi, dan format sumber tetap; yang berubah hanya lapisan editorialnya.</div></aside>
+
+<aside class="panel"><h3>Parameter gaya (style.json sumber)</h3>
+<div class="swatches">
+<div style="background:#211e1c;color:#f4f0e7">ink</div>
+<div style="background:#f4f0e7">cream</div>
+<div style="background:#e7e0d2">paper</div>
+<div style="background:#b28f4d;color:#171310">ochre</div>
+<div style="background:#99402f;color:#f4f0e7">oxide</div></div>
+<table class="params">
+<tr><td>font</td><td>Helvetica Neue (sans) · Didot + italic (serif) · Menlo (mono) — tiga peran, tidak lebih</td></tr>
+<tr><td>bw</td><td>black 0,075 · white 0,955 · gamma 0,86 — B&amp;W terang netral, tanpa split-toning</td></tr>
+<tr><td>bloom</td><td>threshold 0,72 · knee 0,18 · amount 0,16 · sigma 6/22, sebelum grain</td></tr>
+<tr><td>grain</td><td>halus monokrom, pola baru tiap frame: insert 0,034 · collage 0,028 · presenter 0,011</td></tr>
+<tr><td>type motion</td><td>masuk 0,38 dtk · keluar 0,22 dtk · rise 0,3 em · blur 9px · drift 5px/dtk · stepped 12 fps</td></tr>
+<tr><td>split</td><td>panel masuk 0,42 dtk, keluar 0,36 dtk, hanya di samping presenter</td></tr>
+<tr><td>caption</td><td>sans medium, aksen serif italic, ukuran 50 @1440, y 0,905, fade 0,12/0,14</td></tr>
+<tr><td>sfx</td><td>24 klip whoosh/shutter/click; level halus ≈14 dB di bawah suara</td></tr>
+</table>
+<div class="note">Di demo ini font dirender dengan padanan lokal (Liberation Sans/Serif/Mono bila
+Helvetica Neue/Didot/Menlo tidak ada) — substitusi dicatat sesuai aturan style guide sumber.</div></aside>
+
+<aside class="panel"><h3>Deviasi demo</h3>
+<div class="note" style="border:0;margin:0;padding:0">Mesin raea (macOS/GPU), model mask BiRefNet/YuNet, dan
+±39 MB aset referensi (4 video reel kreator lain, 4 foto, 24 SFX) <b>tidak disalin dan tidak dijalankan</b>:
+lisensinya tidak eksplisit dan README sumber melarang memakai referensi itu ke dalam edit. Presenter, ruang,
+arsip CRT/mesin tik, dan kolase di sini digambar prosedural orisinal; urutan lapis latar → teks → presenter
+meniru hasil mask, bukan mask sungguhan. Tidak ada suara ucapan; caption menampilkan naskah demo dan SFX
+disintesis WebAudio. Format 9:16/4:5/5:4 di sini reframe CSS, bukan face-tracking YuNet.</div>
+<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit di folder skill (tanpa LICENSE) — entri ini
+ringkasan + rekreasi orisinal dengan atribusi; model YuNet di engine/models berlisensi MIT.</div></aside>
+</div>
+</div></main>
+
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/faiz-editorial-film-edit">github.com/julianromli/ai-skills/skills/faiz-editorial-film-edit</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/faiz-editorial-film-edit.md.</footer>
+(dibaca ulang 2026-12-16). Demo implementasi orisinal perpustakaan; bukan salinan kode/teks/aset sumber.
+Dossier: research/faiz-editorial-film-edit.md · MP4 lokal: example.mp4 di folder demo ini.</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+const $=s=>document.querySelector(s);
+const DUR=18, FPS=24;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const easeIO=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;          // soft accel/decel
+const easeOut=k=>1-Math.pow(1-k,3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);                    // 0..1 across a..b
+const step12=t=>Math.floor(t*12)/12;                          // stepped text motion 12 fps
+
+/* ================= procedural artwork (original SVG) ================= */
+function books(x,y,w,h,n,seed){let s="",r=seed;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+ const cols=["#5b4a3a","#71563e","#46392e","#7d6a4f","#5e3b33","#3f4a42","#8a7554","#54423a"];
+ let cx=x;for(let i=0;i<n&&cx<x+w-8;i++){const bw=9+rnd()*15,bh=h*(.72+rnd()*.28);
+  s+=`<rect x="${cx.toFixed(1)}" y="${(y+h-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${cols[i%cols.length]}"/>`+
+     `<rect x="${(cx+2).toFixed(1)}" y="${(y+h-bh+7).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="2.4" fill="rgba(244,240,231,.35)"/>`;
+  cx+=bw+2.2;}return s;}
+const ROOM=`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a423a"/><stop offset=".62" stop-color="#3a342e"/><stop offset="1" stop-color="#2b2621"/></linearGradient>
+<radialGradient id="lampg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9bd" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#wall)"/>
+<rect y="592" width="1280" height="128" fill="#241f1a"/><rect y="586" width="1280" height="7" fill="#171310"/>
+<!-- bookshelf right -->
+<g><rect x="952" y="58" width="292" height="534" fill="#241d17"/><rect x="966" y="72" width="264" height="506" fill="#2e261e"/>
+${[0,1,2,3].map(i=>`<rect x="966" y="${196+i*126}" width="264" height="9" fill="#1c1611"/>`).join("")}
+${books(974,84,248,104,15,12345)}${books(974,210,248,104,15,777)}${books(974,336,248,104,15,31337)}${books(974,462,150,104,9,999)}
+<rect x="1146" y="486" width="66" height="80" rx="3" fill="#6b5636"/><circle cx="1179" cy="516" r="17" fill="none" stroke="#e7e0d2" stroke-width="3"/><path d="M1179 516 L1179 503 M1179 516 L1189 522" stroke="#e7e0d2" stroke-width="3"/></g>
+<!-- framed print + plant left -->
+<g><rect x="86" y="86" width="168" height="212" fill="#191410"/><rect x="96" y="96" width="148" height="192" fill="#d9d0ba"/>
+<circle cx="170" cy="162" r="38" fill="none" stroke="#99402f" stroke-width="4"/><path d="M112 262 Q170 196 228 262" fill="none" stroke="#211e1c" stroke-width="5"/>
+<rect x="118" y="118" width="104" height="5" fill="#211e1c" opacity=".65"/></g>
+<g stroke="#33402f" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M150 470 Q96 396 62 402 M150 470 Q128 378 88 352 M150 470 Q168 372 214 340 M150 470 Q206 410 252 414 M150 470 Q150 386 150 330"/></g>
+<g fill="#42563c"><ellipse cx="60" cy="400" rx="30" ry="13" transform="rotate(-24 60 400)"/><ellipse cx="86" cy="348" rx="32" ry="13" transform="rotate(-48 86 348)"/>
+<ellipse cx="218" cy="336" rx="32" ry="13" transform="rotate(42 218 336)"/><ellipse cx="256" cy="412" rx="30" ry="13" transform="rotate(18 256 412)"/><ellipse cx="150" cy="324" rx="13" ry="32"/></g>
+<path d="M112 470 h76 l-9 74 h-58 Z" fill="#7a4a36"/><rect x="104" y="462" width="92" height="14" rx="3" fill="#8a5a42"/>
+<rect x="140" y="544" width="8" height="52" fill="#171310"/><rect x="96" y="592" width="108" height="7" fill="#171310"/>
+<!-- lamp -->
+<circle cx="1066" cy="120" r="170" fill="url(#lampg)"/>
+<path d="M1032 128 h68 l14 52 h-96 Z" fill="#e8dcc0"/><rect x="1062" y="180" width="8" height="120" fill="#171310"/>
+<!-- chair back behind presenter -->
+<path d="M470 720 V470 q0-56 56-56 h228 q56 0 56 56 v250 Z" fill="#d8d2c4"/>
+<path d="M470 720 V470 q0-56 56-56 h228 q56 0 56 56 v250" fill="none" stroke="#b7ae9c" stroke-width="4"/>
+</svg>`;
+
+function plaid(id){return `<defs><pattern id="${id}" width="46" height="46" patternUnits="userSpaceOnUse">
+<rect width="46" height="46" fill="#8c4a42"/><rect width="23" height="46" fill="#7c3e38"/><rect width="46" height="23" fill="#83423c" opacity=".75"/>
+<path d="M0 11H46M0 34H46M11 0V46M34 0V46" stroke="#e7d9c8" stroke-width="2" opacity=".5"/>
+<path d="M0 22H46M22 0V46" stroke="#3a2622" stroke-width="3" opacity=".55"/></pattern></defs>`;}
+/* presenter cut-out: layer order bg -> kinetic text -> presenter = mask result */
+const PRESENTER=`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${plaid("plaid")}
+<g id="presG">
+<!-- hair back -->
+<path d="M548 720 V330 q-6-150 92-168 q98 18 92 168 v390 Z" fill="#2e211b"/>
+<!-- torso / plaid shirt -->
+<path d="M452 720 q4-168 66-216 q52-40 122-40 q70 0 122 40 q62 48 66 216 Z" fill="url(#plaid)"/>
+<path d="M596 462 h88 l-14 258 h-60 Z" fill="#f1ece0"/>
+<path d="M596 462 l44 52 44-52 l-16-14 h-56 Z" fill="#e2b596"/>
+<!-- arms -->
+<path d="M478 540 q-34 96 6 150 l44-16 q-26-58-8-118 Z" fill="url(#plaid)"/>
+<g id="armR"><path d="M802 540 q44 84 22 150 l-46-12 q16-62-6-122 Z" fill="url(#plaid)"/>
+<ellipse cx="792" cy="692" rx="26" ry="20" fill="#e2b596"/></g>
+<!-- neck + face -->
+<rect x="618" y="402" width="44" height="66" rx="16" fill="#d9a87f"/>
+<ellipse cx="640" cy="316" rx="86" ry="104" fill="#e8bb97"/>
+<!-- hair front -->
+<path d="M552 330 q-10-168 88-176 q98 8 88 176 q-4-96-40-128 q-48-26-96 0 q-36 32-40 128Z" fill="#33241d"/>
+<path d="M552 330 q2 120-14 190 l40 6 q14-104 8-196Z M728 330 q-2 120 14 190 l-40 6 q-14-104-8-196Z" fill="#33241d"/>
+<!-- glasses + eyes + brows -->
+<g fill="none" stroke="#211e1c" stroke-width="6"><rect x="566" y="296" width="62" height="48" rx="14"/><rect x="652" y="296" width="62" height="48" rx="14"/><path d="M628 312 h24"/></g>
+<circle cx="597" cy="320" r="6" fill="#211e1c"/><circle cx="683" cy="320" r="6" fill="#211e1c"/>
+<path d="M572 282 q24-10 48-2 M660 280 q24-8 48 2" stroke="#33241d" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M640 330 q-6 26 4 34" stroke="#c68f66" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse id="mouth" cx="640" cy="392" rx="17" ry="6" fill="#9c5548"/>
+<ellipse cx="578" cy="362" rx="17" ry="9" fill="#d98d6f" opacity=".45"/><ellipse cx="702" cy="362" rx="17" ry="9" fill="#d98d6f" opacity=".45"/>
+<!-- mic in left hand -->
+<g transform="rotate(14 512 612)"><rect x="500" y="612" width="24" height="108" rx="10" fill="#211e1c"/>
+<circle cx="512" cy="588" r="34" fill="#2c2c30"/><path d="M484 572 q28-16 56 0 M480 590 h64 M486 608 q26 14 52 0" stroke="#55565c" stroke-width="4" fill="none"/></g>
+<ellipse cx="512" cy="664" rx="27" ry="21" fill="#e2b596"/>
+</g></svg>`;
+
+/* bright neutral B&W archive: CRT + cables + patch wall (split panel) */
+function bwDefs(id){return `<defs><linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e9e9e6"/><stop offset=".55" stop-color="#cfcfca"/><stop offset="1" stop-color="#a9a9a2"/></linearGradient>
+<radialGradient id="${id}scr" cx=".42" cy=".38" r=".85"><stop offset="0" stop-color="#f7f7f2"/><stop offset=".6" stop-color="#c9cdc9"/><stop offset="1" stop-color="#8f948f"/></radialGradient></defs>`;}
+const CRT=`<svg viewBox="0 0 640 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bwDefs("c")}
+<rect width="640" height="720" fill="url(#cbg)"/>
+<g opacity=".5" fill="#7c7c76">${Array.from({length:9},(_,r)=>Array.from({length:12},(_,c)=>`<circle cx="${36+c*52}" cy="${44+r*40}" r="5"/>`).join("")).join("")}</g>
+<g stroke="#4c4c48" stroke-width="6" fill="none" opacity=".65">
+<path d="M84 0 Q70 220 96 430 Q112 560 84 700"/><path d="M556 0 Q572 230 544 440 Q528 570 556 700"/>
+<path d="M150 0 Q138 120 152 210"/><path d="M492 0 Q504 120 490 210"/></g>
+<g fill="#3c3c38"><rect x="86" y="424" width="20" height="34" rx="4"/><rect x="534" y="434" width="20" height="34" rx="4"/></g>
+<g><rect x="150" y="196" width="340" height="288" rx="26" fill="#dcdcd4" stroke="#8a8a82" stroke-width="3"/>
+<rect x="176" y="222" width="288" height="216" rx="18" fill="url(#cscr)"/>
+<g font-family="Menlo,monospace" font-size="17" fill="#3c403c"><text x="198" y="262">&gt; ARSIP_1984</text><text x="198" y="292">MEMUAT PITA…</text><text x="198" y="322">OK</text></g>
+<rect x="198" y="344" width="180" height="10" fill="#6d726d"/><rect x="198" y="344" width="128" height="10" fill="#2e322e"/>
+<circle cx="428" cy="462" r="9" fill="#55554f"/><rect x="196" y="454" width="120" height="12" rx="6" fill="#a8a8a0"/></g>
+<g><rect x="196" y="512" width="248" height="26" rx="6" fill="#c4c4ba"/><path d="M216 538 h208 l22 62 H194Z" fill="#d8d8ce" stroke="#8a8a82" stroke-width="3"/>
+<g fill="#55554f">${Array.from({length:3},(_,r)=>Array.from({length:11},(_,c)=>`<rect x="${222+c*18}" y="${552+r*15}" width="13" height="9" rx="2"/>`).join("")).join("")}</g></g>
+<rect y="648" width="640" height="72" fill="#8f8f88"/><rect y="648" width="640" height="6" fill="#f2f2ec" opacity=".6"/>
+</svg>`;
+
+/* full-frame B&W archive: typewriter keys + paper (bright) */
+const TYPEWRITER=`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bwDefs("t")}
+<rect width="1280" height="720" fill="url(#tbg)"/>
+<g transform="rotate(-2 640 300)"><rect x="430" y="36" width="420" height="470" fill="#f4f4ee" stroke="#b9b9b0" stroke-width="2"/>
+<g fill="#8b8b83"><rect x="478" y="96" width="230" height="13"/><rect x="478" y="132" width="324" height="8" opacity=".65"/>
+<rect x="478" y="156" width="300" height="8" opacity=".65"/><rect x="478" y="180" width="324" height="8" opacity=".65"/>
+<rect x="478" y="220" width="150" height="34" fill="#3a3a36"/><rect x="478" y="282" width="324" height="8" opacity=".65"/>
+<rect x="478" y="306" width="262" height="8" opacity=".65"/></g></g>
+<rect x="330" y="452" width="620" height="34" rx="16" fill="#3f3f3b"/>
+<g>${[0,1,2].map(r=>Array.from({length:12-r},(_,c)=>{
+ const x=392+c*44+r*22,y=498+r*44;return `<circle cx="${x}" cy="${y}" r="19" fill="#e6e6de" stroke="#55554f" stroke-width="4"/><circle cx="${x}" cy="${y}" r="11" fill="#c9c9c0"/>`;}).join("")).join("")}</g>
+<rect x="470" y="620" width="340" height="22" rx="11" fill="#d8d8ce" stroke="#55554f" stroke-width="3"/>
+<g stroke="#4c4c48" stroke-width="6" fill="none" opacity=".55"><path d="M120 720 Q180 520 110 380"/><path d="M1160 720 Q1100 500 1180 360"/></g>
+</svg>`;
+
+/* torn-paper collage on cream (original cards + red registration marks) */
+const torn="polygon(2% 6%,14% 2%,30% 5%,47% 1%,63% 5%,79% 2%,93% 6%,98% 18%,95% 34%,99% 52%,95% 70%,98% 86%,88% 97%,70% 94%,52% 99%,35% 95%,18% 98%,4% 93%,1% 76%,5% 58%,1% 40%,4% 22%)";
+const COLLAGE=`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bwDefs("k")}
+<rect width="1280" height="720" fill="#e7e0d2"/>
+<g opacity=".16" fill="#b28f4d">${Array.from({length:260},(_,i)=>{const x=(i*173)%1280,y=(i*97)%720;return `<circle cx="${x}" cy="${y}" r="${1+(i%3)}"/>`}).join("")}</g>
+<rect x="742" y="30" width="470" height="660" fill="#d9a86c" transform="rotate(1.2 977 360)"/>
+<rect x="742" y="30" width="470" height="660" fill="none" stroke="#b98a4e" stroke-width="3" transform="rotate(1.2 977 360)"/>
+<!-- B&W photo card: keyboard -->
+<g transform="rotate(-2.4 330 250)"><rect x="96" y="96" width="468" height="308" fill="#f4f0e7"/><rect x="112" y="112" width="436" height="252" fill="url(#kbg)"/>
+<g fill="#3c3c38">${[0,1,2,3].map(r=>Array.from({length:10},(_,c)=>`<rect x="${140+c*40}" y="${150+r*46}" width="32" height="34" rx="5"/>`).join("")).join("")}</g>
+<rect x="220" y="338" width="220" height="16" rx="8" fill="#3c3c38"/></g>
+<!-- B&W photo card: lens / eye motif -->
+<g transform="rotate(2 900 300)"><rect x="700" y="120" width="400" height="360" fill="#f4f0e7"/><rect x="716" y="136" width="368" height="292" fill="#d5d5cc"/>
+<circle cx="900" cy="282" r="104" fill="#2e2e2a"/><circle cx="900" cy="282" r="72" fill="#6d6d66"/><circle cx="900" cy="282" r="40" fill="#171714"/>
+<circle cx="872" cy="252" r="15" fill="#f4f4ee"/><g stroke="#f4f4ee" stroke-width="3" opacity=".7">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${900+Math.cos(a)*88}" y1="${282+Math.sin(a)*88}" x2="${900+Math.cos(a)*100}" y2="${282+Math.sin(a)*100}"/>`}).join("")}</g></g>
+<!-- silhouette head card -->
+<g transform="rotate(-1.4 360 530)"><rect x="150" y="416" width="420" height="228" fill="#efe8d8"/>
+<path d="M360 462 q86 0 92 84 q2 26 22 40 q10 8 2 16 q-6 6-16 4 q2 20-8 30 q-4 22-26 26 l-6 18 h-92 l-4-44 q-44-18-44-88 q0-86 80-86Z" fill="#f4f0e7" stroke="#c9bda0" stroke-width="3"/>
+<circle cx="398" cy="548" r="7" fill="#99402f"/></g>
+<g transform="rotate(1.2 977 360)"><rect x="786" y="492" width="382" height="118" fill="#26261f"/>
+<g fill="#e7e0d2">${Array.from({length:12},(_,i)=>`<rect x="${800+i*31}" y="502" width="16" height="11" rx="2"/><rect x="${800+i*31}" y="589" width="16" height="11" rx="2"/>`).join("")}</g><g fill="#c9c9c0">${Array.from({length:4},(_,i)=>`<rect x="${800+i*94}" y="522" width="82" height="58"/>`).join("")}</g></g>
+<!-- red registration lines + mono marks (original) -->
+<g stroke="#99402f" stroke-width="2" opacity=".8"><path d="M64 0V720M1216 0V720M0 64H1280M0 656H1280"/></g>
+<g font-family="Menlo,monospace" font-size="19" fill="#99402f">
+<text x="84" y="52">ARSIP·04</text><text x="1050" y="52">SKALA 1:1</text><text x="84" y="692">KERTAS SOBEK</text><text x="1064" y="692">2026-12-16</text>
+<text x="618" y="112" transform="rotate(90 618 112)">LAPIS · FOTO · KATA</text></g>
+<circle cx="64" cy="64" r="9" fill="#99402f"/><circle cx="1216" cy="656" r="9" fill="#99402f"/>
+</svg>`;
+
+$("#roomLayer").innerHTML=ROOM;
+$("#presenterLayer").innerHTML=PRESENTER;
+$("#panelLayer").innerHTML=`<div id="panelInner" style="position:absolute;top:0;bottom:0;right:0;width:50%;overflow:hidden;box-shadow:-18px 0 44px rgba(0,0,0,.35)">${CRT}</div>`;
+$("#fullLayer").innerHTML=TYPEWRITER;
+$("#collageLayer").innerHTML=COLLAGE;
+
+/* ================= timeline data ================= */
+/* scenes: presenter 0-3.6 | split 3.6-7.2 | full 7.2-10.8 | collage 10.8-14.4 | presenter 14.4-18 */
+const SCENES=[["Presenter + kata di belakang",0],["Split panel arsip",3.6],["B-roll arsip penuh",7.2],["Kolase kertas sobek",10.8],["Kata mengelilingi presenter",14.4]];
+const CUES=[
+ {t0:.25,t1:3.55,text:"Sesuatu baru saja terjadi di dunia arsip.",acc:"arsip."},
+ {t0:3.75,t1:7.1,text:"Panel masuk, gambar lama jadi terang lagi.",acc:"terang"},
+ {t0:7.35,t1:10.7,text:"Tiga lapis: foto, kertas, dan kata.",acc:"Tiga"},
+ {t0:10.95,t1:14.3,text:"Kolase kertas sobek menyatukan semuanya.",acc:"Kolase"},
+ {t0:14.55,t1:17.9,text:"Kata berjalan di belakang pembicara.",acc:"belakang"}];
+/* kinetic words: [text, cls, x%, y%, size cqw, t0, t1, align] */
+const WORDS=[
+ ["SESUATU","",4,7,8.6,.35,3.6,"l"],["BARU SAJA","",4,20,8.6,.8,3.6,"l"],
+ ["TERJADI","",96,7,8.6,1.25,3.6,"r"],["di dunia","serif",96,22,6.4,1.7,3.6,"r"],
+ ["ARSIP","",50,34,13.5,2.15,3.6,"c"],
+ ["era","serif",56,66,6.2,4.35,7.1,"l"],["MESIN","",68,63,7.6,4.7,7.1,"l"],
+ ["foto,","serif ink",7,12,6.6,7.7,10.8,"l"],["kertas,","serif ink",7,24,6.6,8.15,10.8,"l"],
+ ["kata.","serif oxide",7,36,6.6,8.6,10.8,"l"],
+ ["kolase","serif ink",50,67,7.4,11.5,14.35,"c"],
+ ["kata","serif",6,36,6.8,14.8,18,"l"],["di","serif",90,13,5.6,15.25,18,"r"],
+ ["BELAKANG","",50,6,9.2,15.7,18,"c"],["pembicara","serif",92,30,6.4,16.15,18,"r"]];
+const FRONT=new Set(["era","MESIN","foto,","kertas,","kata.","kolase"]);
+const kels=WORDS.map(w=>{
+ const d=document.createElement("div");d.className="kword "+w[1];d.textContent=w[0];
+ d.style.top=w[3]+"%";d.dataset.x=w[2];d.dataset.size=w[4];d.dataset.align=w[7];
+ if(w[7]==="r")d.style.right=(100-w[2])+"%";else d.style.left=w[2]+"%";
+ (FRONT.has(w[0])?$("#kwordsFront"):$("#kwords")).appendChild(d);return d;});
+const capEl=$("#caption");let capCue=-1;
+function renderCaption(t,fmt){
+ const i=CUES.findIndex(c=>t>=c.t0&&t<=c.t1);
+ if(i<0){capEl.innerHTML="";capCue=-1;return;}
+ const c=CUES[i],words=c.text.split(" ");
+ if(capCue!==i){capCue=i;capEl.innerHTML=words.map(w=>`<span class="w${w===c.acc?" acc":""}">${w}</span>`).join(" ");}
+ const k=(t-c.t0)/(c.t1-c.t0),on=Math.min(words.length-1,Math.floor(k*words.length));
+ [...capEl.children].forEach((el,j)=>el.classList.toggle("on",j<=on));
+ capEl.style.fontSize=`calc(${fmt?4.1:3.1}cqw * var(--fs) / ${fmt?1.35:1})`;
+ capEl.classList.toggle("inkcap",t>=7.2&&t<14.4);
+ capEl.style.opacity=String(Math.min(seg(t,c.t0,c.t0+.12),1-seg(t,c.t1-.14,c.t1)));
+}
+
+/* grain: new monochrome pattern every frame, seeded by frame index */
+const gCan=$("#grain"),gCtx=gCan.getContext("2d");
+let grainOn=true,bloomOn=true,capOn=true;
+function drawGrain(t,amount){
+ if(!grainOn||amount<=0){gCtx.clearRect(0,0,480,270);return;}
+ const frame=Math.floor(t*FPS);let s=(frame*2654435761)>>>0||1;
+ const img=gCtx.createImageData(240,135),d=img.data;
+ for(let i=0;i<d.length;i+=4){s=(s*1664525+1013904223)>>>0;const v=108+((s>>>24)%40);
+  d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}
+ const off=drawGrain._off||(drawGrain._off=document.createElement("canvas"));
+ off.width=240;off.height=135;off.getContext("2d").putImageData(img,0,0);
+ gCtx.imageSmoothingEnabled=false;gCtx.globalAlpha=clamp(amount*9,0,.5);
+ gCtx.clearRect(0,0,480,270);gCtx.drawImage(off,0,0,480,270);gCtx.globalAlpha=1;
+}
+
+/* ================= render(t): pure function of time ================= */
+const stage=$("#stage"),pres=$("#presenterLayer"),panel=$("#panelInner"),
+ full=$("#fullLayer"),coll=$("#collageLayer"),room=$("#roomLayer"),
+ numeral=$("#numeral"),credit=$("#credit"),card=$("#cardLabel");
+let fmt=""; // "", f916, f45, f54
+function render(t){
+ t=clamp(t,0,DUR);
+ const portrait=(fmt==="f916"||fmt==="f45");
+ /* scene visibility */
+ const inSplit=t>=3.6&&t<7.2, inFull=t>=7.2&&t<10.8, inColl=t>=10.8&&t<14.4;
+ room.style.opacity=(inFull||inColl)?0:1;
+ full.style.opacity=inFull?1:0;
+ coll.style.opacity=inColl?1:0;
+ if(inFull){const k=seg(t,7.2,10.8);full.style.transform=`scale(${lerp(1.0,1.045,k)})`;}
+ if(inColl){const k=seg(t,10.8,14.4);coll.style.transform=`scale(${lerp(1.03,1.0,k)}) translateY(${lerp(6,0,k)}px)`;}
+ /* split panel: enters 0.42s, exits 0.36s; portrait = full-frame cut (skill rule) */
+ const pin=easeIO(seg(t,3.6,4.02)), pout=easeIO(seg(t,6.84,7.2));
+ const pAmt=inSplit?pin*(1-pout):0;
+ panel.style.width=portrait?"100%":"50%";
+ panel.style.transform=`translateX(${(1-pAmt)*104}%)`;
+ panel.parentElement.style.opacity=pAmt>0?1:0;
+ /* presenter: reframe left during split, hidden on full/collage */
+ const presVisible=!(inFull||inColl)&&!(portrait&&inSplit&&pAmt>.5);
+ pres.style.opacity=presVisible?1:0;
+ const shift=portrait?0:-13*pAmt, pscale=portrait?1.25:lerp(1,.94,pAmt);
+ const bob=Math.sin(t*1.7)*3;
+ pres.style.transform=`translateX(${shift}%) translateY(${bob}px) scale(${pscale})`;
+ const mouth=pres.querySelector("#mouth");
+ if(mouth)mouth.setAttribute("ry",String(3.5+Math.abs(Math.sin(t*7.3))*5.5));
+ const arm=pres.querySelector("#armR");
+ if(arm)arm.setAttribute("transform",`rotate(${Math.sin(t*1.3)*4} 790 560)`);
+ /* kinetic words: stepped 12fps, enter .38 rise+blur, exit .22, drift */
+ const tq=step12(t);
+ WORDS.forEach((w,i)=>{
+  const el=kels[i],on=t>=w[5]&&t<w[6];
+  el.style.display=on?"block":"none";if(!on)return;
+  const ein=easeOut(seg(tq,w[5],w[5]+.38)), eout=seg(tq,w[6]-.22,w[6]);
+  const drift=(tq-w[5])*0.35; // ~5px/s at stage scale, in cqw-ish units below
+  const baseX=w[7]==="c"?"-50%":"0%";
+  el.style.fontSize=`calc(${w[4]}cqw * var(--fs) / ${portrait?1.5:1})`;
+  if(portrait&&(w[0]==="era"||w[0]==="MESIN"))el.style.left=(w[0]==="era"?"7%":"26%");
+  else if(w[7]!=="r")el.style.left=w[2]+"%";
+  el.style.opacity=String(ein*(1-eout));
+  el.style.filter=`blur(${((1-ein)*9+eout*6).toFixed(1)}px)`;
+  el.style.transform=`translate(${baseX},${((1-ein)*30-drift*2).toFixed(1)}px) scale(${lerp(.965,1,ein).toFixed(3)})`;
+ });
+ /* numeral 3 continues across the full -> collage cut (9.5-11.7) */
+ const nOn=t>=9.5&&t<11.7;
+ numeral.style.display=nOn?"block":"none";
+ if(nOn){const ein=easeOut(seg(tq,9.5,9.88)),eout=seg(tq,11.48,11.7);
+  numeral.style.left="78%";numeral.style.top="8%";
+  numeral.style.fontSize=`calc(17cqw * var(--fs) / ${portrait?1.5:1})`;
+  numeral.style.color=t<10.8?"#211e1c":"#99402f";numeral.style.textShadow="none";
+  numeral.style.opacity=String(ein*(1-eout));
+  numeral.style.transform=`translateY(${((1-ein)*26).toFixed(1)}px)`;}
+ /* mono credit on insert panels */
+ let creditTxt="",creditInk=false;
+ if(inSplit&&pAmt>.6){creditTxt="ARSIP · CRT · 1984";creditInk=true;}
+ else if(inFull){creditTxt="MESIN TIK · ARSIP KELUARGA";creditInk=true;}
+ credit.textContent=creditTxt;credit.className="mono-label"+(creditInk?" ink":"");
+ credit.style.display=creditTxt?"block":"none";
+ credit.style.left=inSplit&&!portrait?"53%":"4%";credit.style.top="6.5%";
+ credit.style.fontSize=`calc(1.55cqw * var(--fs) / ${portrait?1.4:1})`;
+ /* card label near the end (card:true) */
+ const cardOn=t>=15.9&&t<17.95;
+ card.style.display=cardOn?"block":"none";
+ if(cardOn){const ein=easeOut(seg(tq,15.9,16.28));
+  card.style.left="5%";card.style.top="67%";
+  card.style.fontSize=`calc(4.4cqw * var(--fs) / ${portrait?1.5:1})`;
+  card.style.opacity=String(ein*(1-seg(tq,17.73,17.95)));
+  card.style.transform=`translateY(${((1-ein)*18).toFixed(1)}px)`;}
+ /* caption + grain amount by scene (insert .034 / collage .028 / presenter .011) */
+ capEl.style.display=capOn?"block":"none";
+ if(capOn)renderCaption(t,portrait);
+ drawGrain(t,(inFull||inSplit)?.034:inColl?.028:.011);
+ $("#bloom").style.opacity=bloomOn?String(inFull||inColl?.55:.9):"0";
+ $("#tc").textContent=`00:${String(Math.floor(t)).padStart(2,"0")}.${Math.floor(t%1*10)} / 00:18.0`;
+ const sc=$("#scrub");if(document.activeElement!==sc)sc.value=t;
+}
+
+/* ================= SFX: synthesized, original ================= */
+let actx=null,sfxOn=false,lastT=0;
+const SFX_EVENTS=[[0.35,"pop"],[0.8,"pop"],[1.25,"pop"],[2.15,"shine"],[3.6,"whoosh"],[4.7,"click"],
+ [7.2,"shutter"],[9.5,"pop"],[10.8,"shutter"],[14.4,"whoosh"],[15.7,"pop"],[16.15,"shine"]];
+function sfx(kind){
+ if(!sfxOn)return;actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+ const t0=actx.currentTime,g=actx.createGain();g.connect(actx.destination);
+ const noise=dur=>{const b=actx.createBuffer(1,actx.sampleRate*dur,actx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=actx.createBufferSource();s.buffer=b;return s;};
+ if(kind==="whoosh"){const s=noise(.55),f=actx.createBiquadFilter();f.type="bandpass";f.Q.value=1.1;
+  f.frequency.setValueAtTime(320,t0);f.frequency.exponentialRampToValueAtTime(2400,t0+.28);
+  f.frequency.exponentialRampToValueAtTime(420,t0+.55);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.26);g.gain.linearRampToValueAtTime(0,t0+.55);
+  s.connect(f).connect(g);s.start();}
+ else if(kind==="shutter"){ [0,.09].forEach(dt=>{const s=noise(.05),f=actx.createBiquadFilter();
+  f.type="highpass";f.frequency.value=1800;const gg=actx.createGain();
+  gg.gain.setValueAtTime(.22,t0+dt);gg.gain.exponentialRampToValueAtTime(.001,t0+dt+.05);
+  s.connect(f).connect(gg).connect(actx.destination);s.start(t0+dt);});}
+ else if(kind==="shine"){const o=actx.createOscillator();o.type="sine";
+  o.frequency.setValueAtTime(1560,t0);o.frequency.exponentialRampToValueAtTime(2340,t0+.3);
+  g.gain.setValueAtTime(.05,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+.38);
+  o.connect(g);o.start();o.stop(t0+.4);}
+ else{const o=actx.createOscillator();o.type="sine"; /* pop / click */
+  o.frequency.setValueAtTime(kind==="click"?1900:520,t0);
+  o.frequency.exponentialRampToValueAtTime(kind==="click"?1200:180,t0+.07);
+  g.gain.setValueAtTime(.12,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+.09);
+  o.connect(g);o.start();o.stop(t0+.1);}
+}
+
+/* ================= playback + controls ================= */
+let playing=false,curT=0,rafId=null,lastNow=0;
+const playBtn=$("#play");
+function loop(now){
+ if(!playing)return;
+ const dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;
+ const prev=curT;curT+=dt;
+ SFX_EVENTS.forEach(([et,k])=>{if(prev<et&&curT>=et)sfx(k);});
+ if(curT>=DUR){curT=DUR;playing=false;playBtn.textContent="Putar lagi";}
+ render(curT);rafId=requestAnimationFrame(loop);
+}
+playBtn.addEventListener("click",()=>{
+ if(curT>=DUR)curT=0;
+ playing=!playing;playBtn.textContent=playing?"Jeda":"Putar";lastNow=performance.now();
+ if(playing)rafId=requestAnimationFrame(loop);else cancelAnimationFrame(rafId);});
+$("#restart").addEventListener("click",()=>{curT=0;render(0);});
+$("#scrub").addEventListener("input",e=>{curT=+e.target.value;render(curT);});
+$("#marks").innerHTML=SCENES.slice(1).map(s=>`<i style="left:${s[1]/DUR*100}%"></i>`).join("");
+$("#sceneBtns").innerHTML=SCENES.map((s,i)=>`<button type="button" class="ghost" data-t="${s[1]}">${i+1}. ${s[0]}</button>`).join("");
+$("#sceneBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ curT=+b.dataset.t+.01;render(curT);});
+document.querySelectorAll(".fmt").forEach(b=>b.addEventListener("click",()=>{
+ fmt=b.dataset.fmt;stage.className="stage"+(fmt?" "+fmt:"");
+ document.querySelectorAll(".fmt").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ render(curT);}));
+function bindToggle(id,fn){const el=$(id);el.addEventListener("click",()=>{
+ const on=el.getAttribute("aria-pressed")!=="true";el.setAttribute("aria-pressed",String(on));fn(on);render(curT);});}
+bindToggle("#togGrain",on=>grainOn=on);
+bindToggle("#togBloom",on=>bloomOn=on);
+bindToggle("#togCap",on=>capOn=on);
+bindToggle("#togSfx",on=>{sfxOn=on;if(on)sfx("click");});
+
+/* deterministic entry for screenshots / MP4 frame capture: ?t=2.6&fmt=f916&stage=1 */
+const q=new URLSearchParams(location.search);
+if(q.get("stage")==="1")document.body.classList.add("stageonly");
+if(q.get("fmt")){fmt=q.get("fmt");stage.className="stage "+fmt;}
+curT=clamp(parseFloat(q.get("t")||"2.6"),0,DUR);
+render(curT);
+window.__seek=t=>{curT=t;render(t);};
 </script></body></html>

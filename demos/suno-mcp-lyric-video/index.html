@@ -1,200 +1,499 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Suno MCP Lyric Video — pemutar lirik sinkron beat (rekonstruksi)</title>
+<title>Suno MCP Lyric Video — diorama felt, karaoke per karakter (rekonstruksi)</title>
 <style>
-/* Identitas frame sumber @shotatykr (audit 2026-12-15): diorama felt stop-motion,
-   vermilion #e63c22, teal #0b4f57, mustard #f2b705, krem kertas #f6ecd7;
-   lirik karaoke pill hitam bawah-tengah, sapuan kuning per kata. */
-*{box-sizing:border-box}:root{--bg:#12272b;--panel:#17333a;--ink:#f6ecd7;--mut:#b9c9c2;
---verm:#e63c22;--teal:#0b4f57;--must:#f2b705;--cream:#f6ecd7;--line:#ffffff2b}
+/* Identitas frame sumber @shotatykr (audit frame 2026-12-15, dicek ulang
+   gelombang 4 2026-12-16): diorama felt stop-motion, vermilion #e63c22,
+   teal gelap #0b4f57, mustard #f2b705, krem kertas #f6ecd7; kartu judul
+   potongan kertas besar tumpang-tindih bergantian krem/teal, bayangan keras
+   offset; karakter rambut keriting + kacamata + sweter mustard duduk di
+   kursi merah; adegan CRT mint dan sticky-note "karya"; lirik pill hitam
+   bawah-tengah, SATU karakter menyala kuning mengikuti vokal, sisanya putih.
+   Lirik/melodi/adegan di sini orisinal — bukan lagu/video penulis. */
+*{box-sizing:border-box}
+:root{--bg:#10262b;--panel:#16323a;--panel2:#1b3d47;--ink:#f6ecd7;--mut:#b9c9c2;
+--verm:#e63c22;--teal:#0b4f57;--must:#f2b705;--cream:#f6ecd7;--line:#ffffff2b;--mint:#7fe3cf}
 body{margin:0;color:var(--ink);font-family:Inter,system-ui,"Segoe UI",sans-serif;
 background:radial-gradient(1000px 540px at 88% -12%,#1d4a52,var(--bg) 60%)}
-.wrap{max-width:1180px;margin:auto;padding:24px 20px 44px}
+.wrap{max-width:1240px;margin:auto;padding:22px 20px 44px}
 .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
 font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .badge{background:var(--must);color:#241a00;border-radius:99px;padding:6px 14px}
-h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:20px 0 10px;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,54px);line-height:1.04;margin:16px 0 8px;letter-spacing:-.02em}
 h1 em{color:var(--must);font-style:normal}
-.lede{max-width:52em;line-height:1.55;color:#e3ddca;margin:0 0 20px}.lede b{color:#7fe3cf}
-.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.9fr);gap:18px}
-@media(max-width:860px){.stage{grid-template-columns:1fr}}
-.screen{position:relative;border:2px solid #00000055;border-radius:18px;overflow:hidden;
-background:var(--verm);min-height:470px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.scene{position:absolute;inset:0;transition:background .3s steps(3)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+.lede{max-width:62em;line-height:1.55;color:#e3ddca;margin:0 0 18px;font-size:15.5px}
+.lede b{color:var(--mint)}
+.stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:18px;align-items:start}
+@media(max-width:920px){.stage{grid-template-columns:1fr}}
+/* ---- panggung 16:9 bersih seperti frame video sumber: hanya adegan +
+   pill karaoke di dalam; semua kontrol di luar frame ---- */
+.screen{position:relative;aspect-ratio:16/9;border:2px solid #00000066;border-radius:14px;
+overflow:hidden;background:var(--verm);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.scene{position:absolute;inset:0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
 background-image:repeating-conic-gradient(#000 0 .0001turn,#fff .0002turn .0003turn);background-size:3px 3px}
-.now{position:absolute;top:16px;left:18px;z-index:3;font:700 11px ui-monospace,monospace;
-letter-spacing:.16em;text-transform:uppercase;background:#000000a8;color:var(--cream);
-padding:7px 12px;border-radius:99px}
-.cards{position:absolute;top:64px;left:0;right:0;z-index:2;display:flex;gap:14px;
-justify-content:center;flex-wrap:wrap;padding:0 22px}
-.card{background:var(--cream);color:#17333a;font-weight:850;font-size:clamp(20px,3.4vw,34px);
-padding:16px 20px 20px;box-shadow:5px 6px 0 rgba(0,0,0,.35);transform:rotate(var(--r,-2deg));
-animation:pop .28s steps(3) both}
-.card.alt{background:var(--teal);color:var(--cream)}
-@keyframes pop{from{transform:rotate(var(--r,-2deg)) translateY(14px) scale(.92)}to{transform:rotate(var(--r,-2deg))}}
-.jitter{animation:jit .5s steps(2) infinite}
-@keyframes jit{0%{transform:translate(0,0)}50%{transform:translate(.6px,-.6px)}100%{transform:translate(-.6px,.4px)}}
-.lyricpill{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:3;
-background:#0a0a0a;color:#fff;font-weight:800;font-size:clamp(19px,2.7vw,27px);
-padding:10px 22px;border-radius:8px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.lyricpill .w{color:#fff;transition:color .08s}
-.lyricpill .w.on{color:var(--must)}
-.next{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);z-index:3;
-color:var(--cream);font-size:14.5px;font-weight:650;text-shadow:0 2px 8px #0009;white-space:nowrap}
-canvas{position:absolute;left:18px;right:18px;bottom:52px;width:calc(100% - 36px);height:26px;z-index:3}
-.controls{position:absolute;left:18px;right:18px;bottom:12px;z-index:4;display:flex;gap:10px;
-flex-wrap:wrap;align-items:center}
-button{font:750 15px Inter,system-ui;background:var(--verm);color:#fff;border:2px solid #00000033;
-border-radius:99px;padding:10px 22px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.lyricpill{position:absolute;left:50%;bottom:5.2%;transform:translateX(-50%);z-index:3;
+background:#0a0a0a;color:#fff;font-weight:800;font-size:clamp(16px,2.6vw,30px);letter-spacing:.01em;
+padding:.34em .8em;border-radius:6px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.lyricpill .c{color:#fff}
+.lyricpill .c.on{color:var(--must)}
+/* ---- kontrol di bawah frame ---- */
+.controls{margin-top:12px;background:var(--panel);border:1.5px solid var(--line);
+border-radius:14px;padding:12px 14px}
+.ctlrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:750 14.5px Inter,system-ui;background:var(--verm);color:#fff;border:2px solid #00000033;
+border-radius:99px;padding:9px 20px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
 button.ghost{background:var(--cream);color:#17333a}
-button:focus-visible,input:focus-visible{outline:3px solid var(--must);outline-offset:2px}
-label{font:700 12px ui-monospace,monospace;color:var(--cream);text-shadow:0 1px 6px #000}
-input[type=range]{accent-color:var(--must);width:120px}
-.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:18px}
-.panel h2{margin:0 0 4px;font-size:20px}.panel p{color:#cfd8cf;line-height:1.5;font-size:14px;margin:6px 0 14px}
-.step{display:flex;gap:12px;width:100%;text-align:left;background:#ffffff08;border:1px solid var(--line);
-border-radius:12px;padding:11px 13px;margin:0 0 8px;color:var(--ink);font-size:14px;font-weight:650;
+button:disabled{background:#5a6a6e;color:#d8d8d8;cursor:not-allowed;box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--must);outline-offset:2px}
+.now{font:700 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--mint)}
+label{font:700 12px ui-monospace,monospace;color:var(--cream)}
+input[type=range]{accent-color:var(--must)}
+#scrub{flex:1 1 180px}
+#bpm{width:110px}
+#wave{display:block;width:100%;height:34px;margin-top:10px}
+.scenes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.scenes button{flex:1 1 70px;border-radius:9px;padding:7px 4px;font-size:11.5px;font-weight:750;
+box-shadow:none;border:2px solid transparent;color:#fff;text-shadow:0 1px 3px #0008}
+.scenes button.act{border-color:var(--must)}
+/* ---- panel kanan ---- */
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:#ffffff10;color:var(--ink);box-shadow:none;padding:7px 14px;font-size:13px}
+.tabs button.act{background:var(--must);color:#241a00}
+.panel h2{margin:0 0 4px;font-size:19px}
+.panel p{color:#cfd8cf;line-height:1.5;font-size:13.5px;margin:6px 0 12px}
+.step{display:flex;gap:11px;width:100%;text-align:left;background:#ffffff08;border:1px solid var(--line);
+border-radius:11px;padding:10px 12px;margin:0 0 7px;color:var(--ink);font-size:13.5px;font-weight:650;
 cursor:pointer;box-shadow:none}
 .step small{display:block;color:var(--mut);font-weight:500;margin-top:2px;line-height:1.4}
-.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:#0b4f57;color:#7fe3cf;
-display:grid;place-items:center;font:800 13px ui-monospace,monospace}
+.step .n{flex:none;width:25px;height:25px;border-radius:50%;background:var(--teal);color:var(--mint);
+display:grid;place-items:center;font:800 12.5px ui-monospace,monospace}
 .step.act{border-color:var(--must)}.step.act .n{background:var(--must);color:#241a00}
+code{font-family:ui-monospace,monospace;color:var(--mint);font-size:.92em;word-break:break-all}
+pre{background:#0a1c20;border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+font:12.5px/1.55 ui-monospace,monospace;color:#e9e2cf;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.clients{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.clients button{background:#ffffff10;color:var(--ink);box-shadow:none;padding:6px 12px;font-size:12.5px}
+.clients button.act{background:var(--teal);color:var(--mint);border-color:var(--mint)}
+.warn{border-left:4px solid var(--verm);background:#00000030;padding:9px 12px;font-size:13px;
+line-height:1.55;color:#f3e3d3;margin:12px 0}
+textarea{width:100%;min-height:150px;background:#0a1c20;color:var(--cream);border:1px solid var(--line);
+border-radius:10px;padding:10px 12px;font:14px/1.6 Inter,system-ui;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);color:#e3ddca}
+th{color:var(--mut);font:700 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+tr.act td{color:var(--must);font-weight:750}
 .note{margin-top:16px;border-left:4px solid var(--must);padding:10px 14px;background:#00000030;
-line-height:1.55;font-size:14px;color:#e9e2cf}
-code{font-family:ui-monospace,monospace;color:#7fe3cf;font-size:.92em}
-@media(prefers-reduced-motion:reduce){.jitter,.card{animation:none}}
-</style></head><body><div class="wrap">
-<div class="top"><span>Galeri Astra · kandidat gelombang dua · @shotatykr</span><span class="badge">Rekonstruksi konsep</span></div>
-<h1>Diorama felt, lirik <em>menyapu kuning per ketukan</em></h1>
-<p class="lede">Item galeri: lirik, animasi, edit, dan sinkron beat/lirik dikerjakan agen; musik+vokal dari <b>Suno MCP</b>, gambar dari ChatGPT. Video aslinya (196,8 dtk, 1280×720) diaudit frame-nya 2026-12-15: diorama felt stop-motion vermilion/teal/mustard, lirik karaoke pill hitam bawah-tengah dengan sapuan kuning. Demo ini meniru identitas itu dengan audio prosedural WebAudio dan lirik orisinal Indonesia — bukan lagu/video penulis. Tekan putar.</p>
+line-height:1.6;font-size:13.5px;color:#e9e2cf}
+.note a{color:var(--mint)}
+.hidden{display:none!important}
+/* mode bersih untuk bukti frame / poster: hanya panggung memenuhi layar */
+body.clean{background:#000}
+body.clean .wrap{max-width:none;padding:0}
+body.clean .top,body.clean h1,body.clean .lede,body.clean .controls,
+body.clean .panel,body.clean .note{display:none}
+body.clean .stage{display:block}
+body.clean .screen{border:0;border-radius:0;box-shadow:none;width:100vw;height:100vh;aspect-ratio:auto}
+@media(prefers-reduced-motion:reduce){.grain{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Galeri Astra · @shotatykr · gelombang 4</span><span class="badge">Rekonstruksi konsep</span></div>
+<h1>Diorama felt, satu karakter lirik <em>menyala kuning</em> mengikuti vokal</h1>
+<p class="lede">Item galeri: lirik, animasi, edit, dan sinkron beat/lirik dikerjakan agen; musik+vokal dari <b>Suno MCP</b> resmi, gambar dari ChatGPT. Video aslinya (196,8 dtk, 1280×720@24) diaudit frame-nya: kartu judul potongan kertas di atas vermilion, karakter sweter mustard di kursi merah, adegan CRT mint, sticky-note karya, dan pill karaoke hitam dengan <b>satu karakter kuning</b> berjalan. Demo ini meniru identitas + timing itu dengan audio prosedural WebAudio dan lirik orisinal Indonesia — bukan lagu/video penulis. Tekan putar, atau geser timeline.</p>
+
 <div class="stage">
-<section class="screen" aria-label="Pemutar video lirik">
-<div class="scene" id="scene"></div><div class="grain" aria-hidden="true"></div>
-<div class="now" id="now">Bar 1 · Beat 1 · 112 BPM</div>
-<div class="cards jitter" id="cards" aria-hidden="true"></div>
-<div class="lyricpill" id="lyric"></div><div class="next" id="next"></div>
-<canvas id="wave" width="880" height="52" aria-label="Waveform dan grid beat"></canvas>
+<div>
+<section class="screen" aria-label="Panggung video lirik 16 banding 9">
+  <div class="scene" id="scene"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="lyricpill" id="lyric" aria-live="off"></div>
+</section>
 <div class="controls">
-<button id="play" type="button">▶ Putar</button><button class="ghost" id="restart" type="button">Ulang dari awal</button>
-<label>Tempo <span id="bpmv">112</span> BPM <input type="range" id="bpm" min="84" max="140" value="112"></label>
-</div></section>
-<aside class="panel"><h2>Pipeline agen + MCP</h2>
-<p>Klik tahap untuk melihat siapa mengerjakan apa. Tahap 2 adalah satu-satunya panggilan layanan eksternal.</p>
-<div id="steps"></div>
-<p style="margin:12px 0 0">Endpoint resmi terverifikasi: <code>api.suno.com/mcp</code> — OAuth akun Suno, tanpa API key, memakai kredit plan, lagu tersimpan ke library.</p>
-</aside></div>
-<p class="note"><b>Batas jujur:</b> klaim model “GPT-6.3 Astra” belum terverifikasi. Terverifikasi 2026-12-15: Suno MCP resmi ada (suno.com/mcp) dan video item diaudit frame-nya (196,8 dtk, 1280×720@24, loudness −16,1 LUFS) — identitas felt vermilion/teal/mustard + pill karaoke kuning ditiru, tetapi lirik, melodi, dan adegan demo orisinal, bukan lagu/video @shotatykr.</p>
+  <div class="ctlrow">
+    <button id="play" type="button">▶ Putar</button>
+    <button class="ghost" id="restart" type="button">Ulang</button>
+    <input type="range" id="scrub" min="0" max="32" step="0.01" value="0" aria-label="Timeline 32 beat">
+    <span class="now" id="now">Bar 1 · Beat 1 · 0,0/17,1 dtk</span>
+    <label>Tempo <span id="bpmv">112</span> BPM <input type="range" id="bpm" min="84" max="140" value="112"></label>
+  </div>
+  <canvas id="wave" width="1100" height="68" aria-label="Waveform dan grid 32 beat"></canvas>
+  <div class="scenes" id="scenes" role="group" aria-label="Lompat ke adegan"></div>
 </div>
+</div>
+
+<aside class="panel">
+  <div class="tabs" role="tablist">
+    <button type="button" data-tab="pipeline" class="act">Pipeline</button>
+    <button type="button" data-tab="mcp">Suno MCP</button>
+    <button type="button" data-tab="lirik">Lirik &amp; timing</button>
+  </div>
+
+  <div id="tab-pipeline">
+    <h2>Pipeline agen + MCP</h2>
+    <p>Klik tahap untuk melompat ke bar terkait. Hanya tahap 2 yang memanggil layanan eksternal — dan di demo ini tahap itu <b>tidak dijalankan</b>.</p>
+    <div id="steps"></div>
+    <p style="margin:10px 0 0">Ekspor sumber: 1280×720@24fps, 196,8 dtk. Demo: loop 8 bar / 32 beat (±17,1 dtk @112 BPM) + <code>example.mp4</code> lokal 1280×720@24 dari adegan yang sama.</p>
+  </div>
+
+  <div id="tab-mcp" class="hidden">
+    <h2>Suno MCP resmi</h2>
+    <p>Endpoint terverifikasi dari halaman resmi (2026-12-15):</p>
+    <pre>https://api.suno.com/mcp
+OAuth akun Suno · tanpa API key
+Memakai kredit plan · lagu masuk library</pre>
+    <p>Cara pasang per klien (panduan resmi suno.com/mcp):</p>
+    <div class="clients" id="clients"></div>
+    <pre id="clientHow"></pre>
+    <div class="warn"><b>Gated, tidak dibypass:</b> menghubungkan MCP butuh login OAuth akun Suno dan setiap generate memotong kredit plan. Demo ini tidak menghubungkan akun, tidak membeli paket, dan tidak memanggil endpoint itu. Tool persisnya hanya terlihat sesudah sign-in, jadi tidak dikarang di sini. Tolak server MCP Suno tidak resmi yang meminta kredensial.</div>
+    <button type="button" disabled title="Butuh OAuth akun Suno — tidak dijalankan di demo">Hubungkan Suno (OAuth) — tidak dijalankan</button>
+  </div>
+
+  <div id="tab-lirik" class="hidden">
+    <h2>Lirik &amp; timing per karakter</h2>
+    <p>Delapan baris orisinal, satu bar per baris (4 beat). Sapuan kuning berjalan per karakter di dalam bar — seperti frame sumber. Edit lalu terapkan:</p>
+    <textarea id="lyricsEdit" aria-label="Lirik delapan baris"></textarea>
+    <div class="ctlrow" style="margin-top:8px">
+      <button type="button" id="applyLyrics">Terapkan lirik</button>
+      <button type="button" class="ghost" id="resetLyrics">Reset</button>
+    </div>
+    <table aria-label="Timing tiap baris">
+      <thead><tr><th>Bar</th><th>Mulai</th><th>Beat</th><th>Karakter</th><th>Lirik</th></tr></thead>
+      <tbody id="timingBody"></tbody>
+    </table>
+  </div>
+</aside>
+</div>
+
+<p class="note"><b>Batas jujur:</b> klaim model “GPT-6.3 Astra” di galeri belum terverifikasi. Terverifikasi: Suno MCP resmi ada (<a href="https://suno.com/mcp">suno.com/mcp</a>, endpoint <code>api.suno.com/mcp</code>, OAuth + kredit plan; dicek 2026-12-15, dikuatkan liputan pihak ketiga 2026-12-16) dan video item <a href="https://gpt6-3-library.vercel.app/">galeri Astra</a> @shotatykr diaudit frame-nya (196,8 dtk, 1280×720@24, −16,1 LUFS). Identitas felt + karaoke per karakter ditiru; lirik, melodi, karakter gambar, dan adegan demo orisinal. Audio prosedural menggantikan lagu Suno berbayar/kredit.</p>
+</div>
+
 <script>
-const LINES=[["Pagi","naik","di","atas","kota"],["Kita","berlari","tanpa","peta"],["Beat","berdetak","di","dada"],["Nama","mu","menyala","di","layar"],["Kalau","malam","jatuh","lagi"],["Suara","kita","tetap","tinggi"],["Satu","ketukan","satu","janji"],["Pulang","dengan","lagu","ini"]];
-const CHORDS=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9]];
+"use strict";
 const $=id=>document.getElementById(id);
-let bpm=112,playing=false,beat=0,schedBeat=0,nextT=0,timer=null,ctx=null,master=null;
-const totalBeats=LINES.length*4;
-function lineOf(b){return Math.floor(b/4)%LINES.length}
-const SCENES=[
- {bg:"#e63c22",sky:"#e63c22",hill:"#b32a15",hill2:"#8f1f0e",sun:"#f6ecd7"},
- {bg:"#0b4f57",sky:"#0b4f57",hill:"#083a41",hill2:"#062c32",sun:"#f2b705"},
- {bg:"#1b7f8c",sky:"#7fd4e0",hill:"#3d8f3a",hill2:"#2c6e2e",sun:"#fff6dd"},
- {bg:"#f2b705",sky:"#f7c948",hill:"#d98a16",hill2:"#b96f0d",sun:"#e63c22"},
- {bg:"#123a5c",sky:"#1c4d75",hill:"#0e2c46",hill2:"#092036",sun:"#f6ecd7"},
- {bg:"#7a2d5e",sky:"#9c3d78",hill:"#5c2147",hill2:"#471836",sun:"#f2b705"},
- {bg:"#0b4f57",sky:"#0e6370",hill:"#083a41",hill2:"#062c32",sun:"#f6ecd7"},
- {bg:"#e63c22",sky:"#f0643c",hill:"#b32a15",hill2:"#8f1f0e",sun:"#f2b705"}];
-function sceneSVG(sc,li){
- const notes=[0,1,2,3,4].map(i=>`<circle cx="${120+i*160}" cy="${300-((i*37+li*53)%90)}" r="13" fill="#f2b705"/><rect x="${130+i*160}" y="${238-((i*37+li*53)%90)}" width="5" height="62" fill="#f2b705"/>`).join("");
- return `<svg viewBox="0 0 880 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <rect width="880" height="470" fill="${sc.sky}"/>
- <circle cx="716" cy="96" r="52" fill="${sc.sun}"/>
- <ellipse cx="180" cy="92" rx="96" ry="30" fill="#ffffff" opacity=".92"/>
- <ellipse cx="252" cy="78" rx="64" ry="24" fill="#ffffff" opacity=".92"/>
- <path d="M0 330 Q 220 240 440 322 T 880 308 V470 H0 Z" fill="${sc.hill}"/>
- <path d="M0 392 Q 260 318 520 386 T 880 378 V470 H0 Z" fill="${sc.hill2}"/>
- ${li%2?notes:""}
- <g><rect x="392" y="286" width="96" height="76" rx="8" fill="#f6ecd7"/>
- <path d="M384 290 L440 246 L496 290 Z" fill="#17333a"/>
- <rect x="426" y="318" width="28" height="44" fill="#e63c22"/>
- <rect x="404" y="302" width="18" height="18" fill="#f2b705"/><rect x="458" y="302" width="18" height="18" fill="#f2b705"/></g>
- </svg>`;
+const DEFAULT_LINES=[
+ "Pagi naik di atas kota",
+ "Kita berlari tanpa peta",
+ "Beat berdetak di dada",
+ "Namamu menyala di layar",
+ "Kalau malam jatuh lagi",
+ "Suara kita tetap tinggi",
+ "Satu ketukan satu janji",
+ "Pulang dengan lagu ini"];
+let LINES=DEFAULT_LINES.slice();
+const CHORDS=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9],
+              [220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,196,246.9]];
+const SCENE_NAMES=["Judul","CRT","Sticky-note","Bukit felt","Kota malam","Panggung","Kolase chorus","Kartu akhir"];
+const SCENE_BG=["#e63c22","#0b3d44","#0b4f57","#f2b705","#123a5c","#c22e18","#f6ecd7","#0b4f57"];
+const TOTAL=32; // 8 bar x 4 beat
+let bpm=112, playing=false, beatFloat=0, ctx=null, master=null;
+let startCtx=0, startBeat=0, schedBeat=0, nextT=0, timer=null, raf=null, lastScene=-1;
+
+/* ---------- karakter felt orisinal: rambut keriting, kacamata, sweter
+   mustard, duduk kursi merah (ciri dari frame sumber, gambar sendiri) ---- */
+function puppet(x,y,s,bob){
+  const hair=[[0,-66,24],[-26,-58,19],[26,-58,19],[-38,-42,15],[38,-42,15],[-15,-76,18],[15,-76,18],[0,-82,19],[-34,-64,15],[34,-64,15]]
+    .map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#2b1c14"/>`).join("");
+  return `<g transform="translate(${x} ${y+bob}) scale(${s})">
+  <ellipse cx="0" cy="118" rx="72" ry="11" fill="#000" opacity=".18"/>
+  <rect x="-46" y="18" width="92" height="74" rx="20" fill="#b02a1e"/>
+  <rect x="-7" y="88" width="14" height="26" fill="#222"/><path d="M-34 118 L0 104 L34 118" stroke="#222" stroke-width="8" fill="none"/>
+  <path d="M-30 62 L-38 104 L-14 104 L-8 70 Z" fill="#26324a"/><path d="M30 62 L38 104 L14 104 L8 70 Z" fill="#26324a"/>
+  <g><rect x="-52" y="102" width="42" height="17" rx="8" fill="#e63c22"/><rect x="-52" y="113" width="42" height="7" rx="3" fill="#f6ecd7"/>
+     <rect x="10" y="102" width="42" height="17" rx="8" fill="#e63c22"/><rect x="10" y="113" width="42" height="7" rx="3" fill="#f6ecd7"/></g>
+  <path d="M-36 -6 Q0 -20 36 -6 L40 58 Q0 72 -40 58 Z" fill="#d99a06"/>
+  ${[-2,12,26,40].map(yy=>`<path d="M-38 ${yy} Q0 ${yy+12} 38 ${yy}" stroke="#b97e04" stroke-width="3" fill="none" opacity=".55"/>`).join("")}
+  <path d="M-40 6 Q-14 30 30 34 L28 50 Q-16 46 -38 24 Z" fill="#c78d05"/>
+  <path d="M40 6 Q14 30 -30 34 L-28 50 Q16 46 38 24 Z" fill="#e0a50a"/>
+  <circle cx="31" cy="42" r="8" fill="#f0b48a"/><circle cx="-31" cy="42" r="8" fill="#f0b48a"/>
+  <circle cx="-38" cy="-34" r="10" fill="#e8a87c"/><circle cx="38" cy="-34" r="10" fill="#e8a87c"/>
+  <ellipse cx="0" cy="-34" rx="36" ry="38" fill="#f0b48a"/>
+  ${hair}
+  <g fill="none" stroke="#1c1c1c" stroke-width="4">
+    <circle cx="-15" cy="-34" r="13"/><circle cx="15" cy="-34" r="13"/><path d="M-2 -36 H2"/></g>
+  <circle cx="-15" cy="-33" r="3.2" fill="#1c1c1c"/><circle cx="15" cy="-33" r="3.2" fill="#1c1c1c"/>
+  <ellipse cx="0" cy="-20" rx="6" ry="8" fill="#e08a5e"/>
+  <path d="M-9 -6 Q0 -2 9 -6" stroke="#8a4b2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>`;
 }
-let lastLine=-1;
+function cards(words,cx,cy,w,h,fs,altBg){
+  const rots=[-2.5,3,-4,4.5,-3.5,2], n=words.length, gap=w*0.94;
+  return words.map((t,i)=>{
+    const x=cx+(i-(n-1)/2)*gap, alt=i%2===1;
+    return `<g transform="translate(${x} ${cy}) rotate(${rots[i%6]})">
+      <rect x="${-w/2+7}" y="${-h/2+8}" width="${w}" height="${h}" fill="#141414"/>
+      <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="${alt?(altBg||"#0b4f57"):"#f6ecd7"}"/>
+      <text x="0" y="${fs*0.36}" text-anchor="middle" font-family="Inter,system-ui,sans-serif"
+        font-weight="900" font-size="${fs}" fill="${alt?(altBg?"#241a00":"#f6ecd7"):"#17333a"}">${t}</text></g>`;
+  }).join("");
+}
+function notes(x,y,n,prog){
+  let s="";
+  for(let i=0;i<n;i++){
+    const nx=x+(i%4)*176, ny=y+Math.floor(i/4)*176, on=prog* n>i;
+    s+=`<g transform="translate(${nx} ${ny}) rotate(${[-2,1.5,-1,2.5][i%4]})" opacity="${on?1:0}">
+      <rect x="-58" y="-62" width="116" height="124" fill="#141414" transform="translate(5 6)"/>
+      <rect x="-58" y="-62" width="116" height="124" fill="#f6ecd7"/>
+      <text x="0" y="8" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="850"
+        font-size="25" fill="#17333a">KARYA</text>
+      <text x="0" y="40" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700"
+        font-size="24" fill="#e63c22">0${i+1}</text></g>`;
+  }
+  return s;
+}
+function sceneSVG(li,prog,bob){
+  const W=1280,H=720;
+  const felt=`<filter id="felt"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>`;
+  let body="";
+  if(li===0){ // judul: vermilion polos, 5 kartu besar, karakter di bawah tengah
+    body=`<rect width="${W}" height="${H}" fill="#e63c22"/>
+      ${cards(["KE","TU","KAN","PA","GI"],640,212,232,240,80)}
+      ${puppet(640,438,1.3,bob)}`;
+  }else if(li===1){ // CRT mint, kepala belakang kiri, teks mengetik
+    const typed="KARYA".slice(0,Math.max(1,Math.ceil(prog*5)));
+    body=`<rect width="${W}" height="${H}" fill="#0b3d44"/>
+      <rect x="0" y="560" width="${W}" height="160" fill="#08303a"/>
+      <g filter="url(#felt)">
+      <rect x="430" y="70" width="620" height="500" rx="46" fill="#cbb99a"/>
+      <rect x="478" y="112" width="524" height="392" rx="60" fill="#9ff2cf"/>
+      ${[0,1,2].map(i=>`<circle cx="${930+i*52}" cy="538" r="13" fill="#8a7a5c"/>`).join("")}
+      <rect x="640" y="570" width="200" height="26" fill="#b3a07e"/></g>
+      ${Array.from({length:26},(_,i)=>`<rect x="478" y="${118+i*15}" width="524" height="2" fill="#0b4f57" opacity=".10"/>`).join("")}
+      <text x="740" y="330" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="900"
+        font-size="84" fill="#0b4f57">${typed}${prog<0.92?"|":""}</text>
+      <g><circle cx="120" cy="300" r="150" fill="#2b1c14"/><circle cx="60" cy="180" r="90" fill="#2b1c14"/>
+      <circle cx="230" cy="200" r="80" fill="#2b1c14"/><ellipse cx="252" cy="330" rx="34" ry="52" fill="#e8a87c"/>
+      <circle cx="300" cy="300" r="58" fill="none" stroke="#1c1c1c" stroke-width="11"/>
+      <path d="M-40 720 L-20 520 Q140 440 300 540 L340 720 Z" fill="#d99a06"/></g>
+      <g stroke="#8a5a2a" stroke-width="7" stroke-linecap="round">
+      <path d="M1120 560 L1096 452"/><path d="M1150 560 L1152 446"/><path d="M1180 560 L1206 458"/></g>
+      <path d="M1088 560 h124 l-12 96 h-100 Z" fill="#7a2d1e"/>`;
+  }else if(li===2){ // sticky-note karya muncul per beat di dinding teal
+    body=`<rect width="${W}" height="${H}" fill="#0b4f57"/>
+      ${notes(230,205,8,prog)}
+      ${puppet(1085,440,1.42,bob)}`;
+  }else if(li===3){ // bukit felt berlapis, matahari krem, rumah kertas
+    body=`<rect width="${W}" height="${H}" fill="#f7c948"/>
+      <circle cx="1060" cy="140" r="84" fill="#f6ecd7"/>
+      <g fill="#fff" opacity=".95"><ellipse cx="250" cy="130" rx="150" ry="42"/><ellipse cx="360" cy="104" rx="96" ry="34"/></g>
+      <g filter="url(#felt)">
+      <path d="M0 470 Q320 350 640 452 T1280 430 V720 H0Z" fill="#3d8f3a"/>
+      <path d="M0 570 Q380 470 760 556 T1280 548 V720 H0Z" fill="#2c6e2e"/>
+      <g><rect x="170" y="392" width="170" height="132" rx="10" fill="#f6ecd7"/>
+      <path d="M152 398 L255 318 L358 398Z" fill="#17333a"/>
+      <rect x="232" y="452" width="46" height="72" fill="#e63c22"/>
+      <rect x="192" y="424" width="30" height="30" fill="#f2b705"/><rect x="292" y="424" width="30" height="30" fill="#f2b705"/></g></g>
+      ${puppet(820,452,1.18,bob)}`;
+  }else if(li===4){ // kota malam, jendela menyala per beat
+    let win="";
+    for(let b=0;b<7;b++)for(let r=0;r<5;r++)for(let c=0;c<3;c++){
+      const idx=b*15+r*3+c, on=(idx%9)/9<prog+0.12;
+      win+=`<rect x="${70+b*172+c*42}" y="${330+r*62}" width="26" height="34" fill="${on?"#f2b705":"#1c4d75"}"/>`;
+    }
+    body=`<rect width="${W}" height="${H}" fill="#123a5c"/>
+      <circle cx="1120" cy="118" r="58" fill="#f6ecd7"/><circle cx="1096" cy="102" r="50" fill="#123a5c"/>
+      ${Array.from({length:40},(_,i)=>`<circle cx="${(i*173)%1280}" cy="${(i*67)%260+24}" r="3" fill="#f6ecd7" opacity=".8"/>`).join("")}
+      <g filter="url(#felt)" fill="#0e2c46">${[0,1,2,3,4,5,6].map(b=>`<rect x="${46+b*172}" y="${300+(b%3)*36}" width="140" height="420"/>`).join("")}</g>
+      ${win}${puppet(640,486,1.12,bob)}`;
+  }else if(li===5){ // panggung vermilion, tirai teal, sorot lampu, not mustard
+    const nn=[0,1,2,3,4].map(i=>{
+      const x=250+i*200, y=210-((i*53)%110)-prog*36, on=prog*5>i-0.4;
+      return `<g opacity="${on?1:.15}" fill="#f2b705"><circle cx="${x}" cy="${y}" r="17"/>
+        <rect x="${x+13}" y="${y-74}" width="7" height="74"/><path d="M${x+13} ${y-74} q34 8 30 40 q-12-24-30-26Z"/></g>`;
+    }).join("");
+    body=`<rect width="${W}" height="${H}" fill="#c22e18"/>
+      <polygon points="640,0 380,720 900,720" fill="#f6ecd7" opacity=".20"/>
+      <g filter="url(#felt)"><path d="M0 0 H190 Q150 360 185 720 H0Z" fill="#0b4f57"/>
+      <path d="M1280 0 H1090 Q1130 360 1095 720 H1280Z" fill="#0b4f57"/>
+      ${[36,84,132].map(x=>`<path d="M${x} 0 Q${x-16} 360 ${x} 720" stroke="#083a41" stroke-width="15" fill="none"/>`).join("")}
+      ${[1148,1196,1244].map(x=>`<path d="M${x} 0 Q${x+16} 360 ${x} 720" stroke="#083a41" stroke-width="15" fill="none"/>`).join("")}</g>
+      <ellipse cx="640" cy="648" rx="300" ry="42" fill="#000" opacity=".22"/>
+      ${nn}${puppet(640,430,1.42,bob)}`;
+  }else if(li===6){ // kolase chorus: kata baris jadi kartu besar di krem
+    const words=LINES[6].split(" ").slice(0,4);
+    body=`<rect width="${W}" height="${H}" fill="#f2b705"/>
+      <circle cx="150" cy="120" r="70" fill="#e63c22"/><circle cx="1160" cy="600" r="92" fill="#0b4f57"/>
+      <circle cx="1140" cy="110" r="44" fill="#f6ecd7"/>
+      ${cards(words.map(w=>w.toUpperCase()),640,250,300,240,46)}
+      ${puppet(640,500,1.15,bob)}`;
+  }else{ // kartu akhir: slate ekspor + kredit pipeline
+    body=`<rect width="${W}" height="${H}" fill="#0b4f57"/>
+      ${cards(["SE","LE","SAI"],470,210,240,230,88,"#f2b705")}
+      <g font-family="ui-monospace,monospace" fill="#f6ecd7" font-size="27">
+      <text x="120" y="420">lirik · animasi · edit · beat/lyric sync — agen</text>
+      <text x="120" y="466">musik + vokal — Suno MCP (demo: prosedural)</text>
+      <text x="120" y="512">gambar — ChatGPT (demo: SVG orisinal)</text>
+      <text x="120" y="574" fill="#f2b705" font-weight="700">ekspor 1280×720 · 24fps · karaoke per karakter</text></g>
+      ${puppet(1060,420,1.22,bob)}`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${felt}</defs>${body}</svg>`;
+}
+
+/* ---------- render: jam beat kontinu, jitter stop-motion 12fps ---------- */
+function fmt(n){return n.toFixed(1).replace(".",",")}
 function render(){
- const b=((beat%totalBeats)+totalBeats)%totalBeats,li=lineOf(b),inBar=b%4;
- const words=LINES[li],per=Math.max(1,Math.round(words.length/4));
- const upto=Math.min(words.length,(inBar+1)*per);
- $('lyric').innerHTML=words.map((w,i)=>`<span class="w ${i<upto?'on':''}">${w}</span>`).join(' ');
- $('next').textContent='Berikutnya: '+LINES[(li+1)%LINES.length].join(' ');
- $('now').textContent=`Bar ${li+1} · Beat ${inBar+1} · ${bpm} BPM`;
- if(li!==lastLine){lastLine=li;const sc=SCENES[li%SCENES.length];
-  $('scene').style.background=sc.bg;$('scene').innerHTML=sceneSVG(sc,li);
-  $('cards').innerHTML=words.slice(0,3).map((w,i)=>
-   `<span class="card ${i===1?'alt':''}" style="--r:${[-3,2,-1.5][i]}deg;animation-delay:${i*0.09}s">${w}</span>`).join('');}
- drawWave(b);
+  const b=((beatFloat%TOTAL)+TOTAL)%TOTAL;
+  const li=Math.floor(b/4), inBar=b%4, prog=inBar/4;
+  const line=LINES[li], chars=[...line];
+  const cur=Math.min(chars.length-1,Math.floor(prog*chars.length));
+  $("lyric").innerHTML=chars.map((c,i)=>
+    `<span class="c ${i===cur?"on":""}">${c===" "?"&nbsp;":c}</span>`).join("");
+  const step12=Math.floor(performance.now()/83)%2;
+  const bob=playing?(step12?3:-2):0;
+  // adegan digambar ulang hanya saat bar/progres kasar berubah (stop-motion)
+  const key=li+"|"+Math.floor(prog*8)+"|"+(playing?step12:0)+"|"+line;
+  if(key!==render._k){render._k=key;$("scene").innerHTML=sceneSVG(li,prog,bob);}
+  $("now").textContent=`Bar ${li+1} · Beat ${Math.floor(inBar)+1} · ${fmt(b*60/bpm)}/${fmt(TOTAL*60/bpm)} dtk · ${bpm} BPM`;
+  if(document.activeElement!==$("scrub"))$("scrub").value=b;
+  document.querySelectorAll("#scenes button").forEach((el,i)=>el.classList.toggle("act",i===li));
+  document.querySelectorAll("#timingBody tr").forEach((el,i)=>el.classList.toggle("act",i===li));
+  drawWave(b);
 }
 function drawWave(b){
- const c=$('wave'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
- const bars=64,bw=W/bars;
- for(let i=0;i<bars;i++){
-  const ph=i/bars*Math.PI*8,amp=.25+.7*Math.abs(Math.sin(ph)*Math.cos(ph*.37));
-  const played=i/bars<((b%totalBeats)+1)/totalBeats;
-  g.fillStyle=played?'#f2b705':'#ffffff55';
-  const h=amp*(H-26);g.fillRect(i*bw+2,(H-h)/2,bw-4,h);
- }
- g.fillStyle='#f6ecd7';
- for(let i=0;i<=16;i++){const x=i/16*W;g.fillRect(x,H-12,2,i%4?6:12)}
+  const c=$("wave"),g=c.getContext("2d"),W=c.width,H=c.height;g.clearRect(0,0,W,H);
+  const bars=128,bw=W/bars;
+  for(let i=0;i<bars;i++){
+    const ph=i/bars*Math.PI*16,amp=.22+.72*Math.abs(Math.sin(ph)*Math.cos(ph*.37));
+    g.fillStyle=i/bars<b/TOTAL?"#f2b705":"#ffffff4d";
+    const h=amp*(H-22);g.fillRect(i*bw+1.5,(H-h)/2,bw-3,h);
+  }
+  g.fillStyle="#f6ecd7";
+  for(let i=0;i<=32;i++){const x=i/32*W;g.fillRect(x,H-13,2,i%4?6:13)}
 }
+
+/* ---------- audio prosedural (pengganti lagu Suno berbayar) ---------- */
 function tone(f,t,d,type,gain,slide){
- const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
- if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
- g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
- o.connect(g).connect(master);o.start(t);o.stop(t+d+.02);
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(master);o.start(t);o.stop(t+d+.02);
 }
 function noise(t,d,gain,hp){
- const len=ctx.sampleRate*d,buf=ctx.createBuffer(1,len,ctx.sampleRate),ch=buf.getChannelData(0);
- for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
- const s=ctx.createBufferSource();s.buffer=buf;
- const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;
- const g=ctx.createGain();g.gain.value=gain;s.connect(f).connect(g).connect(master);s.start(t);
+  const len=Math.floor(ctx.sampleRate*d),buf=ctx.createBuffer(1,len,ctx.sampleRate),ch=buf.getChannelData(0);
+  for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+  const s=ctx.createBufferSource();s.buffer=buf;
+  const f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=hp;
+  const g=ctx.createGain();g.gain.value=gain;s.connect(f).connect(g).connect(master);s.start(t);
 }
 function scheduleBeat(b,t){
- const inBar=b%4,li=lineOf(b),ch=CHORDS[li%4],spb=60/bpm;
- tone(120,t,.16,'sine',.9,42);                       // kick tiap beat
- if(inBar%2===1)noise(t,.09,.32,1400);               // snare di 2 & 4
- noise(t+spb/2,.04,.12,6500);                        // hat offbeat
- tone(ch[0]/2,t,spb*.9,'triangle',.34);              // bass akar
- if(inBar===0)ch.forEach(f=>tone(f,t,spb*3.6,'sine',.09)); // pad bar
- const scale=[1,1.122,1.26,1.498,1.682];
- tone(ch[1]*2*scale[(b*2+li)%5]/1.26,t,spb*.55,'square',.045); // melodi pluck
+  const inBar=b%4,li=Math.floor(b/4)%8,ch=CHORDS[li],spb=60/bpm;
+  tone(122,t,.16,"sine",.85,42);                                   // kick tiap beat
+  if(inBar%2===1)noise(t,.09,.30,1400);                            // snare 2 & 4
+  noise(t+spb/2,.04,.11,6500);noise(t,.03,.06,8000);               // hat
+  tone((inBar===2?ch[0]*0.75:ch[0])/2,t,spb*.92,"triangle",.32);   // bass akar/kuint
+  if(inBar===0)ch.forEach(f=>tone(f,t,spb*3.7,"sine",.075));       // pad per bar
+  const scale=[1,1.122,1.26,1.498,1.682,2];
+  tone(ch[1]*2*scale[(b*2+li)%6]/1.26,t,spb*.6,"square",.04);      // pluck melodi
+  tone(ch[2]*2*scale[(b+li)%6]/1.26,t+spb*.5,spb*.4,"sine",.05);   // "vokal" lembut offbeat
 }
 function tick(){
- while(nextT<ctx.currentTime+.14){
-  scheduleBeat(schedBeat,nextT);
-  const b=schedBeat,delay=Math.max(0,(nextT-ctx.currentTime)*1000);
-  setTimeout(()=>{if(playing){beat=b;render()}},delay);
-  schedBeat++;nextT+=60/bpm;
- }
+  while(nextT<ctx.currentTime+.16){
+    scheduleBeat(((schedBeat%TOTAL)+TOTAL)%TOTAL,nextT);
+    schedBeat++;nextT+=60/bpm;
+  }
+}
+function loop(){
+  if(!playing)return;
+  beatFloat=startBeat+(ctx.currentTime-startCtx)*bpm/60;
+  if(beatFloat>=TOTAL){ // loop mulus: jangkar ulang, penjadwal ikut
+    const over=beatFloat-TOTAL;startBeat=over;startCtx=ctx.currentTime;beatFloat=over;
+  }
+  render();raf=requestAnimationFrame(loop);
+}
+function anchor(){
+  startBeat=beatFloat;startCtx=ctx.currentTime+.05;
+  schedBeat=Math.ceil(beatFloat);
+  nextT=startCtx+(schedBeat-beatFloat)*60/bpm;
 }
 function setPlaying(p){
- playing=p;$('play').textContent=p?'⏸ Jeda':'▶ Putar';
- if(p){
-  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination)}
-  ctx.resume();schedBeat=beat;nextT=ctx.currentTime+.06;timer=setInterval(tick,30);tick();
- }else clearInterval(timer);
+  playing=p;$("play").textContent=p?"⏸ Jeda":"▶ Putar";
+  if(p){
+    if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();
+      master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination);}
+    ctx.resume();anchor();timer=setInterval(tick,30);tick();loop();
+  }else{clearInterval(timer);cancelAnimationFrame(raf);render();}
 }
-$('play').onclick=()=>setPlaying(!playing);
-$('restart').onclick=()=>{beat=0;schedBeat=0;lastLine=-1;render();if(playing&&ctx){nextT=ctx.currentTime+.06}};
-$('bpm').oninput=e=>{bpm=+e.target.value;$('bpmv').textContent=bpm;render()};
-const STEPS=[["Tulis lirik + struktur","Agen: bait/chorus, penanda [Verse]/[Chorus], gaya musik."],
-["Generate lagu via Suno MCP","Panggilan MCP resmi: musik+vokal, kredit plan terpakai, hasil masuk library Suno."],
-["Gambar per adegan","ChatGPT image generation (di demo: visual prosedural)."],
-["Analisis beat + timing lirik","Deteksi BPM/grid, sejajarkan tiap baris kata ke beat terdekat."],
-["Animasi + edit video","Karaoke per kata, potongan di downbeat, ekspor 1280×720."]];
-$('steps').innerHTML=STEPS.map((s,i)=>`<button class="step ${i===1?'act':''}" data-i="${i}"><span class="n">${i+1}</span><span>${s[0]}<small>${s[1]}</small></span></button>`).join('');
-document.querySelectorAll('.step').forEach(el=>el.onclick=()=>{
- document.querySelectorAll('.step').forEach(x=>x.classList.remove('act'));el.classList.add('act');
- beat=+el.dataset.i*4;schedBeat=beat;render();
+function seek(b){
+  beatFloat=((b%TOTAL)+TOTAL)%TOTAL;render._k="";
+  if(playing&&ctx)anchor();
+  render();
+}
+$("play").onclick=()=>setPlaying(!playing);
+$("restart").onclick=()=>seek(0);
+$("scrub").addEventListener("input",e=>seek(+e.target.value));
+$("bpm").addEventListener("input",e=>{
+  if(playing&&ctx)beatFloat=startBeat+(ctx.currentTime-startCtx)*bpm/60;
+  bpm=+$("bpm").value;$("bpmv").textContent=bpm;
+  if(playing&&ctx)anchor();
+  buildTiming();render();
 });
+
+/* ---------- adegan strip + pipeline + tab ---------- */
+$("scenes").innerHTML=SCENE_NAMES.map((n,i)=>
+  `<button type="button" data-i="${i}" style="background:${SCENE_BG[i]}">${i+1}. ${n}</button>`).join("");
+document.querySelectorAll("#scenes button").forEach(el=>el.onclick=()=>seek(+el.dataset.i*4));
+
+const STEPS=[
+ ["Tulis lirik + struktur","Agen: bait/chorus, penanda [Verse]/[Chorus], gaya musik, tempo.",0],
+ ["Generate lagu via Suno MCP","Satu-satunya panggilan eksternal: OAuth + kredit plan, hasil masuk library. Di demo diganti audio prosedural.",0],
+ ["Gambar per adegan","ChatGPT image generation. Di demo: adegan SVG felt orisinal per bar.",1],
+ ["Analisis beat + timing lirik","Grid BPM dari audio jadi; tiap karakter lirik disejajarkan ke waktu vokalnya.",2],
+ ["Animasi karaoke + edit","Karakter kuning berjalan di pill hitam, potongan adegan di downbeat, ekspor 1280×720@24.",5]];
+$("steps").innerHTML=STEPS.map((s,i)=>
+  `<button type="button" class="step ${i===1?"act":""}" data-bar="${s[2]}"><span class="n">${i+1}</span><span>${s[0]}<small>${s[1]}</small></span></button>`).join("");
+document.querySelectorAll(".step").forEach(el=>el.onclick=()=>{
+  document.querySelectorAll(".step").forEach(x=>x.classList.remove("act"));
+  el.classList.add("act");seek(+el.dataset.bar*4);
+});
+document.querySelectorAll(".tabs button").forEach(el=>el.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("act",x===el));
+  ["pipeline","mcp","lirik"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==el.dataset.tab));
+});
+
+/* ---------- panduan klien MCP (dari halaman resmi, tanpa login) ---------- */
+const CLIENTS={
+ "Claude":"Customize → Connectors → + → Add custom connector\nName: Suno\nURL: https://api.suno.com/mcp\n→ Connect → sign in Suno → approve OAuth",
+ "ChatGPT":"Plugins / custom MCP server\nName: Suno\nServer URL: https://api.suno.com/mcp\n→ Connect → sign in Suno → approve OAuth",
+ "Gemini":"@Suno di Gemini\n→ sign in Suno → approve OAuth\n(kredit plan tetap terpakai)",
+ "Claude Code":"claude mcp add --transport http suno https://api.suno.com/mcp\nlalu di sesi Claude Code:\n/mcp  → pilih suno → sign in Suno",
+ "Cursor":"mcp.json:\n{\n  \"mcpServers\": {\n    \"suno\": { \"url\": \"https://api.suno.com/mcp\" }\n  }\n}\n→ sign in Suno → approve OAuth"};
+$("clients").innerHTML=Object.keys(CLIENTS).map((k,i)=>
+  `<button type="button" data-k="${k}" class="${i===0?"act":""}">${k}</button>`).join("");
+function showClient(k){
+  $("clientHow").textContent=CLIENTS[k];
+  document.querySelectorAll("#clients button").forEach(x=>x.classList.toggle("act",x.dataset.k===k));
+}
+document.querySelectorAll("#clients button").forEach(el=>el.onclick=()=>showClient(el.dataset.k));
+showClient("Claude");
+
+/* ---------- lirik editor + tabel timing ---------- */
+function buildTiming(){
+  $("timingBody").innerHTML=LINES.map((l,i)=>
+    `<tr><td>${i+1}</td><td>${fmt(i*4*60/bpm)} dtk</td><td>${i*4+1}–${i*4+4}</td><td>${[...l].length}</td><td>${l}</td></tr>`).join("");
+}
+$("lyricsEdit").value=LINES.join("\n");
+$("applyLyrics").onclick=()=>{
+  const rows=$("lyricsEdit").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(rows.length)LINES=Array.from({length:8},(_,i)=>rows[i%rows.length]);
+  $("lyricsEdit").value=LINES.join("\n");render._k="";buildTiming();render();
+};
+$("resetLyrics").onclick=()=>{
+  LINES=DEFAULT_LINES.slice();$("lyricsEdit").value=LINES.join("\n");
+  render._k="";buildTiming();render();
+};
+buildTiming();
+
+/* parameter bukti: ?beat=12.5&clean=1 membuka frame tertentu tanpa UI */
+const q=new URLSearchParams(location.search);
+if(q.has("beat"))beatFloat=Math.max(0,Math.min(TOTAL-0.01,+q.get("beat")||0));
+if(q.has("clean"))document.body.classList.add("clean");
 render();
-</script></body></html>
+</script>
+</body>
+</html>

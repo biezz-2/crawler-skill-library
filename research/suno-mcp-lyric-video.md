@@ -106,3 +106,34 @@ visual di beat 1 diperbaiki (`schedBeat` terpisah, teruji maju Bar 3 dalam
 ±5,2 dtk @112 BPM). Lirik/melodi/adegan tetap orisinal.
 Laporan: `docs/audit-1-1/suno-mcp-lyric-video.md`.
 Vonis: **1:1 dengan deviasi tercatat**.
+
+## Gelombang 4 — 2026-12-16 (bangun ulang demo)
+
+Cek sumber hari ini: `suno.com/mcp` fetch teks ditolak kebijakan domain
+dan `data.json` galeri menjawab 402; tidak diulang/dibypass. Fakta MCP
+resmi dari halaman yang dibuka 2026-12-15 dikuatkan liputan pihak ketiga
+2026-12-16 (endpoint `api.suno.com/mcp`, OAuth tanpa API key, kredit
+plan, panduan 5 klien; beta 2026-10-28 dan terbuka 2026-11-18 berstatus
+[LIKELY] pihak ketiga, jumlah tool tidak diterbitkan Suno). OAuth/paket
+tidak dihubungkan/dibeli, endpoint tidak dipanggil.
+
+Demo lama dinilai slop di adegan: bukit+rumah yang sama ×8 warna, tengah
+frame kosong, tanpa karakter/CRT/sticky-note, karaoke per potongan kata,
+kontrol mengotori frame. Dibangun ulang: panggung 16:9 bersih (kontrol di
+luar frame), 8 adegan beda mengikuti frame sumber (kartu judul 5 potongan
+kertas + karakter felt orisinal kursi merah, CRT mint mengetik,
+sticky-note karya muncul per beat, bukit felt, kota malam, panggung
+tirai, kolase chorus, kartu akhir), karaoke **satu karakter kuning**
+berjalan kontinu mengikuti jam audio, jitter stop-motion 12fps, tab
+Pipeline / Suno MCP (panduan per klien, tombol OAuth nonaktif berlabel
+gated) / Lirik & timing (editor + tabel timing). `example.mp4` lokal
+1280×720@24 H.264+AAC 17,125 dtk dari 128 frame panggung demo + audio
+prosedural (loudness terukur −20,36 LUFS, TP −1,79 dBTP), plus
+`poster.png`. Bukti banding: `docs/screenshots/video-gelombang4/
+suno-mcp-lyric-video/` (PERBANDINGAN.md di dalamnya).
+
+Deviasi tetap: lirik/melodi/karakter/adegan orisinal pengganti layanan
+berbayar dan karya penulis; loop ±17,1 dtk vs 196,8 dtk; timing karakter
+merata per bar; MP4 4 frame/beat diduplikasi ke 24fps; tool persis MCP
+dan klaim model galeri belum terverifikasi. Vonis tetap **1:1 dengan
+deviasi tercatat**.
