@@ -1,10 +1,11 @@
 # Dossier: hyperframes
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
-(komposisi HTML+GSAP asli sesuai kontrak skill, timeline terdaftar di
-`window.__timelines`, caption per kata + audio-reaktif dari data band
-pra-ekstrak deterministik; audio bunyi prosedural WebAudio menggantikan
-file audio + render MP4 tidak dilakukan; screenshot di luar cakupan).
+Tanggal riset: 2026-12-15, dibangun ulang gelombang 1 video 2026-12-16.
+Status fidelitas: **1:1 dengan deviasi tercatat** (kontrak komposisi/clip/
+timeline/caption/audio-reaktif persis skill, GSAP 3.14.2 asli divendor,
+audio clip `<audio>` terpisah + MP4 contoh 8,0 dtk penuh ber-audio;
+konten komposisi orisinal mengikuti palet/house-style resmi, bukan replika
+situs HeyGen; CLI asli tidak dijalankan).
 
 ## Sumber yang benar-benar dibuka
 
@@ -103,15 +104,18 @@ FFmpeg di PATH; CLI via `npx hyperframes` [VERIFIED].
 
 ## Deviasi dari 1:1 + alasan
 
-1. Audio bunyi: komposisi asli memakai file `<audio>` + band pra-ekstrak.
-   Demo membangkitkan bunyi prosedural WebAudio (kick/hat/bass synth)
-   yang disinkronkan ke playhead timeline, sedangkan visual tetap digerakkan
-   data band deterministik per frame sesuai kontrak (seeded, seekable).
-   Alasan: tanpa file audio berlisensi; tugas meminta audio prosedural.
+1. Audio: `senja.mp3` sintesis deterministik lokal (kick/hat/bass ber-seed
+   20261215, 8,0 dtk, 96.907 byte) sebagai clip `<audio>` terpisah
+   track 9; band pra-ekstrak dari grid beat yang sama (kick 120 bpm,
+   hat offbeat). Bukan rekaman/TTS; di render asli framework memiliki
+   playback media, di halaman statis transport preview menyinkronkannya
+   (koreksi drift >0,18 dtk).
 2. Skala panggung diperkecil responsif dari 1920×1080 (rasio & posisi
    relatif dipertahankan; `data-width/height` tetap 1920/1080).
-3. Tidak merender MP4; panel CLI menampilkan perintah persis + hasil lint
-   simulasi dari pemeriksaan DOM nyata (atribut/timeline terdaftar).
+3. CLI asli tidak dijalankan; panel lint+inspect mengukur DOM/timeline
+   halaman ini sungguhan (atribut, overlap, hard-kill, overflow 6
+   timestamp, kontras WCAG) dan dinyatakan begitu. MP4 contoh dirender
+   lokal dari komposisi yang sama (lihat Video contoh).
 4. Konten komposisi buatan sendiri (promo warung kopi, Bahasa Indonesia)
    mengikuti house-style + palet warm-editorial, bukan contoh resmi.
 
@@ -123,25 +127,77 @@ upstream: https://github.com/heygen-com/hyperframes
 
 ## Video contoh
 
-`demos/hyperframes/example.mp4` — 6,0 dtk, H.264 960×540@30, 180 frame,
-240.643 byte. GSAP 3.14.2 dari CDN jsDelivr terkonfirmasi tidak termuat di
-Chromium headless offline (`typeof gsap === "undefined"`, banner error demo
-muncul), jadi timeline tidak bisa diputar apa adanya. Pengganti yang sah:
-DOM/CSS komposisi asli demo ditangkap via CDP (clip ke elemen komposisi
-`kopi-senja`), dan transform per frame dihitung ulang dari parameter timeline
-demo persis — title `y:60, 0,6 dtk, power3.out` di t=0, subtitle `y:40, 0,5
-dtk` di 0,2, tag scale 0,8→1 `power2.out` di 0,3, kicker di 0,1, cup `y:70`
-di 0,4, ghost `x:-70` linear 8 dtk, caption per kata scale-pop
-`back.out(1.7)` + hard-kill di akhir grup, dan band audio deterministik
-mulberry32 seed 20261215 (bass→skala matahari/judul, treble→uap kopi,
-mid→bukit) — 6 dtk pertama dari timeline 8 dtk. Encode FFmpeg (libx264,
-CRF 23, yuv420p, faststart) ke 960×540, tanpa audio. Catatan jujur: kata
-caption non-aktif berwarna #3d405b di atas bukit gelap #3d405b sehingga
-tenggelam — itu perilaku demo aslinya, bukan artefak render. Diverifikasi
-ffprobe + ekstrak frame tengah tidak kosong.
+`demos/hyperframes/example.mp4` — **8,0 dtk penuh** (sebelumnya 6,0 dtk
+terpotong tanpa audio), H.264 960×540@30, 240 frame (239 unik), AAC dari
+`senja.mp3`, 516.090 byte, SHA256 `32bf4c4d…d7b347c`. Dirender lokal
+2026-12-16: 240 frame embed `?t=<frame/30>&embed=1` di-seek deterministik
+via CDP Chromium headless + `syncUI()` (band per frame), encode FFmpeg
+libx264 CRF 20 yuv420p faststart. Diverifikasi ffprobe (video+audio,
+8,000 dtk) + ekstrak frame 3,1/7,6 dtk cocok frame embed.
 
 ## Audit 1:1 (2026-12-15)
 Caption diperbaiki (pill gelap + teks krem/emas; sebelumnya kata non-aktif
 #3d405b tenggelam di bukit #3d405b) dan `example.mp4` dirender ulang dari
 demo hidup: 180 frame embed `?t=<frame/30>&embed=1` 960×540@30, 6,0 dtk,
 237.859 byte. Detail: `docs/audit-1-1/hyperframes.md`.
+
+## Gelombang 1 video (2026-12-16) — bangun ulang
+
+Sumber dibuka ulang: clone sparse `openai/plugins` `plugins/hyperframes`
+HEAD `b81fd9e` (plugin.json v0.1.2 HeyGen Apache-2.0 brandColor `#0a0a0a`,
+README, SKILL.md 364 baris, house-style, palettes/warm-editorial,
+references/captions.md, references/audio-reactive.md, hyperframes-cli)
+[VERIFIED]; situs hyperframes.heygen.com dibaca via crawl teks 2026-12-16
+("Make videos with your AI agent", Node 22.19+ — upstream kini juga
+Studio app, entri ini tetap plugin Codex v0.1.2). Screenshot langsung
+situs/GitHub dari Chromium headless VM GAGAL `ERR_TUNNEL_CONNECTION_FAILED`
+(proxy egress) — bukti sumber berupa kartu berlabel
+`sumber-kartu-bukti.png`, bukan tangkapan UI. Bukti:
+`docs/screenshots/video-gelombang1/hyperframes/` (sebelum desktop/mobile/
+frame, sesudah desktop/mobile/lanes-lint, frame 0,3/1,2/3,1/6,5/7,6 dtk,
+frame video 3,1/7,6 dtk, lembar banding).
+
+**Vonis slop demo lama: visual BUKAN slop** (palet warm-editorial resmi,
+ghost text, serif+sans, layout hero-frame benar), **tapi kontrak setengah
+palsu**: (1) tombol lint mencetak ✓ hardcoded untuk caption/deterministik;
+(2) snippet `<audio>` fiktif tidak ada di DOM dan track-nya (4) tumpang
+tindih title; bunyi WebAudio memakai `Math.random` padahal halaman
+mengklaim deterministik; (3) caption `left:50%+translateX(-50%)` persis
+pola yang dilarang captions.md, grup 4 kata memotong frasa
+("ribu, buka sampai jam"), caption mati 6,38–8,0 dtk; (4) exit tidak
+tuntas (cup/kicker/sun/hills tetap opacity 1 di 7,95 dtk, tag 0,42) dan
+clip berakhir 7,7 dtk tidak koheren; (5) entrance pertama t=0 dan pola
+y+opacity diulang (guardrails: offset 0,1–0,3, ≥3 ease, jangan ulang);
+(6) elemen reaktif berebut properti dengan entrance (cup y, title scale);
+(7) jarak gerak px mentah tidak diskala panggung; (8) MP4 hanya 6/8 dtk
+tanpa audio.
+
+**Perbaikan**: 10 clip (ghost/sun/hills/kicker/title/sub/tag/cup/caption/
+audio) semua berakhir tepat 8,00 dtk, track 0–9 tanpa overlap, z-index
+eksplisit; lane Studio dibaca dari DOM + playhead + klik-seek; caption
+kontainer full-width, grup 4/5/5 kata putus di kalimat, gaya storytelling
+serif italic 53px skala komposisi slow-fade power2.out 0,45 dtk, kata
+aktif emas+textShadow di kata saja, hard-kill + self-lint SEBELUM
+registrasi `__timelines`; entrance offset 0,15–0,75 dtk dengan ease
+sine/expo/power2/power3/power4, parameter contoh skill dipertahankan
+(title y:60 0,6 power3.out, sub y:40 0,5, tag scale 0,8 0,4 power2.out)
+diskala lebar panggung; reaktif di elemen anak terpisah (sun-core 18%,
+title-inner 3%, steam/hills/cup-inner); exit final semua elemen tuntas;
+audio clip asli `senja.mp3`; lint+inspect terukur penuh (kontras judul
+8,87 / sub 7,24 / kicker 4,55 / caption 12,77 / tag 6,63 :1).
+
+**Uji terukur** (CDP Chromium headless): overflow desktop 1280×900 = 0,
+mobile 390×844 = 0 (elemen melebar 0); GSAP 3.14.2, timeline terdaftar
+paused durasi 8,00 dtk, 297 tween/call, repeat:-1 tidak ada; frame
+0/0,3/0,6/1,2/2,6/4,5/6,5/7,6/7,95 dtk diukur transform+opacity+caption
+terlihat (satu grup tiap saat, exit tuntas di 7,95); play nyata 1,2 dtk
+audio ikut (drift terkoreksi 0,35→0,08 dtk), pause menghentikan keduanya;
+validator repo 0 error (16 peringatan lama entri lain). `screenshot.png`
+diregenerasi 1200×800.
+
+**Saran fidelitas**: label katalog tetap **"1:1 dengan deviasi tercatat"**
+— pengertian 1:1 = kontrak komposisi/clip/timeline/caption/audio-reaktif
+persis skill, bukan replika visual situs HeyGen (konten orisinal memang
+cara skill dipakai). Naik kelas hanya bila CLI asli dijalankan
+(init/lint/inspect/render di mesin ber-Node ≥22+FFmpeg+Chrome) dan UI
+studio preview dibandingkan dari tangkapan sumber asli.

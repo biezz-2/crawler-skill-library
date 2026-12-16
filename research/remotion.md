@@ -1,10 +1,12 @@
 # Dossier: remotion
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
-(semantik frame `useCurrentFrame`/`interpolate`/`spring`/`Sequence`
-direplikasi persis dari kode sumber core; Remotion asli butuh React +
-bundler + renderer headless, jadi demo adalah replikasi semantik satu
-file, bukan paket `remotion` yang dijalankan — lihat Deviasi).
+Tanggal riset: 2026-12-15, dibangun ulang gelombang 1 video 2026-12-16.
+Status fidelitas: **1:1 dengan deviasi tercatat** — kini dengan Remotion
+asli 4.0.550 yang benar-benar dipasang dan dirender lokal
+(`demos/remotion/src/` + `example.mp4`); `index.html` adalah replikasi
+satu file antarmuka Remotion Studio asli (screenshot Studio lokal jadi
+acuan), bukan Studio server yang dijalankan di browser pengunjung —
+lihat Deviasi.
 
 ## Sumber yang benar-benar dibuka
 
@@ -103,42 +105,88 @@ Implikasi untuk perpustakaan ini: demo tidak menyalin kode Remotion;
 ia mereplikasi semantik API publiknya (frame/interpolate/spring) dengan
 implementasi sendiri dan atribusi — bukan derivat yang dijual/dilisensikan.
 
-## Demo yang dibangun (`demos/remotion/index.html`)
+## Vonis demo lama (gelombang 1, 2026-12-16)
 
-Komposisi 1920×1080 logis, 30 fps, 150 frame (5 detik), dirender sebagai
-fungsi murni `render(frame, props)`:
+**Semantik benar, visual AI slop.** Demo lama mereplikasi
+`interpolate`/`spring`/Sequence dengan benar dan deterministik, tetapi
+tampilannya template generik perpustakaan (kertas krem, Georgia, oranye,
+kartu membulat) yang tidak menyerupai Remotion Studio sama sekali: tanpa
+panel Compositions kiri, tanpa panel Composition/Config/Default Props
+kanan, timeline berupa lane buatan di bawah kartu, dan `example.mp4`
+lama adalah tangkapan frame demo sendiri (165 frame), bukan render
+Remotion. Bukti lama disimpan di
+`docs/screenshots/video-gelombang1/remotion/demo-lama.png`.
 
-- `useCurrentFrame`-style: state tunggal `frame` integer 0..149;
-  Sequence relatif (judul mulai frame 0, grafik frame 30, penutup
-  frame 105) — frame lokal = frame global − from, persis semantik
-  SequenceContext.
-- `interpolate()` implementasi sendiri dengan semantik sama: multi-
-  segmen, `extrapolateLeft/Right:'clamp'`, easing bezier.
-- `spring()` implementasi sendiri rumus osilator teredam analitik dengan
-  default persis core (damping 10, mass 1, stiffness 100) untuk masuknya
-  judul dan batang grafik.
-- Scrubber frame + play/pause yang melangkah tepat 1 frame per 1/30 dtk
-  (akumulator, bukan animasi CSS), readout `frame / fps / detik`,
-  track Sequence yang bisa diklik, panel props (`judul`, `nilai`,
-  `warna`) yang mengubah komposisi seperti `inputProps`, dan cuplikan
-  kode React setara yang diperbarui mengikuti props.
-- Determinisme bisa dibuktikan pengguna: scrub ke frame yang sama dari
-  arah mana pun → tampilan identik; tombol "frame acak → kembali"
-  menunjukkan tidak ada state waktu nyata.
+## Sumber yang dibuka ulang 2026-12-16
+
+- https://github.com/remotion-dev/remotion (tautan katalog) dibuka:
+  HEAD `8a5448d24580cd523fdfdf364f85917f7a9b8873`, klaim agentik/
+  interaktif/terprogram, `npx create-video@latest` [VERIFIED halaman repo].
+- https://www.remotion.dev/ dibuka dari tautan README: "Make videos
+  programmatically", Studio/Parameterization/Player/Rendering, lisensi
+  gratis individu + perusahaan hingga 3 orang [VERIFIED homepage].
+- Screenshot situs/repo via Chromium headless **gagal** (proxy egress
+  memakai kredensial; Chrome menolak `ERR_NO_SUPPORTED_PROXIES` /
+  `ERR_TUNNEL_CONNECTION_FAILED`) — tidak diakali. Pengganti yang lebih
+  kuat: **Remotion Studio asli 4.0.550 dijalankan lokal** untuk komposisi
+  demo ini, timeline diklik ke frame 74, ditangkap via CDP:
+  `docs/screenshots/video-gelombang1/remotion/source-studio-asli.png`.
+- Palet Studio diambil dari paket asli
+  `@remotion/studio/dist/helpers/studio-css-variables.js` [VERIFIED]:
+  background `rgb(31,36,40)`, input `#2f363d`, light text `#BCBDBF`,
+  blue `#0b84f3`, timeline background `#15181B`, timeline blue
+  `#0b84ff`, playhead `#f02c00`.
+
+## Demo yang dibangun ulang (`demos/remotion/`)
+
+- `src/Promo.tsx` + `src/Root.tsx` + `src/index.ts` + `package.json`:
+  proyek Remotion **asli** (remotion/@remotion/cli 4.0.550, React
+  19.2.0). Komposisi `Promo` 1920×1080, 30 fps, 150 frame,
+  `defaultProps {judul, nilai, warna}` literal inline (variabel const
+  memicu peringatan Studio "Can't save default props" — diperbaiki dan
+  render ulang menghasilkan hash MP4 identik, bukti determinisme).
+  Sequence bernama `Judul` from=0, `Grafik` from=30, `Penutup`
+  from=105 durasi 45 — persis bar biru timeline Studio asli.
+- `index.html`: replikasi Studio satu file mengikuti screenshot sumber
+  frame 74 — menu bar File/View/Composition/Tools/Help (dropdown
+  berfungsi), panel Compositions/Assets + Search Ctrl+K, tab canvas
+  Promo, panel Composition (Config Width 1920px/Height 1080px/Duration
+  00:05.00/Frame Rate 30fps) + Default Props Schema/JSON yang bisa
+  diedit (judul/nilai/warna + color picker), tab Jobs, transport
+  Fit/kecepatan/loop/prev/play/next/fullscreen/Render (modal berisi
+  perintah render asli + unduh MP4), timeline ruler berlabel
+  `00:01.00` dst, 7 track `<AbsoluteFill>`/Judul/Grafik/Penutup biru
+  `#0b84ff`, playhead merah `#f02c00`, timecode format Studio
+  `00:02.14` + nomor frame, zoom timeline, scrub klik-drag, keyboard
+  Space/←/→/Home/End, marker, uji determinisme frame 87.
+  Canvas memakai proporsi `cqw` dari Promo.tsx sehingga frame 74 demo
+  = frame 74 Studio asli = frame 74 MP4 (angka 888, batang sama).
+  Frame awal demo 74 (Studio asli membuka frame 0 yang masih kosong)
+  agar pratinjau katalog hidup — deviasi kecil tercatat.
+- `screenshot.png` diganti tangkapan desktop demo baru 1440×900.
 
 ## Deviasi dari 1:1 + alasan
 
-1. **Paket `remotion` asli tidak dijalankan.** Butuh React + bundler
-   (webpack/rspack) + Studio/renderer Chromium headless untuk render
-   MP4; demo satu file mereplikasi semantik frame-nya persis agar bisa
-   dibuka langsung. Tidak ada MP4 yang dihasilkan demo.
-2. `interpolate` demo hanya subset numerik (tanpa output string CSS,
-   posterize, perceptual-scale); `spring` tanpa
-   durationInFrames/reverse/measureSpring.
-3. Props panel meniru `defaultProps`/`inputProps`, bukan skema Zod
-   Studio (`use-schema.ts` ada di core [VERIFIED nama file], tidak
-   direplikasi).
-4. Audio, `<Img>`/`<Video>`, Lambda, dan Player tidak didemokan.
+1. **`index.html` bukan Remotion Studio server.** Studio asli butuh
+   server Node + bundler; halaman statis mereplikasi UI/perilakunya
+   (panel, timeline, props, transport) dengan semantik frame yang sama.
+   Komposisi dan MP4-nya sendiri asli (di atas), bisa dijalankan ulang
+   dengan `npm install && npm run studio|render` di `demos/remotion/`.
+2. Fitur Studio di luar cakupan demo tidak direplikasi: editing
+   interaktif di canvas, Add Solid/text/asset/composition, render di
+   browser, skema Zod (props diinfer dari defaultProps seperti Studio
+   4.0.550 menampilkan judul/nilai/warna), audio (komposisi tanpa audio),
+   Lambda/Player.
+3. `interpolate`/`spring` di `index.html` implementasi sendiri subset
+   numerik (tanpa output string CSS, posterize, durationInFrames/
+   reverse spring); di `src/Promo.tsx` yang dipakai fungsi asli paket
+   `remotion`.
+4. Render MP4 memakai Chromium headless-shell yang sudah ada di mesin
+   lewat `--browser-executable`. Unduhan Chrome bawaan Remotion
+   (`remotion.media`) gagal/butuh approval dan **tidak di-retry**;
+   hasil render tidak terpengaruh (Chromium headless yang sama jenisnya).
+5. Screenshot remotion.dev/github tidak didapat (proxy, di atas);
+   acuan visual adalah Studio asli lokal + palet dari paketnya.
 
 ## Yang tidak terverifikasi
 
@@ -158,10 +206,23 @@ terbuka.
 
 ## Video contoh
 
-`demos/remotion/example.mp4` — 5,5 dtk, H.264 960×540@30, 165 frame, 209.392 byte.
-Metode: tangkap frame demo lokal via Chromium headless-shell (cache Playwright)
-+ CDP sederhana — state demo dilangkahkan deterministik per frame dengan fungsi
-demo sendiri `render(frame)` untuk frame 0–149 (komposisi 150 frame penuh),
-lalu tahan 15 frame di frame akhir; viewport 1200×675 diskala FFmpeg
-(libx264, CRF 23, yuv420p, faststart) ke 960×540. Tanpa audio. Diverifikasi
-ffprobe (durasi/resolusi/fps) + ekstrak frame tengah tidak kosong.
+`demos/remotion/example.mp4` — **render Remotion asli** 2026-12-16:
+`remotion render src/index.ts Promo example.mp4 --scale=0.5
+--codec=h264` dengan @remotion/cli 4.0.550. Hasil [VERIFIED ffprobe]:
+H.264 960×540, 30 fps, 150 frame, 5,000 detik, 260.832 byte,
+SHA256 `5b2490762104f9d022ca7f82cd4bc732ffcde196cd715eed8175f911103796b5`
+(render ulang setelah perbaikan defaultProps inline: hash identik).
+Tanpa audio. Frame 74 diekstrak ke
+`docs/screenshots/video-gelombang1/remotion/render-asli-frame74.png`
+dan cocok dengan canvas Studio asli maupun demo (angka 888).
+
+## Bukti gelombang 1
+
+`docs/screenshots/video-gelombang1/remotion/`: `source-studio-asli.png`
+(Studio asli frame 74), `hasil-desktop.png` (demo 1440×900, overflow 0),
+`hasil-mobile.png` (demo 390×844, overflow 0; canvas sempat terpotong
+di mobile, diperbaiki lalu diuji ulang), `banding-sumber-vs-hasil.png`,
+`render-asli-frame74.png`, `demo-lama.png`. Interaksi diuji via CDP:
+uji determinisme frame 87 checksum identik, ganti props judul mengubah
+canvas, tab JSON, modal Render, menu Tools, next-frame timecode —
+semua lolos, overflow desktop 0.

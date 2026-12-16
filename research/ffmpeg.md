@@ -78,3 +78,8 @@ TP −1.5 dB, LRA 11, fps 24/25/30/60, bitrate AAC 128/192/256k,
 Atribusi: FFmpeg project — https://ffmpeg.org · repo mirror
 https://github.com/FFmpeg/FFmpeg (kontribusi ke Forgejo/mailing list,
 bukan PR GitHub [VERIFIED README]).
+
+## Gelombang 1 video (2026-12-16)
+- Sumber dibuka ulang: ffmpeg.org, rilis terbaru FFmpeg 9.1 "Gauss" (20 Nov 2026); mirror GitHub commit 2a475454. Demo kini membuka dengan permukaan ffmpeg.org (tagline + contoh perintah + kabar rilis).
+- Kelima preset dijalankan ulang lokal ffmpeg 8.1.2 input sintetis: vertikal h264 1080x1920@30+aac48k 4,1dtk 1.077.198 byte (demos/ffmpeg/example.mp4, diputar di demo), thumbnail JPG 1280x720, subtitle libass, concat 4,02dtk, audio loudnorm m4a 48k. Bukti frame di docs/screenshots/video-gelombang1/ffmpeg/.
+- Vonis: demo lama kuat teknis, lemah permukaan sumber; kini permukaan + bukti output nyata. Fidelitas tetap 1:1 dengan deviasi tercatat (CLI tanpa UI; tanpa encode browser; binary lokal 8.1.2 vs rilis 9.1).

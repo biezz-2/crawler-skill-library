@@ -1,168 +1,498 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sora Sample App — UI Prompt ke Klip (Mode Lokal)</title>
+<html lang="en" class="h-full"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sora Sample App</title>
+<meta name="description" content="Sample frontend for generating videos with the OpenAI Sora models — rekonstruksi lokal satu file untuk Crawler Skill Library; generasi disimulasikan, tanpa API berbayar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Skrip tema persis pola app/layout.tsx sumber: ikuti prefers-color-scheme. */
+(()=>{const mq=window.matchMedia('(prefers-color-scheme: dark)');
+const apply=d=>{document.documentElement.classList.toggle('dark',d);
+document.documentElement.style.colorScheme=d?'dark':'light'};
+apply(mq.matches);mq.addEventListener?mq.addEventListener('change',e=>apply(e.matches)):mq.addListener(e=>apply(e.matches))})();
+</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font:14px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color:#171717;background:#fff}
-button{font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a3a3a3;outline-offset:1px}
-.app{display:flex;min-height:100vh}
-/* Sidebar: lg:w-[30rem] xl:w-[32rem], bg-card/90, border-r */
-aside{width:min(30rem,42vw);flex:none;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;background:#fffffff2;border-right:1px solid #e5e5e5}
-.side-head{display:flex;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid #e5e5e5}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#737373}
-.side-head h2{font-size:20px;font-weight:600;margin:2px 0}
-.hint{font-size:12px;color:#737373}
-.pillbtn{border:1px solid #e5e5e5;background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;white-space:nowrap;height:max-content}
-.pillbtn:hover{background:#f5f5f5}
-.lib{flex:1;overflow-y:auto;background:#f5f5f566;padding:16px 12px;display:flex;flex-direction:column;gap:12px}
-.empty{margin:auto;text-align:center;color:#737373;max-width:300px}
-.empty .ic{width:48px;height:48px;border-radius:12px;background:#f5f5f5;display:grid;place-items:center;margin:0 auto 12px;font-size:22px}
-.empty b{color:#171717;display:block;margin-bottom:4px}
-.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden}
-.thumb{position:relative;background:#0a0a0a;cursor:pointer}
-.thumb canvas{display:block;width:100%;aspect-ratio:16/9}
-.thumb.portrait canvas{aspect-ratio:9/13}
-.thumb .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:34px;text-shadow:0 2px 14px #000a;opacity:0;transition:opacity .15s}
-.thumb:hover .play{opacity:1}
-.card-body{padding:12px 14px}
-.card-body h3{margin:0 0 2px;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{font:11.5px "Geist Mono",monospace;color:#737373}
-.badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:600;margin-left:6px;vertical-align:1px}
-.b-completed{background:#dcfce7;color:#166534}.b-queued{background:#fef9c3;color:#854d0e}
-.b-in_progress{background:#dbeafe;color:#1e40af}.b-failed{background:#fee2e2;color:#991b1b}
-.promptline{color:#525252;font-size:12.5px;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prog{height:6px;background:#e5e5e5;border-radius:99px;overflow:hidden;margin-top:8px}
-.prog i{display:block;height:100%;background:#171717;transition:width .3s}
-.proglabel{font-size:12px;color:#737373;margin-top:5px}
-.card-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.card-actions button{border:1px solid #e5e5e5;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:500}
-.card-actions button:hover{background:#f5f5f5}
-.card-actions .danger{margin-left:auto;color:#b91c1c}
-/* Main: bg-neutral-100, max-w-5xl */
-main{flex:1;background:#f5f5f5;padding:32px 40px;overflow-y:auto;height:100vh}
-.col{max-width:64rem;margin:auto;display:flex;flex-direction:column;gap:20px}
-main h1{font-size:30px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
-.lede{color:#737373;font-size:14px;margin:0}
-.devnote{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 14px;font-size:13px}
-.formcard{background:#ffffffcc;border:1px solid #e5e5e5;border-radius:12px;padding:20px;backdrop-filter:blur(4px)}
-.remixrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
-.remixrow label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:#737373}
-.remixrow input{height:36px;width:100%;max-width:20rem;border:0;border-bottom:1px solid #d4d4d4;background:transparent;padding:0;font:inherit}
-.remixrow input:focus{outline:none;border-bottom-color:#171717}
-.promptwrap{position:relative;border:1px solid #e5e5e5;border-radius:12px;background:#fff}
-.promptwrap textarea{width:100%;border:0;resize:vertical;min-height:118px;padding:18px 52px 14px 18px;font:inherit;font-size:15px;border-radius:12px;background:transparent}
-.promptwrap textarea:focus{outline:none}
-.promptwrap.hasimg textarea{padding-left:104px}
-.refthumb{position:absolute;left:18px;top:18px;width:64px;height:64px;border-radius:8px;object-fit:cover;border:1px solid #e5e5e5;display:none}
-.clearx{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;border:1px solid #e5e5e5;background:#ffffffd9;color:#737373}
-.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 16px;align-items:center}
-.ctl{display:inline-flex;align-items:center;gap:7px;border:1px solid #e5e5e5;border-radius:999px;padding:5px 6px 5px 14px;background:#fff}
-.ctl span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#737373}
-.ctl select{border:0;background:transparent;font:inherit;font-weight:500;padding:2px 2px}
-.addimg{border:1px dashed #d4d4d4;background:#fff;border-radius:999px;padding:7px 14px;color:#525252}
-.addimg:hover{border-color:#a3a3a3;background:#f5f5f5}
-.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
-.btn-ghost{background:#f5f5f5;border:0;border-radius:999px;padding:11px 20px;font-weight:500}
-.btn-ghost:hover{background:#e5e5e5}
-.btn-primary{background:#171717;color:#fafafa;border:0;border-radius:999px;padding:11px 24px;font-weight:600}
-.btn-primary:hover{background:#262626}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid #a3a3a3;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+/* Token shadcn oklch persis app/globals.css sumber (radius .625rem). */
+:root{--radius:.625rem;color-scheme:light;
+--background:oklch(1 0 0);--foreground:oklch(.145 0 0);
+--card:oklch(1 0 0);--card-foreground:oklch(.145 0 0);
+--popover:oklch(1 0 0);--popover-foreground:oklch(.145 0 0);
+--primary:oklch(.205 0 0);--primary-foreground:oklch(.985 0 0);
+--secondary:oklch(.97 0 0);--secondary-foreground:oklch(.205 0 0);
+--muted:oklch(.97 0 0);--muted-foreground:oklch(.556 0 0);
+--accent:oklch(.97 0 0);--accent-foreground:oklch(.205 0 0);
+--destructive:oklch(.577 .245 27.325);
+--border:oklch(.922 0 0);--input:oklch(.922 0 0);--ring:oklch(.708 0 0)}
+.dark{color-scheme:dark;
+--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);
+--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);
+--popover:oklch(.205 0 0);--popover-foreground:oklch(.985 0 0);
+--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
+--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);
+--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);
+--accent:oklch(.269 0 0);--accent-foreground:oklch(.985 0 0);
+--destructive:oklch(.704 .191 22.216);
+--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0)}
+*{box-sizing:border-box;border-color:var(--border)}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--background);color:var(--foreground);
+font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:disabled{cursor:not-allowed;opacity:.5;pointer-events:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--ring);outline-offset:1px}
+svg.ic{width:16px;height:16px;flex:none}
+.spin{animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.suggest{display:none;background:#ffffffcc;border:1px solid #e5e5e5;border-radius:12px;padding:16px}
-.suggest h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#737373;margin:0 0 12px;font-weight:500}
-.suggest .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.suggest button{padding:0;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden;background:#000}
-.suggest button.sel{border-color:#6366f1;box-shadow:0 0 0 2px #c7d2fe}
-.suggest canvas{display:block;width:100%;aspect-ratio:16/9}
-.statusline{color:#737373;font-size:13.5px;min-height:20px}
-footer{color:#737373;font-size:12.5px;max-width:100ch}
-footer a{color:#404040}
-/* Overlay preview */
-.overlay{position:fixed;inset:0;background:#0a0a0acc;backdrop-filter:blur(6px);display:none;place-items:center;z-index:50;padding:24px}
-.overlay.open{display:grid}
-.ov-box{width:min(920px,94vw);color:#fff}
-.ov-box canvas{width:100%;border-radius:14px;background:#000;display:block}
-.ov-box.portrait{width:min(430px,94vw)}
-.ov-bar{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.ov-bar b{margin-right:auto;font-weight:600}
-.ov-bar button{background:#262626;color:#fff;border:1px solid #404040;border-radius:999px;padding:8px 16px}
-.ov-bar button:hover{background:#333}
-@media(max-width:900px){.app{flex-direction:column}aside{width:100%;height:auto;position:static;max-height:52vh}main{height:auto;padding:24px 18px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+/* ===== Kerangka App.tsx: flex-col lg:flex-row, overflow-hidden ===== */
+.shell{display:flex;min-height:100vh;width:100%;flex-direction:column;background:var(--background);color:var(--foreground)}
+.row{display:flex;flex:1;flex-direction:column;overflow:hidden;min-height:0}
+@media(min-width:1024px){.row{flex-direction:row}}
+/* ===== VideoSidebar.tsx ===== */
+aside{order:1;height:100vh;width:100%;flex:none;overflow-y:auto;
+border-bottom:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 90%,transparent);
+backdrop-filter:blur(4px);box-shadow:0 1px 2px rgb(0 0 0/.05);transition:all .15s;
+display:none}
+aside.mobile-open{position:fixed;inset:0;z-index:50;display:flex}
+@media(min-width:1024px){aside{display:flex;flex-direction:column;position:sticky;top:0;
+width:30rem;max-height:100vh;border-bottom:0;box-shadow:none;
+border-right:1px solid color-mix(in oklch,var(--border) 60%,transparent)}}
+@media(min-width:1280px){aside{width:32rem}}
+.side-inner{display:flex;height:100%;min-height:0;flex-direction:column;overflow:hidden;width:100%}
+.side-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+border-bottom:1px solid color-mix(in oklch,var(--border) 60%,transparent);padding:20px}
+.side-head .stack{display:flex;flex-direction:column;gap:4px;min-width:0}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted-foreground)}
+.side-title{font-size:20px;line-height:28px;font-weight:600}
+.side-hint{font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.side-actions{display:flex;align-items:center;gap:8px}
+.lib{min-height:0;flex:1;overflow-y:auto;background:color-mix(in oklch,var(--muted) 40%,transparent);padding:16px 12px}
+.lib-list{display:flex;flex-direction:column;gap:12px}
+/* Empty (components/ui/empty.tsx), varian tanpa border di sidebar */
+.empty-wrap{display:flex;height:100%;align-items:center;justify-content:center;padding:24px 8px}
+.empty{display:flex;width:100%;max-width:384px;flex-direction:column;align-items:center;justify-content:center;
+gap:12px;border-radius:16px;padding:40px 24px;text-align:center}
+.empty-head{display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty-media{display:flex;height:56px;width:56px;align-items:center;justify-content:center;border-radius:999px;
+border:1px dashed color-mix(in oklch,var(--muted-foreground) 40%,transparent);
+background:var(--background);color:var(--muted-foreground)}
+.empty-media svg{width:24px;height:24px}
+.empty-title{margin:0;font-size:18px;line-height:28px;font-weight:600}
+.empty-desc{margin:0;max-width:384px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+/* ===== Button shadcn (components/ui/button.tsx) ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+border-radius:6px;font-size:14px;font-weight:500;transition:background-color .15s,color .15s,opacity .15s}
+.btn svg{pointer-events:none;width:16px;height:16px;flex:none}
+.btn-default{background:var(--primary);color:var(--primary-foreground)}
+.btn-default:hover{background:color-mix(in oklch,var(--primary) 90%,transparent)}
+.btn-outline{border:1px solid var(--input);background:var(--background)}
+.btn-outline:hover{background:var(--accent);color:var(--accent-foreground)}
+.btn-secondary{background:var(--secondary);color:var(--secondary-foreground)}
+.btn-secondary:hover{background:color-mix(in oklch,var(--secondary) 80%,transparent)}
+.btn-ghost:hover{background:var(--accent);color:var(--accent-foreground)}
+.btn-sm{height:32px;border-radius:6px;padding:0 12px;font-size:12px}
+.btn-lg{height:40px;border-radius:6px;padding:0 32px}
+.btn-icon{height:36px;width:36px}
+.pill{border-radius:999px}
+.dl-all{display:none}
+@media(min-width:1024px){.dl-all{display:inline-flex}.dl-mobile,.side-close,.menu-btn{display:none!important}}
+/* ===== VideoCard.tsx ===== */
+.card{position:relative;width:100%;overflow:hidden;border-radius:12px;
+border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 80%,transparent);transition:background-color .15s}
+.card:hover{background:var(--card)}
+.card-grid{display:grid;gap:0}
+@media(min-width:768px){.card-grid{height:260px;grid-template-columns:200px 1fr}}
+.thumb{position:relative;height:260px;overflow:hidden;
+border-bottom:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--muted) 60%,transparent)}
+@media(min-width:768px){.thumb{height:100%;border-bottom:0;
+border-right:1px solid color-mix(in oklch,var(--border) 60%,transparent)}}
+.thumb canvas{height:100%;width:100%;object-fit:cover;display:block;transition:transform .3s}
+.card:hover .thumb canvas{transform:scale(1.02)}
+.thumb-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+background:rgb(0 0 0/0);transition:background-color .15s;pointer-events:none}
+.card:hover .thumb-veil{background:rgb(0 0 0/.15)}
+.thumb-veil.previewing{background:rgb(0 0 0/.25)}
+.play-btn{pointer-events:auto;height:36px;width:36px;border-radius:999px;
+border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 90%,transparent);color:var(--foreground);
+transition:transform .15s}
+.play-btn:hover{transform:scale(1.02)}
+.card-body{display:flex;flex-direction:column;gap:12px;padding:16px;min-width:0}
+.remove-btn{position:absolute;right:4px;top:4px;height:28px;width:28px;color:var(--muted-foreground)}
+.remove-btn svg{width:14px;height:14px}
+.remove-btn:hover{color:var(--foreground)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.card-main{min-width:0;display:flex;flex-direction:column;gap:8px}
+.card-title{margin-top:4px;margin-right:16px;font-size:14px;font-weight:600;line-height:20px;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.id-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.id-mono{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground)}
+.id-mono .trunc{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-btn{height:24px;width:24px;color:var(--muted-foreground)}
+.copy-btn svg{width:14px;height:14px}
+.copy-btn:hover{color:var(--foreground)}
+.badge{border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;
+text-transform:uppercase;line-height:12px;letter-spacing:.025em}
+.b-ready{border:1px solid rgb(16 185 129/.3);background:rgb(16 185 129/.1);color:#10b981}
+.b-queued{border:1px solid rgb(59 130 246/.3);background:rgb(59 130 246/.1);color:#3b82f6}
+.b-processing{border:1px solid rgb(245 158 11/.3);background:rgb(245 158 11/.1);color:#f59e0b}
+.b-failed{border:1px solid color-mix(in oklch,var(--destructive) 40%,transparent);
+background:color-mix(in oklch,var(--destructive) 10%,transparent);color:var(--destructive)}
+.prompt-row{display:flex;align-items:flex-start}
+.prompt-text{margin:0;min-width:0;flex:1;word-break:break-word;white-space:pre-line;font-size:12px;line-height:16px;
+color:color-mix(in oklch,var(--foreground) 90%,transparent);
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prompt-copy{flex:none;gap:8px;padding-bottom:8px;font-size:12px;color:var(--muted-foreground);height:auto}
+.prompt-copy svg{width:14px;height:14px}
+.chips{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;
+font-size:11px;color:var(--muted-foreground);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:999px;background:color-mix(in oklch,var(--muted) 60%,transparent);padding:2px 8px}
+.completed-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground)}
+.progress-block{display:flex;flex-direction:column;gap:8px}
+.progress-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#d97706}
+.dark .progress-label{color:#fbbf24}
+.progress-track{height:6px;width:100%;overflow:hidden;border-radius:999px;background:#fef3c7}
+.dark .progress-track{background:rgb(245 158 11/.25)}
+.progress-fill{height:100%;border-radius:999px;background:#f59e0b;transition:width .3s ease-out}
+.card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11px;color:var(--muted-foreground)}
+.card-actions .btn{border-radius:999px;padding:0 12px;font-size:12px}
+.card-actions .btn svg{width:14px;height:14px}
+.act-download{font-weight:600}
+.act-outline{border:1px solid var(--border);color:var(--foreground)}
+.act-outline:hover{background:var(--accent)}
+.processing-pill{display:flex;align-items:center;gap:8px;border-radius:999px;
+background:color-mix(in oklch,var(--muted) 60%,transparent);padding:4px 12px;
+font-size:11px;color:var(--muted-foreground)}
+.processing-pill svg{width:12px;height:12px}
+.failed-box{display:flex;flex-direction:column;gap:8px;border-radius:6px;
+border:1px solid color-mix(in oklch,var(--destructive) 40%,transparent);
+background:color-mix(in oklch,var(--destructive) 10%,transparent);padding:8px 12px;color:var(--destructive)}
+.failed-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;font-weight:500}
+.retry-btn{height:28px;border-radius:999px;border:1px solid color-mix(in oklch,var(--destructive) 50%,transparent);
+padding:0 12px;font-size:11px;color:var(--destructive)}
+.retry-btn:hover{background:color-mix(in oklch,var(--destructive) 15%,transparent)}
+.retry-btn svg{width:14px;height:14px}
+.failed-reason{font-size:11px;color:color-mix(in oklch,var(--destructive) 90%,transparent)}
+/* ===== Main + header App.tsx ===== */
+main{order:2;height:100vh;flex:1;overflow-y:auto;padding:20px 16px;background:#f5f5f5;min-width:0}
+.dark main{background:#262626}
+@media(min-width:1024px){main{padding:32px 40px}}
+.col{margin:0 auto;display:flex;width:100%;max-width:1024px;flex-direction:column;gap:24px}
+header.top{margin-bottom:6px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+header.top h1{margin:0 0 8px;font-size:30px;line-height:36px;font-weight:600}
+header.top p{margin:0;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+.menu-btn{flex:none;margin-top:4px;height:40px;width:40px;border-radius:999px;border:1px solid var(--border);
+color:var(--muted-foreground)}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn:hover{background:var(--accent);color:var(--foreground)}
+/* ===== VideoForm.tsx ===== */
+.form-scroll{display:flex;flex:1;min-height:0;flex-direction:column;gap:24px}
+.form-section{border-radius:12px;border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 80%,transparent);padding:20px;backdrop-filter:blur(4px)}
+.form-stack{display:flex;flex-direction:column;gap:20px}
+.remix-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px;color:var(--muted-foreground)}
+.remix-row label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:var(--muted-foreground)}
+.remix-row input{height:36px;width:100%;max-width:320px;border-radius:0;border:0;
+border-bottom:1px solid color-mix(in oklch,var(--border) 70%,transparent);
+background:transparent;padding:0;font:inherit;font-size:14px;color:var(--foreground)}
+.remix-row input::placeholder{color:var(--muted-foreground)}
+.remix-row input:focus{outline:none;border-bottom-color:var(--border)}
+.prompt-group{position:relative;display:flex;flex-wrap:wrap;gap:0;border-radius:12px;
+background:color-mix(in oklch,var(--muted) 40%,transparent)}
+.prompt-group.remix-disabled{opacity:.8}
+.prompt-inner{position:relative;width:100%}
+.ref-thumb{position:absolute;left:20px;top:20px;display:flex;gap:12px;z-index:1}
+.ref-thumb .frame{height:64px;width:64px;overflow:hidden;border-radius:8px;
+border:1px solid color-mix(in oklch,var(--border) 50%,transparent);
+background:color-mix(in oklch,var(--card) 40%,transparent)}
+.ref-thumb img{height:100%;width:100%;object-fit:cover;display:block}
+.prompt-group textarea{min-height:220px;width:100%;resize:none;border:0;background:transparent;
+padding:24px 24px 64px;font:inherit;font-size:16px;line-height:1.625;color:var(--foreground);display:block}
+.prompt-group textarea::placeholder{color:var(--muted-foreground)}
+.prompt-group textarea:focus{outline:none}
+.prompt-group.has-image textarea{padding-left:120px}
+.clear-btn{position:absolute;right:20px;top:20px;height:32px;width:32px;border-radius:999px;
+border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 85%,transparent);color:var(--muted-foreground)}
+.clear-btn:hover{color:var(--foreground)}
+.image-meta{margin:0;padding:0 0 8px 8px;font-size:12px;color:var(--muted-foreground)}
+.controls-addon{display:flex;width:100%;flex-direction:column;gap:8px;padding:12px 16px 16px;
+font-size:14px;background:transparent;border-radius:12px;color:var(--muted-foreground)}
+.controls-row{display:flex;width:100%;align-items:center;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.controls-row::-webkit-scrollbar{display:none}
+.add-image{white-space:nowrap;background:var(--card);border-radius:999px;padding:4px 12px;height:32px;
+border:1px dashed color-mix(in oklch,var(--border) 70%,transparent);font-size:14px;color:var(--muted-foreground)}
+.add-image:hover{border-color:var(--border);background:color-mix(in oklch,var(--muted) 60%,transparent)}
+.selects{display:flex;min-width:max-content;align-items:center;gap:8px}
+/* Select Radix: trigger pill + panel rounded-xl */
+.select{position:relative}
+.select-trigger{display:flex;height:36px;align-items:center;gap:8px;border-radius:999px;
+border:1px solid color-mix(in oklch,var(--border) 60%,transparent);background:var(--card);
+padding:0 12px;font-size:14px;color:color-mix(in oklch,var(--foreground) 90%,transparent);
+white-space:nowrap;transition:background-color .15s}
+.select-trigger:hover{background:color-mix(in oklch,var(--card) 90%,transparent)}
+.select-trigger .lbl{margin-top:2px;font-size:11px;text-transform:uppercase;letter-spacing:.025em;color:var(--muted-foreground)}
+.select-trigger .val{flex:1;color:var(--foreground)}
+.select-trigger .chev{width:16px;height:16px;opacity:.5}
+.select-panel{position:absolute;left:0;top:calc(100% + 4px);z-index:50;min-width:128px;
+border-radius:12px;border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 95%,transparent);padding:0;color:var(--popover-foreground);
+animation:pop .12s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.select-head{padding:8px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.025em;color:var(--muted-foreground)}
+.select-item{position:relative;display:flex;width:100%;cursor:default;user-select:none;align-items:center;
+border-radius:4px;padding:6px 32px 6px 8px;font-size:14px;text-align:left;white-space:nowrap}
+.select-item:hover,.select-item:focus{background:var(--accent);color:var(--accent-foreground);outline:none}
+.select-item .check{position:absolute;right:8px;width:14px;height:14px}
+.form-actions{display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+@media(min-width:768px){.form-actions{flex-direction:row;align-items:center}}
+.tip{position:relative;display:inline-flex}
+.tip .tip-body{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+z-index:50;white-space:nowrap;border-radius:6px;border:1px solid var(--border);
+background:color-mix(in oklch,var(--card) 95%,transparent);padding:6px 12px;
+font-size:12px;color:var(--muted-foreground);opacity:0;pointer-events:none;transition:opacity .12s .15s}
+.tip:hover .tip-body{opacity:1}
+.action-ghost{width:100%;border-radius:999px;background:color-mix(in oklch,var(--muted) 60%,transparent);
+padding:0 20px;font-size:12px;color:var(--foreground)}
+.action-ghost:hover{background:color-mix(in oklch,var(--muted) 70%,transparent)}
+@media(min-width:768px){.action-ghost{width:auto;font-size:14px}}
+.action-primary{border-radius:999px;padding:0 24px;font-size:12px;font-weight:600}
+@media(min-width:768px){.action-primary{font-size:14px}}
+/* Blok bawah form: generating title / generated title / suggestions / batch */
+.form-below{display:flex;flex-direction:column;gap:16px}
+.gen-title{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted-foreground)}
+.title-box{border-radius:8px;border:1px solid var(--border);
+background:color-mix(in oklch,var(--card) 80%,transparent);padding:24px 16px;font-size:14px}
+.title-box b{font-weight:500}
+.img-error{margin:0;font-size:12px;color:var(--destructive)}
+.suggest{border-radius:12px;border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 80%,transparent);padding:16px}
+.suggest p{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.025em;color:var(--muted-foreground)}
+.suggest-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.suggest-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.suggest-grid{grid-template-columns:repeat(4,1fr)}}
+.suggest-item{position:relative;display:flex;height:auto;width:100%;overflow:hidden;border-radius:8px;
+border:1px solid var(--border);background:var(--card);padding:0}
+.suggest-item:hover{border-color:color-mix(in oklch,var(--border) 70%,transparent)}
+.suggest-item.selected{border-color:#6366f1;box-shadow:0 0 0 2px #c7d2fe}
+.suggest-item .h24{position:relative;height:96px;width:100%}
+.suggest-item canvas{height:100%;width:100%;object-fit:cover;display:block}
+.suggest-item.selected::after{content:"";position:absolute;inset:0;background:rgb(99 102 241/.1)}
+.batch{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted-foreground)}
+/* Catatan jujur + atribusi (deviasi tercatat, di bawah form) */
+.footnote{font-size:12px;line-height:18px;color:var(--muted-foreground);max-width:100ch}
+.footnote a{color:var(--foreground);text-underline-offset:2px}
+.footnote .example{color:var(--foreground);text-decoration:underline;text-underline-offset:2px;font-size:12px}
+.status-line{font-size:12px;color:var(--muted-foreground);min-height:18px}
+.status-line.error{color:var(--destructive)}
+/* ===== VideoPreviewOverlay.tsx ===== */
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+background:rgb(10 10 10/.7);padding:32px 16px;backdrop-filter:blur(8px)}
+.overlay.open{display:flex}
+.ov-card{position:relative;display:flex;height:90vh;width:100%;max-width:1024px;flex-direction:column;
+overflow:hidden;border-radius:24px;border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 90%,transparent);box-shadow:0 25px 50px -12px rgb(0 0 0/.25)}
+.ov-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+border-bottom:1px solid color-mix(in oklch,var(--border) 60%,transparent);padding:20px 24px}
+.ov-head-main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.ov-eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--muted-foreground)}
+.ov-title{font-size:20px;font-weight:600;line-height:24px;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ov-id{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground)}
+.ov-id .trunc{max-width:256px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11px;color:var(--muted-foreground)}
+.ov-actions{display:flex;align-items:center;gap:8px;flex:none}
+.ov-download{border-radius:999px;padding:0 12px;font-size:12px}
+.ov-download svg{width:14px;height:14px}
+.ov-close{height:36px;width:36px;border-radius:999px;color:var(--muted-foreground)}
+.ov-close:hover{background:var(--accent);color:var(--foreground)}
+.ov-body{display:flex;flex:1;min-height:0;flex-direction:column;gap:16px;overflow-y:auto;padding:20px 24px}
+.ov-stage{position:relative;display:flex;flex:1;min-height:320px;width:100%;align-items:center;justify-content:center;
+overflow:hidden;border-radius:16px;border:1px solid color-mix(in oklch,var(--border) 60%,transparent);background:#000}
+.ov-stage canvas{max-height:100%;max-width:100%;border-radius:8px;background:#000;display:block}
+.ov-nav{pointer-events:none;position:absolute;top:0;bottom:0;display:flex;align-items:center}
+.ov-nav.left{left:0;padding-left:8px}.ov-nav.right{right:0;padding-right:8px}
+@media(min-width:768px){.ov-nav.left{padding-left:16px}.ov-nav.right{padding-right:16px}}
+.ov-nav button{pointer-events:auto;height:40px;width:40px;border-radius:999px;
+border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--background) 80%,transparent);color:var(--foreground);
+box-shadow:0 1px 2px rgb(0 0 0/.05)}
+.ov-nav button:hover{background:var(--background)}
+.ov-nav svg{width:20px;height:20px}
+.ov-loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgb(0 0 0/.3)}
+.ov-loading.show{display:flex}
+.ov-loading svg{width:48px;height:48px;color:#fff}
+.ov-pause{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;
+border-radius:999px;background:rgb(0 0 0/.55);color:#fff;padding:6px 12px;font-size:11px}
+.ov-pause svg{width:14px;height:14px}
+.ov-prompt{border-radius:16px;border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 80%,transparent);padding:16px}
+.ov-prompt-head{margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.ov-prompt-head span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.025em;color:var(--muted-foreground)}
+.ov-copy{height:28px;gap:8px;border-radius:999px;font-size:12px;color:var(--muted-foreground)}
+.ov-copy svg{width:14px;height:14px}
+.ov-prompt p{margin:0;white-space:pre-line;font-size:14px;line-height:20px;
+color:color-mix(in oklch,var(--foreground) 90%,transparent)}
+.ov-sim{margin-top:8px!important;font-size:11px!important;color:var(--muted-foreground)!important}
+.loading-overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+background:rgb(10 10 10/.7);padding:16px;backdrop-filter:blur(8px)}
+.loading-overlay.show{display:flex}
+.loading-box{display:flex;align-items:center;gap:12px;border-radius:16px;
+border:1px solid color-mix(in oklch,var(--border) 60%,transparent);
+background:color-mix(in oklch,var(--card) 95%,transparent);padding:12px 16px;
+font-size:14px;font-weight:500;box-shadow:0 10px 15px -3px rgb(0 0 0/.1)}
+.loading-box svg{color:var(--muted-foreground)}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.thumb canvas{transition:none}}
 </style></head><body>
-<div class="app">
-<aside aria-label="Library">
-  <div class="side-head"><div>
-    <div class="eyebrow">Library</div><h2>Your generations</h2>
-    <div class="hint" id="dlHint">Downloads may expire after one hour.</div></div>
-    <button class="pillbtn" id="downloadAll" type="button">↓ Download all</button></div>
-  <div class="lib" id="lib"></div>
-</aside>
-<main><div class="col">
-  <header><h1>Sora API Demo</h1>
-  <p class="lede">Try Sora models in the API, with different parameters and text + image inputs.</p></header>
-  <div class="devnote"><b>Mode lokal (deviasi tercatat):</b> tanpa kunci &amp; tanpa API berbayar — klip hasil adalah
-  animasi canvas prosedural ber-seed dari prompt, bukan video Sora. Label, opsi model/size/durasi, alur
-  queued → in_progress → completed, Versions Count, remix, dan polling mengikuti kode sample app persis
-  (polling dipercepat dari 10 detik). Di aplikasi asli kunci <code>OPENAI_API_KEY</code> hanya di server.</div>
-
-  <section class="formcard" aria-label="Form generate">
-    <div class="remixrow"><label for="remixId">Remix from video ID</label>
-      <input id="remixId" placeholder="video_..." autocomplete="off"></div>
-    <div class="promptwrap" id="promptWrap">
-      <img class="refthumb" id="refThumb" alt="Prompt reference">
-      <textarea id="prompt" aria-label="Prompt">A sweeping drone shot over neon-drenched Kyoto at night</textarea>
-      <button class="clearx" id="clearForm" type="button" aria-label="Clear form">✕</button>
-      <div class="controls">
-        <button class="addimg" id="addImage" type="button">▧ Add image</button>
-        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
-        <label class="ctl"><span>Model</span><select id="model">
-          <option>sora-2</option><option selected>sora-2-pro</option></select></label>
-        <label class="ctl"><span>Size</span><select id="size"></select></label>
-        <label class="ctl"><span>Seconds</span><select id="seconds">
-          <option>4</option><option selected>8</option><option>12</option></select></label>
-        <label class="ctl"><span>Versions</span><select id="versions">
-          <option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<div class="shell"><div class="row">
+  <aside id="sidebar" aria-label="Library"><div class="side-inner">
+    <div class="side-head">
+      <div class="stack">
+        <div class="eyebrow">Library</div>
+        <div class="side-title">Your generations</div>
+        <div class="side-hint" id="dlHint">Downloads may expire after one hour.</div>
+      </div>
+      <div class="side-actions">
+        <button class="btn btn-outline btn-sm pill dl-all" id="downloadAll" type="button"></button>
+        <button class="btn btn-outline btn-sm dl-mobile" id="downloadMobile" type="button"></button>
+        <button class="btn btn-ghost btn-icon side-close" id="sideClose" type="button" aria-label="Close sidebar" style="margin-right:-4px;color:var(--muted-foreground)"></button>
       </div>
     </div>
-    <div class="actions">
-      <button class="btn-ghost" id="genPrompt" type="button" title="Asli: Responses API gpt-4.1-mini. Di sini: ekspansi lokal.">✦ Generate prompt</button>
-      <button class="btn-ghost" id="genImage" type="button" title="Asli: gpt-image-1. Di sini: saran canvas lokal.">▧ Generate image</button>
-      <button class="btn-primary" id="genVideo" type="button">✧ Generate video</button>
+    <div class="lib" id="lib"></div>
+  </div></aside>
+
+  <main><div class="col">
+    <header class="top">
+      <div>
+        <h1>Sora API Demo</h1>
+        <p>Try Sora models in the API, with different parameters and text + image inputs.</p>
+      </div>
+      <button class="btn btn-outline btn-icon menu-btn" id="menuBtn" type="button" aria-label="Open generations sidebar"></button>
+    </header>
+
+    <div class="form-scroll">
+      <section class="form-section"><div class="form-stack">
+        <div class="remix-row">
+          <label for="remixId">Remix from video ID</label>
+          <input id="remixId" placeholder="video_..." autocomplete="off">
+        </div>
+        <div class="prompt-group" id="promptGroup">
+          <div class="prompt-inner">
+            <div class="ref-thumb" id="refThumb" hidden><div class="frame"><img id="refImg" alt="Prompt reference"></div></div>
+            <textarea id="prompt" placeholder="Describe the scene you want Sora to create..." aria-label="Prompt"></textarea>
+            <button class="btn btn-ghost btn-icon clear-btn" id="clearForm" type="button" aria-label="Clear form"></button>
+            <p class="image-meta" id="imageMeta" hidden></p>
+          </div>
+          <div class="controls-addon">
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="controls-row">
+              <button class="btn btn-ghost btn-sm add-image" id="addImage" type="button"></button>
+              <div class="selects" id="selects"></div>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <span class="tip"><button class="btn btn-ghost btn-lg action-ghost" id="genPrompt" type="button"></button><span class="tip-body" id="tipPrompt"></span></span>
+          <span class="tip"><button class="btn btn-ghost btn-lg action-ghost" id="genImage" type="button"></button><span class="tip-body" id="tipImage"></span></span>
+          <button class="btn btn-default btn-lg action-primary" id="genVideo" type="button"></button>
+        </div>
+      </div></section>
+
+      <div class="form-below" id="formBelow"></div>
+
+      <div>
+        <p class="footnote"><b>Mode lokal (deviasi tercatat):</b> tanpa kunci &amp; tanpa API berbayar — job,
+        polling, judul, saran prompt/gambar, dan klip adalah <b>simulasi canvas prosedural ber-seed dari prompt</b>,
+        bukan keluaran Sora; unduhan berupa WebM lokal. Label, opsi, default, dan alur mengikuti kode sample app
+        (polling dipercepat dari 10 detik). Di aplikasi asli kunci <code>OPENAI_API_KEY</code> hanya di server.
+        Contoh alur README: <button class="example" id="exampleBtn" type="button">“A sweeping drone shot over neon-drenched Kyoto at night” (sora-2-pro, 8s, Versions 3)</button>.
+        Ketik <code>simulasi gagal</code> di prompt untuk melihat state Failed + Retry.
+        Atribusi: Sora Video API sample app oleh OpenAI (MIT) —
+        <a href="https://github.com/openai/openai-sora-sample-app">github.com/openai/openai-sora-sample-app</a> ·
+        <a href="https://platform.openai.com/docs/guides/video-generation">panduan Video API</a>.
+        Dossier: <code>research/sora-sample-app.md</code>.</p>
+        <p class="status-line" id="statusLine" aria-live="polite"></p>
+      </div>
     </div>
-  </section>
+  </div></main>
+</div></div>
 
-  <section class="suggest" id="suggestBox"><h3>Generated suggestions · simulasi gpt-image-1 lokal</h3>
-    <div class="row" id="suggestRow"></div></section>
-  <div class="statusline" id="statusLine" aria-live="polite"></div>
-
-  <footer>Atribusi: Sora Video API sample app oleh OpenAI (MIT) —
-  <a href="https://github.com/openai/openai-sora-sample-app">github.com/openai/openai-sora-sample-app</a> ·
-  panduan <a href="https://platform.openai.com/docs/guides/video-generation">platform.openai.com/docs/guides/video-generation</a>.
-  Stack asli Next.js 15.5.9 + React 19 + Tailwind 4 + Radix/shadcn + Geist; halaman ini rekonstruksi satu file.
-  Dossier: <code>research/sora-sample-app.md</code>.</footer>
-</div></main>
-</div>
+<div class="loading-overlay" id="loadingOverlay"><div class="loading-box" id="loadingBox"></div></div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Preview video">
-  <div class="ov-box" id="ovBox"><canvas id="ovCanvas" width="1280" height="720"></canvas>
-  <div class="ov-bar"><b id="ovTitle"></b>
-    <button id="ovPrev" type="button">← Prev</button>
-    <button id="ovNext" type="button">Next →</button>
-    <button id="ovDownload" type="button">↓ Download</button>
-    <button id="ovClose" type="button">✕ Close</button></div>
-  <p style="color:#a3a3a3;font-size:12.5px" id="ovMeta"></p></div>
+  <div class="ov-card">
+    <div class="ov-head">
+      <div class="ov-head-main">
+        <div class="ov-eyebrow">Previewing</div>
+        <div class="ov-title" id="ovTitle"></div>
+        <div class="ov-id mono"><span class="trunc" id="ovId"></span>
+          <button class="btn btn-ghost btn-icon copy-btn" id="ovCopyId" type="button" aria-label="Copy video id"></button></div>
+        <div class="ov-chips" id="ovChips"></div>
+      </div>
+      <div class="ov-actions">
+        <button class="btn btn-secondary btn-sm ov-download" id="ovDownload" type="button"></button>
+        <button class="btn btn-ghost btn-icon ov-close" id="ovClose" type="button" aria-label="Close preview"></button>
+      </div>
+    </div>
+    <div class="ov-body">
+      <div class="ov-stage" id="ovStage">
+        <canvas id="ovCanvas" width="1280" height="720"></canvas>
+        <div class="ov-loading" id="ovLoading"></div>
+        <div class="ov-nav left"><button class="btn" id="ovPrev" type="button" aria-label="Previous preview"></button></div>
+        <div class="ov-nav right"><button class="btn" id="ovNext" type="button" aria-label="Next preview"></button></div>
+        <button class="ov-pause" id="ovPause" type="button" aria-label="Pause preview"></button>
+      </div>
+      <div class="ov-prompt">
+        <div class="ov-prompt-head"><span>Prompt</span>
+          <button class="btn btn-ghost btn-sm ov-copy" id="ovCopyPrompt" type="button"></button></div>
+        <p id="ovPrompt"></p>
+        <p class="ov-sim">Klip simulasi canvas prosedural lokal — bukan keluaran Sora.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-const SIZE_OPTIONS={"sora-2":{Portrait:["720x1280"],Landscape:["1280x720"]},
- "sora-2-pro":{Portrait:["720x1280","1024x1792"],Landscape:["1280x720","1792x1024"]}};
+/* Ikon Lucide (ISC) sebagai SVG inline, stroke 2, viewBox 24 — sama seperti lucide-react sumber. */
+const ICONS={
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+ loader:'<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+ pause:'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+ playCircle:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+ copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+ wand:'<path d="m15 4 5 5L8.5 20.5a2.12 2.12 0 1 1-3-3L17 6"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',
+ sparkles:'<path d="M12 3l1.9 5.6a2 2 0 0 0 1.3 1.3L21 12l-5.8 2.1a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.6a2 2 0 0 0-1.3-1.3L3 12l5.8-2.1a2 2 0 0 0 1.3-1.3L12 3Z"/><path d="M19 3v4"/><path d="M21 5h-4"/>',
+ image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+ menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
+ chevL:'<path d="m15 18-6-6 6-6"/>',chevR:'<path d="m9 18 6-6-6-6"/>',
+ chevD:'<path d="m6 9 6 6 6-6"/>'};
+const icon=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+/* ===== Konstanta utils/video.ts sumber ===== */
+const MODEL_OPTIONS=["sora-2","sora-2-pro"],DEFAULT_SIZE="1280x720",SECONDS_OPTIONS=["4","8","12"];
+const MODEL_SIZE_OPTIONS={"sora-2":{portrait:["720x1280"],landscape:[DEFAULT_SIZE]},
+ "sora-2-pro":{portrait:["720x1280","1024x1792"],landscape:[DEFAULT_SIZE,"1792x1024"]}};
+const sanitizeModel=m=>MODEL_OPTIONS.includes(m)?m:MODEL_OPTIONS[0];
+const sanitizeSize=(s,m)=>{const g=MODEL_SIZE_OPTIONS[sanitizeModel(m)];
+ return[...g.portrait,...g.landscape].includes(s)?s:(g.landscape[0]||DEFAULT_SIZE)};
+const sanitizeSeconds=s=>SECONDS_OPTIONS.includes(String(s))?String(s):SECONDS_OPTIONS[0];
+const isCompleted=s=>["completed","succeeded"].includes(String(s||"").toLowerCase());
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-// ---------- Adegan prosedural ber-seed prompt ----------
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ===== Adegan prosedural ber-seed prompt (media contoh lokal) ===== */
 function palette(prompt){const p=prompt.toLowerCase();
  if(/kyoto|neon|city|kota|night|malam|tokyo|urban/.test(p))return{sky:["#0b1026","#2b1b4d","#7c2d5e"],far:"#1c2340",near:"#0d1120",ground:"#090d18",orb:"#f5f0dc",accent:"#ff4d8d",accent2:"#22d3ee",stars:true,buildings:true};
  if(/laut|pantai|sea|ocean|beach|ombak|sunset|senja/.test(p))return{sky:["#f7c873","#f08a5d","#b83a5e"],far:"#7c4a63",near:"#3d2c4e",ground:"#1d3557",orb:"#fff3c4",accent:"#ffd166",accent2:"#ffffff",water:true};
@@ -170,212 +500,495 @@ function palette(prompt){const p=prompt.toLowerCase();
  if(/kucing|cat|anjing|dog|golden|retriever/.test(p))return{sky:["#fde9c8","#fbd9a0","#f7c873"],far:"#a8c686",near:"#5d8a4a",ground:"#3e6132",orb:"#fff7d6",accent:"#ffffff",accent2:"#f4a261",hills:true};
  return{sky:["#a8dadc","#f1faee","#ffe8c2"],far:"#6a9a8b",near:"#2f5d50",ground:"#1e3d34",orb:"#fff8dc",accent:"#e76f51",accent2:"#f4a261",hills:true}}
 function drawScene(ctx,w,h,item,t){
- const pal=palette(item.prompt),rand=mulberry32(item.seed);
+ const pal=palette(item.prompt||""),rand=mulberry32(item.seed||1);
  const g=ctx.createLinearGradient(0,0,0,h);pal.sky.forEach((c,i)=>g.addColorStop(i/(pal.sky.length-1),c));
  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- if(pal.stars){ctx.fillStyle="#ffffff";for(let i=0;i<130;i++){const x=rand()*w,y=rand()*h*0.55;
-   ctx.globalAlpha=0.35+0.65*Math.abs(Math.sin(t*1.4+i));ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1}
- // matahari/bulan bergerak pelan (parallax)
- const ox=w*0.72+Math.sin(t*0.12+item.seed%7)*w*0.02,oy=h*0.3-Math.sin(Math.min(1,t/8)*Math.PI)*h*0.06;
- ctx.beginPath();ctx.arc(ox,oy,h*0.085,0,7);ctx.fillStyle=pal.orb;ctx.fill();
- ctx.beginPath();ctx.arc(ox,oy,h*0.13,0,7);ctx.fillStyle=pal.orb+"33";ctx.fill();
+ if(pal.stars){ctx.fillStyle="#fff";for(let i=0;i<130;i++){const x=rand()*w,y=rand()*h*.55;
+  ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t*1.4+i));ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1}
+ const ox=w*.72+Math.sin(t*.12+(item.seed%7))*w*.02,oy=h*.3-Math.sin(Math.min(1,t/8)*Math.PI)*h*.06;
+ ctx.beginPath();ctx.arc(ox,oy,h*.13,0,7);ctx.fillStyle=pal.orb+"33";ctx.fill();
+ ctx.beginPath();ctx.arc(ox,oy,h*.085,0,7);ctx.fillStyle=pal.orb;ctx.fill();
  const ridge=(base,amp,color,phase)=>{ctx.beginPath();ctx.moveTo(0,h);
-  for(let x=0;x<=w;x+=8){const y=base+Math.sin(x/w*5.1+phase+item.seed%11)*amp+Math.sin(x/w*13.7+phase*2)*amp*0.35;
-   ctx.lineTo(x,y)}ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=color;ctx.fill()};
+  for(let x=0;x<=w;x+=8)ctx.lineTo(x,base+Math.sin(x/w*5.1+phase+item.seed%11)*amp+Math.sin(x/w*13.7+phase*2)*amp*.35);
+  ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=color;ctx.fill()};
  if(pal.buildings){
-   ridge(h*0.72,h*0.05,pal.far,1);
-   const r2=mulberry32(item.seed^0x9e37);let x=-20;
-   while(x<w){const bw=w*(0.05+r2()*0.07),bh=h*(0.24+r2()*0.4),by=h-bh;
-     ctx.fillStyle=pal.near;ctx.fillRect(x,by,bw,bh);
-     for(let wy=by+12;wy<h-14;wy+=18)for(let wx=x+8;wx<x+bw-8;wx+=15){
-       if(r2()>0.45){ctx.fillStyle=r2()>0.8?pal.accent:(r2()>0.5?pal.accent2:"#ffe9a8");
-         ctx.globalAlpha=0.55+0.45*Math.sin(t*2+wx*0.05+wy*0.03);ctx.fillRect(wx,wy,6,8)}}
-     ctx.globalAlpha=1;x+=bw+6}
-   ctx.fillStyle=pal.ground;ctx.fillRect(0,h*0.94,w,h*0.06);
-   ctx.fillStyle=pal.accent;ctx.globalAlpha=0.8;ctx.fillRect(0,h*0.94,w,3);ctx.globalAlpha=1;
+  ridge(h*.72,h*.05,pal.far,1);
+  const r2=mulberry32(item.seed^0x9e37);let x=-20;
+  while(x<w){const bw=w*(.05+r2()*.07),bh=h*(.24+r2()*.4),by=h-bh;
+   ctx.fillStyle=pal.near;ctx.fillRect(x,by,bw,bh);
+   for(let wy=by+12;wy<h-14;wy+=18)for(let wx=x+8;wx<x+bw-8;wx+=15)
+    if(r2()>.45){ctx.fillStyle=r2()>.8?pal.accent:(r2()>.5?pal.accent2:"#ffe9a8");
+     ctx.globalAlpha=.55+.45*Math.sin(t*2+wx*.05+wy*.03);ctx.fillRect(wx,wy,6,8)}
+   ctx.globalAlpha=1;x+=bw+6}
+  ctx.fillStyle=pal.ground;ctx.fillRect(0,h*.94,w,h*.06);
+  ctx.fillStyle=pal.accent;ctx.globalAlpha=.8;ctx.fillRect(0,h*.94,w,3);ctx.globalAlpha=1;
  }else{
-   ridge(h*0.58,h*0.09,pal.far,1.7);
-   if(pal.snow){ctx.fillStyle="#ffffffcc";for(let i=0;i<90;i++){const sx=(rand()*w+t*22*(0.4+rand()))%w,
-     sy=(rand()*h+t*36*(0.5+rand()*0.7))%h;ctx.beginPath();ctx.arc(sx,sy,1.6+rand()*2.2,0,7);ctx.fill()}}
-   ridge(h*0.74,h*0.07,pal.near,4.2);
-   ctx.fillStyle=pal.ground;ctx.fillRect(0,h*0.86,w,h*0.14);
-   if(pal.water){for(let i=0;i<46;i++){const y=h*0.87+rand()*h*0.12,len=20+rand()*90,
-     xx=(rand()*w+Math.sin(t*1.6+i)*16+w)%w;
-     ctx.strokeStyle=i%5?pal.accent2:pal.accent;ctx.globalAlpha=0.25+rand()*0.5;ctx.lineWidth=2.4;
-     ctx.beginPath();ctx.moveTo(xx,y);ctx.lineTo(xx+len,y);ctx.stroke()}ctx.globalAlpha=1}
-   if(pal.hills){ctx.fillStyle=pal.accent2;for(let i=0;i<26;i++){const fx=rand()*w,fy=h*0.88+rand()*h*0.1;
-     ctx.beginPath();ctx.arc(fx,fy,3,0,7);ctx.fill()}}
+  ridge(h*.58,h*.09,pal.far,1.7);
+  if(pal.snow){ctx.fillStyle="#ffffffcc";for(let i=0;i<90;i++){
+   const sx=(rand()*w+t*22*(.4+rand()))%w,sy=(rand()*h+t*36*(.5+rand()*.7))%h;
+   ctx.beginPath();ctx.arc(sx,sy,1.6+rand()*2.2,0,7);ctx.fill()}}
+  ridge(h*.74,h*.07,pal.near,4.2);
+  ctx.fillStyle=pal.ground;ctx.fillRect(0,h*.86,w,h*.14);
+  if(pal.water){for(let i=0;i<46;i++){const y=h*.87+rand()*h*.12,len=20+rand()*90,
+    xx=(rand()*w+Math.sin(t*1.6+i)*16+w)%w;
+   ctx.strokeStyle=i%5?pal.accent2:pal.accent;ctx.globalAlpha=.25+rand()*.5;ctx.lineWidth=2.4;
+   ctx.beginPath();ctx.moveTo(xx,y);ctx.lineTo(xx+len,y);ctx.stroke()}ctx.globalAlpha=1}
+  if(pal.hills){ctx.fillStyle=pal.accent2;for(let i=0;i<26;i++){
+   ctx.beginPath();ctx.arc(rand()*w,h*.88+rand()*h*.1,3,0,7);ctx.fill()}}
  }
- // burung
- ctx.strokeStyle=pal.near;ctx.lineWidth=Math.max(2,h*0.004);
- for(let i=0;i<5;i++){const bx=((t*26*(1+i*0.14)+i*w*0.23+item.seed%300)%(w+120))-60,
-   by=h*(0.18+i*0.045)+Math.sin(t*2.2+i*1.7)*8,s=h*0.018;
-   ctx.beginPath();ctx.moveTo(bx-s,by);ctx.quadraticCurveTo(bx-s*0.4,by-s*0.7,bx,by);
-   ctx.quadraticCurveTo(bx+s*0.4,by-s*0.7,bx+s,by);ctx.stroke()}
- const vg=ctx.createRadialGradient(w/2,h/2,h*0.45,w/2,h/2,w*0.72);
+ ctx.strokeStyle=pal.near;ctx.lineWidth=Math.max(2,h*.004);
+ for(let i=0;i<5;i++){const bx=((t*26*(1+i*.14)+i*w*.23+item.seed%300)%(w+120))-60,
+   by=h*(.18+i*.045)+Math.sin(t*2.2+i*1.7)*8,s=h*.018;
+  ctx.beginPath();ctx.moveTo(bx-s,by);ctx.quadraticCurveTo(bx-s*.4,by-s*.7,bx,by);
+  ctx.quadraticCurveTo(bx+s*.4,by-s*.7,bx+s,by);ctx.stroke()}
+ if(/vintage|film grain|grain/.test((item.prompt||"").toLowerCase())){
+  const r3=mulberry32(item.seed^Math.floor(t*12));ctx.fillStyle="#fff";
+  for(let i=0;i<500;i++){ctx.globalAlpha=r3()*.16;ctx.fillRect(r3()*w,r3()*h,1.6,1.6)}ctx.globalAlpha=1}
+ const vg=ctx.createRadialGradient(w/2,h/2,h*.45,w/2,h/2,w*.72);
  vg.addColorStop(0,"#0000");vg.addColorStop(1,"#00000038");ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
 }
-// ---------- State ----------
-const KEY="crawler.sora.items.v1";
-let items=[];
-try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
-if(!items.length){const p="A sweeping drone shot over neon-drenched Kyoto at night";
- items=[{id:"video_local_kyoto",title:"Neon Kyoto Drone Shot",prompt:p,model:"sora-2-pro",
-  size:"1280x720",seconds:"8",status:"completed",progress:100,seed:hash(p),remixOf:null,local:true}]}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items.slice(0,24)))}catch(e){}};
-const isPortrait=it=>{const[a,b]=it.size.split("x").map(Number);return b>a};
-const statusLabel=s=>s.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+/* ===== State persisten: kunci sama dengan sumber (sora.*) ===== */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let items=store.get("sora.items",[]);if(!Array.isArray(items))items=[];
+let model=sanitizeModel(store.get("sora.model",MODEL_OPTIONS[0]));
+let size=sanitizeSize(store.get("sora.size",DEFAULT_SIZE),model);
+let seconds=sanitizeSeconds(store.get("sora.seconds","4"));
+let versions=Math.min(4,Math.max(1,Number(store.get("sora.versions",1))||1));
+let submitting=false,batchProgress=null,currentTitle="",generatingTitle=false;
+let downloadingAll=false,generatingImages=false,generatedImages=[],generatedImageError="";
+let selectedImageId=null,generatingPrompt=false,refreshing={};
+let imageDataUrl=null,imageMeta=null,originalImage=null;
+const saveItems=()=>store.set("sora.items",items.slice(0,24));
+const remixId=()=>$("remixId").value.trim();
+const hasPrompt=()=>$("prompt").value.trim().length>0;
+function setStatus(t,err){const el=$("statusLine");el.textContent=t||"";el.classList.toggle("error",!!err)}
+/* ===== Ikon statis ===== */
+$("downloadAll").innerHTML=icon("download")+"Download all";
+$("downloadMobile").innerHTML=icon("download")+"Download";
+$("sideClose").innerHTML=icon("x");$("sideClose").firstChild.style.width="20px";$("sideClose").firstChild.style.height="20px";
+$("menuBtn").innerHTML=icon("menu");
+$("clearForm").innerHTML=icon("x");
+$("addImage").innerHTML=icon("image")+"Add image";
+$("ovClose").innerHTML=icon("x");
+$("ovPrev").innerHTML=icon("chevL");$("ovNext").innerHTML=icon("chevR");
+$("ovLoading").innerHTML=icon("loader","spin");
+$("loadingBox").innerHTML=icon("loader","spin")+"Loading preview…";
+/* ===== Select kustom meniru Radix ===== */
+const SELECT_DEFS=[
+ {key:"model",label:"Model",head:"Model",get:()=>model,
+  groups:()=>[{head:"Model",options:MODEL_OPTIONS.map(o=>({value:o,text:o}))}],
+  set:v=>{model=sanitizeModel(v);store.set("sora.model",model);
+    size=sanitizeSize(size,model);store.set("sora.size",size);recrop();renderSelects();renderFormState()}},
+ {key:"size",label:"Size",get:()=>size,
+  groups:()=>{const g=MODEL_SIZE_OPTIONS[model];return[
+    {head:"Portrait",options:g.portrait.map(o=>({value:o,text:o}))},
+    {head:"Landscape",options:g.landscape.map(o=>({value:o,text:o}))}]},
+  set:v=>{size=sanitizeSize(v,model);store.set("sora.size",size);recrop();renderSelects()}},
+ {key:"seconds",label:"Seconds",get:()=>seconds,
+  groups:()=>[{head:"Duration",options:SECONDS_OPTIONS.map(o=>({value:o,text:o}))}],
+  set:v=>{seconds=sanitizeSeconds(v);store.set("sora.seconds",seconds);renderSelects()}},
+ {key:"versions",label:"Versions",get:()=>String(versions),
+  groups:()=>[{head:"Versions",options:[1,2,3,4].map(o=>({value:String(o),text:String(o)}))}],
+  set:v=>{versions=Math.min(4,Math.max(1,Number(v)||1));store.set("sora.versions",versions);renderSelects()}}];
+let openSelect=null;
+function renderSelects(){
+ const wrap=$("selects");wrap.innerHTML="";
+ SELECT_DEFS.forEach(def=>{
+  const disabled=!!remixId()&&def.key!=="versions";
+  const box=document.createElement("div");box.className="select";
+  box.innerHTML=`<button type="button" class="select-trigger" aria-haspopup="listbox"
+    aria-expanded="${openSelect===def.key}" ${disabled?"disabled":""}>
+    <span class="lbl">${def.label}</span><span class="val">${esc(def.get())}</span>${icon("chevD","chev")}</button>`;
+  box.querySelector("button").onclick=e=>{e.stopPropagation();
+    openSelect=openSelect===def.key?null:def.key;renderSelects();
+    const first=wrap.querySelector(".select-item");if(first&&openSelect)first.focus()};
+  if(openSelect===def.key&&!disabled){
+   const panel=document.createElement("div");panel.className="select-panel";panel.setAttribute("role","listbox");
+   def.groups().forEach(g=>{
+    const h=document.createElement("div");h.className="select-head";h.textContent=g.head;panel.appendChild(h);
+    g.options.forEach(o=>{
+     const b=document.createElement("button");b.type="button";b.className="select-item";
+     b.setAttribute("role","option");b.setAttribute("aria-selected",o.value===def.get());
+     b.innerHTML=esc(o.text)+(o.value===def.get()?icon("check","check"):"");
+     b.onclick=()=>{openSelect=null;def.set(o.value)};
+     panel.appendChild(b)})});
+   box.appendChild(panel)}
+  wrap.appendChild(box)});
+}
+document.addEventListener("click",()=>{if(openSelect){openSelect=null;renderSelects()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openSelect){openSelect=null;renderSelects()}});
+/* ===== Form state (remixDisabled, tooltip, tombol aksi) ===== */
+function renderFormState(){
+ const rd=!!remixId(),hp=hasPrompt();
+ $("promptGroup").classList.toggle("remix-disabled",rd);
+ $("promptGroup").classList.toggle("has-image",!!imageDataUrl);
+ $("addImage").disabled=rd;
+ const tip=hp?"Uses your current prompt to guide the result.":"Add a prompt to enable this action.";
+ $("tipPrompt").textContent=tip;$("tipImage").textContent=tip;
+ $("genPrompt").disabled=!hp||generatingPrompt;
+ $("genPrompt").innerHTML=(generatingPrompt?icon("loader","spin"):icon("sparkles"))+"Generate prompt";
+ $("genImage").disabled=!hp||rd||generatingImages;
+ $("genImage").innerHTML=(generatingImages?icon("loader","spin"):icon("image"))+"Generate image";
+ $("genVideo").disabled=submitting||!hp;
+ $("genVideo").innerHTML=(submitting?icon("loader","spin"):icon("wand"))+"Generate video";
+ renderSelects();
+}
+function renderBelow(){
+ const el=$("formBelow");let html="";
+ if(generatingTitle)html+=`<div class="gen-title">${icon("loader","spin")}<span>Generating title...</span></div>`;
+ else if(currentTitle)html+=`<div class="title-box"><b>Generated title:</b> ${esc(currentTitle)}</div>`;
+ if(generatedImageError)html+=`<p class="img-error">${esc(generatedImageError)}</p>`;
+ if(generatedImages.length){
+  html+=`<section class="suggest"><p>Generated suggestions</p><div class="suggest-grid">`+
+   generatedImages.map(im=>`<button type="button" class="suggest-item ${selectedImageId===im.id?"selected":""}"
+     data-suggest="${im.id}" aria-label="Use generated suggestion"><span class="h24">
+     <canvas width="480" height="270" data-seed="${im.seed}"></canvas></span></button>`).join("")+
+   `</div></section>`}
+ if(batchProgress&&batchProgress.total>1)
+  html+=`<div class="batch">${icon("loader","spin")}<span>Generating version ${batchProgress.current} of ${batchProgress.total}...</span></div>`;
+ el.innerHTML=html;
+ el.querySelectorAll("canvas[data-seed]").forEach(cv=>{
+  const im=generatedImages.find(i=>i.seed===+cv.dataset.seed);
+  drawScene(cv.getContext("2d"),cv.width,cv.height,{prompt:$("prompt").value,seed:+cv.dataset.seed},1.4+(im?im.n:0))});
+ el.querySelectorAll("[data-suggest]").forEach(b=>b.onclick=()=>selectSuggestion(b.dataset.suggest));
+}
+/* ===== Sidebar / kartu ===== */
 const canvases=new Map();
+const BADGES={completed:["Ready","b-ready"],succeeded:["Ready","b-ready"],
+ queued:["Queued","b-queued"],in_progress:["Processing","b-processing"],failed:["Failed","b-failed"]};
+function fmtDate(iso){const d=new Date(iso);if(isNaN(d))return"";
+ return d.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+function fmtDuration(a,b){const s=Math.round((new Date(b)-new Date(a))/1000);
+ if(!isFinite(s)||s<0)return"";if(s<60)return s+"s";return Math.floor(s/60)+"m "+(s%60)+"s"}
 function renderLib(){
- const lib=$("lib");lib.innerHTML="";canvases.clear();
- if(!items.length){lib.innerHTML=`<div class="empty"><div class="ic">▷</div>
-   <b>No videos generated yet</b>Start by generating videos to see them appear in your library.</div>`}
+ const lib=$("lib");canvases.clear();
+ const hasDownloadable=items.some(i=>i.id&&isCompleted(i.status)&&!i.downloaded);
+ $("dlHint").textContent=downloadingAll?"Downloading completed videos…":"Downloads may expire after one hour.";
+ [$("downloadAll"),$("downloadMobile")].forEach((b,i)=>{
+  b.disabled=downloadingAll||!hasDownloadable;
+  b.innerHTML=(downloadingAll?icon("loader","spin"):icon("download"))+(i===0?"Download all":"Download")});
+ if(!items.length){
+  lib.innerHTML=`<div class="empty-wrap"><div class="empty"><div class="empty-head">
+   <div class="empty-media">${icon("playCircle")}</div>
+   <h3 class="empty-title">No videos generated yet</h3>
+   <p class="empty-desc">Start by generating videos to see them appear in your library.</p>
+   </div></div></div>`;saveItems();return}
+ lib.innerHTML='<div class="lib-list"></div>';
+ const list=lib.firstChild;
  items.forEach(it=>{
+  const done=isCompleted(it.status),failed=String(it.status).toLowerCase()==="failed";
+  const [badgeLabel,badgeCls]=BADGES[String(it.status).toLowerCase()]||[it.status,"b-queued"];
+  const chips=[it.seconds?it.seconds+"s":null,it.model,it.size].filter(Boolean);
+  const showProgress=String(it.status).toLowerCase()==="in_progress"&&it.progress!=null;
   const card=document.createElement("article");card.className="card";
-  const done=it.status==="completed"||it.status==="succeeded";
-  card.innerHTML=`
-   <div class="thumb ${isPortrait(it)?"portrait":""}" ${done?'role="button" tabindex="0" aria-label="Preview video"':""}>
-     <canvas width="${isPortrait(it)?540:960}" height="${isPortrait(it)?780:540}"></canvas>
-     ${done?'<div class="play">▷</div>':""}</div>
+  let actions="";
+  if(done)actions=`<button class="btn btn-secondary act-download" data-a="download" aria-label="Download video"
+     style="${it.downloaded?"opacity:.6":""}">${icon("download")}Download</button>
+    <button class="btn act-outline" data-a="remix">${icon("wand")}Remix</button>`;
+  else if(failed)actions=`<div class="failed-box"><div class="failed-row"><span>Generation failed</span>
+     <button class="btn retry-btn" data-a="retry">${icon("refresh")}Retry</button></div>
+     ${it.error?`<div class="failed-reason">${esc(it.error)}</div>`:""}</div>`;
+  else actions=`<div class="processing-pill">${icon("loader","spin")}<span>Processing…</span></div>
+    <button class="btn act-outline" data-a="refresh" style="font-size:11px" ${refreshing[it.id]?"disabled":""}>
+     ${refreshing[it.id]?icon("loader","spin"):icon("refresh")}${refreshing[it.id]?"Refreshing":"Refresh"}</button>`;
+  card.innerHTML=`<div class="card-grid">
+   <div class="thumb"><canvas width="400" height="520"></canvas>
+    <div class="thumb-veil ${overlayItem&&overlayItem.id===it.id?"previewing":""}">
+     <button class="btn btn-secondary play-btn" data-a="preview" aria-label="Preview video"
+      ${previewLoading&&overlayItem&&overlayItem.id===it.id?"disabled":""}>
+      ${previewLoading&&overlayItem&&overlayItem.id===it.id?icon("loader","spin"):icon("play")}</button>
+    </div></div>
    <div class="card-body">
-     <h3>${it.title||"Untitled"}<span class="badge b-${it.status}">${statusLabel(it.status)}</span></h3>
-     <div class="meta">${it.id} · ${it.model} · ${it.size} · ${it.seconds}s${it.remixOf?" · remix of "+it.remixOf:""}${it.local?" · contoh lokal":""}</div>
-     <p class="promptline"></p>
-     ${it.status==="in_progress"?`<div class="prog"><i style="width:${it.progress}%"></i></div>
-       <div class="proglabel">Processing ${Math.round(it.progress)}%</div>`:""}
-     ${it.status==="queued"?'<div class="proglabel">Queued — polling tiap 10 dtk di app asli…</div>':""}
-     <div class="card-actions">
-       ${done?'<button data-a="download">↓ Download</button><button data-a="remix">Remix</button>':""}
-       ${it.status==="failed"?'<button data-a="retry">↻ Retry</button>':""}
-       <button data-a="refresh">↻ Refresh</button>
-       <button data-a="remove" class="danger">Remove</button>
-     </div></div>`;
-  card.querySelector(".promptline").textContent=it.prompt;
+    <button class="btn btn-ghost btn-icon remove-btn" data-a="remove" aria-label="Remove video from list">${icon("x")}</button>
+    <div class="card-top"><div class="card-main">
+     <div class="card-title">${esc((it.title||"").trim().replaceAll('"',"")||"Untitled Video")}</div>
+     <div class="id-row">
+      <div class="id-mono mono"><span class="trunc">${esc(it.id)}</span>
+       <button class="btn btn-ghost btn-icon copy-btn" data-a="copy-id" aria-label="Copy video id">${icon(it._copied==="id"?"check":"copy")}</button></div>
+      <span class="badge ${badgeCls}">${esc(badgeLabel)}</span>
+     </div>
+     ${it.prompt?`<div class="prompt-row"><p class="prompt-text">${esc(it.prompt)}</p>
+       <button class="btn btn-ghost btn-sm prompt-copy" data-a="copy-prompt" aria-label="Copy prompt">${icon(it._copied==="prompt"?"check":"copy")}</button></div>`:""}
+     ${chips.length?`<div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`:""}
+     ${it.completedAt?`<div class="completed-meta"><span>Completed ${esc(fmtDate(it.completedAt))}</span>
+       ${fmtDuration(it.createdAt,it.completedAt)?`<span style="opacity:.7">•</span><span>${fmtDuration(it.createdAt,it.completedAt)}</span>`:""}</div>`:""}
+    </div></div>
+    ${showProgress?`<div class="progress-block">
+      <div class="progress-label"><span>Processing ${Math.round(it.progress)}%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,Math.max(0,it.progress))}%"></div></div>
+     </div>`:""}
+    <div class="card-actions">${actions}</div>
+   </div></div>`;
   const cv=card.querySelector("canvas");canvases.set(it.id,{cv,it});
   drawScene(cv.getContext("2d"),cv.width,cv.height,it,2.2);
-  const thumb=card.querySelector(".thumb");
-  if(done){thumb.onclick=()=>openOverlay(it.id);
-   thumb.onkeydown=e=>{if(e.key==="Enter")openOverlay(it.id)}}
-  card.querySelector(".card-actions").onclick=e=>{const a=e.target.dataset.a;if(!a)return;
-   if(a==="remove"){items=items.filter(x=>x.id!==it.id);save();renderLib()}
-   if(a==="remix"){$("remixId").value=it.id;$("prompt").value=it.prompt;
-     $("model").value=it.model;fillSizes(it.size);$("seconds").value=it.seconds;
-     setStatus("Remix dari "+it.id+" — ubah prompt lalu Generate video. Asli: POST /videos/{id}/remix.")}
-   if(a==="retry")startJob(it);
-   if(a==="refresh")setStatus("Refresh "+it.id+": status "+it.status+" (asli: GET /videos/{id}).");
-   if(a==="download")downloadClip(it)};
-  lib.appendChild(card)});
- $("downloadAll").disabled=!items.some(i=>i.status==="completed");
- save();
+  card.addEventListener("click",e=>{
+   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+   if(a==="remove"){items=items.filter(x=>x.id!==it.id);
+     if(overlayItem&&overlayItem.id===it.id)closeOverlay();renderLib()}
+   if(a==="preview")openOverlay(it.id);
+   if(a==="download")downloadClip(it);
+   if(a==="remix")remixFrom(it);
+   if(a==="retry")retryItem(it);
+   if(a==="refresh")refreshItem(it);
+   if(a==="copy-id")copyText(it,it.id,"id");
+   if(a==="copy-prompt")copyText(it,it.prompt,"prompt");
+  });
+  list.appendChild(card)});
+ saveItems();
 }
-// animasi thumbnail selesai (pelan, hemat)
-let lastAnim=0;
-(function loop(ts){requestAnimationFrame(loop);if(ts-lastAnim<66)return;lastAnim=ts;
- const t=ts/1000;canvases.forEach(({cv,it})=>{if(it.status==="completed"&&cv.isConnected)
-   drawScene(cv.getContext("2d"),cv.width,cv.height,it,t)});
- if(overlayItem)drawScene(ovCtx,ovCanvas.width,ovCanvas.height,overlayItem,t)})(0);
-// ---------- Form ----------
-function fillSizes(keep){const sel=$("size");sel.innerHTML="";
- Object.entries(SIZE_OPTIONS[$("model").value]).forEach(([label,opts])=>{
-  const g=document.createElement("optgroup");g.label=label;
-  opts.forEach(o=>{const op=document.createElement("option");op.textContent=o;g.appendChild(op)});
-  sel.appendChild(g)});
- const allowed=Object.values(SIZE_OPTIONS[$("model").value]).flat();
- sel.value=allowed.includes(keep)?keep:(allowed.includes("1280x720")?"1280x720":allowed[0])}
-$("model").onchange=()=>fillSizes($("size").value);fillSizes("1280x720");
-function setStatus(t){$("statusLine").textContent=t}
-function autoTitle(p){const stop=new Set("a an the of over with and di ke dari yang shot".split(" "));
- const w=p.replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(x=>x&&!stop.has(x.toLowerCase())).slice(0,4);
- return w.map(x=>x[0].toUpperCase()+x.slice(1)).join(" ")||"Untitled Video"}
+async function copyText(it,text,key){
+ try{await navigator.clipboard.writeText(String(text||"").trim());
+  it._copied=key;renderLib();setTimeout(()=>{it._copied=null;renderLib()},1500)}catch(e){}
+}
+/* Animasi thumbnail + overlay (canvas prosedural) */
+let lastAnim=0,ovTime=0,ovPaused=false,ovLastTs=0;
+(function loop(ts){requestAnimationFrame(loop);
+ if(ts-lastAnim<66)return;const dt=Math.min(.2,(ts-lastAnim)/1000);lastAnim=ts;
+ const t=ts/1000;
+ canvases.forEach(({cv,it})=>{if(cv.isConnected&&isCompleted(it.status))
+  drawScene(cv.getContext("2d"),cv.width,cv.height,it,t)});
+ if(overlayItem){if(!ovPaused)ovTime+=dt;
+  const cv=$("ovCanvas");drawScene(cv.getContext("2d"),cv.width,cv.height,overlayItem,ovTime);
+  $("ovPause").innerHTML=icon(ovPaused?"play":"pause")+
+   `<span class="mono">${ovTime.toFixed(1)}s / ${overlayItem.seconds||4}s · simulasi</span>`;
+  if(ovTime>=Number(overlayItem.seconds||4)){ovTime=0}}
+})(0);
+/* ===== Job simulasi: queued → in_progress → completed/failed ===== */
 let counter=0;
-function startJob(it){it.status="queued";it.progress=0;renderLib();
- setTimeout(()=>{if(!items.includes(it))return;it.status="in_progress";renderLib();
+function autoTitle(p){const stop=new Set("a an the of over with and di ke dari yang shot simulasi gagal".split(" "));
+ const w=p.replace(/[-_]+/g," ").replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(x=>x&&!stop.has(x.toLowerCase())).slice(0,4);
+ return w.map(x=>x[0].toUpperCase()+x.slice(1)).join(" ")||"Untitled Video"}
+function startJob(it){
+ it.status="queued";it.progress=0;it.error=null;renderLib();
+ setTimeout(()=>{if(!items.includes(it))return;
+  it.status="in_progress";renderLib();
+  const willFail=/simulasi gagal/i.test(it.prompt);
   const iv=setInterval(()=>{if(!items.includes(it)){clearInterval(iv);return}
-   it.progress=Math.min(100,it.progress+4+((it.seed>>3)%5));
-   if(it.progress>=100){clearInterval(iv);it.status="completed";it.title=autoTitle(it.prompt);
-     setStatus("Selesai: "+it.title+" ("+it.id+"). Klik thumbnail untuk preview.")}
-   renderLib()},320)},650)}
-$("genVideo").onclick=()=>{
- const prompt=$("prompt").value.trim();if(!prompt){setStatus("Prompt wajib diisi.");return}
- const n=+$("versions").value,remixOf=$("remixId").value.trim()||null;
- const btn=$("genVideo");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Generating…';
- setStatus(n>1?`Generating version 1 of ${n}...`:"Mengantre job… (asli: POST /api/generate-video → /v1/videos)");
- for(let i=0;i<n;i++){counter++;
-  const it={id:"video_local_"+Date.now().toString(36)+counter,title:"Generating title…",prompt,
-   model:$("model").value,size:$("size").value,seconds:$("seconds").value,
-   status:"queued",progress:0,seed:hash(prompt+"#"+counter+(remixOf||"")),remixOf,local:true};
-  items.unshift(it);setTimeout(()=>startJob(it),i*450)}
- renderLib();setTimeout(()=>{btn.disabled=false;btn.textContent="✧ Generate video"},900)};
-$("genPrompt").onclick=()=>{const p=$("prompt").value.trim();if(!p)return;
- const btn=$("genPrompt");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Generate prompt';
- setTimeout(()=>{btn.disabled=false;btn.textContent="✦ Generate prompt";
-  if(!/camera|shot|lighting|cinematic/i.test(p))
-   $("prompt").value=p.replace(/\.*$/,"")+", cinematic tracking shot, soft golden-hour lighting, gentle camera drift, rich detail, natural motion.";
-  setStatus("Prompt dioptimalkan secara lokal (asli: Responses API gpt-4.1-mini dengan model/size/durasi terpilih).")},700)};
-$("genImage").onclick=()=>{const p=$("prompt").value.trim();if(!p)return;
- const btn=$("genImage");btn.disabled=true;btn.innerHTML='<span class="spin"></span>Generate image';
- setTimeout(()=>{btn.disabled=false;btn.textContent="▧ Generate image";
-  $("suggestBox").style.display="block";const row=$("suggestRow");row.innerHTML="";
-  for(let i=0;i<3;i++){const b=document.createElement("button");b.type="button";
-   const cv=document.createElement("canvas");cv.width=640;cv.height=360;b.appendChild(cv);
-   drawScene(cv.getContext("2d"),640,360,{prompt:p,seed:hash(p+"img"+i)},1.4+i);
-   b.onclick=()=>{row.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));
-     $("refThumb").src=cv.toDataURL();$("refThumb").style.display="block";
-     $("promptWrap").classList.add("hasimg");
-     setStatus("Gambar saran dipilih sebagai input_reference (simulasi lokal gpt-image-1).")};
-   row.appendChild(b)}
-  setStatus("3 gambar saran lokal dibuat — klik satu untuk menjadikannya referensi.")},800)};
-$("addImage").onclick=()=>$("fileInput").click();
-$("fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;
- const r=new FileReader();r.onload=()=>{$("refThumb").src=r.result;$("refThumb").style.display="block";
-  $("promptWrap").classList.add("hasimg");
-  setStatus("Referensi "+f.name+" dipilih — di app asli di-crop ke rasio lalu dikirim sebagai input_reference.")};
- r.readAsDataURL(f)};
-$("clearForm").onclick=()=>{$("prompt").value="";$("remixId").value="";
- $("refThumb").style.display="none";$("promptWrap").classList.remove("hasimg");
- $("suggestBox").style.display="none";setStatus("")};
-// ---------- Download (WebM canvas / PNG fallback) ----------
+   it.progress=Math.min(100,(it.progress||0)+5+((it.seed>>3)%6));
+   if(willFail&&it.progress>=55){clearInterval(iv);it.status="failed";
+    it.error="Simulasi kegagalan lokal (di aplikasi asli: error dari Video API)."}
+   else if(it.progress>=100){clearInterval(iv);it.status="completed";
+    it.completedAt=new Date().toISOString();
+    setStatus("Selesai (simulasi lokal): "+it.title+" — klik tombol play untuk preview.")}
+   renderLib()},340)},700);
+}
+async function createVideos(opts={}){
+ const prompt=(opts.prompt??$("prompt").value).trim();
+ if(!prompt){setStatus("Cannot generate without a prompt. Please provide one before retrying.",true);return}
+ const effModel=sanitizeModel(opts.model??model);
+ const effSize=sanitizeSize(opts.size??size,effModel);
+ const effSeconds=sanitizeSeconds(opts.seconds??seconds);
+ const effRemix=opts.remixId!==undefined?opts.remixId:(remixId()||null);
+ if(effRemix&&imageDataUrl&&!opts.replaceId){
+  setStatus("Remix currently ignores uploaded image overrides. Remove the image to continue, or create a fresh video instead.",true);return}
+ const runs=opts.replaceId?1:Math.max(1,versions);
+ submitting=true;batchProgress=null;currentTitle="";renderFormState();renderBelow();
+ let title=(opts.title||"").trim();
+ if(!title){generatingTitle=true;renderBelow();
+  await new Promise(r=>setTimeout(r,650));
+  title=autoTitle(prompt);generatingTitle=false}
+ currentTitle=title;renderBelow();
+ for(let i=0;i<runs;i++){
+  if(runs>1){batchProgress={total:runs,current:i+1};renderBelow()}
+  counter++;
+  const it={id:"video_local_"+Date.now().toString(36)+counter.toString(36),
+   status:"queued",title,prompt,model:effModel,size:effSize,seconds:effSeconds,
+   progress:0,seed:hash(prompt+"#"+counter+(effRemix||"")),
+   remix_video_id:effRemix||null,createdAt:new Date().toISOString(),completedAt:null,
+   downloaded:false,error:null};
+  if(opts.replaceId&&i===0){
+   const idx=items.findIndex(x=>x.id===opts.replaceId);
+   if(idx>=0)items[idx]=it;else items.unshift(it);
+  }else items.unshift(it);
+  renderLib();startJob(it);
+  if(runs>1&&i<runs-1)await new Promise(r=>setTimeout(r,1000));
+ }
+ $("remixId").value="";submitting=false;batchProgress=null;
+ renderFormState();renderBelow();
+ setStatus(effRemix?"Remix diantrekan (simulasi lokal; asli: POST /videos/{id}/remix)."
+  :"Job diantrekan (simulasi lokal; asli: POST /api/generate-video → /v1/videos, polling 10 detik).");
+}
+function applyToForm(it){
+ $("prompt").value=it.prompt||$("prompt").value;
+ model=sanitizeModel(it.model);store.set("sora.model",model);
+ size=sanitizeSize(it.size,model);store.set("sora.size",size);
+ seconds=sanitizeSeconds(it.seconds);store.set("sora.seconds",seconds);
+ clearImage();currentTitle=it.title||"";renderBelow();renderFormState();
+}
+function remixFrom(it){applyToForm(it);$("remixId").value=it.id;renderFormState();
+ closeMobileSidebar();window.scrollTo({top:0,behavior:"smooth"});
+ setStatus("Remix dari "+it.id+" — ubah prompt lalu Generate video. Kontrol model/size/seconds terkunci seperti sumber.")}
+function retryItem(it){applyToForm(it);$("remixId").value=it.remix_video_id||"";
+ closeMobileSidebar();
+ createVideos({prompt:it.prompt,model:it.model,size:it.size,seconds:it.seconds,
+  remixId:it.remix_video_id||null,title:it.title,replaceId:it.id})}
+function refreshItem(it){if(refreshing[it.id])return;refreshing[it.id]=true;renderLib();
+ setTimeout(()=>{delete refreshing[it.id];renderLib();
+  setStatus("Refresh "+it.id+": status "+it.status+" (simulasi; asli: GET /videos/{id}).")},600)}
+/* ===== Download WebM lokal / Download all ===== */
 function fileName(it,ext){const safe=(it.title||"").replace(/[<>:\"/\\|?*]+/g,"").trim()
- .split(/\s+/).join("-").slice(0,60);return (safe||it.id)+ext}
+ .split(/\s+/).join("-").slice(0,60);return(safe||it.id)+ext}
 function triggerDownload(url,name){const a=document.createElement("a");a.href=url;a.download=name;a.click()}
 function downloadClip(it){
- const portrait=isPortrait(it),cv=document.createElement("canvas");
- cv.width=portrait?720:1280;cv.height=portrait?1280:720;const ctx=cv.getContext("2d");
- if(cv.captureStream&&window.MediaRecorder){
-  setStatus("Merekam WebM 2,5 dtk dari canvas prosedural… (asli: MP4 dari API)");
-  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:"video/webm"});
-  const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>{triggerDownload(URL.createObjectURL(new Blob(chunks,{type:"video/webm"})),fileName(it,".webm"));
-   setStatus("Terunduh "+fileName(it,".webm")+" — deviasi: WebM lokal, bukan MP4 Sora.")};
-  rec.start();const t0=performance.now();
-  (function fr(){const t=(performance.now()-t0)/1000;drawScene(ctx,cv.width,cv.height,it,t);
-    if(t<2.5)requestAnimationFrame(fr);else rec.stop()})();
- }else{drawScene(ctx,cv.width,cv.height,it,2.2);
-  triggerDownload(cv.toDataURL("image/png"),fileName(it,".png"))}}
-$("downloadAll").onclick=()=>{const done=items.filter(i=>i.status==="completed");
- $("dlHint").textContent="Downloading completed videos…";
- done.forEach((it,i)=>setTimeout(()=>{const cv=document.createElement("canvas");
-   cv.width=960;cv.height=540;drawScene(cv.getContext("2d"),960,540,it,2.2);
-   triggerDownload(cv.toDataURL("image/png"),fileName(it,"-poster.png"))},i*350));
- setTimeout(()=>$("dlHint").textContent="Downloads may expire after one hour.",done.length*350+600)};
-// ---------- Overlay ----------
-const ovCanvas=$("ovCanvas"),ovCtx=ovCanvas.getContext("2d");let overlayItem=null;
-function completedList(){return items.filter(i=>i.status==="completed")}
-function openOverlay(id){const it=items.find(i=>i.id===id);if(!it)return;overlayItem=it;
- const portrait=isPortrait(it);
- ovCanvas.width=portrait?720:1280;ovCanvas.height=portrait?1280:720;
- $("ovBox").classList.toggle("portrait",portrait);
- $("ovTitle").textContent=it.title;
- $("ovMeta").textContent=`${it.id} · ${it.model} · ${it.size} · ${it.seconds}s · klip canvas prosedural lokal — bukan keluaran Sora. Prompt: ${it.prompt}`;
- const list=completedList(),idx=list.findIndex(i=>i.id===id);
+ return new Promise(resolve=>{
+  const[a,b]=String(it.size||"1280x720").split("x").map(Number),portrait=b>a;
+  const cv=document.createElement("canvas");
+  cv.width=portrait?720:1280;cv.height=portrait?1280:720;const ctx=cv.getContext("2d");
+  const done=()=>{it.downloaded=true;renderLib();resolve(true)};
+  if(cv.captureStream&&window.MediaRecorder){
+   setStatus("Merekam WebM 2,5 detik dari canvas prosedural… (asli: MP4 dari API)");
+   let rec;try{rec=new MediaRecorder(cv.captureStream(30),{mimeType:"video/webm"})}
+   catch(e){rec=new MediaRecorder(cv.captureStream(30))}
+   const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+   rec.onstop=()=>{triggerDownload(URL.createObjectURL(new Blob(chunks,{type:"video/webm"})),fileName(it,".webm"));
+    setStatus("Terunduh "+fileName(it,".webm")+" — deviasi: WebM lokal, bukan MP4 Sora.");done()};
+   rec.start();const t0=performance.now();
+   (function fr(){const t=(performance.now()-t0)/1000;drawScene(ctx,cv.width,cv.height,it,t);
+     if(t<2.5)requestAnimationFrame(fr);else rec.stop()})();
+  }else{drawScene(ctx,cv.width,cv.height,it,2.2);
+   triggerDownload(cv.toDataURL("image/png"),fileName(it,".png"));done()}
+ })}
+async function downloadAll(){
+ const ready=items.filter(i=>i.id&&isCompleted(i.status)&&!i.downloaded);
+ if(!ready.length){setStatus("No completed videos are available for download yet.",true);return}
+ downloadingAll=true;renderLib();
+ for(let i=0;i<ready.length;i++){await downloadClip(ready[i]);
+  if(i<ready.length-1)await new Promise(r=>setTimeout(r,400))}
+ downloadingAll=false;renderLib();
+}
+$("downloadAll").onclick=downloadAll;$("downloadMobile").onclick=downloadAll;
+/* ===== Gambar referensi: crop cover ke size terpilih (utils/image.ts) ===== */
+function cropToSize(dataUrl){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>{const[w,h]=size.split("x").map(Number);
+   const scale=Math.max(w/img.width,h/img.height);
+   const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+   const ctx=cv.getContext("2d");
+   ctx.drawImage(img,(w-img.width*scale)/2,(h-img.height*scale)/2,img.width*scale,img.height*scale);
+   resolve(cv.toDataURL("image/png"))};
+  img.onerror=reject;img.src=dataUrl})}
+async function applyImage(dataUrl,name){
+ originalImage={dataUrl,name};
+ const[w,h]=size.split("x").map(Number);
+ imageDataUrl=await cropToSize(dataUrl);
+ imageMeta={name,width:w,height:h};
+ $("refImg").src=imageDataUrl;$("refThumb").hidden=false;
+ const meta=$("imageMeta");meta.hidden=false;meta.textContent=`${name} • ${w}x${h}`;
+ renderFormState();
+}
+async function recrop(){if(originalImage)applyImage(originalImage.dataUrl,originalImage.name)}
+function clearImage(){imageDataUrl=null;imageMeta=null;originalImage=null;
+ $("refThumb").hidden=true;$("imageMeta").hidden=true;$("fileInput").value=""}
+$("addImage").onclick=()=>{if(!remixId())$("fileInput").click()};
+$("fileInput").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ currentTitle="";selectedImageId=null;generatedImages=[];generatedImageError="";renderBelow();
+ const r=new FileReader();r.onload=()=>applyImage(r.result,f.name).then(()=>
+  setStatus("Referensi "+f.name+" di-crop ke "+size+" (asli: dikirim sebagai input_reference)."));
+ r.readAsDataURL(f)};
+/* ===== Generate prompt / image (simulasi lokal berlabel) ===== */
+$("genPrompt").onclick=()=>{if(!hasPrompt()||generatingPrompt)return;
+ currentTitle="";generatingPrompt=true;renderFormState();renderBelow();
+ setTimeout(()=>{generatingPrompt=false;
+  let p=$("prompt").value.trim();
+  if(!/camera|shot|lighting|cinematic/i.test(p))
+   p=p.replace(/\.*$/,"")+", cinematic tracking shot, soft golden-hour lighting, gentle camera drift, rich detail, natural motion.";
+  $("prompt").value=p;selectedImageId=null;generatedImages=[];generatedImageError="";
+  renderFormState();renderBelow();
+  setStatus("Prompt dioptimalkan secara lokal (asli: Responses API gpt-4.1-mini).")},750)};
+$("genImage").onclick=()=>{if(!hasPrompt()||remixId()||generatingImages)return;
+ currentTitle="";generatingImages=true;generatedImageError="";generatedImages=[];selectedImageId=null;
+ renderFormState();renderBelow();
+ setTimeout(()=>{generatingImages=false;
+  const p=$("prompt").value.trim(),count=Math.min(4,Math.max(1,versions));
+  generatedImages=Array.from({length:count},(_,i)=>({id:"suggestion_"+(i+1),seed:hash(p+"img"+i),n:i}));
+  renderFormState();renderBelow();
+  const portrait=Number(size.split("x")[1])>Number(size.split("x")[0]);
+  setStatus(count+" gambar saran lokal dibuat ("+(portrait?"1024x1536":"1536x1024")+
+   "; asli: gpt-image-1) — klik satu untuk menjadikannya referensi.")},850)};
+function selectSuggestion(id){
+ const im=generatedImages.find(i=>i.id===id);if(!im)return;
+ selectedImageId=id;currentTitle="";generatedImageError="";renderBelow();
+ const[w,h]=size.split("x").map(Number);
+ const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+ drawScene(cv.getContext("2d"),w,h,{prompt:$("prompt").value,seed:im.seed},1.4+im.n);
+ applyImage(cv.toDataURL("image/png"),id+".png").then(()=>
+  setStatus("Gambar saran dipilih sebagai input_reference (simulasi lokal gpt-image-1)."));
+}
+/* ===== Form events ===== */
+$("prompt").addEventListener("input",()=>{currentTitle="";renderBelow();renderFormState()});
+$("remixId").addEventListener("input",renderFormState);
+$("genVideo").onclick=()=>createVideos();
+$("clearForm").onclick=()=>{$("prompt").value="";$("remixId").value="";clearImage();
+ currentTitle="";generatedImages=[];generatedImageError="";selectedImageId=null;
+ closeOverlay();renderBelow();renderFormState();setStatus("")};
+$("exampleBtn").onclick=()=>{
+ $("prompt").value="A sweeping drone shot over neon-drenched Kyoto at night";
+ model="sora-2-pro";size="1280x720";seconds="8";versions=3;
+ store.set("sora.model",model);store.set("sora.size",size);
+ store.set("sora.seconds",seconds);store.set("sora.versions",versions);
+ currentTitle="";renderBelow();renderFormState();
+ setStatus("Contoh README terisi — klik Generate video untuk menjalankan simulasi lokal.")};
+/* ===== Sidebar mobile ===== */
+function closeMobileSidebar(){$("sidebar").classList.remove("mobile-open")}
+$("menuBtn").onclick=()=>$("sidebar").classList.add("mobile-open");
+$("sideClose").onclick=closeMobileSidebar;
+/* ===== Overlay preview ===== */
+let overlayItem=null,previewLoading=false;
+const completedList=()=>items.filter(i=>i.id&&isCompleted(i.status));
+function openOverlay(id){
+ const it=items.find(i=>i.id===id);if(!it)return;
+ closeMobileSidebar();
+ if(!isCompleted(it.status)){setStatus("Preview belum tersedia: status "+it.status+".",true);return}
+ previewLoading=true;overlayItem=it;renderLib();
+ $("loadingOverlay").classList.add("show");
+ setTimeout(()=>{previewLoading=false;$("loadingOverlay").classList.remove("show");
+  showOverlay(it);renderLib()},450);
+}
+function showOverlay(it){
+ overlayItem=it;ovTime=0;ovPaused=false;
+ const[a,b]=String(it.size||"1280x720").split("x").map(Number),portrait=b>a;
+ const cv=$("ovCanvas");cv.width=portrait?720:1280;cv.height=portrait?1280:720;
+ cv.style.aspectRatio=a+" / "+b;
+ cv.style.width=portrait?"min(100%,calc((90vh - 340px) * "+(a/b)+"))":"100%";
+ $("ovTitle").textContent=(it.title||"").trim()||"Untitled Video";
+ $("ovId").textContent=it.id;
+ $("ovCopyId").innerHTML=icon("copy");
+ $("ovChips").innerHTML=[it.seconds?it.seconds+"s":null,it.model,it.size].filter(Boolean)
+  .map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+ $("ovPrompt").textContent=it.prompt||"";
+ $("ovCopyPrompt").innerHTML=icon("copy")+"Copy prompt";
+ $("ovDownload").innerHTML=icon("download")+"Download";
+ const list=completedList(),idx=list.findIndex(i=>i.id===it.id);
  $("ovPrev").disabled=idx<=0;$("ovNext").disabled=idx>=list.length-1;
- $("overlay").classList.add("open")}
-function stepOverlay(d){const list=completedList(),idx=list.findIndex(i=>i.id===overlayItem.id);
- const nx=list[idx+d];if(nx)openOverlay(nx.id)}
+ $("overlay").classList.add("open");document.body.style.overflow="hidden";
+ drawScene(cv.getContext("2d"),cv.width,cv.height,it,0);
+}
+function closeOverlay(){$("overlay").classList.remove("open");
+ document.body.style.overflow="";overlayItem=null;renderLib()}
+function stepOverlay(d){const list=completedList(),
+ idx=list.findIndex(i=>overlayItem&&i.id===overlayItem.id),nx=list[idx+d];
+ if(nx)showOverlay(nx)}
 $("ovPrev").onclick=()=>stepOverlay(-1);$("ovNext").onclick=()=>stepOverlay(1);
-$("ovClose").onclick=()=>{$("overlay").classList.remove("open");overlayItem=null};
-$("overlay").onclick=e=>{if(e.target.id==="overlay")$("ovClose").click()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ovClose").click()});
-$("ovDownload").onclick=()=>overlayItem&&downloadClip(overlayItem);
-renderLib();
+$("ovClose").onclick=closeOverlay;
+$("overlay").addEventListener("mousedown",e=>{if(e.target.id==="overlay")closeOverlay()});
+$("ovDownload").onclick=()=>{if(overlayItem)downloadClip(overlayItem)};
+$("ovPause").onclick=()=>{ovPaused=!ovPaused};
+$("ovCanvas").onclick=()=>{ovPaused=!ovPaused};
+$("ovCopyId").onclick=async()=>{if(!overlayItem)return;
+ try{await navigator.clipboard.writeText(overlayItem.id);
+  $("ovCopyId").innerHTML=icon("check");
+  setTimeout(()=>$("ovCopyId").innerHTML=icon("copy"),1500)}catch(e){}};
+$("ovCopyPrompt").onclick=async()=>{if(!overlayItem)return;
+ try{await navigator.clipboard.writeText(overlayItem.prompt||"");
+  $("ovCopyPrompt").innerHTML=icon("check")+"Copy prompt";
+  setTimeout(()=>$("ovCopyPrompt").innerHTML=icon("copy")+"Copy prompt",1500)}catch(e){}};
+document.addEventListener("keydown",e=>{
+ if(!$("overlay").classList.contains("open"))return;
+ if(e.key==="Escape"){e.preventDefault();closeOverlay()}
+ else if(e.key==="ArrowLeft"&&!$("ovPrev").disabled){e.preventDefault();stepOverlay(-1)}
+ else if(e.key==="ArrowRight"&&!$("ovNext").disabled){e.preventDefault();stepOverlay(1)}});
+/* ===== Init: keadaan awal persis sumber (kosong, default sora-2/1280x720/4/1) ===== */
+renderLib();renderBelow();renderFormState();
 </script></body></html>

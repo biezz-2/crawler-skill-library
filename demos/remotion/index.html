@@ -1,115 +1,339 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Remotion — Komposisi Frame-Accurate: useCurrentFrame, interpolate, spring</title>
+<title>Promo — Remotion Studio (replikasi) · Remotion 4.0.550</title>
 <style>
-:root{--paper:#f5efe3;--ink:#1a1712;--acc:#c2410c;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252;--stage:#131720}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:18px 28px}header{padding-bottom:4px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px}
-h1{font-family:Georgia,serif;font-size:clamp(26px,4vw,42px);margin:6px 0 4px}
-.sub{color:var(--mut);max-width:880px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px}@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{position:relative;background:var(--stage);border-radius:16px;aspect-ratio:16/9;overflow:hidden;color:#f4f1e8;box-shadow:0 18px 44px rgba(26,23,18,.22)}
-.stage .meta{position:absolute;top:4.5%;left:6%;right:6%;display:flex;justify-content:space-between;
-  font:700 clamp(10px,1.1vw,12px) ui-monospace,monospace;letter-spacing:.18em;color:#9aa7bd}
-#kicker{position:absolute;top:15%;left:6%;font:700 clamp(10px,1.3vw,14px) ui-monospace,monospace;letter-spacing:.24em}
-#judul{position:absolute;top:20%;left:6%;max-width:13ch;font-family:Georgia,serif;
-  font-size:clamp(26px,4.6vw,62px);line-height:1.02;margin:0}
-#subjudul{position:absolute;top:47%;left:6%;max-width:36ch;color:#c3cbdb;line-height:1.5;font-size:clamp(11px,1.45vw,17px)}
-#angka{position:absolute;top:16%;right:6%;text-align:right}
-#angka b{display:block;font:800 clamp(30px,5vw,68px)/1 ui-monospace,monospace}
-#angka span{font:700 clamp(10px,1.1vw,12px) ui-monospace,monospace;letter-spacing:.16em;color:#9aa7bd}
-.bars{position:absolute;left:6%;right:6%;bottom:13%;height:30%;display:flex;align-items:flex-end;gap:3.2%}
-.bar{flex:1;border-radius:7px 7px 0 0;position:relative;min-height:3px}
-.bar i{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font:700 clamp(10px,1.2vw,13px) ui-monospace,monospace;font-style:normal}
-.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font:11px ui-monospace,monospace;color:#9aa7bd}
-#penutup{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(10,13,20,.72)}
-#penutup h2{font-family:Georgia,serif;font-size:clamp(24px,4vw,52px);margin:0 0 8px}
-#penutup p{margin:0;color:#c3cbdb;font-size:clamp(12px,1.5vw,17px)}
-#progress{position:absolute;left:0;bottom:0;height:5px}
-.transport{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--card);
-  border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;flex-wrap:wrap}
-.transport input[type=range]{flex:1;min-width:160px;accent-color:var(--acc)}
-button{font:600 14px system-ui;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer}
-button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc);padding:8px 13px}
-button:focus-visible,input:focus-visible{outline:3px solid #c2410c55;outline-offset:2px}
-.readout{font:700 13px ui-monospace,monospace;white-space:nowrap}
-.tracks{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}
-.tracks h2,.panel h2{font:700 12px ui-monospace,monospace;letter-spacing:.16em;margin:0 0 10px;color:var(--mut)}
-.track{display:flex;align-items:center;gap:10px;margin:7px 0;font:600 12px ui-monospace,monospace}
-.track span{width:118px;text-align:right;color:var(--mut)}
-.lane{flex:1;height:20px;background:#efe6d2;border-radius:6px;position:relative}
-.seq{position:absolute;top:2px;height:16px;border-radius:4px;cursor:pointer;border:0;padding:0;color:#fff;
-  font:700 10.5px ui-monospace,monospace;display:grid;place-items:center}
-.seq:hover{filter:brightness(1.12)}
-.panel{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
-.panel label{display:block;font:600 12px ui-monospace,monospace;color:var(--mut);margin:13px 0 5px}
-.panel input[type=text],.panel input[type=number]{width:100%;padding:10px;border:1.5px solid var(--line);
-  border-radius:9px;background:#fff;font:inherit}
-.swatches{display:flex;gap:9px}.sw{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;padding:0}
-.sw.on{outline:3px solid var(--ink);outline-offset:2px}
-pre{background:#171310;color:#f0c9a8;padding:13px 15px;border-radius:11px;
-  font:11.5px/1.65 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre-wrap;margin:16px 0 0}
-.note{color:var(--mut);font-size:13px;line-height:1.65;margin-top:14px}.note a{color:var(--acc)}
-.lic{border-left:4px solid var(--acc);background:#fdf3e3;border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;line-height:1.6;font-size:13.5px}
+:root{
+ --bg:rgb(31,36,40);--bg2:#232629;--input:#2f363d;--text:#eee;--light:#bcbdbf;--mut:#85898d;
+ --blue:#0b84f3;--tl-bg:#15181b;--tl-blue:#0b84ff;--playhead:#f02c00;--line:#13161b;--labelw:288px;
+}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ display:grid;grid-template-rows:28px minmax(0,1fr) 36px 208px;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:-1px}
+a{color:#60a5fa}
+/* menu bar — persis Studio: File View Composition Tools Help | nama proyek | ikon kanan */
+.menubar{display:flex;align-items:center;gap:2px;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:30}
+.menubar .logo{width:16px;height:16px;border:1.5px solid var(--light);border-radius:3px;margin-right:8px;position:relative;flex:none}
+.menubar .logo:after{content:"";position:absolute;left:4px;top:3px;border-left:6px solid var(--light);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.menu-btn{padding:3px 8px;border-radius:4px;color:var(--light)}
+.menu-btn:hover,.menu-btn.on{background:var(--input);color:#fff}
+.project{position:absolute;left:50%;transform:translateX(-50%);color:var(--light);white-space:nowrap}
+.menubar .sp{flex:1}.icon-btn{padding:4px 6px;color:var(--light);border-radius:4px;display:inline-grid;place-items:center}
+.icon-btn:hover{background:var(--input);color:#fff}.icon-btn.on{color:var(--blue)}
+.dropdown{position:absolute;top:28px;min-width:250px;background:#2a3036;border:1px solid #45454b;border-radius:6px;
+ box-shadow:0 10px 28px rgba(0,0,0,.55);padding:5px;z-index:50}
+.dropdown button,.dropdown a{display:flex;justify-content:space-between;gap:24px;width:100%;text-align:left;
+ padding:6px 9px;border-radius:4px;color:var(--text);text-decoration:none}
+.dropdown button:hover,.dropdown a:hover{background:var(--blue);color:#fff}
+.dropdown .k{color:var(--mut);font-size:12px}.dropdown button:hover .k{color:#dbeafe}
+/* main */
+main{display:grid;grid-template-columns:var(--labelw) minmax(0,1fr) 346px;min-height:0}
+aside{background:var(--bg);min-height:0;overflow-y:auto;overflow-x:hidden}
+aside.left{border-right:1px solid var(--line)}aside.right{border-left:1px solid var(--line)}
+.tabs{display:flex;height:29px;border-bottom:1px solid var(--line)}
+.tabs button{padding:5px 12px;color:var(--light);border-top:2px solid transparent}
+.tabs button.on{color:#fff;border-top-color:var(--blue);background:rgba(255,255,255,.03)}
+.tabs button:not(.on){background:var(--bg2)}
+.search{margin:8px;background:var(--input);border-radius:5px;display:flex;align-items:center;padding:0 8px;gap:6px}
+.search input{flex:1;min-width:0;background:none;border:0;color:#fff;padding:6px 0;font:inherit}
+.search input::placeholder{color:var(--mut)}.search .k{color:var(--mut);font-size:11px;white-space:nowrap}
+.comp-item{margin:4px 8px;padding:7px 9px;border-radius:5px;background:rgba(255,255,255,.08);display:flex;gap:9px;align-items:center;width:calc(100% - 16px);text-align:left}
+.comp-item:hover{background:rgba(255,255,255,.13)}
+.asset{margin:2px 8px;padding:6px 9px;border-radius:5px;display:block;color:var(--light);text-decoration:none}
+.asset:hover{background:rgba(255,255,255,.07);color:#fff}
+.info{margin:18px 12px;color:var(--mut);font-size:12px;line-height:1.65}
+.info b{color:var(--light)}
+/* canvas */
+.canvas-wrap{display:grid;grid-template-rows:29px minmax(0,1fr);min-width:0;background:#1a1f23}
+.canvas-tab{display:flex;align-items:center;gap:8px;padding:0 12px;border-top:2px solid var(--blue);
+ background:rgba(255,255,255,.03);width:max-content;min-width:170px;color:#fff}
+.canvas-tab .x{color:var(--mut);margin-left:auto}
+.stage-area{display:grid;place-items:center;padding:22px;min-height:0;overflow:hidden}
+.stage{position:relative;width:min(100%,calc((100dvh - 330px)*16/9));aspect-ratio:16/9;background:#f7f7f8;
+ color:#111;container-type:inline-size;overflow:hidden;flex:none}
+.stage.zoom50{width:min(50%,calc((100dvh - 330px)*8/9))}
+/* komposisi Promo — proporsi persis src/Promo.tsx (1920x1080) via cqw */
+.comp{position:absolute;inset:0;font-family:Inter,system-ui,sans-serif}
+#kicker{position:absolute;top:5.73cqw;left:6.25cqw;font-size:1.56cqw;font-weight:700;letter-spacing:.31cqw}
+#judul{position:absolute;top:9.6cqw;left:6.25cqw;max-width:54.7cqw;font-size:6.15cqw;line-height:1.02;
+ font-weight:800;letter-spacing:-.1cqw;margin:0}
+#subjudul{position:absolute;top:24.5cqw;left:6.25cqw;max-width:39.6cqw;font-size:1.93cqw;line-height:1.45;color:#5b5b60;margin:0}
+#angka{position:absolute;top:5.42cqw;right:6.25cqw;text-align:right}
+#angka b{display:block;font-size:6.15cqw;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+#angka span{display:block;margin-top:.73cqw;font-size:1.35cqw;font-weight:700;letter-spacing:.26cqw;color:#8a8a90}
+.bars{position:absolute;left:6.25cqw;right:6.25cqw;bottom:7.8cqw;height:17.7cqw;display:flex;align-items:flex-end;gap:2.29cqw}
+.bar{flex:1;position:relative;border-radius:.73cqw .73cqw 0 0;min-height:2px}
+.bar i{position:absolute;top:-2.7cqw;left:0;right:0;text-align:center;font-size:1.56cqw;font-weight:700;
+ font-style:normal;font-variant-numeric:tabular-nums}
+.bar span{position:absolute;bottom:-2.7cqw;left:0;right:0;text-align:center;font-size:1.46cqw;color:#8a8a90}
+#penutup{position:absolute;inset:0;background:#111;display:grid;place-items:center;text-align:center;padding:0 8.3cqw}
+#penutup h2{font-size:5.42cqw;line-height:1.05;font-weight:800;letter-spacing:-.1cqw;color:#fff;margin:0}
+#penutup p{margin:1.56cqw 0 0;font-size:1.98cqw;color:#b9b9bf}
+/* right panel */
+.panel{padding:12px 14px 22px}
+.panel h2{font-size:13px;font-weight:500;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
+.panel h3{font-size:12px;font-weight:600;color:var(--mut);margin:18px 0 8px}
+.cfg{display:flex;justify-content:space-between;padding:5px 0;color:var(--light)}
+.cfg b{font-weight:500;color:#60a5fa;font-variant-numeric:tabular-nums}
+.props-head{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.props-head h3{margin:0}
+.seg{display:flex;background:var(--bg2);border-radius:4px;overflow:hidden}
+.seg button{padding:3px 9px;color:var(--mut);font-size:12px}
+.seg button.on{background:#3b3f42;color:#fff}
+.field{margin-top:12px}.field label{display:block;color:var(--light);margin-bottom:5px}
+.field input[type=text],.field input[type=number],.field textarea{width:100%;background:var(--input);
+ border:1px solid #45454b;border-radius:4px;color:#fff;padding:6px 8px;font:inherit}
+.field input[type=number]{color:#60a5fa}
+.color-row{display:flex;gap:10px;align-items:center}
+.color-row input[type=color]{width:44px;height:34px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer;flex:none}
+.color-row input[type=text]{flex:1}
+.action{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:6px 2px;color:var(--light);border-radius:4px;text-decoration:none}
+.action:hover{background:rgba(255,255,255,.06);color:#fff}
+.note{color:var(--mut);font-size:12px;line-height:1.65;margin-top:14px}
+.note b{color:var(--light)}
+pre{background:#15181b;border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow:auto;
+ font:11px/1.6 ui-monospace,Menlo,monospace;color:#bcbdbf;margin:8px 0 0;white-space:pre}
+.job{background:rgba(255,255,255,.05);border-radius:6px;padding:10px 12px;color:var(--light)}
+.job b{color:#fff}
+/* transport */
+.transport{display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--bg);border-top:1px solid var(--line);position:relative;z-index:20}
+.transport .mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px}
+.transport select{background:none;border:0;color:var(--light);font:inherit;cursor:pointer}
+.transport .sp{flex:1}
+.render-btn{display:flex;gap:7px;align-items:center;color:var(--light);padding:5px 8px;border-radius:4px}
+.render-btn:hover{background:var(--input);color:#fff}
+/* timeline */
+.timeline{background:var(--tl-bg);border-top:1px solid var(--line);display:grid;grid-template-columns:var(--labelw) minmax(0,1fr);min-height:0}
+.tl-left{border-right:1px solid var(--line);overflow:hidden}
+.tl-head{height:32px;display:flex;align-items:center;gap:12px;padding:0 10px;border-bottom:1px solid var(--line)}
+.timecode{font:600 14px ui-monospace,monospace;color:#fff;line-height:1.1}
+.timecode small{display:block;font-size:10px;color:var(--mut);font-weight:400}
+.zoom{display:flex;align-items:center;gap:6px;color:var(--mut);flex:1}
+.zoom input{flex:1;min-width:40px;accent-color:#fff;height:3px}
+.track-label{height:25px;display:flex;align-items:center;gap:7px;padding:0 10px;color:var(--light);
+ border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;cursor:pointer;width:100%;text-align:left}
+.track-label:hover{background:rgba(255,255,255,.05)}
+.track-label .eye{color:var(--mut);flex:none}.track-label .tri{color:var(--mut);font-size:9px}
+.tl-scroll{overflow-x:auto;overflow-y:hidden;position:relative}
+.tl-inner{position:relative;min-width:100%;height:100%}
+.ruler{height:32px;position:relative;border-bottom:1px solid var(--line);cursor:ew-resize;touch-action:none}
+.tick{position:absolute;bottom:0;width:1px;height:6px;background:#45454b}
+.tick.major{height:10px}
+.tick-label{position:absolute;top:7px;transform:translateX(-50%);color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.marker{position:absolute;top:0;width:9px;height:11px;background:#f7d87c;clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%);transform:translateX(-50%)}
+.lane{height:25px;position:relative;border-bottom:1px solid var(--line)}
+.seq{position:absolute;top:1px;height:23px;background:var(--tl-blue);border-radius:2px;cursor:pointer;min-width:3px}
+.seq:hover{filter:brightness(1.15)}
+.playhead{position:absolute;top:0;bottom:0;width:1.5px;background:var(--playhead);z-index:5;pointer-events:none}
+.playhead:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+ border:7px solid transparent;border-top:10px solid var(--playhead);border-bottom:0}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:80;padding:18px}
+.modal[hidden]{display:none}
+.dialog{background:#23272c;border:1px solid #45454b;border-radius:10px;max-width:560px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.dialog h2{margin:0 0 10px;font-size:17px}.dialog p{color:var(--light);line-height:1.65}
+.dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border-radius:6px;padding:8px 16px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;border:1px solid #45454b;color:var(--light)}
+@media(max-width:1100px){:root{--labelw:200px}main{grid-template-columns:var(--labelw) minmax(0,1fr) 300px}}
+@media(max-width:820px){
+ body{grid-template-rows:28px minmax(0,1fr) 36px 176px}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ aside.left{display:none}aside.right{border-left:0;border-top:1px solid var(--line)}
+ .stage-area{padding:12px}.stage{width:100%}
+ .timeline{grid-template-columns:132px minmax(0,1fr)}
+ .track-label{font-size:10.5px;gap:4px}.tl-head{gap:6px;padding:0 6px}.zoom{display:none}
+ .project{display:none}.transport .mid{position:static;transform:none;margin:auto}
+ .transport .left-tools{display:none!important}
+ .menubar .ver{display:none}
+}
 </style></head><body>
-<header><span class="cat">VIDEO · DEEP DIVE</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Remotion: video sebagai fungsi murni frame</h1>
-<p class="sub">Komposisi 1920×1080, 30 fps, 150 frame. Setiap piksel di bawah adalah fungsi murni <code>render(frame, props)</code>: <code>useCurrentFrame</code> relatif Sequence, <code>interpolate</code> dengan clamp, dan <code>spring</code> default persis core (damping 10, mass 1, stiffness 100). Scrub bolak-balik — frame yang sama selalu menghasilkan tampilan yang sama. Paket Remotion asli butuh React + bundler + renderer; ini replikasi semantiknya dalam satu file, tanpa menyalin kode Remotion.</p></header>
-<main><div class="grid">
-<div>
-<div class="stage" id="stage" aria-label="Pratinjau komposisi">
-<div class="meta"><span>COMPOSITION · PROMO</span><span>1920×1080 · 30 FPS</span></div>
-<div id="kicker">LAPORAN PEKAN INI</div>
-<h2 id="judul"></h2>
-<p id="subjudul">Satu template React, banyak varian — ganti props di panel kanan, timing tidak berubah.</p>
-<div id="angka"><b id="angkaVal">0</b><span>UNIT TERJUAL</span></div>
-<div class="bars" id="bars"></div>
-<div id="penutup"><div><h2 id="penutupJudul"></h2><p>Dirender frame demi frame, bukan direkam.</p></div></div>
-<div id="progress"></div>
-</div>
+
+<header class="menubar">
+ <span class="logo" aria-hidden="true"></span>
+ <button class="menu-btn" data-menu="file">File</button>
+ <button class="menu-btn" data-menu="view">View</button>
+ <button class="menu-btn" data-menu="composition">Composition</button>
+ <button class="menu-btn" data-menu="tools">Tools</button>
+ <button class="menu-btn" data-menu="help">Help</button>
+ <span class="project">remotion-demo-csl</span><span class="sp"></span>
+ <span class="ver" style="color:var(--mut);font-size:12px" title="Replikasi satu file dari Remotion Studio 4.0.550">Studio 4.0.550 · replikasi</span>
+</header>
+
+<main>
+ <aside class="left">
+  <div class="tabs" role="tablist">
+   <button class="on" data-ltab="compositions">Compositions</button>
+   <button data-ltab="assets">Assets</button>
+  </div>
+  <div id="ltab-compositions">
+   <div class="search"><input id="search" type="text" placeholder="Search..." aria-label="Cari komposisi"><span class="k">Ctrl+K</span></div>
+   <button class="comp-item" id="compPromo">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="1" y="2" width="14" height="12" rx="2"/><path d="M5 2v12M11 2v12M1 6h4M1 10h4M11 6h4M11 10h4"/></svg>
+    Promo</button>
+   <p class="info" id="searchEmpty" hidden>Tidak ada komposisi cocok.</p>
+   <div class="info">
+    <b>Demo ini</b> mereplikasi Remotion Studio (panel, canvas, timeline, props) dalam satu file.
+    Komposisi aslinya React + Remotion 4.0.550 di <code>src/Promo.tsx</code>; <code>example.mp4</code>
+    dirender dengan <code>remotion render</code> asli, bukan tangkapan layar.
+    <br><br>Animasi adalah fungsi murni frame: <code>useCurrentFrame</code> relatif
+    <code>&lt;Sequence&gt;</code>, <code>interpolate</code> clamp, <code>spring</code> default
+    damping 10 / mass 1 / stiffness 100. Scrub bolak-balik — frame sama, piksel sama.
+   </div>
+  </div>
+  <div id="ltab-assets" hidden>
+   <a class="asset" href="src/Promo.tsx">src/Promo.tsx</a>
+   <a class="asset" href="src/Root.tsx">src/Root.tsx</a>
+   <a class="asset" href="src/index.ts">src/index.ts</a>
+   <a class="asset" href="package.json">package.json</a>
+   <a class="asset" href="example.mp4">example.mp4</a>
+   <p class="info">Jalankan asli: <code>npm install</code> lalu <code>npm run studio</code> atau <code>npm run render</code>.</p>
+  </div>
+ </aside>
+
+ <section class="canvas-wrap">
+  <div><div class="canvas-tab">Promo <button class="x" id="tabX" aria-label="Tutup tab (nonaktif di replikasi)">×</button></div></div>
+  <div class="stage-area" id="stageArea">
+   <div class="stage" id="stage" aria-label="Canvas komposisi Promo 1920x1080">
+    <div class="comp">
+     <div id="kicker">LAPORAN PEKAN INI</div>
+     <h1 id="judul"></h1>
+     <p id="subjudul">Satu template React, banyak varian — ganti props, timing tidak berubah.</p>
+     <div id="angka"><b id="angkaVal">0</b><span>UNIT TERJUAL</span></div>
+     <div class="bars" id="bars"></div>
+     <div id="penutup"><div><h2 id="penutupJudul"></h2><p>Dirender frame demi frame, bukan direkam.</p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <aside class="right">
+  <div class="tabs" role="tablist">
+   <button class="on" data-rtab="composition">Composition</button>
+   <button data-rtab="jobs">Jobs</button>
+  </div>
+  <div class="panel" id="rtab-composition">
+   <h2>Promo <span style="color:var(--mut)" title="1920x1080 · 30fps · 150 frame">▦</span></h2>
+   <h3>Config</h3>
+   <div class="cfg"><span>Width</span><b>1920px</b></div>
+   <div class="cfg"><span>Height</span><b>1080px</b></div>
+   <div class="cfg"><span>Duration</span><b>00:05.00</b></div>
+   <div class="cfg"><span>Frame Rate</span><b>30fps</b></div>
+
+   <div class="props-head"><h3>Default Props</h3>
+    <div class="seg"><button class="on" data-ptab="schema">Schema</button><button data-ptab="json">JSON</button></div>
+   </div>
+   <div id="ptab-schema">
+    <div class="field"><label for="pJudul">judul:</label><input type="text" id="pJudul" value="Promo Kemerdekaan" maxlength="42"></div>
+    <div class="field"><label for="pNilai">nilai:</label><input type="number" id="pNilai" value="1284" min="0" max="99999"></div>
+    <div class="field"><label for="pWarnaHex">warna:</label>
+     <div class="color-row"><input type="color" id="pWarna" value="#ff5c39" aria-label="Warna aksen">
+     <input type="text" id="pWarnaHex" value="#ff5c39" spellcheck="false"></div></div>
+   </div>
+   <div id="ptab-json" hidden>
+    <div class="field"><label for="pJson">defaultProps (JSON):</label>
+    <textarea id="pJson" rows="6" spellcheck="false"></textarea></div>
+    <p class="note" id="jsonErr"></p>
+   </div>
+
+   <h3>Actions</h3>
+   <button class="action" id="actMarker">◇ Add marker <span style="color:var(--mut)">(di frame ini)</span></button>
+   <button class="action" id="actUji">✓ Uji determinisme frame 87</button>
+   <p class="note" id="ujiHasil" style="margin-top:4px"></p>
+   <a class="action" href="example.mp4" download>↓ Unduh example.mp4 <span style="color:var(--mut)">(render asli)</span></a>
+   <button class="action" id="actCopy">⧉ Salin perintah render</button>
+
+   <h3>Kode — src/Root.tsx</h3>
+   <pre id="code"></pre>
+
+   <p class="note"><b>Lisensi dua tingkat [VERIFIED LICENSE.md]:</b> gratis termasuk komersial untuk
+   individu, for-profit <b>hingga 3 karyawan</b>, non-profit, atau evaluasi. Di luar itu wajib
+   <b>Company License</b>. Bukan MIT; lisensi disebut sedikit berubah di Remotion 5.0.</p>
+   <p class="note">Atribusi: <a href="https://github.com/remotion-dev/remotion">remotion-dev/remotion</a>
+   v4.0.550 · <a href="https://www.remotion.dev/docs">remotion.dev/docs</a>.
+   Deviasi replikasi: <code>research/remotion.md</code>.</p>
+  </div>
+  <div class="panel" id="rtab-jobs" hidden>
+   <h2>Jobs</h2>
+   <div class="job"><b>example.mp4</b> — selesai<br>
+   <span style="color:var(--mut)">remotion render · Promo · scale 0.5<br>
+   960×540 · 30fps · 150 frame · 5,00 dtk · H.264</span></div>
+   <p class="note">Render dijalankan lokal dengan @remotion/cli 4.0.550 dan Chromium headless-shell
+   yang sudah ada di mesin (tanpa unduh browser Remotion).</p>
+  </div>
+ </aside>
+</main>
+
 <div class="transport">
-<button id="play" aria-label="Putar atau jeda">▶ Putar</button>
-<button class="ghost" id="prev" aria-label="Frame sebelumnya">−1f</button>
-<button class="ghost" id="next" aria-label="Frame berikutnya">+1f</button>
-<input type="range" id="scrub" min="0" max="149" step="1" value="0" aria-label="Scrubber frame">
-<span class="readout" id="readout">frame 0/149 · 0,00 dtk</span>
+ <span class="left-tools" style="display:flex;gap:6px;align-items:center">
+  <label style="color:var(--light)">⌕ <select id="fit" aria-label="Zoom canvas">
+   <option value="fit">Fit</option><option value="50">50%</option></select></label>
+  <label style="color:var(--light)">◷ <select id="speed" aria-label="Kecepatan putar">
+   <option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></label>
+ </span>
+ <div class="mid">
+  <button class="icon-btn on" id="loop" title="Loop" aria-label="Loop">
+   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 1v4H9"/></svg></button>
+  <button class="icon-btn" id="mute" title="Komposisi tanpa audio" aria-label="Audio (tidak ada)">
+   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6v4h3l4 3V3L5 6H2zM11 6l4 4M15 6l-4 4"/></svg></button>
+  <button class="icon-btn" id="inPoint" title="Ke awal (Home)" aria-label="Ke awal">[</button>
+  <button class="icon-btn" id="prev" title="Frame sebelumnya (←)" aria-label="Frame sebelumnya">
+   <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+  <button class="icon-btn" id="play" title="Putar/jeda (Space)" aria-label="Putar atau jeda"></button>
+  <button class="icon-btn" id="next" title="Frame berikutnya (→)" aria-label="Frame berikutnya">
+   <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+  <button class="icon-btn" id="outPoint" title="Ke akhir (End)" aria-label="Ke akhir">]</button>
+  <button class="icon-btn" id="fs" title="Layar penuh canvas" aria-label="Layar penuh">
+   <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+ </div>
+ <span class="sp"></span>
+ <button class="render-btn" id="renderBtn">
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1c3 2 4 6 3 10l-3 2-3-2C4 7 5 3 8 1z"/><circle cx="8" cy="6" r="1.6"/></svg>
+  Render</button>
 </div>
-<div class="tracks"><h2>SEQUENCE — KLIK UNTUK MELOMPAT (FRAME LOKAL = GLOBAL − FROM)</h2>
-<div class="track"><span>&lt;Judul/&gt;</span><div class="lane"><button class="seq" data-from="0" style="left:0%;width:100%;background:#c2410c">from=0 · 150f (sampai akhir)</button></div></div>
-<div class="track"><span>&lt;Grafik/&gt;</span><div class="lane"><button class="seq" data-from="30" style="left:20%;width:80%;background:#0F766E">from=30 · 120f (sampai akhir)</button></div></div>
-<div class="track"><span>&lt;Penutup/&gt;</span><div class="lane"><button class="seq" data-from="105" style="left:70%;width:30%;background:#6d28d9">from=105 · 45f</button></div></div>
-<div class="track"><span>playhead</span><div class="lane"><div id="playhead" style="position:absolute;top:0;width:3px;height:20px;background:#1a1712;left:0%"></div></div></div>
+
+<section class="timeline" aria-label="Timeline">
+ <div class="tl-left">
+  <div class="tl-head">
+   <div class="timecode"><span id="tc">00:02.14</span><small id="tcFrame">74</small></div>
+   <label class="zoom" title="Zoom timeline">−<input type="range" id="zoom" min="1" max="3" step="0.1" value="1" aria-label="Zoom timeline">+</label>
+  </div>
+  <div id="trackLabels"></div>
+ </div>
+ <div class="tl-scroll" id="tlScroll">
+  <div class="tl-inner" id="tlInner">
+   <div class="ruler" id="ruler"></div>
+   <div id="lanes"></div>
+   <div class="playhead" id="playhead"></div>
+  </div>
+ </div>
+</section>
+
+<div class="modal" id="renderModal" hidden role="dialog" aria-modal="true" aria-labelledby="renderTitle">
+ <div class="dialog">
+  <h2 id="renderTitle">Render Promo</h2>
+  <p>Di Studio asli, tombol ini membuka dialog render. Di replikasi satu file ini tidak ada renderer —
+  tetapi <code>example.mp4</code> di folder ini <b>sudah</b> hasil render Remotion asli 4.0.550 dari
+  <code>src/Promo.tsx</code> yang sama (960×540, scale 0.5, 150 frame).</p>
+  <pre>npx remotion render src/index.ts Promo example.mp4 \
+  --scale=0.5 --codec=h264 --overwrite</pre>
+  <div class="row">
+   <button class="btn ghost" id="renderClose">Tutup</button>
+   <a class="btn" href="example.mp4" download>Unduh example.mp4</a>
+  </div>
+ </div>
 </div>
-<button class="ghost" id="uji" style="margin-top:12px">Uji determinisme frame 87</button>
-<span class="readout" id="ujiHasil" style="margin-left:10px"></span>
-</div>
-<aside class="panel">
-<h2>PROPS — defaultProps / inputProps</h2>
-<label for="pJudul">judul</label><input type="text" id="pJudul" value="Promo Kemerdekaan" maxlength="42">
-<label for="pNilai">nilai (unit terjual)</label><input type="number" id="pNilai" value="1284" min="0" max="99999">
-<label>warna aksen</label>
-<div class="swatches" id="swatches"></div>
-<pre id="code" aria-label="Kode React setara"></pre>
-<div class="lic"><b>Lisensi dua tingkat [VERIFIED LICENSE.md]:</b> gratis termasuk komersial untuk individu, for-profit <b>hingga 3 karyawan</b>, non-profit, atau evaluasi. Di luar itu wajib <b>Company License</b>. Bukan MIT; lisensi disebut sedikit berubah di Remotion 5.0.</div>
-<p class="note">Atribusi: <a href="https://github.com/remotion-dev/remotion">Remotion (remotion-dev/remotion)</a> v4.0.550, docs <a href="https://www.remotion.dev/docs">remotion.dev/docs</a>. Dossier + deviasi: <code>research/remotion.md</code>.</p>
-</aside>
-</div></main>
+
 <script>
 const $=id=>document.getElementById(id);
 const FPS=30,DURATION=150;
-
-/* interpolate(): semantik sama core — piecewise-linear, easing per segmen,
-   extrapolateLeft/Right 'clamp'|'extend'|'identity' (subset numerik) */
-function bezier(x1,y1,x2,y2){return t=>{ // kubik bezier easing, Newton+bisection
-  let lo=0,hi=1,u=t;
+function bezier(x1,y1,x2,y2){return t=>{let lo=0,hi=1,u=t;
   for(let i=0;i<24;i++){const x=3*(1-u)**2*u*x1+3*(1-u)*u*u*x2+u**3;
-    if(Math.abs(x-t)<1e-6)break; if(x<t)lo=u;else hi=u; u=(lo+hi)/2;}
+    if(Math.abs(x-t)<1e-6)break;if(x<t)lo=u;else hi=u;u=(lo+hi)/2;}
   return 3*(1-u)**2*u*y1+3*(1-u)*u*u*y2+u**3;};}
-const Easing={bezier,cubic:t=>t*t*t,outCubic:t=>1-(1-t)**3,
-  inOut:f=>t=>t<.5?f(2*t)/2:1-f(2-2*t)/2};
+const Easing={bezier};
 function interpolate(input,inRange,outRange,opts={}){
-  const {easing,extrapolateLeft='extend',extrapolateRight='extend'}=opts;
+  const{easing,extrapolateLeft='extend',extrapolateRight='extend'}=opts;
   if(input<inRange[0])return extrapolateLeft==='clamp'?outRange[0]
     :extrapolateLeft==='identity'?input
     :outRange[0]+(input-inRange[0])/(inRange[1]-inRange[0])*(outRange[1]-outRange[0]);
@@ -119,19 +343,14 @@ function interpolate(input,inRange,outRange,opts={}){
     :outRange[last]+(input-inRange[last])/(inRange[last]-inRange[last-1])*(outRange[last]-outRange[last-1]);
   let i=0;while(input>inRange[i+1])i++;
   let t=(input-inRange[i])/(inRange[i+1]-inRange[i]);
-  const ease=Array.isArray(easing)?easing[i]:easing;
-  if(ease)t=ease(t);
+  const ease=Array.isArray(easing)?easing[i]:easing;if(ease)t=ease(t);
   return outRange[i]+t*(outRange[i+1]-outRange[i]);}
 const clampOpts={extrapolateLeft:'clamp',extrapolateRight:'clamp'};
-
-/* spring(): osilator teredam analitik, default persis core
-   damping 10, mass 1, stiffness 100, overshootClamping false */
 function spring({frame,fps,config={},from=0,to=1,delay=0}){
-  const {damping:c=10,mass:m=1,stiffness:k=100,overshootClamping=false}=config;
+  const{damping:c=10,mass:m=1,stiffness:k=100,overshootClamping=false}=config;
   if(c<=0)throw new Error('Spring damping must be greater than 0');
-  const t=(frame-delay)/fps; if(t<=0)return from;
-  const zeta=c/(2*Math.sqrt(k*m)),omega0=Math.sqrt(k/m),d=to-from;
-  let v;
+  const t=(frame-delay)/fps;if(t<=0)return from;
+  const zeta=c/(2*Math.sqrt(k*m)),omega0=Math.sqrt(k/m),d=to-from;let v;
   if(zeta<1){const w1=omega0*Math.sqrt(1-zeta*zeta);
     v=to-Math.exp(-zeta*omega0*t)*(Math.cos(w1*t)+zeta*omega0/w1*Math.sin(w1*t))*d;}
   else if(zeta===1){v=to-(1+omega0*t)*Math.exp(-omega0*t)*d;}
@@ -140,55 +359,77 @@ function spring({frame,fps,config={},from=0,to=1,delay=0}){
   if(overshootClamping)v=d>0?Math.min(v,to):Math.max(v,to);
   return v;}
 
-/* Props + state tunggal frame (useCurrentFrame) */
 const props={judul:'Promo Kemerdekaan',nilai:1284,warna:'#ff5c39'};
-let frame=0,playing=false;
+let frame=74,playing=false,loopOn=true,speed=1;
 const DAYS=['Sen','Sel','Rab','Kam','Jum'],RATIO=[.42,.58,.5,.78,1];
-const barsEl=$('bars'),barEls=RATIO.map((r,i)=>{
-  const b=document.createElement('div');b.className='bar';
-  b.innerHTML=`<i></i><span>${DAYS[i]}</span>`;barsEl.appendChild(b);return b;});
+const barEls=RATIO.map((r,i)=>{const b=document.createElement('div');b.className='bar';
+  b.innerHTML=`<i></i><span>${DAYS[i]}</span>`;$('bars').appendChild(b);return b;});
 
-/* render(frame, props): fungsi murni — tanpa Date.now, tanpa state waktu */
+/* track persis Studio: AbsoluteFill + Sequence bernama */
+const TRACKS=[
+ {label:'<AbsoluteFill>',indent:0,from:0,dur:150},
+ {label:'Judul',indent:1,from:0,dur:150},
+ {label:'<AbsoluteFill>',indent:2,from:0,dur:150},
+ {label:'Grafik',indent:1,from:30,dur:120},
+ {label:'<AbsoluteFill>',indent:2,from:30,dur:120},
+ {label:'Penutup',indent:1,from:105,dur:45},
+ {label:'<AbsoluteFill>',indent:2,from:105,dur:45}];
+TRACKS.forEach(t=>{
+  const b=document.createElement('button');b.className='track-label';
+  b.style.paddingLeft=(10+t.indent*16)+'px';
+  b.innerHTML=`<span class="eye">◉</span>${t.indent<2?'<span class="tri">▼</span>':''}<span>${t.label.replace(/</g,'&lt;')}</span>`;
+  b.title=`Sequence from=${t.from} · ${t.dur} frame — klik untuk melompat`;
+  b.onclick=()=>{pause();render(t.from);};
+  $('trackLabels').appendChild(b);
+  const lane=document.createElement('div');lane.className='lane';
+  const seq=document.createElement('div');seq.className='seq';
+  seq.style.left=(t.from/DURATION*100)+'%';seq.style.width=(t.dur/DURATION*100)+'%';
+  seq.title=`${t.label} from=${t.from} dur=${t.dur}f`;
+  lane.appendChild(seq);$('lanes').appendChild(lane);});
+/* ruler: tick tiap 5 frame, label tiap detik 00:01.00 */
+for(let f=0;f<=DURATION;f+=5){
+  const tick=document.createElement('div');tick.className='tick'+(f%30===0?' major':'');
+  tick.style.left=(f/DURATION*100)+'%';$('ruler').appendChild(tick);
+  if(f%30===0&&f>0&&f<DURATION){const l=document.createElement('div');l.className='tick-label';
+    l.style.left=(f/DURATION*100)+'%';l.textContent='00:0'+(f/30)+'.00';$('ruler').appendChild(l);}}
+const markers=new Set();
+function drawMarkers(){document.querySelectorAll('.marker').forEach(m=>m.remove());
+  markers.forEach(f=>{const m=document.createElement('div');m.className='marker';
+    m.style.left=(f/(DURATION-1)*100)+'%';m.title='Marker frame '+f;$('ruler').appendChild(m);});}
+
+function tc(f){const s=Math.floor(f/FPS),fr=f%FPS;
+  return '00:'+String(s).padStart(2,'0')+'.'+String(fr).padStart(2,'0');}
 function render(f){
   frame=Math.max(0,Math.min(DURATION-1,Math.round(f)));
-  const seqJudul=frame-0,seqGrafik=frame-30,seqPenutup=frame-105; // Sequence relatif
-  // <Judul/> from=0
+  const seqJudul=frame,seqGrafik=frame-30,seqPenutup=frame-105;
   const masuk=spring({frame:seqJudul,fps:FPS});
-  const judulOp=interpolate(seqJudul,[0,15],[0,1],clampOpts);
   $('judul').textContent=props.judul;
-  $('judul').style.opacity=judulOp;
-  $('judul').style.transform=`translateY(${(1-masuk)*46}px)`;
+  $('judul').style.opacity=interpolate(seqJudul,[0,15],[0,1],clampOpts);
+  $('judul').style.transform=`translateY(${(1-masuk)*3.65}cqw)`;
   $('kicker').style.color=props.warna;
   $('kicker').style.opacity=interpolate(seqJudul,[5,20],[0,1],clampOpts);
   $('subjudul').style.opacity=interpolate(seqJudul,[12,30],[0,1],clampOpts);
-  // angka: interpolate + easing bezier default Remotion (0.42,0,1,1)
   const angka=interpolate(seqGrafik,[0,55],[0,props.nilai],
     {...clampOpts,easing:Easing.bezier(.42,0,1,1)});
   $('angkaVal').textContent=Math.round(angka).toLocaleString('id-ID');
   $('angka').style.opacity=interpolate(seqGrafik,[0,10],[0,1],clampOpts);
-  // <Grafik/> from=30: batang spring berjenjang delay 6 frame
   RATIO.forEach((r,i)=>{
     const s=spring({frame:seqGrafik,fps:FPS,delay:i*6,config:{damping:14}});
-    const h=Math.max(0,s)*r*100;
-    barEls[i].style.height=h+'%';barEls[i].style.background=props.warna;
+    barEls[i].style.height=Math.max(0,s)*r*100+'%';
+    barEls[i].style.background=props.warna;
     barEls[i].style.opacity=seqGrafik<0?0:1;
     barEls[i].querySelector('i').textContent=
       seqGrafik>i*6+18?Math.round(props.nilai*r).toLocaleString('id-ID'):'';});
-  // <Penutup/> from=105
   const tutupOp=interpolate(seqPenutup,[0,18],[0,1],clampOpts);
   $('penutup').style.opacity=tutupOp;
   $('penutup').style.visibility=tutupOp>0?'visible':'hidden';
   $('penutupJudul').textContent=props.judul;
   $('penutup').firstElementChild.style.transform=
-    `translateY(${(1-spring({frame:seqPenutup,fps:FPS}))*30}px)`;
-  $('progress').style.width=(frame/(DURATION-1)*100)+'%';
-  $('progress').style.background=props.warna;
-  $('scrub').value=frame;
+    `translateY(${(1-spring({frame:seqPenutup,fps:FPS}))*2.4}cqw)`;
   $('playhead').style.left=(frame/(DURATION-1)*100)+'%';
-  $('readout').textContent=`frame ${frame}/${DURATION-1} · ${(frame/FPS).toFixed(2).replace('.',',')} dtk`;
-  return checksum();
-}
-function checksum(){ // sidik nilai terhitung frame ini, untuk uji determinisme
+  $('tc').textContent=tc(frame);$('tcFrame').textContent=frame;
+  return checksum();}
+function checksum(){
   const vals=[spring({frame,fps:FPS}),
     interpolate(frame-30,[0,55],[0,props.nilai],clampOpts),
     ...RATIO.map((r,i)=>spring({frame:frame-30,fps:FPS,delay:i*6,config:{damping:14}})*r)];
@@ -198,53 +439,123 @@ function codeText(){
 `<Composition id="Promo" component={Promo}
   durationInFrames={150} fps={30}
   width={1920} height={1080}
-  defaultProps={{judul: "${props.judul}",
-    nilai: ${props.nilai}, warna: "${props.warna}"}} />
+  defaultProps={{
+    judul: "${props.judul}",
+    nilai: ${props.nilai},
+    warna: "${props.warna}",
+  }} />`;
+  $('pJson').value=JSON.stringify(props,null,2);}
 
-const Promo = ({judul, nilai, warna}) => {
-  const frame = useCurrentFrame(); // 0-indexed
-  const {fps} = useVideoConfig();
-  const masuk = spring({frame, fps});
-  // damping 10, mass 1, stiffness 100
-  const opacity = interpolate(frame, [0, 15],
-    [0, 1], {extrapolateLeft: "clamp",
-      extrapolateRight: "clamp"});
-  return (<AbsoluteFill>
-    <Sequence from={0}><Judul ... /></Sequence>
-    <Sequence from={30}><Grafik ... /></Sequence>
-    <Sequence from={105}><Penutup ... /></Sequence>
-  </AbsoluteFill>);
-};`;}
-/* Transport: melangkah tepat 1 frame per 1/30 dtk (akumulator) */
+/* transport: langkah tepat 1 frame per 1/30 dtk x speed */
+const playSvg='<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l9 6-9 6z"/></svg>';
+const pauseSvg='<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
+$('play').innerHTML=playSvg;
 let lastTs=0,acc=0;
 function loop(ts){if(!playing)return;
-  if(lastTs)acc+=(ts-lastTs)/1000;lastTs=ts;
+  if(lastTs)acc+=(ts-lastTs)/1000*speed;lastTs=ts;
   while(acc>=1/FPS){acc-=1/FPS;
-    if(frame>=DURATION-1){pause();render(DURATION-1);return;}
-    render(frame+1);}
+    if(frame>=DURATION-1){if(loopOn){render(0);}else{pause();render(DURATION-1);return;}}
+    else render(frame+1);}
   requestAnimationFrame(loop);}
-function pause(){playing=false;lastTs=0;acc=0;$('play').textContent='▶ Putar';}
-$('play').onclick=()=>{if(playing)return pause();
-  if(frame>=DURATION-1)render(0);
-  playing=true;$('play').textContent='⏸ Jeda';requestAnimationFrame(loop);};
+function pause(){playing=false;lastTs=0;acc=0;$('play').innerHTML=playSvg;}
+function play(){if(frame>=DURATION-1&&!loopOn)render(0);
+  playing=true;$('play').innerHTML=pauseSvg;requestAnimationFrame(loop);}
+$('play').onclick=()=>playing?pause():play();
 $('prev').onclick=()=>{pause();render(frame-1);};
 $('next').onclick=()=>{pause();render(frame+1);};
-$('scrub').oninput=e=>{pause();render(+e.target.value);};
-document.querySelectorAll('.seq').forEach(b=>b.onclick=()=>{pause();render(+b.dataset.from);});
-$('uji').onclick=()=>{pause();
-  const a=render(87);render(12);render(149);const b=render(87);
-  $('ujiHasil').textContent=a===b
-    ?'frame 87 dari dua arah: checksum identik ✓ deterministik'
-    :'checksum berbeda ✗';};
-/* Props panel */
+$('inPoint').onclick=()=>{pause();render(0);};
+$('outPoint').onclick=()=>{pause();render(DURATION-1);};
+$('loop').onclick=e=>{loopOn=!loopOn;e.currentTarget.classList.toggle('on',loopOn);};
+$('mute').onclick=()=>{$('ujiHasil').textContent='Komposisi Promo tidak punya trek audio.';};
+$('speed').onchange=e=>speed=+e.target.value;
+$('fit').onchange=e=>$('stage').classList.toggle('zoom50',e.target.value==='50');
+$('fs').onclick=()=>{const el=$('stageArea');
+  if(document.fullscreenElement)document.exitFullscreen();else el.requestFullscreen?.();};
+/* scrub timeline: klik + drag di ruler/lane */
+let scrubbing=false;
+function scrubTo(e){const r=$('tlInner').getBoundingClientRect();
+  render((e.clientX-r.left)/r.width*(DURATION-1));}
+$('tlInner').addEventListener('pointerdown',e=>{scrubbing=true;pause();
+  $('tlInner').setPointerCapture(e.pointerId);scrubTo(e);});
+$('tlInner').addEventListener('pointermove',e=>{if(scrubbing)scrubTo(e);});
+$('tlInner').addEventListener('pointerup',()=>scrubbing=false);
+$('zoom').oninput=e=>{$('tlInner').style.width=(e.target.value*100)+'%';};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select'))return;
+  if(e.code==='Space'){e.preventDefault();playing?pause():play();}
+  else if(e.key==='ArrowLeft'){pause();render(frame-1);}
+  else if(e.key==='ArrowRight'){pause();render(frame+1);}
+  else if(e.key==='Home'){pause();render(0);}
+  else if(e.key==='End'){pause();render(DURATION-1);}});
+/* props */
 $('pJudul').oninput=e=>{props.judul=e.target.value||'Tanpa judul';render(frame);codeText();};
 $('pNilai').oninput=e=>{props.nilai=Math.max(0,+e.target.value||0);render(frame);codeText();};
-['#ff5c39','#0F766E','#2563eb','#6d28d9','#b45309'].forEach(c=>{
-  const b=document.createElement('button');b.className='sw'+(c===props.warna?' on':'');
-  b.style.background=c;b.setAttribute('aria-label','Warna aksen '+c);
-  b.onclick=()=>{props.warna=c;
-    document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));
-    render(frame);codeText();};
-  $('swatches').appendChild(b);});
-render(38);codeText(); // frame awal yang sudah hidup untuk screenshot/pratinjau
+function setWarna(c){props.warna=c;$('pWarna').value=c;$('pWarnaHex').value=c;render(frame);codeText();}
+$('pWarna').oninput=e=>setWarna(e.target.value);
+$('pWarnaHex').onchange=e=>{let v=e.target.value.trim();
+  if(/^#[0-9a-f]{6}$/i.test(v))setWarna(v.toLowerCase());else e.target.value=props.warna;};
+$('pJson').onchange=e=>{try{const o=JSON.parse(e.target.value);
+    if(typeof o.judul==='string')props.judul=o.judul;
+    if(Number.isFinite(o.nilai))props.nilai=Math.max(0,o.nilai);
+    if(/^#[0-9a-f]{6}$/i.test(o.warna||''))props.warna=o.warna.toLowerCase();
+    $('pJudul').value=props.judul;$('pNilai').value=props.nilai;
+    $('pWarna').value=props.warna;$('pWarnaHex').value=props.warna;
+    $('jsonErr').textContent='';render(frame);codeText();
+  }catch(err){$('jsonErr').textContent='JSON tidak valid: '+err.message;}};
+/* tabs */
+function tabs(attr,prefix){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p=>p.hidden=p.id!==prefix+'-'+b.dataset[attr]);});}
+tabs('ltab','ltab');tabs('rtab','rtab');tabs('ptab','ptab');
+$('search').oninput=e=>{const q=e.target.value.toLowerCase();
+  const show='promo'.includes(q);$('compPromo').style.display=show?'flex':'none';
+  $('searchEmpty').hidden=show;};
+$('compPromo').onclick=()=>{pause();render(74);};
+$('tabX').onclick=()=>{$('ujiHasil').textContent='Tab Promo tidak bisa ditutup di replikasi — hanya satu komposisi.';};
+/* actions */
+$('actMarker').onclick=()=>{markers.add(frame);drawMarkers();
+  $('ujiHasil').textContent='Marker ditambah di frame '+frame+' ('+tc(frame)+').';};
+$('actUji').onclick=()=>{pause();const a=render(87);render(12);render(149);const b=render(87);
+  $('ujiHasil').textContent=a===b
+    ?'Frame 87 dari dua arah: checksum identik — deterministik ✓'
+    :'Checksum berbeda ✗';};
+$('actCopy').onclick=async()=>{const cmd='npx remotion render src/index.ts Promo example.mp4 --scale=0.5 --codec=h264 --overwrite';
+  try{await navigator.clipboard.writeText(cmd);$('ujiHasil').textContent='Perintah render tersalin.';}
+  catch{$('ujiHasil').textContent=cmd;}};
+/* render modal */
+$('renderBtn').onclick=()=>$('renderModal').hidden=false;
+$('renderClose').onclick=()=>$('renderModal').hidden=true;
+$('renderModal').addEventListener('click',e=>{if(e.target.id==='renderModal')e.target.hidden=true;});
+/* menu bar */
+const MENUS={
+ file:[['Unduh example.mp4','render asli','example.mp4'],['Lihat src/Promo.tsx','','src/Promo.tsx'],['package.json','','package.json']],
+ view:[['Canvas Fit','','fit'],['Canvas 50%','','50'],['Layar penuh canvas','F','fs']],
+ composition:[['Promo — 1920×1080 · 30fps · 150f','','promo'],['Ke frame 74 (frame screenshot sumber)','','f74']],
+ tools:[['Uji determinisme frame 87','','uji'],['Add marker di frame ini','M','marker'],['Salin perintah render','','copy']],
+ help:[['Dokumentasi Remotion','','https://www.remotion.dev/docs'],['Repo remotion-dev/remotion','','https://github.com/remotion-dev/remotion']]};
+let openMenu=null;
+function closeMenu(){document.querySelectorAll('.dropdown').forEach(d=>d.remove());
+  document.querySelectorAll('.menu-btn').forEach(b=>b.classList.remove('on'));openMenu=null;}
+document.querySelectorAll('.menu-btn').forEach(btn=>btn.onclick=()=>{
+  const name=btn.dataset.menu;
+  if(openMenu===name)return closeMenu();
+  closeMenu();openMenu=name;btn.classList.add('on');
+  const d=document.createElement('div');d.className='dropdown';
+  d.style.left=btn.offsetLeft+'px';
+  MENUS[name].forEach(([label,k,act])=>{
+    const b=document.createElement('button');
+    b.innerHTML=`<span>${label}</span><span class="k">${k}</span>`;
+    b.onclick=()=>{closeMenu();
+      if(act.startsWith('http')||act.includes('.'))location.href=act;
+      else if(act==='fit'||act==='50'){$('fit').value=act;$('fit').onchange({target:$('fit')});}
+      else if(act==='fs')$('fs').click();
+      else if(act==='promo'||act==='f74'){pause();render(74);}
+      else if(act==='uji')$('actUji').click();
+      else if(act==='marker')$('actMarker').click();
+      else if(act==='copy')$('actCopy').click();};
+    d.appendChild(b);});
+  document.querySelector('.menubar').appendChild(d);});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.menubar'))closeMenu();});
+render(74);codeText();
 </script></body></html>

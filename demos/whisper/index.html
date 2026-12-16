@@ -1,165 +1,216 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Whisper — Waveform, Segmen, Format Output</title><style>
+<title>Whisper — Transkripsi Nyata: Audio → Segmen → SRT/VTT/JSON</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#1a1712;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1120px;margin:auto;padding:22px 20px 44px}
 .lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#b3402a}
 h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:4px 0}
-.sub{color:#5a5245;max-width:78ch;line-height:1.55}
-.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.sub{color:#5a5245;max-width:80ch;line-height:1.55}
+.step{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:#b3402a;margin:26px 0 8px}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .model{text-align:left;background:#fffdf6;border:2px solid #1a1712;border-radius:12px;padding:12px;cursor:pointer;font:inherit;transition:transform .18s}
 .model:hover{transform:translateY(-3px)}.model.on{background:#1a1712;color:#f5efe3}
 .model b{font:700 16px ui-monospace,monospace;display:block}
 .model span{font-size:12px;opacity:.78;line-height:1.5;display:block}
+.model .ran{color:#b3402a;font-weight:800;opacity:1}.model.on .ran{color:#e8a13c}
 .bar{height:6px;background:#b3402a33;border-radius:3px;margin-top:8px}.bar i{display:block;height:100%;background:#b3402a;border-radius:3px}
-.stage{background:#171310;color:#f5efe3;border-radius:16px;padding:20px 22px;margin-top:16px}
+.stage{background:#171310;color:#f5efe3;border-radius:16px;padding:20px 22px}
 .stageTop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px}
 .play{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:11px 22px;font:700 15px system-ui;cursor:pointer}
 .clock{font:700 14px ui-monospace,monospace}
-.note{margin-left:auto;font-size:12px;opacity:.7;max-width:44ch;text-align:right}
+.note{margin-left:auto;font-size:12px;opacity:.7;max-width:46ch;text-align:right}
 .waveWrap{position:relative;cursor:pointer}canvas{display:block;width:100%;height:120px}
 #head{position:absolute;top:0;bottom:0;width:2.5px;background:#e0684a;left:0;pointer-events:none}
 .ruler{display:flex;justify-content:space-between;font:11px ui-monospace,monospace;opacity:.55;margin-top:6px}
-#caption{min-height:64px;display:block;text-align:center;padding-top:16px;font-family:Georgia,serif;font-size:clamp(19px,2.6vw,27px);line-height:1.35;padding:10px 6px 2px}
+#caption{min-height:64px;display:block;text-align:center;font-family:Georgia,serif;font-size:clamp(19px,2.6vw,27px);line-height:1.35;padding:14px 6px 2px}
 #caption .hot{color:#e8a13c}
-.transcript{margin-top:16px;background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:18px 20px}
-.transcript h2{font-size:12px;letter-spacing:.15em;font-family:ui-monospace,monospace;margin:0 0 10px;color:#b3402a}
+audio{width:100%;margin-top:12px}
+.card{margin-top:0;background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:18px 20px}
+.card h2{font-size:12px;letter-spacing:.15em;font-family:ui-monospace,monospace;margin:0 0 10px;color:#b3402a}
 .seg{padding:8px 10px;border-radius:8px;line-height:1.9;font-size:17px}
 .seg.on{background:#f0e6d2}
 .seg .ts{font:700 11.5px ui-monospace,monospace;color:#b3402a;margin-right:10px}
+.seg .meta{display:block;font:11px ui-monospace,monospace;color:#8a7d68;line-height:1.5}
 .w{cursor:pointer;border-radius:5px;padding:1px 2px}.w:hover{background:#b3402a22}
 .w.done{color:#8a7d68}.w.hot{background:#b3402a;color:#fff}
-.opts{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:16px;background:#fffdf6;border:1.5px solid #1a1712;border-radius:14px;padding:16px 18px}
+.w.low{border-bottom:2px dotted #b3402a}
+.opts{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
 .opts label{font-size:12.5px;font-weight:700;display:block;margin-bottom:6px}
-.opts select,.opts input[type=text]{padding:9px;border:1.5px solid #1a1712;border-radius:8px;background:#fff;font:600 13px system-ui}
+.opts select,.opts input[type=text],.opts input[type=number]{padding:9px;border:1.5px solid #1a1712;border-radius:8px;background:#fff;font:600 13px system-ui;max-width:100%}
 .chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding-bottom:10px}
 .chk input{width:18px;height:18px;accent-color:#b3402a}
 .warn{width:100%;background:#f7ddd2;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.5;display:none}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.info{width:100%;background:#efe7d3;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.5;display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{padding:9px 16px;border:1.5px solid #1a1712;border-radius:999px;background:#fffdf6;cursor:pointer;font:700 13px ui-monospace,monospace}
 .tabs button.on{background:#1a1712;color:#f5efe3}
 .cmdbox{margin-top:12px;background:#171310;border-radius:14px;padding:16px 18px}
 .bar2{display:flex;justify-content:space-between;align-items:center;color:#f5efe3;font:700 11px ui-monospace,monospace;letter-spacing:.14em;gap:10px;flex-wrap:wrap}
 .copy{background:#b3402a;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 13px system-ui;cursor:pointer}
-pre{color:#f0c9a8;font:12.5px/1.7 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin:12px 0 4px;max-height:340px;overflow:auto}
-.foot{margin-top:22px;font-size:12.5px;color:#5a5245;line-height:1.6;border-top:1.5px solid #1a1712;padding-top:12px}
+pre{color:#f0c9a8;font:12.5px/1.7 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin:12px 0 4px;max-height:380px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #1a171233;vertical-align:top}
+th{font:700 11px ui-monospace,monospace;letter-spacing:.12em;color:#b3402a}
+td code{font:600 13px ui-monospace,monospace}
+.foot{margin-top:26px;font-size:12.5px;color:#5a5245;line-height:1.65;border-top:1.5px solid #1a1712;padding-top:12px}
 a{color:#b3402a}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e8a13c;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:560px){.note{margin-left:0;text-align:left}.seg{font-size:15.5px}.seg .ts{display:block;margin-bottom:2px}}
+@media(max-width:560px){.note{margin-left:0;text-align:left}.seg{font-size:15.5px}.seg .ts{display:block;margin-bottom:2px}
+th,td{padding:7px 6px;font-size:13.5px}.wrap{padding:18px 14px 36px}}
 </style></head><body><div class="wrap">
-<div class="lab">DEEP DIVE · ASR LOKAL · MIT (KODE + BOBOT)</div>
-<h1>Whisper — dari waveform ke SRT/VTT/JSON</h1>
-<p class="sub">Tabel model, sintaks perintah, dan format file di bawah persis dari README/CLI resmi:
-enam ukuran (empat dengan versi <span style="font-family:ui-monospace,monospace">.en</span> khusus Inggris),
-jendela geser 30 detik, output <span style="font-family:ui-monospace,monospace">txt · vtt · srt · tsv · json · jsonl · all</span>.
-Segmen + timing kata adalah <b>data contoh</b> (12,4 detik narasi kulkas) untuk menunjukkan bentuk output —
-model tidak dijalankan di browser, waveform puncak sintetis deterministik.</p>
+<div class="lab">DEEP DIVE · ASR LOKAL · MIT (KODE + BOBOT) · TRANSKRIP NYATA</div>
+<h1>Whisper — audio asli masuk, subtitle keluar</h1>
+<p class="sub">Ini bukan data contoh: audio 15,1 detik di bawah benar-benar ditranskripsi model
+<b>Whisper base</b> (74M parameter) secara lokal saat demo ini dibangun — inferensi 2,57 detik di CPU,
+bahasa terdeteksi <span style="font-family:ui-monospace,monospace">id</span> (probabilitas 1,0).
+Segmen, timing kata, dan <i>probability</i> persis keluaran model, termasuk salah dengarnya.
+Tabel model, sintaks perintah, dan format file persis README/CLI resmi OpenAI.</p>
 
+<div class="step">LANGKAH 1 · AUDIO ASLI (NARASI KULKAS, 15,1 DETIK)</div>
+<div class="stage"><div class="stageTop">
+<button class="play" id="playBtn">▶ Putar audio</button>
+<span class="clock" id="clock">00:00.000 / 00:15.100</span>
+<span class="note">Waveform dari puncak amplitudo asli berkas. Klik waveform / kata untuk melompat; kata aktif menyala dari <i>word_timestamps</i> nyata.</span></div>
+<div class="waveWrap" id="waveWrap"><canvas id="wave"></canvas><div id="head"></div></div>
+<div class="ruler"><span>0s</span><span>3s</span><span>6s</span><span>9s</span><span>12s</span><span>15,1s</span></div>
+<div id="caption"></div>
+<audio id="audio" src="narasi.mp3" controls preload="metadata"></audio></div>
+
+<div class="step">LANGKAH 2 · PILIH MODEL (TABEL RESMI README)</div>
 <div class="models" id="models"></div>
 
-<div class="stage"><div class="stageTop">
-<button class="play" id="playBtn">▶ Putar timing</button>
-<span class="clock" id="clock">00:00.000 / 00:12.400</span>
-<span class="note">Klik waveform / kata untuk melompat. Kata aktif menyala seperti caption karaoke dari <i>word_timestamps</i>.</span></div>
-<div class="waveWrap" id="waveWrap"><canvas id="wave"></canvas><div id="head"></div></div>
-<div class="ruler"><span>0s</span><span>3s</span><span>6s</span><span>9s</span><span>12,4s</span></div>
-<div id="caption"></div></div>
-
-<div class="transcript"><h2>SEGMEN + KATA (BENTUK OUTPUT JSON)</h2><div id="segs"></div></div>
-
-<div class="opts">
+<div class="step">LANGKAH 3 · OPSI CLI — PERINTAH DAN OUTPUT IKUT BERUBAH</div>
+<div class="card"><div class="opts">
  <div><label>Bahasa (--language)</label><select id="lang"><option>Indonesian</option><option>English</option><option>Japanese</option></select></div>
  <div><label>Tugas (--task)</label><select id="task"><option value="transcribe">transcribe</option><option value="translate">translate → Inggris</option></select></div>
  <div><label>--initial_prompt (istilah)</label><input type="text" id="prompt" value="refrigeran, kompresor, kondensor" size="30"></div>
+ <div><label>--max_words_per_line (0 = mati)</label><input type="number" id="mwpl" value="0" min="0" max="20" style="width:90px"></div>
  <label class="chk"><input type="checkbox" id="wt" checked> --word_timestamps True</label>
  <div class="warn" id="warn"></div>
-</div>
+ <div class="info" id="info"></div>
+</div></div>
 
+<div class="step">LANGKAH 4 · SEGMEN + KATA HASIL MODEL (KATA BERGARIS TITIK = PROBABILITY &lt; 0,80)</div>
+<div class="card"><h2>3 SEGMEN · JENDELA GESER 30 DETIK · BEAM 5</h2><div id="segs"></div></div>
+
+<div class="step">LANGKAH 5 · FILE KELUARAN — UNDUH DAN PAKAI</div>
 <div class="tabs" id="tabs"></div>
 <div class="cmdbox"><div class="bar2"><span id="outTitle">PERINTAH</span>
 <span><button class="copy" id="dlBtn">Unduh file</button> <button class="copy" id="copyBtn">Salin</button></span></div>
 <pre id="out"></pre></div>
 
-<p class="foot">Atribusi: OpenAI — <a href="https://github.com/openai/whisper">github.com/openai/whisper</a>.
-Install: <span style="font-family:ui-monospace,monospace">pip install -U openai-whisper</span> + binary ffmpeg di sistem.
-Dossier: <span style="font-family:ui-monospace,monospace">research/whisper.md</span>.
-JSON di demo menampilkan subset field (id/start/end/text/words); output asli juga memuat tokens, temperature,
-avg_logprob, compression_ratio, no_speech_prob.</p>
+<div class="step">LANGKAH 6 · KOREKSI MANUAL — WAJIB, BUKAN OPSIONAL</div>
+<div class="card"><table>
+<tr><th>Model mendengar</th><th>Naskah asli</th><th>Kenapa</th></tr>
+<tr><td><code>iya</code> (0,756)</td><td><code>Ia</code></td><td>kata ganti pendek, mudah tertukar</td></tr>
+<tr><td><code>referijaran</code> (0,753)</td><td><code>refrigeran</code></td><td>istilah teknis — <i>initial_prompt</i> membantu, tidak menjamin</td></tr>
+<tr><td><code>hujut</code> (0,672)</td><td><code>wujud</code></td><td>probability terendah di segmennya; selalu periksa yang bergaris titik</td></tr>
+<tr><td><code>…jantung hitam di bawah.</code></td><td><code>…di bawah belakang kulkas.</code></td><td>dua kata terakhir hilang — audio contoh dipotong di 15,1 detik</td></tr>
+<tr><td><code>kulkasmu</code> (0,543)</td><td><code>Kulkasmu</code></td><td>huruf kapital awal kalimat tidak selalu muncul di model kecil</td></tr>
+</table>
+<p style="font-size:13.5px;line-height:1.6;color:#5a5245">Model lebih besar (small/medium/large/turbo) umumnya mengurangi
+kesalahan seperti ini, dengan harga VRAM dan waktu di tabel langkah 2. Setelah koreksi, mux/bakar
+SRT/VTT dengan FFmpeg atau impor ke editor — contoh hasilnya <a href="example.mp4">example.mp4</a>
+(caption karaoke dari timing kata yang sama, audio asli ikut).</p></div>
+
+<p class="foot">Atribusi: OpenAI — <a href="https://github.com/openai/whisper">github.com/openai/whisper</a>
+(commit <span style="font-family:ui-monospace,monospace">86098128</span>, MIT untuk kode dan bobot).
+Install resmi: <span style="font-family:ui-monospace,monospace">pip install -U openai-whisper</span> + binary
+ffmpeg di sistem, Python 3.8–3.11.
+<b>Metode demo ini (jujur):</b> inferensi dijalankan sekali saat build, bukan di browser — memakai
+faster-whisper (CTranslate2, int8, CPU 2 thread), yaitu bobot Whisper <b>base</b> yang sama dikonversi;
+perintah tab CMD adalah sintaks openai-whisper resmi untuk mereproduksinya. JSON di sini persis keluaran
+faster-whisper (<i>id</i> mulai 1, tanpa <i>tokens/temperature</i>); openai-whisper memberi field tambahan itu.
+Audio: narasi TTS proyek video kulkas, 15,1 detik pertama, mono 16 kHz
+(<a href="narasi.mp3">narasi.mp3</a>, 122 KB). Dossier: <span style="font-family:ui-monospace,monospace">research/whisper.md</span>.</p>
 </div><script>
 const $=id=>document.getElementById(id);
 const MODELS=[["tiny","39M","≈1 GB",10,"tiny.en"],["base","74M","≈1 GB",7,"base.en"],["small","244M","≈2 GB",4,"small.en"],
 ["medium","769M","≈5 GB",2,"medium.en"],["large","1550M","≈10 GB",1,null],["turbo","809M","≈6 GB",8,null]];
-let model="turbo";
-const RAW=[[0.20,3.10,"Kulkasmu tidak membuat dingin, ia cuma memindahkan panas."],
-[3.30,6.40,"Kompresor memampatkan refrigeran sampai jadi gas panas bertekanan."],
-[6.60,9.50,"Panas itu dibuang lewat kondensor di bagian belakang kulkas."],
-[9.70,12.40,"Lalu refrigeran mengembang, menyerap panas dari dalam."]];
-const SEGS=RAW.map(([s,e,text],id)=>{
- const ws=text.split(" "),tot=ws.reduce((a,w)=>a+w.length+1,0);let t=s;
- const words=ws.map((w,i)=>{const d=(e-s)*(w.length+1)/tot,o={word:" "+w,start:+t.toFixed(2),end:+(t+d).toFixed(2),probability:+(0.91+((id*7+i*13)%8)/100).toFixed(2)};t+=d;return o});
- return{id,start:s,end:e,text:" "+text,words}});
-const DUR=12.4;let cur=Math.max(0,Math.min(DUR,+new URLSearchParams(location.search).get("t")||0)),playing=false,lastTs=0,tab="cmd";
+let model="base";
+const SEGS=[{"id": 1, "seek": 0, "start": 0.0, "end": 5.86, "text": " kulkasmu sebenarnya tidak membuat dingin, iya hanya memindahkan panas, dari dalam ke luar.", "avg_logprob": -0.3325, "compression_ratio": 1.4367, "no_speech_prob": 0.0041, "words": [{"word": " kulkasmu", "start": 0.0, "end": 0.84, "probability": 0.5431}, {"word": " sebenarnya", "start": 0.84, "end": 1.26, "probability": 0.9781}, {"word": " tidak", "start": 1.26, "end": 1.58, "probability": 0.9912}, {"word": " membuat", "start": 1.58, "end": 1.9, "probability": 0.9819}, {"word": " dingin,", "start": 1.9, "end": 2.38, "probability": 0.8463}, {"word": " iya", "start": 2.72, "end": 3.08, "probability": 0.756}, {"word": " hanya", "start": 3.08, "end": 3.36, "probability": 0.7547}, {"word": " memindahkan", "start": 3.36, "end": 4.02, "probability": 0.9471}, {"word": " panas,", "start": 4.02, "end": 4.5, "probability": 0.9541}, {"word": " dari", "start": 4.74, "end": 4.9, "probability": 0.9302}, {"word": " dalam", "start": 4.9, "end": 5.2, "probability": 0.5969}, {"word": " ke", "start": 5.2, "end": 5.48, "probability": 0.8151}, {"word": " luar.", "start": 5.48, "end": 5.86, "probability": 0.8069}]}, {"id": 2, "seek": 0, "start": 6.3, "end": 11.22, "text": " Di dalamnya ada referijaran yang terus berputar, berubah hujut lalu kembali lagi.", "avg_logprob": -0.3325, "compression_ratio": 1.4367, "no_speech_prob": 0.0041, "words": [{"word": " Di", "start": 6.3, "end": 6.52, "probability": 0.3022}, {"word": " dalamnya", "start": 6.52, "end": 6.96, "probability": 0.9132}, {"word": " ada", "start": 6.96, "end": 7.18, "probability": 0.9265}, {"word": " referijaran", "start": 7.18, "end": 7.78, "probability": 0.7533}, {"word": " yang", "start": 7.78, "end": 8.1, "probability": 0.9764}, {"word": " terus", "start": 8.1, "end": 8.34, "probability": 0.9291}, {"word": " berputar,", "start": 8.34, "end": 9.0, "probability": 0.8779}, {"word": " berubah", "start": 9.36, "end": 9.6, "probability": 0.9666}, {"word": " hujut", "start": 9.6, "end": 10.06, "probability": 0.6724}, {"word": " lalu", "start": 10.06, "end": 10.54, "probability": 0.723}, {"word": " kembali", "start": 10.54, "end": 10.88, "probability": 0.972}, {"word": " lagi.", "start": 10.88, "end": 11.22, "probability": 0.988}]}, {"id": 3, "seek": 0, "start": 11.94, "end": 15.0, "text": " Perjalanan mulai di kompresor, jantung hitam di bawah.", "avg_logprob": -0.3325, "compression_ratio": 1.4367, "no_speech_prob": 0.0041, "words": [{"word": " Perjalanan", "start": 11.94, "end": 12.44, "probability": 0.8449}, {"word": " mulai", "start": 12.44, "end": 12.76, "probability": 0.9796}, {"word": " di", "start": 12.76, "end": 12.86, "probability": 0.9925}, {"word": " kompresor,", "start": 12.86, "end": 13.48, "probability": 0.7888}, {"word": " jantung", "start": 13.96, "end": 14.26, "probability": 0.9421}, {"word": " hitam", "start": 14.26, "end": 14.56, "probability": 0.9794}, {"word": " di", "start": 14.56, "end": 14.72, "probability": 0.7564}, {"word": " bawah.", "start": 14.72, "end": 15.0, "probability": 0.9482}]}];
+const PEAKS=[0.002, 0.001, 0.001, 0.001, 0.057, 0.333, 0.458, 0.353, 0.113, 0.518, 0.377, 0.217, 0.265, 0.336, 0.214, 0.197, 0.333, 0.582, 0.371, 0.544, 0.518, 0.27, 0.51, 0.52, 0.065, 0.232, 0.491, 0.44, 0.413, 0.433, 0.169, 0.48, 0.333, 0.058, 0.216, 0.298, 0.329, 0.308, 0.421, 0.171, 0.136, 0.072, 0.006, 0.001, 0.005, 0.002, 0.002, 0.055, 0.182, 0.18, 0.326, 0.331, 0.493, 0.419, 0.245, 0.38, 0.416, 0.505, 0.484, 0.451, 0.317, 0.348, 0.286, 0.238, 0.402, 0.304, 0.121, 0.311, 0.322, 0.219, 0.562, 0.579, 0.361, 0.536, 0.325, 0.06, 0.047, 0.037, 0.007, 0.005, 0.027, 0.391, 0.535, 0.523, 0.364, 0.351, 0.663, 0.491, 0.31, 0.277, 0.208, 0.237, 0.173, 0.199, 0.333, 0.358, 0.481, 0.689, 0.652, 0.152, 0.026, 0.007, 0.003, 0.004, 0.004, 0.006, 0.007, 0.007, 0.006, 0.003, 0.025, 0.387, 0.412, 0.651, 0.602, 0.668, 0.513, 0.337, 0.304, 0.497, 0.648, 0.704, 0.564, 0.338, 0.312, 0.404, 0.246, 0.177, 0.24, 0.194, 0.137, 0.328, 0.217, 0.34, 0.371, 0.293, 0.301, 0.367, 0.501, 0.28, 0.222, 0.294, 0.233, 0.207, 0.109, 0.266, 0.205, 0.073, 0.205, 0.17, 0.051, 0.344, 0.269, 0.373, 0.223, 0.018, 0.015, 0.013, 0.01, 0.006, 0.123, 0.536, 0.397, 0.386, 0.611, 0.359, 0.204, 0.302, 0.264, 0.189, 0.48, 0.476, 0.007, 0.016, 0.013, 0.002, 0.162, 0.266, 0.25, 0.227, 0.325, 0.465, 0.163, 0.539, 0.344, 0.434, 0.404, 0.277, 0.229, 0.423, 0.423, 0.259, 0.212, 0.188, 0.073, 0.003, 0.002, 0.003, 0.006, 0.006, 0.007, 0.008, 0.01, 0.006, 0.003, 0.257, 0.567, 0.231, 0.647, 0.553, 0.614, 0.558, 0.648, 0.582, 0.336, 0.429, 0.501, 0.452, 0.589, 0.514, 0.334, 0.235, 0.498, 0.502, 0.179, 0.415, 0.378, 0.159, 0.46, 0.516, 0.403, 0.099, 0.033, 0.005, 0.002, 0.007, 0.002, 0.01, 0.043, 0.388, 0.433, 0.452, 0.306, 0.424, 0.329, 0.132, 0.297, 0.326, 0.021, 0.486, 0.406, 0.299, 0.414, 0.361, 0.484, 0.44, 0.617, 0.621, 0.289, 0.154];
+const DUR=15.1, audio=$("audio");
+const q=new URLSearchParams(location.search);
+let cur=Math.max(0,Math.min(DUR,+q.get("t")||0)), tab="cmd";
 const fmt=(t,sep)=>{const m=String(Math.floor(t/60)).padStart(2,"0"),s=(t%60).toFixed(3).padStart(6,"0");
  return `00:${m}:${s.replace(".",sep)}`};
+function cues(){
+ const mw=+$("mwpl").value||0;
+ if(!mw||!$("wt").checked) return SEGS.map(s=>({start:s.start,end:s.end,text:s.text.trim()}));
+ const out=[];
+ for(const s of SEGS) for(let i=0;i<s.words.length;i+=mw){
+  const g=s.words.slice(i,i+mw);
+  out.push({start:g[0].start,end:g[g.length-1].end,text:g.map(w=>w.word.trim()).join(" ")})}
+ return out;
+}
 function renderModels(){
  $("models").innerHTML=MODELS.map(([n,p,v,sp,en])=>`<button class="model ${n===model?'on':''}" data-n="${n}" aria-pressed="${n===model}">
  <b>${n}${n==="turbo"?" ★":""}</b><span>${n==="turbo"?"default · ":""}${p} parameter · VRAM ${v}</span><span>kecepatan relatif ≈${sp}x${en?` · ada ${en}`:" · tanpa .en"}</span>
+ ${n==="base"?'<span class="ran">● dijalankan untuk data ini</span>':""}
  <span class="bar"><i style="width:${sp*10}%"></i></span></button>`).join("");
  document.querySelectorAll(".model").forEach(b=>b.onclick=()=>{model=b.dataset.n;renderAll()});
 }
 function renderSegs(){
  $("segs").innerHTML=SEGS.map(s=>`<div class="seg" data-id="${s.id}">
  <span class="ts">${fmt(s.start,",")} → ${fmt(s.end,",")}</span>${
- s.words.map(w=>`<span class="w" data-t="${w.start}" data-e="${w.end}">${w.word.trim()}</span>`).join(" ")}</div>`).join("");
- document.querySelectorAll(".w").forEach(el=>el.onclick=()=>{cur=+el.dataset.t;tick()});
+ s.words.map(w=>`<span class="w${w.probability<0.8?" low":""}" data-t="${w.start}" data-e="${w.end}" title="probability ${w.probability}">${w.word.trim()}</span>`).join(" ")}
+ <span class="meta">avg_logprob ${s.avg_logprob} · compression_ratio ${s.compression_ratio} · no_speech_prob ${s.no_speech_prob}</span></div>`).join("");
+ document.querySelectorAll(".w").forEach(el=>el.onclick=()=>seek(+el.dataset.t));
 }
 function outputs(){
- const wt=$("wt").checked;
- const cmd=`whisper narasi.wav --model ${model} --language ${$("lang").value}`+
+ const wt=$("wt").checked, mw=+$("mwpl").value||0, cs=cues();
+ const cmd=`whisper narasi.mp3 --model ${model} --language ${$("lang").value}`+
   ($("task").value==="translate"?" --task translate":"")+
   (wt?" --word_timestamps True":"")+
+  (mw&&wt?` --max_words_per_line ${mw}`:"")+
   ($("prompt").value.trim()?` --initial_prompt "${$("prompt").value.trim()}"`:"")+
   ` --output_format all --output_dir out`;
- const srt=SEGS.map((s,i)=>`${i+1}\n${fmt(s.start,",")} --> ${fmt(s.end,",")}\n${s.text.trim()}\n`).join("\n");
- const vtt="WEBVTT\n\n"+SEGS.map(s=>`${fmt(s.start,".")} --> ${fmt(s.end,".")}\n${s.text.trim()}\n`).join("\n");
+ const py=`import whisper\n\nmodel = whisper.load_model("${model}")\nresult = model.transcribe("narasi.mp3")\nprint(result["text"])`;
+ const srt=cs.map((c,i)=>`${i+1}\n${fmt(c.start,",")} --> ${fmt(c.end,",")}\n${c.text}\n`).join("\n");
+ const vtt="WEBVTT\n\n"+cs.map(c=>`${fmt(c.start,".")} --> ${fmt(c.end,".")}\n${c.text}\n`).join("\n");
  const json=JSON.stringify({text:SEGS.map(s=>s.text).join(""),
-  segments:SEGS.map(s=>wt?s:{id:s.id,start:s.start,end:s.end,text:s.text}),
-  language:$("lang").value==="Indonesian"?"id":$("lang").value==="English"?"en":"ja"},null,2);
- const tsv="start\tend\ttext\n"+SEGS.map(s=>`${Math.round(s.start*1000)}\t${Math.round(s.end*1000)}\t${s.text.trim()}`).join("\n");
+  segments:SEGS.map(s=>wt?s:{id:s.id,seek:s.seek,start:s.start,end:s.end,text:s.text,
+   avg_logprob:s.avg_logprob,compression_ratio:s.compression_ratio,no_speech_prob:s.no_speech_prob}),
+  language:"id"},null,2);
+ const tsv="start\tend\ttext\n"+cs.map(c=>`${Math.round(c.start*1000)}\t${Math.round(c.end*1000)}\t${c.text}`).join("\n");
  const txt=SEGS.map(s=>s.text.trim()).join("\n")+"\n";
- const jsonl=SEGS.map(s=>JSON.stringify(wt?s:{id:s.id,start:s.start,end:s.end,text:s.text})).join("\n")+"\n";
- return{cmd,txt,srt,vtt,tsv,json,jsonl};
+ const jsonl=SEGS.map(s=>JSON.stringify(wt?s:{id:s.id,seek:s.seek,start:s.start,end:s.end,text:s.text})).join("\n")+"\n";
+ return{cmd,py,txt,srt,vtt,tsv,json,jsonl};
 }
 function renderOut(){
- const o=outputs(),names={cmd:"PERINTAH CLI",txt:"narasi.txt — TEKS POLOS",srt:"narasi.srt — KOMA DESIMAL",vtt:"narasi.vtt — WEBVTT + TITIK",
-  tsv:"narasi.tsv — MILIDETIK",json:"narasi.json — SEGMEN"+($("wt").checked?" + WORDS":""),
-  jsonl:"narasi.jsonl — SATU SEGMEN PER BARIS"};
+ const o=outputs(),names={cmd:"PERINTAH CLI (RESMI)",py:"PYTHON (README)",txt:"narasi.txt — TEKS POLOS",
+  srt:"narasi.srt — KOMA DESIMAL",vtt:"narasi.vtt — WEBVTT + TITIK",tsv:"narasi.tsv — MILIDETIK",
+  json:"narasi.json — SEGMEN"+($("wt").checked?" + WORDS":""),jsonl:"narasi.jsonl — SATU SEGMEN PER BARIS"};
  $("tabs").innerHTML=Object.keys(names).map(k=>`<button data-k="${k}" class="${k===tab?'on':''}">${k.toUpperCase()}</button>`).join("");
  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;renderOut()});
  $("outTitle").textContent=names[tab];$("out").textContent=o[tab];
- $("dlBtn").style.display=tab==="cmd"?"none":"";
- const w=$("warn");
+ $("dlBtn").style.display=(tab==="cmd"||tab==="py")?"none":"";
+ const w=$("warn"),inf=$("info");
  if(model==="turbo"&&$("task").value==="translate"){w.style.display="block";
   w.innerHTML="<b>Peringatan README:</b> turbo tidak dilatih untuk terjemahan — ia mengembalikan bahasa asli walau <i>--task translate</i>. Pakai <b>medium</b> atau <b>large</b>."}
  else w.style.display="none";
+ const msgs=[];
+ if(model!=="base")msgs.push(`Data segmen di halaman ini hasil model <b>base</b>. Model <b>${model}</b> mengubah akurasi/kecepatan — jalankan perintah tab CMD untuk hasil sebenarnya.`);
+ if(+$("mwpl").value>0&&!$("wt").checked)msgs.push("<b>--max_words_per_line butuh --word_timestamps True</b> (eksperimental); tanpa itu cue SRT/VTT tetap per segmen.");
+ if($("lang").value!=="Indonesian"||$("task").value==="translate")msgs.push("Audio contoh berbahasa Indonesia; mengganti bahasa/tugas hanya mengubah perintah, bukan data hasil base di halaman ini.");
+ inf.style.display=msgs.length?"block":"none";inf.innerHTML=msgs.join("<br>");
 }
 function drawWave(){
  const c=$("wave"),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;
  c.width=r.width*dpr;c.height=120*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);
- let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
- const n=Math.floor(r.width/4);
- for(let i=0;i<n;i++){const t=i/n*DUR,inSeg=SEGS.some(s=>t>=s.start&&t<=s.end);
-  const env=inSeg?0.35+0.6*Math.abs(Math.sin(t*2.7))*rnd()+0.25*rnd():0.05*rnd();
-  const h=Math.max(2,env*104);x.fillStyle=t<=cur?"#e8a13c":"#f5efe366";
-  x.fillRect(i*4,(120-h)/2,2.4,h)}
+ const n=PEAKS.length,bw=r.width/n;
+ for(let i=0;i<n;i++){const t=i/n*DUR,h=Math.max(2,PEAKS[i]/0.72*104);
+  x.fillStyle=t<=cur?"#e8a13c":"#f5efe366";
+  x.fillRect(i*bw,(120-h)/2,Math.max(1,bw-1.2),h)}
 }
 function tick(){
  $("head").style.left=(cur/DUR*100)+"%";
- $("clock").textContent=`00:${(cur%60).toFixed(3).padStart(6,"0")} / 00:12.400`;
+ $("clock").textContent=`00:${(cur%60).toFixed(3).padStart(6,"0")} / 00:15.100`;
  const seg=SEGS.find(s=>cur>=s.start&&cur<=s.end);
  document.querySelectorAll(".seg").forEach(el=>el.classList.toggle("on",!!seg&&+el.dataset.id===seg.id));
  document.querySelectorAll(".w").forEach(el=>{const t=+el.dataset.t,e=+el.dataset.e;
-  el.className="w"+(cur>=t&&cur<e?" hot":cur>=e?" done":"")});
+  el.className="w"+(el.title&&+el.title.split(" ")[1]<0.8?" low":"")+(cur>=t&&cur<e?" hot":cur>=e?" done":"")});
  const preview=cur<SEGS[0].start?SEGS[0]:null;
  $("caption").innerHTML=seg?seg.words.map(w=>
   cur>=w.start&&cur<w.end?`<span class="hot">${w.word.trim()}</span>`:w.word.trim()).join(" ")
@@ -167,15 +218,16 @@ function tick(){
   :"<span style='opacity:.45;font-size:17px'>— jeda antar-segmen —</span>";
  drawWave();
 }
-function loop(ts){if(!playing)return;cur+=(ts-lastTs)/1000;lastTs=ts;
- if(cur>=DUR){cur=DUR;playing=false;$("playBtn").textContent="↺ Putar lagi"}
- tick();if(playing)requestAnimationFrame(loop)}
-$("playBtn").onclick=()=>{if(cur>=DUR)cur=0;playing=!playing;
- $("playBtn").textContent=playing?"❚❚ Jeda":"▶ Putar timing";
- if(playing){lastTs=performance.now();requestAnimationFrame(loop)}};
+function seek(t){cur=Math.max(0,Math.min(DUR,t));try{audio.currentTime=cur}catch(e){}tick()}
+let raf=0;
+function loop(){cur=audio.currentTime;tick();if(!audio.paused)raf=requestAnimationFrame(loop)}
+$("playBtn").onclick=()=>{if(audio.paused){if(audio.ended||cur>=DUR)seek(0);audio.play()}else audio.pause()};
+audio.addEventListener("play",()=>{$("playBtn").textContent="❚❚ Jeda";loop()});
+audio.addEventListener("pause",()=>{$("playBtn").textContent=audio.ended?"↺ Putar lagi":"▶ Putar audio";cur=audio.currentTime;tick()});
+audio.addEventListener("seeked",()=>{cur=audio.currentTime;tick()});
 $("waveWrap").onclick=e=>{const r=$("waveWrap").getBoundingClientRect();
- cur=Math.max(0,Math.min(DUR,(e.clientX-r.left)/r.width*DUR));tick()};
-["lang","task","prompt","wt"].forEach(id=>$(id).addEventListener("input",renderOut));
+ seek((e.clientX-r.left)/r.width*DUR)};
+["lang","task","prompt","wt","mwpl"].forEach(id=>$(id).addEventListener("input",renderOut));
 $("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(outputs()[tab]);
  $("copyBtn").textContent="Tersalin ✓";setTimeout(()=>$("copyBtn").textContent="Salin",1500)};
 $("dlBtn").onclick=()=>{const a=document.createElement("a");
@@ -183,4 +235,6 @@ $("dlBtn").onclick=()=>{const a=document.createElement("a");
  a.download="narasi."+tab;a.click();URL.revokeObjectURL(a.href)};
 function renderAll(){renderModels();renderOut()}
 renderSegs();renderAll();tick();addEventListener("resize",drawWave);
+if(cur>0)audio.addEventListener("loadedmetadata",()=>{try{audio.currentTime=cur}catch(e){}tick()},{once:true});
+if(q.get("qa"))setTimeout(()=>{document.title=`QA overflowX=${document.documentElement.scrollWidth-innerWidth} inner=${innerWidth} scrollW=${document.documentElement.scrollWidth}`},600);
 </script></body></html>

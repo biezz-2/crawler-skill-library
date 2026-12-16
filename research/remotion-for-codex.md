@@ -1,9 +1,10 @@
 # Dossier: remotion-for-codex
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
-(workflow studio/caption/render direkreasi interaktif di browser dari isi
-skill persis; bukan Remotion Studio asli dan tidak merender MP4 — render
-disimulasikan per frame; screenshot perbandingan di luar cakupan tugas ini).
+Tanggal riset: 2026-12-15, dibangun ulang gelombang 1 video 2026-12-16.
+Status fidelitas: **1:1 dengan deviasi tercatat** (workflow Codex→Studio
+direkreasi interaktif dari isi skill persis + MP4 contoh lokal dari frame
+yang sama; bukan Codex/Remotion Studio asli, tidak menjalankan Node).
+Bukti: `docs/screenshots/video-gelombang1/remotion-for-codex/`.
 
 ## Sumber yang benar-benar dibuka
 
@@ -94,3 +95,87 @@ tidak identik byte-per-byte (mis. display-captions.md berbeda).
 
 Plugin Remotion untuk Codex oleh Remotion — https://remotion.dev —
 sumber: https://github.com/openai/plugins/tree/main/plugins/remotion
+
+## Gelombang 1 video (2026-12-16): bangun ulang demo
+
+### Sumber dibuka ulang
+
+- Clone sparse `openai/plugins` commit `b81fd9eb0c96f5cfa06cab4479560bdec4c52592`
+  (2026-12-14) [VERIFIED]; `plugin.json` v1.0.7, README persis sama,
+  `remotion-best-practices/create/studio/render/markup` +
+  `remotion-captions/display-captions.md` + `video-layout.md` dibaca ulang
+  sebagai teks (clone terflag execution-risk: tidak ada kode/git yang
+  dijalankan di dalamnya).
+- `github.com/openai/plugins/tree/main/plugins/remotion` dan
+  `remotion.dev/docs/agents/codex-plugin` dibuka via fetch [VERIFIED]:
+  plugin Codex di ChatGPT desktop app, pakai `$remotion` di prompt.
+- Screenshot situs langsung terhalang `ERR_TUNNEL_CONNECTION_FAILED` di
+  Chromium headless VM; bukti sumber = panel teks terverifikasi
+  `sumber-panel.png` (dinyatakan di panel), bukan screenshot situs.
+
+### Vonis demo lama: AI slop sebagian
+
+Isi/parameter akurat (frame-driven, caption 1200 ms/#39E508, 12 skill),
+tetapi permukaannya dashboard generik 3 kartu: gradien panggung, pill
+komposisi, emoji lonceng, tanpa thread/composer Codex, tanpa editor/diff,
+render pura-pura. Cacat visual: pill caption menimpa label bulan Jan–Apr
+dan label safe-area (`demo-lama.png`).
+
+### Demo baru (`demos/remotion-for-codex/index.html`)
+
+Dua permukaan workflow persis sumber: (1) thread Codex — kartu plugin
+(nama/shortDescription/brand/kapabilitas dari plugin.json), 3 defaultPrompt
+verbatim dengan `$remotion`, daftar 12 skill yang bisa diklik (deskripsi +
+perintah persis SKILL.md), composer bebas; klik prompt menjalankan urutan
+agen: muat router → scaffold `create-video --yes --blank --no-tailwind` →
+edit `src/Root.tsx` + file komposisi (diff +/−) → `npx remotion studio
+--no-open` → URL `localhost:3000/[composition-id]` dibuka di browser
+bawaan. (2) Remotion Studio — sidebar Compositions (3 komposisi dari 3
+defaultPrompt, 1280×720·30fps·180f), kanvas frame-driven
+(`interpolate`+bezier(0.16,1,0.3,1), stagger batang 12 frame, caption page
+1200 ms highlight #39E508, safe area 80/100px @1080), timeline
+Scene/Captions/Audio + playhead, transport spasi/←/→/scrub, tab Code
+(markup `Interactive.Div name="Title"` persis pola skill, judul bisa diedit
+dan tulis-balik ke kanvas), klik judul = seleksi elemen Interactive.
+Render hanya lewat follow-up eksplisit "Render it to MP4" → progres per
+frame `npx remotion render` → kartu hasil memutar `example.mp4` lokal.
+Still: `npx remotion still [id] --scale=0.25 --frame=30`.
+
+### MP4 contoh lokal
+
+`demos/remotion-for-codex/example.mp4` (+`poster.jpg`): 1280×720, 30 fps,
+180 frame, 6,0 dtk, H.264, 104.798 byte [VERIFIED ffprobe]. Dirender
+ffmpeg dari frame PIL dengan parameter animasi/caption yang sama persis
+dengan komposisi demo — dinyatakan di halaman bukan output Remotion asli.
+Frame 90 diperiksa visual (`frame-mp4-90.png`): batang/label/caption
+tidak saling menimpa.
+
+### Verifikasi
+
+- Screenshot desktop 1440×900 (awal, workflow caption selesai, Studio
+  frame 120, CaptionedVideo f60, SubscribeCTA f90, Code, render) +
+  mobile 390×844 (thread + Studio) di folder bukti; lembar `banding.png`
+  (sumber vs demo lama vs hasil vs frame MP4).
+- Overflow horizontal 0 [VERIFIED via `?test=1`]: desktop, mobile thread,
+  mobile Studio.
+- JS `node --check` lolos; workflow diuji end-to-end via `?auto=caption`
+  (tool row selesai, Studio terbuka, autoplay).
+- `scripts/validate.py` OK 0 error (16 peringatan lama); 22 unit test OK.
+- `demos/remotion-for-codex/screenshot.png` diperbarui via
+  `demo_screenshots.py`. `data/catalog.json` tidak diubah (saran di bawah),
+  tidak push/deploy.
+
+### Deviasi tersisa + saran fidelitas
+
+1. Bukan Codex/Studio asli: tidak ada Node, scaffold/render disimulasikan
+   urutannya; MP4 dari ffmpeg, bukan `remotion render`. Naik kelas hanya
+   bila proyek Remotion asli dijalankan dan frame-nya dibandingkan.
+2. Logo/ikon plugin tidak disalin (huruf R di kotak brand #0B84F3);
+   aset ada di `.codex-plugin/assets/` sumber bila lisensi pemakaian
+   ikon diputuskan boleh.
+3. Data grafik/caption contoh buatan sendiri (Indonesia); parameter
+   timing/highlight persis skill.
+4. Saran katalog (tidak diterapkan): `example_video` →
+   `demos/remotion-for-codex/example.mp4`; `license` bisa diperjelas
+   "MIT (plugin, menurut plugin.json); lisensi Remotion terpisah";
+   fidelitas tetap "1:1 dengan deviasi tercatat".
