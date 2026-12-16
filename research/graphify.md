@@ -1,8 +1,9 @@
 # Dossier: graphify
 
 Penulis sumber: Graphify Labs (Safi Shamsi dan kontributor). Sumber: https://github.com/Graphify-Labs/graphify
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat** (bukan terverifikasi
-penuh — tidak ada perbandingan screenshot graph.html asli vs demo; demo data contoh buatan).
+Tanggal riset: 2026-12-15, gelombang 4 web-ui 2026-12-16. Status fidelitas: **1:1 dengan
+deviasi tercatat** (UI `graph.html` direkreasi dari kode generator aslinya + hero README;
+bukan terverifikasi penuh — graphify tidak dijalankan dan data graph demo contoh buatan).
 
 ## Sumber yang dibuka
 
@@ -10,6 +11,7 @@ penuh — tidak ada perbandingan screenshot graph.html asli vs demo; demo data c
 |---|---|---|
 | https://github.com/Graphify-Labs/graphify (clone --depth 1 ke /tmp/wave2/graphify) | 2026-12-15 | Terbuka. Commit `27692ddcecec0e183315329e8f418a7c1ff62244` (2026-12-13). README, pyproject.toml, LICENSE, LICENSE-MIT, NOTICE dibaca teksnya; kode repo tidak dijalankan. |
 | research/antigravity-nano-banana-3.md (pos Lunar) | 2026-12-15 | Repo #1 dari 16, salah satu 3 saran mulai penulis: "codebase/dokumen/SQL → knowledge graph". |
+| Clone ulang repo yang sama (commit `27692dd` persis) | 2026-12-16 | `docs/graph-hero.png` dilihat visual; `graphify/exporters/html.py` (904 baris) dan `exporters/base.py` dibaca teksnya sebagai acuan UI. Kode repo tidak dijalankan. Catatan: beberapa file hasil checkout 0 byte (`pyproject.toml`, `docs/demo-path.svg`, `uv.lock`) — tidak dipakai. |
 
 ## Bahan persis penulis
 
@@ -39,14 +41,54 @@ penuh — tidak ada perbandingan screenshot graph.html asli vs demo; demo data c
 
 ## Parameter terukur (untuk demo)
 
-- Visual sumber yang terbaca dari README: graph.html force-directed, node = konsep, warna =
-  subsistem terdeteksi, legenda subsistem, semua bisa diklik (keterangan gambar hero FastAPI).
-  Warna/hex persis graph.html asli tidak disampling — demo memakai palet sendiri yang dibedakan
-  per komunitas (API #14655a, Auth #b3402a, SQL #2a5d8a, dokumen #e8b64c di atas kertas #f4f1e8).
-- Interaksi demo: klik/Enter node → panel explain (source, community, degree, connections
-  berarah -->/<-- + tag EXTRACTED/INFERRED, meniru format keluaran CLI README); checkbox filter
-  Kode/Dokumen/SQL; search query menyorot node cocok; dua tombol query contoh (auth→database,
-  path APIRouter→tabel sessions 2 hops, keyakinan INFERRED). Offline satu file, tanpa CDN.
+Dari `graphify/exporters/html.py` + `base.py` (bukan sampling tebakan):
+
+- `graph.html` asli: latar gelap `--bg:#0f0f1a`, sidebar kanan 280px `--panel:#1a1a2e`,
+  border `#2a2a4e`, font sistem; urutan sidebar: tombol tema Light/Dark/System (persisten
+  `localStorage graphify-theme`), search "Search nodes...", panel "Node Info"
+  (Type/Community/Source/Degree/Neighbors), "Communities" dengan Select All + checkbox per
+  komunitas + grip urut-ulang legenda (drag/panah, persisten), footer stats
+  "N nodes · M edges · K communities". Tema light: `--bg:#ffffff`, `--panel:#f8f9fa`.
+- Library: vis-network **9.1.6** dari unpkg dengan SRI
+  `sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1`.
+  Fisika forceAtlas2Based persis: gravitationalConstant -60, centralGravity 0.005,
+  springLength 120, springConstant 0.08, damping 0.4, avoidOverlap 0.8, stabilisasi
+  200 iterasi + fit, lalu fisika mati. Posisi awal spiral golden-angle `30√i·(cos/sin 2.4i)`.
+- Node: dot, borderWidth 1.5, ukuran `10 + 30·degree/max_degree`, label font 12 hanya bila
+  degree ≥ 15% max (selain itu 0 — pada zoom fit label memang tak terbaca, sama seperti
+  hero README), highlight latar putih. Warna komunitas Tableau-10 persis `COMMUNITY_COLORS`:
+  #4E79A7 #F28E2B #E15759 #76B7B2 #59A14F #EDC948 #B07AA1 #FF9DA7 #9C755F #BAB0AC.
+- Edge: smooth continuous roundness 0.2, panah scaleFactor 0.5, EXTRACTED width 2 opacity
+  0.7 garis penuh, selain itu width 1 opacity 0.35 putus-putus; tooltip `relasi [TAG]`.
+- Hero README (`docs/graph-hero.png`, dilihat 2026-12-16): graph FastAPI padat gelap,
+  legenda kanan APIRouter 96, SecurityBase 71, v2 56, FastAPIDeprecationWarning 48,
+  FastAPI 46, BaseModelWithConfig 40, Scope 31, HTTPException 30, models 29,
+  lenient issubclass() 22, get typed signature() 21, utils 22, ModelField 21,
+  DefaultPlaceholder 20, PathLike 15 (terpotong di bawah).
+
+## Gelombang 4 (2026-12-16): penilaian slop + bangun ulang
+
+Demo lama dinilai **slop visual** jujur: halaman editorial krem/Georgia, 10 node SVG statis,
+palet karangan (#14655a/#b3402a/#e8b64c di atas #f4f1e8), filter per jenis Kode/Dokumen/SQL —
+tidak satu pun menyerupai `graph.html` asli yang gelap, padat, force-directed, sidebar kanan.
+Isi teksnya akurat, tampilannya fiksi.
+
+Demo dibangun ulang sebagai rekreasi `graph.html`: struktur/CSS/fisika/palet/perilaku
+sidebar-search-legend-tema mengikuti `html.py` di atas. Data contoh deterministik
+212 node / 455 edge / 10 komunitas, nama+urutan+proporsi komunitas meniru legenda hero
+(diskalakan ~0,45x, count yang tampil hitungan data demo sendiri). Jangkar persis README
+dijaga nyata: `explain "APIRouter"` routing.py L2210 Degree **47** dengan koneksi
+RequestValidationError/Dependant/.get() ber-tag sama; `path "FastAPI" "ModelField"`
+hasil BFS nyata **3 hops** lewat DefaultPlaceholder ← get_request_handler() → ModelField.
+Interaksi nyata: klik/hover node, neighbors klik-untuk-fokus, search, checkbox komunitas,
+Select All, grip legenda, tema Light/Dark/System, drag/zoom vis-network, tombol overlay
+explain/path/fit. vis-network 9.1.6 di-vendor byte-identik dengan SRI sumber
+(sha384 terverifikasi, lisensi MIT/Apache di `demos/graphify/vendor/`) agar demo jalan
+offline — `graph.html` asli memuatnya dari CDN unpkg.
+Screenshot: `docs/screenshots/web-ui-gelombang4/graphify-before-desktop.png`,
+`graphify-after-desktop.png` (1440×900), `graphify-after-mobile.png` (390×844),
+`graphify-path-desktop.png`; ketiganya hasil dilihat visual, cacat mobile
+(panel tumpang tindih) diperbaiki dengan sidebar scroll.
 
 ## Lisensi
 
@@ -65,13 +107,27 @@ Layanan hosted app.graphify.com terpisah dari CLI open-source; demo tidak menyen
 
 ## Deviasi
 
-- Data graph demo contoh buatan (modul/tabel/ADR fiktif, 10 node 12 edge) meniru bentuk keluaran,
-  bukan hasil menjalankan graphify pada repo nyata; degree/komunitas contoh, bukan hitungan asli.
-- Tata letak node statis terkurasi, bukan simulasi force-directed graph.html asli.
-- Warna komunitas pilihan demo, bukan sampling piksel screenshot sumber.
+- Data graph demo contoh buatan deterministik (212 node/455 edge, label identifier
+  FastAPI-like) meniru bentuk+proporsi graph hero README, bukan hasil menjalankan graphify
+  pada repo nyata; degree/komunitas selain jangkar README (APIRouter 47, path 3 hops)
+  adalah hitungan data contoh. Nama file sumber per node contoh, kecuali routing.py L2210.
+- Overlay kartu "Demo CSL" pojok kiri bawah (atribusi, peringatan data contoh, tombol
+  explain/path/fit) bukan bagian `graph.html` asli; explain/path adalah perintah CLI,
+  di demo dihitung BFS nyata dari data contoh dan ditampilkan di overlay.
+- Demo langsung memilih APIRouter saat muat; `graph.html` asli mulai dengan
+  "Click a node to inspect it".
+- Layout mobile (graph 52dvh di atas, sidebar scroll di bawah) tambahan demo;
+  `graph.html` asli tidak punya media query mobile, sidebar 280px tetap.
+- vis-network di-vendor lokal byte-identik SRI, bukan CDN unpkg seperti aslinya.
+- Fitur hull hyperedge dan tooltip sidebar khusus `html.py` tidak direkreasi
+  (hull hanya muncul bila graph punya hyperedges; data contoh tidak punya).
+- Logo graphify tidak dipakai (merek Graphify Labs); tidak ada aset repo yang disalin
+  ke demo selain parameter UI dari kode Apache-2.0 dengan atribusi di komentar file.
 
 ## Status fidelitas
 
-**1:1 dengan deviasi tercatat** — fungsi, format explain/path, tag keyakinan, tiga keluaran, dan
-parameter instal/versi mengikuti README repo yang dibuka; belum terverifikasi penuh karena tidak
-ada perbandingan screenshot sumber-vs-demo dan graphify tidak dijalankan.
+**1:1 dengan deviasi tercatat** — UI `graph.html` (layout, CSS, palet, fisika, perilaku
+sidebar/search/legend/tema) direkreasi dari kode generator asli `exporters/html.py` dan
+dibandingkan visual dengan hero README; format explain/path dan tag keyakinan mengikuti
+README. Belum terverifikasi penuh: graphify tidak dijalankan, data graph contoh buatan,
+dan deviasi overlay/mobile/vendor di atas.

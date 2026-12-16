@@ -50,9 +50,9 @@ dibuka, tidak daftar, sesuai aturan gelombang ini.
 - `max_output_tokens` default 8000 (v1.2.0).
 - Struktur repo: `backend/`, `frontend/`, `docker/`, `history/`, `images/`,
   `scripts/`, `tests/`, Dockerfile, docker-compose.yml, contoh yaml provider.
-- Rasio kartu carousel: README yang terbaca tidak menyebut angka rasio
-  eksplisit; demo memakai 3:4 potret (format umum Xiaohongshu) dan menandainya
-  sebagai pilihan demo, bukan parameter repo terverifikasi.
+- Rasio kartu carousel: README tidak menyebut angka rasio, tetapi kode
+  frontend sumber memakai `aspect-ratio: 3/4` di tampilan generate/hasil/
+  riwayat (terverifikasi gelombang 4, 2026-12-16). Demo memakai 3:4.
 
 ## Lisensi
 
@@ -68,9 +68,10 @@ memeriksa kewajiban ShareAlike dan lisensi komersial penulis.
 
 - Akurasi render teks, konsistensi gaya antar-halaman, dan kecepatan generate:
   klaim README/showcase, tidak diuji (butuh kunci API).
-- Tampilan UI asli (warna, layout halaman generate): gambar showcase README
-  tidak dianalisis piksel; palet merah demo adalah rekonstruksi identitas RED,
-  bukan sampling UI repo.
+- Tampilan UI asli: dianalisis gelombang 4 dari screenshot repo
+  (images/index.png, example-2/3/4.png) + token warna frontend; aplikasi
+  tetap tidak dijalankan, jadi keadaan interaktif asli (hover, modal,
+  pengaturan rinci) belum terverifikasi.
 - Harga/kuota Gemini dan provider kompatibel: tidak diverifikasi.
 - Situs Redink.top dan mekanisme kode undangan: tidak dibuka.
 
@@ -97,3 +98,65 @@ deviasi/vonis), screenshot hasil di `docs/screenshots/audit-1-1/
 redink-carousel-hasil.png` + `-hasil-mobile.png`. Status tetap **1:1 dengan
 deviasi tercatat**, bukan terverifikasi penuh; lihat dokumen audit untuk
 gap screenshot sumber dan perbaikan yang diterapkan.
+
+## Gelombang 4 web-ui (2026-12-16)
+
+Sumber di-clone `--depth 1` ke /tmp (commit `9e2c62f`, sama dengan riset
+2026-12-15), README penuh dibaca, screenshot repo dilihat
+(`images/index.png` home, `example-2.png` outline, `example-3.png`
+generate berjalan, `example-4.png` hasil), parameter UI dibaca dari teks
+frontend. Kode tidak dijalankan/dipasang, tidak ada aset/kode/teks yang
+disalin (clean-room CC BY-NC-SA). Clone /tmp dihapus sesudahnya.
+
+Parameter UI terverifikasi dari sumber:
+
+- Shell aplikasi: sidebar putih 260 px (logo, Pusat Kreasi, Riwayat,
+  pengguna di bawah), latar `#F4F5F7`, primer `#FF2442` (hover `#FF4D6A`,
+  aktif `#D91C36`, muda `#FFF0F2`), teks `#333/#666/#999`, radius
+  24/16/12/8 px.
+- Home: wallpaper grid sampul showcase buram di belakang kartu putih
+  radius 24; badge pil merah muda, judul besar, composer kartu dengan
+  ikon cari, tombol gambar referensi kiri bawah, pil merah "Buat outline"
+  kanan bawah (pucat saat kosong); di bawahnya kartu Kreasi Terakhir +
+  Topik Populer berperingkat.
+- Outline: judul + subjudul, pil putih "Langkah sebelumnya" + pil merah
+  "Mulai generate gambar" kanan atas; grid 4 kolom kartu halaman
+  P1..Pn dengan tag Sampul (merah muda)/Isi (abu)/Penutup (hijau),
+  pegangan seret + ×, textarea isi penuh, hitungan karakter kanan bawah,
+  kartu dashed "+ Tambah halaman".
+- Generate: judul Hasil Generate, subjudul "Sedang membuat halaman
+  X / N", pil "Kembali ke outline"; kartu progres (label + persen merah
+  + bar merah); grid 4 kolom kartu 3:4 dengan spinner lengkung merah +
+  teks membuat, label "Page N" di bawah.
+- Hasil: judul Kreasi Selesai, subjudul total gambar, pil "Buat lagi" +
+  pil merah "Unduh semua"; tiap halaman ↻ generate ulang + Unduh merah.
+
+Demo dibangun ulang mengikuti struktur itu (sebelumnya landing editorial
+satu halaman, jauh dari aplikasi asli): lima tampilan nyata (home,
+outline, generate/hasil, riwayat, pengaturan) dalam Bahasa Indonesia,
+interaksi bekerja — composer + pilihan jumlah halaman (otomatis = 5),
+overlay outline (15–30 dtk dinyatakan, demo dipercepat), edit outline
+per kartu dengan baris Visual:, seret-urut, tambah/hapus halaman
+(maks 15), simpan otomatis debounce 300 ms ke riwayat localStorage,
+generate berurutan vs konkurensi tinggi s.d. 15 (toggle di Pengaturan,
+default mati), progres persen, generate ulang per halaman, unduh per
+halaman SVG 900×1200 (3:4) + unduh set Markdown, panel copywriting
+judul/isi/tag bisa disunting+disalin, riwayat buka/hapus, pengaturan
+provider teks/gambar. Kartu carousel prosedural orisinal gaya
+Xiaohongshu (sampul merah judul besar + strip, halaman isi krem/pastel
+dengan stiker, bintang, daftar centang, adegan SVG orisinal, penutup
+gelap). Topik populer dan wallpaper adalah contoh orisinal berlabel
+demo, bukan data/daftar sumber.
+
+Screenshot hasil (Chromium headless lokal, dilihat dan cacat diperbaiki:
+overflow mobile, teks/adegan kartu terpotong, bar progres, wallpaper
+tembus kartu): `docs/screenshots/web-ui-gelombang4/redink-desktop-1440x1000.png`,
+`redink-outline-1440x1000.png`, `redink-result-1440x1200.png`,
+`redink-mobile-390x844.png`, `redink-result-mobile-390x844.png`.
+
+Deviasi tetap: outline templat deterministik bukan Gemini; kartu
+CSS/SVG prosedural bukan Nano Banana Pro (foto/teks hasil model tidak
+ditiru); unduhan SVG/Markdown bukan gambar model; riwayat localStorage
+bukan volume history server; provider di Pengaturan hanya pilihan
+tampilan (tanpa API key); teks UI terjemahan bebas Bahasa Indonesia,
+bukan teks sumber. Status tetap **1:1 dengan deviasi tercatat**.

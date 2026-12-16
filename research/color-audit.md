@@ -65,3 +65,53 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 4 web-ui (2026-12-16)
+
+SKILL.md sumber dibaca ulang langsung dari
+https://github.com/julianromli/ai-skills/tree/main/skills/color-audit
+(16 kode cek MUTE/GREY/BRAND/PROP/SCALE/NAMES/STATUS/CLICK/STATES/DARK/
+CONTRAST/COLORONLY/LIGHTNESS/TINTGREY/INPLACE/TINTSHADOW, ambang per cek,
+format laporan Severity|Location|Before|After|Why, vonis Block/Approve,
+daftar Not verified, batas screenshot/codebase).
+
+Demo dibangun ulang dari proporsi statis menjadi auditor token nyata
+satu berkas (`demos/color-audit/index.html`, implementasi orisinal):
+
+- Palet dapat diedit penuh (nama, color picker, hex, peran/job, porsi
+  area %), tambah/hapus token, impor token CSS `--nama: #hex;` dengan
+  tebakan peran, ekspor token CSS, dua preset (bermasalah/bersih).
+- Kontras WCAG dihitung live (luminans relatif sRGB): pemilih pasangan
+  fg/bg dengan AA normal/besar/AAA, matriks teks × permukaan, dan
+  usulan perbaikan terdekat dengan menggeser L OKLCH (hue dipertahankan).
+- Harmoni: roda hue OKLCH, keluarga hue (celah >30°), klasifikasi
+  monokromatik/analogus/komplementer/triadik; BRAND/CLICK/STATUS dari
+  keluarga yang sama.
+- Duplikat persis + nyaris-duplikat ΔE OKLab < 0.02, inkonsistensi
+  token (nama rupa/opak, tanpa tier peran, shade karangan tanpa ramp,
+  ramp 50-900 tidak monoton), skala 50-900 OKLCH dari warna klik.
+- Cek lain yang terhitung dari token: PROP 60-30-10 (LOW, heuristik),
+  MUTE vivid chroma ≥0.14 berbobot area, GREY (CTA vs sekitar, rentang
+  tonal, hue berbeda abu sama) + toggle greyscale pratinjau, INPLACE
+  mock layar dari token + pratinjau gelap turunan, LIGHTNESS, TINTGREY,
+  TINTSHADOW, DARK; STATES/COLORONLY dari checkbox konteks layar.
+- Laporan per severity urut HIGH→LOW, vonis Block bila ada HIGH,
+  salin/unduh report.md, daftar Not verified sesuai batas skill.
+
+Bukti: uji Node atas fungsi murni demo 10/10 lolos — kontras acuan
+#000/#FFF 21.00, #767676/#FFF 4.54, #777777/#FFF 4.48, #FF0000/#FFF
+4.00, #0000FF/#FFF 8.59; preset bermasalah = Block (HIGH 4, MEDIUM 9,
+LOW 12), preset bersih = Approve 0 temuan. Screenshot Chromium headless
+dilihat: `docs/screenshots/web-ui-gelombang4/color-desktop-1440x1200.png`,
+`color-mobile-390x1100.png`, `color-full-1440.png`; screenshot demo
+1200×800 diperbarui. Cacat yang ditemukan dari screenshot dan diperbaiki:
+pasangan kontras awal --bg/--bg, peran/area hilang di mobile, label
+proporsi terpotong.
+
+Deviasi gelombang 4: skrip sumber (agent-browser capture, scorer
+Python, scan_code, sheet beranotasi) tetap tidak dijalankan/disalin;
+demo mengaudit token, bukan piksel/DOM halaman nyata — cek berbasis
+piksel dan probe state live dinyatakan Not verified di demo. Ambang
+yang tidak persis sama dengan scorer sumber: keluarga hue celah >30°,
+nyaris-duplikat ΔE < 0.02, merah dekoratif hue OKLCH 29°±10°, dan
+STATES/COLORONLY dari konteks yang dinyatakan pengguna.

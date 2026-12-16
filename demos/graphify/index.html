@@ -1,120 +1,518 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Graphify — graph pengetahuan codebase yang bisa ditanya</title>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>graphify - graphify-out/graph.html (demo CSL)</title>
+<!--
+  Rekreasi graph.html hasil generate graphify (Graphify-Labs/graphify, Apache-2.0).
+  Layout, CSS variables, palet komunitas, parameter fisika vis-network, dan perilaku
+  sidebar/search/legend/theme mengikuti graphify/exporters/html.py + base.py pada
+  commit 27692dd. Data graph di bawah CONTOH BUATAN meniru graph FastAPI pada hero
+  README (nama komunitas + jangkar explain/path dari README), bukan keluaran graphify
+  asli. Overlay pojok kiri bawah + layout mobile adalah tambahan demo CSL.
+-->
+<!-- graph.html asli memuat vis-network@9.1.6 dari unpkg dengan SRI
+     sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1;
+     salinan vendor di bawah byte-identik (sha384 terverifikasi) agar demo jalan offline. -->
+<script src="vendor/vis-network.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#1c2226;font-family:Georgia,'Times New Roman',serif}
-.wrap{max-width:1180px;margin:auto;padding:18px 20px 40px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6b6250}
-.badge{background:#14655a;color:#fff;padding:6px 12px;border-radius:3px}
-h1{font-size:clamp(32px,4.4vw,48px);line-height:1.02;margin:12px 0 8px;max-width:16em}h1 em{color:#14655a}
-.lede{font-size:17px;line-height:1.55;max-width:52em;margin:0 0 16px}.lede code{font:600 14px ui-monospace,monospace;background:#e7e0cd;padding:1px 6px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:2px solid #1c2226;border-bottom:1px solid #c9c0a8;padding:12px 0}
-.bar label{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-input[type=search]{font:15px Georgia,serif;padding:9px 12px;border:1.5px solid #1c2226;background:#fffdf6;min-width:170px}
-button{font:700 13px ui-monospace,monospace;padding:9px 13px;border:1.5px solid #1c2226;background:#fffdf6;cursor:pointer}
-button:hover,button.on{background:#14655a;color:#fff}
-.chk{display:flex;gap:6px;align-items:center;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}
-.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.9fr);gap:16px;margin-top:16px}
-.graph{background:#fffdf6 radial-gradient(#d8cfb4 1.1px,transparent 1.2px) 0 0/22px 22px;border:1.5px solid #1c2226;box-shadow:6px 6px 0 #14655a33}
-.graph svg{display:block;width:100%;height:auto}
-.legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;border-top:1px dashed #c9c0a8;font:600 12px system-ui,sans-serif}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.panel{background:linear-gradient(160deg,#22303a,#1c2226 55%);color:#f4f1e8;padding:18px;border:1.5px solid #1c2226;box-shadow:6px 6px 0 #e8b64c55}
-.panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c}
-.panel h2{margin:6px 0 4px;font-size:26px}.panel p{line-height:1.55;color:#d9d4c4;font-size:14.5px}
-.panel table{width:100%;border-collapse:collapse;font:13px ui-monospace,monospace;margin:10px 0}
-.panel td{padding:6px 0;border-bottom:1px dashed #ffffff33}.panel td:last-child{text-align:right;color:#e8b64c}
-.conn{font:12.5px ui-monospace,monospace;line-height:1.9;color:#cfe3dc;white-space:pre-wrap}
-.tag{font-size:10px;padding:1px 5px;border:1px solid #7fb5a8;color:#a8d8cc}
-.node{cursor:pointer}.node circle{stroke:#1c2226;stroke-width:1.6;transition:r .2s}
-.node text{font:700 12.5px system-ui,sans-serif;fill:#1c2226;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffdf6;stroke-width:4px}
-.node .sub{font:10px ui-monospace,monospace;fill:#6b6250;font-weight:400}
-.node.sel circle{stroke:#b3402a;stroke-width:3.5;filter:drop-shadow(0 0 7px #b3402a88)}.node.dim,.edge.dim{opacity:.13}
-.edge line{stroke:#8a7f63;stroke-width:1.6}.edge.inf line{stroke-dasharray:5 4}
-.edge text{font:10px ui-monospace,monospace;fill:#6b6250;text-anchor:middle;paint-order:stroke;stroke:#fffdf6;stroke-width:3px}
-.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
-.card{border:1.5px solid #1c2226;background:#fffdf6;padding:15px}.card h3{margin:0 0 6px;font:700 14px ui-monospace,monospace}
-.card p{margin:0;line-height:1.55;font-size:14px;color:#44403a}
-footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6b6250;border-top:1px solid #c9c0a8;padding-top:12px}
-:focus-visible{outline:3px solid #b3402a;outline-offset:2px}
-@media(max-width:860px){.stage{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div class="wrap">
-<header class="top"><span>Graphify-Labs/graphify · v0.9.130 · Apache-2.0</span><span class="badge">Web UI · graph.html</span></header>
-<h1>Codebase jadi graph yang <em>ditanya</em>, bukan di-grep.</h1>
-<p class="lede"><code>/graphify .</code> memetakan kode, dokumen, PDF, gambar, dan video jadi satu knowledge graph. Kode di-parse lokal dengan tree-sitter AST — tanpa LLM, tanpa embedding. Di bawah ini <b>simulasi bentuk</b> <code>graph.html</code>-nya — 10 node contoh buatan dengan tata letak statis, bukan tampilan force-directed padat aslinya: klik node, saring jenisnya, atau tanya jalurnya.</p>
-<div class="bar">
-<label for="q">Query</label><input id="q" type="search" placeholder="mis. auth, sessions, ADR…">
-<button data-q="auth">apa yang menghubungkan auth→database?</button>
-<button data-q="path">path APIRouter → tabel sessions (contoh demo)</button>
-<label class="chk"><input type="checkbox" id="f-kode" checked> Kode</label>
-<label class="chk"><input type="checkbox" id="f-dok" checked> Dokumen</label>
-<label class="chk"><input type="checkbox" id="f-sql" checked> SQL</label>
+  :root {
+    --bg: #0f0f1a; --panel: #1a1a2e; --border: #2a2a4e; --input-border: #3a3a5e;
+    --text: #e0e0e0; --text-2: #aaa; --text-3: #ccc; --muted: #555; --count: #666;
+    --neighbor-border: #333; --node-label: #ffffff;
+  }
+  [data-theme="light"] {
+    --bg: #ffffff; --panel: #f8f9fa; --border: #d9dee5; --input-border: #c3cad4;
+    --text: #222222; --text-2: #666666; --text-3: #333333; --muted: #888888; --count: #777777;
+    --neighbor-border: #ccc; --node-label: #222222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
+  #graph-wrap { flex: 1; position: relative; min-width: 0; }
+  #graph { position: absolute; inset: 0; }
+  #sidebar { width: 280px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  #search-wrap { padding: 12px; border-bottom: 1px solid var(--border); }
+  #search { width: 100%; background: var(--bg); border: 1px solid var(--input-border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 13px; outline: none; }
+  #search:focus { border-color: #4E79A7; }
+  #search-results { max-height: 140px; overflow-y: auto; padding: 4px 12px; border-bottom: 1px solid var(--border); display: none; }
+  .search-item { padding: 4px 6px; cursor: pointer; border-radius: 4px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-item:hover { background: var(--border); }
+  #info-panel { padding: 14px; border-bottom: 1px solid var(--border); min-height: 140px; }
+  #info-panel h3 { font-size: 13px; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  #info-content { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+  #info-content .field { margin-bottom: 5px; overflow-wrap: anywhere; }
+  #info-content .field b { color: var(--text); }
+  #info-content .empty { color: var(--muted); font-style: italic; }
+  .neighbor-link { display: block; padding: 2px 6px; margin: 2px 0; border-radius: 3px; cursor: pointer; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--neighbor-border); }
+  .neighbor-link:hover { background: var(--border); }
+  #neighbors-list { max-height: 160px; overflow-y: auto; margin-top: 4px; }
+  #legend-wrap { flex: 1; overflow-y: auto; padding: 12px; min-height: 0; }
+  #legend-wrap h3 { font-size: 13px; color: var(--text-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .legend-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; border-radius: 4px; font-size: 12px; }
+  .legend-item:hover { background: var(--border); padding-left: 4px; }
+  .legend-item.dimmed { opacity: 0.35; }
+  .legend-grip { cursor: grab; color: inherit; background: transparent; border: 0; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend-count { color: var(--count); font-size: 11px; }
+  #stats { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  #legend-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 4px 0; }
+  #legend-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--text-2); user-select: none; }
+  #legend-controls label:hover { color: var(--text); }
+  .legend-cb, #select-all-cb { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--input-border); border-radius: 3px; background: var(--bg); cursor: pointer; position: relative; flex-shrink: 0; }
+  .legend-cb:checked, #select-all-cb:checked { background: #4E79A7; border-color: #4E79A7; }
+  .legend-cb:checked::after, #select-all-cb:checked::after { content: ''; position: absolute; left: 3.5px; top: 1px; width: 4px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  #select-all-cb:indeterminate { background: #4E79A7; border-color: #4E79A7; }
+  #select-all-cb:indeterminate::after { content: ''; position: absolute; left: 2px; top: 5px; width: 8px; height: 2px; background: #fff; border: none; transform: none; }
+  #theme-wrap { display: flex; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  #theme-wrap button { flex: 1; background: var(--bg); color: var(--text-2); border: 1px solid var(--input-border); border-radius: 4px; padding: 3px 0; font-size: 11px; cursor: pointer; }
+  #theme-wrap button:hover { color: var(--text); }
+  #theme-wrap button[aria-pressed="true"] { background: #4E79A7; border-color: #4E79A7; color: #fff; }
+  /* Overlay demo CSL (bukan bagian graph.html asli) */
+  #demo-card { position: absolute; left: 12px; bottom: 12px; max-width: 360px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.55; color: var(--text-3); z-index: 5; }
+  #demo-card b { color: var(--text); }
+  #demo-card code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--text); }
+  #demo-card a { color: #76B7B2; }
+  #demo-card .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  #demo-card button { background: var(--bg); color: var(--text-2); border: 1px solid var(--input-border); border-radius: 4px; padding: 4px 8px; font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; }
+  #demo-card button:hover { color: var(--text); border-color: #4E79A7; }
+  #demo-out { margin-top: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; white-space: pre-wrap; overflow-wrap: anywhere; display: none; }
+  #cdn-error { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--text-3); }
+  /* graph.html asli tidak punya layout mobile; ini tambahan demo agar sidebar tidak menelan layar kecil */
+  @media (max-width: 720px) {
+    body { flex-direction: column; }
+    #graph-wrap { flex: none; height: 52dvh; }
+    #sidebar { width: auto; flex: 1; border-left: 0; border-top: 1px solid var(--border); min-height: 0; overflow-y: auto; }
+    #sidebar > * { flex-shrink: 0; }
+    #legend-wrap { flex: none; overflow: visible; }
+    #info-panel { min-height: 0; }
+    #demo-card { max-width: calc(100% - 24px); font-size: 11.5px; padding: 8px 10px; }
+    #demo-card .hide-mobile { display: none; }
+  }
+</style>
+<script id="graphify-theme-init">
+(function () {
+  var pref = null;
+  try { pref = localStorage.getItem('graphify-theme'); } catch (e) {}
+  var t = pref === 'light' ? 'light'
+    : pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light'
+    : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<div id="graph-wrap">
+  <div id="graph"></div>
+  <div id="cdn-error">vendor/vis-network.min.js gagal dimuat, jadi graph tidak bisa digambar.</div>
+  <div id="demo-card">
+    <b>Demo CSL</b> — rekreasi <code>graphify-out/graph.html</code> dari
+    <a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a> v0.9.130 (Apache-2.0).
+    <span class="hide-mobile">Data contoh buatan meniru graph FastAPI di hero README, bukan keluaran graphify asli.
+    Instal asli: <code>uv tool install graphifyy</code> lalu <code>/graphify .</code> di asisten AI.</span>
+    <div class="row">
+      <button type="button" id="btn-explain">explain "APIRouter"</button>
+      <button type="button" id="btn-path">path "FastAPI" "ModelField"</button>
+      <button type="button" id="btn-fit">fit</button>
+    </div>
+    <div id="demo-out" aria-live="polite"></div>
+  </div>
 </div>
-<div class="stage">
-<div class="graph"><svg id="svg" viewBox="0 0 760 520" role="img" aria-label="Graph pengetahuan contoh: modul kode, dokumen, dan tabel SQL yang saling terhubung"></svg>
-<div class="legend"><span><i class="dot" style="background:#14655a"></i>Komunitas API</span><span><i class="dot" style="background:#b3402a"></i>Komunitas Auth</span><span><i class="dot" style="background:#0e7490"></i>Komunitas Data (kode)</span><span><i class="dot" style="background:#2a5d8a"></i>Tabel SQL</span><span><i class="dot" style="background:#e8b64c"></i>Dokumen / ADR</span><span>— EXTRACTED (eksplisit di sumber)</span><span>- - INFERRED (hasil resolusi)</span></div></div>
-<aside class="panel" aria-live="polite"><div class="k" id="p-k">graphify explain</div><h2 id="p-t">APIRouter</h2><p id="p-d"></p>
-<table><tr><td>Source</td><td id="p-src"></td></tr><tr><td>Community</td><td id="p-com"></td></tr><tr><td>Degree</td><td id="p-deg"></td></tr></table>
-<div class="k">Connections</div><div class="conn" id="p-conn"></div><p style="font-size:12px;color:#a8d8cc;border-top:1px dashed #ffffff33;padding-top:8px">Angka &amp; query di panel ini contoh demo 10 node. Di README asli: <i>explain "APIRouter"</i> Degree <b>47</b>; <i>path "FastAPI" "ModelField"</i> 3 hops.</p></aside>
-</div>
-<div class="out">
-<div class="card"><h3>graphify-out/graph.html</h3><p>Graph interaktif di browser: klik node, filter, search. Di atas 5.000 node, tampilannya diagregasi per komunitas.</p></div>
-<div class="card"><h3>GRAPH_REPORT.md</h3><p>Sorotan untuk review arsitektur: konsep paling terhubung (“god nodes”), subsistem hasil clustering Leiden, koneksi mengejutkan, pertanyaan yang disarankan.</p></div>
-<div class="card"><h3>graph.json</h3><p>Graph penuh yang persisten, lengkap dengan <i>schema_version</i> dan <i>graphify_version</i>. Ditanya ulang kapan pun tanpa membaca ulang file: <b>query</b>, <b>path</b>, <b>explain</b>.</p></div>
-</div>
-<footer>Data graph di demo ini contoh buatan (modul, tabel, dan ADR fiktif) yang meniru bentuk keluaran asli: tiap edge berlabel relasi + tag keyakinan EXTRACTED/INFERRED, dan jawaban <i>path</i> mewarisi keyakinan mata rantai terlemahnya. Instal asli: <b>uv tool install graphifyy</b> (dobel-y) lalu <b>graphify install</b>; butuh Python 3.11.5–3.14. Sumber: github.com/Graphify-Labs/graphify.</footer>
+<div id="sidebar">
+  <div id="theme-wrap" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="light">Light</button>
+    <button type="button" data-theme-choice="dark">Dark</button>
+    <button type="button" data-theme-choice="system">System</button>
+  </div>
+  <div id="search-wrap">
+    <input id="search" type="text" placeholder="Search nodes..." autocomplete="off" aria-label="Search nodes">
+    <div id="search-results"></div>
+  </div>
+  <div id="info-panel">
+    <h3>Node Info</h3>
+    <div id="info-content"><span class="empty">Click a node to inspect it</span></div>
+  </div>
+  <div id="legend-wrap">
+    <h3>Communities</h3>
+    <div id="legend-controls">
+      <label><input type="checkbox" id="select-all-cb" checked>Select All</label>
+    </div>
+    <div id="legend"></div>
+  </div>
+  <div id="stats"></div>
 </div>
 <script>
-const N=[
-{id:'api',t:'APIRouter',sub:'routing.py L2210',x:380,y:120,r:30,c:'#14655a',kind:'kode',com:'2 · API',d:'Node paling terhubung di contoh ini — pintu masuk semua route. Di graph asli, hub seperti ini dilaporkan sebagai “god node” di GRAPH_REPORT.md.'},
-{id:'fast',t:'FastAPI app',sub:'main.py',x:170,y:80,r:24,c:'#14655a',kind:'kode',com:'2 · API',d:'Aplikasi utama; mengimpor router dan memasang middleware rate-limit.'},
-{id:'rate',t:'RateLimiter',sub:'middleware.py',x:590,y:80,r:23,c:'#14655a',kind:'kode',com:'2 · API',d:'Middleware pembatas laju; contoh node yang ditanya lewat graphify explain "RateLimiter" di README.'},
-{id:'user',t:'UserService',sub:'services/user.py',x:250,y:270,r:26,c:'#b3402a',kind:'kode',com:'5 · Auth',d:'Layanan pengguna; contoh ujung query path "UserService" → "DatabasePool" di README.'},
-{id:'auth',t:'AuthMiddleware',sub:'auth/middleware.py',x:480,y:270,r:25,c:'#b3402a',kind:'kode',com:'5 · Auth',d:'Memeriksa token sesi sebelum request diteruskan ke handler.'},
-{id:'pool',t:'DatabasePool',sub:'db/pool.py',x:370,y:400,r:24,c:'#0e7490',kind:'kode',com:'7 · Data',d:'Pool koneksi database; semua query SQL melewati node ini.'},
-{id:'users',t:'tabel users',sub:'schema.sql',x:150,y:430,r:21,c:'#2a5d8a',kind:'sql',com:'7 · Data',d:'Tabel dari ekstraksi skema SQL (extra graphifyy[sql]); relasi foreign key jadi edge.'},
-{id:'sess',t:'tabel sessions',sub:'schema.sql',x:600,y:430,r:21,c:'#2a5d8a',kind:'sql',com:'7 · Data',d:'Tabel sesi login; dirujuk AuthMiddleware lewat query, bukan impor langsung — karena itu edge-nya INFERRED.'},
-{id:'adr',t:'ADR-004 sesi',sub:'docs/adr/004.md',x:640,y:250,r:20,c:'#e8b64c',kind:'dok',com:'5 · Auth',d:'Keputusan arsitektur soal masa berlaku sesi. Komentar NOTE/WHY dan sitasi ADR jadi node kelas satu yang terhubung ke kode.'},
-{id:'readme',t:'README.md',sub:'docs/',x:110,y:230,r:19,c:'#e8b64c',kind:'dok',com:'2 · API',d:'Dokumen dipetakan lewat pass semantik model asisten; kode tetap lokal tanpa LLM.'}];
-const E=[['fast','api','imports','EXTRACTED'],['api','rate','uses','INFERRED'],['api','user','calls','EXTRACTED'],['api','auth','uses','EXTRACTED'],['auth','sess','queries','INFERRED'],['user','pool','uses','EXTRACTED'],['pool','users','queries','EXTRACTED'],['pool','sess','queries','EXTRACTED'],['users','sess','FK user_id','EXTRACTED'],['adr','auth','references','EXTRACTED'],['readme','api','references','INFERRED'],['auth','user','calls','INFERRED']];
-const svg=document.getElementById('svg'),byId={};N.forEach(n=>byId[n.id]=n);
-const NS='http://www.w3.org/2000/svg';const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const defs=el('defs',{});defs.innerHTML='<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a7f63"/></marker>';svg.append(defs);
-const OFF={'api>rate':[0,-12],'api>user':[-26,6],'api>auth':[24,2],'user>pool':[-30,14],'auth>sess':[34,-4],'pool>users':[-6,-12],'pool>sess':[6,-12],'users>sess':[0,18],'readme>api':[-8,-12],'adr>auth':[10,-12],'auth>user':[0,-12],'fast>api':[0,-12]};
-E.forEach(([a,b,rel,conf])=>{const A=byId[a],B=byId[b],g=el('g',{class:'edge'+(conf==='INFERRED'?' inf':''),'data-a':a,'data-b':b});
-const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
-g.append(el('line',{x1:A.x+ux*(A.r+2),y1:A.y+uy*(A.r+2),x2:B.x-ux*(B.r+5),y2:B.y-uy*(B.r+5),'marker-end':'url(#arr)'}));
-const o=OFF[a+'>'+b]||[0,-5];const t=el('text',{x:(A.x+B.x)/2+o[0],y:(A.y+B.y)/2+o[1]});t.textContent=rel;g.append(t);svg.append(g)});
-N.forEach(n=>{const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':n.t,'data-id':n.id,'data-kind':n.kind});
-g.append(el('circle',{cx:n.x,cy:n.y,r:n.r,fill:n.c,opacity:.88}));
-const t=el('text',{x:n.x,y:n.y+n.r+16});t.textContent=n.t;g.append(t);
-const s=el('text',{x:n.x,y:n.y+n.r+29,class:'sub'});s.textContent=n.sub;g.append(s);
-g.addEventListener('click',()=>select(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.id)}});svg.append(g)});
-function deg(id){return E.filter(e=>e[0]===id||e[1]===id).length}
-function select(id){const n=byId[id];document.querySelectorAll('.node').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
-document.getElementById('p-k').textContent='graphify explain "'+n.t+'"';
-document.getElementById('p-t').textContent=n.t;document.getElementById('p-d').textContent=n.d;
-document.getElementById('p-src').textContent=n.sub;document.getElementById('p-com').textContent=n.com;
-document.getElementById('p-deg').textContent=deg(id)+(id==='api'?' (contoh 10 node; README asli 47)':' (contoh 10 node)');
-document.getElementById('p-conn').innerHTML=E.filter(e=>e[0]===id||e[1]===id).map(e=>{
-const out=e[0]===id,other=byId[out?e[1]:e[0]];
-return (out?'--&gt; ':'&lt;-- ')+other.t+' ['+e[2]+'] <span class="tag">'+e[3]+'</span>'}).join('\n')||'(tidak ada koneksi tampil)'}
-function applyFilter(){const show={kode:document.getElementById('f-kode').checked,dok:document.getElementById('f-dok').checked,sql:document.getElementById('f-sql').checked};
-const q=document.getElementById('q').value.trim().toLowerCase();
-document.querySelectorAll('.node').forEach(g=>{const n=byId[g.dataset.id];
-const hit=!q||(n.t+' '+n.sub+' '+n.d).toLowerCase().includes(q);
-g.classList.toggle('dim',!show[n.kind]||!hit)});
-const hit=n=>!q||(n.t+' '+n.sub+' '+n.d).toLowerCase().includes(q);
-document.querySelectorAll('.edge').forEach(g=>{const A=byId[g.dataset.a],B=byId[g.dataset.b];
-g.classList.toggle('dim',!show[A.kind]||!show[B.kind]||!hit(A)||!hit(B))})}
-['f-kode','f-dok','f-sql'].forEach(id=>document.getElementById(id).addEventListener('change',applyFilter));
-document.getElementById('q').addEventListener('input',applyFilter);
-document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{
-document.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('on',x===b));
-if(b.dataset.q==='auth'){select('auth');document.getElementById('q').value='';applyFilter();
-document.getElementById('p-k').textContent='graphify query "what connects auth to the database?"';
-document.getElementById('p-d').textContent='Subgraph terlingkup: AuthMiddleware → tabel sessions (INFERRED), AuthMiddleware → UserService → DatabasePool → tabel users/sessions. Query menjawab dari graph.json, bukan membaca ulang file.'}
-else{select('api');document.getElementById('p-k').textContent='graphify path "APIRouter" "tabel sessions"';
-document.getElementById('p-d').textContent='Shortest path (2 hops): APIRouter --uses--> AuthMiddleware --queries--> tabel sessions. Keyakinan keseluruhan = mata rantai terlemah: INFERRED.'}}));
-select('api');
-</script></body></html>
+'use strict';
+/* ---------- Data contoh (buatan, deterministik) ----------
+   Nama komunitas + urutan + proporsi count mengikuti legenda hero README
+   (APIRouter 96, SecurityBase 71, v2 56, ...), diskalakan ~0,45x.
+   Jangkar persis README: explain APIRouter (routing.py L2210, Degree 47,
+   koneksi RequestValidationError/Dependant/.get()/__init__.py) dan
+   path FastAPI -> DefaultPlaceholder <- get_request_handler() -> ModelField (3 hops). */
+const COMMUNITY_COLORS = ["#4E79A7","#F28E2B","#E15759","#76B7B2","#59A14F","#EDC948","#B07AA1","#FF9DA7","#9C755F","#BAB0AC"];
+const COMMUNITIES = [
+  {label:'APIRouter', count:44, file:'routing.py', names:['APIRoute','APIWebSocketRoute','Dependant','.get()','.post()','.put()','.delete()','.patch()','.options()','.head()','.websocket()','.include_router()','.add_api_route()','.add_api_websocket_route()','get_dependant()','solve_dependencies()','get_body_field()','validate_body()','serialize_response()','request_response()','websocket_session()','Route','WebSocketRoute','Mount','Router','lifespan()','middleware_stack','exception_handlers','on_startup','on_shutdown','deprecated','operation_id','generate_unique_id()','get_openapi_operation()','add_route()','host','routes','prefix','tags','dependencies','responses','callbacks']},
+  {label:'SecurityBase', count:33, file:'security/base.py', names:['OAuth2','OAuth2PasswordBearer','OAuth2AuthorizationCodeBearer','APIKeyHeader','APIKeyQuery','APIKeyCookie','HTTPBasic','HTTPBearer','HTTPDigest','OpenIdConnect','SecurityScopes','HTTPAuthorizationCredentials','HTTPBasicCredentials','get_authorization_scheme_param()','__call__()','auto_error','scheme_name','model','flows','tokenUrl','refreshUrl','scopes','authorizationUrl','bearerFormat','openapi_security','Security','Depends','security_requirements','oauth2_scheme','api_key','credentials']},
+  {label:'v2', count:26, file:'_compat/v2.py', names:['BaseModel','Field','ConfigDict','RootModel','TypeAdapter','ValidationError','create_model()','model_fields','model_validate()','model_dump()','annotation','required','default','alias','exclude_unset','by_alias','mode','from_attributes','json_schema','core_schema','pydantic_version','V1','V2','compat','shim','deprecated_fields']},
+  {label:'FastAPIDeprecationWarning', count:22, file:'exceptions.py', names:['FastAPIError','RequestValidationError','ResponseValidationError','WebSocketRequestValidationError','validation_errors','WebSocketException','StarletteHTTPException','validation_exception_handler()','http_exception_handler()','errors()','detail','status_code','headers','reason','code','warnings','warn()','stacklevel','message','category']},
+  {label:'FastAPI', count:21, file:'applications.py', names:['__init__.py','DefaultPlaceholder','get_request_handler()','.add_middleware()','.exception_handler()','.middleware()','.on_event()','.get_openapi()','openapi()','setup()','build_middleware_stack()','title','version','summary','description','docs_url','redoc_url','openapi_url','root_path','servers']},
+  {label:'BaseModelWithConfig', count:18, file:'utils.py', names:['create_cloned_field','create_response_field()','get_typed_signature()','get_typed_return_annotation()','get_annotation()','is_body_param()','get_path_param_names()','generate_operation_id_for_path()','deep_dict_update()','get_value_or_default()','clone_field','field_info','extra','populate_by_name','arbitrary_types_allowed','from_orm','orm_mode']},
+  {label:'Scope', count:14, file:'datastructures.py', names:['URL','URLPath','Headers','QueryParams','FormData','UploadFile','State','Address','Default','Placeholder','scope','receive','send','type','path','raw_path','query_string','server']},
+  {label:'HTTPException', count:14, file:'exceptions.py', names:['status','HTTP_404_NOT_FOUND','HTTP_422_UNPROCESSABLE_ENTITY','HTTP_401_UNAUTHORIZED','HTTP_403_FORBIDDEN','HTTP_500_INTERNAL_SERVER_ERROR','HTTP_201_CREATED','HTTP_204_NO_CONTENT','HTTP_307_TEMPORARY_REDIRECT','HTTP_400_BAD_REQUEST','HTTP_405_METHOD_NOT_ALLOWED','HTTP_409_CONFLICT','HTTP_429_TOO_MANY_REQUESTS']},
+  {label:'models', count:13, file:'params.py', names:['ModelField','Param','Path','Query','Header','Cookie','Body','Form','File','FieldInfo','ParamTypes','embed','media_type']},
+  {label:'lenient issubclass()', count:10, file:'utils.py', names:['issubclass','get_origin()','get_args()','Annotated','Union','Optional','Literal','Sequence','Mapping']},
+];
+/* Node khusus: hanya edge tetap di bawah, dikecualikan dari edge acak,
+   supaya path README tetap 3 hops dan degree APIRouter bisa tepat 47. */
+const FIXED = {
+  'FastAPI': [['uses','DefaultPlaceholder','EXTRACTED'],['uses','APIRouter','EXTRACTED'],['imports','SecurityBase','EXTRACTED']],
+  'get_request_handler()': [['references','DefaultPlaceholder','EXTRACTED'],['references','ModelField','EXTRACTED']],
+  'APIRouter': [['uses','RequestValidationError','INFERRED'],['uses','Dependant','INFERRED'],['method','.get()','EXTRACTED']],
+  '__init__.py': [['imports','APIRouter','EXTRACTED']],
+};
+const PROTECTED = new Set(['FastAPI','DefaultPlaceholder','get_request_handler()','ModelField']);
+const NO_RANDOM = new Set([...PROTECTED, 'docs_url', 'FieldInfo', 'embed', 'solve_dependencies()']);
+const RELATIONS = ['calls','uses','references','imports','inherits','method'];
+
+let seed = 27692;
+function rnd(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+function pick(arr){ return arr[Math.floor(rnd() * arr.length)]; }
+
+const RAW_NODES = [], RAW_EDGES = [], LEGEND = [];
+const byLabel = new Map(), edgeKeys = new Set();
+function addEdge(from, to, relation, confidence){
+  if (from === to) return false;
+  const k = from + '>' + to;
+  if (edgeKeys.has(k) || edgeKeys.has(to + '>' + from)) return false;
+  edgeKeys.add(k);
+  RAW_EDGES.push({from, to, relation, confidence});
+  return true;
+}
+COMMUNITIES.forEach((c, cid) => {
+  const labels = [c.label, ...c.names].slice(0, c.count);
+  c.labels = labels;
+  labels.forEach(label => {
+    const node = {id: label, label, community: cid, community_name: c.label,
+      source_file: label === 'APIRouter' ? 'routing.py L2210' : c.file,
+      file_type: label.endsWith('.py') ? 'code' : (label[0] === '.' || label.endsWith('()') ? 'function' : 'class')};
+    RAW_NODES.push(node); byLabel.set(label, node);
+  });
+  LEGEND.push({cid, color: COMMUNITY_COLORS[cid], label: c.label, count: labels.length});
+});
+Object.entries(FIXED).forEach(([from, list]) => list.forEach(([rel, to, conf]) => addEdge(from, to, rel, conf)));
+COMMUNITIES.forEach(c => {
+  const hub = c.label;
+  const free = c.labels.filter(l => !NO_RANDOM.has(l));
+  c.labels.slice(1).forEach(label => {
+    if (NO_RANDOM.has(label)) return;
+    // hub-and-spoke + rantai intra-komunitas, seperti cluster hero
+    if (rnd() < 0.62) addEdge(hub, label, pick(RELATIONS), rnd() < 0.72 ? 'EXTRACTED' : 'INFERRED');
+    else addEdge(pick(free), label, pick(RELATIONS), rnd() < 0.72 ? 'EXTRACTED' : 'INFERRED');
+    if (rnd() < 0.55) addEdge(label, pick(free), pick(RELATIONS), rnd() < 0.6 ? 'EXTRACTED' : 'INFERRED');
+  });
+});
+/* Edge lintas komunitas */
+for (let i = 0; i < 170; i++){
+  const a = pick(RAW_NODES).label, b = pick(RAW_NODES).label;
+  if (NO_RANDOM.has(a) || NO_RANDOM.has(b)) continue;
+  if (byLabel.get(a).community === byLabel.get(b).community) continue;
+  addEdge(a, b, pick(RELATIONS), rnd() < 0.55 ? 'EXTRACTED' : 'INFERRED');
+}
+/* Daun khusus untuk node path agar tidak ada jalan pintas */
+[['DefaultPlaceholder','docs_url'],['ModelField','FieldInfo'],['ModelField','embed'],['get_request_handler()','solve_dependencies()']]
+  .forEach(([a,b]) => { if (byLabel.has(b)) addEdge(a, b, 'references', 'INFERRED'); });
+/* Degree APIRouter tepat 47 seperti explain di README */
+function degreeOf(id){ return RAW_EDGES.filter(e => e.from === id || e.to === id).length; }
+const pool = RAW_NODES.map(n => n.label).filter(l => !NO_RANDOM.has(l) && l !== 'APIRouter');
+for (let i = pool.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+for (const label of pool){ if (degreeOf('APIRouter') >= 47) break; addEdge('APIRouter', label, pick(RELATIONS), rnd() < 0.6 ? 'EXTRACTED' : 'INFERRED'); }
+RAW_NODES.forEach(n => { n.degree = degreeOf(n.id); });
+document.getElementById('stats').textContent =
+  RAW_NODES.length + ' nodes · ' + RAW_EDGES.length + ' edges · ' + COMMUNITIES.length + ' communities';
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+if (typeof vis === 'undefined') {
+  document.getElementById('cdn-error').style.display = 'flex';
+} else {
+  const maxDeg = Math.max(...RAW_NODES.map(n => n.degree), 1);
+  const nodesDS = new vis.DataSet(RAW_NODES.map((n, i) => ({
+    id: n.id, label: n.label,
+    color: {background: COMMUNITY_COLORS[n.community], border: COMMUNITY_COLORS[n.community],
+            highlight: {background: '#ffffff', border: COMMUNITY_COLORS[n.community]}},
+    size: Math.round((10 + 30 * (n.degree / maxDeg)) * 10) / 10,
+    font: {size: n.degree >= maxDeg * 0.15 ? 12 : 0, color: '#ffffff'},
+    title: n.label,
+    x: 30 * Math.sqrt(i) * Math.cos(i * 2.4),
+    y: 30 * Math.sqrt(i) * Math.sin(i * 2.4),
+    community: n.community, community_name: n.community_name,
+    source_file: n.source_file, file_type: n.file_type, degree: n.degree,
+  })));
+  const edgesDS = new vis.DataSet(RAW_EDGES.map((e, i) => ({
+    id: i, from: e.from, to: e.to, label: '',
+    title: e.relation + ' [' + e.confidence + ']',
+    dashes: e.confidence !== 'EXTRACTED',
+    width: e.confidence === 'EXTRACTED' ? 2 : 1,
+    color: {opacity: e.confidence === 'EXTRACTED' ? 0.7 : 0.35},
+    arrows: {to: {enabled: true, scaleFactor: 0.5}},
+  })));
+  const container = document.getElementById('graph');
+  const network = new vis.Network(container, {nodes: nodesDS, edges: edgesDS}, {
+    physics: {enabled: true, solver: 'forceAtlas2Based',
+      forceAtlas2Based: {gravitationalConstant: -60, centralGravity: 0.005, springLength: 120,
+        springConstant: 0.08, damping: 0.4, avoidOverlap: 0.8},
+      stabilization: {iterations: 200, fit: true}},
+    interaction: {hover: true, tooltipDelay: 100, hideEdgesOnDrag: true, navigationButtons: false, keyboard: false},
+    nodes: {shape: 'dot', borderWidth: 1.5},
+    edges: {smooth: {type: 'continuous', roundness: 0.2}, selectionWidth: 3},
+  });
+  network.once('stabilizationIterationsDone', () => {
+    network.setOptions({physics: {enabled: false}});
+    /* Deviasi demo: graph.html asli mulai kosong; demo langsung memilih APIRouter
+       supaya panel Node Info terlihat bekerja. */
+    network.selectNodes(['APIRouter']);
+    showInfo('APIRouter');
+  });
+
+  /* Theme Light/Dark/System, persisten (perilaku graph.html asli) */
+  const THEME_KEY = 'graphify-theme';
+  const themeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  let themeLabelColor = '#ffffff';
+  function themePref(){
+    let p = null;
+    try { p = localStorage.getItem(THEME_KEY); } catch (e) {}
+    return (p === 'light' || p === 'dark' || p === 'system') ? p : null;
+  }
+  function applyTheme(pref){
+    const t = pref === 'light' ? 'light' : (pref === 'system' && themeMQ && themeMQ.matches) ? 'light' : 'dark';
+    const root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    document.querySelectorAll('[data-theme-choice]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeChoice === (pref || 'dark')));
+    });
+    const labelColor = getComputedStyle(root).getPropertyValue('--node-label').trim();
+    if (labelColor && labelColor !== themeLabelColor){
+      themeLabelColor = labelColor;
+      nodesDS.update(nodesDS.get().map(n => ({id: n.id, font: Object.assign({}, n.font, {color: labelColor})})));
+    }
+  }
+  document.querySelectorAll('[data-theme-choice]').forEach(b => {
+    b.addEventListener('click', () => {
+      try { localStorage.setItem(THEME_KEY, b.dataset.themeChoice); } catch (e) {}
+      applyTheme(b.dataset.themeChoice);
+    });
+  });
+  if (themeMQ && themeMQ.addEventListener)
+    themeMQ.addEventListener('change', () => { if (themePref() === 'system') applyTheme('system'); });
+  applyTheme(themePref());
+
+  function showInfo(nodeId){
+    const n = nodesDS.get(nodeId);
+    if (!n) return;
+    const neighborIds = network.getConnectedNodes(nodeId);
+    const neighborItems = neighborIds.map(nid => {
+      const nb = nodesDS.get(nid);
+      const color = nb ? nb.color.background : '#555';
+      return '<span class="neighbor-link" style="border-left-color:' + esc(color) + '" data-nid="' + esc(nid) + '">' + esc(nb ? nb.label : nid) + '</span>';
+    }).join('');
+    let html = '<div class="field"><b>' + esc(n.label) + '</b></div>';
+    html += '<div class="field">Type: ' + esc(n.file_type || 'unknown') + '</div>';
+    html += '<div class="field">Community: ' + esc(n.community_name || '') + '</div>';
+    html += '<div class="field">Source: ' + esc(n.source_file || '-') + '</div>';
+    html += '<div class="field">Degree: ' + n.degree + '</div>';
+    if (neighborIds.length)
+      html += '<div class="field" style="margin-top:8px;color:var(--text-2);font-size:11px">Neighbors (' + neighborIds.length + ')</div><div id="neighbors-list">' + neighborItems + '</div>';
+    document.getElementById('info-content').innerHTML = html;
+  }
+  function focusNode(nodeId){
+    network.focus(nodeId, {scale: 1.4, animation: true});
+    network.selectNodes([nodeId]);
+    showInfo(nodeId);
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('.neighbor-link');
+    if (el && el.dataset.nid !== undefined) focusNode(el.dataset.nid);
+  });
+  let hoveredNodeId = null;
+  network.on('hoverNode', params => { hoveredNodeId = params.node; container.style.cursor = 'pointer'; });
+  network.on('blurNode', () => { hoveredNodeId = null; container.style.cursor = 'default'; });
+  container.addEventListener('click', () => {
+    if (hoveredNodeId !== null){ showInfo(hoveredNodeId); network.selectNodes([hoveredNodeId]); }
+  });
+  network.on('click', params => {
+    if (params.nodes.length > 0) showInfo(params.nodes[0]);
+    else if (hoveredNodeId === null)
+      document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
+  });
+
+  const searchInput = document.getElementById('search');
+  const searchResults = document.getElementById('search-results');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase().trim();
+    searchResults.innerHTML = '';
+    if (!q){ searchResults.style.display = 'none'; return; }
+    const matches = RAW_NODES.filter(n => n.label.toLowerCase().includes(q)).slice(0, 20);
+    if (!matches.length){ searchResults.style.display = 'none'; return; }
+    searchResults.style.display = 'block';
+    matches.forEach(n => {
+      const el = document.createElement('div');
+      el.className = 'search-item';
+      el.textContent = n.label;
+      el.style.borderLeft = '3px solid ' + COMMUNITY_COLORS[n.community];
+      el.style.paddingLeft = '8px';
+      el.onclick = () => {
+        network.focus(n.id, {scale: 1.5, animation: true});
+        network.selectNodes([n.id]);
+        showInfo(n.id);
+        searchResults.style.display = 'none';
+        searchInput.value = '';
+      };
+      searchResults.appendChild(el);
+    });
+  });
+  document.addEventListener('click', e => {
+    if (!searchResults.contains(e.target) && e.target !== searchInput)
+      searchResults.style.display = 'none';
+  });
+
+  const hiddenCommunities = new Set();
+  const selectAllCb = document.getElementById('select-all-cb');
+  function updateSelectAllState(){
+    selectAllCb.checked = hiddenCommunities.size === 0;
+    selectAllCb.indeterminate = hiddenCommunities.size > 0 && hiddenCommunities.size < LEGEND.length;
+  }
+  selectAllCb.addEventListener('change', () => {
+    const hide = !selectAllCb.checked;
+    document.querySelectorAll('.legend-item').forEach(item => item.classList.toggle('dimmed', hide));
+    document.querySelectorAll('.legend-cb').forEach(cb => { cb.checked = !hide; });
+    LEGEND.forEach(c => hide ? hiddenCommunities.add(c.cid) : hiddenCommunities.delete(c.cid));
+    nodesDS.update(RAW_NODES.map(n => ({id: n.id, hidden: hide})));
+    updateSelectAllState();
+  });
+  const legendEl = document.getElementById('legend');
+  LEGEND.forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.dataset.community = String(c.cid);
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.className = 'legend-cb'; cb.checked = true;
+    cb.setAttribute('aria-label', 'Toggle ' + c.label);
+    cb.addEventListener('change', e => {
+      e.stopPropagation();
+      if (cb.checked){ hiddenCommunities.delete(c.cid); item.classList.remove('dimmed'); }
+      else { hiddenCommunities.add(c.cid); item.classList.add('dimmed'); }
+      nodesDS.update(RAW_NODES.filter(n => n.community === c.cid).map(n => ({id: n.id, hidden: !cb.checked})));
+      updateSelectAllState();
+    });
+    const dot = document.createElement('div');
+    dot.className = 'legend-dot'; dot.style.background = c.color;
+    const label = document.createElement('span');
+    label.className = 'legend-label'; label.textContent = c.label; label.title = c.label;
+    const count = document.createElement('span');
+    count.className = 'legend-count'; count.textContent = c.count; count.title = c.count + ' nodes';
+    item.append(cb, dot, label, count);
+    item.onclick = e => {
+      if (e.target === cb) return;
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event('change'));
+    };
+    legendEl.appendChild(item);
+  });
+  /* Grip urut-ulang legenda (drag / tombol panah), persisten — perilaku graph.html asli */
+  (function enableLegendReordering(legend){
+    const rows = Array.from(legend.children);
+    const key = 'graphify-legend-order:' + location.pathname;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(saved)){
+        const remaining = new Map(rows.map(row => [row.dataset.community, row]));
+        for (const id of saved) if (remaining.has(id)){ legend.append(remaining.get(id)); remaining.delete(id); }
+        for (const row of remaining.values()) legend.append(row);
+      }
+    } catch (_) {}
+    function move(row, before){
+      legend.insertBefore(row, before);
+      try { localStorage.setItem(key, JSON.stringify(Array.from(legend.children, i => i.dataset.community))); } catch (_) {}
+    }
+    let dragged = null;
+    for (const row of rows){
+      const grip = document.createElement('button');
+      grip.type = 'button'; grip.className = 'legend-grip';
+      grip.title = 'Drag to reorder, or use the up and down arrow keys';
+      grip.setAttribute('aria-label', 'Move ' + row.querySelector('.legend-label').textContent);
+      grip.textContent = '↕'; grip.draggable = true;
+      grip.addEventListener('click', e => e.stopPropagation());
+      grip.addEventListener('keydown', e => {
+        const up = e.key === 'ArrowUp', down = e.key === 'ArrowDown';
+        if (!up && !down) return;
+        e.preventDefault();
+        if (up && row.previousElementSibling) move(row, row.previousElementSibling);
+        if (down && row.nextElementSibling) move(row, row.nextElementSibling.nextElementSibling);
+        grip.focus();
+      });
+      grip.addEventListener('dragstart', e => {
+        dragged = row;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', row.dataset.community);
+      });
+      grip.addEventListener('dragend', () => { dragged = null; });
+      row.addEventListener('dragover', e => { if (dragged) e.preventDefault(); });
+      row.addEventListener('drop', e => {
+        if (!dragged || dragged === row) return;
+        e.preventDefault();
+        const rect = row.getBoundingClientRect();
+        move(dragged, e.clientY < rect.top + rect.height / 2 ? row : row.nextElementSibling);
+        dragged = null;
+      });
+      row.prepend(grip);
+    }
+  })(legendEl);
+
+  /* Overlay demo: explain + path dihitung nyata dari data graph di atas (BFS) */
+  const out = document.getElementById('demo-out');
+  function adjacency(){
+    const adj = new Map(RAW_NODES.map(n => [n.id, []]));
+    RAW_EDGES.forEach(e => { adj.get(e.from).push(e); adj.get(e.to).push(e); });
+    return adj;
+  }
+  document.getElementById('btn-explain').addEventListener('click', () => {
+    focusNode('APIRouter');
+    const conns = RAW_EDGES.filter(e => e.from === 'APIRouter' || e.to === 'APIRouter').slice(0, 4)
+      .map(e => '  ' + (e.from === 'APIRouter' ? '--> ' + e.to : '<-- ' + e.from) + ' [' + e.relation + '] [' + e.confidence + ']');
+    out.style.display = 'block';
+    out.textContent = '$ graphify explain "APIRouter"\nNode: APIRouter\n  Source: routing.py L2210\n  Community: APIRouter\n  Degree: ' +
+      degreeOf('APIRouter') + '\nConnections (' + degreeOf('APIRouter') + '):\n' + conns.join('\n') + '\n  ...';
+  });
+  document.getElementById('btn-path').addEventListener('click', () => {
+    const adj = adjacency(), prev = new Map([['FastAPI', null]]), queue = ['FastAPI'];
+    while (queue.length){
+      const cur = queue.shift();
+      if (cur === 'ModelField') break;
+      for (const e of adj.get(cur)){
+        const next = e.from === cur ? e.to : e.from;
+        if (!prev.has(next)){ prev.set(next, {from: cur, edge: e}); queue.push(next); }
+      }
+    }
+    const path = [];
+    for (let cur = 'ModelField'; cur; cur = prev.get(cur) && prev.get(cur).from) path.unshift(cur);
+    let text = 'Shortest path (' + (path.length - 1) + ' hops):\n  ';
+    let weakest = 'EXTRACTED';
+    for (let i = 0; i < path.length - 1; i++){
+      const e = RAW_EDGES.find(x => (x.from === path[i] && x.to === path[i+1]) || (x.from === path[i+1] && x.to === path[i]));
+      if (e.confidence !== 'EXTRACTED') weakest = 'INFERRED';
+      text += path[i] + (e.from === path[i] ? ' --' + e.relation + '--> ' : ' <--' + e.relation + '-- ');
+    }
+    text += path[path.length - 1] + '\nConfidence (weakest hop): ' + weakest;
+    out.style.display = 'block';
+    out.textContent = '$ graphify path "FastAPI" "ModelField"\n' + text;
+    network.selectNodes(path);
+    showInfo('ModelField');
+    network.fit({nodes: path, animation: true});
+  });
+  document.getElementById('btn-fit').addEventListener('click', () => network.fit({animation: true}));
+  window.__graphifyDemo = {RAW_NODES, RAW_EDGES, degreeOf};
+}
+</script>
+</body>
+</html>

@@ -65,3 +65,59 @@ diambil dari demo lokal dengan Chromium headless.
 
 **1:1 dengan deviasi tercatat** — isi dan parameter kunci setia pada SKILL.md yang
 dibaca; runtime/aset sumber diganti replikasi orisinal yang dinyatakan terbuka.
+
+## Gelombang 4 web-ui (2026-12-16)
+
+SKILL.md asli di-fetch ulang dari
+https://github.com/julianromli/ai-skills/tree/main/skills/collapsible-sidebar
+[VERIFIED 2026-12-16]. Parameter resep yang diterapkan persis di demo baru:
+lebar sidebar transisi 200ms `cubic-bezier(0.23,1,0.32,1)` + `overflow:hidden`;
+label di `<span class="label">` terpisah dari ikon (ikon tidak bergerak/memudar);
+`.label` transisi `opacity 150ms ease-out, display 150ms allow-discrete`
+(durasi sama); `@starting-style` sesudah rule dasar; baris 32px desktop /
+44px sentuh + `white-space:nowrap`; toggle `<button aria-expanded
+aria-controls>` dengan label berubah; `aria-label` tiap tautan + tooltip
+nyata di rel ikon; `:focus-visible` terlihat; `prefers-reduced-motion`
+mematikan transisi; hover di dalam `@media (hover:hover)`. Sumber pola
+sebagaimana dicatat skill: @nonzeroexitcode (Daniel Petho) di Threads;
+contoh sumber normal-vs-allow-discrete diterjemahkan jadi sakelar banding
+`allow-discrete` di topbar demo (implementasi orisinal, bukan salinan).
+
+Demo dibangun ulang jadi app shell utuh "Ruang Arsip" (studio dokumentasi):
+sidebar 232px ↔ rel ikon 64px, grup navigasi + badge (jadi titik di rel),
+tooltip fixed di body (sidebar `overflow:hidden` akan memotong tooltip
+internal), 9 halaman konten realistis (beranda/proyek/inbox/kalender/
+dokumen/analitik/tim/pengaturan/bantuan), palet perintah Ctrl+K,
+Ctrl+B ciut/buka, panah ↑/↓ + Home/End di navigasi, Esc menutup
+drawer/palet/tooltip, drawer mobile ≤820px (272px, scrim, tombol tutup,
+fokus pindah & kembali, label selalu tampil, baris 44px), keadaan ciut
+tersimpan di localStorage.
+
+Verifikasi CDP Chromium headless-shell (sampel tiap frame, sesuai bagian
+Verify skill sumber) [VERIFIED 2026-12-16]:
+- Ciut: `display` tetap `block` sementara opacity 1 → 0,08 (156ms),
+  `display:none` pada 165ms.
+- Buka: opacity mulai 0 → 1 (155ms) lewat `@starting-style`.
+- Sakelar allow-discrete mati: `display:none` di frame pertama (0ms),
+  membuktikan beda tekniknya.
+- Reduced-motion ter-emulasi: durasi transisi label & sidebar `0s`,
+  state berubah seketika.
+- Keyboard terprogram: Ctrl+B toggle dua arah, ArrowDown memindah fokus
+  Beranda→Kotak masuk, Ctrl+K membuka palet, Esc menutupnya; 9 tautan
+  nav semua punya `aria-label`; rel terukur 64px, tooltip di x=74 opacity 1,
+  `aria-expanded=false`; drawer mobile `aria-expanded=true`, scrim
+  menggelapkan piksel latar 244→149.
+
+Screenshot (dilihat satu per satu; defect kbd search terpotong, tooltip
+transparan, tombol wrap, email mepet tepi diperbaiki lalu diambil ulang):
+`docs/screenshots/web-ui-gelombang4/sidebar-expanded-1440x900.png`,
+`sidebar-collapsed-1440x900.png` (tooltip "Proyek" terlihat),
+`sidebar-mobile-drawer-390x844.png`, `sidebar-mobile-390x844.png`.
+`demos/collapsible-sidebar/screenshot.png` diperbarui 1200×800.
+
+Deviasi gelombang 4: lebar 232/64px (skill tidak menetapkan angka lebar;
+contoh lama katalog 216/62), drawer mobile + palet perintah + penyimpanan
+keadaan adalah tambahan app-shell di luar resep skill (skill hanya
+mengatur fade label; bagian "When it does not apply" menyarankan
+`transform` untuk overlay — drawer memakai itu), tooltip kustom
+menggantikan `title` (diizinkan skill: "title (or a real tooltip)").

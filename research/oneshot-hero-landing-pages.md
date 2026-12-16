@@ -102,3 +102,8 @@ parameter diringkas kata sendiri, tidak menyalin kode SKILL.md.
 **1:1 dengan deviasi tercatat** — pipeline, pedoman desain, dan parameter
 scrub/opacity mengikuti SKILL.md yang dibuka penuh; medium hero prosedural
 pengganti video Omni, belum terverifikasi penuh.
+
+
+## Gelombang 4 (2026-12-16)
+
+Sumber README @83a1abe dibaca ulang: skill satu prompt, Nano Banana, video Omni 10 detik, scrub sticky 400vh. Cacat demo lama: preset Nomad/Kyoto hanya mengganti teks, adegan tetap Lumina. Diperbaiki: adegan SVG per preset benar-benar berganti (hydrofoil/laut, mangkuk matcha/kiln) + palet langit, scrub/timing fase scaffold dipertahankan. Deviasi: medium SVG prosedural bukan video Omni; prompt panel simulasi lokal berlabel. Status tetap 1:1 dengan deviasi tercatat.

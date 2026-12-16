@@ -200,6 +200,18 @@ function loop(){
 }
 updateScroll();loop();
 
+var SCENES={
+ lumina:null,
+ nomad:{sky:["#06283d","#0e5a74","#7fd4c1"],art:'<rect y="560" width="1440" height="340" fill="#07394d"/><g stroke="#9fe3d4" stroke-width="5" opacity=".55" fill="none"><path d="M0 640 Q240 610 480 640 T960 640 T1440 640"/><path d="M0 730 Q240 700 480 730 T960 730 T1440 730"/><path d="M0 820 Q240 790 480 820 T960 820 T1440 820"/></g><g transform="translate(720 520)"><path d="M-340 150 Q0 105 380 145 L300 190 Q0 215 -260 185Z" fill="#eef7f4"/><path d="M30 185 L70 330 M-150 330 H260" stroke="#cfe6df" stroke-width="13" stroke-linecap="round"/><path d="M-380 215 Q-180 180 40 210 T460 205" stroke="#dff7ee" stroke-width="8" fill="none" opacity=".85"/></g>'},
+ kyoto:{sky:["#2a2118","#6b4a2f","#d9a05b"],far:"#4a3826",mid:"#33261a",near:"#1d140d",art:'<path d="M0 800 Q480 740 960 790 T1440 780 V900 H0Z" fill="#17100a"/><g transform="translate(720 470) scale(.72)"><path d="M-230 40 Q0 300 230 40 L190 40 Q0 230 -190 40Z" fill="#3f5a3a"/><ellipse cx="0" cy="40" rx="230" ry="42" fill="#7da05c"/><ellipse cx="0" cy="38" rx="190" ry="30" fill="#a8c686"/><path d="M-80 -120 Q-40 -190 -80 -260 M30 -120 Q70 -200 30 -280" stroke="#f3e2c2" stroke-width="10" fill="none" opacity=".55" stroke-linecap="round"/><rect x="-260" y="230" width="520" height="26" rx="8" fill="#241708"/></g>'}
+};
+var ORIGINAL_NEAR=$("layerNear").innerHTML;
+function applyScene(key){
+ var sc=SCENES[key];
+ if(!sc){$("layerFar").style.display="";$("layerMid").style.display="";$("layerNear").innerHTML=ORIGINAL_NEAR;document.querySelectorAll("#layerSky stop")[0].setAttribute("stop-color","#1b2a3a");document.querySelectorAll("#layerSky stop")[1].setAttribute("stop-color","#7a5a44");document.querySelectorAll("#layerSky stop")[2].setAttribute("stop-color","#e8a56b");return;}
+ $("layerFar").style.display="none";$("layerMid").style.display="none";document.querySelectorAll("#layerSky stop").forEach(function(st,i){st.setAttribute("stop-color",sc.sky[i])});
+ $("layerNear").innerHTML='<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+sc.art+'</svg>';
+}
 var PRESETS={
  lumina:{logo:"LUMINA",prompt:"Lumina — bengkel gitar akustik dari cedar reklamasi",
   h:["Gitar dari cedar yang pernah jadi hutan.","Setiap papan dipilih, diketuk, didengarkan.","Satu gitar. Satu hutan. Satu tangan."],
@@ -216,8 +228,8 @@ function applyPreset(key){
   $("logo").textContent=pr.logo;$("promptInput").value=pr.prompt;
   ["h0","h1","h2"].forEach(function(id,i){$(id).textContent=pr.h[i]});
   ["p0","p1","p2"].forEach(function(id,i){$(id).textContent=pr.p[i]});
-  document.querySelectorAll("[data-preset]").forEach(function(b){b.classList.toggle("on",b.dataset.preset===key)});
-  $("promptStatus").textContent="Hero dibangun ulang dari prompt: “"+pr.prompt+"”. Di repo asli langkah ini men-generate referensi Nano Banana + video Omni 10 detik; di demo teks fase diganti lokal. Gulir ke atas untuk scrub.";
+  applyScene(key);document.querySelectorAll("[data-preset]").forEach(function(b){b.classList.toggle("on",b.dataset.preset===key)});
+  $("promptStatus").textContent="Hero dibangun ulang dari prompt: “"+pr.prompt+"”. Di repo asli langkah ini men-generate referensi Nano Banana + video Omni 10 detik; di demo adegan SVG dan teks fase diganti lokal per preset. Gulir ke atas untuk scrub.";
 }
 document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){applyPreset(b.dataset.preset)})});
 $("apply").addEventListener("click",function(){
@@ -233,4 +245,5 @@ $("apply").addEventListener("click",function(){
   document.querySelectorAll("[data-preset]").forEach(function(b){b.classList.remove("on")});
   $("promptStatus").textContent="Prompt kustom diterapkan lokal: “"+v+"”. Gulir ke atas untuk melihat fase hero barunya.";
 });
+var q=new URLSearchParams(location.search).get("preset");if(q&&PRESETS[q])applyPreset(q);
 </script></body></html>

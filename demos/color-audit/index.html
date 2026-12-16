@@ -1,126 +1,560 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Color Audit — demo CSL</title><style>
-:root{--paper:#f7eeee;--ink:#2b1616;--acc:#b3402a;--acc2:#ffb59d;--card:#fffafa;--line:#e3c9c2;--mut:#7a5a52;--stage:#2e0f22;--stageink:#ffeef4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+<title>Color Audit — demo CSL</title>
+<style>
+:root{--paper:#f7f5f0;--ink:#211d19;--mut:#655d52;--acc:#b3401e;--card:#fff;--line:#ddd5c7;--ok:#16794c;--warn:#9a6206;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1240px;margin:auto;padding:20px 28px}header{padding-bottom:4px}
 .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
 .badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:8px 0 6px;line-height:1.05}
+.sub{color:var(--mut);max-width:960px;margin:0}
+.verdict{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--ink);color:#f7f5f0;border-radius:14px;padding:16px 20px;margin-top:18px}
+.verdict .big{font:800 30px Georgia,serif}.verdict .big.block{color:#ffb59d}.verdict .big.approve{color:#8fe3b6}
+.pill{font:700 12px ui-monospace,monospace;border:1px solid #ffffff55;border-radius:99px;padding:4px 12px}
+.verdict p{margin:0;opacity:.85;flex:1;min-width:220px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+.grid .card{margin-top:0}
+.card h2{font-family:Georgia,serif;font-size:22px;margin:0 0 4px}
+.card h3{font:700 12px ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);margin:18px 0 8px}
+.hint{color:var(--mut);font-size:13px;margin:0 0 12px}
+button{font:600 14px system-ui,sans-serif;padding:9px 16px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}button.small{padding:5px 12px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tok{display:grid;grid-template-columns:44px 1.3fr .8fr 1fr 64px 30px;grid-template-areas:"c n h r s d";gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.tok .swin{grid-area:c}.tok .namein{grid-area:n}.tok .hexin{grid-area:h}.tok .role{grid-area:r}.tok .sharewrap{grid-area:s}.tok .del{grid-area:d}
+.tok.head{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-bottom:4px}
+@media(max-width:640px){.tok{grid-template-columns:38px 1fr 78px 28px;grid-template-areas:"c n h d" "c r s d"}.tok.head{display:none}}
+input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+input[type=text],input[type=number],select,textarea{font:13px ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:74px;resize:vertical}
+.del{background:none;border:none;color:var(--bad);font-size:17px;padding:2px;cursor:pointer}
+.meta{font:11px ui-monospace,monospace;color:var(--mut)}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+@media(max-width:640px){.ctx{grid-template-columns:1fr}}
+.ctx label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.ctx input{margin-top:3px;accent-color:var(--acc);width:16px;height:16px;flex:0 0 16px}
+/* preview in-place */
+.prev{border:1px solid var(--line);border-radius:12px;padding:20px;transition:filter .3s}
+.prev.grey{filter:grayscale(1)}
+.prev .cardin{border-radius:10px;padding:16px;margin-top:12px}
+.prev h4{font-family:Georgia,serif;font-size:21px;margin:0 0 4px}
+.prev p{margin:4px 0;font-size:14px}
+.prev .cta{border:none;margin-top:10px}
+.prev .field{border:1.5px solid;border-radius:9px;padding:9px 12px;margin-top:12px;font-size:14px;background:transparent}
+.prev .err{font-size:13px;margin-top:5px;font-weight:600}
+.prev .okb{display:inline-block;border-radius:99px;padding:2px 12px;font-size:12.5px;font-weight:700;margin-top:12px}
+.propbar{display:flex;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.propbar div{display:grid;place-items:center;font:700 11px ui-monospace,monospace;text-align:center;padding:2px;transition:flex .4s}
+.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pair select{width:auto;flex:1;min-width:130px}
+.ratio{font:800 40px ui-monospace,monospace;line-height:1}
+.aa{font:700 11px ui-monospace,monospace;border-radius:99px;padding:3px 10px;border:1.5px solid}
+.aa.pass{color:var(--ok);border-color:var(--ok)}.aa.fail{color:var(--bad);border-color:var(--bad)}
+.swprev{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:700 10.5px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.scrollx{overflow-x:auto}
+td .dot{display:inline-block;width:13px;height:13px;border-radius:4px;border:1px solid #0003;vertical-align:-2px;margin-right:6px}
+.sev{font:800 11px ui-monospace,monospace;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.sev.HIGH{background:#f9dedb;color:var(--bad)}.sev.MEDIUM{background:#f6e8c8;color:var(--warn)}.sev.LOW{background:#e6e1d5;color:var(--mut)}
+.code{font:800 12px ui-monospace,monospace;color:var(--acc)}
+.wheelwrap{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center}
+@media(max-width:640px){.wheelwrap{grid-template-columns:1fr;justify-items:center}}
+.ramp{display:grid;grid-template-columns:repeat(10,1fr);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+@media(max-width:640px){.ramp{grid-template-columns:repeat(5,1fr)}}
+.ramp div{padding:26px 4px 6px;font:700 10px ui-monospace,monospace;text-align:center}
+.note{font-size:13px;color:var(--mut);line-height:1.6}
+.note a,footer a{color:var(--acc)}
+footer{color:var(--mut);font-size:13px;line-height:1.65;padding-top:4px}
+.empty{border:1.5px dashed var(--ok);color:var(--ok);border-radius:12px;padding:16px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Color Audit</h1><p class="sub">Mengaudit pemakaian warna layar/codebase terhadap checklist &quot;Color for Designers&quot; Isaac: tangkap halaman dengan agent-browser, ukur greyscale, 60-30-10, skala 50-900, disiplin merah/hijau, kontras, dan state, lalu laporkan per tingkat keparahan dengan lembar beranotasi. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Checklist &quot;Color for Designers&quot; · terukur</div>
-<h2>Proporsi 60-30-10, bukan selera</h2>
+<h1>Color Audit</h1>
+<p class="sub">Auditor warna yang benar-benar menghitung, mengikuti checklist &ldquo;Color for Designers&rdquo; Isaac seperti di skill sumber: edit palet/token di bawah, kontras WCAG, harmoni hue, duplikat, dan inkonsistensi nama token dihitung ulang live, lalu dilaporkan per severity (HIGH/MEDIUM/LOW) dengan vonis <b>Block/Approve</b>. Heuristik seperti 60-30-10 tidak pernah HIGH, sesuai skill.</p>
+<div class="verdict" role="status" aria-live="polite">
+  <span class="big block" id="verdict">Block</span>
+  <span class="pill" id="c-high">HIGH 0</span><span class="pill" id="c-med">MEDIUM 0</span><span class="pill" id="c-low">LOW 0</span>
+  <p id="verdict-why"></p>
+</div></header>
 
-<div class="sw" id="target"><div style="flex:60;background:#e8e2d4;color:#1c1a17">Netral<br>60%</div><div style="flex:30;background:#31435c;color:#f4efe4">Brand<br>30%</div><div style="flex:10;background:#c2410c;color:#ffffff">Aksen<br>10%</div></div><div class="items cols2"><div class="item"><span class="n">1</span><div><b>Uji greyscale</b><span>hierarki harus tetap terbaca tanpa warna</span></div></div><div class="item"><span class="n">2</span><div><b>Satu warna klik</b><span>hanya satu warna untuk elemen interaktif</span></div></div><div class="item"><span class="n">3</span><div><b>State lengkap</b><span>hover/pressed/focus/disabled + dark mode</span></div></div><div class="item"><span class="n">4</span><div><b>Kontras terukur</b><span>bukan kira-kira; sinyal tidak hanya warna</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main>
+<div class="grid">
+<section class="card" aria-label="Editor palet">
+  <h2>1 · Palet / token yang diaudit</h2>
+  <p class="hint">Ubah nama, hex, peran (job), atau porsi area %. Semua cek di halaman ini membaca tabel ini, bukan contoh statis.</p>
+  <div class="rowbtns">
+    <button type="button" class="small ghost" id="preset-bad">Preset: dashboard bermasalah</button>
+    <button type="button" class="small ghost" id="preset-clean">Preset: palet bersih</button>
+    <button type="button" class="small" id="add-tok">+ Token</button>
+  </div>
+  <div class="tok head"><span>Warna</span><span>Nama token</span><span>Hex</span><span class="role">Peran (job)</span><span class="sharewrap">Area %</span><span></span></div>
+  <div id="tokens"></div>
+  <h3>Impor token CSS</h3>
+  <p class="hint">Tempel deklarasi <span class="meta">--nama: #hex;</span> dari codebase. Peran ditebak dari nama, lalu bisa dikoreksi di tabel.</p>
+  <textarea id="import-css" aria-label="Tempel token CSS" placeholder="--bg: #ffffff;&#10;--text-muted: #767676;&#10;--action: #1d4ed8;"></textarea>
+  <div class="rowbtns"><button type="button" class="small" id="do-import">Impor &amp; audit</button>
+  <button type="button" class="small ghost" id="copy-css">Salin token sebagai CSS</button><span class="meta" id="copy-msg"></span></div>
+  <h3>Konteks layar (yang tidak terlihat dari swatch)</h3>
+  <div class="ctx" id="ctx"></div>
+  <h3>Warna bayangan</h3>
+  <div class="pair"><input type="color" id="shadow" value="#000000" aria-label="Warna bayangan">
+  <span class="meta" id="shadow-hex">#000000 — TINTSHADOW: bayangan hitam murni di samping brand berwarna = temuan LOW.</span></div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Setup sekali (±10 detik)</li><li>Tangkap halaman terang + gelap via agent-browser</li><li>Ukur: greyscale, proporsi, skala, peran warna</li><li>Cek state interaktif dan kontras</li><li>Laporkan temuan per severity + lembar beranotasi</li></ol>
-<div class="note"><b>Contoh pakai.</b> Audit dashboard: aksen oranye ternyata dipakai juga untuk teks non-klik sehingga sinyal klik melemah.</div>
-<div class="note"><b>Deviasi demo.</b> Skrip audit sumber tidak dijalankan; demo menampilkan proporsi 60-30-10 dan pemeriksaan intinya secara interaktif.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
+
+<section class="card" aria-label="Pratinjau dan kontras">
+  <h2>2 · Nilai di tempatnya (INPLACE)</h2>
+  <p class="hint">Mock layar dirender dari token peran background/surface/text/clickable/error di tabel. Bukan swatch lepas.</p>
+  <div class="rowbtns">
+    <button type="button" class="small ghost" id="tgl-grey" aria-pressed="false">Uji greyscale</button>
+    <button type="button" class="small ghost" id="tgl-dark" aria-pressed="false">Pratinjau gelap turunan</button>
+  </div>
+  <div class="prev" id="preview"></div>
+  <h3>Proporsi terukur (PROP 60-30-10)</h3>
+  <div class="propbar" id="propbar"></div>
+  <p class="meta" id="prop-meta"></p>
+  <h3>Kontras WCAG live (CONTRAST)</h3>
+  <div class="pair">
+    <select id="fg" aria-label="Warna teks"></select><span class="meta">di atas</span>
+    <select id="bg" aria-label="Warna latar"></select>
+  </div>
+  <div class="swprev" id="pair-prev">
+    <div class="ratio" id="ratio">–</div>
+    <p style="margin:6px 0">Teks contoh 16px dan <b style="font-size:20px">teks besar 20px tebal</b> pada pasangan ini.</p>
+    <span class="aa" id="aa-normal">AA normal 4.5:1</span> <span class="aa" id="aa-large">AA besar 3:1</span> <span class="aa" id="aaa">AAA 7:1</span>
+    <p class="meta" id="pair-fix"></p>
+  </div>
+  <p class="note">Uji hitungan terpasang: <span class="meta" id="selftest"></span> Rumus luminans relatif WCAG 2.x (linearisasi sRGB, 0.2126R+0.7152G+0.0722B), rasio (L1+0.05)/(L2+0.05).</p>
+</section>
+</div>
+
+<section class="card" aria-label="Matriks kontras">
+  <h2>3 · Matriks kontras teks × permukaan</h2>
+  <p class="hint">Setiap token berperan text/clickable/status/accent diuji terhadap background/surface. Ambang skill: &lt;4.5:1 teks normal, &lt;3:1 teks besar.</p>
+  <div class="scrollx"><table id="matrix"><thead><tr><th>Teks</th><th>Di atas</th><th>Rasio</th><th>AA normal</th><th>AA besar</th><th>Perbaikan terdekat (geser L)</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<div class="grid">
+<section class="card" aria-label="Harmoni">
+  <h2>4 · Harmoni &amp; keluarga hue (BRAND/CLICK/STATUS)</h2>
+  <p class="hint">Titik = token kromatik (chroma OKLCH ≥ 0.04) pada roda hue OKLCH. Keluarga dihitung dengan celah &gt;30°.</p>
+  <div class="wheelwrap"><svg id="wheel" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Roda hue token"></svg>
+  <div><p id="harmony" style="margin:0"></p><p class="meta" id="harmony-meta"></p></div></div>
+</section>
+<section class="card" aria-label="Skala">
+  <h2>5 · Skala 50–900 dari warna klik (SCALE)</h2>
+  <p class="hint">Ramp OKLCH satu hue, langkah L merata — perbaikan kontras dipilih dari skala ini, bukan mengarang shade baru (aturan skill).</p>
+  <div class="ramp" id="ramp"></div>
+  <p class="meta" id="ramp-meta"></p>
+  <h3>Duplikat &amp; nyaris-duplikat</h3>
+  <div id="dupes" class="note"></div>
+</section>
+</div>
+
+<section class="card" aria-label="Laporan">
+  <h2>6 · Laporan per severity</h2>
+  <p class="hint">Format skill: Severity | Lokasi | Sebelum | Sesudah | Kenapa, dikelompokkan per poin checklist, diakhiri Block/Approve + daftar Not verified. Report-only: warna perbaikan adalah usulan terukur, keputusan desain tetap milikmu.</p>
+  <div class="scrollx"><table id="report"><thead><tr><th>Severity</th><th>Cek</th><th>Lokasi</th><th>Sebelum</th><th>Sesudah (usulan)</th><th>Kenapa</th></tr></thead><tbody></tbody></table></div>
+  <div id="report-empty"></div>
+  <h3>Not verified (batas jujur, sesuai skill)</h3>
+  <ul class="note" id="notverified" style="margin:0;padding-left:20px"></ul>
+  <div class="rowbtns">
+    <button type="button" class="small" id="copy-report">Salin laporan Markdown</button>
+    <button type="button" class="small ghost" id="dl-report">Unduh report.md</button>
+    <span class="meta" id="report-msg"></span>
+  </div>
+</section>
+
+<section class="card" aria-label="Alur skill">
+  <h2>Alur skill aslinya</h2>
+  <ol class="note" style="padding-left:20px;margin:0">
+    <li>Setup sekali (±10 detik): agent-browser CLI + venv Python (Pillow/numpy).</li>
+    <li>Tangkap halaman terang + gelap (media + fallback class/data-theme), bangunkan lazy content, baca DOM+CSS, screenshot penuh.</li>
+    <li>Probe state hover/pressed/focus live pada ±10 kontrol, diff computed style.</li>
+    <li>Skor 16 cek: MUTE, GREY, BRAND, PROP, SCALE, NAMES, STATUS, CLICK, STATES, DARK, CONTRAST, COLORONLY, LIGHTNESS, TINTGREY, INPLACE, TINTSHADOW.</li>
+    <li>Buka lembar beranotasi (sheet.png), buang temuan yang disengaja dengan alasan, laporkan per severity; sesudah perbaikan, jalankan ulang dan kutip angka sebelum/sesudah.</li>
+  </ol>
+  <p class="note"><b>Contoh pakai.</b> Audit dashboard: aksen oranye ternyata dipakai juga untuk teks non-klik sehingga sinyal klik melemah — di demo ini itu temuan CLICK pada preset bermasalah.</p>
+  <p class="note"><b>Deviasi demo.</b> Skrip sumber (capture/scorer Python + agent-browser) tidak dijalankan dan tidak disalin; demo ini implementasi orisinal di browser yang menghitung cek yang bisa dihitung dari token (kontras, proporsi, hue, duplikat, nama, skala, greyscale, status, klik) dan menyatakan sisanya Not verified. Tangkap piksel/DOM halaman nyata tetap pekerjaan skill aslinya.</p>
+  <p class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit di repo sumber (tanpa LICENSE) — entri ini ringkasan orisinal + atribusi; teks/kode sumber tidak disalin.</p>
+</section>
+</main>
 <footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/color-audit">github.com/julianromli/ai-skills/skills/color-audit</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/color-audit.md.</footer>
+(SKILL.md dibaca ulang 2026-12-16; dossier awal HEAD b5f7deb). Demo implementasi orisinal perpustakaan; bukan salinan kode/teks sumber. Dossier: research/color-audit.md.</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+/*PURE-START*/
+"use strict";
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function hexToRgb(h){h=String(h).trim().replace(/^#/,"");if(h.length===3)h=h.split("").map(c=>c+c).join("");if(!/^[0-9a-fA-F]{6}$/.test(h))return null;return{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)}}
+function rgbToHex(r,g,b){return"#"+[r,g,b].map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,"0")).join("").toUpperCase()}
+const normHex=h=>{const c=hexToRgb(h);return c?rgbToHex(c.r,c.g,c.b):null};
+const lin=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+const unlin=v=>255*(v<=0.0031308?12.92*v:1.055*Math.pow(Math.max(v,0),1/2.4)-0.055);
+function luminance(h){const c=hexToRgb(h);return 0.2126*lin(c.r)+0.7152*lin(c.g)+0.0722*lin(c.b)}
+function contrast(a,b){const x=luminance(a),y=luminance(b);return(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+function oklab(h){const c=hexToRgb(h),r=lin(c.r),g=lin(c.g),b=lin(c.b);
+ const l=Math.cbrt(0.4122214708*r+0.5363325363*g+0.0514459929*b),
+       m=Math.cbrt(0.2119034982*r+0.6806995451*g+0.1073969566*b),
+       s=Math.cbrt(0.0883024619*r+0.2817188376*g+0.6299787005*b);
+ return{L:0.2104542553*l+0.7936177850*m-0.0040720468*s,
+        a:1.9779984951*l-2.4285922050*m+0.4505937099*s,
+        b:0.0259040371*l+0.7827717662*m-0.8086757660*s}}
+function oklch(h){const o=oklab(h);let H=Math.atan2(o.b,o.a)*180/Math.PI;if(H<0)H+=360;
+ return{L:o.L,C:Math.hypot(o.a,o.b),H}}
+function fromOklch(L,C,H){const a=C*Math.cos(H*Math.PI/180),b=C*Math.sin(H*Math.PI/180);
+ const l=Math.pow(L+0.3963377774*a+0.2158037573*b,3),
+       m=Math.pow(L-0.1055613458*a-0.0638541728*b,3),
+       s=Math.pow(L-0.0894841775*a-1.2914855480*b,3);
+ return rgbToHex(unlin(+4.0767416621*l-3.3077115913*m+0.2309699292*s),
+                 unlin(-1.2684380046*l+2.6097574011*m-0.3413193965*s),
+                 unlin(-0.0041960863*l-0.7034186147*m+1.7076147010*s))}
+const deltaE=(a,b)=>{const x=oklab(a),y=oklab(b);return Math.hypot(x.L-y.L,x.a-y.a,x.b-y.b)};
+function hslLightness(h){const c=hexToRgb(h);return(Math.max(c.r,c.g,c.b)+Math.min(c.r,c.g,c.b))/510}
+const hueDiff=(a,b)=>{let d=Math.abs(a-b)%360;return d>180?360-d:d};
+/* geser L OKLCH menjauhi latar sampai rasio target tercapai (resep emil-color di skill) */
+function fixContrast(fg,bg,target){target=target||4.5;if(contrast(fg,bg)>=target)return normHex(fg);
+ const o=oklch(fg),dir=luminance(bg)>0.18?-1:1;let best=null,bestD=1e9;
+ for(let i=1;i<=70;i++){const L=clamp(o.L+dir*i*0.01,0.02,0.98);
+  for(const cs of[1,0.92,0.84,0.75,0.65,0.5]){const cand=fromOklch(L,o.C*cs,o.H);
+   if(contrast(cand,bg)>=target){const d=deltaE(fg,cand);if(d<bestD){bestD=d;best=cand}}}}
+ return best||fromOklch(dir<0?0.02:0.98,0,o.H)}
+function scaleRamp(hex){const o=oklch(hex),steps=[50,100,200,300,400,500,600,700,800,900],Ls=[0.97,0.93,0.86,0.78,0.69,0.60,0.51,0.43,0.35,0.27];
+ return steps.map((s,i)=>({step:s,hex:fromOklch(Ls[i],o.C*clamp(1-Math.abs(Ls[i]-o.L)*0.55,0.35,1),o.H),L:Ls[i]}))}
+const ROLES=["background","surface","text","clickable","accent","neutral","status-error","status-success"];
+const ROLE_ID={background:"latar",surface:"permukaan",text:"teks",clickable:"klik",accent:"aksen",neutral:"netral","status-error":"status error","status-success":"status sukses"};
+const PRESET_BAD={shadow:"#000000",
+ ctx:{dark:true,darkSoft:false,hover:true,pressed:false,focus:false,disabled:false,errMsg:false,underline:false,statusIcon:false},
+ tokens:[
+  {name:"--bg",hex:"#F7F5F0",role:"background",share:48},
+  {name:"--surface",hex:"#FFFFFF",role:"surface",share:20},
+  {name:"--ink",hex:"#23201C",role:"text",share:6},
+  {name:"--muted",hex:"#A39C90",role:"text",share:5},
+  {name:"--orange-button",hex:"#C2410C",role:"clickable",share:6},
+  {name:"--brand-alt",hex:"#C84A12",role:"accent",share:3},
+  {name:"--blue-link",hex:"#2563EB",role:"clickable",share:2},
+  {name:"--c1",hex:"#16A34A",role:"accent",share:2},
+  {name:"--error",hex:"#DC2626",role:"status-error",share:1},
+  {name:"--grey-100",hex:"#E8E4DA",role:"neutral",share:4},
+  {name:"--grey-101",hex:"#E9E5DB",role:"neutral",share:3}]};
+const PRESET_CLEAN={shadow:"#3A2E28",
+ ctx:{dark:true,darkSoft:true,hover:true,pressed:true,focus:true,disabled:true,errMsg:true,underline:true,statusIcon:true},
+ tokens:[
+  {name:"--bg",hex:"#FAF8F4",role:"background",share:60},
+  {name:"--surface",hex:"#FFFFFF",role:"surface",share:22},
+  {name:"--ink",hex:"#211D19",role:"text",share:6},
+  {name:"--text-muted",hex:"#5F594F",role:"text",share:4},
+  {name:"--action",hex:"#1D4ED8",role:"clickable",share:5},
+  {name:"--error",hex:"#B3261E",role:"status-error",share:1},
+  {name:"--success",hex:"#16794C",role:"status-success",share:1},
+  {name:"--border",hex:"#E3DCCF",role:"neutral",share:1}]};
+const APPEARANCE=/(blue|red|green|orange|yellow|purple|pink|biru|merah|hijau|oranye|kuning|ungu|pink)/i;
+function hueFamilies(list){const fams=[];for(const t of[...list].sort((a,b)=>a.o.H-b.o.H)){
+  const f=fams.find(f=>hueDiff(f.hue,t.o.H)<=30);
+  if(f){f.items.push(t)}else fams.push({hue:t.o.H,items:[t]})}return fams}
+function audit(tokens,ctx,shadow){
+ const F=[],add=(sev,code,loc,before,after,why)=>F.push({sev,code,loc,before,after,why});
+ const T=tokens.filter(t=>normHex(t.hex)).map(t=>({...t,hex:normHex(t.hex),o:oklch(t.hex),lum:luminance(t.hex)}));
+ const totalShare=T.reduce((s,t)=>s+(+t.share||0),0)||1;
+ const surfaces=T.filter(t=>t.role==="background"||t.role==="surface");
+ const texts=T.filter(t=>["text","clickable","accent","status-error","status-success"].includes(t.role));
+ const chromatic=T.filter(t=>t.o.C>=0.04);
+ const brand=T.filter(t=>t.role==="clickable"||t.role==="accent");
+ /* CONTRAST + INPLACE */
+ for(const t of texts)for(const s of surfaces){const r=contrast(t.hex,s.hex);
+  if(r<4.5)add(r<3?"HIGH":"MEDIUM","CONTRAST",t.name+" di atas "+s.name,
+    t.hex+" · "+r.toFixed(2)+":1",fixContrast(t.hex,s.hex)+" · ≥4.50:1",
+    "Teks di bawah 4.5:1 (3:1 teks besar). Perbaikan digeser L-nya, hue dipertahankan.");
+  if((t.role==="clickable")&&r<3)add("MEDIUM","INPLACE",t.name+" di atas "+s.name,
+    r.toFixed(2)+":1","≥3:1 terhadap tiap permukaan","Warna brand/klik harus terbaca di semua permukaan tempat ia dirender.")}
+ /* duplikat persis + nyaris (SCALE) */
+ for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j],d=deltaE(a.hex,b.hex);
+  if(a.hex===b.hex)add("MEDIUM","SCALE",a.name+" = "+b.name,a.hex,"satu token, alias peran","Hex persis sama dengan dua nama: token duplikat, perubahan nanti pasti tidak sinkron.");
+  else if(d<0.02)add("LOW","SCALE",a.name+" ≈ "+b.name,a.hex+" / "+b.hex+" · ΔE "+d.toFixed(3),"gabung jadi satu langkah skala","Nyaris-duplikat (ΔE OKLab < 0.02): shade karangan di luar skala.")}
+ /* NAMES */
+ for(const t of T){
+  if(APPEARANCE.test(t.name))add("LOW","NAMES",t.name,t.hex,"nama peran, mis. --action","Nama dari rupa, bukan job: ganti warna = nama berbohong.");
+  if(/^--(c|color|warna|col|token)-?\d+$/i.test(t.name))add("LOW","NAMES",t.name,t.hex,"nama peran","Nama opak: tidak memberi tahu dipakai untuk apa.")}
+ if(T.length&&!T.some(t=>["text","clickable","background"].includes(t.role)))
+  add("MEDIUM","NAMES","seluruh palet","tanpa tier peran","tambah token peran di atas primitif","Tidak ada tier peran (text/action/bg), komponen akan memakai langkah ramp langsung.");
+ /* BRAND + harmoni keluarga */
+ const nonStatus=chromatic.filter(t=>!t.role.startsWith("status"));
+ const fams=hueFamilies(nonStatus);
+ if(fams.length>=3)add(fams.length>=4?"MEDIUM":"LOW","BRAND",fams.map(f=>f.items.map(i=>i.name).join("+")).join(" · "),
+  fams.length+" keluarga hue","1 brand + netral (status dikecualikan)","Satu warna brand, banyak netral. Keluarga dihitung celah hue >30°.");
+ /* PROP */
+ const grp=r=>T.filter(t=>r.includes(t.role)).reduce((s,t)=>s+(+t.share||0),0)/totalShare*100;
+ const dom=grp(["background","neutral"]),sec=grp(["surface"]),acc=grp(["accent","clickable","status-error","status-success"]);
+ if(dom<45||dom>85||acc>25)add("LOW","PROP","porsi area",
+  "dominan "+dom.toFixed(0)+"% · sekunder "+sec.toFixed(0)+"% · aksen "+acc.toFixed(0)+"%",
+  "±60/30/10","60-30-10 adalah heuristik: LOW, tidak pernah HIGH.");
+ /* MUTE */
+ const vivid=T.filter(t=>t.o.C>=0.14).reduce((s,t)=>s+(+t.share||0),0)/totalShare*100;
+ if(vivid>=15)add(vivid>=25?"MEDIUM":"LOW","MUTE","piksel vivid (chroma ≥0.14)",
+  vivid.toFixed(0)+"% area","<15%","Redam sebagian besar warna; vivid untuk perhatian, bukan dekorasi.");
+ /* GREY */
+ const cta=T.find(t=>t.role==="clickable"),bg=T.find(t=>t.role==="background")||surfaces[0];
+ if(cta&&bg&&contrast(cta.hex,bg.hex)<3)add("MEDIUM","GREY",cta.name+" vs "+bg.name,
+  contrast(cta.hex,bg.hex).toFixed(2)+":1","CTA ≥3:1 dari sekitarnya","Di greyscale CTA tenggelam: hierarki tidak boleh bergantung hue.");
+ const big=T.filter(t=>(+t.share||0)>=3);
+ if(big.length>1){const span=Math.max(...big.map(t=>t.o.L))-Math.min(...big.map(t=>t.o.L));
+  if(span<0.30)add("LOW","GREY","rentang tonal warna besar","ΔL "+span.toFixed(2),"ΔL ≥0.30","Warna-warna besar terlalu berdekatan terang-gelapnya.")}
+ const greyPairs=chromatic.filter(t=>!t.role.startsWith("status")&&(+t.share||0)>=2);
+ for(let i=0;i<greyPairs.length;i++)for(let j=i+1;j<greyPairs.length;j++){const a=greyPairs[i],b=greyPairs[j];
+  if(Math.abs(a.o.L-b.o.L)<0.05&&hueDiff(a.o.H,b.o.H)>60)
+   add("LOW","GREY",a.name+" / "+b.name,"ΔL "+Math.abs(a.o.L-b.o.L).toFixed(3),"pisahkan L ≥0.05","Hue berbeda, abu yang sama: di greyscale keduanya menyatu.")}
+ /* SCALE: banyak shade satu hue tanpa nama langkah */
+ for(const f of fams){const unnamed=f.items.filter(t=>!/-(50|100|200|300|400|500|600|700|800|900)$/.test(t.name));
+  if(f.items.length>=5&&unnamed.length>=5)add("MEDIUM","SCALE",f.items.map(i=>i.name).join(", "),
+   f.items.length+" shade satu hue","ramp --hue-50…900","≥5 shade karangan satu hue tanpa skala.")}
+ const rampNamed=T.filter(t=>/-(50|100|200|300|400|500|600|700|800|900)$/.test(t.name));
+ const byBase={};for(const t of rampNamed){const base=t.name.replace(/-\d+$/,"");(byBase[base]=byBase[base]||[]).push(t)}
+ for(const[base,items]of Object.entries(byBase)){if(items.length<3)continue;
+  const sorted=[...items].sort((a,b)=>+a.name.match(/(\d+)$/)[1]-+b.name.match(/(\d+)$/)[1]);
+  for(let i=1;i<sorted.length;i++)if(sorted[i].o.L>=sorted[i-1].o.L)
+   add("MEDIUM","SCALE",base,sorted[i-1].name+" L"+sorted[i-1].o.L.toFixed(2)+" → "+sorted[i].name+" L"+sorted[i].o.L.toFixed(2),
+    "L turun monoton tiap langkah","Ramp tidak rata/terbalik yang dipakai halaman.")}
+ /* CLICK */
+ const clickT=chromatic.filter(t=>t.role==="clickable"),clickFams=hueFamilies(clickT);
+ if(clickFams.length>=3)add("MEDIUM","CLICK",clickT.map(t=>t.name).join(", "),clickFams.length+" hue klik","satu warna klik","Satu warna untuk semua yang bisa diklik.");
+ else if(clickFams.length===2)add("LOW","CLICK",clickT.map(t=>t.name).join(", "),"2 hue klik","satu warna klik","Dua hue klik melemahkan sinyal interaktif.");
+ for(const c of clickT)for(const t of chromatic)
+  if(t!==c&&!["clickable"].includes(t.role)&&!t.role.startsWith("status")&&hueDiff(c.o.H,t.o.H)<=15)
+   add("MEDIUM","CLICK",t.name+" (statis) vs "+c.name+" (klik)","Δhue "+hueDiff(c.o.H,t.o.H).toFixed(0)+"°",
+    "jauhkan hue statis >15° dari hue klik","Elemen statis memakai warna klik: sinyal klik melemah.");
+ /* STATUS */
+ for(const t of chromatic){const red=hueDiff(t.o.H,29)<=10,green=hueDiff(t.o.H,145)<=35;
+  if(red&&t.role!=="status-error"&&t.role!=="clickable")add("MEDIUM","STATUS",t.name,t.hex+" hue "+t.o.H.toFixed(0)+"°","merah hanya untuk error","Merah dekoratif di luar konteks error.");
+  if(green&&t.role!=="status-success")add("MEDIUM","STATUS",t.name,t.hex+" hue "+t.o.H.toFixed(0)+"°","hijau hanya untuk sukses","Hijau dekoratif di luar konteks sukses.")}
+ const err=T.find(t=>t.role==="status-error"),suc=T.find(t=>t.role==="status-success");
+ for(const c of clickT){if(err&&hueDiff(c.o.H,err.o.H)<=15)add("MEDIUM","STATUS",c.name+" vs "+err.name,"Δhue "+hueDiff(c.o.H,err.o.H).toFixed(0)+"°","pisahkan hue brand dari hue error","Hue brand bertabrakan dengan hue status.");
+  if(suc&&hueDiff(c.o.H,suc.o.H)<=15)add("MEDIUM","STATUS",c.name+" vs "+suc.name,"Δhue "+hueDiff(c.o.H,suc.o.H).toFixed(0)+"°","pisahkan hue brand dari hue sukses","Hue brand bertabrakan dengan hue status.")}
+ /* LIGHTNESS */
+ for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j];
+  if(Math.abs(hslLightness(a.hex)-hslLightness(b.hex))<=0.02&&Math.abs(a.o.L-b.o.L)>0.12)
+   add("LOW","LIGHTNESS",a.name+" / "+b.name,"HSL L sama, ΔL OKLab "+Math.abs(a.o.L-b.o.L).toFixed(2),
+    "nilai dengan OKLab L","Kuning dan biru di angka lightness sama tidak terlihat sama terang.")}
+ /* TINTGREY */
+ const greys=T.filter(t=>["background","surface","neutral"].includes(t.role));
+ const greyShare=greys.reduce((s,t)=>s+(+t.share||0),0);
+ const untinted=greys.filter(t=>t.o.C<0.004).reduce((s,t)=>s+(+t.share||0),0);
+ const brandC=Math.max(0,...brand.map(t=>t.o.C));
+ if(greyShare&&untinted/greyShare>=0.7&&brandC>=0.08)
+  add("LOW","TINTGREY","abu-abu terpakai",(untinted/greyShare*100).toFixed(0)+"% chroma <0.004",
+   "beri tint hue brand","Abu murni di samping brand berwarna terasa kotor/dingin.");
+ /* TINTSHADOW */
+ if(shadow&&normHex(shadow)&&oklch(shadow).C<0.004&&brandC>=0.08)
+  add("LOW","TINTSHADOW","box-shadow",normHex(shadow),"bayangan bertint brand","Bayangan hitam/abu murni di samping permukaan berwarna.");
+ /* DARK */
+ if(bg&&bg.hex==="#000000")add("MEDIUM","DARK",bg.name,"#000000","abu gelap L≈0.15–0.25","Mode gelap bukan hitam murni terbalik.");
+ if(ctx.dark&&!ctx.darkSoft)add("LOW","DARK","aksen mode gelap","nilai aksen sama persis","lembutkan saturasi aksen di gelap","Aksen yang sama di kedua mode cenderung neon di gelap.");
+ /* STATES + COLORONLY dari konteks */
+ if(!ctx.focus)add("HIGH","STATES","fokus keyboard","tidak ada ring fokus terlihat","ring fokus ≥3:1","Fokus tak terlihat = HIGH di skill.");
+ if(!ctx.hover)add("MEDIUM","STATES","hover","tanpa perubahan terlihat","langkah hover dari skala","Setiap state dirancang: hover/pressed/focus/disabled.");
+ if(!ctx.pressed)add("LOW","STATES","pressed","tanpa perubahan terlihat","langkah pressed dari skala","Setiap state dirancang.");
+ if(!ctx.disabled)add("LOW","STATES","disabled","tak dibedakan dari aktif","redam + jangan hanya warna","Disabled harus terbaca tanpa mengandalkan hue.");
+ if(!ctx.errMsg)add("HIGH","COLORONLY","field error","hanya border merah","pesan teks + ikon/aria-describedby","Error hanya warna = HIGH: tak terbaca sebagian pengguna.");
+ if(!ctx.underline)add("MEDIUM","COLORONLY","link dalam teks","tanpa underline","underline atau penanda non-warna","Link tidak boleh dikenali dari warna saja.");
+ if(!ctx.statusIcon)add("MEDIUM","COLORONLY","angka status merah/hijau","tanpa tanda/ikon","tambah +/− atau ikon","Merah/hijau tanpa tanda ambigu untuk buta warna.");
+ const order={HIGH:0,MEDIUM:1,LOW:2};
+ F.sort((a,b)=>order[a.sev]-order[b.sev]||a.code.localeCompare(b.code));
+ return{findings:F,prop:{dom,sec,acc},vivid,families:fams,
+   verdict:F.some(f=>f.sev==="HIGH")?"Block":"Approve",
+   counts:{HIGH:F.filter(f=>f.sev==="HIGH").length,MEDIUM:F.filter(f=>f.sev==="MEDIUM").length,LOW:F.filter(f=>f.sev==="LOW").length}}}
+/*PURE-END*/
+
+/* ---------- UI ---------- */
+const $=s=>document.querySelector(s);
+let state=JSON.parse(JSON.stringify(PRESET_BAD));
+const CTX_LABELS={dark:"Punya mode gelap",darkSoft:"Aksen dilembutkan di mode gelap",
+ hover:"State hover terlihat",pressed:"State pressed terlihat",focus:"Ring fokus keyboard terlihat",
+ disabled:"State disabled dirancang",errMsg:"Error punya pesan teks (bukan hanya warna)",
+ underline:"Link dalam teks ber-underline",statusIcon:"Status merah/hijau punya tanda/ikon"};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function renderCtx(){$("#ctx").innerHTML=Object.entries(CTX_LABELS).map(([k,v])=>
+ `<label><input type="checkbox" data-ctx="${k}" ${state.ctx[k]?"checked":""}>${v}</label>`).join("");
+ document.querySelectorAll("[data-ctx]").forEach(el=>el.addEventListener("change",()=>{state.ctx[el.dataset.ctx]=el.checked;run()}))}
+function renderTokens(){$("#tokens").innerHTML=state.tokens.map((t,i)=>`
+ <div class="tok">
+  <input type="color" class="swin" data-i="${i}" data-f="hex" value="${normHex(t.hex)||"#000000"}" aria-label="Warna ${esc(t.name)}">
+  <input type="text" class="namein" data-i="${i}" data-f="name" value="${esc(t.name)}" aria-label="Nama token">
+  <input type="text" class="hexin" data-i="${i}" data-f="hextext" value="${esc(t.hex)}" aria-label="Hex" spellcheck="false">
+  <select class="role" data-i="${i}" data-f="role" aria-label="Peran">${ROLES.map(r=>`<option value="${r}" ${r===t.role?"selected":""}>${ROLE_ID[r]}</option>`).join("")}</select>
+  <span class="sharewrap"><input type="number" data-i="${i}" data-f="share" value="${t.share}" min="0" max="100" aria-label="Porsi area persen"></span>
+  <button type="button" class="del" data-del="${i}" aria-label="Hapus ${esc(t.name)}">×</button>
+ </div>`).join("");
+ document.querySelectorAll("#tokens [data-f]").forEach(el=>el.addEventListener("input",()=>{
+  const t=state.tokens[+el.dataset.i],f=el.dataset.f;
+  if(f==="hex"){t.hex=el.value.toUpperCase();syncRow(el)}
+  else if(f==="hextext"){const n=normHex(el.value);if(n){t.hex=n;syncRow(el)}}
+  else if(f==="share")t.share=+el.value||0;
+  else t[f]=el.value;
+  run(false)}));
+ document.querySelectorAll("[data-del]").forEach(el=>el.addEventListener("click",()=>{
+  state.tokens.splice(+el.dataset.del,1);renderTokens();run()}))}
+function syncRow(el){const row=el.closest(".tok"),t=state.tokens[+el.dataset.i];
+ row.querySelector('[data-f="hex"]').value=t.hex;row.querySelector('[data-f="hextext"]').value=t.hex}
+function byRole(r){return state.tokens.find(t=>t.role===r&&normHex(t.hex))}
+let darkPrev=false;
+function renderPreview(){
+ const bg=byRole("background")||{hex:"#FFFFFF"},surf=byRole("surface")||bg,
+  ink=byRole("text")||{hex:"#211D19"},muted=state.tokens.filter(t=>t.role==="text")[1]||ink,
+  act=byRole("clickable")||{hex:"#B3401E"},err=byRole("status-error")||{hex:"#B3261E"},
+  suc=byRole("status-success")||{hex:"#16794C"};
+ let p={bg:bg.hex,surf:surf.hex,ink:ink.hex,mut:muted.hex,act:act.hex};
+ if(darkPrev){const o=oklch(act.hex);
+  p={bg:fromOklch(0.17,0.012,o.H),surf:fromOklch(0.23,0.014,o.H),ink:"#F2EEE6",mut:"#B9B2A4",
+     act:state.ctx.darkSoft?fromOklch(clamp(o.L+0.12,0,0.85),o.C*0.75,o.H):act.hex}}
+ const btnText=contrast("#FFFFFF",p.act)>=contrast("#000000",p.act)?"#FFFFFF":"#000000";
+ $("#preview").style.background=p.bg;$("#preview").style.color=p.ink;
+ $("#preview").innerHTML=`
+  <h4>Judul halaman</h4>
+  <p style="color:${p.mut}">Teks pendukung memakai token teks kedua. Baca <a href="#" onclick="return false" style="color:${p.act};${state.ctx.underline?"":"text-decoration:none"}">tautan ini</a> untuk detail.</p>
+  <div class="cardin" style="background:${p.surf};box-shadow:0 8px 24px ${state.shadow}55">
+    <b>Kartu permukaan</b>
+    <p style="color:${p.mut}">Bayangan memakai warna bayangan terpilih.</p>
+    <button type="button" class="cta" style="background:${p.act};color:${btnText};border-color:${p.act}">Tombol utama (klik)</button>
+    <div class="field" style="border-color:${err.hex}">email@contoh</div>
+    ${state.ctx.errMsg?`<div class="err" style="color:${err.hex}">! Format email belum benar.</div>`:""}
+    <span class="okb" style="background:${suc.hex}22;color:${suc.hex}">${state.ctx.statusIcon?"✓ ":""}Tersimpan</span>
+  </div>`;
+}
+function renderPair(){
+ const names=state.tokens.filter(t=>normHex(t.hex));
+ for(const id of["fg","bg"]){const sel=$("#"+id),cur=sel.dataset.cur||"";
+  sel.innerHTML=names.map(t=>`<option value="${esc(t.name)}">${esc(t.name)} ${normHex(t.hex)}</option>`).join("");
+  sel.value=names.some(t=>t.name===cur)?cur:
+   (id==="fg"?(byRole("text")||names[0]):(byRole("background")||names[0]))?.name||"";
+  sel.dataset.cur=sel.value}
+ const fg=names.find(t=>t.name===$("#fg").value),bg=names.find(t=>t.name===$("#bg").value);
+ if(!fg||!bg)return;const r=contrast(fg.hex,bg.hex);
+ $("#pair-prev").style.background=bg.hex;$("#pair-prev").style.color=fg.hex;
+ $("#ratio").textContent=r.toFixed(2)+":1";
+ const set=(id,ok,label)=>{const e=$(id);e.className="aa "+(ok?"pass":"fail");e.textContent=(ok?"LOLOS ":"GAGAL ")+label};
+ set("#aa-normal",r>=4.5,"AA normal 4.5:1");set("#aa-large",r>=3,"AA besar 3:1");set("#aaa",r>=7,"AAA 7:1");
+ $("#pair-fix").textContent=r>=4.5?"Pasangan ini lolos AA teks normal.":
+  "Perbaikan terdekat: "+fg.name+" → "+fixContrast(fg.hex,bg.hex)+" (geser L OKLCH, hue tetap) mencapai ≥4.50:1.";
+}
+function renderMatrix(){
+ const surfaces=state.tokens.filter(t=>["background","surface"].includes(t.role)&&normHex(t.hex));
+ const texts=state.tokens.filter(t=>["text","clickable","accent","status-error","status-success"].includes(t.role)&&normHex(t.hex));
+ $("#matrix tbody").innerHTML=texts.flatMap(t=>surfaces.map(s=>{const r=contrast(t.hex,s.hex);return`<tr>
+  <td><span class="dot" style="background:${t.hex}"></span>${esc(t.name)} <span class="meta">${t.hex}</span></td>
+  <td><span class="dot" style="background:${s.hex}"></span>${esc(s.name)}</td>
+  <td><b>${r.toFixed(2)}:1</b></td>
+  <td><span class="aa ${r>=4.5?"pass":"fail"}">${r>=4.5?"LOLOS":"GAGAL"}</span></td>
+  <td><span class="aa ${r>=3?"pass":"fail"}">${r>=3?"LOLOS":"GAGAL"}</span></td>
+  <td class="meta">${r>=4.5?"—":fixContrast(t.hex,s.hex)}</td></tr>`})).join("")
+  ||'<tr><td colspan="6">Tidak ada pasangan teks × permukaan.</td></tr>';
+}
+function renderHarmony(res){
+ const chrom=state.tokens.filter(t=>normHex(t.hex)).map(t=>({...t,o:oklch(t.hex)})).filter(t=>t.o.C>=0.04);
+ const cx=110,cy=110,R=88;let svg=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#ddd5c7" stroke-width="14"/>`;
+ for(let h=0;h<360;h+=30){const a=(h-90)*Math.PI/180;
+  svg+=`<line x1="${cx+Math.cos(a)*(R-12)}" y1="${cy+Math.sin(a)*(R-12)}" x2="${cx+Math.cos(a)*(R+12)}" y2="${cy+Math.sin(a)*(R+12)}" stroke="#ddd5c7"/>`}
+ for(const t of chrom){const a=(t.o.H-90)*Math.PI/180,r=R-26+clamp(t.o.C,0,0.25)*80;
+  svg+=`<circle cx="${cx+Math.cos(a)*r}" cy="${cy+Math.sin(a)*r}" r="10" fill="${t.hex}" stroke="#fff" stroke-width="2"><title>${esc(t.name)} hue ${t.o.H.toFixed(0)}°</title></circle>`}
+ $("#wheel").innerHTML=svg;
+ const fams=hueFamilies(chrom),hs=fams.map(f=>f.hue);
+ let rel="satu keluarga hue: monokromatik + netral, paling aman untuk brand.";
+ if(fams.length===2){const d=hueDiff(hs[0],hs[1]);
+  rel=d>=165?"dua keluarga berhadapan ±"+d.toFixed(0)+"°: komplementer — kuat, jaga satu yang dominan.":
+      d<=60?"dua keluarga berdekatan ±"+d.toFixed(0)+"°: analogus — tenang, risiko sinyal klik/status kabur.":
+      "dua keluarga berjarak "+d.toFixed(0)+"°: bukan komplementer/analogus murni, nilai di tempatnya."}
+ if(fams.length===3){const ds=[hueDiff(hs[0],hs[1]),hueDiff(hs[1],hs[2]),hueDiff(hs[0],hs[2])];
+  rel=ds.every(d=>d>=100&&d<=140)?"tiga keluarga ±120°: triadik — hidup, tapi untuk UI biasanya satu brand + status saja.":
+      "tiga keluarga hue ("+ds.map(d=>d.toFixed(0)+"°").join("/")+") — periksa apakah ketiganya memang brand, bukan status/dekorasi."}
+ if(fams.length>3)rel=fams.length+" keluarga hue: di atas ambang BRAND skill (≥3 ditandai, ≥4 MEDIUM) — kurangi jadi satu brand + netral.";
+ $("#harmony").textContent=rel;
+ $("#harmony-meta").textContent=chrom.map(t=>t.name+" "+t.o.H.toFixed(0)+"° C"+t.o.C.toFixed(3)).join(" · ")||"tidak ada token kromatik";
+}
+function renderScaleDupes(){
+ const act=byRole("clickable")||state.tokens.find(t=>normHex(t.hex));
+ if(act){const ramp=scaleRamp(act.hex);
+  $("#ramp").innerHTML=ramp.map(s=>`<div style="background:${s.hex};color:${contrast("#FFFFFF",s.hex)>contrast("#211D19",s.hex)?"#fff":"#211D19"}">${s.step}<br>${s.hex}</div>`).join("");
+  $("#ramp-meta").textContent="Dari "+act.name+" "+normHex(act.hex)+" · hue OKLCH "+oklch(act.hex).H.toFixed(0)+"° · langkah L 0.97→0.27 merata."}
+ const T=state.tokens.filter(t=>normHex(t.hex)),out=[];
+ for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const d=deltaE(T[i].hex,T[j].hex);
+  if(normHex(T[i].hex)===normHex(T[j].hex))out.push("<b>Persis sama:</b> "+esc(T[i].name)+" = "+esc(T[j].name)+" ("+normHex(T[i].hex)+")");
+  else if(d<0.02)out.push("<b>Nyaris-duplikat:</b> "+esc(T[i].name)+" ≈ "+esc(T[j].name)+" (ΔE "+d.toFixed(3)+")")}
+ $("#dupes").innerHTML=out.length?out.join("<br>"):"Tidak ada duplikat/nyaris-duplikat (ΔE OKLab &lt; 0.02).";
+}
+function notVerified(){
+ const list=["Tangkap piksel/DOM halaman nyata (agent-browser): demo ini mengaudit token, bukan screenshot — cek berbasis piksel (MUTE per piksel foto, INPLACE di atas gambar/gradien) tidak dijalankan.",
+  "Probe state live (hover/pressed/focus diff computed style): di sini dari checkbox konteks, bukan pengukuran browser.",
+  "Foto, video, dan canvas dikecualikan dari statistik area (batas skill).",
+  "Stylesheet cross-origin bisa menyembunyikan token/state pada audit codebase nyata."];
+ if(!state.ctx.dark)list.push("Tidak ada varian gelap: cek DARK = Not verified.");
+ return list}
+let lastRes=null;
+function run(rerenderTokens=true){
+ const res=audit(state.tokens,state.ctx,state.shadow);lastRes=res;
+ const v=$("#verdict");v.textContent=res.verdict;v.className="big "+(res.verdict==="Block"?"block":"approve");
+ $("#c-high").textContent="HIGH "+res.counts.HIGH;$("#c-med").textContent="MEDIUM "+res.counts.MEDIUM;$("#c-low").textContent="LOW "+res.counts.LOW;
+ $("#verdict-why").textContent=res.verdict==="Block"
+  ?"Ada HIGH yang tersisa — skill melarang Approve. Perbaiki token/konteks di bawah, vonis berubah live."
+  :"Tidak ada HIGH. Temuan MEDIUM/LOW tetap dilaporkan; jangan Approve yang tidak diperiksa (lihat Not verified).";
+ const p=res.prop,rest=Math.max(0,100-p.dom-p.sec-p.acc);
+ const seg=(flex,bg,fg,label)=>flex>0.5?`<div style="flex:${flex};background:${bg};color:${fg}">${label} ${flex.toFixed(0)}%</div>`:"";
+ $("#propbar").innerHTML=seg(p.dom,"#E8E2D4","#211D19","Dominan")+seg(p.sec,"#31435C","#F4EFE4","Sekunder")+seg(p.acc,"#B3401E","#fff","Aksen")+seg(rest,"#fff","#655D52","Lain");
+ $("#prop-meta").textContent="Target heuristik 60/30/10 · vivid (chroma ≥0.14) terukur "+res.vivid.toFixed(0)+"% area (ambang MUTE 15%, MEDIUM 25%).";
+ renderPreview();renderPair();renderMatrix();renderHarmony(res);renderScaleDupes();
+ $("#report tbody").innerHTML=res.findings.map(f=>`<tr>
+  <td><span class="sev ${f.sev}">${f.sev}</span></td><td class="code">${f.code}</td>
+  <td>${esc(f.loc)}</td><td>${esc(f.before)}</td><td>${esc(f.after)}</td><td>${esc(f.why)}</td></tr>`).join("");
+ $("#report-empty").innerHTML=res.findings.length?"":'<div class="empty">No actionable color findings — pada token &amp; konteks yang diperiksa di demo ini.</div>';
+ $("#notverified").innerHTML=notVerified().map(x=>"<li>"+esc(x)+"</li>").join("");
+}
+function reportMd(){const r=lastRes;let md="# Color audit (demo CSL)\n\n| Severity | Cek | Lokasi | Before | After | Why |\n|---|---|---|---|---|---|\n";
+ md+=r.findings.map(f=>`| ${f.sev} | ${f.code} | ${f.loc} | ${f.before} | ${f.after} | ${f.why} |`).join("\n");
+ if(!r.findings.length)md+="\nNo actionable color findings.";
+ md+="\n\n**"+r.verdict+"** · HIGH "+r.counts.HIGH+" · MEDIUM "+r.counts.MEDIUM+" · LOW "+r.counts.LOW;
+ md+="\n\nNot verified:\n"+notVerified().map(x=>"- "+x).join("\n");
+ md+="\n\nToken:\n"+state.tokens.map(t=>"- "+t.name+": "+normHex(t.hex)+" ("+ROLE_ID[t.role]+", "+t.share+"%)").join("\n");
+ return md}
+$("#preset-bad").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(PRESET_BAD));syncAll()});
+$("#preset-clean").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(PRESET_CLEAN));syncAll()});
+$("#add-tok").addEventListener("click",()=>{state.tokens.push({name:"--token-baru",hex:"#31435C",role:"accent",share:2});renderTokens();run()});
+function syncAll(){$("#shadow").value=state.shadow;$("#shadow-hex").textContent=state.shadow+" — TINTSHADOW: bayangan hitam murni di samping brand berwarna = temuan LOW.";renderCtx();renderTokens();run()}
+$("#shadow").addEventListener("input",e=>{state.shadow=e.target.value.toUpperCase();
+ $("#shadow-hex").textContent=state.shadow+" — TINTSHADOW: bayangan hitam murni di samping brand berwarna = temuan LOW.";run()});
+$("#tgl-grey").addEventListener("click",e=>{const on=$("#preview").classList.toggle("grey");e.currentTarget.setAttribute("aria-pressed",on)});
+$("#tgl-dark").addEventListener("click",e=>{darkPrev=!darkPrev;e.currentTarget.setAttribute("aria-pressed",darkPrev);renderPreview()});
+$("#fg").addEventListener("change",e=>{e.target.dataset.cur=e.target.value;renderPair()});
+$("#bg").addEventListener("change",e=>{e.target.dataset.cur=e.target.value;renderPair()});
+function guessRole(name){const n=name.toLowerCase();
+ if(/error|danger|destructive/.test(n))return"status-error";
+ if(/success|ok|positive/.test(n))return"status-success";
+ if(/bg|background|canvas|page/.test(n))return"background";
+ if(/surface|card|panel|elevat/.test(n))return"surface";
+ if(/text|ink|foreground|fg|muted|subtle/.test(n))return"text";
+ if(/action|link|button|primary|cta|click/.test(n))return"clickable";
+ if(/border|divider|grey|gray|neutral/.test(n))return"neutral";
+ return"accent"}
+$("#do-import").addEventListener("click",()=>{
+ const found=[...$("#import-css").value.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b/g)];
+ if(!found.length){$("#copy-msg").textContent="Tidak ada --nama: #hex; yang terbaca.";return}
+ state.tokens=found.map(m=>({name:m[1],hex:normHex(m[2]),role:guessRole(m[1]),share:5}));
+ $("#copy-msg").textContent=found.length+" token diimpor; koreksi peran/porsi di tabel bila tebakan meleset.";
+ renderTokens();run()});
+$("#copy-css").addEventListener("click",async()=>{
+ const css=":root{\n"+state.tokens.map(t=>"  "+t.name+": "+normHex(t.hex)+";").join("\n")+"\n}";
+ try{await navigator.clipboard.writeText(css);$("#copy-msg").textContent="Token CSS tersalin."}
+ catch(e){$("#copy-msg").textContent=css}});
+$("#copy-report").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(reportMd());$("#report-msg").textContent="Laporan Markdown tersalin."}
+ catch(e){$("#report-msg").textContent="Clipboard ditolak browser; pakai Unduh report.md."}});
+$("#dl-report").addEventListener("click",()=>{
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([reportMd()],{type:"text/markdown"}));
+ a.download="report.md";a.click();URL.revokeObjectURL(a.href)});
+$("#selftest").textContent="#000/#FFF = "+contrast("#000000","#FFFFFF").toFixed(2)+":1 · #767676/#FFF = "+
+ contrast("#767676","#FFFFFF").toFixed(2)+":1 (acuan WCAG 4.54) · #FF0000/#FFF = "+contrast("#FF0000","#FFFFFF").toFixed(2)+":1 (acuan 4.00).";
+window.__colorAudit={contrast,luminance,oklch,deltaE,fixContrast,scaleRamp,audit,PRESET_BAD,PRESET_CLEAN};
+syncAll();
 </script></body></html>

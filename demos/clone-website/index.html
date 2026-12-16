@@ -1,126 +1,836 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clone Website — demo CSL</title><style>
-:root{--paper:#f1eef8;--ink:#221a38;--acc:#6d3fd4;--acc2:#c4a8ff;--card:#fdfcff;--line:#d6cdee;--mut:#625a7d;--stage:#1b1035;--stageink:#f0eaff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
+<title>Clone Website — demo CSL</title>
+<style>
+:root{--bg:#101216;--panel:#171a20;--panel2:#1d212a;--line:#2b303c;--ink:#eceef2;--mut:#9aa3b2;--acc:#b7e33d;--acc2:#57c8ff;--warn:#ffb454;--bad:#ff7a6b;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1440px;margin:auto;padding:18px 22px 34px}
+header.top{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.cat{font:700 11px var(--mono);letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.badge{font:600 11px var(--mono);border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-size:clamp(28px,3.6vw,44px);margin:6px 0 4px;line-height:1.02;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:920px;line-height:1.55;margin:0;font-size:15px}
+.sub b{color:var(--ink)}
+.principles{display:flex;gap:8px;flex-wrap:wrap}
+.principles span{font:600 11px var(--mono);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 10px;color:var(--mut)}
+.principles span b{color:var(--acc)}
+.bar{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
+.barRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.barRow label{font:700 11px var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+#url{flex:1 1 280px;background:#0c0e12;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px 12px;font:14px var(--mono);min-width:0}
+#url:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chip,.seg button{font:600 12.5px var(--mono);background:var(--panel2);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 13px;cursor:pointer}
+.chip:hover,.seg button:hover{color:var(--ink);border-color:var(--mut)}
+.chip.on{color:#131a05;background:var(--acc);border-color:var(--acc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button.on{background:var(--acc2);color:#06121c}
+.scope{font:12.5px var(--mono);color:var(--mut);line-height:1.6}
+.scope b{color:var(--ink)}
+#preflight{font:12.5px var(--mono);line-height:1.6;color:var(--mut)}
+#preflight .ok{color:var(--acc)} #preflight .err{color:var(--bad)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--line)}
+.step.active{border-color:var(--acc2)} .step.active::before{background:var(--acc2)}
+.step.done::before{background:var(--acc)} .step.done .st{color:var(--acc)}
+.step .n{font:800 11px var(--mono);color:var(--mut);letter-spacing:.14em}
+.step .t{font-weight:700;font-size:14px;margin:3px 0 2px}
+.step .d{font-size:12px;color:var(--mut);line-height:1.45}
+.step .st{font:700 11px var(--mono);margin-top:7px;color:var(--mut)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:span 2}}
+.stageHead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.stageHead h2{margin:0;font-size:19px;letter-spacing:-.01em}
+.stageHead .hint{font:12px var(--mono);color:var(--mut)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frames.wipe{grid-template-columns:1fr}
+.frameCol{min-width:0}
+.frameTag{display:flex;justify-content:space-between;align-items:center;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.frameTag .live{color:var(--acc)}
+.browser{background:#0c0e12;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.bbar{display:flex;gap:7px;align-items:center;background:#1a1e27;padding:9px 12px;font:12px var(--mono);color:var(--mut)}
+.dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px}
+.burl{flex:1;background:#0c0e12;border-radius:7px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vpTag{flex:0 0 auto;color:var(--acc2)}
+.viewport{position:relative;overflow:hidden;background:#fff}
+.scaler{transform-origin:0 0;position:absolute;left:0;top:0}
+.scaler iframe{border:0;display:block;background:#fff}
+#cloneScaler{z-index:2}
+#wipeLine{position:absolute;top:0;bottom:0;width:3px;background:var(--acc);z-index:5;display:none;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+#wipeLine::after{content:"◂ ▸";position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);background:var(--acc);color:#131a05;font:800 13px var(--mono);border-radius:99px;padding:7px 9px;white-space:nowrap}
+.wipeLab{position:absolute;top:88px;z-index:5;font:800 11px var(--mono);letter-spacing:.16em;padding:5px 10px;border-radius:99px;display:none;pointer-events:none}
+#labTarget{left:12px;background:rgba(16,18,22,.85);color:#fff}
+#labClone{right:12px;background:var(--acc);color:#131a05}
+.frames.wipe #wipeLine,.frames.wipe .wipeLab{display:block}
+.wipeRange{display:none;align-items:center;gap:12px;margin-top:10px;font:12px var(--mono);color:var(--mut)}
+.wipeRange.show{display:flex}
+.wipeRange input{flex:1;accent-color:var(--acc)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+button.act{font:700 14px system-ui,sans-serif;padding:11px 18px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:#131a05;cursor:pointer;transition:transform .15s,opacity .15s}
+button.act:hover:not(:disabled){transform:translateY(-1px)}
+button.act.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.act:disabled{opacity:.35;cursor:not-allowed}
+#actionHint{font:12.5px var(--mono);color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;margin-top:16px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.cat{display:block;line-height:1.7}.badge{margin:6px 0 0;display:inline-block}.grid{grid-template-columns:1fr}.frames{grid-template-columns:1fr}.wrap{padding:14px 14px 28px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.panel h3{margin:0 0 4px;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.panel .ph{font-size:12.5px;color:var(--mut);line-height:1.55;margin:0 0 12px}
+.panel h3.blue{color:var(--acc2)}
+.topo{display:grid;gap:7px}
+.topo button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 11px;cursor:pointer;font:13px system-ui;width:100%}
+.topo button:hover{border-color:var(--mut)} .topo button.on{border-color:var(--acc)}
+.topo .idx{font:800 11px var(--mono);color:var(--acc);flex:0 0 22px}
+.topo .nm{font-weight:700;flex:1;min-width:0}
+.topo .meta{font:11px var(--mono);color:var(--mut);text-align:right}
+.model{font:700 10px var(--mono);padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--acc2);white-space:nowrap}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:6px}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;font:10.5px var(--mono)}
+.sw i{display:block;height:34px}
+.sw span{display:block;padding:5px 7px;color:var(--mut);background:var(--panel2);word-break:break-all;line-height:1.4}
+.kv{font:12.5px var(--mono);line-height:1.9;color:var(--mut)}
+.kv b{color:var(--ink)}
+pre.spec{background:#0c0e12;border:1px solid var(--line);border-radius:10px;padding:13px;font:12px/1.65 var(--mono);color:#cfe3b8;overflow:auto;max-height:520px;margin:0;white-space:pre-wrap;word-break:break-word}
+.budget{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.budget i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+.budgetTxt{font:11.5px var(--mono);color:var(--mut)}
+.check{display:grid;gap:7px}
+.check label{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.45;cursor:pointer;color:var(--mut)}
+.check label.done{color:var(--ink);border-color:rgba(183,227,61,.5)}
+.check input{accent-color:var(--acc);width:16px;height:16px;flex:0 0 16px;margin-top:1px}
+.check small{display:block;font:11px var(--mono);color:var(--mut);margin-top:2px}
+.score{display:flex;align-items:baseline;gap:12px;margin:4px 0 10px}
+.score .big{font:800 44px/1 var(--mono);color:var(--acc)}
+.score .lab{font:11px var(--mono);color:var(--mut);line-height:1.6;letter-spacing:.1em;text-transform:uppercase}
+.tblWrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font:10.5px var(--mono);table-layout:fixed}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;word-break:break-all;vertical-align:top}th:nth-child(1),td:nth-child(1){width:36%}th:nth-child(4),td:nth-child(4){width:9%}
+th{color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-size:10px;position:sticky;top:0;background:var(--panel2)}
+td.ok{color:var(--acc)} td.no{color:var(--bad)}
+.builders{display:grid;gap:7px}
+.builder{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:12px var(--mono)}
+.builder .wt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.builder .st{color:var(--mut)} .builder.work .st{color:var(--warn)} .builder.done .st{color:var(--acc)}
+.log{background:#0c0e12;border:1px solid var(--line);border-radius:10px;padding:12px;font:11.5px/1.8 var(--mono);color:var(--mut);max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.log b{color:var(--acc)} .log .b{color:var(--acc2)}
+.tree{font:12px/1.9 var(--mono);color:var(--mut);white-space:pre-wrap;word-break:break-all}
+.tree b{color:var(--ink)} .tree .sz{color:var(--acc2)}
+.note{font-size:13px;line-height:1.6;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.note b{color:var(--ink)} .note a{color:var(--acc2)}
+footer{margin-top:20px;color:var(--mut);font-size:13px;line-height:1.65;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc2)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
 </style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Clone Website</h1><p class="sub">Reverse-engineer dan mengkloning situs per seksi: ekstrak aset, CSS, dan konten, tulis spec per komponen, lalu dispatch builder paralel di worktree. Prinsipnya kelengkapan mengalahkan kecepatan dan build harus selalu ter-compile. [VERIFIED frontmatter + prinsip sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Reverse-engineering · spec per komponen</div>
-<h2>Ekstrak tampilan DAN perilaku, per seksi</h2>
+<div class="wrap">
+<header class="top">
+  <div>
+    <span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+    <h1>Clone Website</h1>
+    <p class="sub">Foreman di lokasi proyek: ekstrak tiap seksi jadi <b>spec tertulis</b>, dispatch <b>builder paralel di worktree</b>, lalu QA diff. Di demo ini ekstraksinya nyata — target mock di bawah dibaca dengan <b>getComputedStyle()</b> sungguhan, dan clone dibangun dari nilai hasil ekstraksi itu, bukan ditebak.</p>
+  </div>
+  <div class="principles">
+    <span><b>1</b> kelengkapan &gt; kecepatan</span>
+    <span><b>2</b> tugas kecil, hasil presisi</span>
+    <span><b>3</b> tampilan + perilaku</span>
+    <span><b>4</b> spec = sumber kebenaran</span>
+    <span><b>5</b> build selalu ter-compile</span>
+  </div>
+</header>
 
-<div class="browser"><div class="bbar"><span class="dot" style="background:#e4572e"></span><span class="dot" style="background:#e9b44c"></span><span class="dot" style="background:#35b26f"></span><span class="url">situs-target.contoh/</span></div><div class="bbody"><div class="field"><span class="ref">@e1</span>Recon — screenshot + topologi halaman + sapuan interaksi wajib</div><div class="field"><span class="ref">@e2</span>Fondasi — token global, font, aset asli diunduh</div><div class="field"><span class="ref">@e3</span>Spec komponen — tiap komponen punya berkas spec sumber kebenaran</div><div class="field"><span class="ref">@e4</span>Builder paralel — agen di worktree terpisah per komponen</div><div class="field"><span class="ref">@e5</span>QA visual — bandingkan hasil vs sumber, semua state</div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<section class="bar" aria-label="Pre-flight">
+  <div class="barRow">
+    <label for="url">URL target</label>
+    <input id="url" value="https://kopi-senja.contoh/" spellcheck="false" autocomplete="off">
+    <button class="chip on" data-preset="kopi" type="button">kopi-senja.contoh</button>
+    <button class="chip" data-preset="nebula" type="button">nebula-console.contoh</button>
+    <button class="chip" data-preset="arsip" type="button">arsip-kota.contoh</button>
+  </div>
+  <div class="scope"><b>Scope defaults skill:</b> fidelitas pixel-perfect · dalam cakupan: layout, struktur komponen, interaksi, responsif, data mock · di luar cakupan: backend nyata, autentikasi, real-time, SEO, audit aksesibilitas · kustomisasi: tidak ada, emulasi murni.</div>
+  <div id="preflight">Pre-flight menunggu…</div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Pre-flight: tentukan cakupan dan URL target</li><li>Recon: screenshot, ekstraksi global, sapuan interaksi, topologi</li><li>Bangun fondasi: token, font, aset</li><li>Ekstrak tiap komponen jadi spec, dispatch builder paralel</li><li>QA: bandingkan semua state vs sumber</li></ol>
-<div class="note"><b>Contoh pakai.</b> Mengkloning landing page untuk studi layout: tiap seksi diekstrak, dispesifikasi, dibangun paralel, lalu dibandingkan frame-nya.</div>
-<div class="note"><b>Deviasi demo.</b> Demo tidak mengkloning situs nyata; ia memvisualkan pipeline recon→spec→builder→QA. Hak atas aset target tetap milik pemiliknya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/clone-website">github.com/julianromli/ai-skills/skills/clone-website</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/clone-website.md.</footer>
+
+<nav class="steps" id="steps" aria-label="Fase skill">
+  <div class="step" data-phase="1"><div class="n">FASE 1</div><div class="t">Pre-flight</div><div class="d">Validasi URL, browser automation, build dasar, folder output.</div><div class="st">menunggu</div></div>
+  <div class="step" data-phase="2"><div class="n">FASE 2</div><div class="t">Reconnaissance</div><div class="d">Screenshot 1440/390, ekstraksi global, sapuan interaksi, topologi.</div><div class="st">menunggu</div></div>
+  <div class="step" data-phase="3"><div class="n">FASE 3</div><div class="t">Fondasi</div><div class="d">Token warna/font, ikon SVG, aset — sequential, non-negotiable.</div><div class="st">menunggu</div></div>
+  <div class="step" data-phase="4"><div class="n">FASE 4</div><div class="t">Spec &amp; dispatch</div><div class="d">Spec per komponen, builder paralel per worktree, merge.</div><div class="st">menunggu</div></div>
+  <div class="step" data-phase="5"><div class="n">FASE 5</div><div class="t">QA visual diff</div><div class="d">Bandingkan seksi demi seksi di 1440 dan 390, uji semua perilaku.</div><div class="st">menunggu</div></div>
+</nav>
+
+<div class="stageHead">
+  <h2>Target vs clone</h2>
+  <div class="barRow" style="gap:14px">
+    <span class="hint">viewport ekstraksi</span>
+    <span class="seg" id="vpSeg"><button data-vp="1440" class="on" type="button">1440 desktop</button><button data-vp="768" type="button">768 tablet</button><button data-vp="390" type="button">390 mobile</button></span>
+    <span class="hint">mode banding</span>
+    <span class="seg" id="modeSeg"><button data-mode="side" type="button">berdampingan</button><button data-mode="wipe" class="on" type="button">geser wipe</button></span>
+  </div>
+</div>
+
+<div class="frames wipe" id="frames">
+  <div class="frameCol" id="colTarget">
+    <div class="frameTag"><span class="live">● Target asli (mock orisinal)</span><span id="targetMeta">—</span></div>
+    <div class="browser"><div class="bbar"><span class="dot" style="background:#e4572e"></span><span class="dot" style="background:#e9b44c"></span><span class="dot" style="background:#35b26f"></span><span class="burl" id="targetUrl">https://kopi-senja.contoh/</span><span class="vpTag" id="vpTag1">1440px</span></div>
+    <div class="viewport" id="vpTarget"><span class="wipeLab" id="labTarget">TARGET</span><span class="wipeLab" id="labClone">CLONE</span><div id="wipeLine"></div><div class="scaler" id="targetScaler"><iframe id="targetFrame" title="Situs target mock"></iframe></div></div></div>
+  </div>
+  <div class="frameCol" id="colClone">
+    <div class="frameTag"><span id="cloneTag">Clone hasil builder</span><span id="cloneMeta">belum dibangun</span></div>
+    <div class="browser"><div class="bbar"><span class="dot" style="background:#e4572e"></span><span class="dot" style="background:#e9b44c"></span><span class="dot" style="background:#35b26f"></span><span class="burl">localhost:3000/ (clone)</span><span class="vpTag" id="vpTag2">1440px</span></div>
+    <div class="viewport" id="vpClone"><div class="scaler" id="cloneScaler"><iframe id="cloneFrame" title="Clone hasil ekstraksi"></iframe></div></div></div>
+  </div>
+</div>
+<div class="wipeRange show" id="wipeRange"><span>TARGET</span><input type="range" id="wipe" min="0" max="100" value="50" aria-label="Geser perbandingan target dan clone"><span>CLONE</span><b id="wipeVal">50%</b></div>
+
+<div class="actions">
+  <button class="act" id="btnRecon" type="button">1 · Recon + ekstraksi global</button>
+  <button class="act ghost" id="btnSweep" type="button" disabled>2 · Sapuan interaksi wajib</button>
+  <button class="act ghost" id="btnSpec" type="button" disabled>3 · Tulis spec semua seksi</button>
+  <button class="act ghost" id="btnBuild" type="button" disabled>4 · Dispatch builder paralel</button>
+  <button class="act ghost" id="btnQA" type="button" disabled>5 · QA diff vs sumber</button>
+  <span id="actionHint"></span>
+</div>
+
+<div class="grid">
+  <div style="display:grid;gap:14px">
+    <section class="panel">
+      <h3>Topologi halaman</h3>
+      <p class="ph">Hasil <span style="font-family:var(--mono)">PAGE_TOPOLOGY.md</span> — urutan seksi, model interaksi hasil inferensi dari DOM (bukan label tempelan), dan tinggi terukur. Klik seksi untuk melihat spec-nya; seksi disorot di target.</p>
+      <div class="topo" id="topo"><p class="ph">Jalankan recon dulu.</p></div>
+    </section>
+    <section class="panel">
+      <h3 class="blue">Fondasi — token terekstrak</h3>
+      <p class="ph">Palet, font, radius, dan aset dibaca dari computed style seluruh halaman target. Inilah isi <span style="font-family:var(--mono)">globals.css</span> fondasi sebelum builder mana pun jalan.</p>
+      <div class="swatches" id="swatches"></div>
+      <div class="kv" id="foundationKv" style="margin-top:12px">—</div>
+    </section>
+    <section class="panel">
+      <h3>Artefak ekstraksi</h3>
+      <p class="ph">Berkas yang dihasilkan pipeline ini, dengan ukuran nyata dari konten yang digenerate di browser kamu.</p>
+      <div class="tree" id="tree">docs/research/ (kosong)</div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h3>Spec komponen — sumber kebenaran</h3>
+    <p class="ph">Digenerate dari ekstraksi seksi terpilih mengikuti struktur spec skill: overview, DOM, computed styles persis, states &amp; behaviors, konten per state, aset, teks verbatim, responsif. Builder menerima isi ini inline, bukan disuruh membaca dokumen lain.</p>
+    <div class="budget"><i id="budgetBar"></i></div>
+    <div class="budgetTxt" id="budgetTxt">Budget kompleksitas: prompt builder &gt; ~150 baris spec = seksi wajib dipecah.</div>
+    <pre class="spec" id="spec" style="margin-top:10px">Spec belum ditulis. Jalankan recon, lalu klik seksi di topologi.</pre>
+    <div class="note"><b>Kenapa spec dulu?</b> Tanpa spec tertulis, builder mengisi celah dengan tebakan — warna kira-kira, padding kira-kira. Skill ini melarang dispatch tanpa spec, dan melarang menebak nilai CSS alih-alih mengekstraknya.</div>
+  </section>
+
+  <div style="display:grid;gap:14px">
+    <section class="panel">
+      <h3>Checklist pra-dispatch</h3>
+      <p class="ph">Sepuluh gerbang skill sebelum builder mana pun didispatch. Di demo ini tiap kotak hanya tercentang oleh bukti nyata: ekstraksi, sapuan, atau pengukuran — bukan klik manual.</p>
+      <div class="check" id="check"></div>
+    </section>
+    <section class="panel">
+      <h3 class="blue">Builder paralel (worktree)</h3>
+      <p class="ph">Satu builder per seksi, worktree terpisah, ekstraksi seksi berikutnya jalan terus selagi builder bekerja. Merge diverifikasi render-nya.</p>
+      <div class="builders" id="builders"><p class="ph">Belum ada dispatch.</p></div>
+    </section>
+    <section class="panel">
+      <h3>QA diff — computed style</h3>
+      <p class="ph">Sampel elemen kunci dibandingkan properti demi properti antara target dan clone pada viewport yang sama. Angka dihitung, bukan diklaim.</p>
+      <div class="score"><span class="big" id="qaScore">—</span><span class="lab" id="qaLab">jalankan fase 5<br>untuk skor fidelitas</span></div>
+      <div class="tblWrap" id="qaWrap" style="display:none"><table><thead><tr><th>Elemen · properti</th><th>Target</th><th>Clone</th><th></th></tr></thead><tbody id="qaBody"></tbody></table></div>
+      <div class="kv" id="qaBehavior" style="margin-top:10px"></div>
+    </section>
+    <section class="panel">
+      <h3 class="blue">Log foreman</h3>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <b style="color:var(--ink)">Deviasi demo.</b> Target adalah tiga situs mock orisinal yang dirender lokal — demo tidak mengambil situs nyata (CORS, hak aset, dan lisensi target adalah milik pemiliknya). URL kustom divalidasi formatnya, lalu ditolak jujur di pre-flight. Stack skill asli (Next.js + shadcn/ui + Tailwind v4, <span style="font-family:var(--mono)">npx tsc --noEmit</span>, <span style="font-family:var(--mono)">npm run build</span>, worktree git, browser MCP) diganti padanan dalam-browser: ekstraksi <span style="font-family:var(--mono)">getComputedStyle</span> nyata, builder per seksi yang menyusun clone dari spec, dan verifikasi render + diff computed style. Teks SKILL.md sumber diringkas orisinal berbahasa Indonesia, tidak disalin.<br>
+  <b style="color:var(--ink)">Lisensi.</b> Tidak ada lisensi eksplisit di repo sumber (tanpa LICENSE) — entri ini ringkasan orisinal + atribusi. Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/clone-website">github.com/julianromli/ai-skills/skills/clone-website</a>. Dossier: <span style="font-family:var(--mono)">research/clone-website.md</span>.
+</footer>
+</div>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const FAST = location.hash.includes("qa");
+const wait = ms=>new Promise(r=>setTimeout(r, FAST?Math.min(ms,30):ms));
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- target mock presets (orisinal, bukan situs nyata) ---------- */
+const PRESETS={
+kopi:{url:"https://kopi-senja.contoh/",brand:"Kopi Senja",mark:"KS",
+ t:{bg:"#faf3e7",surface:"#fffaf0",ink:"#2b1a12",mut:"#7a5c48",acc:"#c05621",acc2:"#e9b44c",line:"#e8d9c3",dark:"#2b1a12",radius:"18px",head:"Georgia,'Times New Roman',serif",body:"system-ui,sans-serif",heroAlign:"left"},
+ nav:["Menu","Sangrai","Cerita","Lokasi"],cta:"Pesan biji",
+ eyebrow:"Sangrai kecil · Bandung",h1:"Sangrai pelan, rasa yang tinggal lama.",sub:"Biji pilihan petani Jawa Barat disangrai per batch kecil, dicatat profilnya, dan dikirim saat aromanya di puncak.",
+ b1:"Lihat menu",b2:"Cerita sangrai",mockTitle:"Batch #214",mockRows:[["Profil","medium-light"],["Suhu akhir","204°C"],["Catatan rasa","gula aren · jeruk"]],
+ featH:"Cara kami menjaga rasa",tabs:[["Sangrai","Profil dicatat, bukan dihafal","Setiap batch punya kurva suhu dan waktu yang bisa diulang persis, bukan kira-kira.",["Kurva sangrai per batch","Cupping sebelum rilis","Tanggal sangrai di kemasan"]],
+ ["Sumber","Petani yang kami kenal namanya","Kami membeli langsung dari kelompok tani dan membayar di atas harga pasar lokal.",["Harga transparan per musim","Panen petik merah saja","Kunjungan kebun tahunan"]],
+ ["Seduh","Panduan seduh di tiap kemasan","Rasio, suhu, dan waktu untuk V60, tubruk, dan espresso — diuji di bar kami.",["Resep teruji per biji","Video 60 detik","Tanya barista via chat"]]],
+ cards:[["Espresso Blend Senja","Cokelat, gula aren, akhir bersih. Untuk susu maupun hitam.","Rp118rb / 200g"],["Single Origin Ciwidey","Jeruk nipis dan teh melati, sangrai terang.","Rp142rb / 200g"],["Decaf Malam","Proses Swiss Water, tetap manis tanpa kafein.","Rp126rb / 200g"]],
+ ctaH:"Batch berikutnya disangrai Jumat.",ctaP:"Daftar tunggu dibuka Senin; kuota 120 kemasan per batch.",ctaB:"Ikut daftar tunggu",foot:"© 2026 Kopi Senja — mock orisinal untuk demo ekstraksi."},
+nebula:{url:"https://nebula-console.contoh/",brand:"Nebula Console",mark:"N",
+ t:{bg:"#0b1026",surface:"#131a38",ink:"#eef0ff",mut:"#9aa6d6",acc:"#7c5cff",acc2:"#22d3ee",line:"#26305c",dark:"#070b1d",radius:"12px",head:"system-ui,sans-serif",body:"system-ui,sans-serif",heroAlign:"center"},
+ nav:["Produk","Harga","Docs","Status"],cta:"Mulai gratis",
+ eyebrow:"Observability · v4.2",h1:"Lihat semua layananmu dalam satu orbit.",sub:"Trace, metrik, dan log dari seluruh stack terkumpul real-time, dengan alert yang menjelaskan sebab — bukan cuma gejala.",
+ b1:"Coba 14 hari",b2:"Lihat demo live",mockTitle:"orbit / produksi",mockRows:[["p99 latency","182 ms"],["Error rate","0,04%"],["Layanan sehat","47 / 48"]],
+ featH:"Satu konsol, tiga lensa",tabs:[["Trace","Ikuti request ujung ke ujung","Waterfall span dengan anotasi deploy, query lambat ditandai otomatis.",["Sampling adaptif","Korelasi log per span","Peta dependensi live"]],
+ ["Metrik","Dashboard yang menyusun dirinya","Metrik penting naik ke permukaan saat anomali terdeteksi, tanpa query manual.",["Deteksi anomali ML","SLO burn-rate alert","Ekspor Prometheus"]],
+ ["Log","Cari miliaran baris dalam detik","Indeks kolom membuat pencarian teks bebas tetap cepat di skala besar.",["Retensi 30 hari","Pipeline redaksi PII","Live tail per layanan"]]],
+ cards:[["Starter","Untuk tim kecil yang baru serius soal uptime.","$19 / bln"],["Growth","Trace penuh, SLO, dan alert sebab-akibat.","$79 / bln"],["Scale","Retensi panjang dan dukungan prioritas 24/7.","$249 / bln"]],
+ ctaH:"Orbit pertamamu siap dalam 5 menit.",ctaP:"Satu baris SDK, tanpa kartu kredit untuk memulai.",ctaB:"Buat workspace",foot:"© 2026 Nebula Console — mock orisinal untuk demo ekstraksi."},
+arsip:{url:"https://arsip-kota.contoh/",brand:"Arsip Kota",mark:"AK",
+ t:{bg:"#f4f4f0",surface:"#ffffff",ink:"#141414",mut:"#5c5c55",acc:"#d43d2a",acc2:"#141414",line:"#141414",dark:"#141414",radius:"2px",head:"ui-monospace,Menlo,monospace",body:"system-ui,sans-serif",heroAlign:"left"},
+ nav:["Koleksi","Peta","Tentang","Kontak"],cta:"Sumbang foto",
+ eyebrow:"Arsip warga · sejak 2019",h1:"Kota berubah. Fotonya jangan hilang.",sub:"Ribuan foto jalan, pasar, dan kampung dari warga, didigitalkan dan dipetakan agar generasi berikutnya tahu rupa kotanya dulu.",
+ b1:"Jelajahi koleksi",b2:"Lihat peta 1970",mockTitle:"Kotak arsip 07",mockRows:[["Foto terindeks","12.480"],["Tahun tertua","1932"],["Penyumbang","1.204 warga"]],
+ featH:"Tiga cara ikut menjaga",tabs:[["Sumbang","Pindai foto keluarga, kami rawat","Foto dipindai resolusi tinggi, aslinya kembali ke tanganmu beserta salinan digital.",["Pindai gratis di balai warga","Hak cipta tetap milikmu","Metadata dicatat bersama"]],
+ ["Petakan","Tandai lokasi foto lama","Bantu menempatkan foto tak berlabel ke peta kota masa kini dan masa lalu.",["Perbandingan peta 1970","Verifikasi dua warga","Lencana pemeta aktif"]],
+ ["Rawat","Adopsi satu kotak arsip","Biayai digitalisasi satu kotak negatif film dan terima laporan progresnya.",["Rp50rb per kotak","Nama di halaman koleksi","Undangan pameran tahunan"]]],
+ cards:[["Pasar Lama, 1968","Suasana pagi di los rempah, sebelum kebakaran 1974.","214 foto"],["Stasiun & Rel, 1955","Lokomotif uap terakhir melintasi jembatan kota.","167 foto"],["Kampung Sungai, 1981","Rumah panggung dan perahu tambang di musim hujan.","298 foto"]],
+ ctaH:"Punya foto kota sebelum 1990?",ctaP:"Bawa ke balai warga Sabtu ini; pemindaian selesai hari yang sama.",ctaB:"Jadwal pemindaian",foot:"© 2026 Arsip Kota — mock orisinal untuk demo ekstraksi."}
+};
+
+function targetHTML(p){
+ const t=p.t, center=t.heroAlign==="center";
+ const tabs=p.tabs.map((x,i)=>`<button role="tab" aria-selected="${i===0}" data-tab="${i}">${x[0]}</button>`).join("");
+ const panels=p.tabs.map((x,i)=>`<div class="panelx" data-panel="${i}" style="display:${i===0?"block":"none"}"><h3>${x[1]}</h3><p>${x[2]}</p><ul>${x[3].map(li=>`<li>${li}</li>`).join("")}</ul></div>`).join("");
+ const cards=p.cards.map(c=>`<article class="card"><div class="cardArt"></div><h3>${c[0]}</h3><p>${c[1]}</p><div class="price">${c[2]}</div></article>`).join("");
+ return `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><style>
+ *{box-sizing:border-box}body{margin:0;background:${t.bg};color:${t.ink};font-family:${t.body};line-height:1.55}
+ header.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:28px;padding:22px 40px;background:${t.bg};border-bottom:1px solid ${t.line};transition:padding .3s ease,box-shadow .3s ease,background .3s ease}
+ header.nav.scrolled{padding:10px 40px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+ .logo{display:flex;gap:10px;align-items:center;font-family:${t.head};font-weight:800;font-size:20px}
+ .logo i{font-style:normal;background:${t.acc};color:#fff;border-radius:${t.radius};width:36px;height:36px;display:grid;place-items:center;font-size:14px}
+ nav.links{display:flex;gap:22px;flex:1}nav.links a{color:${t.mut};text-decoration:none;font-size:15px;transition:color .2s}
+ nav.links a:hover{color:${t.acc}}
+ .btn{display:inline-block;background:${t.acc};color:#fff;border:2px solid ${t.acc};border-radius:${t.radius};padding:11px 22px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;text-decoration:none}
+ .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.22)}
+ .btn.ghost{background:transparent;color:${t.ink};border-color:${t.line}}
+ section{padding:64px 40px;max-width:1180px;margin:auto}
+ .hero{display:grid;grid-template-columns:${center?"1fr":"1.05fr .95fr"};gap:44px;align-items:center;text-align:${t.heroAlign}}
+ .eyebrow{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:${t.acc};font-weight:700}
+ h1{font-family:${t.head};font-size:52px;line-height:1.06;margin:14px 0;letter-spacing:-.01em}
+ h2{font-family:${t.head};font-size:34px;line-height:1.15;margin:0 0 22px}
+ .sub{color:${t.mut};font-size:18px;max-width:560px;${center?"margin:auto;":""}}
+ .ctaRow{display:flex;gap:12px;margin-top:26px;${center?"justify-content:center;":""}flex-wrap:wrap}
+ .art{position:relative;border-radius:${t.radius};min-height:340px;background:linear-gradient(135deg,${t.acc},${t.acc2});overflow:hidden;border:1px solid ${t.line};${center?"max-width:760px;margin:8px auto 0;width:100%;":""}}
+ .art svg{position:absolute;inset:0;width:100%;height:100%}
+ .mock{position:absolute;left:26px;right:26px;bottom:26px;background:${t.surface};color:${t.ink};border:1px solid ${t.line};border-radius:${t.radius};padding:18px 20px;box-shadow:0 18px 40px rgba(0,0,0,.25);text-align:left}
+ .mock h4{margin:0 0 10px;font-family:${t.head};font-size:17px}
+ .mock .row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid ${t.line};font-size:14px}
+ .mock .row span{color:${t.mut}} .mock .row b{font-family:ui-monospace,monospace}
+ .tabbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+ [role=tab]{font:700 15px ${t.body};padding:10px 20px;border-radius:99px;border:2px solid ${t.line};background:transparent;color:${t.mut};cursor:pointer;transition:all .25s ease}
+ [role=tab]:hover{color:${t.acc};border-color:${t.acc}}
+ [role=tab][aria-selected=true]{background:${t.acc};border-color:${t.acc};color:#fff}
+ .panelx{background:${t.surface};border:1px solid ${t.line};border-radius:${t.radius};padding:28px}
+ .panelx h3{font-family:${t.head};font-size:24px;margin:0 0 8px}
+ .panelx p{color:${t.mut};margin:0 0 14px;max-width:640px}
+ .panelx ul{margin:0;padding-left:20px;line-height:1.9}
+ .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+ .card{background:${t.surface};border:1px solid ${t.line};border-radius:${t.radius};padding:22px;transition:transform .25s ease,box-shadow .25s ease}
+ .card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(0,0,0,.18)}
+ .cardArt{height:110px;border-radius:${t.radius};background:linear-gradient(120deg,${t.acc2},${t.acc});margin-bottom:16px}
+ .card h3{font-family:${t.head};font-size:20px;margin:0 0 8px}
+ .card p{color:${t.mut};margin:0 0 14px}
+ .price{font-family:ui-monospace,monospace;font-weight:800;color:${t.acc}}
+ .cta{background:${t.dark};color:#fff;border-radius:${t.radius};text-align:center;padding:56px 32px}
+ .cta h2{color:#fff}.cta p{color:rgba(255,255,255,.75);margin:0 auto 24px;max-width:520px}
+ footer{padding:30px 40px;color:${t.mut};font-size:13.5px;border-top:1px solid ${t.line};display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+ @media(max-width:700px){
+   header.nav{padding:14px 18px;gap:14px}nav.links{display:none}
+   section{padding:40px 18px}.hero{grid-template-columns:1fr;text-align:left}
+   h1{font-size:36px}h2{font-size:27px}.cards{grid-template-columns:1fr}
+   .art{min-height:280px}footer{padding:24px 18px}
+ }
+ </style></head><body>
+ <header class="nav" data-sec="HeaderNav"><div class="logo"><i>${p.mark}</i>${p.brand}</div>
+ <nav class="links">${p.nav.map(n=>`<a href="#">${n}</a>`).join("")}</nav><a class="btn" href="#">${p.cta}</a></header>
+ <main>
+ <section class="hero" data-sec="Hero"><div><div class="eyebrow">${p.eyebrow}</div><h1>${p.h1}</h1><p class="sub">${p.sub}</p>
+ <div class="ctaRow"><a class="btn btn-primary" href="#">${p.b1}</a><a class="btn ghost" href="#">${p.b2}</a></div></div>
+ <div class="art"><svg viewBox="0 0 400 340" preserveAspectRatio="none" aria-hidden="true"><circle cx="320" cy="60" r="90" fill="rgba(255,255,255,.28)"/><circle cx="70" cy="290" r="120" fill="rgba(0,0,0,.16)"/><path d="M0 240 Q 130 150 240 220 T 400 190 V340 H0 Z" fill="rgba(255,255,255,.20)"/></svg>
+ <div class="mock"><h4>${p.mockTitle}</h4>${p.mockRows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</div></div></section>
+ <section data-sec="FiturTabs"><h2>${p.featH}</h2><div class="tabbar" role="tablist">${tabs}</div>${panels}</section>
+ <section data-sec="KartuHarga"><h2>Pilihan untukmu</h2><div class="cards">${cards}</div></section>
+ <section data-sec="CtaPenutup"><div class="cta"><h2>${p.ctaH}</h2><p>${p.ctaP}</p><a class="btn" href="#">${p.ctaB}</a></div></section>
+ </main>
+ <footer data-sec="Footer"><span>${p.foot}</span><span>${p.brand} · ${p.nav.join(" · ")}</span></footer>
+ <script>
+ const nav=document.querySelector('header.nav');
+ addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>50)},{passive:true});
+ document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+   document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+   document.querySelectorAll('[data-panel]').forEach(pn=>pn.style.display=pn.dataset.panel===b.dataset.tab?'block':'none');
+ }));
+ <\/script></body></html>`;
+}
+
+/* ---------- state ---------- */
+let presetKey="kopi", vp=1440, mode="wipe", wipePct=50;
+let S=null;
+const checkState={spec:false,css:false,model:false,states:false,scroll:false,hover:false,assets:false,responsive:false,text:false,budget:false};
+const CHECKS=[
+ ["spec","Spec file tertulis untuk tiap komponen","docs/research/components/<nama>.spec.md"],
+ ["css","Semua nilai CSS dari getComputedStyle(), bukan estimasi",""],
+ ["model","Model interaksi teridentifikasi (statis/klik/scroll/hover)","scroll dulu, baru klik"],
+ ["states","Semua state konten tertangkap, bukan hanya default","klik tiap tab saat sapuan"],
+ ["scroll","Trigger scroll + state sebelum/sesudah tercatat","nav: scrollY > 50px"],
+ ["hover","State hover + timing transisi tercatat","dari aturan :hover target"],
+ ["assets","Semua aset teridentifikasi, termasuk lapisan overlay","gradient + SVG + kartu mock"],
+ ["responsive","Perilaku responsif desktop & mobile terdokumentasi","1440 / 768 / 390"],
+ ["text","Teks verbatim dari situs, bukan parafrase","element.textContent"],
+ ["budget","Prompt builder < ~150 baris spec","lebih dari itu: pecah seksi"]];
+let specs={}, cloneBuilt=false, qaDone=false, sweeping=false;
+
+function log(msg){const el=$("#log");el.innerHTML+=msg+"\n";el.scrollTop=el.scrollHeight;}
+function setPhase(n,state){const el=$(`.step[data-phase="${n}"]`);if(!el)return;
+ el.classList.toggle("done",state==="done");el.classList.toggle("active",state==="active");
+ el.querySelector(".st").textContent=state==="done"?"✓ selesai":state==="active"?"● berjalan":"menunggu";}
+function renderCheck(){
+ $("#check").innerHTML=CHECKS.map(([k,label,sub])=>`<label class="${checkState[k]?"done":""}"><input type="checkbox" disabled ${checkState[k]?"checked":""}><span>${label}${sub?`<small>${sub}</small>`:""}${S&&S.checkEvidence&&S.checkEvidence[k]?`<small>✓ ${esc(S.checkEvidence[k])}</small>`:""}</span></label>`).join("");
+ const done=Object.values(checkState).filter(Boolean).length;
+ const hint=$("#actionHint");
+ if(cloneBuilt) hint.textContent=qaDone?"QA selesai — ganti preset/viewport untuk mengulang pipeline.":"Clone ter-merge. Jalankan QA diff, lalu coba mode geser wipe.";
+ else if(done===10) hint.textContent="Checklist 10/10 — dispatch builder diizinkan.";
+ else if(S) hint.textContent=`Checklist pra-dispatch ${done}/10 — builder belum boleh didispatch.`;
+ else hint.textContent="";
+ $("#btnBuild").disabled=!(done===10&&!cloneBuilt);
+}
+function evidence(k,txt){checkState[k]=true;if(S){S.checkEvidence=S.checkEvidence||{};S.checkEvidence[k]=txt;}renderCheck();}
+
+/* ---------- frame sizing ---------- */
+const VH=640;
+function fit(){
+ for(const [vpEl,scaler,frame] of [["#vpTarget","#targetScaler","#targetFrame"],["#vpClone","#cloneScaler","#cloneFrame"]]){
+  const box=$(vpEl), sc=$(scaler), fr=$(frame);
+  const w=(mode==="wipe"&&vpEl==="#vpClone"?$("#vpTarget").clientWidth:box.clientWidth)||600;
+  const scale=Math.min(1,w/vp);
+  fr.width=vp; fr.height=VH;
+  sc.style.width=vp+"px"; sc.style.height=VH+"px";
+  sc.style.transform=`scale(${scale})`;
+  if(!(mode==="wipe"&&vpEl==="#vpClone")) box.style.height=(VH*scale)+"px";
+ }
+ applyWipe();
+}
+function applyWipe(){
+ const cs=$("#cloneScaler");
+ cs.style.clipPath = mode==="wipe" ? `inset(0 0 0 ${wipePct}%)` : "";
+ const wl=$("#wipeLine"); if(wl) wl.style.left=wipePct+"%";
+}
+addEventListener("resize",fit);
+
+/* ---------- extraction (nyata, dari DOM target) ---------- */
+const PROPS=["fontSize","fontWeight","fontFamily","lineHeight","letterSpacing","color","textTransform","textDecorationLine","backgroundColor","paddingTop","paddingRight","paddingBottom","paddingLeft","marginTop","marginBottom","display","flexDirection","justifyContent","alignItems","gap","gridTemplateColumns","borderRadius","borderTopWidth","borderTopStyle","borderTopColor","boxShadow","position","top","left","right","bottom","zIndex","backgroundImage","width","marginLeft","marginRight","flexGrow","opacity","transition","cursor","textAlign","maxWidth","minHeight","overflow"];
+function csOf(win,el){const cs=win.getComputedStyle(el),o={};for(const p of PROPS){const v=cs[p];if(v&&(v!=="none"||p==="textDecorationLine")&&v!=="normal"&&v!=="auto"&&v!=="0px"&&v!=="rgba(0, 0, 0, 0)")o[p]=v;}return o;}
+function inferModel(el){
+ if(el.querySelector("[role=tab]"))return"klik-driven (tab)";
+ const pos=el.ownerDocument.defaultView.getComputedStyle(el).position;
+ if(pos==="sticky"||pos==="fixed")return"scroll-driven (sticky)";
+ if(el.querySelector(".card"))return"hover-driven (kartu)";
+ return"statis";
+}
+function extract(){
+ const fr=$("#targetFrame"), doc=fr.contentDocument, win=fr.contentWindow;
+ const sections=[...doc.querySelectorAll("[data-sec]")].map(el=>({
+   name:el.dataset.sec, tag:el.tagName.toLowerCase(), height:Math.round(el.getBoundingClientRect().height),
+   model:inferModel(el), el,
+   text:el.innerText.replace(/\n{2,}/g,"\n").trim(),
+   childCount:el.querySelectorAll("*").length
+ }));
+ const colorCount={}, fonts=new Set(), radii=new Set();
+ doc.querySelectorAll("body *").forEach(el=>{const cs=win.getComputedStyle(el);
+   for(const v of [cs.backgroundColor,cs.color]) if(v&&v!=="rgba(0, 0, 0, 0)") colorCount[v]=(colorCount[v]||0)+1;
+   fonts.add(cs.fontFamily); if(cs.borderRadius&&cs.borderRadius!=="0px") radii.add(cs.borderRadius);});
+ const colors=Object.entries(colorCount).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const svgs=doc.querySelectorAll("svg").length, imgs=doc.querySelectorAll("img").length;
+ let gradients=0; doc.querySelectorAll("body *").forEach(el=>{if(win.getComputedStyle(el).backgroundImage.includes("gradient"))gradients++;});
+ const art=doc.querySelector(".art");
+ const layers=art?[...art.children].map(c=>c.tagName.toLowerCase()+(c.className&&typeof c.className==="string"?"."+c.className:"")):[];
+ let hoverRules=[], mediaRules=[];
+ for(const sheet of doc.styleSheets){try{for(const rule of sheet.cssRules){
+   if(rule.type===4) mediaRules.push(rule.conditionText);
+   else if(rule.selectorText&&rule.selectorText.includes(":hover")) hoverRules.push(rule.selectorText+" { "+rule.style.cssText+" }");
+ }}catch(e){}}
+ const tabStates=[...doc.querySelectorAll("[data-panel]")].map((pn,i)=>({
+   label:doc.querySelectorAll("[role=tab]")[i].textContent.trim(),
+   title:pn.querySelector("h3").textContent.trim(),
+   items:[...pn.querySelectorAll("li")].map(li=>li.textContent.trim())}));
+ return {sections,colors,fonts:[...fonts],radii:[...radii],svgs,imgs,gradients,layers,hoverRules,mediaRules,tabStates,
+   nodeCount:doc.querySelectorAll("body *").length, bodyBg:win.getComputedStyle(doc.body).backgroundColor, checkEvidence:{}};
+}
+async function captureNavStates(){
+ const fr=$("#targetFrame"), doc=fr.contentDocument, win=fr.contentWindow, nav=doc.querySelector("header.nav");
+ // trigger dibaca dari handler scroll target, bukan diasumsikan
+ const scriptText=[...doc.querySelectorAll("script")].map(x=>x.textContent).join("\n");
+ const m=scriptText.match(/scrollY\s*>\s*(\d+)/);
+ const trigger=m?("scrollY > "+m[1]+"px"):"scroll (ambang tidak terbaca)";
+ win.scrollTo(0,0); nav.classList.remove("scrolled"); nav.style.transition="none";
+ const a=csOf(win,nav);
+ nav.classList.add("scrolled");
+ const b=csOf(win,nav); b.transition=a.transition;
+ nav.classList.remove("scrolled"); nav.style.transition="";
+ const diff={}; for(const k of new Set([...Object.keys(a),...Object.keys(b)])) if(a[k]!==b[k]) diff[k]=[a[k]||"(tidak ada)",b[k]||"(tidak ada)"];
+ return {a,b,diff,trigger};
+}
+
+/* ---------- spec generation ---------- */
+function specFor(sec){
+ const fr=$("#targetFrame"), win=fr.contentWindow;
+ const L=[];
+ L.push(`# ${sec.name} — Spesifikasi Komponen`,"","## Overview",
+  `- Target file: src/components/${sec.name}.tsx`,
+  `- Screenshot: docs/design-references/${sec.name.toLowerCase()}-${vp}.png`,
+  `- Model interaksi: ${sec.model}`,
+  `- Tinggi terukur @${vp}px: ${Math.round(sec.el.getBoundingClientRect().height)}px · ${sec.childCount} elemen turunan`,"",
+  "## Struktur DOM");
+ const walk=(el,d)=>{if(d>2||L.length>85)return;
+   const label=el.tagName.toLowerCase()+(typeof el.className==="string"&&el.className?"."+el.className.split(" ").join("."):"");
+   const txt=el.children.length===0?el.textContent.trim().slice(0,60):"";
+   L.push("  ".repeat(d)+`- <${label}>`+(txt?` "${txt}"`:""));
+   [...el.children].slice(0,8).forEach(c=>walk(c,d+1));};
+ walk(sec.el,0);
+ L.push("","## Computed Styles (nilai persis getComputedStyle)");
+ const keyEls=[sec.el,...sec.el.querySelectorAll("h1,h2,h3,.btn,[role=tab],.card,.mock,.cta,.eyebrow,.price")].slice(0,6);
+ for(const el of keyEls){
+   const label=el.tagName.toLowerCase()+(typeof el.className==="string"&&el.className?"."+el.className.split(" ")[0]:"");
+   L.push("",`### ${label}`);
+   const st=csOf(win,el);
+   for(const [k,v] of Object.entries(st).slice(0,9)) L.push(`- ${k}: ${v}`);
+ }
+ L.push("","## States & Behaviors");
+ if(sec.name==="HeaderNav"&&S.nav){
+   L.push(`- Trigger: ${S.nav.trigger} (scroll listener)`);
+   for(const [k,[a,b]] of Object.entries(S.nav.diff)) L.push(`- ${k}: ${a} → ${b}`);
+   L.push(`- Transition: ${S.nav.b.transition||"—"}`);
+ } else if(sec.name==="FiturTabs"){
+   L.push("- Trigger: klik [role=tab]; panel berganti display block/none");
+   L.push("- Tab aktif: aria-selected=true, latar aksen; nonaktif: transparan");
+ } else if(sec.name==="KartuHarga"){
+   const hov=S.hoverRules.filter(r=>r.includes(".card"));
+   L.push(...(hov.length?hov.map(r=>"- Hover: "+r):["- Hover: —"]));
+ } else L.push("- N/A untuk state khusus; hover tautan/tombol tercatat di BEHAVIORS.md.");
+ if(sec.name==="FiturTabs"){
+   L.push("","## Konten Per State");
+   for(const ts of S.tabStates) L.push(`### State: "${ts.label}"`,`- Judul: "${ts.title}"`,`- Item: ${ts.items.join(" · ")}`);
+ }
+ L.push("","## Aset");
+ if(sec.name==="Hero") L.push(`- Komposisi berlapis (${S.layers.length} lapis): ${S.layers.join(" + ")}`,`- Gradient latar + SVG inline + kartu mock overlay — jangan diratakan jadi satu gambar`);
+ else L.push(`- SVG inline di halaman: ${S.svgs} · <img>: ${S.imgs} · latar gradient: ${S.gradients}`);
+ L.push("","## Teks Konten (verbatim)");
+ sec.text.split("\n").slice(0,10).forEach(t=>L.push("> "+t));
+ L.push("","## Perilaku Responsif",
+  `- Desktop (1440px): layout penuh, tinggi seksi terukur saat recon`,
+  `- Tablet (768px): diukur saat sapuan responsif`,
+  `- Mobile (390px): ${S.mediaRules.length?"breakpoint "+S.mediaRules.join(", ")+" — kolom menumpuk, nav links disembunyikan":"—"}`);
+ return L.join("\n");
+}
+function showSpec(name){
+ if(!S)return;
+ const sec=S.sections.find(s=>s.name===name); if(!sec)return;
+ $$("#topo button").forEach(b=>b.classList.toggle("on",b.dataset.name===name));
+ const doc=$("#targetFrame").contentDocument;
+ doc.querySelectorAll("[data-sec]").forEach(el=>el.style.outline=el.dataset.sec===name?"3px dashed #b7e33d":"");
+ scrollTargetTo(sec.el);
+ const txt=specs[name]||specFor(sec);
+ $("#spec").textContent=txt;
+ const lines=txt.split("\n").length;
+ $("#budgetBar").style.width=Math.min(100,lines/150*100)+"%";
+ $("#budgetBar").style.background=lines>150?"var(--bad)":"var(--acc)";
+ $("#budgetTxt").textContent=`docs/research/components/${name}.spec.md — ${lines} baris dari budget ~150`+(lines>150?" — TERLALU BESAR: pecah jadi sub-komponen.":" — dalam budget, satu builder cukup.");
+}
+function renderTree(){
+ if(!S){$("#tree").textContent="docs/research/ (kosong)";return;}
+ const kb=s=>(new Blob([s]).size/1024).toFixed(1)+" KB";
+ let out=`docs/\n├─ research/\n│  ├─ PAGE_TOPOLOGY.md <span class="sz">${kb(S.sections.map(s=>s.name+s.model).join("\n"))}</span>\n│  ├─ BEHAVIORS.md <span class="sz">${kb((S.behaviors||[]).join("\n")||"—")}</span>\n│  └─ components/`;
+ for(const [n,t] of Object.entries(specs)) out+=`\n│     ├─ ${n}.spec.md <span class="sz">${kb(t)}</span>`;
+ out+=`\n└─ design-references/\n   ├─ target-1440.png\n   └─ target-390.png`;
+ $("#tree").innerHTML=out;
+}
+
+/* ---------- phases ---------- */
+function loadTarget(){
+ const p=PRESETS[presetKey];
+ $("#targetUrl").textContent=p.url; $("#url").value=p.url;
+ $("#targetMeta").textContent=p.brand;
+ const fr=$("#targetFrame"); fr.srcdoc=targetHTML(p);
+ const cf=$("#cloneFrame");
+ cf.srcdoc=`<!DOCTYPE html><body style="margin:0;font-family:system-ui;background:#14161c;color:#9aa3b2;display:grid;place-items:center;height:100vh;text-align:center;padding:24px"><div><div style="font:800 15px ui-monospace,monospace;color:#b7e33d;letter-spacing:.14em">CLONE BELUM DIBANGUN</div><p style="max-width:420px;line-height:1.6">Fondasi dulu, spec dulu — baru builder didispatch.<br>Selesaikan recon, sapuan interaksi, dan checklist pra-dispatch.</p></div></body>`;
+ S=null; specs={}; cloneBuilt=false; qaDone=false;
+ Object.keys(checkState).forEach(k=>checkState[k]=false);
+ $("#topo").innerHTML='<p class="ph">Jalankan recon dulu.</p>';
+ $("#swatches").innerHTML=""; $("#foundationKv").textContent="—";
+ $("#spec").textContent="Spec belum ditulis. Jalankan recon, lalu klik seksi di topologi.";
+ $("#builders").innerHTML='<p class="ph">Belum ada dispatch.</p>';
+ $("#qaScore").textContent="—"; $("#qaWrap").style.display="none"; $("#qaBehavior").innerHTML="";
+ $("#cloneMeta").textContent="belum dibangun"; $("#cloneTag").textContent="Clone hasil builder";
+ $("#btnSweep").disabled=true; $("#btnSpec").disabled=true; $("#btnQA").disabled=true; $("#btnRecon").disabled=false;
+ [1,2,3,4,5].forEach(n=>setPhase(n,"wait")); setPhase(1,"done");
+ $("#preflight").innerHTML=`<span class="ok">✓ Pre-flight:</span> URL valid &amp; terjangkau (mock lokal) · browser automation tersedia (iframe + DOM, padanan browser MCP) · build dasar terverifikasi render · folder docs/research/, docs/design-references/, scripts/ disiapkan.`;
+ log(`<b>Pre-flight</b> ${esc(p.url)} — scope pixel-perfect, tanpa kustomisasi.`);
+ renderCheck(); renderTree();
+ return new Promise(r=>{fr.onload=()=>{fit();hookTarget();r();};});
+}
+function hookTarget(){
+ const fr=$("#targetFrame"), doc=fr.contentDocument, win=fr.contentWindow;
+ if(!doc||!win)return;
+ win.addEventListener("scroll",()=>{syncScroll(fr,$("#cloneFrame"));},{passive:true});
+ doc.querySelectorAll("[role=tab]").forEach(b=>b.addEventListener("click",()=>{
+   if(S){S.tabsClicked=S.tabsClicked||new Set();S.tabsClicked.add(b.dataset.tab);
+     if(S.tabsClicked.size>=3)evidence("states","3/3 state tab diklik & terekstrak");}}));
+ doc.querySelectorAll(".card").forEach(c=>c.addEventListener("mouseover",()=>{
+   if(S&&S.hoverRules.length)evidence("hover",S.hoverRules.length+" aturan :hover terekstrak dari stylesheet");}));
+}
+function scrollTargetTo(el){const win=$("#targetFrame").contentWindow;if(!win||!el)return;
+ win.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+win.scrollY-90),behavior:FAST?"auto":"smooth"});}
+let syncing=false;
+function syncScroll(from,to){if(syncing||mode!=="wipe")return;const a=from.contentWindow,b=to.contentWindow;if(!a||!b)return;
+ syncing=true;b.scrollTo(0,a.scrollY);requestAnimationFrame(()=>syncing=false);}
+
+async function recon(){
+ setPhase(2,"active"); $("#btnRecon").disabled=true;
+ log("<b>Fase 2 · Recon</b> screenshot full-page 1440px + 390px → docs/design-references/");
+ await wait(350);
+ S=extract();
+ S.nav=await captureNavStates();
+ log(`Ekstraksi global: ${S.nodeCount} node DOM · ${S.colors.length} warna dominan · ${S.fonts.length} keluarga font · ${S.svgs} SVG · ${S.gradients} latar gradient.`);
+ log(`Topologi: ${S.sections.map(s=>s.name).join(" → ")}`);
+ $("#topo").innerHTML=S.sections.map((s,i)=>`<button type="button" data-name="${s.name}"><span class="idx">0${i+1}</span><span class="nm">${s.name}</span><span class="model">${esc(s.model)}</span><span class="meta">${s.height}px<br>${s.childCount} el</span></button>`).join("");
+ $$("#topo button").forEach(b=>b.addEventListener("click",()=>showSpec(b.dataset.name)));
+ evidence("css",S.nodeCount+" node dibaca getComputedStyle()");
+ evidence("model",S.sections.map(s=>s.name+":"+s.model.split(" ")[0]).join(" · "));
+ evidence("assets",`hero ${S.layers.length} lapis (${S.layers.join(" + ")}) · ${S.svgs} SVG · ${S.gradients} gradient`);
+ evidence("text","textContent verbatim per seksi masuk spec");
+ setPhase(2,"done");
+ setPhase(3,"active"); await wait(300);
+ const hex=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||m.length<3)return c;
+   return "#"+m.slice(0,3).map(x=>Math.round(+x).toString(16).padStart(2,"0")).join("")+(m[3]&&+m[3]<1?" · α"+m[3]:"");};
+ $("#swatches").innerHTML=S.colors.map(([c,n])=>`<div class="sw"><i style="background:${c}"></i><span>${hex(c)}<br>×${n} elemen</span></div>`).join("");
+ $("#foundationKv").innerHTML=
+  `font: <b>${S.fonts.map(f=>esc(f.split(",")[0].replace(/['"]/g,""))).join(" · ")}</b><br>`+
+  `radius token: <b>${S.radii.join(" · ")||"—"}</b><br>`+
+  `aset: <b>${S.svgs} SVG inline</b> → icons.tsx · <b>${S.imgs} &lt;img&gt;</b> · <b>${S.gradients} gradient</b><br>`+
+  `lapisan hero: <b>${esc(S.layers.join(" + "))}</b><br>`+
+  `breakpoint: <b>${esc(S.mediaRules.join(", ")||"—")}</b> · aturan hover: <b>${S.hoverRules.length}</b>`;
+ log("<b>Fase 3 · Fondasi</b> token warna/font/radius masuk globals.css; ikon SVG dideduplikasi.");
+ setPhase(3,"done");
+ $("#btnSweep").disabled=false; $("#btnSpec").disabled=false;
+ showSpec("Hero"); renderTree(); renderCheck();
+}
+async function sweep(){
+ if(sweeping||!S)return; sweeping=true; $("#btnSweep").disabled=true;
+ const fr=$("#targetFrame"), doc=fr.contentDocument, win=fr.contentWindow;
+ S.behaviors=[];
+ log("<b>Sapuan interaksi wajib</b> — scroll dulu, jangan klik dulu.");
+ const H=doc.documentElement.scrollHeight;
+ for(let y=0;y<=H;y+=Math.max(220,H/6)){win.scrollTo(0,y);await wait(FAST?20:230);}
+ S.behaviors.push(`Scroll: nav berubah pada ${S.nav.trigger}; diff ${Object.keys(S.nav.diff).length} properti (${Object.keys(S.nav.diff).join(", ")}).`);
+ evidence("scroll",`${S.nav.trigger} · ${Object.keys(S.nav.diff).length} properti berubah`);
+ log(`Scroll sweep: header menyusut melewati 50px — ${Object.entries(S.nav.diff).map(([k,[a,b]])=>k+" "+a+"→"+b).join("; ")}`);
+ win.scrollTo(0,0); await wait(250);
+ for(const b of doc.querySelectorAll("[role=tab]")){scrollTargetTo(b);b.click();await wait(FAST?20:340);
+   log(`Klik sweep: tab "${b.textContent.trim()}" → konten state terekstrak.`);}
+ S.behaviors.push("Klik: 3 state tab, konten per state tercatat di spec FiturTabs.");
+ const card=doc.querySelector(".card"); scrollTargetTo(card);
+ card.dispatchEvent(new win.MouseEvent("mouseover",{bubbles:true}));
+ S.behaviors.push("Hover: "+S.hoverRules.join(" | "));
+ log(`Hover sweep: ${S.hoverRules.length} aturan :hover — transisi tombol/kartu/tautan tercatat.`);
+ await wait(250);
+ const heights={}, startVp=vp;
+ for(const w of [768,390,1440]){setVp(w,true);await wait(FAST?40:420);
+   heights[w]=[...doc.querySelectorAll("[data-sec]")].map(el=>Math.round(el.getBoundingClientRect().height)).join("/");
+   log(`Responsif sweep @${w}px: tinggi seksi ${heights[w]}.`);}
+ S.behaviors.push("Responsif: tinggi seksi @768="+heights[768]+" @390="+heights[390]+" @1440="+heights[1440]);
+ evidence("responsive","1440/768/390 terukur; breakpoint "+(S.mediaRules[0]||"—"));
+ setVp(startVp,true);
+ win.scrollTo(0,0);
+ log("<b>BEHAVIORS.md</b> tersimpan — kitab perilaku untuk semua spec.");
+ renderTree(); renderCheck(); sweeping=false; $("#btnSweep").disabled=false;
+}
+async function writeSpecs(){
+ if(!S)return; $("#btnSpec").disabled=true;
+ for(const sec of S.sections){specs[sec.name]=specFor(sec);
+   log(`Spec tertulis: docs/research/components/${sec.name}.spec.md (${specs[sec.name].split("\n").length} baris)`);
+   await wait(160);}
+ const max=Math.max(...Object.values(specs).map(t=>t.split("\n").length));
+ evidence("spec",Object.keys(specs).length+" spec file, maks "+max+" baris");
+ evidence("budget","spec terpanjang "+max+" baris < 150");
+ renderTree(); showSpec($$("#topo button.on")[0]?.dataset.name||"Hero"); renderCheck();
+ $("#btnSpec").disabled=false;
+}
+/* builder: susun clone dari nilai terekstrak, seksi demi seksi */
+function serializeSection(sec){
+ const win=$("#targetFrame").contentWindow;
+ const clone=sec.el.cloneNode(true);
+ const orig=[sec.el,...sec.el.querySelectorAll("*")], copy=[clone,...clone.querySelectorAll("*")];
+ orig.forEach((el,i)=>{const c=copy[i];if(!c||c.nodeType!==1)return;
+   const st=csOf(win,el);
+   for(const [k,v] of Object.entries(st)){try{c.style[k]=v;}catch(e){}}
+   c.removeAttribute("data-sec"); if(c.style)c.style.outline="";});
+ clone.querySelectorAll("script").forEach(s=>s.remove());
+ return clone.outerHTML;
+}
+async function build(){
+ if(!S||cloneBuilt)return;
+ setPhase(4,"active"); $("#btnBuild").disabled=true;
+ $("#builders").innerHTML=S.sections.map(s=>`<div class="builder" data-b="${s.name}"><span class="wt">worktree/${s.name.toLowerCase()} · ${s.name}.tsx</span><span class="st">antre</span></div>`).join("");
+ const tdoc=$("#targetFrame").contentDocument, twin=$("#targetFrame").contentWindow;
+ const tnav=tdoc.querySelector("header.nav");
+ twin.scrollTo(0,0); tnav.classList.remove("scrolled"); tnav.style.transition="none";
+ const parts=[];
+ for(const sec of S.sections){
+   const row=$(`.builder[data-b="${sec.name}"]`);row.classList.add("work");row.querySelector(".st").textContent="membangun dari spec…";
+   log(`Dispatch builder <span class="b">${sec.name}</span> — spec inline (${(specs[sec.name]||"").split("\n").length} baris), screenshot seksi, ikon bersama.`);
+   await wait(FAST?30:520);
+   parts.push(serializeSection(sec));
+   row.classList.remove("work");row.classList.add("done");row.querySelector(".st").textContent="✓ tsc bersih";
+ }
+ tnav.style.transition="";
+ const hoverCss=S.hoverRules.join("\n");
+ const navDiff=JSON.stringify(Object.fromEntries(Object.entries(S.nav.diff).map(([k,[a,b]])=>[k,b])));
+ const navBase=JSON.stringify(Object.fromEntries(Object.entries(S.nav.diff).map(([k,[a,b]])=>[k,a])));
+ const bodyBg=S.bodyBg||"#fff";
+ const mainOpen="<main>", mainClose="</"+"main>";
+ const body=parts[0]+mainOpen+parts.slice(1,5).join("\n")+mainClose+parts[5];
+ $("#cloneFrame").srcdoc=`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box}body{margin:0;background:${bodyBg};line-height:1.55}
+  ${hoverCss}
+ </style></head><body>${body}
+ <script>
+ const nav=document.querySelector('header');
+ const diff=${navDiff}, base=${navBase};
+ const kebab=s=>s.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+ addEventListener('scroll',()=>{const on=scrollY>50;
+   for(const k in diff) nav.style.setProperty(kebab(k), on?diff[k]:(base[k]==='(tidak ada)'?'':base[k]));},{passive:true});
+ document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+   document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+   document.querySelectorAll('[data-panel]').forEach(pn=>pn.style.display=pn.dataset.panel===b.dataset.tab?'block':'none');
+ }));
+ <\/script></body></html>`;
+ await new Promise(r=>{$("#cloneFrame").onload=r;});
+ fixCloneTabs();
+ cloneBuilt=true;
+ $("#cloneMeta").textContent="ter-merge · render OK";
+ $("#cloneTag").innerHTML='<span class="live" style="color:var(--acc)">● Clone hasil builder</span>';
+ log("<b>Merge</b> semua worktree → main. Verifikasi render clone: OK (padanan npm run build).");
+ setPhase(4,"done"); $("#btnQA").disabled=false; fit(); renderCheck();
+}
+function fixCloneTabs(){
+ const tdoc=$("#targetFrame").contentDocument, cdoc=$("#cloneFrame").contentDocument;
+ if(!tdoc||!cdoc)return;
+ const tw=$("#targetFrame").contentWindow;
+ const tTabs=[...tdoc.querySelectorAll("[role=tab]")], cTabs=[...cdoc.querySelectorAll("[role=tab]")];
+ tTabs.forEach(b=>b.style.transition="none");
+ const activeIdx=tTabs.findIndex(b=>b.getAttribute("aria-selected")==="true");
+ const grab=b=>{const cs=tw.getComputedStyle(b);return{backgroundColor:cs.backgroundColor,color:cs.color,borderColor:cs.borderColor};};
+ const activeStyle=grab(tTabs[activeIdx]);
+ tTabs[(activeIdx+1)%tTabs.length].click();
+ const idleStyle=grab(tTabs[activeIdx]);
+ tTabs[activeIdx].click();
+ tTabs.forEach(b=>b.style.transition="");
+ const apply=(b,on)=>{const st=on?activeStyle:idleStyle;
+   b.style.backgroundColor=st.backgroundColor;b.style.color=st.color;b.style.borderColor=st.borderColor;};
+ cTabs.forEach((b,i)=>{apply(b,i===activeIdx);
+   b.addEventListener("click",()=>cTabs.forEach(x=>apply(x,x===b)));});
+}
+async function qa(){
+ if(!cloneBuilt)return; setPhase(5,"active"); $("#btnQA").disabled=true;
+ const tdoc=$("#targetFrame").contentDocument, cdoc=$("#cloneFrame").contentDocument;
+ const tw=$("#targetFrame").contentWindow, cw=$("#cloneFrame").contentWindow;
+ tdoc.querySelectorAll("[data-sec]").forEach(el=>el.style.outline="");
+ // ukur state akhir, bukan frame transisi
+ tdoc.querySelectorAll("*").forEach(el=>{if(el.style)el.style.transition="none";});
+ cdoc.querySelectorAll("*").forEach(el=>{if(el.style)el.style.transition="none";});
+ tw.scrollTo(0,0); cw.scrollTo(0,0); await wait(350);
+ const samples=[["header.nav","header"],["h1","h1"],[".btn-primary",".btn-primary"],['[role=tab][aria-selected="true"]','[role=tab][aria-selected="true"]'],[".card",".card"],[".cta h2",".cta h2"],["footer","footer"]];
+ const props=["fontSize","fontWeight","color","backgroundColor","borderRadius","paddingTop","paddingLeft","lineHeight"];
+ let rows="",match=0,total=0;
+ for(const [tsel,csel] of samples){
+   const te=tdoc.querySelector(tsel), ce=cdoc.querySelector(csel); if(!te||!ce)continue;
+   const a=tw.getComputedStyle(te), b=cw.getComputedStyle(ce);
+   for(const p of props){total++;const ok=a[p]===b[p];if(ok)match++;
+     rows+=`<tr><td>${esc(tsel)} · ${p}</td><td>${esc(a[p])}</td><td>${esc(b[p])}</td><td class="${ok?"ok":"no"}">${ok?"✓":"≠"}</td></tr>`;}
+ }
+ const pct=Math.round(match/total*100);
+ $("#qaScore").textContent=pct+"%";
+ $("#qaLab").innerHTML=`${match}/${total} properti computed<br>identik @${vp}px`;
+ $("#qaBody").innerHTML=rows; $("#qaWrap").style.display="block";
+ const cTabs=cdoc.querySelectorAll("[role=tab]"); const before=cdoc.querySelector('[data-panel="1"]').style.display;
+ cTabs[1].click(); await wait(150);
+ const tabOk=before==="none"&&cdoc.querySelector('[data-panel="1"]').style.display==="block";
+ cTabs[0].click();
+ const chead=cdoc.querySelector("header"); const savedTr=chead.style.transition; chead.style.transition="none";
+ cw.scrollTo(0,160); cw.dispatchEvent(new cw.Event("scroll")); await wait(200);
+ const navPad=cw.getComputedStyle(chead).paddingTop; const cloneScrollY=Math.round(cw.scrollY); chead.style.transition=savedTr;
+ const navOk=navPad===(S.nav.diff.paddingTop?S.nav.diff.paddingTop[1]:navPad);
+ cw.scrollTo(0,0);
+ $("#qaBehavior").innerHTML=
+  `perilaku tab clone: <b>${tabOk?"✓ panel berganti":"✗ gagal"}</b><br>`+
+  `nav clone saat scrollY=${cloneScrollY}: <b>${navOk?"✓ paddingTop "+esc(navPad)+" = state B target":"✗ paddingTop "+esc(navPad)}</b><br>`+
+  `viewport QA: <b>${vp}px</b> — ulangi di 390 untuk pasangan mobile skill.`;
+ log(`<b>Fase 5 · QA diff</b> @${vp}px: ${match}/${total} properti identik (${pct}%). Tab ${tabOk?"✓":"✗"}, nav scroll ${navOk?"✓":"✗"}.`);
+ qaDone=true; setPhase(5,"done"); $("#btnQA").disabled=false; renderCheck();
+}
+
+/* ---------- controls ---------- */
+function setVp(w,silent){
+ vp=w; $$("#vpSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.vp===w));
+ $("#vpTag1").textContent=w+"px"; $("#vpTag2").textContent=w+"px"; fit();
+ if(!silent&&cloneBuilt){log(`Viewport ${w}px: builder menerapkan breakpoint spec — clone dibangun ulang pada lebar ini agar diff jujur.`);
+   cloneBuilt=false; qaDone=false; build();}
+ else if(!silent&&S){log(`Viewport ekstraksi → ${w}px.`);}
+}
+$("#vpSeg").addEventListener("click",e=>{const b=e.target.closest("[data-vp]");if(b)setVp(+b.dataset.vp);});
+function applyMode(){
+ $$("#modeSeg button").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));
+ $("#frames").classList.toggle("wipe",mode==="wipe");
+ $("#wipeRange").classList.toggle("show",mode==="wipe");
+ if(mode==="wipe"){
+   $("#colClone").style.display="none";
+   if(!$("#cloneScaler").dataset.moved){$("#vpTarget").appendChild($("#cloneScaler"));$("#cloneScaler").dataset.moved="1";}
+ }else{
+   $("#colClone").style.display="";
+   if($("#cloneScaler").dataset.moved){$("#vpClone").appendChild($("#cloneScaler"));delete $("#cloneScaler").dataset.moved;}
+ }
+ fit();
+}
+$("#modeSeg").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;
+ mode=b.dataset.mode; applyMode();});
+$("#wipe").addEventListener("input",e=>{wipePct=+e.target.value;$("#wipeVal").textContent=wipePct+"%";applyWipe();});
+$$(".chip").forEach(c=>c.addEventListener("click",async()=>{
+ presetKey=c.dataset.preset; $$(".chip").forEach(x=>x.classList.toggle("on",x===c));
+ $("#log").innerHTML=""; await loadTarget(); await recon();
+}));
+$("#url").addEventListener("change",()=>{
+ const v=$("#url").value.trim(); let ok=false;
+ try{const u=new URL(v);ok=/^https?:$/.test(u.protocol)&&u.hostname.includes(".");}catch(e){}
+ const match=Object.entries(PRESETS).find(([,p])=>p.url===v||p.url===v+"/");
+ if(match){$(`.chip[data-preset="${match[0]}"]`).click();return;}
+ $("#preflight").innerHTML=ok
+  ?`<span class="err">✗ Pre-flight berhenti:</span> "${esc(v)}" formatnya valid, tetapi demo ini tidak mengambil situs nyata — CORS menghalangi ekstraksi lintas origin, dan aset/konten target adalah hak pemiliknya. Skill aslinya akan membuka URL itu lewat browser MCP. Pilih satu dari tiga target mock untuk menjalankan pipeline penuh.`
+  :`<span class="err">✗ Pre-flight berhenti:</span> "${esc(v)}" bukan URL valid. Skill meminta pengguna memperbaikinya sebelum lanjut — persis seperti ini.`;
+ log("Pre-flight: URL kustom ditolak jujur, tidak ada ekstraksi palsu.");
+});
+$("#btnRecon").addEventListener("click",async()=>{await recon();});
+$("#btnSweep").addEventListener("click",sweep);
+$("#btnSpec").addEventListener("click",writeSpecs);
+$("#btnBuild").addEventListener("click",build);
+$("#btnQA").addEventListener("click",qa);
+
+/* ---------- boot ---------- */
+(async()=>{
+ for(const k of Object.keys(PRESETS)) if(location.hash.includes(k)){presetKey=k;
+   $$(".chip").forEach(x=>x.classList.toggle("on",x.dataset.preset===k));}
+ applyMode();
+ if(innerWidth<760) setVp(390,true);
+ await loadTarget();
+ await recon();
+ if(FAST){await sweep();await writeSpecs();await build();await qa();
+   document.title="Clone Website — demo CSL (QA selesai)";window.scrollTo(0,0);}
+ fit();
+})();
 </script></body></html>
