@@ -1,180 +1,365 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>$hatch-pet — Atlas 8×9 Persis Spesifikasi Codex</title>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$hatch-pet — atlas pet 8×9 persis kontrak Codex</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#191713;color:#f3ead9;font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:#ffb454}header{max-width:1240px;margin:auto;padding:26px 28px 6px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.2em;color:#ffb454}
-h1{font-size:clamp(26px,4vw,42px);margin:6px 0 8px;letter-spacing:-.02em}
-.sub{color:#cbbfa8;max-width:860px;line-height:1.6;margin:0}
-main{max-width:1240px;margin:auto;padding:18px 28px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:22px}
-@media(max-width:900px){main{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.panel{background:#221f1a;border:1px solid #3a342a;border-radius:16px;padding:18px}
-.panel h2{font-size:15px;margin:0 0 12px}
-.sheetwrap{display:grid;grid-template-columns:118px 1fr;gap:10px}
-.rowlabels{display:grid;grid-template-rows:repeat(9,1fr);font:600 11px ui-monospace,monospace;color:#cbbfa8}
-.rowlabels div{display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px dashed #3a342a;padding:2px 0}
-.rowlabels b{color:#f3ead9;font-size:12px}.rowlabels span{color:#8f8471;font-size:10px;white-space:nowrap}
-canvas#sheet{width:100%;height:auto;display:block;border-radius:10px;background:#2a2721}
-.note{color:#a99c84;font-size:13px;line-height:1.6}
-.preview{display:flex;gap:16px;align-items:center}
-#big{width:192px;height:208px;flex:none;border-radius:12px;background:repeating-conic-gradient(#33302a 0 25%,#2a2721 0 50%) 0 0/24px 24px}
-.meta{font:12.5px/1.75 ui-monospace,monospace;color:#d8ccb4}.meta b{color:#ffb454}
-.btns{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-button{font:600 13px system-ui;background:#332e25;color:#f3ead9;border:1px solid #4a4234;border-radius:9px;padding:8px 12px;cursor:pointer}
-button:hover{border-color:#ffb454}button.on{background:#ffb454;color:#221a0d;border-color:#ffb454}
-button:focus-visible{outline:2px solid #ffd28a;outline-offset:2px}
-pre{background:#14120f;border:1px solid #332e25;border-radius:10px;padding:13px;font-size:12.5px;line-height:1.65;overflow:auto;color:#e8dcc2}
-.check{list-style:none;padding:0;margin:0;font-size:13.5px;line-height:2;color:#d8ccb4}
-.check li::before{content:"✓ ";color:#7fc96b;font-weight:700}
-footer{max-width:1240px;margin:auto;padding:0 28px 34px;color:#8f8471;font-size:13px;line-height:1.65}
+*{box-sizing:border-box}
+:root{--bg:#f6f1e7;--ink:#2b2118;--mut:#7a6a58;--acc:#d96f26;--acc2:#3f7d33;--card:#fffdf8;--line:#e3d7c3;--dark:#241c14}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1220px;margin:auto;padding:0 24px}
+header{padding:30px 0 8px}
+.cat{font:700 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.22em;color:var(--acc)}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 10px;max-width:900px}
+.sub{color:#5d4f3e;max-width:880px;line-height:1.65;margin:0;font-size:16px}
+.sub code,.note code{font-family:ui-monospace,monospace;font-size:.92em;background:#efe5d2;padding:1px 5px;border-radius:5px}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;padding:20px 0 8px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.panel h2{font-size:15px;margin:0 0 6px}
+.note{color:var(--mut);font-size:13px;line-height:1.6;margin:8px 0 0}
+/* Panggung pet: sprite dari atlas via CSS background-position (kontrak webview Codex) */
+.stage{position:relative;height:340px;border-radius:14px;overflow:hidden;background:linear-gradient(#fdf6e9,#f3e4c8 72%,#e8d3ac 72.2%,#dfc491);border:1px solid var(--line);touch-action:none}
+.stage .hint{position:absolute;left:12px;top:10px;font:600 11.5px ui-monospace,monospace;color:#8a7557;background:rgba(255,253,248,.75);padding:4px 8px;border-radius:99px}
+.sprite{position:absolute;width:192px;height:208px;background-repeat:no-repeat;cursor:grab;user-select:none;-webkit-user-select:none}
+.sprite:active{cursor:grabbing}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px/1.6 ui-monospace,monospace;color:#5d4f3e;margin-top:12px}
+.meta b{color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+button{font:600 13px system-ui;background:#f3ead9;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tl{display:flex;gap:3px;margin-top:14px}
+.tl div{background:#efe5d2;border-radius:5px;padding:5px 0;text-align:center;font:600 10.5px ui-monospace,monospace;color:var(--mut);min-width:0;overflow:hidden;white-space:nowrap}
+.tl div.on{background:var(--acc);color:#fff}
+.transport{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+/* Contact sheet */
+.sheet{display:grid;grid-template-columns:122px minmax(0,1fr);gap:10px;margin-top:10px}
+.labels{display:grid;grid-template-rows:repeat(9,1fr);font:600 11px ui-monospace,monospace}
+.labels div{display:flex;flex-direction:column;justify-content:center;gap:1px;border-top:1px dashed var(--line);min-width:0}
+.labels b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.labels span{color:var(--mut);font-size:10px;white-space:nowrap}
+.atlas{position:relative;aspect-ratio:1536/1872;border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#e9dfca 0 25%,#f7f0df 0 50%) 0 0/28px 28px}
+.atlas img{width:100%;height:100%;display:block}
+.hl{position:absolute;border:3px solid var(--acc);border-radius:6px;pointer-events:none;transition:left .08s linear,top .08s linear}
+.check{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px;line-height:2.05;color:#4c3f30}
+.check li::before{content:"✓ ";color:var(--acc2);font-weight:800}
+pre{background:var(--dark);color:#f3e6cf;border-radius:12px;padding:13px;font-size:12.5px;line-height:1.65;overflow:auto;margin:12px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.steps div{background:#f3ead9;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:#5d4f3e}
+.steps b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+footer{padding:14px 0 36px;color:var(--mut);font-size:13px;line-height:1.65}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 16px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{height:300px}}
+@media(max-width:460px){.sheet{grid-template-columns:76px minmax(0,1fr)}.labels b{font-size:10px}.labels span{display:none}.sprite{transform-origin:top left}}
+@media(prefers-reduced-motion:reduce){.hl{transition:none}}
 </style></head><body>
+<div class="wrap">
 <header><span class="cat">MOTION &amp; 3D · DEEP DIVE</span>
-<h1>$hatch-pet: atlas pet 8×9, sel 192×208, timing persis kontrak Codex</h1>
-<p class="sub">Skill <code>hatch-pet</code> dari openai/skills mengemas pet animasi sebagai satu atlas
-<strong>1536×1872</strong> (8 kolom × 9 baris, sel <strong>192×208</strong>), sel tak terpakai transparan penuh.
-Pet di bawah — kucing oranye bertunas daun, gaya stiker — digambar prosedural sebagai pengganti generasi
-$imagegen (deviasi tercatat di dossier); geometri, jumlah frame, dan durasi tiap frame mengikuti
-<code>references/animation-rows.md</code> persis. Klik state untuk memutarnya dengan timing aslinya.</p></header>
+<h1>$hatch-pet: satu atlas 1536×1872, sembilan state, timing persis kontrak Codex</h1>
+<p class="sub">Skill <code>hatch-pet</code> dari openai/skills mengemas pet animasi sebagai atlas
+<strong>8 kolom × 9 baris</strong>, sel <strong>192×208</strong>, sel tak terpakai transparan penuh, tanpa label/gutter/bayangan di dalam sel.
+Pet di bawah — Tunas, kucing oranye bertunas daun gaya stiker (salah satu style preset sah) — pose keyframe-nya digambar sekali ke atlas,
+lalu <strong>semua animasi diputar dari atlas itu</strong> lewat CSS <code>background-position</code>, persis cara webview Codex membacanya.
+Generasi visual aslinya lewat <code>$imagegen</code>; di sini prosedural lokal (deviasi tercatat).</p></header>
+
 <main>
-<section class="panel"><h2>Contact sheet / atlas — bingkai oranye = frame yang sedang diputar</h2>
-<div class="sheetwrap"><div class="rowlabels" id="labels"></div><canvas id="sheet" width="1536" height="1872"></canvas></div>
-<p class="note">Pola papan catur hanya latar pratinjau. Berkas unduhan di kanan transparan sungguhan:
-57 sel terpakai, 15 sel kosong transparan penuh, tanpa label/garis/bayangan di dalam sel — sesuai kontrak.</p></section>
-<section>
-<div class="panel"><h2>Preview gerak (durasi per frame asli)</h2>
-<div class="preview"><canvas id="big" width="384" height="416"></canvas><div class="meta" id="meta"></div></div>
+<section class="panel">
+<h2>Panggung pet — sprite nyata dari atlas</h2>
+<div class="stage" id="stage"><span class="hint">seret pet ↔ · klik pet = jumping</span>
+<div class="sprite" id="sprite" role="img" aria-label="Pet Tunas animasi dari atlas spritesheet"></div></div>
+<div class="meta" id="meta"></div>
+<div class="tl" id="tl" aria-label="Durasi per frame dalam milidetik"></div>
 <div class="btns" id="states"></div>
-<p class="note" id="rmnote" style="display:none">prefers-reduced-motion aktif: frame pertama <code>idle</code> adalah pet statisnya.</p>
-<div class="btns"><button id="dlAtlas">Unduh spritesheet.webp (1536×1872)</button>
-<button id="dlJson">Unduh pet.json</button></div>
-<pre id="petjson"></pre></div>
-<div class="panel" style="margin-top:22px"><h2>Validasi deterministik (padanan validate_atlas.py)</h2>
-<ul class="check">
-<li>Dimensi atlas tepat 1536×1872, grid 8×9, sel 192×208</li>
-<li>Frame per baris: 6 · 8 · 8 · 4 · 5 · 8 · 6 · 6 · 6 (= 57)</li>
-<li id="valAlpha">15 sel tak terpakai transparan penuh, tanpa residu RGB (menghitung…)</li>
-<li><code>running-left</code> = cermin per-frame <code>running-right</code>, urutan &amp; timing dipertahankan</li>
-<li><code>running</code> = kerja fokus (cakar sibuk), bukan lari kaki</li>
-<li>Tanpa efek lepas: tak ada garis kecepatan, debu, bayangan lantai, tanda gelombang</li>
-</ul></div>
-</section></main>
+<div class="transport">
+<button id="btnPlay">⏸ Jeda</button><button id="btnStep">Langkah frame →</button>
+<button id="dlAtlas">Unduh spritesheet.webp 1536×1872</button><button id="dlJson">Unduh pet.json</button>
+</div>
+<p class="note" id="rmnote" style="display:none"><strong>prefers-reduced-motion aktif:</strong> pet diam di frame pertama <code>idle</code> — memang itu fungsi frame tersebut di kontrak. Tombol state/langkah tetap bisa dipakai manual.</p>
+<pre id="petjson"></pre>
+</section>
+
+<section>
+<div class="panel">
+<h2>Contact sheet / atlas — bingkai oranye = frame yang diputar</h2>
+<div class="sheet"><div class="labels" id="labels"></div>
+<div class="atlas" id="atlasBox"><img id="atlasImg" alt="Atlas spritesheet 8 kali 9 sel pet Tunas"><div class="hl" id="hl"></div></div></div>
+<p class="note">Papan catur hanya latar pratinjau HTML. Berkas unduhan transparan sungguhan: 57 sel terpakai, 15 sel kosong.
+Label baris di luar atlas, sesuai kontrak. Klik sel untuk melompat ke frame itu.</p>
+</div>
+<div class="panel" style="margin-top:22px">
+<h2>Validasi deterministik (dihitung dari atlas yang sama, di browser ini)</h2>
+<ul class="check" id="checks"><li>Menghitung alpha + keunikan frame…</li></ul>
+<div class="steps">
+<div><b>1 · Getting ready</b>Nama, deskripsi, referensi/brand, style preset.</div>
+<div><b>2 · Imagining main look</b>Base pet via $imagegen = referensi kanonis.</div>
+<div><b>3 · Picturing poses</b>Strip per state, 1 worker ringan per job visual.</div>
+<div><b>4 · Hatching</b>Ekstrak → validasi → atlas → contact sheet → pet.json.</div>
+</div>
+<p class="note">Empat langkah checklist terlihat itu dari SKILL.md asli. Pipeline skrip Python-nya
+(<code>prepare_pet_run → extract_strip_frames → inspect_frames → compose_atlas → validate_atlas → make_contact_sheet → render_animation_previews</code>)
+di demo ini dipadankan browser; <code>running-left</code> cermin per-frame <code>running-right</code> dengan urutan &amp; timing dipertahankan.</p>
+</div>
+</section>
+</main>
 <footer>Atribusi: skill <em>hatch-pet</em> oleh OpenAI, <a href="https://github.com/openai/skills/tree/main/skills/.curated/hatch-pet">github.com/openai/skills</a>
-(Apache-2.0). Demo ini implementasi ulang orisinal untuk katalog; bukan pet resmi Codex. Deviasi: visual prosedural
-menggantikan generasi $imagegen + skrip Python; geometri/timing 1:1. Detail: <code>research/hatch-pet-skill.md</code>.</footer>
+(Apache-2.0). Karakter Tunas orisinal katalog ini; bukan pet/aset resmi Codex, tidak ada logo/teks brand disalin.
+Deviasi: pose prosedural menggantikan generasi $imagegen + skrip Python; geometri, jumlah frame, durasi, dan cara putar sprite 1:1 kontrak.
+Detail: <code>research/hatch-pet-skill.md</code>.</footer>
+</div>
 <script>
+"use strict";
+/* Tabel baris persis references/animation-rows.md openai/skills (HEAD 49f948f) */
 const ROWS=[
  {id:'idle',n:6,d:[280,110,110,140,140,320],desc:'napas + kedip tenang; frame 0 = statis reduced-motion'},
- {id:'running-right',n:8,d:[120,120,120,120,120,120,120,220],desc:'gerak seret ke kanan, cadence bergantian'},
+ {id:'running-right',n:8,d:[120,120,120,120,120,120,120,220],desc:'lokomosi ke kanan, cadence kaki bergantian'},
  {id:'running-left',n:8,d:[120,120,120,120,120,120,120,220],desc:'cermin per-frame running-right, urutan sama'},
  {id:'waving',n:4,d:[140,140,140,280],desc:'cakar naik–miring–kembali, tanpa tanda gelombang'},
  {id:'jumping',n:5,d:[140,140,140,140,280],desc:'antisipasi–angkat–puncak–turun–settle'},
- {id:'failed',n:8,d:[140,140,140,140,140,140,140,240],desc:'merosot, mata sedih, air mata menempel'},
- {id:'waiting',n:6,d:[150,150,150,150,150,260],desc:'pose memohon, menunggu persetujuan pengguna'},
- {id:'running',n:6,d:[120,120,120,120,120,220],desc:'kerja tugas fokus — bukan lari kaki'},
- {id:'review',n:6,d:[150,150,150,150,150,280],desc:'condong, mata menyipit, kepala miring'}];
-const CW=192,CH=208;
-function pet(x,cx,cy,s,row,f){
- const R=ROWS[row],t=f/R.n*Math.PI*2;
- let bob=0,lean=0,flip=1,eye=1,ear=0,armL=.5,armR=.5,legL=0,legR=0,squash=1,mouth=0,tear=0,headTilt=0;
- if(row===0){bob=Math.sin(t)*3;squash=1+Math.sin(t)*.015;eye=(f===2||f===3)?.12:1}
- if(row===1||row===2){bob=-Math.abs(Math.sin(t))*7;lean=.16;legL=Math.sin(t)*16;legR=-Math.sin(t)*16;armL=.5+Math.sin(t)*.7;armR=.5-Math.sin(t)*.7;if(row===2)flip=-1}
- if(row===3){armR=[.5,2.5,2.9,2.5][f];bob=[0,-3,-4,-2][f];headTilt=.08}
- if(row===4){bob=[7,-12,-26,-12,5][f];squash=[.88,1.04,1,.98,.9][f];armL=armR=[.3,1.6,2.2,1.4,.4][f];legL=legR=[0,6,10,5,0][f]}
- if(row===5){bob=Math.min(f,4)*4;squash=1-Math.min(f,4)*.035;ear=.65;eye=.25;mouth=-1;armL=armR=.15;tear=f>=3?1:0;headTilt=.12}
- if(row===6){armL=armR=1.9+Math.sin(t)*.18;bob=Math.sin(t)*2.5;eye=1.15;mouth=.6;headTilt=-.06}
- if(row===7){bob=Math.abs(Math.sin(t*2))*-2.5;armL=.9+Math.sin(t*2)*.55;armR=.9-Math.sin(t*2)*.55;lean=.1;eye=.8}
- if(row===8){lean=.14;headTilt=.22*Math.sin(t);eye=(f===3)?.15:.55;armR=1.15;bob=2}
- x.save();x.translate(cx,cy+bob*s);x.scale(s*flip,s*squash);x.rotate(lean*flip);
+ {id:'failed',n:8,d:[140,140,140,140,140,140,140,240],desc:'merosot deflated, air mata menempel siluet'},
+ {id:'waiting',n:6,d:[150,150,150,150,150,260],desc:'cakar memohon, menunggu persetujuan pengguna'},
+ {id:'running',n:6,d:[120,120,120,120,120,220],desc:'kerja tugas fokus (mengetik/memindai) — bukan lari kaki'},
+ {id:'review',n:6,d:[150,150,150,150,150,280],desc:'condong, mata menyipit, cakar di dagu'}];
+const CW=192,CH=208,AW=1536,AH=1872;
+/* Pose keyframe per frame. Paw/foot = posisi [x,y] relatif pusat badan.
+   armL/armR: [pawX,pawY,bend] · legL/legR: [footX,footY] · tail:[tipX,tipY] */
+const B={dx:0,dy:0,sx:1,sy:1,lean:0,ht:0,hdy:0,earL:0,earR:0,eye:'open',px:0,py:0,brow:0,mouth:'smile',
+ armL:[-52,34,1],armR:[52,34,-1],legL:[-26,66],legR:[26,66],tail:[-72,-6],tear:0,blush:.45,flip:1};
+const P=o=>Object.assign({},B,o);
+const POSES=[
+/* idle: napas halus, kedip f2-3, telinga bergerak f4, ekor bergoyang */
+[P({}),P({dy:-2,sy:1.02,tail:[-74,-12]}),P({dy:-3,sy:1.025,eye:'blink',tail:[-72,-16]}),
+ P({dy:-2,sy:1.02,eye:'blink',ht:.05,tail:[-70,-12]}),P({dy:0,earR:.45,ht:-.04,tail:[-68,-4]}),
+ P({dy:1,sy:.99,tail:[-71,-2]})],
+/* running-right: siklus gait 8 frame, kaki/arm berlawanan, badan condong */
+[0,1,2,3,4,5,6,7].map(i=>{const t=i/8*Math.PI*2,s=Math.sin(t),c=Math.cos(t);
+ return P({dy:-Math.abs(c)*7,lean:.17,ht:-.06,eye:'open',px:3,mouth:'o',
+  legL:[-26+s*34,66-Math.max(0,c)*20],legR:[26-s*34,66-Math.max(0,-c)*20],
+  armL:[-52-c*22,26-Math.max(0,s)*16,1],armR:[52+c*22,26-Math.max(0,-s)*16,-1],
+  tail:[-80,6+s*8],blush:.3})}),
+/* running-left: cermin per-frame (flip), urutan dipertahankan */
+null,
+/* waving: cakar kanan naik & melambai, mata senang */
+[P({armR:[56,10,-1],ht:.06}),P({dy:-3,armR:[64,-52,-1],eye:'happy',mouth:'open',ht:.14,legR:[30,62]}),
+ P({dy:-4,armR:[50,-62,1],eye:'happy',mouth:'open',ht:.18,legR:[30,60]}),
+ P({dy:-2,armR:[62,-46,-1],mouth:'open',ht:.1})],
+/* jumping: jongkok → meluncur → puncak → turun → settle */
+[P({dy:13,sy:.8,sx:1.1,armL:[-54,48,1],armR:[54,48,-1],legL:[-32,60],legR:[32,60],eye:'squint',tail:[-66,26]}),
+ P({dy:-20,sy:1.13,sx:.92,armL:[-58,-34,1],armR:[58,-34,-1],legL:[-20,74],legR:[20,74],mouth:'open',tail:[-58,44]}),
+ P({dy:-34,sy:1.02,armL:[-66,-52,1],armR:[66,-52,-1],legL:[-34,52],legR:[34,52],eye:'happy',mouth:'open',ht:-.08,tail:[-70,30]}),
+ P({dy:-16,sy:1.05,armL:[-62,-18,1],armR:[62,-18,-1],legL:[-28,70],legR:[28,70],mouth:'o',tail:[-64,40]}),
+ P({dy:11,sy:.84,sx:1.08,armL:[-54,44,1],armR:[54,44,-1],legL:[-32,60],legR:[32,60],eye:'happy',tail:[-68,24]})],
+/* failed: merosot bertahap, telinga jatuh, air mata menempel */
+[0,1,2,3,4,5,6,7].map(i=>{const k=Math.min(i,5)/5;
+ return P({dy:4+k*15,sy:1-k*.2,sx:1+k*.09,ht:.1+k*.16,hdy:k*9,earL:k,earR:k,
+  eye:i===6?'closed':'sad',brow:-1,mouth:'sad',tear:i>=3?1:0,blush:.12,
+  armL:[-50,40+k*16+(i===7?5:0),1],armR:[50,40+k*16+(i===7?5:0),-1],legL:[-34,64],legR:[34,64],tail:[-74,52-k*4]})}),
+/* waiting: cakar menyatu memohon, mata lebar menatap ke atas, goyang kecil */
+[0,1,2,3,4,5].map(i=>{const s=Math.sin(i/6*Math.PI*2);
+ return P({dy:-2+Math.abs(s)*-2,ht:s*.1,eye:'wide',py:-3,brow:1,mouth:i%2?'o':'smile',
+  armL:[-9,6+s*3,1],armR:[9,6-s*3,-1],earL:-.1,earR:-.1,tail:[-70,-14+s*6],blush:.6})}),
+/* running (kerja): cakar mengetik bergantian, mata memindai kiri-kanan */
+[0,1,2,3,4,5].map(i=>{const s=i%2?1:-1;
+ return P({lean:.1,ht:.05*s,hdy:3,eye:'squint',px:4*s,py:2,mouth:'flat',brow:-.4,
+  armL:[-20,34-s*13,1],armR:[20,34+s*13,-1],legL:[-26,66],legR:[28,66-(i===4?7:0)],
+  dy:Math.abs(Math.sin(i/6*Math.PI*2))*-2,tail:[-72,2+s*5],blush:.25})}),
+/* review: condong, kepala miring bergantian, cakar kanan di dagu */
+[0,1,2,3,4,5].map(i=>{const s=Math.sin(i/6*Math.PI*2);
+ return P({lean:.12,ht:.2*s,hdy:4,eye:i===3?'blink':'squint',px:3*s,py:2,mouth:'flat',brow:-.6,
+  armR:[30,-30,-1],armL:[-34,30,1],earL:i===4?.5:0,tail:[-70,-4+s*7],blush:.2,dy:2})})
+];
+POSES[2]=POSES[1].map(p=>Object.assign({},p,{flip:-1}));
+
+/* ---------- Gambar pet Tunas (orisinal) ke satu sel ---------- */
+const OUT='#4a2c14';
+function pet(x,p){
+ x.save();x.translate(CW/2+p.dx,122+p.dy);x.scale(.86*p.flip*p.sx,.86*p.sy);x.rotate(p.lean*p.flip);
  x.lineJoin='round';x.lineCap='round';
- x.beginPath();x.moveTo(-34,38);x.quadraticCurveTo(-66,30,-60,-8+Math.sin(t)*6);
- x.lineWidth=15;x.strokeStyle='#e8833a';x.stroke();
- for(const[dx,lg]of[[-24,legL],[24,legR]]){x.beginPath();x.ellipse(dx+lg*.6,66,17,11,0,0,7);
-   x.fillStyle='#f59a4e';x.fill();x.strokeStyle='#4a2c14';x.lineWidth=4.5;x.stroke()}
- x.beginPath();x.ellipse(0,26,44,46,0,0,7);x.fillStyle='#f59a4e';x.fill();x.lineWidth=5;x.stroke();
- x.beginPath();x.ellipse(0,38,25,30,0,0,7);x.fillStyle='#ffe3c2';x.fill();
- for(const[side,a]of[[-1,armL],[1,armR]]){
-   const sx=side*36,sy=14,ex=sx+side*Math.cos(a-.5)*34,ey=sy+34-Math.sin(a)*40;
-   x.beginPath();x.moveTo(sx,sy);x.quadraticCurveTo(sx+side*16,sy+16,ex,ey);
-   x.lineWidth=17;x.strokeStyle='#f59a4e';x.stroke();
-   x.beginPath();x.arc(ex,ey,11,0,7);x.fillStyle='#ffe3c2';x.fill();x.lineWidth=4.5;x.strokeStyle='#4a2c14';x.stroke();}
- x.save();x.translate(0,-38);x.rotate(headTilt);
- for(const side of[-1,1]){x.beginPath();const ex=side*34;
-   x.moveTo(ex-16,-18);x.lineTo(ex+side*4,-52+ear*22);x.lineTo(ex+20,-24+ear*10);x.closePath();
-   x.fillStyle='#f59a4e';x.fill();x.lineWidth=4.5;x.strokeStyle='#4a2c14';x.stroke();
-   x.beginPath();x.moveTo(ex-7,-24);x.lineTo(ex+side*2,-42+ear*18);x.lineTo(ex+11,-27+ear*8);x.closePath();x.fillStyle='#ffb3a0';x.fill()}
- x.beginPath();x.arc(0,0,46,0,7);x.fillStyle='#f8a558';x.fill();x.lineWidth=5;x.stroke();
- x.strokeStyle='#d96f26';x.lineWidth=5;
- for(const dx of[-16,0,16]){x.beginPath();x.moveTo(dx,-44);x.lineTo(dx,-32);x.stroke()}
- x.strokeStyle='#3f7d33';x.lineWidth=4;x.beginPath();x.moveTo(0,-46);x.quadraticCurveTo(2,-56,6,-62);x.stroke();
- x.beginPath();x.ellipse(14,-64,13,7,-.6,0,7);x.fillStyle='#5da84c';x.fill();x.strokeStyle='#3f7d33';x.lineWidth=3.5;x.stroke();
- x.beginPath();x.ellipse(-6,-66,10,6,.7,0,7);x.fillStyle='#7cc465';x.fill();x.stroke();
+ /* ekor bergaris */
+ x.beginPath();x.moveTo(-36,36);x.quadraticCurveTo(-72,40,p.tail[0],p.tail[1]);
+ x.lineWidth=16;x.strokeStyle='#e8833a';x.stroke();
+ x.beginPath();x.moveTo(-52,38);x.quadraticCurveTo(-68,34,p.tail[0]+8,p.tail[1]+10);
+ x.lineWidth=16;x.strokeStyle='rgba(217,111,38,.0)';x.stroke();
+ x.save();x.beginPath();x.arc(p.tail[0],p.tail[1],9,0,7);x.clip();
+ x.fillStyle='#d96f26';x.fillRect(p.tail[0]-9,p.tail[1]-3,18,6);x.restore();
+ /* kaki */
+ for(const[fx,fy]of[p.legL,p.legR]){
+  x.beginPath();x.moveTo(fx*.55,38);x.quadraticCurveTo(fx*.9,54,fx,fy-6);
+  x.lineWidth=23;x.strokeStyle=OUT;x.stroke();
+  x.beginPath();x.moveTo(fx*.55,38);x.quadraticCurveTo(fx*.9,54,fx,fy-6);
+  x.lineWidth=16;x.strokeStyle='#f0963f';x.stroke();
+  x.beginPath();x.ellipse(fx,fy,18,11,0,0,7);
+  const g=x.createLinearGradient(0,fy-11,0,fy+11);g.addColorStop(0,'#f8a558');g.addColorStop(1,'#e8833a');
+  x.fillStyle=g;x.fill();x.lineWidth=4.5;x.strokeStyle=OUT;x.stroke();
+  x.lineWidth=3;x.beginPath();x.moveTo(fx-6,fy-8);x.lineTo(fx-6,fy-1);x.moveTo(fx+5,fy-8);x.lineTo(fx+5,fy-1);x.stroke();}
+ /* badan */
+ x.beginPath();x.ellipse(0,20,47,50,0,0,7);
+ const bg=x.createLinearGradient(0,-30,0,70);bg.addColorStop(0,'#f8a558');bg.addColorStop(1,'#ef8f3e');
+ x.fillStyle=bg;x.fill();x.lineWidth=5;x.strokeStyle=OUT;x.stroke();
+ x.save();x.beginPath();x.ellipse(0,20,47,50,0,0,7);x.clip();
+ x.strokeStyle='rgba(217,111,38,.55)';x.lineWidth=6;
+ for(const yy of[-2,14,30]){x.beginPath();x.moveTo(-48,yy);x.quadraticCurveTo(-36,yy+5,-28,yy+2);
+  x.moveTo(48,yy);x.quadraticCurveTo(36,yy+5,28,yy+2);x.stroke()}
+ x.restore();
+ x.beginPath();x.ellipse(0,34,26,32,0,0,7);x.fillStyle='#ffe9cf';x.fill();
+ /* lengan artikulasi: bahu → siku (bend) → cakar */
+ for(const[side,arm]of[[-1,p.armL],[1,p.armR]]){
+  const sx=side*38,sy=2,px=arm[0],py=arm[1],bend=arm[2];
+  const ex=(sx+px)/2+side*14*bend,ey=(sy+py)/2+12;
+  x.beginPath();x.moveTo(sx,sy);x.quadraticCurveTo(ex,ey,px,py);
+  x.lineWidth=22;x.strokeStyle=OUT;x.stroke();
+  x.beginPath();x.moveTo(sx,sy);x.quadraticCurveTo(ex,ey,px,py);
+  x.lineWidth=15;x.strokeStyle='#f0963f';x.stroke();
+  x.beginPath();x.arc(px,py,12,0,7);x.fillStyle='#ffe9cf';x.fill();
+  x.lineWidth=4.5;x.strokeStyle=OUT;x.stroke();
+  x.lineWidth=2.8;x.beginPath();x.moveTo(px-5,py-7);x.lineTo(px-5,py-1);x.moveTo(px+5,py-7);x.lineTo(px+5,py-1);x.stroke();}
+ /* kepala */
+ x.save();x.translate(0,-46+p.hdy);x.rotate(p.ht);
+ for(const[side,droop]of[[-1,p.earL],[1,p.earR]]){
+  const ex=side*32,ty=-54+droop*30,tx=ex+side*(6+droop*22);
+  x.beginPath();x.moveTo(ex-17,-16);x.lineTo(tx,ty);x.lineTo(ex+21,-22+droop*12);x.closePath();
+  x.fillStyle='#f0963f';x.fill();x.lineWidth=4.5;x.strokeStyle=OUT;x.stroke();
+  x.beginPath();x.moveTo(ex-7,-22);x.lineTo(tx-side*3,ty+13);x.lineTo(ex+11,-26+droop*9);x.closePath();
+  x.fillStyle='#ffb3a0';x.fill();}
+ x.beginPath();x.arc(0,0,47,0,7);
+ const hg=x.createRadialGradient(-14,-18,8,0,0,52);hg.addColorStop(0,'#fbb26a');hg.addColorStop(1,'#f0963f');
+ x.fillStyle=hg;x.fill();x.lineWidth=5;x.strokeStyle=OUT;x.stroke();
+ x.strokeStyle='#d96f26';x.lineWidth=5.5;
+ for(const dx of[-17,0,17]){x.beginPath();x.moveTo(dx,-45);x.lineTo(dx,-33);x.stroke()}
+ /* tunas daun = prop identitas, konsisten semua baris */
+ x.strokeStyle='#3f7d33';x.lineWidth=4;x.beginPath();x.moveTo(0,-46);x.quadraticCurveTo(2,-56,7,-62);x.stroke();
+ x.beginPath();x.ellipse(16,-64,14,7.5,-.6,0,7);x.fillStyle='#5da84c';x.fill();x.lineWidth=3.5;x.stroke();
+ x.beginPath();x.ellipse(-7,-66,11,6.5,.7,0,7);x.fillStyle='#7cc465';x.fill();x.stroke();
+ x.beginPath();x.ellipse(0,16,24,17,0,0,7);x.fillStyle='#ffe9cf';x.fill();
+ /* alis */
+ if(p.brow){x.strokeStyle=OUT;x.lineWidth=4;x.beginPath();
+  const by=-19-Math.max(0,p.brow)*5,tilt=p.brow<0?6:-3;
+  x.moveTo(-27,by+tilt);x.lineTo(-9,by-tilt);x.moveTo(27,by+tilt);x.lineTo(9,by-tilt);x.stroke()}
+ /* mata */
  for(const side of[-1,1]){const ex=side*17;
-   if(eye<.3){x.beginPath();x.arc(ex,-2,7,Math.PI*.15,Math.PI*.85);x.strokeStyle='#4a2c14';x.lineWidth=4;x.stroke()}
-   else{x.beginPath();x.ellipse(ex,-4,6,8*eye,0,0,7);x.fillStyle='#33200f';x.fill();
-     x.beginPath();x.arc(ex+2,-7,2.2,0,7);x.fillStyle='#fff';x.fill()}}
- if(row===5){x.strokeStyle='#4a2c14';x.lineWidth=4;
-   x.beginPath();x.moveTo(-26,-20);x.lineTo(-9,-13);x.moveTo(26,-20);x.lineTo(9,-13);x.stroke()}
- x.beginPath();x.moveTo(-5,7);x.lineTo(5,7);x.lineTo(0,13);x.closePath();x.fillStyle='#e2607a';x.fill();
- x.strokeStyle='#4a2c14';x.lineWidth=3.5;x.beginPath();
- if(mouth<0)x.arc(0,26,8,Math.PI*1.15,Math.PI*1.85);
- else if(mouth>0)x.arc(0,13,7,Math.PI*.1,Math.PI*.9);
- else{x.moveTo(0,13);x.quadraticCurveTo(-6,19,-11,15);x.moveTo(0,13);x.quadraticCurveTo(6,19,11,15)}
+  x.strokeStyle=OUT;x.fillStyle='#33200f';
+  if(p.eye==='blink'||p.eye==='closed'){x.lineWidth=4.5;x.beginPath();x.arc(ex,-6,8,Math.PI*.15,Math.PI*.85);x.stroke()}
+  else if(p.eye==='happy'){x.lineWidth=4.5;x.beginPath();x.arc(ex,0,8,Math.PI*1.12,Math.PI*1.88);x.stroke()}
+  else{const ry=p.eye==='wide'?10:p.eye==='squint'?4.5:p.eye==='sad'?6:8.5;
+   x.beginPath();x.ellipse(ex+p.px,-4+p.py,6.5,ry,0,0,7);x.fill();
+   x.beginPath();x.arc(ex+p.px+2,-8+p.py,2.3,0,7);x.fillStyle='#fff';x.fill();
+   if(p.eye==='sad'){x.strokeStyle=OUT;x.lineWidth=4;x.beginPath();
+    x.moveTo(ex-8,-15);x.lineTo(ex+8,-10);x.stroke()}}}
+ /* hidung + mulut */
+ x.beginPath();x.moveTo(-5,8);x.lineTo(5,8);x.lineTo(0,14);x.closePath();x.fillStyle='#e2607a';x.fill();
+ x.strokeStyle=OUT;x.lineWidth=3.5;x.beginPath();
+ if(p.mouth==='sad')x.arc(0,29,8,Math.PI*1.15,Math.PI*1.85);
+ else if(p.mouth==='open'){x.moveTo(-7,16);x.quadraticCurveTo(0,30,7,16);x.quadraticCurveTo(0,20,-7,16);
+  x.fillStyle='#8a3b2e';x.fill()}
+ else if(p.mouth==='o'){x.arc(0,20,4.5,0,7);x.fillStyle='#8a3b2e';x.fill()}
+ else if(p.mouth==='flat'){x.moveTo(-6,20);x.lineTo(6,20)}
+ else{x.moveTo(0,14);x.quadraticCurveTo(-6,20,-12,16);x.moveTo(0,14);x.quadraticCurveTo(6,20,12,16)}
  x.stroke();
- x.fillStyle='rgba(242,120,110,.45)';
- for(const side of[-1,1]){x.beginPath();x.ellipse(side*30,9,8,5,0,0,7);x.fill()}
- if(tear){x.beginPath();x.moveTo(-24,4);x.quadraticCurveTo(-31,18,-24,24);x.quadraticCurveTo(-17,18,-24,4);
-   x.fillStyle='#6db9e8';x.fill();x.strokeStyle='#3a7ca8';x.lineWidth=3;x.stroke()}
+ x.fillStyle='rgba(242,120,110,'+p.blush+')';
+ for(const side of[-1,1]){x.beginPath();x.ellipse(side*31,10,8.5,5,0,0,7);x.fill()}
+ if(p.tear){x.beginPath();x.moveTo(-25,3);x.quadraticCurveTo(-33,18,-25,25);x.quadraticCurveTo(-17,18,-25,3);
+  x.fillStyle='#6db9e8';x.fill();x.strokeStyle='#3a7ca8';x.lineWidth=3;x.stroke()}
  x.restore();x.restore();
 }
-function drawSheet(x,bg,hlRow,hlFrame){
- x.clearRect(0,0,1536,1872);
- if(bg)for(let r=0;r<9;r++)for(let c=0;c<8;c++){x.fillStyle=(r+c)%2?'#2e2a23':'#27241e';x.fillRect(c*CW,r*CH,CW,CH)}
- ROWS.forEach((R,r)=>{for(let f=0;f<R.n;f++){x.save();x.beginPath();
-  x.rect(f*CW,r*CH,CW,CH);x.clip();
-  pet(x,f*CW+CW/2,r*CH+CH/2+22,.92,r,f);x.restore()}});
- if(hlRow>=0){x.strokeStyle='#ffb454';x.lineWidth=6;x.strokeRect(hlFrame*CW+3,hlRow*CH+3,CW-6,CH-6)}
-}
-const sheet=document.getElementById('sheet').getContext('2d');
-const big=document.getElementById('big').getContext('2d');
-const labels=document.getElementById('labels'),states=document.getElementById('states'),meta=document.getElementById('meta');
+/* ---------- Susun atlas 1536×1872 transparan ---------- */
+const atlas=document.createElement('canvas');atlas.width=AW;atlas.height=AH;
+const ax=atlas.getContext('2d');
+ROWS.forEach((R,r)=>{for(let f=0;f<R.n;f++){
+ ax.save();ax.beginPath();ax.rect(f*CW,r*CH,CW,CH);ax.clip();
+ ax.translate(f*CW,r*CH);pet(ax,POSES[r][f]);ax.restore();}});
+const atlasURL=atlas.toDataURL('image/png');
+document.getElementById('atlasImg').src=atlasURL;
+const sprite=document.getElementById('sprite');
+sprite.style.backgroundImage='url('+atlasURL+')';
+sprite.style.backgroundSize=AW+'px '+AH+'px';
+
+/* ---------- Mesin putar: background-position + durasi per frame asli ---------- */
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=RM?0:1,frame=0,playing=!RM,timer=null;
+const labels=$('labels'),statesEl=$('states'),meta=$('meta'),tl=$('tl'),hl=$('hl');
 ROWS.forEach((R,r)=>{
  const d=document.createElement('div');
- d.innerHTML='<b>'+r+' · '+R.id+'</b><span>'+R.n+' frame · '+R.d.reduce((a,b)=>a+b,0)+' ms/loop</span>';
+ d.innerHTML='<b>'+r+' · '+R.id+'</b><span>'+R.n+' frame · '+R.d.reduce((a,b)=>a+b,0)+' ms</span>';
  labels.appendChild(d);
- const b=document.createElement('button');b.textContent=R.id;b.onclick=()=>play(r);states.appendChild(b);});
-let cur=0,frame=0,timer=null;
-function render(){
- drawSheet(sheet,true,cur,frame);
- big.clearRect(0,0,384,416);pet(big,192,214,2,cur,frame);
+ const b=document.createElement('button');b.textContent=R.id;
+ b.onclick=()=>{cur=r;frame=0;if(!RM)playing=true;sync();schedule()};statesEl.appendChild(b);});
+function sync(){
  const R=ROWS[cur];
- meta.innerHTML='state <b>'+R.id+'</b><br>frame '+(frame+1)+'/'+R.n+' · tahan <b>'+R.d[frame]+' ms</b><br>loop '+
-   R.d.reduce((a,b)=>a+b,0)+' ms<br>'+R.desc;
- [...states.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+ sprite.style.backgroundPosition=(-frame*CW)+'px '+(-cur*CH)+'px';
+ hl.style.left=(frame/8*100)+'%';hl.style.top=(cur/9*100)+'%';
+ hl.style.width=(100/8)+'%';hl.style.height=(100/9)+'%';
+ meta.innerHTML='<span>state <b>'+R.id+'</b></span><span>frame <b>'+(frame+1)+'/'+R.n+'</b></span>'+
+  '<span>tahan <b>'+R.d[frame]+' ms</b></span><span>loop <b>'+R.d.reduce((a,b)=>a+b,0)+' ms</b></span>'+
+  '<span>'+R.desc+'</span>';
+ [...statesEl.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+ tl.innerHTML=R.d.map((d,i)=>'<div style="flex:'+d+'" class="'+(i===frame?'on':'')+'">'+d+'</div>').join('');
+ $('btnPlay').textContent=playing?'⏸ Jeda':'▶ Putar';
 }
-function play(r){cur=r;frame=0;clearTimeout(timer);render();
- const step=()=>{timer=setTimeout(()=>{frame=(frame+1)%ROWS[cur].n;render();step()},ROWS[cur].d[frame])};step();}
-document.getElementById('petjson').textContent=JSON.stringify({id:'tunas',displayName:'Tunas',
- description:'Kucing oranye bertunas daun, gaya stiker.',spritesheetPath:'spritesheet.webp'},null,2);
-function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
- setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-document.getElementById('dlAtlas').onclick=()=>{const c=document.createElement('canvas');c.width=1536;c.height=1872;
- drawSheet(c.getContext('2d'),false,-1,0);
- c.toBlob(b=>{if(b&&b.type==='image/webp')dl(b,'spritesheet.webp');
-  else c.toBlob(p=>dl(p,'spritesheet.png'),'image/png')},'image/webp',.92)};
-document.getElementById('dlJson').onclick=()=>dl(new Blob([document.getElementById('petjson').textContent],
- {type:'application/json'}),'pet.json');
-/* Validasi nyata atas atlas transparan: alpha sel kosong harus 0, sel terpakai non-kosong */
-(function(){const c=document.createElement('canvas');c.width=1536;c.height=1872;
- const x=c.getContext('2d');drawSheet(x,false,-1,0);
- const d=x.getImageData(0,0,1536,1872).data;let kosongBersih=0,terpakaiIsi=0;
- ROWS.forEach((R,r)=>{for(let col=0;col<8;col++){let maks=0;
-  for(let y=r*CH;y<(r+1)*CH;y+=4)for(let px=col*CW;px<(col+1)*CW;px+=4)
-   maks=Math.max(maks,d[(y*1536+px)*4+3]);
-  if(col<R.n){if(maks>0)terpakaiIsi++}else if(maks===0)kosongBersih++}});
- document.getElementById('valAlpha').textContent=
-  kosongBersih+'/15 sel tak terpakai transparan penuh (alpha maks 0, terhitung), '+
-  terpakaiIsi+'/57 sel terpakai non-kosong';})();
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(RM)document.getElementById('rmnote').style.display='block';
-play(RM?0:1);if(RM)clearTimeout(timer);
-</script></body></html>
+function schedule(){clearTimeout(timer);if(!playing)return;
+ timer=setTimeout(()=>{frame=(frame+1)%ROWS[cur].n;sync();schedule()},ROWS[cur].d[frame]);}
+$('btnPlay').onclick=()=>{playing=!playing;sync();schedule()};
+$('btnStep').onclick=()=>{playing=false;frame=(frame+1)%ROWS[cur].n;sync();schedule()};
+$('atlasBox').addEventListener('click',e=>{
+ const b=e.currentTarget.getBoundingClientRect();
+ const c=Math.min(7,Math.floor((e.clientX-b.left)/b.width*8));
+ const r=Math.min(8,Math.floor((e.clientY-b.top)/b.height*9));
+ cur=r;frame=Math.min(c,ROWS[r].n-1);playing=false;sync();schedule();});
+/* Seret pet: arah gerak memilih running-right/left; lepas kembali idle */
+const stage=$('stage');let petX=0,drag=null,moved=0;
+function place(){const w=stage.clientWidth;petX=Math.max(0,Math.min(w-CW,petX));
+ sprite.style.left=petX+'px';sprite.style.bottom='18px';}
+sprite.addEventListener('pointerdown',e=>{drag={x:e.clientX,px:petX};moved=0;sprite.setPointerCapture(e.pointerId)});
+sprite.addEventListener('pointermove',e=>{if(!drag)return;
+ const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));petX=drag.px+dx;place();
+ if(Math.abs(dx)>14&&!RM){const want=dx>0?1:2;
+  if(cur!==want){cur=want;frame=0;playing=true;sync();schedule()}}});
+sprite.addEventListener('pointerup',()=>{const wasDrag=moved>14;drag=null;
+ if(RM)return;cur=wasDrag?0:4;frame=0;playing=true;sync();schedule();});
+addEventListener('resize',place);
+petX=Math.max(0,(stage.clientWidth-CW)/2);place();
+if(RM)$('rmnote').style.display='block';
+/* Parameter tangkap deterministik untuk screenshot/video lokal */
+const q=new URLSearchParams(location.search);
+if(q.has('state')){const i=ROWS.findIndex(r=>r.id===q.get('state'));
+ if(i>=0){cur=i;frame=Math.min(+q.get('frame')||0,ROWS[i].n-1);
+  if(q.has('still'))playing=false;}}
+window.__setFrame=(state,f)=>{const i=ROWS.findIndex(r=>r.id===state);
+ if(i<0)return false;cur=i;frame=Math.min(f,ROWS[i].n-1);playing=false;sync();schedule();return true};
+sync();schedule();
+
+/* ---------- Unduhan paket pet ---------- */
+const manifest={id:'tunas',displayName:'Tunas',
+ description:'Kucing oranye bertunas daun, gaya stiker.',spritesheetPath:'spritesheet.webp'};
+$('petjson').textContent='pets/tunas/pet.json\n'+JSON.stringify(manifest,null,2);
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('dlAtlas').onclick=()=>atlas.toBlob(b=>{
+ if(b&&b.type==='image/webp')dl(b,'spritesheet.webp');
+ else atlas.toBlob(p=>dl(p,'spritesheet.png'),'image/png')},'image/webp',.95);
+$('dlJson').onclick=()=>dl(new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),'pet.json');
+
+/* ---------- Validasi nyata atas atlas ---------- */
+(function(){
+ const d=ax.getImageData(0,0,AW,AH).data;
+ let kosong=0,isi=0;const hashes=new Set();
+ ROWS.forEach((R,r)=>{for(let c=0;c<8;c++){
+  let maks=0,h=2166136261;
+  for(let y=r*CH;y<(r+1)*CH;y++)for(let px=c*CW;px<(c+1)*CW;px++){
+   const i=(y*AW+px)*4,a=d[i+3];if(a>maks)maks=a;
+   h^=(a<<8)+d[i]+((px-c*CW)<<4)+(y-r*CH);h=Math.imul(h,16777619);}
+  if(c<R.n){if(maks>0)isi++;hashes.add(h>>>0)}else if(maks===0)kosong++;}});
+ const loop=ROWS.map(R=>R.d.reduce((a,b)=>a+b,0)).join(' · ');
+ $('checks').innerHTML=
+  '<li>Dimensi atlas tepat <b>1536×1872</b>, grid 8×9, sel 192×208</li>'+
+  '<li>Frame per baris 6 · 8 · 8 · 4 · 5 · 8 · 6 · 6 · 6 = <b>'+isi+'/57 sel terpakai non-kosong</b> (terhitung alpha)</li>'+
+  '<li><b>'+kosong+'/15 sel tak terpakai transparan penuh</b> (alpha maks 0, terhitung)</li>'+
+  '<li><b>'+hashes.size+'/57 frame berbeda piksel</b> menurut hash resolusi penuh (cermin running-left terhitung beda orientasi)</li>'+
+  '<li>Loop per baris (ms): '+loop+'</li>'+
+  '<li>running-left = cermin per-frame running-right, urutan &amp; timing dipertahankan</li>'+
+  '<li>Tanpa efek lepas: tak ada garis kecepatan, debu, bayangan lantai, tanda gelombang, teks di sel</li>';
+ window.__validation={isi,kosong,unik:hashes.size};
+})();
+window.__ready=true;
+</script>
+</body></html>

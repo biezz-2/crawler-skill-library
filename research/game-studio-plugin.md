@@ -169,3 +169,18 @@ Stage demo sebelumnya kolaps (tinggi 0) bila modul Three gagal dimuat
 (file:// CORS / WebGL headless), poster+HUD tak terlihat. Diperbaiki
 tinggi stage eksplisit 540/440px; WebGL asli terverifikasi via HTTP +
 SwiftShader. Detail: `docs/audit-1-1/game-studio-plugin.md`.
+
+## Addendum gelombang 2 (2026-12-16)
+
+Demo dibangun ulang dengan bahan aslinya; deviasi #1 (Rapier diganti
+integrator) dan #2 (GLB tidak dimuat) di atas **sudah hilang**: Rapier
+`@dimforge/rapier3d-compat@0.14.0` (Apache-2.0) dan hero
+`RobotExpressive.glb` CC0 (Tomás Laulhé, modifikasi Don McCurdy, dari repo
+three.js r160) divendor lokal, dimuat `GLTFLoader` three 0.160.0. Routing
+drawer kini 8/8 route, ada fail state 90 detik, modal jeda, dan
+reduced-motion. Verifikasi ulang sumber hari itu: HEAD openai/plugins
+`b81fd9e`, plugin tetap v0.1.2 MIT, inventaris 9 skill + **16** referensi
+(koreksi dari 15 di atas) + 3 skrip sprite, lisensi repo induk tetap 404.
+Deviasi tersisa: TypeScript/Vite diganti modul ES, jalur Phaser/R3F hanya
+keputusan routing, versi three/Rapier pilihan demo. Bukti banding lengkap:
+`docs/screenshots/motion-gelombang2/game-studio-plugin/PERBANDINGAN.md`.

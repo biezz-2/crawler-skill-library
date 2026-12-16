@@ -1,208 +1,938 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terrabanana — lukis layout, terrain 3D terangkat (rekreasi)</title>
+<title>Terrabanana — rekreasi demo (prosedural lokal, tanpa fal)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26 12 8l6 10 4-6 8 14z' fill='%23e8b93c'/%3E%3C/svg%3E">
 <style>
+:root{--bg:#0f1012;--panel:#17181b;--panel-2:#1d1f23;--line:#282a30;--line-2:#33363d;--text:#dcdee3;--muted:#8b8f99;--accent:#e8b93c;--accent-ink:#1b1503;--good:#58c08a;--warn:#e0a341;--bad:#ef6b6b;--radius:8px;color-scheme:dark}
 *{box-sizing:border-box}
-:root{--bg:#101812;--panel:#1a241c;--paper:#eef2e4;--mut:#a9b8a2;--acc:#e8c33d;--line:#ffffff26}
-body{margin:0;background:var(--bg);color:var(--paper);font-family:Inter,system-ui,"Segoe UI",sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:22px 18px 40px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.top .badge{background:var(--acc);color:#241d05;border-radius:99px;padding:6px 13px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:18px 0 8px;letter-spacing:-.02em}
-h1 em{color:var(--acc);font-style:normal}
-.lede{max-width:54em;line-height:1.55;color:#dde6d2;margin:0 0 18px}
-.stats{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);margin-bottom:18px}
-.stat{flex:1 1 15%;min-width:120px;padding:11px 14px;border-right:1px dashed var(--line)}
-.stat:last-child{border-right:0}.stat b{display:block;font-size:21px;color:var(--acc)}
-.stat span{font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr);gap:16px}
-@media(max-width:860px){.stage{grid-template-columns:1fr}}
-.view{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#87b5c9}
-.view canvas{display:block;width:100%;height:auto}
-.paintwrap{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#0c120e}
-.paintwrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
-.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.panel h2{margin:0;font-size:18px}.panel p{margin:0;font-size:14px;line-height:1.55;color:#d5dfca}
-.zone{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-button{font:700 13px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:#243028;color:var(--paper);cursor:pointer;text-align:left}
-button:hover{border-color:var(--acc)}button.on{border-color:var(--acc);background:#33402f}
-.sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #0006}
-.row{display:flex;gap:7px;flex-wrap:wrap}.row button{text-align:center}
-label{font-size:13px;color:#d5dfca;display:flex;align-items:center;gap:8px}
-label span{min-width:118px}input[type=range]{accent-color:var(--acc);flex:1}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
-.step{border:1.5px solid var(--line);border-radius:12px;padding:13px;background:var(--panel)}
-.step b{color:var(--acc);font:700 11px ui-monospace,monospace;letter-spacing:.14em}
-.step p{font-size:13.5px;line-height:1.5;color:#d5dfca;margin:6px 0 0}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
-.card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
-.card h2{font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
-.card p,.card li{font-size:14px;line-height:1.55;color:#d5dfca}.card ul{margin:6px 0;padding-left:18px}
-code{font-family:ui-monospace,monospace;font-size:12.5px;color:#9fd8a8}
-.note{font-size:13px;color:var(--mut);line-height:1.55;margin-top:18px}
-</style></head><body><div class="wrap">
-<div class="top"><span>Motion &amp; 3D · Browser · three.js di aslinya</span><span class="badge">Rekreasi prosedural</span></div>
-<h1>Lukis layout datar, <em>terrain 3D terangkat</em></h1>
-<p class="lede"><b>Terrabanana</b> oleh xikhar (Shikhar): warna datar dari legenda tetap menyatakan tanah apa di mana, lalu Nano Banana 3 lewat fal mengubahnya jadi citra satelit + depth + normal + masker air, dan browser membangun ulang ketinggian, erosi, dan material PBR. Di demo ini langkah AI diganti pengangkatan prosedural lokal — <b>lukis di peta kecil kanan, terrain kiri berubah</b>; tanpa kunci fal, tanpa server.</p>
-<div class="stats">
-<div class="stat"><b>4</b><span>panggilan fal / generate</span></div>
-<div class="stat"><b>6</b><span>material PBR tileable</span></div>
-<div class="stat"><b>16-bit</b><span>height PNG + .r16</span></div>
-<div class="stat"><b>s.d. 8K</b><span>ekspor height (klaim)</span></div>
-<div class="stat"><b>4</b><span>sampel tanpa kunci</span></div>
-<div class="stat"><b>IndexedDB</b><span>simpan di browser</span></div>
-</div>
-<div class="stage">
-<div class="view"><canvas id="terrain" width="760" height="520" aria-label="Terrain 3D isometrik dari layout"></canvas></div>
-<aside class="panel">
-<div><div class="zone">1 · Paint — layout legenda</div><h2 id="presetName">Lembah Alpen</h2>
-<p>Klik-seret untuk melukis. Warna bukan hiasan: tiap warna legenda = jenis tanah + ketinggian dasar.</p></div>
-<div class="paintwrap"><canvas id="paint" width="384" height="256" aria-label="Kanvas lukis layout"></canvas></div>
-<div class="legend" id="legend"></div>
-<div><div class="zone">Sampel bawaan repo</div><div class="row" id="presets" style="margin-top:7px"></div></div>
-<label><span>Ketinggian ×</span><input type="range" id="exag" min="40" max="240" value="120"><b id="exagVal">1,2×</b></label>
-<label><span>Level air</span><input type="range" id="water" min="0" max="60" value="14"><b id="waterVal">14</b></label>
-<label><span>Garis salju</span><input type="range" id="snow" min="40" max="110" value="88"><b id="snowVal">88</b></label>
-<label><span>Matahari</span><input type="range" id="sun" min="-70" max="70" value="-25"><b id="sunVal">-25°</b></label>
-<div class="row"><button id="erodeBtn">Erosi tetesan + termal</button><button id="spinBtn">Putar kamera</button></div>
-<p id="status">Siap. Di aslinya: <b>Generate terrain</b> = 4 panggilan fal dengan kunci milikmu sendiri; sampel terbuka tanpa kunci.</p>
-</aside></div>
-<div class="steps">
-<div class="step"><b>1 PAINT</b><p>Warna datar legenda tetap: batu, salju, hutan, air, dan seterusnya.</p></div>
-<div class="step"><b>2 GENERATE</b><p>Layout → satelit top-down tanpa bayangan (<code>nano-banana-3/edit</code>), lalu depth + normal + masker air (<code>dense-perception</code>).</p></div>
-<div class="step"><b>3 REBUILD HEIGHT</b><p>Di worker: depth = bentuk besar, normal = relief halus, skala dikalibrasi dari kemiringan normal lalu difusi.</p></div>
-<div class="step"><b>4 ERODE &amp; MEASURE</b><p>Erosi droplet + termal, lalu peta wear, deposit, flow, occlusion.</p></div>
-<div class="step"><b>5 PAINT TERRAIN</b><p>6 material PBR tileable ditempatkan menurut slope, altitude, dan peta tadi; ditinting warna satelit.</p></div>
-<div class="step"><b>6 EXPORT</b><p>Height 16-bit PNG/.r16 s.d. 8K, normal, masker, warna, mesh GLB, screenshot.</p></div>
-</div>
-<div class="cols">
-<div class="card"><h2>Jalankan aslinya</h2><ul>
-<li>Live: xikhar.github.io/terrabanana — 4 sampel tanpa kunci.</li>
-<li>Lokal: <code>npm install</code> lalu <code>npm run dev</code>, buka localhost:5183.</li>
-<li>Generate butuh kunci fal sendiri; kunci di local storage, hanya dikirim ke fal (klaim README).</li>
-<li>Build statis <code>dist/</code>, deploy GitHub Pages tiap push main.</li></ul></div>
-<div class="card"><h2>Struktur repo</h2><ul>
-<li><code>src/fal/</code> klien + prompt tetap + alur generate</li>
-<li><code>src/pipeline/</code> worker: depth, FFT, fusi, erosi, upscale</li>
-<li><code>src/viewer/</code> scene three.js + shader terrain</li>
-<li><code>src/paint/</code> pelukis layout · <code>src/export/</code> PNG/zip/GLB</li>
-<li><code>public/samples/</code> 4 terrain bawaan</li></ul></div>
-<div class="card"><h2>Jebakan</h2><ul>
-<li>Layout asal warna = terrain asal: legenda tetap, bukan lukisan bebas.</li>
-<li>Ketinggian hasil rekonstruksi, bukan survei — jangan dipakai ukur nyata.</li>
-<li>Generate = biaya fal per panggilan; sampel dulu sebelum belanja.</li>
-<li>Repo tanpa berkas LICENSE di root saat dibaca — jangan salin kodenya ke proyek lain tanpa izin.</li></ul></div>
-</div>
-<p class="note">Sumber: <a href="https://github.com/xikhar/terrabanana" style="color:#9fd8a8">github.com/xikhar/terrabanana</a>. Demo: terrain isometrik canvas prosedural (bukan three.js, bukan hasil NB3/fal); legenda, sampel, dan pipeline mengikuti README. Dossier: research/terrabanana.md.</p>
-</div>
-<script>
-const GW=48,GH=32;
-const LEGEND=[
-{id:"snow",name:"Salju & es",col:"#eef2f2",h:96,land:"#f4f7f7"},
-{id:"rock",name:"Batu gunung",col:"#8a8378",h:80,land:"#7d766a"},
-{id:"meadow",name:"Padang alpen",col:"#a8c46a",h:52,land:"#93b45c"},
-{id:"forest",name:"Hutan",col:"#2e6b3e",h:38,land:"#2c5f38"},
-{id:"grass",name:"Padang rumput",col:"#6fae4e",h:26,land:"#67a04a"},
-{id:"sand",name:"Pasir",col:"#e3c98a",h:12,land:"#dec184"},
-{id:"redrock",name:"Batu merah",col:"#b45a38",h:64,land:"#a8512f"},
-{id:"volcanic",name:"Vulkanik",col:"#3d3436",h:88,land:"#463c3e"},
-{id:"water",name:"Danau / laut",col:"#2e7fb8",h:2,land:"#2e7fb8"},
-{id:"river",name:"Sungai",col:"#57b6d9",h:6,land:"#57b6d9"}];
-const byId=Object.fromEntries(LEGEND.map(l=>[l.id,l]));
-let grid=new Array(GW*GH).fill("grass"),brush="forest",eroded=false,spin=false,angle=0;
-const paint=document.getElementById('paint'),pctx=paint.getContext('2d');
-const terr=document.getElementById('terrain'),tctx=terr.getContext('2d');
-function blob(cx,cy,r,id){for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
- const d=Math.hypot((x-cx)/1.35,y-cy)+Math.sin(x*.7+cy)*1.6;if(d<r)grid[y*GW+x]=id}}
-function preset(name){
- grid.fill(name==="gurun"?"sand":name==="vulkanik"?"water":"grass");
- if(name==="alpen"){blob(13,9,11,"rock");blob(13,8,6,"snow");blob(36,8,10,"rock");blob(36,7,5,"snow");
-  blob(24,17,9,"meadow");blob(10,22,8,"forest");blob(39,23,8,"forest");blob(24,25,6,"water");
-  for(let i=0;i<14;i++)grid[(12+i)*GW+24+Math.round(Math.sin(i*.6)*2)]="river";}
- if(name==="dataran"){blob(24,15,15,"meadow");blob(12,10,8,"forest");blob(38,11,8,"forest");
-  blob(24,9,7,"rock");blob(24,8,3.5,"snow");blob(15,25,6,"water");blob(36,25,7,"grass");}
- if(name==="gurun"){blob(12,10,11,"redrock");blob(37,9,10,"redrock");blob(24,20,8,"redrock");
-  blob(24,14,5,"sand");for(let i=0;i<26;i++)grid[(4+i)*GW+8+Math.round(Math.sin(i*.45)*3)]="river";
-  blob(40,25,5,"grass");}
- if(name==="vulkanik"){blob(24,16,14,"sand");blob(24,15,10,"forest");blob(24,14,7,"volcanic");
-  blob(24,13,3.6,"rock");grid[13*GW+24]="volcanic";blob(9,25,4,"sand");blob(40,7,4,"sand");}
- eroded=false;drawPaint();render();
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.45 ui-sans-serif,-apple-system,"Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+h2{font-size:15px;margin:0;font-weight:600}p{margin:0}a{color:var(--accent)}
+.muted{color:var(--muted)}.small{font-size:12px}.pad{padding:24px}
+.icon{display:inline-flex;flex:none}
+.shell{display:grid;grid-template:46px minmax(0,1fr)/236px minmax(0,1fr) 318px;height:100vh;height:100dvh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);min-width:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:650;letter-spacing:.01em;flex:none}
+.brand-mark{width:24px;height:24px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.title-input{background:transparent;border:1px solid transparent;color:var(--text);font:inherit;font-weight:600;padding:5px 8px;border-radius:6px;width:200px;min-width:0}
+.title-input:hover{border-color:var(--line-2)}.title-input:focus{outline:none;border-color:var(--accent);background:var(--bg)}
+.tabs{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:9px;border:1px solid var(--line);flex:none}
+.tab{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:inherit;padding:5px 12px;border-radius:6px;cursor:pointer}
+.tab:hover{color:var(--text)}.tab.active{background:var(--panel-2);color:var(--text);box-shadow:0 0 0 1px var(--line-2)}
+.spacer{flex:1}.status{color:var(--muted);font-size:12px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status.on::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 11px;border-radius:7px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--text);font:inherit;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#474b55;background:#24262b}.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn.ghost:hover{color:var(--text);background:var(--panel-2)}
+.btn.icon-only{width:30px;padding:0}.btn.wide{width:100%;height:34px}.btn.set{color:var(--good)}
+.btn.tool.active{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row.center{justify-content:center}.row>.btn:not(.icon-only){flex:1}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.sidebar-title,.panel-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.project-list{overflow-y:auto;display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:60px}
+.sample-list{display:flex;flex-direction:column;gap:2px;flex:none}
+.sample-row{display:flex;align-items:center;gap:9px;padding:5px 6px;border-radius:var(--radius);border:1px solid transparent;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;width:100%}
+.sample-row:hover{background:var(--panel-2)}.sample-row.active{background:var(--panel-2);border-color:var(--line-2)}
+.project-thumb{width:40px;height:40px;border-radius:6px;object-fit:cover;flex:none;background:var(--bg)}
+.sample-row .project-thumb{width:34px;height:34px}
+.project{display:flex;align-items:center;gap:9px;padding:6px;border-radius:var(--radius);cursor:pointer;border:1px solid transparent;position:relative}
+.project:hover{background:var(--panel-2)}.project.active{background:var(--panel-2);border-color:var(--line-2)}
+.project-text{min-width:0;display:flex;flex-direction:column;flex:1}
+.project-name{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.project-meta{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-note{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:11.5px;line-height:1.5}
+.center{position:relative;min-width:0;min-height:0;background:var(--bg)}
+.view{position:absolute;inset:0;display:none}.view.active{display:flex}
+.paint-tools{width:216px;flex:none;padding:14px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;overflow-y:auto;background:#131416}
+.swatches{display:grid;gap:3px}
+.swatch{display:flex;align-items:center;gap:9px;background:none;border:1px solid transparent;color:var(--text);font:inherit;padding:5px 7px;border-radius:7px;cursor:pointer;text-align:left}
+.swatch:hover{background:var(--panel-2)}.swatch.active{background:var(--panel-2);border-color:var(--accent)}
+.swatch-chip{width:20px;height:20px;border-radius:5px;border:1px solid #0006;flex:none}
+.paint-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:22px;min-width:0;overflow:hidden}
+.paint-canvas{width:min(100%,calc(100vh - 90px));height:auto;aspect-ratio:1;border-radius:10px;box-shadow:0 0 0 1px var(--line-2),0 18px 50px #0008;cursor:crosshair;touch-action:none}
+.terrain-canvas{position:absolute;inset:0}.terrain-canvas canvas{display:block}
+.hud{position:absolute;left:14px;top:12px;font-size:12px;color:#fffc;text-shadow:0 1px 3px #000a;pointer-events:none;max-width:calc(100% - 28px)}
+.terrain-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;gap:3px;padding:3px;background:#101114d9;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:10px;overflow-x:auto;flex:1;scrollbar-width:none;min-width:0}
+.chip{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:4px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--text)}.chip.active{background:var(--panel-2);color:var(--text);box-shadow:0 0 0 1px var(--line-2)}
+.terrain-bar>.btn{background:#101114d9;border:1px solid var(--line)}
+.empty-state{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg)}
+.empty-card{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:340px;color:var(--muted);padding:16px}
+.empty-card h2{color:var(--text);font-size:18px}
+.maps-view{overflow-y:auto;padding:18px;display:none}.maps-view.active{display:block}
+.maps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.map-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.map-preview{aspect-ratio:1;background:#000}.map-preview img,.map-preview canvas{width:100%;height:100%;object-fit:cover;display:block}
+.map-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px}
+.inspector{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;min-height:0;min-width:0}
+.section{border-bottom:1px solid var(--line)}
+.section-head{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--text);font:inherit;font-weight:600;padding:11px 14px;cursor:pointer}
+.section-head .icon{color:var(--muted);transition:transform .15s;transform:rotate(-90deg)}
+.section.open .section-head .icon{transform:none}
+.section-body{display:none;padding:2px 14px 14px;flex-direction:column;gap:10px}.section.open .section-body{display:flex}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.field.block,.field.range{flex-direction:column;align-items:stretch;gap:5px}
+.field-row{display:flex;justify-content:space-between;gap:8px}
+.field-label{color:var(--muted);font-size:12.5px}.field-value{color:var(--text);font-size:12px;font-variant-numeric:tabular-nums}
+select,input[type=number],input[type=password],input[type=text],textarea{background:var(--bg);color:var(--text);border:1px solid var(--line-2);border-radius:6px;font:inherit;padding:5px 8px;min-width:0}
+select{max-width:170px;height:30px}textarea{resize:vertical;width:100%;line-height:1.4}input[type=number]{width:100px;height:30px}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.with-action{display:flex;gap:4px;align-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:var(--line-2);outline:none;margin:4px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--text);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line-2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--text);border:2px solid var(--panel);cursor:pointer}
+.toggle{cursor:pointer}.toggle input{display:none}
+.switch{width:30px;height:18px;border-radius:10px;background:var(--line-2);position:relative;transition:background .15s;flex:none}
+.switch::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.toggle input:checked+.switch{background:var(--accent)}.toggle input:checked+.switch::after{transform:translateX(12px)}
+.progress{display:flex;flex-direction:column;gap:5px}.progress:empty{display:none}
+.progress-title{font-weight:600;margin-top:4px}
+.progress-step{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}
+.progress-step .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line-2);flex:none}
+.progress-step.run{color:var(--text)}.progress-step.run .dot{border-color:var(--accent);background:var(--accent);animation:pulse 1s infinite}
+.progress-step.done .dot{background:var(--good);border-color:var(--good)}
+.diagnostics{display:flex;flex-direction:column;gap:4px;padding-top:4px}.diagnostics:empty{display:none}
+.diag-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.diag-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.diag-row b{color:var(--text);font-weight:550;font-variant-numeric:tabular-nums}
+.dialog-backdrop{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:50;backdrop-filter:blur(3px);padding:16px}
+.dialog{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 30px 80px #000c}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 18px;border-bottom:1px solid var(--line)}
+.dialog-body{padding:16px 18px}.dialog-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px}.stack input[type=password]{width:100%;height:34px}
+.import-row{display:grid;grid-template-columns:minmax(0,1fr) auto 110px;gap:10px;align-items:center}
+.import-row .muted{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.export-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.export-card .field{grid-column:1}
+.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sample-card{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;cursor:pointer;min-width:0}
+.sample-card:hover{border-color:var(--accent)}
+.sample-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px;background:#000}
+.sample-card .muted{font-size:12px}
+.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:60;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
+.toast{background:#24262b;border:1px solid var(--line-2);padding:8px 14px;border-radius:9px;box-shadow:0 10px 30px #0009;transition:opacity .3s,transform .3s;max-width:100%}
+.toast.error{border-color:var(--bad);color:#ffd9d9}.toast.out{opacity:0;transform:translateY(6px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:6px;border:2px solid transparent;background-clip:content-box}
+@media(max-width:980px){
+ html,body{overflow:auto}
+ .shell{grid-template:none;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 62dvh auto auto;height:auto;min-height:100dvh}
+ .topbar{flex-wrap:wrap;height:auto;padding:8px 10px;row-gap:8px}
+ .title-input{width:130px;flex:1}.status{display:none}
+ .center{order:2;min-height:0}.sidebar{order:3;border-right:0;border-top:1px solid var(--line)}
+ .inspector{order:4;border-left:0;border-top:1px solid var(--line);overflow:visible}
+ .project-list{overflow:visible;flex:none}
+ .paint-view{flex-direction:column}
+ .paint-tools{width:auto;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+ .swatches{grid-template-columns:1fr 1fr}
+ .paint-stage{padding:12px}.paint-canvas{width:min(100%,52dvh)}
+ .sample-grid{grid-template-columns:1fr}
+ .import-row{grid-template-columns:minmax(0,1fr) auto}
 }
-const PRESETS={alpen:"Lembah Alpen",dataran:"Dataran Tinggi",gurun:"Ngarai Gurun",vulkanik:"Pulau Vulkanik"};
-const presetsEl=document.getElementById('presets');
-Object.entries(PRESETS).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;
- b.onclick=()=>{document.getElementById('presetName').textContent=n;
-  presetsEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));preset(k);
-  setStatus("Sampel “"+n+"” dibuka — di aslinya tanpa kunci fal.")};presetsEl.append(b)});
-presetsEl.firstChild.classList.add('on');
-const legendEl=document.getElementById('legend');
-LEGEND.forEach(l=>{const b=document.createElement('button');b.dataset.id=l.id;
- b.innerHTML=`<span class="sw" style="background:${l.col}"></span>${l.name}`;
- b.onclick=()=>{brush=l.id;syncLegend()};legendEl.append(b)});
-function syncLegend(){legendEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===brush))}
-syncLegend();
-function drawPaint(){const cw=paint.width/GW,ch=paint.height/GH;
- for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){pctx.fillStyle=byId[grid[y*GW+x]].col;
-  pctx.fillRect(x*cw,y*ch,cw+.5,ch+.5)}
- pctx.strokeStyle="rgba(0,0,0,.18)";for(let x=0;x<=GW;x+=4){pctx.beginPath();pctx.moveTo(x*cw,0);pctx.lineTo(x*cw,paint.height);pctx.stroke()}}
-let painting=false;
-function paintAt(e){const r=paint.getBoundingClientRect();
- const x=Math.floor((e.clientX-r.left)/r.width*GW),y=Math.floor((e.clientY-r.top)/r.height*GH);
- for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const gx=x+dx,gy=y+dy;
-  if(gx>=0&&gy>=0&&gx<GW&&gy<GH&&(dx===0||dy===0||Math.random()<.6))grid[gy*GW+gx]=brush}
- drawPaint();render()}
-paint.addEventListener('pointerdown',e=>{painting=true;paint.setPointerCapture(e.pointerId);paintAt(e)});
-paint.addEventListener('pointermove',e=>{if(painting)paintAt(e)});
-paint.addEventListener('pointerup',()=>painting=false);
-function heights(){let h=grid.map(id=>byId[id].h);
- for(let pass=0;pass<(eroded?7:4);pass++){const s=h.slice();
-  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){let sum=0,n=0;
-   for(const[dx,dy]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const gx=x+dx,gy=y+dy;
-    if(gx>=0&&gy>=0&&gx<GW&&gy<GH){sum+=s[gy*GW+gx];n++}}
-   h[y*GW+x]=s[y*GW+x]*.45+sum/n*.55}}
- return h}
-function shade(hex,f){const n=parseInt(hex.slice(1),16);
- const r=Math.min(255,((n>>16)&255)*f),g=Math.min(255,((n>>8)&255)*f),b=Math.min(255,(n&255)*f);
- return `rgb(${r|0},${g|0},${b|0})`}
-function render(){
- const exag=+document.getElementById('exag').value/100,water=+document.getElementById('water').value,
- snow=+document.getElementById('snow').value,sun=+document.getElementById('sun').value*Math.PI/180;
- const h=heights(),W=terr.width,H=terr.height;
- const sky=tctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#a8cfe0");sky.addColorStop(.55,"#d9e8dd");sky.addColorStop(1,"#e9e4cd");
- tctx.fillStyle=sky;tctx.fillRect(0,0,W,H);
- // matahari
- tctx.fillStyle="#f6d65c";tctx.beginPath();tctx.arc(W/2+Math.sin(sun)*300,86-Math.cos(sun)*30,26,0,7);tctx.fill();
- const tw=13.2,th=6.6,ox=W/2,oy=118;
- const px=(x,y)=>ox+(x-y)*tw, py=(x,y,hh)=>oy+(x+y)*th-hh*exag*1.55;
- // sisi tanah (skirt) belakang-ke-depan
- for(let s=0;s<GW+GH;s++)for(let y=0;y<GH;y++){const x=s-y;if(x<0||x>=GW)continue;
-  const hh=h[y*GW+x],id=grid[y*GW+x];let col=byId[id].land;
-  if(hh>=snow)col="#f4f7f7"; else if(hh<water+3&&(id==="water"||id==="river"))col="#2e7fb8";
-  const slope=(h[y*GW+Math.min(GW-1,x+1)]-h[y*GW+Math.max(0,x-1)])*.012;
-  const f=Math.max(.55,Math.min(1.25,1+slope*Math.cos(sun)*2.2+(hh>60?.08:0)));
-  const cx=px(x,y),cy=py(x,y,hh);
-  // dinding depan untuk sel tepi bawah
-  if(y===GH-1||x===GW-1){tctx.fillStyle=shade("#6b5138",f*.8);
-   tctx.beginPath();tctx.moveTo(cx-tw,cy);tctx.lineTo(cx,cy+th);tctx.lineTo(cx,cy+th+34);tctx.lineTo(cx-tw,cy+34);tctx.fill();
-   tctx.fillStyle=shade("#59422c",f*.7);tctx.beginPath();tctx.moveTo(cx,cy+th);tctx.lineTo(cx+tw,cy);
-   tctx.lineTo(cx+tw,cy+34);tctx.lineTo(cx,cy+th+34);tctx.fill()}
-  tctx.fillStyle=shade(col.startsWith("#")?col:"#888888",f);
-  tctx.beginPath();tctx.moveTo(cx,cy-th);tctx.lineTo(cx+tw,cy);tctx.lineTo(cx,cy+th);tctx.lineTo(cx-tw,cy);tctx.closePath();tctx.fill();
-  if(id==="forest"&&hh>=water&&(x*7+y*13)%5===0){tctx.fillStyle="#1e4d2a";
-   tctx.beginPath();tctx.moveTo(cx,cy-13);tctx.lineTo(cx+4.5,cy);tctx.lineTo(cx-4.5,cy);tctx.fill()}}
- tctx.fillStyle="rgba(238,242,228,.88)";tctx.beginPath();tctx.roundRect(12,12,430,28,8);tctx.fill();tctx.fillStyle="#17301f";tctx.font="700 14px ui-monospace,monospace";
- tctx.fillText(document.getElementById('presetName').textContent+" · ketinggian ×"+exag.toFixed(1).replace(".",",")+" · air "+water+" · salju ≥"+snow,20,30);
+</style>
+</head>
+<body>
+<div class="shell" id="shell"></div>
+<div class="toasts" id="toasts"></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ===== Data persis repo xikhar/terrabanana @ baceade (dibaca, bukan disalin asetnya) ===== */
+const PALETTE=[
+ {id:'snow',name:'Snow & ice',hex:'#F4F7FB',meaning:'permanent snow and glacier ice on the highest summits',h:.92,sat:'#eef3f6'},
+ {id:'rock',name:'Rock mountains',hex:'#8D8F94',meaning:'bare rock mountains, ridges and cliffs (high ground)',h:.70,sat:'#6f6a63'},
+ {id:'meadow',name:'Alpine meadow',hex:'#A9B87A',meaning:'alpine meadow and tundra on upper slopes',h:.55,sat:'#8fa35c'},
+ {id:'forest',name:'Forest',hex:'#2F6B3A',meaning:'dense forest',h:.42,sat:'#2c5a33'},
+ {id:'grass',name:'Grassland',hex:'#7FB24D',meaning:'grassland and low rolling ground',h:.30,sat:'#6d9c46'},
+ {id:'sand',name:'Sand',hex:'#E2C487',meaning:'sand, dunes, beach or dry ground',h:.12,sat:'#dcc08a'},
+ {id:'canyon',name:'Red rock',hex:'#B5613C',meaning:'red sandstone mesas, canyons and badlands',h:.58,sat:'#a85635'},
+ {id:'lava',name:'Volcanic',hex:'#3B3338',meaning:'dark volcanic rock, lava fields and cinder',h:.66,sat:'#3a3438'},
+ {id:'water',name:'Lake / sea',hex:'#2F78C4',meaning:'lake or sea, perfectly flat water',h:.02,sat:'#2c6ea8'},
+ {id:'river',name:'River',hex:'#57B4E6',meaning:'a river flowing along the stroke',h:.08,sat:'#4d9ec9'}];
+const PRESETS={
+ alpine:{name:'Alpine range',style:'temperate alpine mountains and valleys in summer',worldKm:20,reliefM:2600},
+ desert:{name:'Desert canyons',style:'arid desert with red sandstone mesas, deep canyons, dry washes and dune fields',worldKm:25,reliefM:1100},
+ volcanic:{name:'Volcanic island',style:'volcanic island with a central crater, lava fields, black sand beaches and surrounding ocean',worldKm:15,reliefM:1800},
+ hills:{name:'Rolling hills',style:'gentle rolling green hills with scattered woodland, hedgerows of trees and small streams',worldKm:12,reliefM:450},
+ arctic:{name:'Arctic fjords',style:'arctic coast with fjords, glaciers reaching the sea, bare rock and tundra',worldKm:30,reliefM:1500},
+ badlands:{name:'Badlands',style:'eroded badlands with striped clay hills, gullies, dry riverbeds and sparse scrub',worldKm:10,reliefM:400},
+ tropical:{name:'Tropical coast',style:'tropical coast with jungle-covered mountains, river deltas, white beaches and turquoise shallows',worldKm:18,reliefM:1200}};
+const SAMPLES=[
+ {id:'alpine-valley',name:'Alpine valley',note:'Snowy ridge, forest, a lake',preset:'alpine',style:'temperate alpine mountains and valleys in summer',worldKm:20,reliefM:2600,look:{}},
+ {id:'highland-valley',name:'Highland valley',note:'Rocky ridge, lake and winding rivers',preset:'alpine',style:'green highland valley in summer with a rocky mountain ridge, snow on the summits, forest patches, rolling hills, a lake and winding rivers',worldKm:18,reliefM:2200,look:{}},
+ {id:'desert-canyons',name:'Desert canyons',note:'Red mesas and a river canyon',preset:'desert',style:'arid desert with red sandstone mesas and buttes, a deep river canyon with side canyons, dry washes, dune fields and dark basalt outcrops',worldKm:25,reliefM:1100,look:{snowAmount:0,treeLine:.2,sunElevation:26,sunAzimuth:230,heightScale:1.5}},
+ {id:'volcanic-island',name:'Volcanic island',note:'Crater, lava flows, beaches',preset:'volcanic',style:'volcanic island in a deep blue ocean: a central volcano with a crater, black lava flows reaching the sea, lush jungle on the lower slopes, white sand beaches and turquoise shallows',worldKm:15,reliefM:1400,look:{snowAmount:0,sandLevel:.03}}];
+const LAYERS=[['final','Final'],['satellite','Satellite'],['materials','Materials'],['height','Height'],['slope','Slope'],['normals','Normals'],['flow','Flow'],['wear','Wear'],['deposit','Deposit'],['occlusion','Occlusion'],['water','Water']];
+const GEN_STEPS=[['upload','Upload layout'],['satellite','Satellite image'],['perception','Depth, normals and water'],['height','Build height'],['erode','Erosion and masks']];
+function defaults(name='Untitled terrain'){return{name,stage:'draft',sample:null,
+ prompt:{preset:'alpine',style:PRESETS.alpine.style,resolution:'4K',thinking:'high',seed:Math.floor(Math.random()*100000)},
+ world:{sizeKm:20,reliefM:2600},
+ shape:{heightRes:2048,detailSigma:24,erosion:{enabled:true,strength:.35,droplets:400000,thermal:.4,talusDeg:38}},
+ look:{heightScale:1,layer:'final',meshRes:1024,textureSize:4096,wireframe:false,satelliteMix:.7,imageGuide:.6,textureScale:1,detailNormal:1,closeDetail:1,
+  snowLine:.72,snowSlopeDeg:48,snowAmount:.6,rockSlopeDeg:36,screeAmount:.6,treeLine:.62,sandLevel:.06,water:true,
+  sunAzimuth:215,sunElevation:34,exposure:1,haze:.5,shadows:.85,occlusion:.8}}}
+
+/* ===== DOM helpers + icons (gambar sendiri, gaya garis) ===== */
+const $=(t,a={},...kids)=>{const e=document.createElement(t);
+ for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='style')Object.assign(e.style,v);
+  else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!=null)e.setAttribute(k,v)}
+ for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e};
+const PATHS={mountain:'M3 19 10 6l4 7 3-4 4 10z',brush:'M4 20c3 0 5-1 6-4l7-9-3-3-9 7c-3 1-4 4-4 6 0 2 1 3 3 3z',layers:'M12 3 3 8l9 5 9-5zM3 13l9 5 9-5',
+ key:'M14 10a4 4 0 1 0-4 4c.5 0 1-.1 1.4-.3L15 17h3v-3h3v-3l-4.6-1.4A4 4 0 0 0 14 10z',download:'M12 4v11m0 0 5-5m-5 5-5-5M5 20h14',
+ plus:'M12 5v14M5 12h14',sparkle:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',upload:'M12 15V4m0 0L7 9m5-5 5 5M5 20h14',
+ image:'M4 5h16v14H4zM4 16l5-5 3 3 3-3 5 5',bucket:'M5 11l7-7 7 7-7 7zM19 15c1 2 2 3 2 4a2 2 0 1 1-4 0c0-1 1-2 2-4z',
+ undo:'M8 6 4 10l4 4M4 10h9a6 6 0 0 1 0 12h-3',redo:'M16 6l4 4-4 4M20 10h-9a6 6 0 0 0 0 12h3',
+ dice:'M5 5h14v14H5zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',frame:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+ chev:'M6 9l6 6 6-6',x:'M6 6l12 12M18 6 6 18',copy:'M9 9h11v11H9zM5 15H4V4h11v1',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'};
+const icon=(n,s=16)=>{const w=$('span',{class:'icon'});w.innerHTML=`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${PATHS[n]}"/></svg>`;return w};
+function toast(msg,err){const t=$('div',{class:'toast'+(err?' error':'')},msg);document.getElementById('toasts').append(t);
+ setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),350)},3400)}
+function dialog(title,body,actions=[]){const back=$('div',{class:'dialog-backdrop'});
+ const close=()=>back.remove();
+ const foot=$('div',{class:'dialog-foot'},actions.map(a=>$('button',{class:'btn'+(a.primary?' primary':''),onclick:()=>a.run(close)},a.label)));
+ back.append($('div',{class:'dialog',role:'dialog','aria-label':title},
+  $('div',{class:'dialog-head'},$('h2',{},title),$('button',{class:'btn ghost icon-only',onclick:close,'aria-label':'Close'},icon('x',15))),
+  $('div',{class:'dialog-body'},body),actions.length?foot:null));
+ back.addEventListener('pointerdown',e=>{if(e.target===back)close()});
+ document.body.append(back);return close}
+const saveBlob=(blob,name)=>{const a=$('a',{href:URL.createObjectURL(blob),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'terrain';
+
+/* ===== State ===== */
+const N=256; // grid kerja demo (asli 1024/2048)
+let proj=defaults('Alpine valley'); proj.sample='alpine-valley'; proj.stage='generated';
+let terrains=[proj], view='terrain', derived=null, busy=false;
+const getKey=()=>{try{return localStorage.getItem('terrabanana-demo.falKey')||''}catch{return ''}};
+const setKey=v=>{try{v?localStorage.setItem('terrabanana-demo.falKey',v):localStorage.removeItem('terrabanana-demo.falKey')}catch{}};
+
+/* ===== Painter: kanvas 1024 persis asli, brush/fill/undo/redo ===== */
+const paintCanvas=$('canvas',{class:'paint-canvas',width:1024,height:1024,'aria-label':'Paint the layout'});
+const pctx=paintCanvas.getContext('2d',{willReadFrequently:true});
+let brushColour=PALETTE[1].hex, brushSize=60, tool='brush';
+const undoStack=[],redoStack=[];
+function snapshot(){const c=document.createElement('canvas');c.width=c.height=512;
+ c.getContext('2d').drawImage(paintCanvas,0,0,512,512);undoStack.push(c);if(undoStack.length>20)undoStack.shift();redoStack.length=0}
+function restoreFrom(stack,other){if(!stack.length)return;const cur=document.createElement('canvas');cur.width=cur.height=512;
+ cur.getContext('2d').drawImage(paintCanvas,0,0,512,512);other.push(cur);
+ pctx.imageSmoothingEnabled=true;pctx.drawImage(stack.pop(),0,0,1024,1024);markDraft()}
+function fillAll(hex,snap=true){if(snap)snapshot();const c=drawCtx||pctx;c.fillStyle=hex;c.fillRect(0,0,1024,1024)}
+function flood(x,y,hex){snapshot();const img=pctx.getImageData(0,0,1024,1024),d=img.data;
+ const ti=(y*1024+x)*4,tr=d[ti],tg=d[ti+1],tb=d[ti+2];
+ const[fr,fg,fb]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+ if(Math.abs(tr-fr)<4&&Math.abs(tg-fg)<4&&Math.abs(tb-fb)<4)return;
+ const seen=new Uint8Array(1024*1024),stack=[[x,y]];
+ while(stack.length){const[cx,cy]=stack.pop();if(cx<0||cy<0||cx>1023||cy>1023)continue;const i=cy*1024+cx;
+  if(seen[i])continue;seen[i]=1;const o=i*4;
+  if(Math.abs(d[o]-tr)>24||Math.abs(d[o+1]-tg)>24||Math.abs(d[o+2]-tb)>24)continue;
+  d[o]=fr;d[o+1]=fg;d[o+2]=fb;d[o+3]=255;stack.push([cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1])}
+ pctx.putImageData(img,0,0);markDraft()}
+let painting=false,lastPt=null;
+function paintPt(e){const r=paintCanvas.getBoundingClientRect();
+ return[(e.clientX-r.left)/r.width*1024,(e.clientY-r.top)/r.height*1024]}
+paintCanvas.addEventListener('pointerdown',e=>{const[x,y]=paintPt(e);
+ if(tool==='fill'){flood(Math.floor(x),Math.floor(y),brushColour);return}
+ snapshot();painting=true;lastPt=[x,y];paintCanvas.setPointerCapture(e.pointerId);stroke(x,y,x,y)});
+paintCanvas.addEventListener('pointermove',e=>{if(!painting)return;const[x,y]=paintPt(e);stroke(lastPt[0],lastPt[1],x,y);lastPt=[x,y]});
+paintCanvas.addEventListener('pointerup',()=>{if(painting){painting=false;markDraft()}});
+function stroke(x0,y0,x1,y1){pctx.strokeStyle=brushColour;pctx.lineWidth=brushSize;pctx.lineCap='round';pctx.lineJoin='round';
+ pctx.beginPath();pctx.moveTo(x0,y0);pctx.lineTo(x1+.01,y1+.01);pctx.stroke()}
+function markDraft(){if(proj.stage==='generated'){proj.stage='draft';renderSidebar();syncHud()}
+ setStatus('Layout berubah — tekan Generate terrain untuk membangun ulang (demo: prosedural lokal).')}
+
+/* Layout sampel: bentuk digambar sendiri dari deskripsi sampel asli (bukan sketch.png repo). */
+let drawCtx=null;
+function blob(cx,cy,r,hex,wob=26,seed=1){const pctx=drawCtx;pctx.fillStyle=hex;pctx.beginPath();
+ for(let a=0;a<=Math.PI*2+.1;a+=.18){const rr=r+Math.sin(a*3+seed)*wob+Math.sin(a*7+seed*2)*wob*.45;
+  const x=cx+Math.cos(a)*rr*1.25,y=cy+Math.sin(a)*rr;a===0?pctx.moveTo(x,y):pctx.lineTo(x,y)}
+ pctx.closePath();pctx.fill()}
+function riverPath(pts,w=26){const pctx=drawCtx;pctx.strokeStyle=PALETTE[9].hex;pctx.lineWidth=w;pctx.lineCap='round';pctx.lineJoin='round';
+ pctx.beginPath();pts.forEach(([x,y],i)=>i?pctx.lineTo(x,y):pctx.moveTo(x,y));pctx.stroke()}
+const hexOf=id=>PALETTE.find(p=>p.id===id).hex;
+function paintSample(id,target){drawCtx=target||pctx;undoStack.length=redoStack.length=0;
+ if(id==='alpine-valley'){fillAll(hexOf('grass'),false);
+  blob(300,240,300,hexOf('rock'),40,1);blob(740,210,270,hexOf('rock'),38,4);
+  blob(290,200,150,hexOf('snow'),30,2);blob(750,170,130,hexOf('snow'),26,5);
+  blob(520,430,230,hexOf('meadow'),34,3);blob(220,650,240,hexOf('forest'),36,6);blob(820,660,230,hexOf('forest'),34,7);
+  blob(520,800,150,hexOf('water'),22,8);riverPath([[520,430],[500,560],[545,680],[520,790]],30)}
+ else if(id==='highland-valley'){fillAll(hexOf('grass'),false);
+  blob(512,250,330,hexOf('rock'),44,11);blob(512,200,170,hexOf('snow'),30,12);
+  blob(250,560,230,hexOf('forest'),36,13);blob(790,560,220,hexOf('forest'),34,14);
+  blob(512,640,210,hexOf('meadow'),30,15);blob(300,860,150,hexOf('water'),22,16);
+  riverPath([[560,420],[640,560],[560,700],[400,820],[310,855]],26);
+  riverPath([[430,430],[350,580],[430,720],[330,830]],20)}
+ else if(id==='desert-canyons'){fillAll(hexOf('sand'),false);
+  blob(280,300,260,hexOf('canyon'),46,21);blob(760,280,240,hexOf('canyon'),42,22);
+  blob(520,640,250,hexOf('canyon'),44,23);blob(150,820,170,hexOf('lava'),30,24);blob(880,830,160,hexOf('lava'),28,25);
+  riverPath([[120,60],[300,300],[430,520],[520,760],[600,1024]],34);
+  blob(850,560,110,hexOf('grass'),20,26)}
+ else{fillAll(hexOf('water'),false);
+  blob(512,512,390,hexOf('sand'),30,31);blob(512,512,320,hexOf('forest'),34,32);
+  blob(512,500,215,hexOf('lava'),30,33);blob(512,490,120,hexOf('rock'),22,34);blob(512,485,55,hexOf('lava'),12,35);
+  riverPath([[512,600],[470,760],[430,900]],20);riverPath([[600,580],[720,720],[820,820]],16)}}
+function thumbOf(id){const keep=document.createElement('canvas');keep.width=keep.height=256;
+ const ctx=keep.getContext('2d');ctx.scale(.25,.25);paintSample(id,ctx);drawCtx=pctx;
+ return keep.toDataURL('image/jpeg',.82)}
+
+/* ===== Mesin prosedural lokal (pengganti fal+worker asli, diberi label jujur) ===== */
+function rng(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function makeNoise(seed){const r=rng(seed),g=new Float32Array(256*256);
+ for(let i=0;i<g.length;i++)g[i]=r();
+ const at=(x,y)=>g[((y&255)<<8)|(x&255)];
+ return(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  return at(xi,yi)*(1-u)*(1-v)+at(xi+1,yi)*u*(1-v)+at(xi,yi+1)*(1-u)*v+at(xi+1,yi+1)*u*v}}
+function buildHeight(){
+ const small=document.createElement('canvas');small.width=small.height=N;
+ const sctx=small.getContext('2d',{willReadFrequently:true});sctx.drawImage(paintCanvas,0,0,N,N);
+ const px=sctx.getImageData(0,0,N,N).data;
+ const palRgb=PALETTE.map(p=>[1,3,5].map(i=>parseInt(p.hex.slice(i,i+2),16)));
+ const cls=new Uint8Array(N*N),h=new Float32Array(N*N);
+ const noise=makeNoise(proj.prompt.seed),noise2=makeNoise(proj.prompt.seed*7+13);
+ const fbm=(x,y,o=4)=>{let a=.5,f=1,s=0,n=0;for(let i=0;i<o;i++){s+=noise(x*f,y*f)*a;n+=a;a*=.55;f*=2.1}return s/n};
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,o=i*4;let bi=0,bd=1e18;
+  for(let k=0;k<10;k++){const d=(px[o]-palRgb[k][0])**2+(px[o+1]-palRgb[k][1])**2+(px[o+2]-palRgb[k][2])**2;
+   if(d<bd){bd=d;bi=k}}
+  cls[i]=bi;const p=PALETTE[bi],u=x/N,v=y/N;
+  const ridge=1-Math.abs(fbm(u*7+9,v*7+3,4)*2-1);
+  let amp={snow:.16,rock:.17,canyon:.13,lava:.12,meadow:.06,forest:.05,grass:.045,sand:.035,water:0,river:0}[p.id];
+  let val=p.h+(fbm(u*5,v*5,4)-.5)*amp*2+(p.id==='rock'||p.id==='snow'||p.id==='canyon'?(ridge-.62)*amp*1.5:0);
+  if(p.id==='sand')val+=Math.sin((u*22+v*6)+fbm(u*3,v*3,3)*5)*.012;
+  if(p.id==='lava')val+=(noise2(u*26,v*26)-.5)*.05;
+  h[i]=Math.max(0,Math.min(1,val))}
+ // difusi: bentuk besar halus, relief halus tetap (detailSigma mengatur jumlah pass)
+ const passes=Math.max(2,Math.round(proj.shape.detailSigma/3));
+ for(let pass=0;pass<passes;pass++){const s=Float32Array.from(h);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;
+   const l=s[y*N+Math.max(0,x-1)],r=s[y*N+Math.min(N-1,x+1)],u=s[Math.max(0,y-1)*N+x],d=s[Math.min(N-1,y+1)*N+x];
+   h[i]=s[i]*.52+(l+r+u+d)*.12}}
+ // air datar + sungai mengukir
+ for(let i=0;i<N*N;i++){const id=PALETTE[cls[i]].id;
+  if(id==='water')h[i]=Math.min(h[i],.045); if(id==='river')h[i]=Math.max(.03,h[i]-.055)}
+ for(let it=0;it<60;it++){const s3=Float32Array.from(h);let changed=false;
+  for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;
+   if(PALETTE[cls[i]].id==='water')continue;
+   const lo=Math.min(s3[i-1],s3[i+1],s3[i-N],s3[i+N]);
+   if(h[i]>lo+.014&&lo<.30){h[i]=Math.max(lo+.014,h[i]-.03);changed=true}}
+  if(!changed)break}
+ const wear=new Float32Array(N*N),deposit=new Float32Array(N*N),flow=new Float32Array(N*N);
+ const er=proj.shape.erosion;
+ if(er.enabled){
+  // termal (talus): material runtuh ke tetangga terendah bila lereng > sudut repose
+  const talus=Math.tan(er.talusDeg*Math.PI/180)*(proj.world.sizeKm*1000/N)/proj.world.reliefM;
+  for(let it=0;it<Math.round(26*er.thermal);it++){const dh=new Float32Array(N*N);
+   for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;let lo=i;
+    for(const j of[i-1,i+1,i-N,i+N])if(h[j]<h[lo])lo=j;
+    const diff=h[i]-h[lo];if(diff>talus){const m=(diff-talus)*.24;dh[i]-=m;dh[lo]+=m;deposit[lo]+=m*8;wear[i]+=m*8}}
+   for(let i=0;i<N*N;i++)h[i]+=dh[i]}
+  // droplet: tetesan menuruni lereng, mengikis + mengendapkan + mengakumulasi flow
+  const r=rng(proj.prompt.seed+99),drops=Math.round(30000*er.strength/.35);
+  for(let d=0;d<drops;d++){let x=1+r()*(N-3),y=1+r()*(N-3),sed=0;
+   for(let step=0;step<42;step++){const xi=Math.floor(x),yi=Math.floor(y),i=yi*N+xi;flow[i]+=1;
+    const gx=(h[i+1]-h[i-1])*.5,gy=(h[i+N]-h[i-N])*.5;
+    if(Math.abs(gx)+Math.abs(gy)<1e-5)break;
+    const m=Math.hypot(gx,gy);x-=gx/m;y-=gy/m;
+    if(x<1||y<1||x>N-2||y>N-2)break;
+    const j=Math.floor(y)*N+Math.floor(x),cap=Math.max(0,(h[i]-h[j]))*.9*er.strength;
+    if(sed<cap){const take=Math.min((cap-sed)*.3,.0035);h[j]-=take;sed+=take;wear[j]+=take*40}
+    else{const put=Math.min((sed-cap)*.3,.0035);h[j]+=put;sed-=put;deposit[j]+=put*40}}}}
+ for(let i=0;i<N*N;i++)h[i]=Math.max(0,Math.min(1,h[i]));
+ for(let pass=0;pass<2;pass++){const s2=Float32Array.from(h);
+  for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;
+   const avg=(s2[i-1]+s2[i+1]+s2[i-N]+s2[i+N])/4;
+   if(Math.abs(h[i]-avg)>.09)h[i]=avg+Math.sign(h[i]-avg)*.09}}
+ let fmax=0;for(const v of flow)fmax=Math.max(fmax,v);
+ for(let i=0;i<N*N;i++){flow[i]=fmax?Math.log1p(flow[i])/Math.log1p(fmax):0;
+  wear[i]=Math.min(1,wear[i]);deposit[i]=Math.min(1,deposit[i])}
+ const occ=new Float32Array(N*N),slope=new Float32Array(N*N);
+ const k=(proj.world.reliefM/(proj.world.sizeKm*1000))*N;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;
+  const l=h[y*N+Math.max(0,x-1)],r=h[y*N+Math.min(N-1,x+1)],u=h[Math.max(0,y-1)*N+x],d=h[Math.min(N-1,y+1)*N+x];
+  slope[i]=Math.atan(Math.hypot(r-l,d-u)*.5*k);
+  occ[i]=Math.max(0,Math.min(1,.55+((l+r+u+d)/4-h[i])*22))}
+ let mn=1,mx=0;for(const v of h){mn=Math.min(mn,v);mx=Math.max(mx,v)}
+ derived={h,cls,wear,deposit,flow,occ,slope,min:mn,max:mx};
+ proj.stage='generated';buildMesh();if(view==='maps')renderMaps();syncDiag();renderSidebar();syncHud();
 }
-function setStatus(t){document.getElementById('status').textContent=t}
-for(const[id,fmt]of[["exag",v=>(v/100).toFixed(1).replace(".",",")+"×"],["water",v=>v],["snow",v=>v],["sun",v=>v+"°"]]){
- document.getElementById(id).oninput=e=>{document.getElementById(id+"Val").textContent=fmt(+e.target.value);render()}}
-document.getElementById('erodeBtn').onclick=e=>{eroded=!eroded;e.target.classList.toggle('on',eroded);
- setStatus(eroded?"Erosi diterapkan: lembah melunak, deposit menumpuk di kaki lereng (simulasi lokal).":"Erosi dimatikan.");render()};
-document.getElementById('spinBtn').onclick=e=>{spin=!spin;e.target.classList.toggle('on',spin);
- setStatus(spin?"Kamera berputar (di aslinya orbit three.js bebas).":"Kamera berhenti.")};
-setInterval(()=>{if(spin){angle+=.04;const s=document.getElementById('sun');
- s.value=Math.round(Math.sin(angle)*55);document.getElementById('sunVal').textContent=s.value+"°";render()}},90);
-preset("alpen");
-</script></body></html>
+
+/* ===== Viewer three.js (vendor r160; asli ^0.171) ===== */
+const terrainHost=$('div',{class:'terrain-canvas'});
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+terrainHost.append(renderer.domElement);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xc7d6e2,60,260);
+const camera=new THREE.PerspectiveCamera(40,1,.05,900);
+const hemi=new THREE.HemisphereLight(0xbfd4ea,0x59503f,.85);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff2d8,2.6);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);scene.add(sun);scene.add(sun.target);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(420,24,14),new THREE.ShaderMaterial({
+ side:THREE.BackSide,depthWrite:false,fog:false,
+ uniforms:{top:{value:new THREE.Color(0x5f8fc4)},mid:{value:new THREE.Color(0xc7d6e2)},bot:{value:new THREE.Color(0xaebfca)}},
+ vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,mid,bot;varying vec3 vP;void main(){float t=normalize(vP).y;vec3 c=t>0.?mix(mid,top,pow(t,.55)):mix(mid,bot,pow(-t,.6));gl_FragColor=vec4(c,1.);}'}));
+scene.add(sky);
+let terrainMesh=null,waterMesh=null;
+const orbit={az:-2.44,pol:1.08,dist:34,target:new THREE.Vector3(0,.4,0)};
+function frameCamera(){const d=proj.world.sizeKm,reliefKm=proj.world.reliefM/1000;
+ orbit.dist=d*1.58;orbit.az=-2.44;orbit.pol=1.08;orbit.target.set(0,reliefKm*.28,0);applyCamera()}
+function applyCamera(){orbit.pol=Math.max(.12,Math.min(Math.PI*.497,orbit.pol));
+ orbit.dist=Math.max(2,Math.min(proj.world.sizeKm*4,orbit.dist));
+ camera.position.set(
+  orbit.target.x+orbit.dist*Math.sin(orbit.pol)*Math.sin(orbit.az),
+  orbit.target.y+orbit.dist*Math.cos(orbit.pol),
+  orbit.target.z+orbit.dist*Math.sin(orbit.pol)*Math.cos(orbit.az));
+ camera.lookAt(orbit.target);needsRender=true}
+let drag=null;
+renderer.domElement.style.touchAction='none';
+renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,b:e.button};renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.b===2){const s=orbit.dist*.0012;const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);
+  const right=new THREE.Vector3().crossVectors(fwd,camera.up).normalize();
+  orbit.target.addScaledVector(right,-dx*s);orbit.target.y+=dy*s}
+ else{orbit.az-=dx*.005;orbit.pol-=dy*.005}
+ applyCamera()});
+renderer.domElement.addEventListener('pointerup',()=>drag=null);
+renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();orbit.dist*=e.deltaY>0?1.1:.9;applyCamera()},{passive:false});
+function resize(){const w=terrainHost.clientWidth||2,h=terrainHost.clientHeight||2;
+ renderer.setSize(w,h);renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ camera.aspect=w/h;camera.updateProjectionMatrix();needsRender=true}
+new ResizeObserver(resize).observe(terrainHost);
+let needsRender=true;
+(function loop(){requestAnimationFrame(loop);if(view==='terrain'&&needsRender){needsRender=false;renderer.render(scene,camera)}})();
+
+const C=h=>new THREE.Color(h);
+const MATCOL={rock:C('#77716a'),scree:C('#9a8f7d'),grass:C('#6d9c46'),soil:C('#6b5138'),snow:C('#f2f5f7'),sand:C('#dcc08a'),forest:C('#2c5a33'),canyon:C('#a85635'),lava:C('#373035'),meadow:C('#8fa35c')};
+function vertexColor(i,out){
+ const L=proj.look,d=derived,h=d.h[i],id=PALETTE[d.cls[i]].id,deg=d.slope[i]*180/Math.PI;
+ if(L.layer==='height'){const v=(h-d.min)/Math.max(.001,d.max-d.min);return out.setRGB(v,v,v)}
+ if(L.layer==='slope'){const v=Math.min(1,deg/60);return out.setRGB(v,v*.35,v*.2)}
+ if(L.layer==='flow')return out.setRGB(d.flow[i]*.3,d.flow[i]*.6,d.flow[i]);
+ if(L.layer==='wear'){const v=d.wear[i];return out.setRGB(v,v*.55,v*.25)}
+ if(L.layer==='deposit'){const v=d.deposit[i];return out.setRGB(v,v*.85,v*.5)}
+ if(L.layer==='occlusion'){const v=d.occ[i];return out.setRGB(v,v,v)}
+ if(L.layer==='water')return out.setRGB(id==='water'||id==='river'?.15:.55,id==='water'||id==='river'?.45:.55,id==='water'||id==='river'?.85:.55);
+ if(L.layer==='normals'){const x=i%N,y=(i/N)|0;
+  const gx=(d.h[y*N+Math.min(N-1,x+1)]-d.h[y*N+Math.max(0,x-1)])*3;
+  const gy=(d.h[Math.min(N-1,y+1)*N+x]-d.h[Math.max(0,y-1)*N+x])*3;
+  const inv=1/Math.hypot(gx,1,gy);return out.setRGB(.5-gx*inv*.5,.5+gy*inv*.5,.5+inv*.5)}
+ const sat=C(PALETTE[d.cls[i]].sat);
+ if(L.layer==='satellite')return out.copy(sat);
+ // aturan material: slope/altitude/peta erosi (6 material asli: rock scree grass soil snow sand)
+ let rule;
+ if(h<L.sandLevel&&id!=='water')rule=MATCOL.sand.clone();
+ else if(deg>L.rockSlopeDeg)rule=(id==='canyon'?MATCOL.canyon:id==='lava'?MATCOL.lava:MATCOL.rock).clone();
+ else if(deg>L.rockSlopeDeg*.62)rule=MATCOL.scree.clone().lerp(MATCOL.rock,L.screeAmount*.6);
+ else if(id==='canyon')rule=MATCOL.canyon.clone();
+ else if(id==='lava')rule=MATCOL.lava.clone();
+ else if(id==='sand')rule=MATCOL.sand.clone();
+ else if(id==='forest'&&h<L.treeLine)rule=MATCOL.forest.clone();
+ else if(id==='meadow'||h>L.treeLine)rule=MATCOL.meadow.clone();
+ else rule=MATCOL.grass.clone();
+ if(d.deposit[i]>.25)rule.lerp(MATCOL.soil,Math.min(.7,d.deposit[i]));
+ if(d.wear[i]>.3)rule.lerp(MATCOL.rock,Math.min(.6,d.wear[i]*.8));
+ const snowF=THREE.MathUtils.smoothstep(h,L.snowLine+.10,L.snowLine+.22)
+   *(deg<L.snowSlopeDeg?1:Math.max(0,1-(deg-L.snowSlopeDeg)/22))*L.snowAmount*1.6;
+ rule.lerp(MATCOL.snow,Math.min(1,snowF));
+ if(id==='water'||id==='river')rule.copy(C('#2c6ea8'));
+ out.copy(rule);
+ if(L.layer==='final'){const mix=L.satelliteMix*(.35+.65*L.imageGuide);out.lerp(sat,mix*.75)}
+ const ao=1-(1-d.occ[i])*L.occlusion*.55;out.multiplyScalar(ao);
+ return out}
+function buildMesh(){
+ if(!derived)return;const L=proj.look,size=proj.world.sizeKm,reliefKm=proj.world.reliefM/1000*L.heightScale;
+ const geo=new THREE.PlaneGeometry(size,size,N-1,N-1);geo.rotateX(-Math.PI/2);
+ const pos=geo.attributes.position,colors=new Float32Array(N*N*3),tmp=new THREE.Color();
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;
+  pos.setY(i,derived.h[i]*reliefKm);
+  vertexColor(i,tmp);colors.set([tmp.r,tmp.g,tmp.b],i*3)}
+ geo.setAttribute('color',new THREE.BufferAttribute(colors,3));geo.computeVertexNormals();
+ if(terrainMesh){terrainMesh.geometry.dispose();terrainMesh.geometry=geo}
+ else{terrainMesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0}));
+  terrainMesh.castShadow=true;terrainMesh.receiveShadow=true;scene.add(terrainMesh)}
+ terrainMesh.material.wireframe=L.wireframe;
+ // permukaan air hanya di sel masker air (danau/laut), setinggi level air
+ if(waterMesh){scene.remove(waterMesh);waterMesh.geometry.dispose();waterMesh=null}
+ if(L.water){const verts=[],idx=[];let vi=0;const cell=size/(N-1),wl=.052*reliefKm;
+  for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){const i=y*N+x;
+   if(PALETTE[derived.cls[i]].id!=='water')continue;
+   const x0=-size/2+x*cell,z0=-size/2+y*cell;
+   verts.push(x0,wl,z0,x0+cell,wl,z0,x0,wl,z0+cell,x0+cell,wl,z0+cell);
+   idx.push(vi,vi+2,vi+1,vi+1,vi+2,vi+3);vi+=4}
+  if(vi){const wg=new THREE.BufferGeometry();
+   wg.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));wg.setIndex(idx);wg.computeVertexNormals();
+   waterMesh=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:0x2e7fb8,transparent:true,opacity:.82,roughness:.18,metalness:.05}));
+   waterMesh.receiveShadow=true;scene.add(waterMesh)}}
+ const az=L.sunAzimuth*Math.PI/180,el=L.sunElevation*Math.PI/180,R=size*1.6;
+ sun.position.set(Math.sin(az)*Math.cos(el)*R,Math.sin(el)*R,Math.cos(az)*Math.cos(el)*R);
+ const sc=sun.shadow.camera;sc.left=-size*.75;sc.right=size*.75;sc.top=size*.75;sc.bottom=-size*.75;sc.near=1;sc.far=R*3;sc.updateProjectionMatrix();
+ const warm=THREE.MathUtils.clamp(1-(L.sunElevation-4)/46,0,1);
+ sun.color.setRGB(1,.82+.16*(1-warm),.62+.34*(1-warm));sun.intensity=1.4+L.shadows*1.6;
+ hemi.intensity=.95-L.shadows*.35;
+ renderer.toneMappingExposure=L.exposure;
+ scene.fog.near=size*(2.6-L.haze*1.1);scene.fog.far=size*(9-L.haze*4.5);
+ sky.material.uniforms.top.value.setRGB(.22+.12*(1-warm),.42,.70);
+ sky.material.uniforms.mid.value.setRGB(.74,.82,.88);
+ scene.fog.color.copy(sky.material.uniforms.mid.value);needsRender=true;
+}
+function refreshLook(){buildMesh();needsRender=true}
+
+/* ===== Shell: topbar + sidebar + views + inspector (permukaan asli) ===== */
+const shell=document.getElementById('shell');
+const titleInput=$('input',{class:'title-input',spellcheck:'false','aria-label':'Terrain name',
+ onchange:()=>{proj.name=titleInput.value.trim()||'Untitled terrain';titleInput.value=proj.name;renderSidebar()}});
+const statusEl=$('div',{class:'status'});
+function setStatus(t,on){statusEl.textContent=t||'';statusEl.classList.toggle('on',!!on)}
+const tabBtns={};
+const tabsEl=$('nav',{class:'tabs'},[['paint','Paint','brush'],['terrain','Terrain','mountain'],['maps','Maps','layers']]
+ .map(([id,label,ic])=>{const b=$('button',{class:'tab','data-view':id,onclick:()=>setView(id)},icon(ic,14),label);tabBtns[id]=b;return b}));
+const keyBtn=$('button',{class:'btn',onclick:openKeyDialog},icon('key',14),$('span',{},'Add fal key'));
+function syncKeyBtn(){const has=!!getKey();keyBtn.classList.toggle('set',has);
+ keyBtn.lastChild.textContent=has?'fal key':'Add fal key'}
+const topbar=$('header',{class:'topbar'},
+ $('div',{class:'brand'},$('span',{class:'brand-mark'},icon('mountain',16)),'Terrabanana'),
+ titleInput,tabsEl,$('div',{class:'spacer'}),statusEl,
+ $('button',{class:'btn',onclick:openExportDialog},icon('download',14),'Export'),keyBtn);
+
+/* Paint view */
+const swatchBtns=PALETTE.map(p=>$('button',{class:'swatch',title:p.meaning,onclick:()=>{
+ brushColour=p.hex;swatchBtns.forEach((s,i)=>s.classList.toggle('active',PALETTE[i]===p))}},
+ $('span',{class:'swatch-chip',style:{background:p.hex}}),$('span',{},p.name)));
+swatchBtns[1].classList.add('active');
+const toolBtns={};
+const mkTool=(id,ic,title)=>{const b=$('button',{class:'btn icon-only tool',title,onclick:()=>{
+ tool=id;Object.entries(toolBtns).forEach(([k,v])=>v.classList.toggle('active',k===id))}},icon(ic));toolBtns[id]=b;return b};
+const sizeLabel=$('span',{class:'field-value'},'60');
+const sizeRange=$('input',{type:'range',min:6,max:260,step:2,value:60,'aria-label':'Brush size',
+ oninput:e=>{brushSize=+e.target.value;sizeLabel.textContent=e.target.value}});
+const fileInput=$('input',{type:'file',accept:'image/*',hidden:true,onchange:async e=>{
+ const f=e.target.files[0];if(!f)return;snapshot();
+ const bmp=await createImageBitmap(f);pctx.drawImage(bmp,0,0,1024,1024);markDraft();toast('Image loaded as layout')}});
+const paintView=$('div',{class:'view paint-view'},
+ $('div',{class:'paint-tools'},
+  $('div',{class:'panel-title'},'Paint the layout'),
+  $('p',{class:'muted small'},'Each colour says what the land is there. The model follows the shapes and invents the detail.'),
+  $('div',{class:'swatches'},swatchBtns),
+  $('div',{class:'row'},mkTool('brush','brush','Brush'),mkTool('fill','bucket','Fill an area'),
+   $('button',{class:'btn icon-only',title:'Undo',onclick:()=>restoreFrom(undoStack,redoStack)},icon('undo')),
+   $('button',{class:'btn icon-only',title:'Redo',onclick:()=>restoreFrom(redoStack,undoStack)})),
+  $('div',{class:'field range'},$('div',{class:'field-row'},$('span',{class:'field-label'},'Brush size'),sizeLabel),sizeRange),
+  $('div',{class:'row'},
+   $('button',{class:'btn',title:'Cover the whole canvas with the selected colour',
+    onclick:()=>{fillAll(brushColour);markDraft()}},'Fill all'),
+   $('button',{class:'btn',onclick:()=>fileInput.click()},icon('upload',14),'Image'),fileInput)),
+ $('div',{class:'paint-stage'},paintCanvas));
+toolBtns.brush.classList.add('active');
+
+/* Terrain view */
+const hud=$('div',{class:'hud'});
+const emptyState=$('div',{class:'empty-state'},$('div',{class:'empty-card'},icon('mountain',30),
+ $('h2',{},'No terrain yet'),
+ $('p',{},'Paint a layout and press Generate, or open one of the sample terrains (no key needed).'),
+ $('div',{class:'row center'},
+  $('button',{class:'btn primary',onclick:()=>setView('paint')},icon('brush',14),'Paint a layout'),
+  $('button',{class:'btn',onclick:openSampleDialog},icon('image',14),'Open a sample'))));
+const chipBtns={};
+const chipsEl=$('div',{class:'chips'},LAYERS.map(([id,name])=>{
+ const b=$('button',{class:'chip','data-layer':id,onclick:()=>{proj.look.layer=id;syncChips();refreshLook();syncInspector()}},name);
+ chipBtns[id]=b;return b}));
+function syncChips(){Object.entries(chipBtns).forEach(([k,v])=>v.classList.toggle('active',k===proj.look.layer))}
+const terrainView=$('div',{class:'view terrain-view'},terrainHost,emptyState,hud,
+ $('div',{class:'terrain-bar'},chipsEl,
+  $('button',{class:'btn ghost icon-only',title:'Reset the camera',onclick:frameCamera},icon('frame'))));
+function syncHud(){emptyState.style.display=derived?'none':'';
+ hud.textContent=derived?`${proj.world.sizeKm} km · ${proj.world.reliefM} m relief · height ${N}² (demo; asli ${proj.shape.heightRes}²) · maps prosedural lokal`:''}
+
+/* Maps view */
+const mapsGrid=$('div',{class:'maps-grid'});
+const mapsView=$('div',{class:'view maps-view'},mapsGrid);
+function fieldCanvas(paint){const c=document.createElement('canvas');c.width=c.height=N;
+ const ctx=c.getContext('2d'),img=ctx.createImageData(N,N);paint(img.data);ctx.putImageData(img,0,0);return c}
+function mapCard(title,note,preview,blobFn,file){return $('div',{class:'map-card'},
+ $('div',{class:'map-preview'},preview),
+ $('div',{class:'map-foot'},$('div',{},$('b',{},title),$('div',{class:'muted small'},note)),
+  $('button',{class:'btn ghost icon-only',title:'Download',onclick:async()=>saveBlob(await blobFn(),file)},icon('download',14))))}
+const canvasBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+function renderMaps(){if(!derived){mapsGrid.replaceChildren($('p',{class:'muted pad'},
+ 'Maps appear here once a terrain has been generated or imported.'));return}
+ const d=derived,gray=get=>data=>{for(let i=0;i<N*N;i++){const v=get(i);
+   data[i*4]=data[i*4+1]=data[i*4+2]=Math.max(0,Math.min(255,v));data[i*4+3]=255}};
+ const rgb=get=>data=>{const t=new THREE.Color();for(let i=0;i<N*N;i++){get(i,t);
+   data[i*4]=t.r*255;data[i*4+1]=t.g*255;data[i*4+2]=t.b*255;data[i*4+3]=255}};
+ const cards=[];
+ const layoutC=document.createElement('canvas');layoutC.width=layoutC.height=N;
+ layoutC.getContext('2d').drawImage(paintCanvas,0,0,N,N);
+ cards.push(mapCard('Layout','What you painted',layoutC,()=>canvasBlob(layoutC),'layout.png'));
+ const satC=fieldCanvas(rgb((i,t)=>t.set(PALETTE[d.cls[i]].sat).multiplyScalar(.82+d.h[i]*.36)));
+ cards.push(mapCard('Satellite','Generated colour, top-down (demo: tint legenda)',satC,()=>canvasBlob(satC),'satellite.png'));
+ const depC=fieldCanvas(rgb((i,t)=>t.setHSL(.72-d.h[i]*.72,.75,.32+d.h[i]*.3)));
+ cards.push(mapCard('Depth','Perception: elevation as a colour code (demo)',depC,()=>canvasBlob(depC),'depth.png'));
+ const saveLayer=proj.look.layer;proj.look.layer='normals';
+ const norC=fieldCanvas(rgb((i,t)=>vertexColor(i,t)));proj.look.layer=saveLayer;
+ cards.push(mapCard('Normals','Perception: surface direction (demo: dari height)',norC,()=>canvasBlob(norC),'normals.png'));
+ const wmC=fieldCanvas(gray(i=>PALETTE[d.cls[i]].id==='water'?255:0));
+ cards.push(mapCard('Water mask','Perception: water surfaces (demo: dari layout)',wmC,()=>canvasBlob(wmC),'water_mask.png'));
+ const hC=fieldCanvas(gray(i=>d.h[i]*255));
+ cards.push(mapCard('Height','Fused and eroded (preview 8-bit; export .r16 16-bit)',hC,()=>canvasBlob(hC),'height_preview.png'));
+ const sC=fieldCanvas(gray(i=>d.slope[i]/(Math.PI/2)*255));
+ cards.push(mapCard('Slope','Steepness',sC,()=>canvasBlob(sC),'slope.png'));
+ [['Wear','Where erosion removed material',d.wear],['Deposit','Where sediment and talus settled',d.deposit],
+  ['Flow','Water accumulation',d.flow],['Occlusion','Ambient occlusion',d.occ]].forEach(([t,note,arr])=>{
+  const c=fieldCanvas(gray(i=>arr[i]*255));
+  cards.push(mapCard(t,note,c,()=>canvasBlob(c),t.toLowerCase()+'.png'))});
+ mapsGrid.replaceChildren(...cards)}
+
+/* Sidebar */
+const projectList=$('div',{class:'project-list'});
+const sampleList=$('div',{class:'sample-list'});
+const sidebar=$('aside',{class:'sidebar'},
+ $('button',{class:'btn primary wide',onclick:createTerrain},icon('plus'),'New terrain'),
+ $('div',{class:'sidebar-title'},'Terrains'),projectList,
+ $('div',{class:'sidebar-title'},'Samples'),sampleList,
+ $('p',{class:'demo-note'},'Rekreasi demo CSL: permukaan & workflow mengikuti repo xikhar/terrabanana; mesinnya prosedural lokal (tanpa fal/NB3, tanpa aset repo). Sumber: ',
+  $('a',{href:'https://github.com/xikhar/terrabanana',target:'_blank',rel:'noreferrer'},'github.com/xikhar/terrabanana')));
+const sampleThumbs={};
+function renderSidebar(){
+ projectList.replaceChildren(...terrains.map(p=>{
+  const active=p===proj;
+  return $('div',{class:'project'+(active?' active':''),onclick:()=>{if(!active)selectTerrain(p)}},
+   p.sample&&sampleThumbs[p.sample]?$('img',{class:'project-thumb',src:sampleThumbs[p.sample],alt:''})
+    :$('div',{class:'project-thumb',style:{display:'grid',placeItems:'center',color:'var(--muted)',border:'1px dashed var(--line-2)'}},icon('mountain',18)),
+   $('div',{class:'project-text'},$('span',{class:'project-name',title:'Double-click to rename'},p.name),
+    $('span',{class:'project-meta'},p.stage==='generated'?`${p.world.sizeKm} km · maps prosedural`:'Draft layout')),
+   $('div',{class:'project-actions',style:{display:'flex',gap:'2px'}},
+    $('button',{class:'btn ghost icon-only',title:'Duplicate',onclick:e=>{e.stopPropagation();
+      const copy=structuredClone(p);copy.name=p.name+' copy';terrains.push(copy);renderSidebar()}},icon('copy',14)),
+    $('button',{class:'btn ghost icon-only',title:'Delete',onclick:e=>{e.stopPropagation();
+      if(terrains.length<2)return toast('Satu terrain terakhir tidak dihapus di demo.',true);
+      if(confirm(`Delete "${p.name}"? This removes its maps from this browser.`)){
+       terrains=terrains.filter(t=>t!==p);if(p===proj)selectTerrain(terrains[0]);else renderSidebar()}}},icon('trash',14))))}));
+ sampleList.replaceChildren(...SAMPLES.map(s=>$('button',{
+  class:'sample-row'+(proj.sample===s.id?' active':''),'data-sample':s.id,
+  title:`${s.note}. Opens as its own terrain; no key needed.`,onclick:()=>openSample(s.id)},
+  $('img',{class:'project-thumb',src:sampleThumbs[s.id]||'',alt:''}),
+  $('span',{class:'project-text'},$('span',{class:'project-name'},s.name),
+   $('span',{class:'project-meta'},s.note)))))}
+function selectTerrain(p){proj=p;titleInput.value=p.name;
+ if(p.sample)paintSample(p.sample);else fillAll(hexOf('grass'),false);
+ undoStack.length=redoStack.length=0;
+ if(p.stage==='generated'){buildHeight();setView('terrain')}else{derived=null;syncHud();renderMaps();setView('paint')}
+ syncInspector();syncChips();renderSidebar();frameCamera()}
+function createTerrain(){const p=defaults();terrains.push(p);proj=p;titleInput.value=p.name;
+ fillAll(hexOf('grass'),false);undoStack.length=redoStack.length=0;derived=null;
+ syncHud();renderMaps();syncInspector();syncChips();renderSidebar();setView('paint');
+ setStatus('Draft layout baru — lukis, lalu Generate terrain.')}
+function openSample(id){const s=SAMPLES.find(x=>x.id===id);
+ let p=terrains.find(t=>t.sample===id);
+ if(!p){p=defaults(s.name);p.sample=id;p.prompt.preset=s.preset;p.prompt.style=s.style;
+  p.world={sizeKm:s.worldKm,reliefM:s.reliefM};Object.assign(p.look,s.look);terrains.push(p)}
+ proj=p;titleInput.value=p.name;paintSample(id);undoStack.length=redoStack.length=0;
+ buildHeight();syncInspector();syncChips();renderSidebar();frameCamera();setView('terrain');
+ setStatus(`Sample "${s.name}" dibuka tanpa kunci (demo: layout + terrain prosedural lokal, bukan peta NB3 repo).`)}
+
+/* ===== Inspector: kontrol persis asli (label/range/default dari src/ui/Inspector.js + project.js) ===== */
+const pct=v=>`${Math.round(v*100)}%`,deg=v=>`${Math.round(v)}°`;
+const controls=[]; // {sync}
+function getPath(o,p){return p.split('.').reduce((a,k)=>a[k],o)}
+function setPath(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++)a=a[ks[i]];a[ks.at(-1)]=v}
+function field(def){
+ const wrap=$('div',{class:'field'+(def.type==='range'||def.type==='textarea'?' range':'')});
+ if(def.type==='range'){
+  const val=$('span',{class:'field-value'});
+  const input=$('input',{type:'range',min:def.min,max:def.max,step:def.step,'aria-label':def.label,
+   oninput:()=>{const v=+input.value;setPath(proj,def.path,v);val.textContent=def.format?def.format(v):v+(def.unit||'');def.effect&&def.effect()}});
+  wrap.append($('div',{class:'field-row'},$('span',{class:'field-label'},def.label),val),input);
+  controls.push({sync:()=>{const v=getPath(proj,def.path);input.value=v;val.textContent=def.format?def.format(v):v+(def.unit||'')}});
+ }else if(def.type==='select'){
+  const sel=$('select',{'aria-label':def.label,onchange:()=>{let v=sel.value;
+    if(def.numeric)v=+v;setPath(proj,def.path,v);def.onPick&&def.onPick(v);def.effect&&def.effect()}},
+   def.options.map(o=>$('option',{value:o.value},o.label)));
+  wrap.append($('span',{class:'field-label'},def.label),sel);
+  controls.push({sync:()=>{sel.value=String(getPath(proj,def.path))}});
+ }else if(def.type==='textarea'){
+  const ta=$('textarea',{rows:def.rows||3,placeholder:def.placeholder||'','aria-label':def.label,
+   oninput:()=>setPath(proj,def.path,ta.value)});
+  wrap.append($('span',{class:'field-label'},def.label),ta);
+  controls.push({sync:()=>{ta.value=getPath(proj,def.path)}});
+ }else if(def.type==='number'){
+  const input=$('input',{type:'number',min:def.min,max:def.max,'aria-label':def.label,
+   onchange:()=>setPath(proj,def.path,+input.value||0)});
+  const kids=[input];
+  if(def.action)kids.push($('button',{class:'btn ghost icon-only',title:def.action.title,
+   onclick:()=>{def.action.run();syncInspector()}},icon(def.action.icon,14)));
+  wrap.append($('span',{class:'field-label'},def.label),$('span',{class:'with-action'},kids));
+  controls.push({sync:()=>{input.value=getPath(proj,def.path)}});
+ }else if(def.type==='toggle'){
+  const input=$('input',{type:'checkbox','aria-label':def.label,
+   onchange:()=>{setPath(proj,def.path,input.checked);def.effect&&def.effect()}});
+  wrap.append($('span',{class:'field-label'},def.label),
+   $('label',{class:'toggle'},input,$('span',{class:'switch'})));
+  controls.push({sync:()=>{input.checked=!!getPath(proj,def.path)}});
+ }
+ if(def.hint)wrap.title=def.hint;
+ return wrap}
+function section(title,kids,open=true){
+ const body=$('div',{class:'section-body'},kids);
+ const el=$('div',{class:'section'+(open?' open':'')},
+  $('button',{class:'section-head',onclick:()=>el.classList.toggle('open')},title,icon('chev',14)),body);
+ return el}
+const progressEl=$('div',{class:'progress'});
+const diagEl=$('div',{class:'diagnostics'});
+const generateBtn=$('button',{class:'btn primary wide',onclick:()=>generate()},icon('sparkle'),'Generate terrain');
+const look=()=>refreshLook(),rebuild=()=>{if(derived)buildHeight()};
+const inspector=$('aside',{class:'inspector'},
+ section('Generate',[
+  field({type:'select',path:'prompt.preset',label:'Preset',
+   options:Object.entries(PRESETS).map(([value,p])=>({value,label:p.name})),
+   onPick:v=>{const p=PRESETS[v];proj.prompt.style=p.style;proj.world.sizeKm=p.worldKm;proj.world.reliefM=p.reliefM;syncInspector();rebuild();frameCamera()}}),
+  field({type:'textarea',path:'prompt.style',label:'Landscape style',rows:3,placeholder:'Describe the landscape: climate, season, rock, vegetation…'}),
+  field({type:'select',path:'prompt.resolution',label:'Map size',
+   options:['2K','4K','8K'].map(r=>({value:r,label:`${r} (${r==='2K'?'fast':r==='4K'?'recommended':'slow, large'})`})),
+   hint:'Size of the generated satellite, depth and normal maps'}),
+  field({type:'select',path:'prompt.thinking',label:'Thinking',
+   options:['minimal','medium','high'].map(v=>({value:v,label:v}))}),
+  field({type:'number',path:'prompt.seed',label:'Seed',min:0,max:999999,
+   action:{icon:'dice',title:'New seed',run:()=>{proj.prompt.seed=Math.floor(Math.random()*100000)}}}),
+  generateBtn,
+  $('div',{class:'row'},
+   $('button',{class:'btn',onclick:openImportDialog},icon('upload',14),'Import maps'),
+   $('button',{class:'btn',onclick:openSampleDialog},icon('image',14),'Samples')),
+  progressEl]),
+ section('World',[
+  field({type:'range',path:'world.sizeKm',label:'World size',min:2,max:80,step:1,unit:' km',effect:()=>{rebuild();frameCamera()},hint:'Width of the square of land the image covers'}),
+  field({type:'range',path:'world.reliefM',label:'Relief',min:100,max:6000,step:50,unit:' m',effect:rebuild,hint:'Height from the lowest to the highest point'}),
+  field({type:'range',path:'look.heightScale',label:'Vertical exaggeration',min:.3,max:3,step:.05,format:v=>`${v.toFixed(2)}×`,effect:look})]),
+ section('Shape & erosion',[
+  field({type:'select',path:'shape.heightRes',label:'Height grid',numeric:true,
+   options:[{value:1024,label:'1K (fast)'},{value:2048,label:'2K'}],effect:()=>syncHud()}),
+  field({type:'range',path:'shape.detailSigma',label:'Fine relief band',min:8,max:64,step:2,effect:rebuild,
+   hint:'Below this size relief comes from the normal map, above it from the depth map'}),
+  field({type:'toggle',path:'shape.erosion.enabled',label:'Erosion',effect:rebuild}),
+  field({type:'range',path:'shape.erosion.strength',label:'Erosion strength',min:0,max:1,step:.05,format:pct,effect:rebuild}),
+  field({type:'range',path:'shape.erosion.thermal',label:'Thermal (talus)',min:0,max:1,step:.05,format:pct,effect:rebuild}),
+  field({type:'range',path:'shape.erosion.talusDeg',label:'Repose angle',min:25,max:50,step:1,format:deg,effect:rebuild}),
+  diagEl]),
+ section('Materials',[
+  field({type:'range',path:'look.satelliteMix',label:'Colour: rules ↔ satellite',min:0,max:1,step:.05,format:pct,effect:look,hint:'0% paints purely from slope, height and erosion maps; 100% keeps the generated colours'}),
+  field({type:'range',path:'look.imageGuide',label:'Follow image regions',min:0,max:1,step:.05,format:pct,effect:look,hint:'How much the satellite colour decides which material goes where'}),
+  field({type:'range',path:'look.snowLine',label:'Snow line',min:.2,max:1.05,step:.01,format:pct,effect:look}),
+  field({type:'range',path:'look.snowAmount',label:'Snow amount',min:0,max:1,step:.05,format:pct,effect:look}),
+  field({type:'range',path:'look.snowSlopeDeg',label:'Snow slope limit',min:20,max:75,step:1,format:deg,effect:look}),
+  field({type:'range',path:'look.rockSlopeDeg',label:'Rock above slope',min:15,max:65,step:1,format:deg,effect:look}),
+  field({type:'range',path:'look.screeAmount',label:'Scree',min:0,max:1,step:.05,format:pct,effect:look}),
+  field({type:'range',path:'look.treeLine',label:'Vegetation limit',min:.1,max:1,step:.01,format:pct,effect:look}),
+  field({type:'range',path:'look.sandLevel',label:'Sand below',min:0,max:.4,step:.01,format:pct,effect:look}),
+  field({type:'range',path:'look.textureScale',label:'Texture scale',min:.3,max:4,step:.1,format:v=>`${v.toFixed(1)}×`,effect:look}),
+  field({type:'range',path:'look.detailNormal',label:'Fine relief shading',min:0,max:2,step:.05,format:pct,effect:look}),
+  field({type:'range',path:'look.closeDetail',label:'Close-up surface detail',min:0,max:2,step:.05,format:pct,effect:look}),
+  field({type:'toggle',path:'look.water',label:'Water surfaces',effect:look})]),
+ section('Light & atmosphere',[
+  field({type:'range',path:'look.sunAzimuth',label:'Sun direction',min:0,max:360,step:1,format:deg,effect:look}),
+  field({type:'range',path:'look.sunElevation',label:'Sun height',min:2,max:88,step:1,format:deg,effect:look}),
+  field({type:'range',path:'look.shadows',label:'Shadows',min:0,max:1,step:.05,format:pct,effect:look}),
+  field({type:'range',path:'look.occlusion',label:'Ambient occlusion',min:0,max:1,step:.05,format:pct,effect:look}),
+  field({type:'range',path:'look.haze',label:'Haze',min:0,max:2,step:.05,format:pct,effect:look}),
+  field({type:'range',path:'look.exposure',label:'Exposure',min:.3,max:2.5,step:.05,format:v=>v.toFixed(2),effect:look})],false),
+ section('View',[
+  field({type:'select',path:'look.layer',label:'Show',
+   options:LAYERS.map(([value,label])=>({value,label})),effect:()=>{syncChips();look()}}),
+  field({type:'select',path:'look.meshRes',label:'Mesh detail',numeric:true,
+   options:[{value:512,label:'512² (light)'},{value:1024,label:'1024²'},{value:2048,label:'2048² (heavy)'}]}),
+  field({type:'select',path:'look.textureSize',label:'Texture size',numeric:true,
+   options:[{value:2048,label:'2K'},{value:4096,label:'4K'},{value:8192,label:'8K (needs a strong GPU)'}]}),
+  field({type:'toggle',path:'look.wireframe',label:'Wireframe',effect:look})],false));
+function syncInspector(){controls.forEach(c=>c.sync())}
+function syncDiag(){if(!derived){diagEl.replaceChildren();return}
+ const d=derived;let steep=0;const sorted=Float32Array.from(d.slope).sort();
+ const med=sorted[N*N>>1]*180/Math.PI,p95=sorted[Math.floor(N*N*.95)]*180/Math.PI;
+ const row=(k,v)=>$('div',{class:'diag-row'},$('span',{},k),$('b',{},v));
+ diagEl.replaceChildren($('div',{class:'diag-title'},'Reconstruction quality (demo prosedural)'),
+  row('Height grid demo',`${N}² (asli ${proj.shape.heightRes}²)`),
+  row('Slope median / steepest 5%',`${med.toFixed(0)}° / ${p95.toFixed(0)}°`),
+  row('Water surfaces from','painted lakes'),
+  row('Erosion droplets',proj.shape.erosion.enabled?String(Math.round(30000*proj.shape.erosion.strength/.35)):'off'))}
+
+/* ===== Views + generate ===== */
+const viewEls={paint:paintView,terrain:terrainView,maps:mapsView};
+function setView(v){view=v;Object.entries(viewEls).forEach(([k,el])=>el.classList.toggle('active',k===v));
+ Object.entries(tabBtns).forEach(([k,b])=>b.classList.toggle('active',k===v));
+ if(v==='terrain')requestAnimationFrame(resize);if(v==='maps')renderMaps()}
+async function generate(localOnly=false){
+ if(busy)return;
+ if(!getKey()&&!localOnly){openKeyDialog();return} // persis asli: tanpa kunci -> dialog kunci
+ busy=true;generateBtn.disabled=true;
+ const rows=GEN_STEPS.map(([id,label])=>$('div',{class:'progress-step'},$('span',{class:'dot'}),label));
+ progressEl.replaceChildren($('div',{class:'progress-title'},'Generate terrain'),...rows);
+ setStatus('Generate terrain…',true);
+ for(let i=0;i<rows.length;i++){rows[i].classList.add('run');
+  await new Promise(r=>setTimeout(r,localOnly?260:340));
+  if(i===3)buildHeight();
+  rows[i].classList.remove('run');rows[i].classList.add('done')}
+ busy=false;generateBtn.disabled=false;
+ setView('terrain');frameCamera();
+ setStatus('Selesai — demo memakai mesin prosedural lokal; aslinya 4 panggilan fal NB3 dengan kunci milikmu.');
+ toast('Terrain dibangun lokal (tanpa fal, tanpa kredit).');
+ setTimeout(()=>progressEl.replaceChildren(),2600)}
+
+/* ===== Dialogs ===== */
+function openKeyDialog(){
+ const input=$('input',{type:'password',placeholder:'fal key',value:getKey(),autocomplete:'off',spellcheck:'false'});
+ dialog('fal key',$('div',{class:'stack'},
+  $('p',{},'Terrabanana calls fal directly from this browser with your own key. The key is kept in this browser\'s local storage and sent only to fal.'),
+  input,
+  $('p',{class:'muted'},'Create a key at ',$('a',{href:'https://fal.ai/dashboard/keys',target:'_blank',rel:'noreferrer'},'fal.ai/dashboard/keys'),'. One terrain is four model calls.'),
+  $('p',{class:'muted'},'Demo CSL ini tidak mengirim kunci ke mana pun dan tidak memanggil fal; generate selalu memakai mesin prosedural lokal.')),
+  [{label:'Generate lokal (demo)',run:close=>{close();generate(true)}},
+   {label:'Remove key',run:close=>{setKey('');syncKeyBtn();close()}},
+   {label:'Save',primary:true,run:close=>{setKey(input.value.trim());syncKeyBtn();close();
+     if(getKey())toast('Key saved in this browser (demo: tidak dikirim ke fal)')}}]);
+ input.focus()}
+function openSampleDialog(){
+ const cards=SAMPLES.map(s=>$('button',{class:'sample-card',onclick:()=>{close();openSample(s.id)}},
+  $('img',{src:sampleThumbs[s.id]||'',alt:'',loading:'lazy'}),$('b',{},s.name),$('span',{class:'muted'},s.note)));
+ const close=dialog('Sample terrains',$('div',{class:'stack'},
+  $('p',{},'Finished terrains to explore without a key. Each was painted as a layout and generated with Nano Banana 3. A sample opens as its own terrain in the sidebar.'),
+  $('p',{class:'muted'},'Di demo ini sampel adalah layout prosedural lokal dengan nama/catatan/skala yang sama; peta NB3 repo tidak disalin.'),
+  $('div',{class:'sample-grid'},cards)))}
+function openImportDialog(){
+ const picks={};
+ const row=(id,label,hint)=>{const name=$('span',{class:'muted'},'none');
+  const input=$('input',{type:'file',accept:'image/*',hidden:true,
+   onchange:()=>{picks[id]=input.files[0];name.textContent=input.files[0]?.name||'none'}});
+  return $('div',{class:'import-row'},$('div',{},$('b',{},label),$('div',{class:'muted'},hint)),
+   $('button',{class:'btn',onclick:()=>input.click()},'Choose'),name,input)};
+ dialog('Import maps',$('div',{class:'stack'},
+  $('p',{},'Bring maps made elsewhere (same square framing, top-down). Height is rebuilt from the depth and normal maps.'),
+  row('satellite','Satellite / colour','Top-down colour image'),
+  row('depth','Depth','Nano Banana metric depth map of that image'),
+  row('normals','Normals','Nano Banana surface normal map of that image'),
+  row('watermap','Water mask (optional)','Nano Banana segmentation of water in that image'),
+  row('sketch','Layout (optional)','Painted layout; its lakes are the water if there is no mask')),
+  [{label:'Import',primary:true,run:async close=>{
+    if(!picks.satellite||!picks.depth||!picks.normals)
+      return toast('Choose the satellite, depth and normal maps.',true);
+    close();
+    if(picks.sketch){const bmp=await createImageBitmap(picks.sketch);pctx.drawImage(bmp,0,0,1024,1024)}
+    buildHeight();setView('terrain');frameCamera();
+    toast('Maps diimpor; demo membangun height dari layout (bukan fusi depth+normal asli).')}}])}
+function openExportDialog(){
+ const grid=proj.shape.heightRes;
+ const size=$('select',{},[[0,`${grid} (working grid)`],[4096,'4096 (adds fine relief from normals)'],
+  [8192,'8192 (adds fine relief, large file)']].filter(([v])=>v!==grid)
+  .map(([v,l])=>$('option',{value:v},l)));
+ dialog('Export',$('div',{class:'stack'},
+  $('div',{class:'export-card'},$('div',{},$('b',{},'Map bundle (.zip)'),
+    $('div',{class:'muted'},'16-bit height (PNG and .r16), normal map, colour, wear / deposit / flow / occlusion / slope / water masks, source maps and a terrain.json with scale. Demo: .r16 16-bit + PNG masker/normal/layout + terrain.json pada grid 256².')),
+   $('label',{class:'field'},$('span',{class:'field-label'},'Height size'),size),
+   $('button',{class:'btn primary',onclick:exportZip},'Download zip')),
+  $('div',{class:'export-card'},$('div',{},$('b',{},'Mesh (.glb)'),
+    $('div',{class:'muted'},'512 × 512 displaced mesh with the colour texture, for Blender or a game engine. Demo: mesh 256² vertex-colour.')),
+   $('button',{class:'btn',onclick:exportGLB},'Download GLB')),
+  $('div',{class:'export-card'},$('div',{},$('b',{},'Screenshot (.png)'),
+    $('div',{class:'muted'},'The 3D view as it is now.')),
+   $('button',{class:'btn',onclick:exportScreenshot},'Download PNG'))))}
+
+/* ===== Export nyata: zip store-only, .r16 uint16, GLB, screenshot ===== */
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;
+ for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=CRC_TABLE[(c^b)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){const enc=new TextEncoder(),chunks=[],central=[];let offset=0;
+ for(const[name,data]of files){const nb=enc.encode(name),crc=crc32(data);
+  const head=new DataView(new ArrayBuffer(30));
+  head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(8,0,true);
+  head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);
+  head.setUint16(26,nb.length,true);
+  chunks.push(new Uint8Array(head.buffer),nb,data);
+  const cen=new DataView(new ArrayBuffer(46));
+  cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+  cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+  cen.setUint16(28,nb.length,true);cen.setUint32(42,offset,true);
+  central.push(new Uint8Array(cen.buffer),nb);offset+=30+nb.length+data.length}
+ const cenSize=central.reduce((s,c)=>s+c.length,0);
+ const end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+ end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+ return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:'application/zip'})}
+async function exportZip(){if(!derived)return toast('Generate atau buka sampel dulu.',true);
+ const d=derived,files=[];
+ const r16=new Uint16Array(N*N);
+ for(let i=0;i<N*N;i++)r16[i]=Math.round(THREE.MathUtils.clamp(d.h[i],0,1)*65535);
+ files.push(['height.r16',new Uint8Array(r16.buffer)]);
+ const pngOf=async paint=>new Uint8Array(await(await canvasBlob(fieldCanvas(paint))).arrayBuffer());
+ const gray=get=>data=>{for(let i=0;i<N*N;i++){const v=Math.max(0,Math.min(255,get(i)));
+  data[i*4]=data[i*4+1]=data[i*4+2]=v;data[i*4+3]=255}};
+ const saveLayer=proj.look.layer;proj.look.layer='normals';
+ files.push(['normal.png',await pngOf(data=>{const t=new THREE.Color();
+  for(let i=0;i<N*N;i++){vertexColor(i,t);data[i*4]=t.r*255;data[i*4+1]=t.g*255;data[i*4+2]=t.b*255;data[i*4+3]=255}})]);
+ proj.look.layer=saveLayer;
+ for(const[name,arr]of[['wear',d.wear],['deposit',d.deposit],['flow',d.flow],['occlusion',d.occ]])
+  files.push([`masks/${name}.png`,await pngOf(gray(i=>arr[i]*255))]);
+ files.push(['masks/slope.png',await pngOf(gray(i=>d.slope[i]/(Math.PI/2)*255))]);
+ files.push(['masks/water.png',await pngOf(gray(i=>PALETTE[d.cls[i]].id==='water'?255:0))]);
+ const layoutC=document.createElement('canvas');layoutC.width=layoutC.height=1024;
+ layoutC.getContext('2d').drawImage(paintCanvas,0,0);
+ files.push(['source/layout.png',new Uint8Array(await(await canvasBlob(layoutC)).arrayBuffer())]);
+ const meta={name:proj.name,worldKm:proj.world.sizeKm,reliefM:proj.world.reliefM,
+  height:{file:'height.r16',size:N,encoding:'uint16, 0 = lowest, 65535 = lowest + reliefM',rawByteOrder:'little-endian',
+   note:'Demo prosedural lokal grid 256; asli height_16bit.png + .r16 s.d. 8192 dari fusi depth+normal NB3.'},
+  normal:{file:'normal.png',convention:'tangent space, OpenGL (+Y), image up = north'},
+  source:'Rekreasi CSL dari xikhar/terrabanana; tanpa fal, tanpa aset repo.'};
+ files.push(['terrain.json',new TextEncoder().encode(JSON.stringify(meta,null,2))]);
+ saveBlob(zipStore(files),`${slug(proj.name)}-terrabanana.zip`);toast('Map bundle (.zip) diunduh.')}
+function exportGLB(){if(!derived||!terrainMesh)return toast('Generate atau buka sampel dulu.',true);
+ const geo=terrainMesh.geometry,pos=geo.attributes.position,nor=geo.attributes.normal,col=geo.attributes.color;
+ const idx=geo.index.array;
+ const bin=new DataView(new ArrayBuffer(pos.count*3*4*3+idx.length*4));let o=0;
+ const writeAttr=a=>{const start=o;for(let i=0;i<a.count*3;i++){bin.setFloat32(o,a.array[i],true);o+=4}return start};
+ const pOff=writeAttr(pos),nOff=writeAttr(nor),cOff=writeAttr(col),iOff=o;
+ for(let i=0;i<idx.length;i++){bin.setUint32(o,idx[i],true);o+=4}
+ let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+ for(let i=0;i<pos.count;i++)for(let k=0;k<3;k++){const v=pos.array[i*3+k];
+  mn[k]=Math.min(mn[k],v);mx[k]=Math.max(mx[k],v)}
+ const gltf={asset:{version:'2.0',generator:'CSL terrabanana demo (prosedural lokal)'},scene:0,scenes:[{nodes:[0]}],
+  nodes:[{mesh:0,name:proj.name}],meshes:[{primitives:[{attributes:{POSITION:0,NORMAL:1,COLOR_0:2},indices:3,mode:4}]}],
+  accessors:[
+   {bufferView:0,componentType:5126,count:pos.count,type:'VEC3',min:mn,max:mx},
+   {bufferView:1,componentType:5126,count:pos.count,type:'VEC3'},
+   {bufferView:2,componentType:5126,count:pos.count,type:'VEC3'},
+   {bufferView:3,componentType:5125,count:idx.length,type:'SCALAR'}],
+  bufferViews:[0,1,2].map(i=>({buffer:0,byteOffset:[pOff,nOff,cOff][i],byteLength:pos.count*12,target:34962}))
+   .concat([{buffer:0,byteOffset:iOff,byteLength:idx.length*4,target:34963}]),
+  buffers:[{byteLength:bin.byteLength}]};
+ let json=new TextEncoder().encode(JSON.stringify(gltf));
+ const pad4=n=>(4-n%4)%4,jsonPad=pad4(json.length),binPad=pad4(bin.byteLength);
+ const total=12+8+json.length+jsonPad+8+bin.byteLength+binPad;
+ const out=new DataView(new ArrayBuffer(total));let p=0;
+ out.setUint32(p,0x46546C67,true);out.setUint32(p+4,2,true);out.setUint32(p+8,total,true);p+=12;
+ out.setUint32(p,json.length+jsonPad,true);out.setUint32(p+4,0x4E4F534A,true);p+=8;
+ new Uint8Array(out.buffer).set(json,p);p+=json.length;
+ for(let i=0;i<jsonPad;i++)out.setUint8(p++,0x20);
+ out.setUint32(p,bin.byteLength+binPad,true);out.setUint32(p+4,0x004E4942,true);p+=8;
+ new Uint8Array(out.buffer).set(new Uint8Array(bin.buffer),p);
+ saveBlob(new Blob([out.buffer],{type:'model/gltf-binary'}),`${slug(proj.name)}.glb`);
+ toast('Mesh (.glb) diunduh.')}
+function exportScreenshot(){setView('terrain');resize();renderer.render(scene,camera);
+ renderer.domElement.toBlob(b=>{saveBlob(b,`${slug(proj.name)}.png`);toast('Screenshot (.png) diunduh.')},'image/png')}
+
+/* ===== Init: sampel Alpine valley terbuka (seperti klik Samples; tanpa kunci) ===== */
+shell.append(topbar,sidebar,$('main',{class:'center'},paintView,terrainView,mapsView),inspector);
+for(const s of SAMPLES)sampleThumbs[s.id]=thumbOf(s.id);
+titleInput.value=proj.name;syncKeyBtn();syncChips();syncInspector();
+const q=new URLSearchParams(location.search);
+openSample(SAMPLES.some(s=>s.id===q.get('sample'))?q.get('sample'):'alpine-valley');
+if(q.get('seed')){proj.prompt.seed=+q.get('seed');buildHeight();syncInspector()}
+if(q.get('az')){orbit.az=+q.get('az');applyCamera()}
+if(['paint','terrain','maps'].includes(q.get('view')))setView(q.get('view'));
+window.__terrabananaDemo={get derived(){return derived},get proj(){return proj},openSample,setView,generate,buildHeight};
+</script>
+</body>
+</html>

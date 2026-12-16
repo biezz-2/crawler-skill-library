@@ -1,301 +1,837 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shap-E — Text-to-3D: Prompt, Batch 4, Kamera Pan 20</title>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shap-E — notebook sample_text_to_3d.ipynb (simulasi prosedural)</title>
 <style>
-:root{--paper:#f5efe3;--ink:#1a1712;--acc:#6d28d9;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252;--stage:#14101f}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:18px 28px}
-header{padding-bottom:4px}.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px}
-h1{font-family:Georgia,serif;font-size:clamp(26px,4vw,42px);margin:6px 0 4px}
-.sub{color:var(--mut);max-width:820px;line-height:1.55;margin:0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(26,23,18,.07)}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}@media(max-width:820px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{position:relative;background:var(--stage);border-radius:14px;overflow:hidden;min-height:420px}
-.poster{position:absolute;left:0;top:0;width:100%;height:520px;z-index:0}
-.stage canvas{position:relative;z-index:1;display:block;width:100%;height:520px;cursor:grab;touch-action:none}.stage canvas:active{cursor:grabbing}
-.hud{z-index:2;position:absolute;left:14px;top:12px;color:#cdbffa;font:600 11px ui-monospace,monospace;line-height:1.7;pointer-events:none}
-.hud b{color:#fff}.hint{z-index:2;position:absolute;left:14px;bottom:12px;color:#9d8fd0;font:600 11px ui-monospace,monospace;pointer-events:none}
-#fallback{z-index:3;position:absolute;left:12px;right:12px;bottom:34px;display:none;color:#e9e2ff;background:rgba(20,16,31,.88);border:1px solid #6d28d9;border-radius:10px;padding:10px 14px;text-align:center;line-height:1.55;font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.chips button{font:600 12.5px ui-monospace,monospace;background:#efe6d2;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
-.chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.chips button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #6d28d966;outline-offset:2px}
-label{font:600 12px ui-monospace,monospace;color:var(--mut);display:block;margin:14px 0 4px}
-input[type=range]{accent-color:var(--acc);width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.row button{font:600 13.5px system-ui;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 15px;cursor:pointer}
-.row button.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-.row button[aria-pressed=true]{background:#3b1478}
-pre{background:#171226;color:#e9e2ff;border-radius:10px;padding:13px 15px;font:12px/1.65 ui-monospace,Menlo,monospace;overflow:auto;margin:16px 0 0;white-space:pre-wrap}
-pre .k{color:#c4b5fd}pre .n{color:#fbbf24}
-.note{color:var(--mut);font-size:13px;line-height:1.65;margin-top:14px}
-.note a{color:var(--acc)}
-progress{width:100%;height:8px;accent-color:var(--acc)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<header><span class="cat">MOTION &amp; 3D · DEEP DIVE</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Shap-E: prompt jadi fungsi implisit 3D</h1>
-<p class="sub">Notebook resmi OpenAI menyampling <code>text300M</code> dengan batch 4, guidance 15,0, dan 64 langkah Karras, lalu merender 20 kamera pan (GIF 100&nbsp;ms/frame). Model PyTorch/CUDA itu tidak bisa jalan di browser, jadi bentuk di bawah adalah <b>point cloud prosedural</b> per prompt resmi dengan semantik notebook yang sama — deviasi dinyatakan terbuka, bukan disamarkan.</p></header>
-<main><div class="panel"><div class="grid">
-<div class="stage" id="stage">
-<svg class="poster" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#14101f"/><g fill="none" stroke-linecap="round"><ellipse cx="400" cy="168" rx="118" ry="128" fill="#2e5d2a"/><ellipse cx="400" cy="168" rx="88" ry="100" fill="#b7d977"/><ellipse cx="400" cy="330" rx="150" ry="52" fill="#2e5d2a"/><ellipse cx="400" cy="318" rx="118" ry="40" fill="#cde69a"/><circle cx="400" cy="306" r="34" fill="#7a4a21"/><path d="M300 368 L282 462 M500 368 L518 462 M348 378 L340 462 M452 378 L460 462" stroke="#8a6238" stroke-width="13"/></g><g fill="#e9e2ff" opacity=".75"><circle cx="292" cy="96" r="3"/><circle cx="352" cy="58" r="2.5"/><circle cx="452" cy="66" r="3"/><circle cx="512" cy="118" r="2.5"/><circle cx="262" cy="300" r="3"/><circle cx="548" cy="322" r="2.5"/><circle cx="330" cy="398" r="2.5"/><circle cx="486" cy="404" r="3"/><circle cx="400" cy="128" r="2.5"/><circle cx="316" cy="210" r="2.5"/><circle cx="492" cy="226" r="2.5"/></g><text x="400" y="500" text-anchor="middle" fill="#9d8fd0" font-family="ui-monospace,monospace" font-size="14">poster statis: &quot;a chair that looks like an avocado&quot; · sampel 1/4</text></svg>
-<div class="hud" id="hud">memuat point cloud…</div>
-<div class="hint">seret untuk orbit · lepas untuk lanjut pan 20 kamera</div>
+:root{--ink:#1f2328;--mut:#59636e;--line:#d1d9e0;--cell:#f7f7f7;--in:#303f9f;--out:#d84315;--acc:#0969da;--warn:#fff8c5;--warnline:#d4a72c}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#f6f8fa;color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 48px}
+.strip{background:#1f2328;color:#e6edf3;font:600 12px ui-monospace,Menlo,monospace;padding:8px 16px;text-align:center}
+.strip b{color:#f0b72f}
+header{padding:26px 0 6px}
+h1{font-size:clamp(30px,5vw,44px);margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--mut);max-width:820px;margin:0}
+.lede a,.note a{color:var(--acc)}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:8px;padding:10px 14px;margin:16px 0 20px;font-size:13.5px;line-height:1.6}
+.nb{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(31,35,40,.08);overflow:hidden}
+.nbbar{display:flex;align-items:center;gap:10px;background:#f6f8fa;border-bottom:1px solid var(--line);padding:8px 12px;flex-wrap:wrap}
+.dot{width:11px;height:11px;border-radius:50%;background:#d1d9e0;flex:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding-bottom:2px}
+.tabs button{font:600 12.5px ui-monospace,Menlo,monospace;background:#fff;border:1px solid var(--line);border-bottom:3px solid transparent;border-radius:7px 7px 0 0;padding:7px 12px;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.tabs button.on{color:var(--ink);border-bottom-color:#f37626;background:#fff}
+.runall{font:600 12.5px system-ui;background:#1f883d;color:#fff;border:0;border-radius:7px;padding:8px 14px;cursor:pointer;flex:none}
+.cells{padding:18px 18px 8px}
+.cell{display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:16px;min-width:0}
+.prompt{font:12.5px ui-monospace,Menlo,monospace;color:var(--in);text-align:right;padding-top:11px;white-space:nowrap}
+.prompt.out{color:var(--out)}
+.code{background:var(--cell);border:1px solid #cfcfcf;border-radius:6px;padding:10px 14px;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;margin:0}
+.code .k{color:#008000;font-weight:600}.code .s{color:#ba2121}.code .n{color:#666}.code .c{color:#3d7b7b;font-style:italic}.code .f{color:#0000ff}
+.controls{border:1px dashed var(--line);border-radius:8px;padding:12px 14px;margin-top:10px;background:#fff}
+.controls label{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--mut);display:block;margin:10px 0 5px}
+.controls label:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 12px ui-monospace,Menlo,monospace;background:#f6f8fa;border:1px solid var(--line);border-radius:99px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #0969da55;outline-offset:2px}
+.rowline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1;min-width:180px;font:13.5px ui-monospace,Menlo,monospace;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
+input[type=range]{accent-color:#f37626;flex:1;min-width:140px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 12.5px ui-monospace,Menlo,monospace;background:#fff;border:0;padding:8px 14px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.btn{font:600 13px system-ui;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.btn.primary{background:#1f883d;border-color:#1f883d;color:#fff}
+.hint{font-size:12.5px;color:var(--mut);line-height:1.6;margin:8px 0 0}
+.err{display:none;background:#ffebe9;border:1px solid #ff818266;border-radius:8px;padding:9px 12px;font-size:13px;margin-top:10px;line-height:1.55}
+.tqdm{font:12.5px ui-monospace,Menlo,monospace;background:#fff;padding:4px 2px;white-space:nowrap;overflow-x:auto;color:var(--ink)}
+.bar{height:8px;background:#eaeef2;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:#f37626;border-radius:99px;transition:width .12s linear}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.view{border:2px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;position:relative}
+.view.sel{border-color:#f37626}
+.view canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:none;cursor:grab}
+.view canvas.pix{image-rendering:pixelated}
+.view figcaption{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--mut);padding:6px 9px;border-top:1px solid #eaeef2;display:flex;justify-content:space-between;gap:6px}
+.view figcaption b{color:var(--ink)}
+figure{margin:0}
+.stats{font:12.5px ui-monospace,Menlo,monospace;color:var(--mut);margin-top:10px;line-height:1.7;overflow-wrap:anywhere}
+.note{color:var(--mut);font-size:13.5px;line-height:1.7;margin:18px 2px 0}
+.note code{font:12.5px ui-monospace,Menlo,monospace;background:#eaeef2;padding:1px 5px;border-radius:5px}
+footer{color:var(--mut);font-size:13px;line-height:1.7;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc)}
+@media(max-width:680px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .cell{grid-template-columns:44px 1fr;gap:5px}
+ .cells{padding:14px 10px 4px}
+ .prompt{font-size:11px}
+ .code{font-size:11.5px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<div class="strip">DEMO CSL · <b>SIMULASI PROSEDURAL</b> — model difusi Shap-E (PyTorch/CUDA) TIDAK dijalankan di browser</div>
+<div class="wrap">
+<header>
+<h1>Shap-E</h1>
+<p class="lede">Kode dan model resmi untuk <a href="https://arxiv.org/abs/2305.02463">Shap-E: Generating Conditional 3D Implicit Functions</a> — encoder mengubah aset 3D menjadi parameter fungsi implisit; difusi laten menghasilkan laten baru dari teks/gambar, dirender mode <code>nerf</code> atau diekspor mesh mode <code>stf</code>. Permukaan di bawah meniru notebook resmi repo <a href="https://github.com/openai/shap-e">openai/shap-e</a> sel demi sel.</p>
+<div class="warn"><b>Deviasi dinyatakan terbuka:</b> <code>text300M</code>/<code>image300M</code> + <code>transmitter</code> butuh PyTorch/CUDA dan checkpoint ratusan MB — tidak ada jalur browser resmi. Bentuk di sini adalah geometri 3D prosedural nyata (mesh three.js + point cloud tersampel dari permukaannya) per prompt resmi, dengan semantik notebook yang sama: batch 4, guidance, 64 langkah Karras, 20 kamera pan. Bukan keluaran model asli.</div>
+</header>
 
+<div class="nb" id="nb">
+ <div class="nbbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  <div class="tabs" role="tablist" aria-label="Notebook resmi">
+   <button data-tab="text" class="on" role="tab">sample_text_to_3d.ipynb</button>
+   <button data-tab="image" role="tab">sample_image_to_3d.ipynb</button>
+   <button data-tab="encode" role="tab">encode_model.ipynb</button>
+  </div>
+  <button class="runall" id="runAll">▶ Run All</button>
+ </div>
+ <div class="cells">
+  <div class="cell"><div class="prompt">In [1]:</div><pre class="code" id="cellImports"></pre></div>
+  <div class="cell"><div class="prompt">In [2]:</div><pre class="code" id="cellDevice"></pre></div>
+  <div class="cell"><div class="prompt">In [3]:</div><pre class="code" id="cellLoad"></pre></div>
+
+  <div class="cell"><div class="prompt">In [4]:</div><div>
+   <pre class="code" id="cellSample"></pre>
+   <div class="controls">
+    <div id="textControls">
+     <label>PROMPT — 9 sorotan README resmi + "a shark" (default notebook)</label>
+     <div class="chips" id="chips"></div>
+     <label for="promptInput">prompt = (ketik lalu Enter / Run; kata kunci dikenali, selain itu ditolak jujur)</label>
+     <div class="rowline"><input type="text" id="promptInput" value="a chair that looks like an avocado" spellcheck="false">
+     <button class="btn primary" id="runCell">▶ Run cell</button></div>
+    </div>
+    <div id="imageControls" hidden>
+     <label>IMAGE — default example_data/corgi.png (di sini: corgi prosedural); unggah gambarmu untuk relief titik dari pikselnya</label>
+     <div class="rowline"><input type="file" id="imgFile" accept="image/*">
+     <button class="btn primary" id="runCellImg">▶ Run cell</button></div>
+     <p class="hint">README resmi: “remove background from the input image” — hapus latar, tampilkan hanya objeknya. Unggahan diproses lokal: piksel non-transparan/non-putih jadi point cloud relief (kedalaman dari luminansi), bukan inferensi <code>image300M</code>.</p>
+    </div>
+    <div id="encodeControls" hidden>
+     <label>MODEL_PATH — default example_data/cactus/object.obj (di sini: kaktus prosedural); unggah .obj untuk di-parse sungguhan</label>
+     <div class="rowline"><input type="file" id="objFile" accept=".obj">
+     <button class="btn primary" id="runCellEnc">▶ Run cell</button></div>
+     <p class="hint">Jalur asli butuh Blender ≥3.3.1 + env <code>BLENDER_PATH</code> untuk render multiview sebelum <code>encode_to_bottleneck</code>. Di sini Blender tidak dijalankan; .obj unggahan di-parse lokal (vertex/face nyata) lalu ditampilkan ulang sebagai hasil decode simulasi.</p>
+    </div>
+    <div id="guidanceRow">
+     <label for="guidance">guidance_scale = <span id="gVal">15.0</span> <span id="gNote">(teks resmi 15.0 — gambar 3.0; jangan tertukar)</span></label>
+     <div class="rowline"><input type="range" id="guidance" min="1" max="30" step="0.5" value="15">
+     <span class="hint" style="margin:0">di demo: memetakan kekasaran tepi permukaan</span></div>
+    </div>
+    <div class="err" id="errBox" role="alert"></div>
+   </div>
+   <div class="tqdm" id="tqdm" aria-live="polite"></div>
+   <div class="bar"><i id="barFill"></i></div>
+  </div></div>
+
+  <div class="cell"><div class="prompt">In [5]:</div><div>
+   <pre class="code" id="cellRender"></pre>
+   <div class="controls">
+    <div class="rowline">
+     <span class="seg" role="group" aria-label="render_mode">
+      <button id="modeNerf" class="on">render_mode='nerf'</button><button id="modeStf">render_mode='stf'</button>
+     </span>
+     <span class="seg" role="group" aria-label="size">
+      <button data-size="64" class="on">size=64</button><button data-size="128">size=128</button><button data-size="256">size=256</button>
+     </span>
+     <button class="btn" id="panBtn" aria-pressed="true">⏸ pan 20 kamera</button>
+    </div>
+    <p class="hint">Kamera persis <code>create_pan_cameras</code>: 20 posisi <code>theta=linspace(0,2π,20)</code> (ujung inklusif, jadi kamera 20 = kamera 1), jarak 4, elevasi dari <code>z=-0.5</code>, fov 0,7 rad, GIF 100 ms/frame. Seret viewport untuk orbit manual; klik untuk memilih sampel. <code>size</code> mengubah resolusi render internal sungguhan (64 = piksel kasar seperti notebook).</p>
+   </div>
+  </div></div>
+
+  <div class="cell"><div class="prompt out">Out[5]:</div><div>
+   <div class="grid" id="grid"></div>
+   <div class="stats" id="stats"></div>
+  </div></div>
+
+  <div class="cell"><div class="prompt">In [6]:</div><div>
+   <pre class="code" id="cellExport"></pre>
+   <div class="controls"><div class="rowline">
+    <button class="btn" id="dlPly">Unduh example_mesh_<span class="selIdx">0</span>.ply</button>
+    <button class="btn" id="dlObj">Unduh example_mesh_<span class="selIdx">0</span>.obj</button>
+    <span class="hint" style="margin:0">mesh segitiga berwarna sungguhan dari geometri yang tampil (bukan marching cubes <code>tri_mesh()</code>)</span>
+   </div></div>
+  </div></div>
+ </div>
 </div>
-<div>
-<label style="margin-top:0">PROMPT — persis samples resmi OpenAI</label>
-<div class="chips" id="chips" role="group" aria-label="Pilihan prompt"></div>
-<label>BATCH — <span id="batchLabel">sampel 1 dari 4</span> (batch_size=4)</label>
-<div class="chips" id="batch" role="group" aria-label="Pilihan sampel batch"></div>
-<label for="guidance">GUIDANCE_SCALE — <span id="gVal">15,0</span> (default teks resmi; gambar 3,0)</label>
-<input type="range" id="guidance" min="1" max="30" step="0.5" value="15">
-<label>DENOISING KARRAS — langkah <span id="stepVal">64</span>/64</label>
-<progress id="stepBar" max="64" value="64"></progress>
-<div class="row">
-<button id="resample">↻ Sample ulang (64 langkah)</button>
-<button id="modeNerf" class="ghost" aria-pressed="true">render: nerf</button>
-<button id="modeStf" class="ghost" aria-pressed="false">render: stf</button>
+
+<p class="note">Batasan model-card resmi: hasil di bawah fidelitas aset profesional — tepi kasar, lubang, tekstur buram; sulit menggabungkan banyak objek/atribut; jumlah objek sering meleset; gaya kartun sederhana; OpenAI menyarankan hati-hati untuk pemakaian komersial/akurasi tinggi. Untuk hero asset tetap pakai model berlisensi nyata yang dipoles. Sampel resmi di <code>samples.md</code>: 36 prompt × 4 sampel, render NeRF 128×128, GIF 24 frame/120 ms (beda dari <code>gif_widget</code> notebook 20 frame/100 ms yang ditiru di sini).</p>
+<footer>Atribusi: Shap-E oleh OpenAI — <a href="https://github.com/openai/shap-e">github.com/openai/shap-e</a> (HEAD 5013101, 2023-11-08), paper <a href="https://arxiv.org/abs/2305.02463">arXiv:2305.02463</a>, lisensi MIT. Prompt dari README/notebook resmi. Render three.js 0.160.0 vendor lokal (MIT, <code>vendor/NOTICE.md</code>). Dossier: <code>research/shap-e.md</code>.</footer>
 </div>
-<div class="row">
-<button id="dlPly" class="ghost">Unduh .ply</button>
-<button id="dlObj" class="ghost">Unduh .obj</button>
-</div>
-<pre id="code" aria-label="Parameter notebook setara"></pre>
-<p class="note">Ekspor berisi titik berwarna yang tampil, bukan mesh segitiga <code>tri_mesh()</code> hasil marching cubes — deviasi format isi, alur sama. Guidance di sini memetakan kekasaran permukaan akhir (guidance rendah = tepi lebih kasar, sesuai peringatan model-card soal lubang/tekstur buram), bukan classifier-free guidance sungguhan.</p>
-</div></div>
-<p class="note">Atribusi: Shap-E oleh <a href="https://github.com/openai/shap-e">OpenAI (github.com/openai/shap-e)</a>, paper <a href="https://arxiv.org/abs/2305.02463">arXiv:2305.02463</a>, lisensi MIT. Prompt contoh dari README/samples.md resmi. Render: proyeksi point cloud canvas sendiri meniru 20 kamera pan notebook (jarak 4, elevasi dari z=-0,5), tampil tanpa jaringan dan tanpa modul ES — jalan juga dari file://. Dossier lengkap: <code>research/shap-e.md</code>.</p>
-</div></main>
-<script>
+
+<script type="module">
+import * as THREE from 'three';
 const $=id=>document.getElementById(id);
-
-/* RNG ber-seed: batch yang sama selalu menghasilkan sampel yang sama */
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
-
-/* Penyampel permukaan primitif: tiap bagian bentuk = awan titik berwarna */
-function makeSampler(rng,jitter){
-  const pts=[];
-  const push=(x,y,z,c)=>{const v=0.86+rng()*0.26;
-    pts.push(x+(rng()-.5)*jitter,y+(rng()-.5)*jitter,z+(rng()-.5)*jitter,
-      Math.min(1,c[0]*v),Math.min(1,c[1]*v),Math.min(1,c[2]*v));};
-  const dir=()=>{let x,y,z,l;do{x=rng()*2-1;y=rng()*2-1;z=rng()*2-1;l=x*x+y*y+z*z}while(l>1||l<.01);l=Math.sqrt(l);return[x/l,y/l,z/l]};
-  const rotX=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]};
-  const rotZ=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]]};
-  return{
-    pts,
-    ellipsoid(cx,cy,cz,rx,ry,rz,color,n,rxA=0,rzA=0){const c=hex(color);
-      for(let i=0;i<n;i++){const d=dir();let p=[d[0]*rx,d[1]*ry,d[2]*rz];
-        if(rxA)p=rotX(p,rxA);if(rzA)p=rotZ(p,rzA);push(cx+p[0],cy+p[1],cz+p[2],c);}},
-    box(cx,cy,cz,dx,dy,dz,color,n,rzA=0){const c=hex(color);
-      for(let i=0;i<n;i++){const f=Math.floor(rng()*6);let p=[(rng()-.5)*dx,(rng()-.5)*dy,(rng()-.5)*dz];
-        if(f===0)p[0]=dx/2;else if(f===1)p[0]=-dx/2;else if(f===2)p[1]=dy/2;
-        else if(f===3)p[1]=-dy/2;else if(f===4)p[2]=dz/2;else p[2]=-dz/2;
-        if(rzA)p=rotZ(p,rzA);push(cx+p[0],cy+p[1],cz+p[2],c);}},
-    cylinder(cx,cy,cz,r,h,color,n,axis='y'){const c=hex(color);
-      for(let i=0;i<n;i++){const a=rng()*Math.PI*2,t=(rng()-.5)*h;
-        const p=axis==='y'?[Math.cos(a)*r,t,Math.sin(a)*r]:[t,Math.cos(a)*r,Math.sin(a)*r];
-        push(cx+p[0],cy+p[1],cz+p[2],c);}},
-    frustum(cx,cy,cz,rTop,rBot,h,color,n,stripe){const c=hex(color),c2=stripe?hex(stripe):c;
-      for(let i=0;i<n;i++){const a=rng()*Math.PI*2,t=rng(),r=rBot+(rTop-rBot)*t;
-        const col=stripe&&(Math.floor(a/(Math.PI/9))%2)?c2:c;
-        push(cx+Math.cos(a)*r,cy+(t-.5)*h,cz+Math.sin(a)*r,col);}},
-    coneZ(cx,cy,cz,r,len,color,n){const c=hex(color);
-      for(let i=0;i<n;i++){const a=rng()*Math.PI*2,t=rng();
-        push(cx+Math.cos(a)*r*(1-t),cy+Math.sin(a)*r*(1-t),cz+t*len,c);}},
-    torus(cx,cy,cz,R,r,color,n){const c=hex(color);
-      for(let i=0;i<n;i++){const a=rng()*Math.PI*2,b=rng()*Math.PI*2;
-        push(cx+(R+r*Math.cos(b))*Math.cos(a),cy+r*Math.sin(b),cz+(R+r*Math.cos(b))*Math.sin(a),c);}}
-  };
-}
-
-/* Enam prompt persis README/samples.md resmi */
-const SHAPES={
- 'a chair that looks like an avocado':s=>{
-   s.ellipsoid(0,.78,-.52,.82,.88,.24,'#2e5d2a',2600,-.18);          // sandaran kulit luar
-   s.ellipsoid(0,.78,-.34,.63,.69,.17,'#b7d977',2100,-.18);          // sandaran daging
-   s.ellipsoid(0,-.05,0,.88,.30,.72,'#2e5d2a',2400);                 // dudukan kulit
-   s.ellipsoid(0,.10,.02,.70,.24,.55,'#cde69a',2000);                // dudukan daging
-   s.ellipsoid(0,.22,.10,.27,.24,.27,'#7a4a21',900);                 // biji
-   [[-.55,.42],[.55,.42],[-.55,-.42],[.55,-.42]].forEach(([x,z])=>
-     s.cylinder(x,-.62,z,.055,.85,'#8a6238',260));},                 // kaki kayu
- 'a spaceship':s=>{
-   s.ellipsoid(0,.15,0,.46,1.02,.46,'#d8dde3',3000);                 // badan
-   s.frustum(0,1.18,0,.02,.40,.55,'#c73e2e',1100);                   // hidung
-   s.ellipsoid(0,.55,.40,.17,.17,.10,'#39c2d7',500);                 // jendela
-   s.torus(0,-.18,0,.47,.07,'#0f766e',800);                          // cincin
-   for(let k=0;k<3;k++){const a=k/3*Math.PI*2;
-     s.box(Math.cos(a)*.52,-.72,Math.sin(a)*.52,.10,.62,.34,'#c73e2e',650,Math.cos(a)*.5);}
-   s.frustum(0,-1.02,0,.30,.03,.55,'#f59e0b',900);                   // api
-   s.frustum(0,-.95,0,.17,.02,.42,'#fde68a',600);},
- 'a penguin':s=>{
-   s.ellipsoid(0,-.05,0,.63,.88,.56,'#23272e',3400);                 // badan
-   s.ellipsoid(0,-.18,.34,.43,.63,.30,'#f4f1e8',2200);               // perut
-   s.ellipsoid(-.20,.62,.47,.10,.12,.06,'#f4f1e8',220);
-   s.ellipsoid(.20,.62,.47,.10,.12,.06,'#f4f1e8',220);               // mata putih
-   s.ellipsoid(-.20,.62,.52,.045,.055,.03,'#111111',120);
-   s.ellipsoid(.20,.62,.52,.045,.055,.03,'#111111',120);             // pupil
-   s.coneZ(0,.44,.48,.11,.30,'#f59e0b',420);                         // paruh
-   s.ellipsoid(-.66,-.05,0,.16,.52,.30,'#23272e',900,0,.35);         // sirip
-   s.ellipsoid(.66,-.05,0,.16,.52,.30,'#23272e',900,0,-.35);
-   s.box(-.26,-.95,.22,.34,.10,.55,'#f59e0b',380);                   // kaki
-   s.box(.26,-.95,.22,.34,.10,.55,'#f59e0b',380);},
- 'a birthday cupcake':s=>{
-   s.frustum(0,-.55,0,.68,.46,.78,'#b3402a',2400,'#8f2f1e');         // pembungkus bergaris
-   s.ellipsoid(0,.02,0,.72,.34,.72,'#f7c8d8',2300);                  // frosting 1
-   s.ellipsoid(0,.34,0,.52,.28,.52,'#f9dbe6',1800);                  // frosting 2
-   s.ellipsoid(0,.60,0,.32,.22,.32,'#fff1f5',1200);                  // frosting 3
-   s.ellipsoid(0,.86,0,.15,.15,.15,'#c2182e',520);                   // ceri
-   s.cylinder(.05,1.02,0,.022,.24,'#5b3a1e',90);                     // tangkai
-   ['#39c2d7','#f59e0b','#6d28d9','#2e9e5b'].forEach((c,i)=>
-     s.ellipsoid(Math.cos(i*1.7)*.45,.30,Math.sin(i*1.7)*.45,.16,.05,.05,c,160));}, // meses
- 'a green boot':s=>{
-   s.cylinder(-.28,.42,0,.44,1.15,'#2e7d46',2600);                   // betis
-   s.torus(-.28,1.0,0,.44,.09,'#57a773',700);                        // manset
-   s.box(.22,-.42,0,1.25,.52,.68,'#2e7d46',2600);                    // kaki
-   s.ellipsoid(.82,-.42,0,.30,.26,.34,'#35965a',900);                // ujung
-   s.box(.18,-.74,0,1.45,.16,.76,'#3a2e22',1100);                    // sol
-   s.box(-.55,-.72,0,.34,.34,.68,'#3a2e22',500);                     // hak
-   s.box(.30,-.10,.0,.5,.12,.72,'#f2c14e',420);},                    // tali aksen
- 'ube ice cream cone':s=>{
-   s.frustum(0,-.55,0,.62,.04,1.25,'#c98d4b',2600,'#a96f33');        // cone wafel
-   s.ellipsoid(0,.38,0,.66,.58,.66,'#7c4dbd',3000);                  // scoop ube
-   s.ellipsoid(.1,.88,0,.42,.36,.42,'#9a72d6',1800);                 // scoop atas
-   s.ellipsoid(.52,.02,.30,.13,.30,.13,'#7c4dbd',420);               // lelehan
-   s.ellipsoid(-.45,-.06,-.25,.11,.24,.11,'#8a5cc9',360);}
-};
-const PROMPTS=Object.keys(SHAPES);
-let prompt=PROMPTS[0],sampleIdx=0,guidance=15,mode='nerf';
-let target=null,noise=null,denoiseT=1,denoiseStart=0;
-
-function buildPoints(){
-  const jitter=0.10-(guidance-1)/29*0.085;               // guidance↑ permukaan lebih tegas
-  const rng=mulberry32(1000+PROMPTS.indexOf(prompt)*97+sampleIdx*131);
-  const s=makeSampler(rng,jitter); SHAPES[prompt](s);
-  const arr=new Float32Array(s.pts),n=arr.length/6;
-  const pos=new Float32Array(n*3),col=new Float32Array(n*3);
-  for(let i=0;i<n;i++){pos.set(arr.subarray(i*6,i*6+3),i*3);col.set(arr.subarray(i*6+3,i*6+6),i*3);}
-  target={pos,col,n};
-  const nrng=mulberry32(77+sampleIdx);
-  noise=new Float32Array(n*3);
-  for(let i=0;i<n*3;i++)noise[i]=(nrng()+nrng()+nrng()-1.5)*1.15;  // awan Gaussian awal
-}
-
-/* Renderer canvas: kamera pan persis create_pan_cameras (20 posisi, jarak 4,
-   arah z=[sinθ,cosθ,-0.5] ternormalisasi -> elevasi atan(0.5/1)=26,57°).
-   Tanpa modul ES/Three.js: modul file:// diblokir CORS Chrome, demo lama
-   jatuh ke poster statis. Proyeksi perspektif + painter depth-sort. */
-const stage=$('stage');
-const cv=document.createElement('canvas'); cv.setAttribute('aria-label','Point cloud prosedural, seret untuk orbit');
-stage.prepend(cv);
-const ctx=cv.getContext('2d');
-let W=800,H=520,DPR=1;
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=520;
-  cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+'px';}
-addEventListener('resize',resize);
-const ELEV=Math.atan2(.5,1), DIST=4;
-let curPos=null;
-function applyGeometry(){curPos=new Float32Array(target.n*3);}
-function updatePositions(){
-  const t=denoiseT,e=1-Math.pow(1-t,3);
-  for(let i=0;i<target.n*3;i++)curPos[i]=noise[i]*(1-e)+target.pos[i]*e;
-  const step=Math.round(t*64); $('stepVal').textContent=step; $('stepBar').value=step;
-}
-function renderCloud(theta){
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-  const g=ctx.createRadialGradient(W/2,H*.42,60,W/2,H/2,W*.75);
-  g.addColorStop(0,'#221a3d');g.addColorStop(1,'#100c1c');
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  // grid lantai samar + bayangan kontak
-  ctx.strokeStyle='rgba(157,143,208,.16)';ctx.lineWidth=1;
-  for(let i=-4;i<=4;i++){ctx.beginPath();ctx.moveTo(W/2+i*54,H*.86);ctx.lineTo(W/2+i*110,H);ctx.stroke();}
-  const sh=ctx.createRadialGradient(W/2,H*.87,10,W/2,H*.87,W*.30);
-  sh.addColorStop(0,'rgba(0,0,0,.55)');sh.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=sh;ctx.beginPath();ctx.ellipse(W/2,H*.87,W*.30,26,0,0,7);ctx.fill();
-  if(!curPos)return;
-  const n=target.n,idx=new Uint32Array(n),dep=new Float32Array(n);
-  const ct=Math.cos(theta),st=Math.sin(theta),ce=Math.cos(ELEV),se=Math.sin(ELEV);
-  const proj=new Float32Array(n*3);
-  for(let i=0;i<n;i++){
-    const x=curPos[i*3],y=curPos[i*3+1],z=curPos[i*3+2];
-    const rx=x*ct-z*st, rz=x*st+z*ct;              // azimuth pan
-    const ry=y*ce-rz*se, dz=y*se+rz*ce;            // elevasi kamera
-    const d=DIST-dz, f=(H*.92)/d;
-    proj[i*3]=W/2+rx*f; proj[i*3+1]=H*.52-ry*f; proj[i*3+2]=d;
-    idx[i]=i; dep[i]=d;
-  }
-  idx.sort((a,b)=>dep[b]-dep[a]);                  // jauh dulu (painter)
-  const col=target.col;
-  for(let k=0;k<n;k++){const i=idx[k],d=proj[i*3+2];
-    const fog=Math.max(.35,Math.min(1,1.55-d*.16));
-    const r=Math.max(1.1,(mode==='nerf'?3.4:3.0)*3.6/d);
-    ctx.fillStyle=`rgba(${col[i*3]*255*fog|0},${col[i*3+1]*255*fog|0},${col[i*3+2]*255*fog|0},${mode==='nerf'?.88:1})`;
-    if(mode==='nerf'){ctx.beginPath();ctx.arc(proj[i*3],proj[i*3+1],r,0,7);ctx.fill();}
-    else ctx.fillRect(proj[i*3]-r,proj[i*3+1]-r,r*2,r*2);   // stf: titik kotak keras
-  }
-}
-function codeText(){
-  $('code').innerHTML=
-`<span class="k">model</span> = load_model(<span class="n">'text300M'</span>)
-<span class="k">xm</span>    = load_model(<span class="n">'transmitter'</span>)
-latents = sample_latents(batch_size=<span class="n">4</span>,
-  guidance_scale=<span class="n">${guidance.toFixed(1)}</span>,
-  model_kwargs=dict(texts=[<span class="n">"${prompt}"</span>] * 4),
-  use_karras=<span class="n">True</span>, karras_steps=<span class="n">64</span>,
-  sigma_min=<span class="n">1e-3</span>, sigma_max=<span class="n">160</span>, s_churn=<span class="n">0</span>)
-cameras = create_pan_cameras(<span class="n">64</span>, device)  <span class="k"># 20 kamera</span>
-decode_latent_images(xm, latents[<span class="n">${sampleIdx}</span>], cameras,
-  rendering_mode=<span class="n">'${mode}'</span>)`;
-}
-function resample(animate=true){
-  buildPoints();applyGeometry();codeText();
-  denoiseT=animate?0:1;denoiseStart=performance.now();updatePositions();
-  $('batchLabel').textContent=`sampel ${sampleIdx+1} dari 4`;
-  document.querySelectorAll('#batch button').forEach((b,i)=>b.classList.toggle('on',i===sampleIdx));
-  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.p===prompt));
-}
-
-/* UI */
-PROMPTS.forEach(p=>{const b=document.createElement('button');b.textContent='"'+p+'"';b.dataset.p=p;
-  b.onclick=()=>{prompt=p;resample();};$('chips').appendChild(b);});
-for(let i=0;i<4;i++){const b=document.createElement('button');b.textContent='sampel '+(i+1);
-  b.onclick=()=>{sampleIdx=i;resample();};$('batch').appendChild(b);}
-$('guidance').oninput=e=>{guidance=+e.target.value;
-  $('gVal').textContent=guidance.toFixed(1).replace('.',',');resample(false);};
-$('resample').onclick=()=>resample(true);
-function setMode(m){mode=m;
-  $('modeNerf').setAttribute('aria-pressed',m==='nerf');
-  $('modeStf').setAttribute('aria-pressed',m==='stf');
-  codeText();}
-$('modeNerf').onclick=()=>setMode('nerf'); $('modeStf').onclick=()=>setMode('stf');
-
-function download(name,text){const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-const slug=()=>prompt.replace(/[^a-z]+/g,'-')+'-'+sampleIdx;
-$('dlPly').onclick=()=>{let out=`ply\nformat ascii 1.0\ncomment Shap-E demo prosedural: "${prompt}" sampel ${sampleIdx+1}\nelement vertex ${target.n}\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n`;
-  for(let i=0;i<target.n;i++){const p=target.pos,c=target.col;
-    out+=`${p[i*3].toFixed(4)} ${p[i*3+1].toFixed(4)} ${p[i*3+2].toFixed(4)} ${Math.round(c[i*3]*255)} ${Math.round(c[i*3+1]*255)} ${Math.round(c[i*3+2]*255)}\n`;}
-  download(slug()+'.ply',out);};
-$('dlObj').onclick=()=>{let out=`# Shap-E demo prosedural: "${prompt}" sampel ${sampleIdx+1}\n`;
-  for(let i=0;i<target.n;i++){const p=target.pos,c=target.col;
-    out+=`v ${p[i*3].toFixed(4)} ${p[i*3+1].toFixed(4)} ${p[i*3+2].toFixed(4)} ${c[i*3].toFixed(3)} ${c[i*3+1].toFixed(3)} ${c[i*3+2].toFixed(3)}\n`;}
-  download(slug()+'.obj',out);};
-
-/* Orbit seret + pan otomatis 20 kamera, 100 ms/frame (gif_widget resmi) */
-let theta=0,dragging=false,lastX=0,lastPan=performance.now(),camIdx=0;
-cv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;cv.setPointerCapture(e.pointerId);});
-cv.addEventListener('pointermove',e=>{if(!dragging)return;theta+=(e.clientX-lastX)*.01;lastX=e.clientX;});
-cv.addEventListener('pointerup',()=>{dragging=false;lastPan=performance.now();});
+const qs=new URLSearchParams(location.search);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function frame(now){
-  requestAnimationFrame(frame);
-  if(denoiseT<1){denoiseT=Math.min(1,(now-denoiseStart)/2300);updatePositions();}
-  if(!dragging&&!reduced&&now-lastPan>=100){           // 100 ms/frame persis GIF resmi
-    lastPan=now;camIdx=(camIdx+1)%20;theta=camIdx/20*Math.PI*2;}
-  // origin=-z*4 dengan z=[sinθ,cosθ,-0.5]: azimuth θ, elevasi atan(0.5)
-  $('hud').innerHTML=`prompt <b>"${prompt}"</b><br>sampel <b>${sampleIdx+1}/4</b> · kamera pan <b>${camIdx+1}/20</b> · mode <b>${mode}</b><br>${target?target.n.toLocaleString('id-ID'):0} titik · guidance ${guidance.toFixed(1).replace('.',',')}`;
-  renderCloud(theta);
+
+/* ---------- RNG ber-seed ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash3=(x,y,z,s)=>{let h=Math.sin(x*127.1+y*311.7+z*74.7+s*17.3)*43758.5453;return h-Math.floor(h)};
+
+/* ---------- Definisi bentuk prosedural per prompt resmi ----------
+   Part: [tipe, warna, posisi, dimensi, rotasiXYZ, opsi]
+   sph d=[sx,sy,sz] bola satuan diskala · box d=ukuran · cyl d=[rAtas,rBawah,h]
+   cone d=[r,h] · torus d=[R,r,arc] · shell = sph parsial (theta)            */
+const P=(t,c,p,d,r,o)=>({t,c,p,d,r:r||[0,0,0],o:o||{}});
+const SHAPES={
+'avocado-chair':{prompt:'a chair that looks like an avocado',keys:['avocado','alpukat'],parts:[
+ P('sph','#2e5d2a',[0,.30,-.20],[.94,.90,.76],[-.30,0,0]),
+ P('sph','#b7d977',[0,.40,.10],[.76,.73,.62],[-.30,0,0]),
+ P('sph','#cde69a',[0,-.10,.34],[.58,.22,.48],[.12,0,0]),
+ P('sph','#7a4a21',[0,.02,.52],[.20,.18,.20]),
+ P('cyl','#5b3a1e',[.06,1.28,-.34],[.035,.05,.24],[0,0,-.35]),
+ P('cyl','#9aa3ab',[0,-.80,-.05],[.07,.07,.58]),
+ P('cyl','#d7dce0',[0,-1.08,-.05],[.40,.46,.08])]},
+'banana-airplane':{prompt:'an airplane that looks like a banana',keys:['banana','pisang','airplane','pesawat'],parts:[
+ P('torus','#f2c14e',[0,-.15,0],[1.02,.30,2.35],[0,0,2.55]),
+ P('box','#e8a91c',[.02,.30,0],[.58,.10,1.95],[0,.18,0]),
+ P('box','#e8a91c',[-.78,.62,0],[.34,.06,.85],[0,.18,0]),
+ P('cone','#e8a91c',[-.82,.86,0],[.20,.48],[0,0,.5],{flat:.16}),
+ P('sph','#39c2d7',[.48,.16,0],[.25,.21,.25]),
+ P('cyl','#8a6238',[.88,-.42,0],[.05,.09,.42],[0,0,-.9])]},
+'spaceship':{prompt:'a spaceship',keys:['spaceship','roket','rocket'],parts:[
+ P('sph','#d8dde3',[0,.12,0],[.47,1.02,.47]),
+ P('cone','#c73e2e',[0,1.22,0],[.40,.58]),
+ P('sph','#39c2d7',[0,.55,.40],[.18,.18,.11]),
+ P('torus','#0f766e',[0,-.20,0],[.48,.075,6.29],[Math.PI/2,0,0]),
+ P('box','#c73e2e',[.54,-.72,0],[.10,.64,.36],[0,0,-.35]),
+ P('box','#c73e2e',[-.27,-.72,.47],[.10,.64,.36],[.3,0,.2]),
+ P('box','#c73e2e',[-.27,-.72,-.47],[.10,.64,.36],[-.3,0,.2]),
+ P('cone','#f59e0b',[0,-1.18,0],[.30,.60],[Math.PI,0,0]),
+ P('cone','#fde68a',[0,-1.08,0],[.17,.44],[Math.PI,0,0])]},
+'cupcake':{prompt:'a birthday cupcake',keys:['cupcake','kue'],parts:[
+ P('cyl','#b3402a',[0,-.58,0],[.68,.46,.80]),
+ P('torus','#8f2f1e',[0,-.20,0],[.66,.05,6.29],[Math.PI/2,0,0]),
+ P('sph','#f7c8d8',[0,.02,0],[.74,.36,.74]),
+ P('sph','#f9dbe6',[0,.34,0],[.54,.30,.54]),
+ P('sph','#fff1f5',[0,.62,0],[.34,.24,.34]),
+ P('sph','#c2182e',[0,.90,0],[.16,.16,.16]),
+ P('cyl','#5b3a1e',[.05,1.06,0],[.022,.022,.26],[0,0,-.3]),
+ P('box','#39c2d7',[.45,.28,.25],[.20,.05,.06],[0,.6,.4]),
+ P('box','#f59e0b',[-.40,.30,-.28],[.20,.05,.06],[0,-.4,-.3]),
+ P('box','#6d28d9',[-.15,.16,.58],[.20,.05,.06],[0,.2,.5]),
+ P('box','#2e9e5b',[.25,.44,-.42],[.20,.05,.06],[0,.9,-.4])]},
+'tree-chair':{prompt:'a chair that looks like a tree',keys:['tree','pohon'],parts:[
+ P('cyl','#7a4a21',[0,-.35,-.25],[.20,.34,1.35]),
+ P('cyl','#7a4a21',[.34,.42,-.25],[.07,.11,.75],[0,0,-.8]),
+ P('cyl','#7a4a21',[-.34,.42,-.25],[.07,.11,.75],[0,0,.8]),
+ P('sph','#2e7d46',[0,.76,-.25],[.74,.58,.66]),
+ P('sph','#3f9e5f',[.56,.58,-.15],[.45,.39,.42]),
+ P('sph','#57a773',[-.56,.60,-.32],[.47,.41,.44]),
+ P('sph','#c2182e',[.33,.88,.24],[.09,.09,.09]),
+ P('sph','#c2182e',[-.40,.72,.20],[.09,.09,.09]),
+ P('box','#c98d4b',[0,-.52,.42],[.95,.12,.66]),
+ P('box','#8a6238',[0,-.12,-.02],[.95,.62,.09],[-.14,0,0]),
+ P('cyl','#7a4a21',[.40,-.88,.52],[.05,.05,.62]),
+ P('cyl','#7a4a21',[-.40,-.88,.52],[.05,.05,.62])]},
+'green-boot':{prompt:'a green boot',keys:['boot','sepatu'],parts:[
+ P('cyl','#2e7d46',[-.30,.40,0],[.45,.42,1.18]),
+ P('torus','#57a773',[-.30,.99,0],[.45,.10,6.29],[Math.PI/2,0,0]),
+ P('box','#2e7d46',[.20,-.40,0],[1.28,.54,.70]),
+ P('sph','#35965a',[.82,-.40,0],[.32,.27,.35]),
+ P('box','#3a2e22',[.18,-.74,0],[1.48,.17,.78]),
+ P('box','#3a2e22',[-.56,-.72,0],[.34,.36,.70]),
+ P('box','#f2c14e',[.28,-.08,0],[.52,.13,.74])]},
+'penguin':{prompt:'a penguin',keys:['penguin'],parts:[
+ P('sph','#23272e',[0,-.05,0],[.64,.90,.57]),
+ P('sph','#f4f1e8',[0,-.20,.32],[.44,.64,.31]),
+ P('sph','#f4f1e8',[-.20,.62,.46],[.11,.13,.07]),
+ P('sph','#f4f1e8',[.20,.62,.46],[.11,.13,.07]),
+ P('sph','#111111',[-.20,.62,.52],[.05,.06,.035]),
+ P('sph','#111111',[.20,.62,.52],[.05,.06,.035]),
+ P('cone','#f59e0b',[0,.42,.58],[.12,.34],[Math.PI/2,0,0]),
+ P('sph','#23272e',[-.68,-.05,0],[.17,.54,.31],[0,0,.35]),
+ P('sph','#23272e',[.68,-.05,0],[.17,.54,.31],[0,0,-.35]),
+ P('box','#f59e0b',[-.27,-.97,.24],[.36,.11,.58]),
+ P('box','#f59e0b',[.27,-.97,.24],[.36,.11,.58])]},
+'ube-cone':{prompt:'ube ice cream cone',keys:['ube','ice cream','es krim'],parts:[
+ P('cone','#c98d4b',[0,-.55,0],[.64,1.30],[Math.PI,0,0]),
+ P('torus','#a96f33',[0,.08,0],[.62,.06,6.29],[Math.PI/2,0,0]),
+ P('sph','#7c4dbd',[0,.42,0],[.68,.60,.68]),
+ P('sph','#9a72d6',[.10,.92,0],[.44,.38,.44]),
+ P('sph','#7c4dbd',[.54,.02,.30],[.14,.32,.14]),
+ P('sph','#8a5cc9',[-.47,-.08,-.25],[.12,.26,.12])]},
+'bowl-vegetables':{prompt:'a bowl of vegetables',keys:['bowl','vegetable','sayur','mangkuk'],parts:[
+ P('shell','#3b6ea5',[0,.18,0],[.95,.72,.95],[0,0,0],{ts:Math.PI*.52,tl:Math.PI*.48}),
+ P('torus','#2c5480',[0,.20,0],[.93,.06,6.29],[Math.PI/2,0,0]),
+ P('cyl','#2c5480',[0,-.52,0],[.42,.48,.10]),
+ P('sph','#c73e2e',[-.38,.38,.18],[.30,.28,.30]),
+ P('sph','#e2574c',[.34,.36,-.20],[.27,.25,.27]),
+ P('sph','#2e9e5b',[.05,.48,.34],[.34,.30,.34]),
+ P('sph','#3f9e5f',[-.22,.62,-.28],[.26,.24,.26]),
+ P('cone','#f07f13',[.48,.62,.28],[.13,.62],[0,0,-.7]),
+ P('sph','#2e7d46',[.68,.86,.28],[.16,.14,.16]),
+ P('cyl','#f2c14e',[-.55,.52,-.05],[.13,.13,.55],[0,0,.9])]},
+'shark':{prompt:'a shark',keys:['shark','hiu'],parts:[
+ P('sph','#7d8fa3',[0,0,0],[1.28,.44,.44]),
+ P('sph','#eef2f5',[.05,-.20,0],[1.05,.30,.36]),
+ P('cone','#7d8fa3',[1.42,0,0],[.34,.55],[0,0,-Math.PI/2]),
+ P('cone','#6b7f94',[-1.45,.18,0],[.42,.72],[0,0,.65],{flat:.14}),
+ P('cone','#6b7f94',[-.05,.58,0],[.34,.58],[0,0,-.35],{flat:.14}),
+ P('cone','#6b7f94',[.35,-.42,.52],[.22,.66],[1.1,0,.5],{flat:.16}),
+ P('cone','#6b7f94',[.35,-.42,-.52],[.22,.66],[-1.1,0,.5],{flat:.16}),
+ P('sph','#111111',[1.02,.14,.34],[.06,.06,.06]),
+ P('sph','#111111',[1.02,.14,-.34],[.06,.06,.06])]},
+'corgi':{prompt:'example_data/corgi.png',keys:[],parts:[
+ P('sph','#d98e4a',[-.10,-.05,0],[.88,.52,.52]),
+ P('sph','#f7ead9',[.28,-.28,0],[.62,.34,.42]),
+ P('sph','#d98e4a',[.78,.28,0],[.46,.44,.44]),
+ P('sph','#f7ead9',[1.12,.12,0],[.30,.22,.26]),
+ P('sph','#2b2118',[1.38,.20,0],[.09,.08,.09]),
+ P('cone','#c97a38',[.62,.82,.26],[.17,.44],[0,0,-.15],{flat:.55}),
+ P('cone','#c97a38',[.62,.82,-.26],[.17,.44],[0,0,-.15],{flat:.55}),
+ P('sph','#111111',[1.02,.40,.30],[.06,.07,.06]),
+ P('sph','#111111',[1.02,.40,-.30],[.06,.07,.06]),
+ P('cyl','#f7ead9',[.45,-.72,.30],[.13,.15,.42]),
+ P('cyl','#f7ead9',[.45,-.72,-.30],[.13,.15,.42]),
+ P('cyl','#d98e4a',[-.62,-.72,.30],[.14,.16,.42]),
+ P('cyl','#d98e4a',[-.62,-.72,-.30],[.14,.16,.42]),
+ P('sph','#f7ead9',[-.95,.08,0],[.20,.20,.20])]},
+'cactus':{prompt:'example_data/cactus/object.obj',keys:[],parts:[
+ P('cyl','#b3402a',[0,-.82,0],[.58,.42,.58]),
+ P('torus','#8f2f1e',[0,-.56,0],[.57,.06,6.29],[Math.PI/2,0,0]),
+ P('cyl','#2e7d46',[0,.18,0],[.34,.38,1.55]),
+ P('sph','#2e7d46',[0,.96,0],[.34,.30,.34]),
+ P('cyl','#35965a',[.52,.28,0],[.15,.15,.55],[0,0,Math.PI/2]),
+ P('cyl','#35965a',[.76,.62,0],[.16,.16,.72]),
+ P('sph','#35965a',[.76,.98,0],[.16,.15,.16]),
+ P('cyl','#35965a',[-.48,-.02,0],[.13,.13,.48],[0,0,Math.PI/2]),
+ P('cyl','#35965a',[-.68,.30,0],[.14,.14,.62]),
+ P('sph','#f27ba7',[0,1.30,0],[.15,.12,.15]),
+ P('sph','#f9dbe6',[.76,1.16,0],[.11,.09,.11])]}
+};
+const TEXT_KEYS=['avocado-chair','banana-airplane','spaceship','cupcake','tree-chair','green-boot','penguin','ube-cone','bowl-vegetables','shark'];
+
+/* ---------- State ---------- */
+const S={tab:'text',shape:'avocado-chair',custom:null,guidance:15,mode:'nerf',size:64,
+ selected:0,cam:0,pan:!reduced,thetaOff:0,step:64,running:false,seedBase:1000};
+if(qs.get('tab'))S.tab=qs.get('tab');
+if(qs.get('prompt')&&SHAPES[qs.get('prompt')])S.shape=qs.get('prompt');
+if(qs.get('mode'))S.mode=qs.get('mode');
+if(qs.get('size'))S.size=+qs.get('size');
+if(qs.get('cam'))S.cam=+qs.get('cam')%20;
+if(qs.get('step')!==null)S.step=Math.max(0,Math.min(64,+qs.get('step')));
+if(qs.get('selected'))S.selected=+qs.get('selected')%4;
+if(qs.get('freeze'))S.pan=false;
+const TABDEF={text:{model:'text300M',guidance:15,mode:'nerf',size:64,shape:'avocado-chair'},
+ image:{model:'image300M',guidance:3,mode:'nerf',size:64,shape:'corgi'},
+ encode:{model:null,guidance:null,mode:'stf',size:128,shape:'cactus'}};
+if(!qs.get('prompt'))S.shape=TABDEF[S.tab].shape;
+S.guidance=TABDEF[S.tab].guidance??15; if(!qs.get('mode'))S.mode=TABDEF[S.tab].mode;
+if(!qs.get('size'))S.size=TABDEF[S.tab].size;
+
+/* ---------- Geometri part -> mesh + sampel titik permukaan ---------- */
+function partGeometry(p){
+ let g;
+ if(p.t==='sph')g=new THREE.SphereGeometry(1,36,26);
+ else if(p.t==='shell')g=new THREE.SphereGeometry(1,40,26,0,Math.PI*2,p.o.ts,p.o.tl);
+ else if(p.t==='box')g=new THREE.BoxGeometry(p.d[0],p.d[1],p.d[2],3,3,3);
+ else if(p.t==='cyl')g=new THREE.CylinderGeometry(p.d[0],p.d[1],p.d[2],30,3);
+ else if(p.t==='cone')g=new THREE.ConeGeometry(p.d[0],p.d[1],28,3);
+ else if(p.t==='torus')g=new THREE.TorusGeometry(p.d[0],p.d[1],18,44,p.d[2]);
+ g=g.toNonIndexed();
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(...p.r));
+ const sc=(p.t==='sph'||p.t==='shell')?new THREE.Vector3(...p.d)
+   :new THREE.Vector3(1,1,p.o.flat||1);
+ m.compose(new THREE.Vector3(...p.p),q,sc); g.applyMatrix4(m);
+ return g;
 }
-resize();resample(!reduced);requestAnimationFrame(frame);
+function jitterGeometry(g,amt,seed){
+ const pos=g.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);
+  const h=hash3(Math.round(v.x*14)/14,Math.round(v.y*14)/14,Math.round(v.z*14)/14,seed)-.5;
+  const l=v.length()||1, s=1+h*amt/Math.max(l,.35);
+  pos.setXYZ(i,v.x*s,v.y*s,v.z*s);}
+ g.computeVertexNormals(); return g;
+}
+const NPTS=14000;
+function samplePoints(parts,rng){
+ const tris=[];
+ for(const p of parts){const g=partGeometry(p),pos=g.attributes.position,col=new THREE.Color(p.c);
+  for(let i=0;i<pos.count;i+=3){
+   const a=new THREE.Vector3().fromBufferAttribute(pos,i),
+         b=new THREE.Vector3().fromBufferAttribute(pos,i+1),
+         c=new THREE.Vector3().fromBufferAttribute(pos,i+2);
+   const area=new THREE.Triangle(a,b,c).getArea();
+   if(area>0)tris.push({a,b,c,area,col});}}
+ const total=tris.reduce((s,t)=>s+t.area,0);
+ const P3=new Float32Array(NPTS*3),C3=new Float32Array(NPTS*3);
+ let acc=0;const cum=tris.map(t=>acc+=t.area/total);
+ for(let i=0;i<NPTS;i++){
+  const u=rng();let lo=0,hi=cum.length-1;
+  while(lo<hi){const mid=(lo+hi)>>1;cum[mid]<u?lo=mid+1:hi=mid;}
+  const t=tris[lo];let r1=rng(),r2=rng();
+  if(r1+r2>1){r1=1-r1;r2=1-r2;}
+  const x=t.a.x+(t.b.x-t.a.x)*r1+(t.c.x-t.a.x)*r2,
+        y=t.a.y+(t.b.y-t.a.y)*r1+(t.c.y-t.a.y)*r2,
+        z=t.a.z+(t.b.z-t.a.z)*r1+(t.c.z-t.a.z)*r2;
+  P3.set([x,y,z],i*3);
+  const v=.74+rng()*.26;
+  C3.set([Math.min(1,t.col.r*v),Math.min(1,t.col.g*v),Math.min(1,t.col.b*v)],i*3);}
+ return{pos:P3,col:C3,n:NPTS};
+}
+function roundSprite(){
+ const c=document.createElement('canvas');c.width=c.height=64;
+ const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,30);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.72,'rgba(255,255,255,.95)');
+ g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+ return new THREE.CanvasTexture(c);
+}
+const sprite=roundSprite();
+
+/* ---------- 4 viewport batch ---------- */
+const views=[];
+function buildViews(){
+ const grid=$('grid');grid.innerHTML='';views.length=0;
+ for(let i=0;i<4;i++){
+  const fig=document.createElement('figure');fig.className='view'+(i===S.selected?' sel':'');
+  fig.innerHTML=`<canvas aria-label="Sampel ${i+1} dari 4, seret untuk orbit"></canvas>
+   <figcaption><span>latents[<b>${i}</b>]</span><span class="camLbl">kamera 1/20</span></figcaption>`;
+  grid.appendChild(fig);
+  const canvas=fig.querySelector('canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xffffff);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd8dee6,1.15));
+  const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(2.5,4,3);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0xdfe9ff,.45);dl2.position.set(-3,1,-2.5);scene.add(dl2);
+  const camera=new THREE.PerspectiveCamera(0.7*180/Math.PI,1,.1,50); /* x_fov=y_fov=0.7 rad resmi */
+  const v={fig,canvas,renderer,scene,camera,group:null,points:null,meshGroup:null,
+           target:null,noise:null,idx:i,stats:{verts:0,faces:0,points:0}};
+  views.push(v);
+  fig.addEventListener('click',()=>select(i));
+  let drag=null;
+  canvas.addEventListener('pointerdown',e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId);S.pan=false;syncPanBtn();});
+  canvas.addEventListener('pointermove',e=>{if(drag===null)return;S.thetaOff+=(e.clientX-drag)*.012;drag=e.clientX;});
+  canvas.addEventListener('pointerup',()=>drag=null);
+ }
+ applySize();
+}
+function roughness(){return S.tab==='encode'?.012:0.055-(Math.min(S.guidance,30)-1)/29*0.045;}
+function buildSample(v){
+ if(v.group){v.scene.remove(v.group);
+  v.group.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.();});}
+ const seed=S.seedBase+TEXT_KEYS.indexOf(S.shape)*997+v.idx*131+(S.tab==='image'?5000:S.tab==='encode'?9000:0);
+ const rng=mulberry32(seed);
+ const group=new THREE.Group();
+ const varScale=[.92+rng()*.16,.92+rng()*.16,.92+rng()*.16];
+ group.scale.set(...varScale);group.rotation.y=(rng()-.5)*.36;
+ const hueShift=(rng()-.5)*.045,lightShift=(rng()-.5)*.07;
+ let verts=0,faces=0;
+ const meshGroup=new THREE.Group();
+ if(S.custom&&S.custom.kind==='points'){
+  v.target=S.custom.makePoints(v.idx,rng);
+ }else if(S.custom&&S.custom.kind==='obj'){
+  const g=jitterGeometry(S.custom.geometry.clone(),roughness()*.6,seed);
+  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:0,side:THREE.DoubleSide});
+  meshGroup.add(new THREE.Mesh(g,mat));verts=g.attributes.position.count;faces=verts/3;
+  v.target=samplePoints([{t:'box',c:'#8a9a5b',p:[0,0,0],d:[.001,.001,.001],r:[0,0,0],o:{}}],rng);
+  /* titik dari segitiga obj sungguhan */
+  const pos=g.attributes.position,colA=g.attributes.color;
+  for(let i=0;i<v.target.n;i++){const t=Math.floor(rng()*(pos.count/3))*3;
+   let r1=rng(),r2=rng();if(r1+r2>1){r1=1-r1;r2=1-r2;}
+   for(let k=0;k<3;k++){
+    v.target.pos[i*3+k]=pos.getComponent(t,k)+(pos.getComponent(t+1,k)-pos.getComponent(t,k))*r1+(pos.getComponent(t+2,k)-pos.getComponent(t,k))*r2;
+    v.target.col[i*3+k]=colA?colA.getComponent(t,k):.55;}}
+ }else{
+  const parts=SHAPES[S.shape].parts;
+  for(const p of parts){
+   const g=jitterGeometry(partGeometry(p),roughness(),seed);
+   const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(p.c).offsetHSL(hueShift,0,lightShift),
+     roughness:.78,metalness:0,side:p.t==='shell'?THREE.DoubleSide:THREE.FrontSide});
+   const mesh=new THREE.Mesh(g,mat);mesh.userData.color=p.c;meshGroup.add(mesh);
+   verts+=g.attributes.position.count;faces+=g.attributes.position.count/3;}
+  v.target=samplePoints(parts,rng);
+  const tint=new THREE.Color().setHSL(.5+hueShift,.25,.5+lightShift);
+  for(let i=0;i<v.target.n;i++){v.target.col[i*3]*=.82+tint.r*.36;v.target.col[i*3+1]*=.82+tint.g*.36;v.target.col[i*3+2]*=.82+tint.b*.36;}
+  /* jitter titik mengikuti kekasaran guidance */
+  const ja=roughness()*.9;
+  for(let i=0;i<v.target.pos.length;i++)v.target.pos[i]+=(rng()-.5)*ja;
+ }
+ group.add(meshGroup);v.meshGroup=meshGroup;
+ const nrng=mulberry32(77+v.idx*13+S.seedBase);
+ v.noise=new Float32Array(v.target.n*3);
+ for(let i=0;i<v.noise.length;i++)v.noise[i]=(nrng()+nrng()+nrng()-1.5)*1.25;
+ const pg=new THREE.BufferGeometry();
+ pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(v.target.pos),3));
+ pg.setAttribute('color',new THREE.BufferAttribute(v.target.col,3));
+ const pm=new THREE.PointsMaterial({size:.095,map:sprite,vertexColors:true,alphaTest:.45,
+   depthWrite:true,sizeAttenuation:true}); /* alphaTest: oklusi titik benar, bukan speckle transparan */
+ v.points=new THREE.Points(pg,pm);group.add(v.points);
+ v.group=group;v.scene.add(group);
+ v.stats={verts,faces,points:v.target.n};
+ applyStep();applyMode();
+}
+function rebuildAll(){views.forEach(buildSample);syncStats();}
+function applyStep(){
+ const t=S.step/64,e=1-Math.pow(1-t,3);
+ for(const v of views){if(!v.points)continue;
+  const pos=v.points.geometry.attributes.position;
+  for(let i=0;i<v.target.n*3;i++)pos.array[i]=v.noise[i]*(1-e)+v.target.pos[i]*e;
+  pos.needsUpdate=true;}
+}
+function applyMode(){
+ for(const v of views){if(!v.group)continue;
+  const denoising=S.step<64;
+  v.points.visible=denoising||S.mode==='nerf'||(S.custom&&S.custom.kind==='points');
+  v.meshGroup.visible=!denoising; /* nerf resmi padat bertekstur: permukaan di bawah titik; stf: mesh saja */
+  v.points.material.size=S.mode==='nerf'?.095:.068;
+  }
+ $('modeNerf').classList.toggle('on',S.mode==='nerf');
+ $('modeStf').classList.toggle('on',S.mode==='stf');
+}
+function applySize(){
+ for(const v of views){v.renderer.setSize(S.size,S.size,false);
+  v.canvas.classList.toggle('pix',S.size<256);}
+ document.querySelectorAll('[data-size]').forEach(b=>b.classList.toggle('on',+b.dataset.size===S.size));
+}
+function select(i){S.selected=i;
+ views.forEach((v,j)=>v.fig.classList.toggle('sel',j===i));
+ document.querySelectorAll('.selIdx').forEach(e=>e.textContent=i);syncStats();}
+function syncStats(){
+ const v=views[S.selected];if(!v)return;
+ const name=S.custom?S.custom.name:SHAPES[S.shape].prompt;
+ $('stats').textContent=
+  `Out[5]: 4 × gif_widget 20 frame · terpilih latents[${S.selected}] "${name}" · `+
+  `${v.stats.points.toLocaleString('id-ID')} titik · mesh ${v.stats.verts.toLocaleString('id-ID')} vertex / `+
+  `${Math.round(v.stats.faces).toLocaleString('id-ID')} segitiga · kamera pan ${S.cam+1}/20 · mode ${S.mode} · size ${S.size}`;
+}
+
+/* Kamera pan persis create_pan_cameras: theta=linspace(0,2π,20) inklusif,
+   z=[sinθ,cosθ,-0.5] ternormalisasi, origin=-z*4 (z-up -> y-up three) */
+function camTheta(i){return i/(20-1)*Math.PI*2;}
+function placeCamera(v){
+ const th=camTheta(S.cam)+S.thetaOff,n=Math.sqrt(1.25);
+ v.camera.position.set(-4*Math.sin(th)/n,2/n,4*Math.cos(th)/n); /* theta=0 dari depan (+z) */
+ v.camera.lookAt(0,0,0);
+ v.fig.querySelector('.camLbl').textContent=`kamera ${S.cam+1}/20`;
+}
+
+/* ---------- Kode sel (persis notebook resmi, nilai hidup) ---------- */
+function hl(src){
+ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ return src.split('\n').map(line=>{
+  let code=line,comment='';
+  const ci=line.indexOf(' #');
+  if(ci>=0&&!/['"][^'"]*$/.test(line.slice(0,ci))){code=line.slice(0,ci);comment=line.slice(ci);}
+  else if(line.trimStart().startsWith('#')){code='';comment=line;}
+  code=esc(code)
+   .replace(/('[^'\n]*'|"[^"\n]*")/g,'\u0003$1\u0004')
+   .replace(/\b(import|from|for|in|with|as|True|False|None)\b/g,'<span class="k">$1</span>')
+   .replace(/\b(\d+\.?\d*(?:e-?\d+)?)\b/g,'<span class="n">$1</span>')
+   .replace(/\u0003([^\u0004]*)\u0004/g,'<span class="s">$1</span>');
+  return code+(comment?`<span class="c">${esc(comment)}</span>`:'');
+ }).join('\n');
+}
+function syncCells(){
+ const t=S.tab,def=TABDEF[t];
+ $('cellImports').innerHTML=hl(t==='encode'
+  ?`import torch\n\nfrom shap_e.models.download import load_model\nfrom shap_e.util.data_util import load_or_create_multimodal_batch\nfrom shap_e.util.notebooks import create_pan_cameras, decode_latent_images, gif_widget`
+  :`import torch\n\nfrom shap_e.diffusion.sample import sample_latents\nfrom shap_e.diffusion.gaussian_diffusion import diffusion_from_config\nfrom shap_e.models.download import load_model, load_config\nfrom shap_e.util.notebooks import create_pan_cameras, decode_latent_images, gif_widget${t==='image'?'\nfrom shap_e.util.image_util import load_image':''}`);
+ $('cellDevice').innerHTML=hl(`device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')  # demo: WebGL three.js, bukan CUDA`);
+ $('cellLoad').innerHTML=hl(t==='encode'
+  ?`xm = load_model('transmitter', device=device)  # demo: tidak diunduh/dijalankan`
+  :`xm = load_model('transmitter', device=device)\nmodel = load_model('${def.model}', device=device)\ndiffusion = diffusion_from_config(load_config('diffusion'))  # demo: tidak diunduh/dijalankan`);
+ if(t==='text')$('cellSample').innerHTML=hl(
+`batch_size = 4
+guidance_scale = ${S.guidance.toFixed(1)}
+prompt = "${SHAPES[S.shape].prompt}"
+
+latents = sample_latents(
+    batch_size=batch_size,
+    model=model,
+    diffusion=diffusion,
+    guidance_scale=guidance_scale,
+    model_kwargs=dict(texts=[prompt] * batch_size),
+    progress=True,
+    clip_denoised=True,
+    use_fp16=True,
+    use_karras=True,
+    karras_steps=64,
+    sigma_min=1e-3,
+    sigma_max=160,
+    s_churn=0,
+)`);
+ else if(t==='image')$('cellSample').innerHTML=hl(
+`batch_size = 4
+guidance_scale = ${S.guidance.toFixed(1)}
+
+# To get the best result, you should remove the background and show only the object of interest to the model.
+image = load_image("${S.custom?S.custom.name:'example_data/corgi.png'}")
+
+latents = sample_latents(
+    batch_size=batch_size,
+    model=model,
+    diffusion=diffusion,
+    guidance_scale=guidance_scale,
+    model_kwargs=dict(images=[image] * batch_size),
+    progress=True,
+    clip_denoised=True,
+    use_fp16=True,
+    use_karras=True,
+    karras_steps=64,
+    sigma_min=1e-3,
+    sigma_max=160,
+    s_churn=0,
+)`);
+ else $('cellSample').innerHTML=hl(
+`model_path = "${S.custom?S.custom.name:'example_data/cactus/object.obj'}"
+
+# This may take a few minutes, since it requires rendering the model twice
+# in two different modes.
+batch = load_or_create_multimodal_batch(
+    device,
+    model_path=model_path,
+    mv_light_mode="basic",
+    mv_image_size=256,
+    cache_dir="example_data/cactus/cached",
+    verbose=True, # this will show Blender output during renders
+)
+
+with torch.no_grad():
+    latent = xm.encoder.encode_to_bottleneck(batch)`);
+ $('cellRender').innerHTML=hl(t==='encode'
+  ?`    render_mode = '${S.mode}' # you can change this to '${S.mode==='stf'?'nerf':'stf'}'
+    size = ${S.size} # recommended that you lower resolution when using nerf
+
+    cameras = create_pan_cameras(size, device)
+    images = decode_latent_images(xm, latent, cameras, rendering_mode=render_mode)
+    display(gif_widget(images))`
+  :`render_mode = '${S.mode}' # you can change this to '${S.mode==='nerf'?'stf':'nerf'}'${S.mode==='nerf'?' for mesh rendering':''}
+size = ${S.size} # this is the size of the renders; higher values take longer to render.
+
+cameras = create_pan_cameras(size, device)
+for i, latent in enumerate(latents):
+    images = decode_latent_images(xm, latent, cameras, rendering_mode=render_mode)
+    display(gif_widget(images))`);
+ $('cellExport').innerHTML=hl(
+`# Example of saving the latents as meshes.
+from shap_e.util.notebooks import decode_latent_mesh
+
+for i, latent in enumerate(latents):
+    t = decode_latent_mesh(xm, latent).tri_mesh()
+    with open(f'example_mesh_{i}.ply', 'wb') as f:
+        t.write_ply(f)
+    with open(f'example_mesh_{i}.obj', 'w') as f:
+        t.write_obj(f)`);
+}
+
+/* ---------- Run: denoising 64 langkah / encode 3 tahap ---------- */
+function tqdmText(step,total,label){
+ const pct=Math.round(step/total*100),filled=Math.round(step/total*20);
+ const bar='█'.repeat(filled)+' '.repeat(20-filled);
+ return `${label}: ${pct}%|${bar}| ${step}/${total}`;
+}
+function setProgress(step,total,label){
+ $('tqdm').textContent=tqdmText(step,total,label)+(step>=total?'  ✓ selesai (simulasi)':'');
+ $('barFill').style.width=(step/total*100)+'%';
+}
+let runTimer=null;
+function run(){
+ if(S.running)return;hideErr();
+ S.seedBase=1000+Math.floor(Math.random()*900000);
+ if(qs.get('freeze'))S.seedBase=1000;
+ rebuildAll();
+ if(reduced){S.step=64;applyStep();applyMode();
+  setProgress(S.tab==='encode'?3:64,S.tab==='encode'?3:64,S.tab==='encode'?'encode':'sample_latents');return;}
+ S.running=true;S.step=0;applyStep();applyMode();
+ const total=S.tab==='encode'?3:64,t0=performance.now(),dur=S.tab==='encode'?1800:2600;
+ const stages=['render multiview (Blender)','encode_to_bottleneck','decode_latent_images'];
+ clearInterval(runTimer);
+ runTimer=setInterval(()=>{
+  const t=Math.min(1,(performance.now()-t0)/dur);
+  if(S.tab==='encode'){
+   const st=Math.min(3,Math.floor(t*3)+(t>=1?0:0));
+   S.step=Math.round(t*64);applyStep();
+   setProgress(t>=1?3:st,3,stages[Math.min(2,st)]);
+  }else{
+   S.step=Math.round(t*64);applyStep();
+   setProgress(S.step,64,'sample_latents karras_steps');
+  }
+  if(t>=1){clearInterval(runTimer);S.running=false;S.step=64;applyStep();applyMode();
+   setProgress(total,total,S.tab==='encode'?'encode':'sample_latents karras_steps');syncStats();}
+ },40);
+}
+
+/* ---------- Prompt bebas: kata kunci atau tolak jujur ---------- */
+function showErr(msg){const e=$('errBox');e.textContent=msg;e.style.display='block';}
+function hideErr(){$('errBox').style.display='none';}
+function resolvePrompt(text){
+ const low=text.toLowerCase();
+ for(const k of TEXT_KEYS)if(SHAPES[k].prompt===low)return k;
+ for(const k of TEXT_KEYS)if(SHAPES[k].keys.some(w=>low.includes(w)))return k;
+ return null;
+}
+function setShape(key,doRun=true){
+ S.shape=key;S.custom=null;$('promptInput').value=SHAPES[key].prompt;
+ document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
+ syncCells();if(doRun)run();else rebuildAll();
+}
+
+/* ---------- Unggahan gambar -> relief titik ---------- */
+$('imgFile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const img=new Image();
+ img.onload=()=>{
+  const N=110,c=document.createElement('canvas');c.width=c.height=N;
+  const x=c.getContext('2d');x.drawImage(img,0,0,N,N);
+  const d=x.getImageData(0,0,N,N).data,pts=[];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+   const o=(j*N+i)*4,r=d[o]/255,g=d[o+1]/255,b=d[o+2]/255,a=d[o+3]/255;
+   if(a<.25||(r>.94&&g>.94&&b>.94))continue;
+   const lum=.299*r+.587*g+.114*b;
+   pts.push([(i/N-.5)*2.4,(.5-j/N)*2.4,(1-lum)*.55-.18,r,g,b]);}
+  if(pts.length<40){showErr('Gambar hampir seluruhnya transparan/putih — tidak ada objek terbaca. Hapus latar dan tampilkan hanya objeknya (saran README resmi).');return;}
+  S.custom={kind:'points',name:f.name,makePoints:(idx,rng)=>{
+   const pos=new Float32Array(NPTS*3),col=new Float32Array(NPTS*3);
+   for(let i=0;i<NPTS;i++){const p=pts[Math.floor(rng()*pts.length)];
+    pos.set([p[0]+(rng()-.5)*.03,p[1]+(rng()-.5)*.03,p[2]+(rng()-.5)*.22*(1+idx*.25)],i*3);
+    col.set([p[3],p[4],p[5]],i*3);}
+   return{pos,col,n:NPTS};}};
+  syncCells();run();
+ };
+ img.src=URL.createObjectURL(f);
+});
+
+/* ---------- Unggahan .obj -> parse vertex/face nyata ---------- */
+$('objFile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{
+  const vs=[],faces=[];
+  for(const line of txt.split('\n')){
+   const p=line.trim().split(/\s+/);
+   if(p[0]==='v')vs.push([+p[1],+p[2],+p[3],p[4]!==undefined?+p[4]:.55,p[5]!==undefined?+p[5]:.62,p[6]!==undefined?+p[6]:.42]);
+   else if(p[0]==='f'){const idx=p.slice(1).map(s=>parseInt(s.split('/')[0])-1);
+    for(let i=1;i+1<idx.length;i++)faces.push(idx[0],idx[i],idx[i+1]);}}
+  if(!vs.length||!faces.length){showErr('File .obj tidak memuat vertex/face terbaca (v/f). Encode asli menerima model/trimesh via Blender; demo hanya mem-parse .obj.');return;}
+  if(faces.length>600000){showErr('Mesh terlalu besar untuk demo (>200 ribu segitiga).');return;}
+  const ctr=[0,1,2].map(k=>vs.reduce((s,v)=>s+v[k],0)/vs.length);
+  let maxR=0;for(const v of vs)maxR=Math.max(maxR,Math.hypot(v[0]-ctr[0],v[1]-ctr[1],v[2]-ctr[2]));
+  const sc=1.25/(maxR||1),pos=new Float32Array(faces.length*3),col=new Float32Array(faces.length*3);
+  faces.forEach((vi,i)=>{const v=vs[vi];
+   pos.set([(v[0]-ctr[0])*sc,(v[1]-ctr[1])*sc,(v[2]-ctr[2])*sc],i*3);
+   col.set([v[3],v[4],v[5]],i*3);});
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
+  S.custom={kind:'obj',name:f.name,geometry:g};syncCells();run();
+ });
+});
+
+/* ---------- Ekspor mesh segitiga berwarna ---------- */
+function collectMesh(){
+ const v=views[S.selected],out={pos:[],col:[],faces:[]};
+ v.group.updateMatrixWorld(true);
+ const inv=new THREE.Matrix4().copy(v.group.matrixWorld).invert();
+ v.meshGroup.traverse(o=>{
+  if(!o.isMesh)return;
+  const g=o.geometry,pos=g.attributes.position;
+  const colAttr=g.attributes.color,base=out.pos.length/3;
+  const m=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);
+  const c=o.userData.color?new THREE.Color(o.userData.color):null,vec=new THREE.Vector3();
+  for(let i=0;i<pos.count;i++){vec.fromBufferAttribute(pos,i).applyMatrix4(m);
+   out.pos.push(vec.x,vec.y,vec.z);
+   if(colAttr)out.col.push(colAttr.getX(i),colAttr.getY(i),colAttr.getZ(i));
+   else out.col.push(c.r,c.g,c.b);}
+  for(let i=0;i<pos.count;i+=3)out.faces.push(base+i,base+i+1,base+i+2);});
+ return out;
+}
+function download(name,text){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+$('dlObj').onclick=()=>{
+ if(S.custom&&S.custom.kind==='points'){exportPoints('obj');return;}
+ const m=collectMesh();let s=`# example_mesh_${S.selected} — demo prosedural Shap-E CSL, bukan keluaran text300M\n`;
+ for(let i=0;i<m.pos.length;i+=3)
+  s+=`v ${m.pos[i].toFixed(5)} ${m.pos[i+1].toFixed(5)} ${m.pos[i+2].toFixed(5)} ${m.col[i].toFixed(3)} ${m.col[i+1].toFixed(3)} ${m.col[i+2].toFixed(3)}\n`;
+ for(let i=0;i<m.faces.length;i+=3)s+=`f ${m.faces[i]+1} ${m.faces[i+1]+1} ${m.faces[i+2]+1}\n`;
+ download(`example_mesh_${S.selected}.obj`,s);};
+$('dlPly').onclick=()=>{
+ if(S.custom&&S.custom.kind==='points'){exportPoints('ply');return;}
+ const m=collectMesh(),nv=m.pos.length/3,nf=m.faces.length/3;
+ let s=`ply\nformat ascii 1.0\ncomment example_mesh_${S.selected} demo prosedural Shap-E CSL\nelement vertex ${nv}\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nelement face ${nf}\nproperty list uchar int vertex_indices\nend_header\n`;
+ for(let i=0;i<m.pos.length;i+=3)
+  s+=`${m.pos[i].toFixed(5)} ${m.pos[i+1].toFixed(5)} ${m.pos[i+2].toFixed(5)} ${Math.round(m.col[i]*255)} ${Math.round(m.col[i+1]*255)} ${Math.round(m.col[i+2]*255)}\n`;
+ for(let i=0;i<m.faces.length;i+=3)s+=`3 ${m.faces[i]} ${m.faces[i+1]} ${m.faces[i+2]}\n`;
+ download(`example_mesh_${S.selected}.ply`,s);};
+function exportPoints(kind){
+ const t=views[S.selected].target;let s='';
+ if(kind==='obj'){s='# point cloud relief demo prosedural Shap-E CSL (tanpa face)\n';
+  for(let i=0;i<t.n;i++)s+=`v ${t.pos[i*3].toFixed(5)} ${t.pos[i*3+1].toFixed(5)} ${t.pos[i*3+2].toFixed(5)} ${t.col[i*3].toFixed(3)} ${t.col[i*3+1].toFixed(3)} ${t.col[i*3+2].toFixed(3)}\n`;}
+ else{s=`ply\nformat ascii 1.0\ncomment point cloud relief demo prosedural Shap-E CSL\nelement vertex ${t.n}\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n`;
+  for(let i=0;i<t.n;i++)s+=`${t.pos[i*3].toFixed(5)} ${t.pos[i*3+1].toFixed(5)} ${t.pos[i*3+2].toFixed(5)} ${Math.round(t.col[i*3]*255)} ${Math.round(t.col[i*3+1]*255)} ${Math.round(t.col[i*3+2]*255)}\n`;}
+ download(`example_mesh_${S.selected}.${kind}`,s);
+}
+
+/* ---------- UI wiring ---------- */
+const chips=$('chips');
+for(const k of TEXT_KEYS){const b=document.createElement('button');
+ b.textContent='"'+SHAPES[k].prompt+'"';b.dataset.k=k;
+ b.onclick=()=>setShape(k);chips.appendChild(b);}
+function submitPrompt(){
+ const key=resolvePrompt($('promptInput').value.trim());
+ if(!key){showErr(`Prompt "${$('promptInput').value.trim()}" di luar 10 pemetaan prosedural demo ini. Model asli text300M bisa menyampling prompt bebas — demo tidak akan mengarang bentuknya. Pilih chip prompt resmi atau kata kunci (avocado, banana, spaceship, cupcake, tree, boot, penguin, ube, bowl, shark).`);return;}
+ hideErr();setShape(key);
+}
+$('runCell').onclick=submitPrompt;
+$('promptInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitPrompt();});
+$('runCellImg').onclick=()=>run();
+$('runCellEnc').onclick=()=>run();
+$('runAll').onclick=()=>S.tab==='text'?submitPrompt():run();
+let gTimer=null;
+$('guidance').addEventListener('input',e=>{
+ S.guidance=+e.target.value;$('gVal').textContent=S.guidance.toFixed(1);syncCells();
+ clearTimeout(gTimer);gTimer=setTimeout(()=>{if(S.step>=64)rebuildAll();},160);});
+$('modeNerf').onclick=()=>{S.mode='nerf';applyMode();syncCells();syncStats();};
+$('modeStf').onclick=()=>{S.mode='stf';applyMode();syncCells();syncStats();};
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{
+ S.size=+b.dataset.size;applySize();syncCells();syncStats();});
+function syncPanBtn(){$('panBtn').textContent=S.pan?'⏸ pan 20 kamera':'▶ pan 20 kamera';
+ $('panBtn').setAttribute('aria-pressed',S.pan);}
+$('panBtn').onclick=()=>{S.pan=!S.pan;S.thetaOff=0;syncPanBtn();};
+function setTab(tab){
+ S.tab=tab;const def=TABDEF[tab];S.custom=null;S.shape=def.shape;
+ S.mode=def.mode;S.size=def.size;
+ if(def.guidance!==null){S.guidance=def.guidance;$('guidance').value=def.guidance;
+  $('gVal').textContent=def.guidance.toFixed(1);}
+ $('gNote').textContent=tab==='image'?'(gambar resmi 3.0 — teks 15.0; jangan tertukar)'
+   :'(teks resmi 15.0 — gambar 3.0; jangan tertukar)';
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ $('textControls').hidden=tab!=='text';
+ $('imageControls').hidden=tab!=='image';
+ $('encodeControls').hidden=tab!=='encode';
+ $('guidanceRow').style.display=tab==='encode'?'none':'';
+ if(tab==='text')$('promptInput').value=SHAPES[S.shape].prompt;
+ document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.shape));
+ applySize();syncCells();hideErr();
+ S.step=64;rebuildAll();applyMode();
+ setProgress(tab==='encode'?3:64,tab==='encode'?3:64,tab==='encode'?'encode':'sample_latents karras_steps');
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+
+/* ---------- Loop render: pan 100 ms/frame persis gif_widget ---------- */
+let lastPan=performance.now();
+function frame(now){
+ if(!qs.get('freeze'))requestAnimationFrame(frame); /* freeze: render sekali untuk capture deterministik */
+ if(S.pan&&now-lastPan>=100){lastPan=now;S.cam=(S.cam+1)%20;syncStats();}
+ for(const v of views){placeCamera(v);v.renderer.render(v.scene,v.camera);}
+}
+buildViews();
+setTab(S.tab);
+if(qs.get('prompt')&&SHAPES[qs.get('prompt')]&&S.tab==='text')setShape(qs.get('prompt'),false);
+if(qs.get('mode')){S.mode=qs.get('mode');applyMode();syncCells();}
+if(qs.get('size')){S.size=+qs.get('size');applySize();syncCells();}
+S.cam=qs.get('cam')?+qs.get('cam')%20:0;
+select(S.selected);syncPanBtn();
+if(qs.get('step')!==null){S.step=Math.max(0,Math.min(64,+qs.get('step')));applyStep();applyMode();
+ setProgress(S.step,64,'sample_latents karras_steps');}
+syncStats();
+requestAnimationFrame(frame);
+window.__shapE={S,views,THREE,
+ setCam:i=>{S.cam=i%20;},setStep:n=>{S.step=n;applyStep();applyMode();},
+ setMode:m=>{S.mode=m;applyMode();},select,
+ stats:()=>views.map(v=>v.stats)};
 </script></body></html>
