@@ -86,3 +86,37 @@ Caption "leaked prompt" adalah klaim postingan, bukan fakta terverifikasi.
 Audit 2026-12-15: demo lama memuat 5 em dash padahal mengklaim tanpa em dash; demo + wrapper diperbaiki jadi 0 em dash, log tidak lagi auto-jalan berulang dengan jam palsu (jalan sekali, 9 baris, tanpa autoplay).
 
 Status fidelitas: `1:1 dengan deviasi tercatat`.
+
+## Bangun ulang demo histori gelombang 2 (2026-12-16)
+
+Demo lama divonis pajangan: lima kartu statis dan putar log 9 baris kalengan, angka
+kalibrasinya persis tetapi tidak ada aturan yang dijalankan dan bar visualnya karangan.
+Demo baru (36.443 byte, 0 em dash, 0 en dash) menjalankan aturan skill secara nyata di
+browser dengan fixture fiktif generik:
+
+- Mode PREPARE tujuh pertanyaan setup hidup, jawaban belum diputuskan sah, bukti yang
+  terpengaruh dihitung.
+- Dashboard lima view (Decisions, Missed Setups, Execution, Drift, Incidents) terisi
+  dari vonis panel, klik temuan membuka record sumber.
+- Lima observer deterministik yang bisa diubah inputnya: auditor (RULES_FOLLOWED atau
+  DIVERGENCE plus kondisi pertama menyimpang), hunter (SCHEDULING_GAP sampai
+  UNOBSERVABLE), fill analyst (VWAP, atribusi pra/pasca-quote, tanda sell dibalik,
+  partial fill), drift monitor (BASELINE_PENDING, COVERAGE_DULU, DRIFT_TERDETEKSI),
+  failure investigator lewat insiden bersama candle telat dengan slider, deadline,
+  mode handler lama/baru, dan duplikat.
+- Event store append-only di memori halaman: 8 event fixture, replay dua kali hash
+  temuan identik tanpa baris ekstra, duplikat ditolak per event_id, ekspor redacted.
+- Pagar wewenang yang bisa dicoba dilanggar (place/cancel/sign/ubah parameter/deploy
+  ditolak tercatat) dan eksperimen yang butuh persetujuan manusia. Tanpa kolom
+  seed/secret, tanpa klaim profit.
+- Acceptance 9 tes dijalankan nyata memakai fungsi yang sama; mode `?uji=1` di
+  Chromium headless menghasilkan 9/9 lolos dengan default persis kalibrasi skill
+  (RULES_FOLLOWED, SCHEDULING_GAP, total 5,50, COVERAGE_DULU, CHECKPOINT_ERROR).
+
+Deviasi tersisa: bukan layanan Python plus SQLite yang dispesifikasikan skill, bukan
+lima sesi agen LLM, kontrak event hanya sebagian kolom, field meme coin Solana dan
+metrik drift selain rate tidak dihitung, alert/review mingguan/filter/adapter bot
+nyata tidak didemokan. Bukti sebelum/sesudah dan tabel banding lengkap di
+`docs/screenshots/histori-gelombang2/hist-skill-trading-bot-observers/BANDING.md`.
+Screenshot demo diperbarui 1440x900. Katalog tidak diedit di gelombang ini, integrasi
+field oleh koordinator.

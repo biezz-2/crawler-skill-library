@@ -18,3 +18,31 @@ CC0 Kenney (atribusi sukarela "Kenney kenney.nl"); video milik Maringai, jangan 
 ## Tidak terverifikasi / deviasi
 Tanpa musik/SFX. Pelafalan "refrigeran" (ASR: referijaran ±6,66/16,24/30,52/39,62) dan "karet" (karat ±63,26) belum didengar Maringai — wajib tonton/dengar penuh sebelum publikasi. Cacat diterima: subjek kecil di shot lebar, interior satu rak, can terbaca panci oranye.
 Status fidelitas: 1:1 dengan deviasi tercatat (frame still asli di demo, video tidak disalin).
+
+## Bangun ulang demo histori gelombang 2 (2026-12-16)
+
+Final diverifikasi ulang: `kulkas_final.mp4` 36.612.530 byte, SHA-256
+`34ff6898830388dc1a6258e22bf37b024f7c701eb97e7f4a8570e563ffa0255f` (cocok
+PRODUCTION_RECORD), 1080×1920@30, 70,267 dtk. Status tidak berubah:
+**menunggu vonis Maringai, belum dipublish**, pelafalan refrigeran/karet
+belum terverifikasi telinga, tanpa musik/SFX.
+
+Demo lama diganti: banner status menunggu vonis di atas; storyboard player
+frame asli 9:16 per scene (ekstrak final, 360×640, detik kata kunci
+S01 t=3,90 … S15 t=67,60) dengan sorotan kata sinkron `words.json` 175 kata
+dan kata kunci `keywords.txt`; timeline 15 segmen sebanding rentang narasi;
+storyboard 15 kartu teks persis `script.txt`; peta komponen ke scene
+menggantikan SVG generik; checklist titik cek vonis lokal. Caption kartu
+karangan demo lama (timer 620 ms, "Ia cuma" bukan narasi) dibuang.
+
+`demos/hist-kulkas-video/example.mp4`: cuplikan asli 0–15,00 dtk (S01–S03)
+dari final, 540×960@30, AAC 96 kbps, 661.340 byte, SHA-256
+`35410d83d44bbfa4c306124e9728d50401f6962f8e04ad50282d31e501b20860` —
+termasuk "refrigeran" pertama ±6,66 dtk untuk dicek telinga. Berlabel
+cuplikan; video penuh tidak disalin ke repo dan tidak dipublish ke mana pun.
+
+Banding + bukti screenshot: `docs/screenshots/histori-gelombang2/hist-kulkas-video/BANDING.md`.
+Deviasi: frame diam per scene (gerak kamera tidak ditiru), hanya 15 dtk
+pertama bisa diputar, storyboard bisu, default 2× berlabel demo (1× persis
+tersedia), token sorotan tanpa tanda baca. Fidelitas tetap
+**1:1 dengan deviasi tercatat**.

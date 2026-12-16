@@ -5,19 +5,27 @@
 *{box-sizing:border-box}body{margin:0;background:#0d2226;color:#eef6f5;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
 .wrap{max-width:1120px;margin:0 auto;padding:24px 22px 56px}
 .lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:#7fd8cf;font-weight:700}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0 6px;max-width:20em}h1 em{color:#FFD23F;font-style:normal}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.12;margin:8px 0 6px;max-width:22em}h1 em{color:#FFD23F;font-style:normal}
 .meta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9db8b4;word-break:break-all}
+.docchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.docchips span{font:12px ui-monospace,monospace;background:#12343a;border:1px solid #2b5a60;border-radius:99px;padding:5px 12px}
+.docchips b{color:#FFD23F;font-weight:700}
 .hero{display:grid;grid-template-columns:300px 1fr;gap:32px;margin-top:22px;align-items:start}
-.frame{position:relative;aspect-ratio:9/16;border:2px solid #7fd8cf;border-radius:18px;background:linear-gradient(#145a57,#0b3b3a);box-shadow:0 24px 50px #0008;overflow:hidden}
-.frame .zone{position:absolute;left:8%;right:8%;border:1.5px dashed #ffffff88;border-radius:10px}
-.frame .subjek{top:15%;height:45%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#dff3ef;text-align:center;padding:8px}
-.frame .subjek b{font-size:19px}.frame .subjek span{font:11px ui-monospace,monospace;color:#a9d8d2}
-.frame .capzone{top:63%;height:11%;border-color:#FFD23F;display:flex;align-items:center;justify-content:center}
-.pill{background:#111;color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:99px;white-space:nowrap}.pill b{color:#FFD23F}
-.frame .ruler{position:absolute;left:8px;top:0;bottom:0;width:34px;font:9.5px ui-monospace,monospace;color:#a9d8d2}
-.frame .ruler i{position:absolute;left:0;font-style:normal}
-.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;font:11px ui-monospace,monospace;color:#dff3ef;background:#0009}
-.lede{font-size:16.5px;max-width:60ch;margin:2px 0 16px}
+.framebox{position:relative;aspect-ratio:9/16;border:2px solid #7fd8cf;border-radius:18px;overflow:hidden;background:#145a57;box-shadow:0 24px 50px #0008}
+.framebox img{width:100%;height:100%;object-fit:cover;display:block}
+.zone{position:absolute;left:4%;right:4%;border:1.5px dashed #ffffffcc;border-radius:8px;pointer-events:none}
+.zone i{position:absolute;top:-9px;left:8px;background:#0d2226;color:#fff;font:700 10px ui-monospace,monospace;padding:1px 7px;border-radius:99px;font-style:normal}
+.zone.subjek{top:15%;height:45%}
+.zone.cap{top:67%;height:3%;border-color:#FFD23F;min-height:14px}
+.zone.cap i{background:#FFD23F;color:#111}
+.framecap{font:11.5px ui-monospace,monospace;color:#9db8b4;margin-top:8px}
+.scrub{display:flex;align-items:center;gap:10px;margin-top:10px}
+.scrub input[type=range]{flex:1;accent-color:#FFD23F}
+.scrub b{font-family:ui-monospace,monospace;color:#FFD23F;min-width:34px}
+.scriptline{background:#12343a;border:1px solid #2b5a60;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:14.5px;min-height:66px}
+.scriptline .taglabel{font:700 10.5px ui-monospace,monospace;letter-spacing:.14em;color:#7fd8cf;display:block;margin-bottom:3px}
+.zonetoggle{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:10px;cursor:pointer}
+.lede{font-size:16.5px;max-width:62ch;margin:2px 0 16px}
 .jalur{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .kartu{background:#12343a;border:1px solid #2b5a60;border-radius:16px;padding:16px}
 .kartu.asli{border-color:#b45309}.kartu.adapt{border-color:#2f9e6e}
@@ -25,93 +33,273 @@ h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0 6px;max-width:20e
 .tag{font:700 10.5px ui-monospace,monospace;letter-spacing:.14em}.tag.blok{color:#fbbf24}.tag.ok{color:#4ade80}.tag.info{color:#7fd8cf}
 .gate{margin-top:12px;background:#451a03;border:1.5px dashed #f59e0b;border-radius:12px;padding:10px 14px;font-size:14px}
 .gate b{color:#FFD23F}
-h2{font-size:24px;margin:36px 0 12px}.redup{color:#9db8b4}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:24px;margin:38px 0 6px}.sub{color:#9db8b4;margin:0 0 14px;max-width:72ch;font-size:14.5px}
 button{font:inherit;cursor:pointer;border:1.5px solid #7fd8cf;background:transparent;color:#eef6f5;border-radius:99px;padding:8px 18px;font-weight:700}
 button.aktif{background:#FFD23F;border-color:#FFD23F;color:#111}
+button:disabled{opacity:.38;cursor:not-allowed}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;color:#9db8b4;margin-bottom:4px}
+.field input,.field select{width:100%;background:#0d2226;color:#eef6f5;border:1.5px solid #2b5a60;border-radius:10px;padding:9px 12px;font:15px ui-monospace,monospace}
+.presetrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.hasil{font-family:ui-monospace,monospace;font-size:14px}
+.hasil div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #2b5a60}
+.hasil b{color:#FFD23F;text-align:right}
+.hasil .total{font-size:16px}.hasil .batas b{color:#fbbf24}
+.gatestatus{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14.5px;border:1.5px dashed #f59e0b;background:#451a03}
+.gatestatus.lolos{border-color:#2f9e6e;background:#0c2e22}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14.5px;cursor:pointer}
+.checkrow input{margin-top:3px;accent-color:#FFD23F;width:17px;height:17px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 12px;border-bottom:1px solid #2b5a60;text-align:left;vertical-align:top}
+th{font:700 11px ui-monospace,monospace;letter-spacing:.12em;color:#7fd8cf}
+td.num{font-family:ui-monospace,monospace;color:#FFD23F;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.pillstatus{font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.pillstatus.blok{background:#451a03;color:#fbbf24}.pillstatus.ok{background:#0c2e22;color:#4ade80}.pillstatus.info{background:#123a44;color:#7fd8cf}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .pipe{display:flex;flex-wrap:wrap}
-.tahap{flex:1;min-width:128px;background:#12343a;border:1.5px solid #2b5a60;padding:13px 10px;text-align:center;cursor:pointer;position:relative}
+.tahap{flex:1;min-width:126px;background:#12343a;border:1.5px solid #2b5a60;padding:13px 10px;text-align:center;cursor:pointer;color:#eef6f5;border-radius:0}
 .tahap:first-child{border-radius:14px 0 0 14px}.tahap:last-child{border-radius:0 14px 14px 0}
 .tahap b{display:block;font-size:14.5px}.tahap span{font-size:11.5px;color:#9db8b4}
 .tahap.aktif{background:#14655a;border-color:#7fd8cf}.tahap.aktif span{color:#c8ece5}
 .tahap.gate-step{border-color:#f59e0b;background:#3a2408}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{padding:9px 12px;border-bottom:1px solid #2b5a60;text-align:left}th{font:700 11px ui-monospace,monospace;letter-spacing:.12em;color:#7fd8cf}
-td.num{font-family:ui-monospace,monospace;color:#FFD23F}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.temuan{cursor:pointer}.temuan .isi{display:none;margin-top:8px;font-size:14px;color:#cfe0dc}.temuan.buka .isi{display:block}
-footer{margin-top:36px;border-top:1px solid #2b5a60;padding-top:12px;font-size:13px;color:#9db8b4}
+code{font-family:ui-monospace,monospace;font-size:13px;color:#a9d8d2;word-break:break-all}
+.progress{height:12px;background:#0d2226;border:1px solid #2b5a60;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:#FFD23F;width:0;transition:width .25s}
+textarea{width:100%;min-height:150px;background:#0d2226;color:#eef6f5;border:1.5px solid #2b5a60;border-radius:12px;padding:12px;font:13px ui-monospace,monospace}
+footer{margin-top:38px;border-top:1px solid #2b5a60;padding-top:12px;font-size:13px;color:#9db8b4}
 a{color:#FFD23F}
-@media(max-width:860px){.hero,.jalur,.grid2{grid-template-columns:1fr}.frame{max-width:300px;margin:auto;width:100%}}
+@media(max-width:860px){.hero,.jalur,.grid2,.calc{grid-template-columns:1fr}.framecol{max-width:300px;margin:auto;width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
-<header><div class="lbl">HISTORI · AUDIT KIT v1.1.0 · TANPA MENJALANKAN KODE ZIP</div>
+<header><div class="lbl">HISTORI · AUDIT KIT v1.1.0 · TANPA MENJALANKAN KODE ZIP · 2026-12-13</div>
 <h1>Audit Skill 3D Engineering Video: jalur asli terblokir, <em>adaptasi lokal dipilih</em></h1>
-<div class="meta">path asli: ~/workspace/blender-3d-engineering-video · AUDIT_SKILL.md · ENV_CHECK.md · PLAN_OPTIONS.md</div></header>
+<div class="meta">path asli: ~/workspace/blender-3d-engineering-video</div>
+<div class="docchips">
+<span><b>AUDIT_SKILL.md</b> 13.356 B · sha256 2994f76a…</span>
+<span><b>ENV_CHECK.md</b> 8.688 B · sha256 0491b50f…</span>
+<span><b>PLAN_OPTIONS.md</b> 19.622 B · sha256 132e509f…</span>
+</div></header>
 
 <section class="hero">
-<figure class="frame" aria-label="Diagram terukur frame vertikal 1080 kali 1920">
-<div class="zone subjek"><b>SUBJEK 3D</b><span>zona 15–60% tinggi<br>adegan Blender dari kode<br>cutaway engineering berlabel</span></div>
-<div class="zone capzone"><span class="pill">caption <b>kata-per-kata</b></span></div>
-<div class="ruler"><i style="top:14%">15%</i><i style="top:59%">60%</i><i style="top:67%">67–70%</i></div>
-<figcaption>frame 1080×1920 · 30fps · 60–75 dtk · diagram terukur, bukan frame render</figcaption></figure>
+<div class="framecol">
+<figure class="framebox" style="margin:0">
+<img id="frameImg" src="frames/S01.jpg" alt="Still preview asli adegan kulkas dari job adaptasi lokal">
+<div class="zone subjek" id="zoneSubjek"><i>SUBJEK 15–60%</i></div>
+<div class="zone cap" id="zoneCap"><i>CAPTION 67–70%</i></div>
+</figure>
+<div class="scrub"><b id="frameId">S01</b><input type="range" id="frameRange" min="1" max="15" step="1" value="1" aria-label="Geser still S01 sampai S15"><span class="meta">/ S15</span></div>
+<div class="scriptline"><span class="taglabel" id="frameLabel">TANPA LABEL (HOOK)</span><span id="frameScript"></span></div>
+<label class="zonetoggle"><input type="checkbox" id="zoneToggle" checked> Tampilkan zona terukur kit di atas frame asli</label>
+<p class="framecap">Still preview bersih asli 540×960 (tanpa caption terbakar; caption dibakar tahap encode) dari job adaptasi opsi B kulkas, entri <a href="../hist-kulkas-video/">hist-kulkas-video</a> — bukan render slug audit ini. Model hero Kenney Furniture/Food Kit CC0; kode hanya pipa/label/caption. Zona = target kit, bukan klaim frame lolos.</p>
+</div>
 <div>
-<p class="lede">Kit kiriman membuat explainer engineering vertikal: adegan Blender dari kode (<span style="font-family:ui-monospace,monospace">bpy==5.3.0</span>, Python 3.13), narasi AI, caption kata-per-kata di 67–70% tinggi, encode H.264 BT.709 −14 LUFS, tanpa musik/SFX. Audit membaca zip tanpa menjalankan kodenya, mengecek lingkungan, lalu menyusun rencana.</p>
+<p class="lede">Kit kiriman membuat explainer engineering vertikal: adegan Blender dari kode (<code>bpy==5.3.0</code>, Python 3.13), narasi AI, caption kata-per-kata di 67–70% tinggi, encode H.264 BT.709 −14 LUFS, tanpa musik/SFX. Audit membaca zip tanpa menjalankan kodenya, mengecek lingkungan, lalu menyusun tiga opsi. Geser still di kiri: itu bukti jalur adaptasinya benar-benar dieksekusi sesudah audit.</p>
 <div class="jalur">
 <div class="kartu asli"><span class="tag blok">JALUR ASLI · TERBLOKIR</span><h3>Higgsfield + Cycles sewaan</h3>
-<p>Suara ElevenLabs v4 (Cillian EN / Marcus ID, ±0,47 kredit/100 karakter) + render Cycles+OptiX 64spp di GPU L40S sewaan (71 kredit/jam). Estimasi ±70 dtk: 72–84 kredit GPU + 6–12 suara. Higgsfield tidak ada di OmniGate dan tidak ada kredit disetujui.</p></div>
+<p>Suara ElevenLabs v4 (Cillian EN / Marcus ID, ±0,47 kredit/100 karakter) + Cycles+OptiX 64spp di GPU L40S sewaan (71 kredit/jam). Higgsfield tidak ada di OmniGate (<code>search_tools</code> kosong) dan tidak ada kredit disetujui.</p></div>
 <div class="kartu adapt"><span class="tag ok">ADAPTASI · DIPILIH</span><h3>Lokal Eevee, nol kredit</h3>
-<p>Model CC0 berlisensi nyata, narasi Gemini Kore via 9Router, render Eevee di biezz-pc (Blender 5.3, RTX 3050) per segmen setelah benchmark. Deviasi sadar: Eevee ≠ Cycles (transparansi/bayangan beda). Hasilnya dieksekusi di entri <a href="../hist-kulkas-video/">hist-kulkas-video</a>.</p></div>
+<p>Model CC0 berlisensi nyata, narasi Gemini Kore via 9Router, render Eevee di biezz-pc (Blender 5.3, RTX 3050) per segmen setelah benchmark. Deviasi sadar: Eevee ≠ Cycles (transparansi/bayangan beda).</p></div>
 </div>
-<div class="gate">⛔ <b>Gerbang kredit ±1,6× estimasi</b> — titik berhenti wajib: produksi tidak jalan sebelum batas kredit disetujui manusia. Di jalur lokal gerbang ini jadi persetujuan benchmark + still sebelum render penuh.</div>
+<div class="gate">⛔ <b>Gerbang kredit ±1,6× estimasi</b> — produksi berbayar tidak jalan sebelum batas disetujui manusia. Di bawah gerbang ini dihitung dan ditegakkan, bukan cuma ditulis.</div>
 </div></section>
 
-<h2>Pipeline: asli vs adaptasi</h2>
+<h2>1 · Kalkulator gerbang kredit (rumus kit persis)</h2>
+<p class="sub">Rumus dari AUDIT_SKILL.md §4: menit box ≈ frame ÷ fps-render ÷ 60 + 15; GPU L40S 71 kredit/jam; suara 0,47 kredit/100 karakter/take; batas persetujuan ±1,6× estimasi. Harga Nov 2026, belum dicek ulang — tool harga gratisnya ikut tidak tersedia.</p>
+<div class="presetrow">
+<button data-preset="A">Opsi A · kolam renang 68,4 dtk</button>
+<button data-preset="B" class="aktif">Opsi B · kulkas ±67 dtk (dipilih)</button>
+<button data-preset="C">Opsi C · topik sendiri ±70 dtk</button>
+</div>
+<div class="calc">
+<div class="kartu">
+<div class="field"><label for="inDurasi">Durasi target (detik, format kit 60–75)</label><input id="inDurasi" type="number" min="10" max="300" step="0.1" value="67"></div>
+<div class="field"><label for="inKarakter">Karakter naskah (opsi B persis: 1.202)</label><input id="inKarakter" type="number" min="0" step="1" value="1202"></div>
+<div class="field"><label for="inTake">Take suara disiapkan (kit: maks 2 tanpa bertanya)</label><input id="inTake" type="number" min="1" max="5" step="1" value="2"></div>
+<div class="field"><label for="inFps">Kecepatan render L40S (frame/detik total, 3 proses)</label>
+<select id="inFps"><option value="0.74" selected>0,74 — scene biasa</option><option value="0.6">0,60 — bake-per-frame / banyak kurva</option></select></div>
+<label class="checkrow"><input type="checkbox" id="inHiggs"> Higgsfield terhubung di OmniGate <span class="tag blok">(cek 2026-12-13: TIDAK)</span></label>
+<label class="checkrow"><input type="checkbox" id="inSetuju"> Saya menyetujui batas kredit di kanan untuk satu job ini</label>
+</div>
+<div class="kartu">
+<div class="hasil" id="hasil"></div>
+<div class="gatestatus" id="gateStatus"></div>
+<button id="btnProduksi" disabled style="margin-top:14px">Mulai produksi berbayar</button>
+<p class="sub" style="margin:10px 0 0" id="gateHint"></p>
+</div>
+</div>
+
+<h2>2 · Tiga contoh bawaan: estimasi rumus vs kredit nyata</h2>
+<p class="sub">Kenapa gerbang 1,6× ada: contoh kolam renang menghabiskan 148,95 kredit (audisi + 2 take, 1 render dibuang, 1 re-render parsial) — jauh di atas estimasi sekali-jalan rumus yang sama. Rasio dihitung langsung dari angka audit.</p>
+<div class="kartu tblwrap"><table>
+<tr><th>Contoh</th><th>Durasi / frame</th><th>Scene</th><th>Estimasi rumus*</th><th>Kredit nyata</th><th>Rasio</th></tr>
+<tbody id="contohBody"></tbody></table>
+<p class="sub" style="margin:10px 0 0">*Estimasi GPU rumus kit + suara nyata contoh itu; bukan angka dokumen. Septic di bawah estimasi (sekali render, script pra-kit 902 baris/710 objek), CR-V 262.404 key bake-per-frame.</p></div>
+
+<h2>3 · Cek lingkungan 2026-12-13 (ENV_CHECK.md)</h2>
+<p class="sub">Read-only: tidak ada render, instalasi, atau kredit dibelanjakan saat cek. Saring per status.</p>
+<div class="tabs" id="envTabs">
+<button data-filter="semua" class="aktif">Semua</button><button data-filter="ok">Lolos / ada</button>
+<button data-filter="blok">Terblokir / tidak ada</button><button data-filter="info">Belum terbukti</button>
+</div>
+<div class="kartu tblwrap"><table><tr><th>Prasyarat</th><th>Status</th><th>Bukti cek</th></tr><tbody id="envBody"></tbody></table></div>
+
+<h2>4 · Pipeline: asli vs adaptasi</h2>
 <div class="tabs"><button id="tabAsli" class="aktif">Pipeline asli kit</button><button id="tabAdapt">Pipeline adaptasi lokal</button></div>
 <div class="pipe" id="pipe"></div>
 <div class="kartu" id="pipeDetail" style="margin-top:14px"></div>
 
-<h2>Tiga contoh bawaan kit</h2>
-<div class="kartu"><table><tr><th>Contoh</th><th>Durasi</th><th>Kredit terpakai</th></tr>
-<tr><td>Septic tank</td><td class="num">66 dtk</td><td class="num">48,09</td></tr>
-<tr><td>Kolam renang</td><td class="num">68,4 dtk</td><td class="num">148,95</td></tr>
-<tr><td>CR-V</td><td class="num">75,9 dtk</td><td class="num">117,34</td></tr></table>
-<p class="redup" style="margin:10px 0 0">Angka kredit harga Nov 2026 dari dokumen audit, belum dicek ulang. Sebaran contoh menunjukkan kenapa gerbang ±1,6× ada: biaya nyata bisa jauh di atas estimasi.</p></div>
+<h2>5 · Temuan keamanan kode zip (file:baris)</h2>
+<p class="sub">Tidak ditemukan kredensial hardcoded atau pola berbahaya tersembunyi (grep bersih). Yang ada terlihat dan sesuai fungsi — tapi tetap harus disadari sebelum menjalankan scene dari sumber tak tepercaya.</p>
+<div class="kartu tblwrap"><table><tr><th>Pola</th><th>Lokasi</th><th>Penilaian audit</th></tr>
+<tr><td><code>exec(open(...).read())</code></td><td><code>pool_video.py:12-13</code>, <code>scene_template.py:17-18</code>, <code>scene_check.py:16</code></td><td>Arsitektur kit: scene mengeksekusi <code>explainer_kit.py</code> lokal. Aman selama file lokal tidak diganti pihak lain.</td></tr>
+<tr><td>Pipe-to-shell</td><td><code>kit/box/setup.sh:8</code></td><td><code>curl https://astral.sh/uv/install.sh | sh</code> — hanya box GPU sewaan sekali pakai, tetap pola yang harus disadari.</td></tr>
+<tr><td>Upload URL presigned</td><td><code>kit/box/up.sh:3</code></td><td>URL sekali pakai ±1 jam = rahasia sementara di <code>urls.sh</code>, dihapus <code>after.sh</code>. Jalur lokal menghilangkan risiko ini.</td></tr>
+<tr><td>Unduh font + clone repo penulis</td><td><code>newjob.sh:10</code>, <code>SKILL.md:41</code></td><td>Baloo2 dari google/fonts; sandbox mengambil kit via <code>git clone</code> repo publik penulis — kode yang jalan versi repo, bukan zip ini.</td></tr>
+<tr><td><code>rm -rf</code> terbatas</td><td><code>selftest.sh:6</code>, <code>rerender.sh:17</code></td><td>Folder argumen / folder cek frame. Jangan beri argumen path sembarangan.</td></tr>
+<tr><td>Kematangan</td><td>dokumen kit sendiri</td><td>Baru 3 video, hanya #3 memakai workflow penuh; v1.1 baru teruji CPU; tanpa test suite selain <code>selftest.sh</code>. Lisensi GPL-3.0-or-later, © 2026 David Alfa Sunarna — kit tidak diredistribusi dari repo ini.</td></tr>
+</table></div>
 
-<h2>Temuan audit</h2><div class="grid2" id="findings"></div>
-<p class="redup">Opsi rencana: <b>A</b> buat ulang contoh kolam renang · <b>B</b> video baru Bahasa Indonesia (kulkas, rekomendasi utama, dipilih) · <b>C</b> topik dari Maringai sendiri. Deliverable kit: final + clean master tanpa caption/suara + script scene + naskah/fact-check + production record. Lisensi folder skill GPL v3; kit tidak diredistribusi dari repo ini.</p>
-<footer>Demo rekonstruksi interaktif dari dokumen audit nyata Maringai. Bukan berkas aslinya; buka path di atas untuk artefak penuh.</footer>
+<h2>6 · Checklist keputusan (PLAN_OPTIONS.md §3)</h2>
+<p class="sub">Satu pesan persetujuan cukup bila semua poin disebut. Centang untuk menyusun ringkasan keputusan; opsi mengikuti preset kalkulator di atas.</p>
+<div class="kartu">
+<div id="checklist"></div>
+<div class="progress"><i id="checkBar"></i></div>
+<p class="sub" id="checkCount" style="margin:0 0 12px"></p>
+<textarea id="ringkasan" readonly aria-label="Ringkasan keputusan"></textarea>
+<button id="btnSalin" style="margin-top:12px">Salin ringkasan</button> <span class="sub" id="salinStatus"></span>
+</div>
+
+<footer>Demo rekonstruksi interaktif dari tiga dokumen audit nyata Maringai (path di atas). Still frame: job kulkas adaptasi, model Kenney CC0 (kredit sukarela: Kenney / kenney.nl). Angka kredit harga Nov 2026 belum dicek ulang; Eevee ≠ Cycles adalah deviasi tercatat. Bukan berkas aslinya.</footer>
 </div><script>
-const ASLI=[['Setup','bpy==5.3.0 · selftest','Pasang Blender Python bpy==5.3.0 + Python 3.13 + pillow/numpy, jalankan selftest kit sebelum apa pun.'],
-['⛔ Gerbang kredit','batas ±1,6× estimasi','Estimasi kredit dihitung dulu; batas persetujuan ±1,6× estimasi wajib disetujui manusia sebelum suara/render berbayar jalan.',1],
-['Suara','ElevenLabs v4','Narasi ElevenLabs v4 (Cillian EN / Marcus ID, ±0,47 kredit/100 karakter); timing kata dikunci faster-whisper ke words.json.'],
-['Preview','still · contact sheet','Preview still berlapis, contact sheet, motion strip, dan scene_check.py sebelum render mahal.'],
-['Render','Cycles L40S sewaan','Cycles+OptiX 64spp+denoise di GPU L40S Higgsfield (71 kredit/jam), upload lewat URL presigned.'],
-['Encode','scan frame · −14 LUFS','Scan frame hasil render, encode H.264 BT.709 −14 LUFS, tanpa musik/SFX.'],
-['Laporan','clean master · kredit','Clean master tanpa caption/suara + laporan kredit terpakai vs batas + production record.']];
-const ADAPT=[['Skrip','fact-check dulu','Skrip Bahasa Indonesia 60–75 detik ditulis dan dicek faktanya; klaim terlalu mutlak dilunakkan.'],
-['Model CC0','lisensi nyata','Model utama unduhan CC0/CC-BY, bukan buatan kode/AI slop. Kode hanya animasi, kamera, label, caption, diagram.'],
-['Narasi','Gemini TTS Kore','Suara Kore lewat 9Router; timing kata dikunci transkrip faster-whisper lokal, bukan ditebak.'],
-['Animasi','Eevee biezz-pc','Adegan di Blender biezz-pc (RTX 3050); still per baris disetujui dulu. Eevee ≠ Cycles: deviasi tercatat.'],
-['Render','lokal per segmen','Benchmark dulu, lalu render lokal per segmen tanpa kredit. Angka hasil job ada di entri hist-kulkas-video, bukan di slug audit ini.'],
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const q=new URLSearchParams(location.search);
+
+/* --- Still asli S01-S15: baris skrip + label persis PLAN_OPTIONS.md §2 --- */
+const FRAMES=[
+['TANPA LABEL (HOOK)','Kulkasmu sebenarnya tidak membuat dingin. Ia hanya memindahkan panas, dari dalam ke luar.'],
+['REFRIGERAN','Di dalamnya ada refrigeran yang terus berputar, berubah wujud, lalu kembali lagi.'],
+['KOMPRESOR','Perjalanan mulai di kompresor, jantung hitam di bagian bawah kulkas.'],
+['GAS PANAS · TEKANAN TINGGI','Kompresor menekan gas refrigeran sampai tekanannya naik, dan gas itu jadi panas.'],
+['KONDENSOR','Lalu gas panas mengalir ke kondensor, yang membuang panasnya ke udara ruangan.'],
+['PANAS DIBUANG','Di sinilah sisi kulkas terasa hangat. Panas dari makananmu sedang dibuang.'],
+['CAIRAN BERTEKANAN TINGGI','Setelah melepas panas, refrigeran mengembun menjadi cairan bertekanan tinggi.'],
+['PIPA KAPILER','Kemudian ia dipaksa lewat celah sangat sempit: katup ekspansi atau pipa kapiler.'],
+['TEKANAN JATUH · SANGAT DINGIN','Tekanannya jatuh mendadak, dan refrigeran itu berubah menjadi sangat dingin.'],
+['EVAPORATOR','Campuran dingin ini masuk ke evaporator, pipa di dalam ruang kulkas dan freezer.'],
+['MENYERAP PANAS','Di sana ia menyerap panas dari makanan, lalu mendidih dan kembali menjadi gas.'],
+['SIKLUS BERULANG','Gas itu disedot lagi oleh kompresor, dan siklusnya berulang selama kulkas menyala.'],
+['SENSOR SUHU','Saat suhu sudah cukup dingin, sensor mematikan kompresor. Saat menghangat, ia menyala lagi.'],
+['RUANG BUANG PANAS · KARET PINTU RAPAT','Makanya kulkas butuh ruang untuk membuang panas, dan karet pintunya harus selalu rapat.'],
+['KURIR PANAS','Jadi kulkas bukan mesin pembuat dingin. Ia kurir panas, yang bekerja tanpa henti.']];
+function setFrame(n){n=Math.min(15,Math.max(1,n));const id='S'+String(n).padStart(2,'0');
+$('frameImg').src='frames/'+id+'.jpg';$('frameId').textContent=id;$('frameRange').value=n;
+$('frameLabel').textContent=FRAMES[n-1][0];$('frameScript').textContent=id+' · '+FRAMES[n-1][1];}
+$('frameRange').addEventListener('input',e=>setFrame(+e.target.value));
+$('zoneToggle').addEventListener('change',e=>{$('zoneSubjek').style.display=$('zoneCap').style.display=e.target.checked?'':'none';});
+
+/* --- Kalkulator gerbang kredit --- */
+const PRESET={A:{durasi:68.4,karakter:1277,take:2,fps:'0.74',nama:'Opsi A — buat ulang kolam renang (karakter turunan ±6 kredit/take di PLAN)'},
+B:{durasi:67,karakter:1202,take:2,fps:'0.74',nama:'Opsi B — kulkas baru, 15 baris · 178 kata · ±411 suku kata (dipilih)'},
+C:{durasi:70,karakter:1300,take:2,fps:'0.74',nama:'Opsi C — topik sendiri, contoh tengah rentang 60–75 dtk'}};
+let opsiAktif='B';
+function hitung(){const d=parseFloat($('inDurasi').value)||0,k=parseFloat($('inKarakter').value)||0,
+t=Math.max(1,parseFloat($('inTake').value)||1),fps=parseFloat($('inFps').value);
+const frame=Math.round(d*30),menit=frame/fps/60+15,gpu=menit/60*71,suara=k/100*0.47*t,total=gpu+suara,batas=total*1.6;
+$('hasil').innerHTML=
+'<div><span>Frame @30fps</span><b>'+frame.toLocaleString('id-ID')+'</b></div>'+
+'<div><span>Menit box L40S (frame÷'+fmt(fps)+'÷60+15)</span><b>'+fmt(menit,1)+' mnt</b></div>'+
+'<div><span>Kredit GPU (71/jam)</span><b>'+fmt(gpu)+'</b></div>'+
+'<div><span>Kredit suara ('+t+' take × 0,47/100 kar)</span><b>'+fmt(suara)+'</b></div>'+
+'<div class="total"><span>Estimasi total</span><b>'+fmt(total)+' kredit</b></div>'+
+'<div class="batas"><span>Batas persetujuan ±1,6×</span><b>'+fmt(batas)+' kredit</b></div>';
+const higgs=$('inHiggs').checked,setuju=$('inSetuju').checked,btn=$('btnProduksi'),st=$('gateStatus');
+btn.disabled=!(higgs&&setuju);
+if(!higgs){st.className='gatestatus';st.innerHTML='⛔ <b>TERBLOKIR — Higgsfield tidak tersedia.</b> Persetujuan batas saja tidak membuka jalur ini; inilah keadaan nyata hasil cek 2026-12-13, jadi adaptasi lokal yang dipilih.';
+$('gateHint').textContent='Centang kotak Higgsfield hanya untuk mensimulasikan seandainya konektor itu terhubung.';}
+else if(!setuju){st.className='gatestatus';st.innerHTML='⛔ <b>BERHENTI DI GERBANG.</b> Skill mewajibkan persetujuan batas '+fmt(batas)+' kredit secara eksplisit sebelum kredit apa pun dibelanjakan.';
+$('gateHint').textContent='Persetujuan berlaku untuk satu job; proyeksi ulang wajib setelah test still dan 2–3 menit render pertama.';}
+else{st.className='gatestatus lolos';st.innerHTML='✅ <b>GERBANG LOLOS (simulasi).</b> Batas '+fmt(batas)+' kredit disetujui untuk satu job. Aturan keras tetap: proyeksi melewati batas → stop dan tanya; matikan box segera setelah file final terverifikasi.';
+$('gateHint').textContent='Di histori nyata tombol ini tidak pernah ditekan: tidak ada kredit Higgsfield yang dibelanjakan.';}
+return{total,batas};}
+['inDurasi','inKarakter','inTake','inFps','inHiggs','inSetuju'].forEach(id=>$(id).addEventListener('input',hitung));
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{opsiAktif=b.dataset.preset;
+document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('aktif',x===b));
+const p=PRESET[opsiAktif];$('inDurasi').value=p.durasi;$('inKarakter').value=p.karakter;$('inTake').value=p.take;$('inFps').value=p.fps;
+hitung();susunRingkasan();});
+$('btnProduksi').onclick=()=>{$('gateHint').textContent='Simulasi saja — demo ini tidak menyewa GPU dan tidak membelanjakan kredit apa pun.';};
+
+/* --- Tiga contoh: rasio dihitung --- */
+const CONTOH=[['#1 Septic System (EN)',66,'710 objek · script mandiri 902 baris · phrases',4.37,48.09,'0.74'],
+['#2 Kolam Renang (ID)',68.4,'834 objek · 14.240 key · cards Baloo 2',16.66,148.95,'0.74'],
+['#3 Mesin CR-V 1000 hp (ID)',75.9,'771 objek · 262.404 key bake · phrases',6.44,117.34,'0.6']];
+$('contohBody').innerHTML=CONTOH.map(([nama,d,scene,suara,nyata,fps])=>{
+const frame=Math.round(d*30),gpu=(frame/parseFloat(fps)/60+15)/60*71,est=gpu+suara,rasio=nyata/est;
+return '<tr><td><b>'+nama+'</b></td><td class="num">'+fmt(d,1)+' dtk · '+frame.toLocaleString('id-ID')+'</td><td>'+scene+'</td><td class="num">'+fmt(est)+'</td><td class="num">'+fmt(nyata)+'</td><td class="num" style="color:'+(rasio>1.6?'#fbbf24':'#4ade80')+'">'+fmt(rasio)+'×</td></tr>';}).join('');
+
+/* --- Cek lingkungan --- */
+const ENV=[['Higgsfield di OmniGate','blok','TERBLOKIR','search_tools "higgsfield" → [] kosong. generate_audio/sandbox_exec/gpu_rent tidak ada.'],
+['Sewa GPU','blok','TIDAK ADA','search "gpu rent" hanya 1 hasil tak relevan (skor 0,29).'],
+['Blender live biezz-pc','info','BELUM TERBUKTI','invoke_read get_objects_summary timeout ±47 dtk, tidak di-retry sesuai batas tugas.'],
+['VM Muse: bpy + Python 3.13','blok','TIDAK SIAP','Python 3.12.3, bpy ModuleNotFoundError, tanpa binary blender; PIL/numpy/ffmpeg ada.'],
+['OmniGate meta-tools','ok','LOLOS','7 meta-tools hidup, klien ADMIN; tier 0/1/2 + manage_server.'],
+['TTS pengganti 9Router','ok','ADA, BELUM DIUJI','9router::audio_speech tier 1 + list_audio_voices tier 0; voice ID/biaya belum terverifikasi saat cek.'],
+['Jalur headless biezz-pc','ok','ADA','server-ops::exec_command tier 1 → SSH render per segmen; invoke render panjang dilarang (limit ±30–45 dtk).']];
+function renderEnv(f){$('envBody').innerHTML=ENV.filter(e=>f==='semua'||e[1]===f)
+.map(([a,cls,st,b])=>'<tr><td><b>'+a+'</b></td><td><span class="pillstatus '+cls+'">'+st+'</span></td><td>'+b+'</td></tr>').join('');}
+document.querySelectorAll('#envTabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#envTabs button').forEach(x=>x.classList.toggle('aktif',x===b));renderEnv(b.dataset.filter);});
+renderEnv('semua');
+
+/* --- Pipeline --- */
+const ASLI=[['Setup','bpy==5.3.0 · selftest','Pasang bpy==5.3.0 + Python 3.13 + pillow/numpy (±1 GB), selftest.sh harus SELFTEST PASSED (3–10 mnt CPU, gratis).'],
+['⛔ Gerbang kredit','batas ±1,6× estimasi','Satu pesan: naskah final per baris, rencana visual, suara usulan, estimasi durasi + kredit, batas yang diminta. Lanjut hanya setelah disetujui eksplisit.',1],
+['Suara','ElevenLabs v4','Cillian EN / Marcus ID + tag [quick, energetic pace]; vo_prep merapatkan jeda, faster-whisper + align → words.json. Cue menempel ke kata T(\'S06\',\'Pompa\'), tidak ada detik diketik manual.'],
+['Preview','still · contact sheet','Still berlapis 270×480@4spp → 540×960@12spp, contact sheet, motion strip 5–7 frame, scene_check.py tiap scene berubah — semua gratis sebelum render mahal.'],
+['Render','Cycles L40S sewaan','Cycles+OptiX 64spp+denoise, 3 proses paralel 0,60–0,74 fps total (bottleneck CPU box, GPU 30–50% sibuk), upload URL presigned ±1 jam.'],
+['Encode','scan frame · −14 LUFS','scan.py tiap frame, caption dibakar, H.264 yuv420p BT.709 −14 LUFS, tanpa musik/SFX.'],
+['Laporan','clean master · kredit','Final + clean master tanpa caption/suara, kredit terpakai vs batas, kata salah dengar ASR, production record.']];
+const ADAPT=[['Skrip','fact-check dulu','Skrip Bahasa Indonesia 60–75 detik, angka ditulis sebagai kata, fakta dicek; angka tanpa sumber tidak tampil di layar.'],
+['Model CC0','lisensi nyata','Kenney Furniture/Food Kit CC0 unduhan nyata; kode hanya pipa aliran, label, caption, diagram — bukan model hero dari kode/AI.'],
+['Narasi','Gemini TTS Kore','Suara Kore lewat 9Router (pengganti ElevenLabs); timing kata dikunci transkrip lokal, bukan ditebak.'],
+['Animasi','Eevee biezz-pc','Blender 5.3 RTX 3050 headless per segmen via SSH, bukan execute_blender_code (limit ±45 dtk). Eevee ≠ Cycles: deviasi tercatat.'],
+['Render','lokal per segmen','Benchmark 1 frame + strip 30 frame dulu, estimasi diperbarui dari angka nyata, nol kredit. Hasil job ada di entri hist-kulkas-video.'],
 ['Caption','kata-per-kata','Caption mengikuti timing kata terkunci di 67–70% tinggi, dibakar ke final + master bersih untuk edit ulang.']];
-const pipe=document.getElementById('pipe'),det=document.getElementById('pipeDetail');
-function renderPipe(data){pipe.innerHTML='';data.forEach(([t,s,d,g],i)=>{const el=document.createElement('div');
+function renderPipe(data){const pipe=$('pipe');pipe.innerHTML='';
+data.forEach(([t,s,d,g],i)=>{const el=document.createElement('button');
 el.className='tahap'+(g?' gate-step':'');el.innerHTML='<b>'+t+'</b><span>'+s+'</span>';
-el.onclick=()=>{[...pipe.children].forEach((x,j)=>x.classList.toggle('aktif',j===i));det.innerHTML='<b>'+t+'</b><p style="margin:6px 0 0">'+d+'</p>'};
-pipe.appendChild(el)});pipe.children[0].click()}
-const tA=document.getElementById('tabAsli'),tB=document.getElementById('tabAdapt');
-tA.onclick=()=>{tA.className='aktif';tB.className='';renderPipe(ASLI)};
-tB.onclick=()=>{tB.className='aktif';tA.className='';renderPipe(ADAPT)};
+el.onclick=()=>{[...pipe.children].forEach((x,j)=>x.classList.toggle('aktif',j===i));
+$('pipeDetail').innerHTML='<b>'+t+'</b><p style="margin:6px 0 0">'+d+'</p>';};
+pipe.appendChild(el);});pipe.children[0].click();}
+$('tabAsli').onclick=()=>{$('tabAsli').className='aktif';$('tabAdapt').className='';renderPipe(ASLI);};
+$('tabAdapt').onclick=()=>{$('tabAdapt').className='aktif';$('tabAsli').className='';renderPipe(ADAPT);};
 renderPipe(ASLI);
-const temuan=[['blok','BLOKIR','Higgsfield tidak tersedia','Skill asli mensyaratkan kredit Higgsfield (ElevenLabs + Cycles L40S, ±72–84 kredit GPU per video ±70 dtk). Di OmniGate layanan itu tidak ada, dan tidak ada kredit yang disetujui.'],
-['blok','BLOKIR','VM Muse tidak bisa render','VM tidak punya bpy/Python 3.13 yang dibutuhkan. Render pindah ke biezz-pc: Blender 5.3, RTX 3050, Eevee per segmen.'],
-['blok','RISIKO','Keamanan kode zip','Pola exec(open(...).read()) mengeksekusi explainer_kit.py dari scene; setup box sewaan pipe-to-shell; upload PUT ke URL presigned yang rahasia sementara. Di jalur lokal risiko presigned hilang.'],
-['info','CATATAN','Dua gaya caption','Cards Baloo 2 dan phrases Inter, keduanya di 67–70% tinggi frame, mengikuti words.json faster-whisper.'],
-['ok','LOLOS','Jalur lokal layak','Narasi Gemini via 9Router terbukti jalan, model CC0 tersedia, benchmark render terukur sebelum render penuh. Rencana lokal nol kredit disetujui Maringai.'],
-['info','CATATAN','Topik diganti, bukan meniru contoh','Opsi B dipilih: topik baru kulkas, bukan buat ulang contoh kolam renang (opsi A) atau topik bebas (opsi C).']];
-const fw=document.getElementById('findings');
-temuan.forEach(([cls,tag,judul,isi],i)=>{const el=document.createElement('div');el.className='kartu temuan'+(i<2?' buka':'');
-el.innerHTML='<span class="tag '+cls+'">'+tag+'</span><div><b>'+judul+'</b> <span class="redup">— klik</span></div><p class="isi">'+isi+'</p>';
-el.onclick=()=>el.classList.toggle('buka');fw.appendChild(el)});
+
+/* --- Checklist keputusan --- */
+const CEK=['Opsi dipilih (mengikuti preset kalkulator di atas)','Bahasa narasi: Indonesia (default usulan)','Skrip final disetujui baris per baris','Suara dipilih: preset / audition / rekaman sendiri','Jalur render: lokal Eevee tanpa kredit, atau Higgsfield dengan batas eksplisit','Gaya caption: cards (Baloo 2) atau phrases (Inter)','Gerbang review: contact sheet ber-caption disetujui sebelum render penuh','Batas rework: maks 2 take suara tanpa bertanya; re-render parsial diizinkan/tidak','Di luar cakupan diakui: tanpa musik/SFX; wajib tonton + dengar hasil sebelum publikasi'];
+$('checklist').innerHTML=CEK.map((c,i)=>'<label class="checkrow"><input type="checkbox" data-cek="'+i+'"> '+c+'</label>').join('');
+function susunRingkasan(){const boxes=[...document.querySelectorAll('[data-cek]')];
+const done=boxes.filter(b=>b.checked).length,{total,batas}=hitung();
+$('checkBar').style.width=(done/CEK.length*100)+'%';
+$('checkCount').textContent=done+'/'+CEK.length+' poin keputusan tercentang'+(done===CEK.length?' — siap satu pesan persetujuan.':' — belum lengkap, gerbang belum dilewati.');
+$('ringkasan').value='Keputusan produksi 3D engineering video\n'+PRESET[opsiAktif].nama+
+'\nEstimasi rumus kit: '+fmt(total)+' kredit · batas persetujuan ±1,6×: '+fmt(batas)+' kredit'+
+'\nKeadaan nyata audit: Higgsfield tidak tersedia di OmniGate → jalur lokal Eevee nol kredit.'+
+'\nChecklist PLAN_OPTIONS.md §3: '+done+'/'+CEK.length+' tercentang.'+
+(done<CEK.length?'\nBelum diputuskan: '+CEK.filter((c,i)=>!boxes[i].checked).join('; '):'\nSemua poin diputuskan.');}
+document.querySelectorAll('[data-cek]').forEach(b=>b.addEventListener('change',susunRingkasan));
+$('btnSalin').onclick=async()=>{try{await navigator.clipboard.writeText($('ringkasan').value);$('salinStatus').textContent='tersalin.';}
+catch(e){$('ringkasan').select();$('salinStatus').textContent='pilih lalu salin manual.';}};
+
+/* --- Keadaan awal + parameter URL untuk screenshot/bukti --- */
+setFrame(parseInt(q.get('frame')||'8',10));
+if(q.get('opsi'))document.querySelector('[data-preset="'+q.get('opsi')+'"]')?.click();
+if(q.get('higgs')==='1')$('inHiggs').checked=true;
+if(q.get('setuju')==='1')$('inSetuju').checked=true;
+if(q.get('tab')==='adaptasi')$('tabAdapt').click();
+if(q.get('filter'))document.querySelector('#envTabs [data-filter="'+q.get('filter')+'"]')?.click();
+if(q.get('cek')==='semua')document.querySelectorAll('[data-cek]').forEach(b=>b.checked=true);
+hitung();susunRingkasan();
 </script></body></html>

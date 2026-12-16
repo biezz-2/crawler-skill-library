@@ -16,3 +16,25 @@ Milik Maringai; grammar ditiru, brand/aset referensi tidak disalin. Mark asteris
 ## Tidak terverifikasi / deviasi
 DESAIN_V3.md basi ("belum ada render"). Rute VO Gemini/OpenAI/Edge via 9Router timeout 502/524 malam itu (resp_*.json 0 byte); VO final memakai suara Indonesia bawaan Muse — deviasi tercatat, prompt Gemini tersimpan untuk render ulang. V4 kemudian memperlambat transisi + mengganti struk jadi UI chat atas kritik Maringai.
 Status fidelitas: 1:1 dengan deviasi tercatat (storyboard asli di demo).
+
+## Gelombang 2 (2026-12-16) — demo dibangun ulang
+
+Artefak diverifikasi ulang: final `wahadesk_15s_v3.mp4` 5.694.562 byte,
+1920×1080@60, 900 frame, 15,000 dtk, SHA-256 `0e7b4d41…8e0a` cocok dossier;
+visual SHA awalan `4d22bff4`. Storyboard + contact stills diperiksa visual:
+bersih tanpa nama/nomor WhatsApp. `production/wahadesk_ui_asli.png` dijauhi
+(provenance belum terbukti), file referensi grammar tidak dipakai sebagai
+aset. Demo lama divonis template krem generik salah palet/font, adegan statis
+tanpa panggung waktu/caption/tabel sinkron/strip pembanding/kritik v4. Demo
+baru: panggung canvas 16:9 fungsi murni t 0–15 (hero/fan Local-Remote/panel
+Rp0+klik/struk Bukti kirim+stempel TERKIRIM/"25 MB."/end card, satu kartu
+hijau terlacak, palet #F2F1EE/#161616/#12B860/#B9C9FF/#C5F98A), play/pause/
+scrub/readout frame @60/deep-link ?t=/tombol beat, caption VO karaoke ±30
+kata, tabel sinkron visual/VO/SFX sorot baris aktif, strip 8 frame asli MP4
+final klik-lompat, kritik v4 jujur (transisi terlalu cepat, struk diganti UI
+chat v4, VO final bukan Gemini karena 9Router timeout 502/524). Terverifikasi
+CDP klik penuh + screenshot desktop/mobile; banding lengkap di
+`docs/screenshots/histori-gelombang2/hist-wahadesk-spot-v3-desain/BANDING.md`.
+Deviasi: rekonstruksi canvas (chrome/font disederhanakan, timing intra-beat
+dari stills), demo tanpa audio. Fidelitas tetap 1:1 dengan deviasi tercatat,
+tidak dinaikkan.

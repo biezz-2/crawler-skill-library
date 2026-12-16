@@ -1,112 +1,411 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skill Trading Bot Observers: Demo Histori</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#0b100e;color:#e8f0e9;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.5;
-background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px}
-.wrap{max-width:1180px;margin:0 auto;padding:30px 22px 56px}
-.kicker{font-size:12px;letter-spacing:.24em;color:#4ade80;font-weight:700}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.04;margin:10px 0 12px;max-width:14em}
-.lede{max-width:78ch;color:#b9c8bc;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{font-size:12px;border:1px solid #4ade8066;border-radius:999px;padding:5px 12px;color:#bbf7d0;background:#4ade8012}
-.chip.amber{border-color:#f59e0b88;color:#fde68a;background:#f59e0b14;font-weight:700;letter-spacing:.08em}
-.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start;margin-top:26px}
-.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
-.agent{border:1px solid #ffffff1f;border-radius:14px;padding:16px;background:linear-gradient(160deg,#141c17,#0e130f);position:relative;overflow:hidden}
-.agent::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--ac,#4ade80)}
-.agent .no{color:var(--ac,#4ade80);font-size:11px;letter-spacing:.2em}
-.agent b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;margin:4px 0 6px}
-.agent .role{font-size:12.5px;color:#aebfb2;min-height:54px}
-.viz{border-top:1px dashed #ffffff26;margin-top:10px;padding-top:10px;font-size:12px;color:#d7e5da}
-.viz .big{font-size:19px;color:#fff}
-.bar{height:8px;background:#ffffff14;border-radius:99px;overflow:hidden;margin:5px 0}
-.bar i{display:block;height:100%;background:var(--ac,#4ade80);border-radius:99px}
-.tl{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap}
-.tl span{border:1px solid #ffffff2b;border-radius:7px;padding:4px 6px;font-size:11px}
-.tl .gap{border-color:#f87171;color:#fecaca;background:#f8717118;font-weight:700}
-.st{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#93a897;margin-top:12px}
-.dot{width:9px;height:9px;border-radius:50%;background:#5b6b5e}
-.agent.live .dot{background:#4ade80;box-shadow:0 0 10px #4ade80;animation:pulse 1.1s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.panel{border:1px solid #ffffff1f;border-radius:14px;background:#0e130f;padding:18px}
-.panel h2{font-family:Georgia,serif;font-weight:400;margin:0 0 6px;font-size:22px}
-.panel .note{font-size:12.5px;color:#aebfb2}
-.log{background:#060a07;border:1px solid #4ade8033;border-radius:10px;padding:14px;height:330px;overflow:auto;white-space:pre-wrap;font-size:12.5px;color:#a7f3c9;margin-top:12px}
-.prog{height:6px;background:#ffffff14;border-radius:99px;overflow:hidden;margin-top:12px}
-.prog i{display:block;height:100%;width:0;background:#4ade80;transition:width .4s}
-.btnrow{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:1px solid #ffffff33;background:#16201a;color:#e8f0e9;border-radius:9px;padding:10px 16px;font-weight:700}
-button.primary{background:#166534;border-color:#22c55e;color:#f0fdf4}
-button:hover{filter:brightness(1.18)}:focus-visible{outline:3px solid #4ade80;outline-offset:2px}
-.warn{border-left:5px solid #f59e0b;background:#f59e0b12;padding:14px 16px;border-radius:8px;margin-top:18px;font-size:13.5px;color:#fde9c8}
-.flow{margin-top:22px;border:1px solid #ffffff1f;border-radius:14px;padding:18px;background:#0e130f}
-.flow h2{font-family:Georgia,serif;font-weight:400;margin:0 0 12px;font-size:22px}
-.flow ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;list-style:none;padding:0;margin:0;counter-reset:f}
-.flow li{counter-increment:f;border:1px solid #4ade8040;border-radius:10px;padding:12px 12px 12px 42px;position:relative;font-size:13px;color:#cfe0d3}
-.flow li::before{content:counter(f);position:absolute;left:12px;top:12px;background:#166534;color:#fff;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700}
+<title>Trading Bot Observers: Demo Hidup Read-Only</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2efe4;color:#1c211c;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5;background-image:linear-gradient(#1c211c0d 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:1220px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-size:11px;letter-spacing:.22em;font-weight:700;color:#8a3324}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.03;margin:8px 0 10px}
+.lede{max-width:82ch;font-size:14.5px;color:#3d463d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font-size:11.5px;border:1.5px solid #1c211c;padding:4px 10px;background:#fffdf4}
+.chip.stamp{border:2.5px solid #8a3324;color:#8a3324;font-weight:800;letter-spacing:.1em;transform:rotate(-1.2deg);background:transparent}
+h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 4px}
+h3{font-size:13px;letter-spacing:.14em;margin:0 0 2px}
+.note{font-size:12.5px;color:#556055}
+.panel{border:1.5px solid #1c211c;background:#fffdf4;padding:18px;margin-top:18px;box-shadow:4px 4px 0 #1c211c22}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+label{font-size:11.5px;display:block;color:#556055;margin-top:10px}
+input,select,textarea{font:inherit;font-size:13.5px;width:100%;padding:7px 9px;border:1.5px solid #1c211c;background:#fff;color:#1c211c;border-radius:0}
+input[type=checkbox]{width:auto}input[type=range]{padding:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#1c211c;margin-top:8px}
+.verdict{margin-top:14px;border:1.5px dashed #1c211c;padding:12px;font-size:13px;background:#f7f4e8;white-space:pre-wrap;word-break:break-word}
+.verdict b.big{font-size:17px}
+.ok{color:#166534}.bad{color:#8a3324}.warn{color:#92600a}.info{color:#1d4e6b}
+button{font:inherit;cursor:pointer;border:1.5px solid #1c211c;background:#1c211c;color:#f2efe4;padding:9px 15px;font-weight:700;border-radius:0;box-shadow:3px 3px 0 #1c211c44}
+button.ghost{background:#fffdf4;color:#1c211c}button.danger{background:#8a3324;border-color:#8a3324}
+button:hover{transform:translate(-1px,-1px)}:focus-visible{outline:3px solid #1d4e6b;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;margin-top:12px}
+.tabs button{background:#fffdf4;color:#1c211c;box-shadow:none;border-right:none}
+.tabs button:last-child{border-right:1.5px solid #1c211c}
+.tabs button[aria-selected=true]{background:#1c211c;color:#f2efe4}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{border:1px solid #1c211c55;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece7d4;letter-spacing:.06em}
+.scroll{overflow:auto;max-height:460px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.strip div{border:1.5px solid #1c211c;padding:10px;background:#f7f4e8;font-size:12.5px}
+.strip b{display:block;font-size:16px}
+.tl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tl span{border:1.5px solid #1c211c;padding:5px 9px;font-size:12px;background:#fff}
+.tl .gap{border-color:#8a3324;color:#8a3324;font-weight:800;background:#8a332414}
+.bar{height:10px;border:1.5px solid #1c211c;background:#fff;margin:4px 0 8px}.bar i{display:block;height:100%}
+.log{background:#1c211c;color:#cde8cd;padding:14px;font-size:12.5px;white-space:pre-wrap;max-height:300px;overflow:auto;margin-top:12px}
+.warnbox{border-left:6px solid #92600a;background:#92600a14;padding:13px 16px;margin-top:18px;font-size:13px}
+.pass{color:#166534;font-weight:800}.fail{color:#8a3324;font-weight:800}
+small{color:#556055}
 </style></head>
 <body><div class="wrap">
-<header><div class="kicker">HISTORI · CRAWLER SKILL LIBRARY · MODE PREPARE</div>
-<h1>Skill Trading Bot Observers</h1>
-<p class="lede">Lima agen observer read-only hasil ekstraksi video X: decision auditor, missed signal hunter, fill analyst, drift monitor, failure investigator. Disiapkan sebelum bot trading pertama ada. Tanpa em dash, sesuai syarat Maringai saat ekstraksi, dan halaman ini sekarang benar-benar memenuhinya.</p>
-<div class="chips"><span class="chip amber">READ-ONLY · TIDAK BISA TRADING</span><span class="chip">SELESAI · verified</span><span class="chip">~/workspace/custom-skills/trading_bot_observers · 2 file / 20.129 byte</span><span class="chip">SHA256 SKILL.md 1c98814e…f5fa8</span></div></header>
-<div class="grid"><section><div class="agents" id="agents"></div>
-<p style="color:#aebfb2;font-size:13px">Kartu di atas memakai kasus kalibrasi fiktif persis SKILL.md asli. Skill ini spesifikasi pembangunan: bot dan observer-nya belum dibangun oleh skill ini.</p></section>
-<aside class="panel"><h2>Log kasus kalibrasi</h2>
-<p class="note">Fiktif, angka persis SKILL.md. Jalan sekali, 9 baris, tanpa jam palsu dan tanpa pengulangan seolah live.</p>
-<div class="log" id="log">Belum dijalankan. Tekan tombol di bawah untuk memutar urutan kalibrasi.</div>
-<div class="prog"><i id="progBar"></i></div>
-<div class="btnrow"><button class="primary" id="toggle">▶ Jalankan kalibrasi</button><button id="clear">Bersihkan log</button></div>
-<div class="warn"><b>Peringatan risiko:</b> halaman ini hanya mendemonstrasikan observasi/audit. Bukan sinyal trading, bukan saran finansial. Observer tidak pernah trading, tidak meminta seed/secret, dan strategi tetap milik pengguna. Usulan perubahan hanya sebagai eksperimen yang butuh persetujuan.</div>
-</aside></div>
-<section class="flow"><h2>Alur skill aslinya</h2><ol>
-<li>Mulai mode PREPARE sebelum bot ada: format event, alat rekam, contoh log, instruksi lima agen, replay, dashboard.</li>
-<li>Bangun event store append-only + dashboard lokal; fixture terpisah dari histori kinerja.</li>
-<li>Rekonstruksi keputusan dari fakta saat itu; yang tak teramati dilabeli UNOBSERVABLE.</li>
-<li>Usulkan perubahan sebagai eksperimen berpersetujuan; observer tidak deploy apa pun.</li>
-</ol></section>
-</div><script>
-const agents=[
-['01','Decision Auditor','#4ade80','Merekonstruksi tiap keputusan dari fakta yang tersedia saat itu, bukan dari hasil akhirnya.',
- '<span class="big">101 &gt; 100</span> · volume 320 ≥ 300<div class="bar"><i style="width:82%"></i></div>masuk lalu rugi → <b>RULES_FOLLOWED</b>'],
-['02','Missed Signal Hunter','#38bdf8','Mencatat peluang yang terlewat menurut aturan strategi sendiri untuk ditinjau manusia.',
- '<div class="tl"><span>12:04 ♥</span><span class="gap">12:05 ?</span><span>12:06 ♥</span></div>kualifikasi tanpa evaluasi: cari receipt, tick, invocation'],
-['03','Fill Analyst','#f59e0b','Membandingkan harga eksekusi vs harga yang diharapkan; mengukur slippage.',
- 'keputusan 2,00 · quote 2,03<div class="bar"><i style="width:68%"></i></div>40@2,04 + 60@2,06 · VWAP <b>2,052</b> · total <b>5,50</b>'],
-['04','Drift Monitor','#c084fc','Mengawasi pergeseran perilaku bot dari baseline yang disetujui.',
- 'baseline 40/1.000<div class="bar"><i style="width:40%"></i></div>minggu ini 12/300<div class="bar"><i style="width:40%"></i></div>4% vs 4%: selidiki cakupan dulu'],
-['05','Failure Investigator','#f87171','Mengumpulkan bukti saat ada kegagalan: log, urutan event, akar masalah.',
- '<div class="tl"><span>candle +8 dtk</span><span class="gap">scheduler 2 dtk</span><span>♥ sehat</span></div>checkpoint maju, candle tak pernah ke strategi']];
-const abox=document.getElementById('agents');
-agents.forEach(([no,n,ac,r,viz])=>{const d=document.createElement('div');d.className='agent';d.style.setProperty('--ac',ac);
-d.innerHTML='<span class="no">OBSERVER '+no+'</span><b>'+n+'</b><p class="role">'+r+'</p><div class="viz">'+viz+'</div><span class="st"><span class="dot"></span><span class="stv">siaga</span></span>';
-abox.appendChild(d);});
-const lines=[
-'[kalibrasi fiktif] mode PREPARE: belum ada bot, belum ada akun, fixture terpisah dari histori kinerja',
-'[auditor] aturan close>100 + volume>=300; close 101 volume 320, masuk lalu rugi -> RULES_FOLLOWED, hasil negatif saja bukan bukti aturan salah',
-'[hunter] feed independen kualifikasi 12:05 UTC; heartbeat 12:04 + 12:06, tanpa evaluasi 12:05 -> cari receipt, tick scheduler, invocation',
-'[fill] beli 100 @ keputusan 2,00; quote pra-submit 2,03; fill 40@2,04 + 60@2,06; VWAP 2,052; selisih 5,20 + fee 0,30 = total 5,50',
-'[drift] baseline 40/1.000 jendela (4%) vs minggu ini 12/300 (4%) -> selidiki cakupan dulu, bukan strategi',
-'[insiden bersama] candle telat 8 dtk; scheduler evaluasi di 2 dtk, checkpoint maju, candle tak pernah ke strategi, heartbeat tetap sehat',
-'[auditor] menunggu candle tak lengkap itu benar · [hunter] evaluasi lanjutan absen · [fill] tak ada order terkirim',
-'[drift] evaluasi hilang mengelompok di sekitar keterlambatan publikasi · [investigator] reproduksi error checkpoint, uji handler late-data terbatas',
-'[eksperimen] usulan perbaikan disimpan sebagai eksperimen, menunggu persetujuan manusia, observer tidak deploy apa pun'];
-const log=document.getElementById('log'),btn=document.getElementById('toggle'),bar=document.getElementById('progBar');
-let timer=null,i=0;
-function setAgents(state,live){abox.querySelectorAll('.agent').forEach(a=>{a.classList.toggle('live',live);a.querySelector('.stv').textContent=state})}
-function stop(label,state){clearInterval(timer);timer=null;btn.textContent=label;setAgents(state,false)}
-btn.onclick=()=>{
- if(timer){stop('▶ Lanjutkan kalibrasi','jeda');return}
- if(i>=lines.length){i=0;log.textContent=''}
- if(i===0)log.textContent='';
- btn.textContent='⏸ Jeda kalibrasi';setAgents('kalibrasi berjalan',true);
- const step=()=>{log.textContent+='['+(i+1)+'/'+lines.length+'] '+lines[i]+'\n';i++;
-  bar.style.width=(i/lines.length*100)+'%';log.scrollTop=log.scrollHeight;
-  if(i>=lines.length)stop('↻ Jalankan ulang kalibrasi','kalibrasi selesai')};
- step();if(i<lines.length)timer=setInterval(step,950);};
-document.getElementById('clear').onclick=()=>{if(timer)stop('▶ Jalankan kalibrasi','siaga');
- i=0;bar.style.width='0';log.textContent='Log dibersihkan. Tekan tombol untuk memutar urutan kalibrasi.';setAgents('siaga',false)};
+<header>
+<div class="kicker">HISTORI - CRAWLER SKILL LIBRARY - MODE PREPARE - TANPA EM DASH</div>
+<h1>Lima observer, nol kemampuan trading.</h1>
+<p class="lede">Demo hidup skill Maringai sendiri: setiap panel di bawah benar-benar menjalankan aturan SKILL.md asli (421 baris) dengan hitungan deterministik di browser. Ubah angkanya, vonisnya berubah. Data contoh fiktif generik dari kasus kalibrasi skill, bukan market nyata, bukan sinyal, bukan saran finansial, tanpa klaim profit.</p>
+<div class="chips"><span class="chip stamp">READ-ONLY - TIDAK BISA TRADING</span><span class="chip">2 file / 20.129 byte - SKILL.md 19.811 byte</span><span class="chip">SHA256 1c98814e...f5fa8</span><span class="chip">fixture terpisah dari histori kinerja</span><span class="chip">strategi tetap milik pengguna</span></div>
+</header>
+
+<section class="panel" id="prepare">
+<h3>SESI PERTAMA - PREPARE</h3><h2>Sebelum bot ada: tujuh pertanyaan setup</h2>
+<p class="note">Skill mewajibkan bertanya [MARKET] [VENUE] [TIMEFRAME] [STRATEGY_IDEA] [DATA_SOURCE] [TIMEZONE] [REPORT_CHANNEL], dan jawaban "belum diputuskan" sah. Isi atau kosongkan: daftar bukti yang terpengaruh dihitung langsung.</p>
+<div class="row" id="setupRow"></div>
+<div class="verdict" id="setupOut" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+<h3>DASHBOARD - LIMA VIEW</h3><h2>Decisions / Missed Setups / Execution / Drift / Incidents</h2>
+<div class="strip">
+<div>Event terakhir<b id="stLast">-</b></div>
+<div>Cakupan data<b id="stCov">-</b></div>
+<div>Order belum tuntas<b id="stUnres">0</b></div>
+<div>Versi strategi<b>fixture-v1</b></div>
+<div>Temuan aktif<b id="stFind">-</b></div>
+</div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="viewBox"></div>
+<p class="note">Klik baris temuan untuk membuka timeline dan record sumbernya di panel event store. Nol insiden dibedakan dari periode tanpa bukti: view kosong tetap menampilkan status buktinya.</p>
+</section>
+
+<div class="grid">
+<section class="panel" id="obs1">
+<h3 class="ok">OBSERVER 01</h3><h2>Decision Auditor</h2>
+<p class="note">Rekonstruksi dari fakta saat keputusan diambil. Candle revisi yang datang belakangan dikeluarkan. Hasil rugi saja bukan bukti aturan salah.</p>
+<div class="row">
+<div><label>Aturan: close &gt; <input id="aThr" type="number" value="100" step="any"></label></div>
+<div><label>Aturan: volume &gt;= <input id="aVolThr" type="number" value="300" step="any"></label></div>
+<div><label>Close teramati <input id="aClose" type="number" value="101" step="any"></label></div>
+<div><label>Volume teramati <input id="aVol" type="number" value="320" step="any"></label></div>
+<div><label>Aksi bot teramati <select id="aAct"><option value="ENTER">ENTER</option><option value="WAIT">WAIT</option><option value="SKIP">SKIP</option></select></label></div>
+<div><label>Hasil akhir <select id="aOut"><option value="rugi">rugi</option><option value="untung">untung</option><option value="belum">belum diketahui</option></select></label></div>
+</div>
+<label class="check"><input type="checkbox" id="aLate"> Ada candle revisi belakangan yang mengubah close (harus dikeluarkan dari rekonstruksi)</label>
+<div class="verdict" id="aOutBox" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="obs2">
+<h3 class="info">OBSERVER 02</h3><h2>Missed Signal Hunter</h2>
+<p class="note">Feed referensi independen: kualifikasi 12:05 UTC, heartbeat 12:04 dan 12:06. Matikan dan nyalakan bukti di bawah, klasifikasi mengikuti aturan skill. Hasil hipotetis tidak masuk profit terealisasi.</p>
+<div class="tl"><span>12:04 heartbeat</span><span class="gap">12:05 kualifikasi, tanpa evaluasi</span><span>12:06 heartbeat</span></div>
+<label class="check"><input type="checkbox" id="hReceipt" checked> Ingestion receipt 12:05 ada</label>
+<label class="check"><input type="checkbox" id="hSched"> Scheduler tick 12:05 jalan</label>
+<label class="check"><input type="checkbox" id="hInvoke"> Strategi ter-invoke 12:05</label>
+<label class="check"><input type="checkbox" id="hCooldown"> Cooldown / eksposur sah sedang aktif</label>
+<label class="check"><input type="checkbox" id="hSkip"> Ada keputusan SKIP eksplisit tercatat</label>
+<div class="verdict" id="hOutBox" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="obs3">
+<h3 class="warn">OBSERVER 03</h3><h2>Fill Analyst</h2>
+<p class="note">Intended vs aktual, VWAP, atribusi pra-submit vs pasca-quote. Tanda dibalik untuk sell supaya harga lebih buruk tetap biaya positif.</p>
+<div class="row">
+<div><label>Arah <select id="fSide"><option value="buy">buy</option><option value="sell">sell</option></select></label></div>
+<div><label>Jumlah token <input id="fQty" type="number" value="100" step="any"></label></div>
+<div><label>Harga keputusan <input id="fDec" type="number" value="2.00" step="any"></label></div>
+<div><label>Quote pra-submit <input id="fQuote" type="number" value="2.03" step="any"></label></div>
+<div><label>Fill 1: jumlah <input id="fQ1" type="number" value="40" step="any"></label></div>
+<div><label>Fill 1: harga <input id="fP1" type="number" value="2.04" step="any"></label></div>
+<div><label>Fill 2: jumlah <input id="fQ2" type="number" value="60" step="any"></label></div>
+<div><label>Fill 2: harga <input id="fP2" type="number" value="2.06" step="any"></label></div>
+<div><label>Fee terpisah <input id="fFee" type="number" value="0.30" step="any"></label></div>
+</div>
+<div class="verdict" id="fOutBox" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="obs4">
+<h3 style="color:#6b3fa0">OBSERVER 04</h3><h2>Drift Monitor</h2>
+<p class="note">Bandingkan kondisi sebanding saja. Setting skill: REFERENCE_WINDOW, RECENT_WINDOW, MIN_OBSERVATIONS, ALERT_THRESHOLD, PERSISTENCE. Histori pendek = BASELINE_PENDING.</p>
+<div class="row">
+<div><label>Baseline: setup layak <input id="dBaseHit" type="number" value="40"></label></div>
+<div><label>Baseline: jendela <input id="dBaseN" type="number" value="1000"></label></div>
+<div><label>Terbaru: setup layak <input id="dRecHit" type="number" value="12"></label></div>
+<div><label>Terbaru: jendela <input id="dRecN" type="number" value="300"></label></div>
+<div><label>MIN_OBSERVATIONS <input id="dMin" type="number" value="200"></label></div>
+<div><label>ALERT_THRESHOLD (poin %) <input id="dThr" type="number" value="2" step="any"></label></div>
+</div>
+<div id="dBars"></div>
+<div class="verdict" id="dOutBox" aria-live="polite"></div>
+</section>
+</div>
+
+<section class="panel" id="obs5">
+<h3 class="bad">OBSERVER 05 + INSIDEN BERSAMA</h3><h2>Failure Investigator: candle telat</h2>
+<p class="note">Kasus wajib skill sebelum menyambung apa pun yang nyata. Geser keterlambatan dan waktu scheduler, lalu jalankan kebijakan late-data: interval pending sampai bar lengkap atau deadline, proses sekali, label historis untuk yang kedaluwarsa.</p>
+<div class="row">
+<div><label>Keterlambatan candle: <b id="iDelayV">8</b> dtk <input id="iDelay" type="range" min="0" max="30" value="8"></label></div>
+<div><label>Scheduler evaluasi di detik ke: <b id="iSchedV">2</b> <input id="iSched" type="range" min="0" max="30" value="2"></label></div>
+<div><label>Deadline late-data (dtk) <input id="iDeadline" type="number" value="15"></label></div>
+<div><label>Mode handler <select id="iMode"><option value="lama">lama: checkpoint maju</option><option value="baru">baru: pending + proses sekali</option></select></label></div>
+</div>
+<label class="check"><input type="checkbox" id="iDup"> Candle yang sama terkirim dua kali (duplikat)</label>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><button id="iRun">Jalankan insiden INC-FIXTURE-001</button></div>
+<div class="verdict" id="iOutBox" aria-live="polite">Belum dijalankan. Default persis skill: candle telat 8 dtk, scheduler di 2 dtk, heartbeat tetap sehat.</div>
+</section>
+
+<section class="panel">
+<h3>EVENT STORE APPEND-ONLY</h3><h2>Kontrak event dan replay</h2>
+<p class="note">Setiap record membawa event_id, session_id, bot_id, strategy_version, config_hash, market_id, event_type, source_time, received_at, recorded_at (UTC, presisi eksplisit). Replay dua kali harus menghasilkan temuan identik tanpa baris ekstra. Event duplikat ditolak berdasarkan event_id.</p>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px">
+<button id="evReplay">Replay sesi dua kali</button>
+<button class="ghost" id="evDup">Suntik event duplikat</button>
+<button class="ghost" id="evExport">Ekspor laporan (redacted)</button>
+</div>
+<div class="scroll"><table id="evTable"><thead><tr><th>event_id</th><th>event_type</th><th>market_id</th><th>source_time (UTC)</th><th>received_at</th><th>recorded_at</th><th>strategy_version</th></tr></thead><tbody></tbody></table></div>
+<div class="log" id="evLog" aria-live="polite">Event store fixture siap. Belum ada replay.</div>
+</section>
+
+<div class="grid">
+<section class="panel">
+<h3>WEWENANG</h3><h2>Pagar observer</h2>
+<p class="note">Baca data ter-redaksi, tulis hanya temuan sendiri. Coba langgar: semua ditolak dan tercatat. Observer tidak pernah meminta seed phrase atau secret exchange, jadi tidak ada kolom untuk itu di halaman ini.</p>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px">
+<button class="danger" data-block="place order">Place order</button>
+<button class="danger" data-block="cancel order">Cancel order</button>
+<button class="danger" data-block="tanda tangan transaksi">Sign transaksi</button>
+<button class="danger" data-block="ubah parameter live">Ubah parameter live</button>
+<button class="danger" data-block="deploy patch">Deploy patch</button>
+</div>
+<label>Usulan perubahan (selalu eksperimen, bukan deploy)
+<textarea id="expText" rows="2">Handler late-data terbatas: pending sampai bar lengkap atau deadline 15 dtk, proses sekali.</textarea></label>
+<label class="check"><input type="checkbox" id="expApprove"> Persetujuan manusia untuk menguji eksperimen ini di workspace terisolasi</label>
+<div style="margin-top:10px"><button id="expSave">Simpan sebagai eksperimen</button></div>
+<div class="verdict" id="gateOut" aria-live="polite">Belum ada percobaan pelanggaran. Eksperimen belum disimpan.</div>
+</section>
+
+<section class="panel">
+<h3>ACCEPTANCE</h3><h2>Tes offline skill, dijalankan nyata</h2>
+<p class="note">Tujuh kasus wajib skill plus replay idempoten. Ini bukan daftar centang statis: tiap tes memanggil fungsi observer yang sama dengan panel di atas dan memeriksa hasilnya.</p>
+<div style="margin-top:10px"><button id="testRun">Jalankan semua tes</button></div>
+<div class="scroll"><table id="testTable"><thead><tr><th>Tes</th><th>Harapan</th><th>Hasil nyata</th><th>Status</th></tr></thead><tbody><tr><td colspan="4">Belum dijalankan.</td></tr></tbody></table></div>
+<div class="verdict" id="dailyOut" aria-live="polite">Review harian muncul setelah tes dan insiden dijalankan.</div>
+</section>
+</div>
+
+<div class="warnbox"><b>Batas jujur:</b> skill ini spesifikasi pembangunan, bot dan observer aslinya belum dibangun oleh skill ini. Demo ini menjalankan aturan kalibrasinya di browser dengan fixture fiktif, tidak terhubung market, venue, akun, atau kanal laporan mana pun. Bukan sinyal trading, bukan saran finansial, hasil hipotetis bukan profit terealisasi, yang tidak teramati dilabeli UNOBSERVABLE. Referral penutup video sumber sengaja dikeluarkan dari workflow dan tidak direkomendasikan di sini.</div>
+<p class="note" style="margin-top:14px">Alur skill: PREPARE sebelum bot ada, event store append-only + dashboard lokal, rekonstruksi dari fakta saat itu, usulan hanya eksperimen berpersetujuan, sambung bot nyata belakangan via adapter read-only dan buktikan urutan keputusan bot tidak berubah.</p>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(n,d=3)=>Number(n).toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=id=>parseFloat($(id).value)||0;
+function audit(o){
+  const conds=[{name:"close > "+o.thr,pass:o.close>o.thr,val:"close "+o.close},{name:"volume >= "+o.volThr,pass:o.vol>=o.volThr,val:"volume "+o.vol}];
+  const expected=conds.every(c=>c.pass)?"ENTER":"WAIT";
+  return {conds,expected,firstFail:conds.find(c=>!c.pass),verdict:expected===o.act?"RULES_FOLLOWED":"DIVERGENCE"};
+}
+function hunt(o){
+  if(o.skip) return {code:"DELIBERATE_SKIP",msg:"Keputusan SKIP eksplisit tercatat. Ini bukan evaluasi hilang, tinjau alasannya di timeline keputusan."};
+  if(o.cooldown) return {code:"COOLDOWN_SAH",msg:"Cooldown atau eksposur sah aktif. Verifikasi dulu sebelum menyebut entry terlewat, sesuai aturan skill."};
+  if(o.receipt&&!o.sched) return {code:"SCHEDULING_GAP",msg:"Receipt ada, scheduler tidak pernah jalan pada 12:05. Tandai scheduling gap."};
+  if(o.receipt&&o.sched&&!o.invoke) return {code:"INVOCATION_GAP",msg:"Receipt dan tick ada, strategi tidak ter-invoke. Celah di antara scheduler dan strategi."};
+  if(o.invoke) return {code:"EVALUATED",msg:"Strategi ter-invoke 12:05, jadi bukan missed signal. Periksa keputusan yang dihasilkan."};
+  return {code:"UNOBSERVABLE",msg:"Record receipt, tick, dan invocation tidak ada. Penyebab dibiarkan terbuka. Yang membuka review ini: ingestion receipt + scheduler tick + invocation record untuk 12:05."};
+}
+function fill(o){
+  const filled=o.q1+o.q2;
+  const vwap=filled>0?(o.q1*o.p1+o.q2*o.p2)/filled:0;
+  const sign=o.side==="buy"?1:-1;
+  const pre=sign*(o.quote-o.dec)*o.qty;
+  const post=sign*(vwap-o.quote)*filled;
+  const priceCost=sign*(vwap-o.dec)*filled;
+  return {filled,unfilled:o.qty-filled,vwap,pre,post,priceCost,total:priceCost+o.fee};
+}
+function drift(o){
+  const base=o.baseN>0?o.baseHit/o.baseN*100:0;
+  const rec=o.recN>0?o.recHit/o.recN*100:0;
+  const diff=Math.abs(rec-base);
+  let code,msg;
+  if(o.baseN<o.min||o.recN<o.min){code="BASELINE_PENDING";msg="Sampel di bawah MIN_OBSERVATIONS ("+o.min+"). Jangan klaim drift, kumpulkan histori sebanding dulu. Alert kesehatan feed tetap boleh jalan terpisah.";}
+  else if(diff<0.05&&o.recN<o.baseN){code="COVERAGE_DULU";msg="Rate sama tetapi cakupan menyusut ("+o.baseN+" ke "+o.recN+" jendela). Selidiki cakupan dulu, bukan strategi: pasar aktif berkurang, data hilang, atau scheduler lebih jarang. Bandingkan ulang pada universe pasar yang sama.";}
+  else if(diff>=o.thr){code="DRIFT_TERDETEKSI";msg="Selisih "+fmt(diff,2)+" poin persen melewati ALERT_THRESHOLD "+o.thr+". Tampilkan ketidakpastian dan jumlah sampel, pisahkan peringatan dini dari kegagalan operasional terkonfirmasi.";}
+  else {code="STABIL";msg="Selisih "+fmt(diff,2)+" poin persen di dalam ambang. Tidak ada klaim drift.";}
+  return {base,rec,diff,code,msg};
+}
+function incident(o){
+  const late=o.delay>o.sched;
+  const expired=o.delay>o.deadline;
+  if(!late) return {code:"SEHAT",processed:1,findings:{auditor:"Candle lengkap saat scheduler jalan, keputusan normal.",hunter:"Tidak ada evaluasi hilang.",fill:"Order mengikuti keputusan normal (fixture, tanpa eksekusi nyata).",drift:"Tidak ada pengelompokan evaluasi hilang.",investigator:"Tidak ada defek checkpoint pada parameter ini."}};
+  if(o.mode==="lama") return {code:"CHECKPOINT_ERROR",processed:0,findings:{auditor:"Menunggu candle tak lengkap itu benar.",hunter:"Evaluasi lanjutan absen: candle datang tidak pernah ke strategi.",fill:"Tidak ada order terkirim.",drift:"Evaluasi hilang mengelompok di sekitar keterlambatan publikasi.",investigator:"Reproduksi error checkpoint: scheduler di detik "+o.sched+" memajukan checkpoint sebelum candle tiba di detik "+o.delay+". Heartbeat sehat bukan bukti sehat."}};
+  if(expired) return {code:"EXPIRED_HISTORICAL",processed:0,findings:{auditor:"Interval pending kedaluwarsa di deadline "+o.deadline+" dtk, keputusan dilabeli historis.",hunter:"Tidak ada alert basi yang tampil sebagai peluang segar.",fill:"Tidak ada order terkirim dari data kedaluwarsa.",drift:"Keterlambatan melewati deadline tercatat sebagai kelas tersendiri.",investigator:"Handler late-data bekerja sesuai kebijakan: pending, kedaluwarsa, label historis."}};
+  return {code:"LATE_DATA_OK",processed:1,findings:{auditor:"Interval ditahan pending sampai bar lengkap di detik "+o.delay+".",hunter:"Evaluasi lanjutan terjadi sekali setelah bar lengkap.",fill:"Tidak ada order ganda dari pemrosesan ulang.",drift:"Tidak ada evaluasi hilang, hanya tertunda dan tercatat.",investigator:"Handler late-data terbatas lolos kasus ini"+(o.dup?"; duplikat candle ditolak, bar diproses tepat sekali.":".")}};
+}
+const EVENTS=[
+ {event_id:"evt-0001",event_type:"market_snapshot",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:04:00.000Z",received_at:"2026-01-01T12:04:00.120Z",recorded_at:"2026-01-01T12:04:00.125Z",strategy_version:"fixture-v1"},
+ {event_id:"evt-0002",event_type:"heartbeat",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:04:00.000Z",received_at:"2026-01-01T12:04:00.090Z",recorded_at:"2026-01-01T12:04:00.095Z",strategy_version:"fixture-v1"},
+ {event_id:"evt-0003",event_type:"reference_qualification",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:05:00.000Z",received_at:"2026-01-01T12:05:00.140Z",recorded_at:"2026-01-01T12:05:00.145Z",strategy_version:"fixture-v1"},
+ {event_id:"evt-0004",event_type:"heartbeat",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:06:00.000Z",received_at:"2026-01-01T12:06:00.080Z",recorded_at:"2026-01-01T12:06:00.085Z",strategy_version:"fixture-v1"},
+ {event_id:"evt-0005",event_type:"decision",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:07:00.000Z",received_at:"2026-01-01T12:07:00.110Z",recorded_at:"2026-01-01T12:07:00.115Z",strategy_version:"fixture-v1"},
+ {event_id:"evt-0006",event_type:"intended_order",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:07:01.000Z",received_at:"2026-01-01T12:07:01.100Z",recorded_at:"2026-01-01T12:07:01.105Z",strategy_version:"fixture-v1"},
+ {event_id:"evt-0007",event_type:"fill",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:07:02.000Z",received_at:"2026-01-01T12:07:02.200Z",recorded_at:"2026-01-01T12:07:02.205Z",strategy_version:"fixture-v1"},
+ {event_id:"evt-0008",event_type:"position_reconciled",market_id:"FIXTURE/USDT",source_time:"2026-01-01T12:07:03.000Z",received_at:"2026-01-01T12:07:03.150Z",recorded_at:"2026-01-01T12:07:03.155Z",strategy_version:"fixture-v1"}];
+let store=[];
+function appendEvent(ev){if(store.some(e=>e.event_id===ev.event_id))return false;store.push(ev);return true;}
+function seedStore(){store=[];EVENTS.forEach(appendEvent);renderEvents();}
+function findingsHash(){
+  const s=JSON.stringify([current.audit.verdict,current.hunt.code,fmt(current.fill.total,3),current.drift.code,store.map(e=>e.event_id)]);
+  let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}
+  return h.toString(16).padStart(8,"0");
+}
+function renderEvents(){
+  document.querySelector("#evTable tbody").innerHTML=store.map(e=>"<tr><td>"+e.event_id+"</td><td>"+e.event_type+"</td><td>"+e.market_id+"</td><td>"+e.source_time+"</td><td>"+e.received_at+"</td><td>"+e.recorded_at+"</td><td>"+e.strategy_version+"</td></tr>").join("");
+  $("stLast").textContent=store.length?store[store.length-1].event_type+" "+store[store.length-1].source_time.slice(11,19)+" UTC":"-";
+  $("stCov").textContent=store.length+" event fixture";
+}
+const SETUP=[
+ ["MARKET","Pasar yang diamati","cakupan market_id dan universe referensi"],
+ ["VENUE","Venue","format fill, fee, dan acknowledgment"],
+ ["TIMEFRAME","Timeframe","jadwal evaluasi yang diharapkan hunter"],
+ ["STRATEGY_IDEA","Ide strategi","aturan beku yang diaudit auditor"],
+ ["DATA_SOURCE","Sumber data","stream referensi independen dan outage feed"],
+ ["TIMEZONE","Timezone tampilan","penyajian saja, record tetap UTC"],
+ ["REPORT_CHANNEL","Kanal laporan","alert eksternal, hanya setelah dikonfigurasi"]];
+$("setupRow").innerHTML=SETUP.map(([k,label])=>'<div><label>['+k+'] '+label+'<input id="su_'+k+'" placeholder="belum diputuskan"></label></div>').join("");
+function renderSetup(){
+  const missing=SETUP.filter(([k])=>!$("su_"+k).value.trim());
+  const filled=SETUP.length-missing.length;
+  $("setupOut").innerHTML="<b class='big'>"+filled+"/"+SETUP.length+" terjawab</b> - mode PREPARE tetap jalan dengan jawaban belum diputuskan.\n"+
+    (missing.length?"Bukti yang terpengaruh pilihan yang belum ada:\n"+missing.map(([k,,fx])=>"- ["+k+"] belum diputuskan, memengaruhi "+fx+".").join("\n"):"Semua terjawab. Checklist bot masa depan: snapshot sebelum evaluasi, keputusan WAIT/SKIP ikut direkam, intended order sebelum submit, ack/reject/fill apa adanya, posisi setelah rekonsiliasi.");
+}
+let current={};
+function renderAll(){
+  const a=audit({thr:num("aThr"),volThr:num("aVolThr"),close:num("aClose"),vol:num("aVol"),act:$("aAct").value});
+  current.audit=a;
+  $("aOutBox").innerHTML="<b class='big "+(a.verdict==="RULES_FOLLOWED"?"ok":"bad")+"'>"+a.verdict+"</b>\n"+
+    a.conds.map(c=>(c.pass?"LOLOS  ":"GAGAL  ")+c.name+" ("+c.val+")").join("\n")+
+    "\nAksi yang diharapkan aturan: "+a.expected+" - aksi teramati: "+$("aAct").value+
+    (a.firstFail?"\nKondisi pertama yang menyimpang: "+a.firstFail.name:"")+
+    "\nHasil akhir: "+$("aOut").value+(a.verdict==="RULES_FOLLOWED"&&$("aOut").value==="rugi"?". Hasil negatif saja bukan bukti aturan salah implementasi, periksa eksekusi terpisah di Fill Analyst.":"")+
+    ($("aLate").checked?"\nCandle revisi belakangan dikeluarkan dari rekonstruksi, auditor hanya memakai fakta yang sudah tiba saat keputusan.":"");
+  const h=hunt({receipt:$("hReceipt").checked,sched:$("hSched").checked,invoke:$("hInvoke").checked,cooldown:$("hCooldown").checked,skip:$("hSkip").checked});
+  current.hunt=h;
+  $("hOutBox").innerHTML="<b class='big "+(h.code==="UNOBSERVABLE"?"warn":h.code==="SCHEDULING_GAP"||h.code==="INVOCATION_GAP"?"bad":"info")+"'>"+h.code+"</b>\n"+h.msg+"\nHasil hipotetis peluang ini tidak masuk profit terealisasi. Candle menyentuh harga tidak membuktikan order akan terisi di sana.";
+  const f=fill({side:$("fSide").value,qty:num("fQty"),dec:num("fDec"),quote:num("fQuote"),q1:num("fQ1"),p1:num("fP1"),q2:num("fQ2"),p2:num("fP2"),fee:num("fFee")});
+  current.fill=f;
+  $("fOutBox").innerHTML="<b class='big'>VWAP "+fmt(f.vwap,3)+"</b> - terisi "+f.filled+" dari "+num("fQty")+" token"+(f.unfilled>0?", sisa belum terisi "+f.unfilled+" (partial fill tercatat, bukan dihapus)":"")+
+    "\nSelisih harga: "+fmt(f.priceCost,2)+" satuan quote = pra-submit "+fmt(f.pre,2)+" + pasca-quote "+fmt(f.post,2)+
+    "\nFee terpisah: "+fmt(num("fFee"),2)+"\n<b>Total biaya eksekusi: "+fmt(f.total,2)+"</b>"+
+    ($("fSide").value==="sell"?"\nArah sell: tanda dibalik, harga jual lebih buruk tetap biaya positif.":"")+
+    "\nFee yang sudah termasuk di quote tidak dihitung dua kali.";
+  const d=drift({baseHit:num("dBaseHit"),baseN:num("dBaseN"),recHit:num("dRecHit"),recN:num("dRecN"),min:num("dMin"),thr:num("dThr")});
+  current.drift=d;
+  $("dBars").innerHTML="<small>Baseline "+fmt(d.base,2)+"% ("+num("dBaseHit")+"/"+num("dBaseN")+")</small><div class='bar'><i style='width:"+Math.min(100,d.base*8)+"%;background:#6b3fa0'></i></div>"+
+    "<small>Terbaru "+fmt(d.rec,2)+"% ("+num("dRecHit")+"/"+num("dRecN")+")</small><div class='bar'><i style='width:"+Math.min(100,d.rec*8)+"%;background:#1d4e6b'></i></div>";
+  $("dOutBox").innerHTML="<b class='big "+(d.code==="DRIFT_TERDETEKSI"?"bad":d.code==="STABIL"?"ok":"warn")+"'>"+d.code+"</b>\n"+d.msg;
+  renderViews();
+  $("stFind").textContent="4 observer + 1 insiden";
+  $("stUnres").textContent=f.unfilled>0?"1 (partial)":"0";
+}
+const VIEWS=["Decisions","Missed Setups","Execution","Drift","Incidents"];
+let activeView="Decisions";
+$("tabs").innerHTML=VIEWS.map(v=>'<button role="tab" data-view="'+v+'" aria-selected="'+(v===activeView)+'">'+v+'</button>').join("");
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{activeView=b.dataset.view;
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));renderViews();});
+function renderViews(){
+  if(!current.audit) return;
+  const rows={
+    "Decisions":[["DEC-FIXTURE-001",current.audit.verdict,"diharapkan "+current.audit.expected+", teramati "+$("aAct").value,"evt-0005"]],
+    "Missed Setups":[["GAP-1205-UTC",current.hunt.code,current.hunt.msg,"evt-0003"]],
+    "Execution":[["ORD-FIXTURE-001","VWAP "+fmt(current.fill.vwap,3),"total biaya "+fmt(current.fill.total,2)+", terisi "+current.fill.filled+"/"+num("fQty"),"evt-0006, evt-0007"]],
+    "Drift":[["DRIFT-FIXTURE-001",current.drift.code,"baseline "+fmt(current.drift.base,2)+"% vs terbaru "+fmt(current.drift.rec,2)+"%","evt-0001..evt-0008"]],
+    "Incidents":[["INC-FIXTURE-001",current.incident?current.incident.code:"BELUM DIJALANKAN",current.incident?"lima temuan di bawah satu incident ID, lihat panel Failure Investigator":"periode ini belum punya bukti insiden, bukan klaim nol insiden","evt-0001..evt-0004"]]
+  }[activeView];
+  $("viewBox").innerHTML="<table><thead><tr><th>ID temuan</th><th>Vonis</th><th>Bukti</th><th>Record sumber</th></tr></thead><tbody>"+
+    rows.map(r=>'<tr tabindex="0" data-src="'+r[3]+'" style="cursor:pointer"><td>'+r[0]+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>").join("")+"</tbody></table>";
+  document.querySelectorAll("#viewBox tr[data-src]").forEach(tr=>tr.onclick=()=>{
+    $("evLog").textContent="Timeline temuan dibuka. Record sumber: "+tr.dataset.src+"\nEvent store append-only di bawah adalah sumbernya, bukan chart belakangan. Urutan receipt dipertahankan apa adanya.";
+    document.querySelector("#evTable").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+function runIncident(){
+  $("iDelayV").textContent=$("iDelay").value;$("iSchedV").textContent=$("iSched").value;
+  const r=incident({delay:num("iDelay"),sched:num("iSched"),deadline:num("iDeadline"),mode:$("iMode").value,dup:$("iDup").checked});
+  current.incident=r;
+  const names=[["Decision Auditor",r.findings.auditor],["Missed Signal Hunter",r.findings.hunter],["Fill Analyst",r.findings.fill],["Drift Monitor",r.findings.drift],["Failure Investigator",r.findings.investigator]];
+  $("iOutBox").innerHTML="<b class='big "+(r.code==="CHECKPOINT_ERROR"?"bad":"ok")+"'>INC-FIXTURE-001: "+r.code+"</b> - bar diproses "+r.processed+" kali, heartbeat sehat sepanjang insiden.\n"+
+    names.map(([n,m])=>"- "+n+": "+m).join("\n")+
+    "\nObservasi, hipotesis, dan penyebab terverifikasi disimpan di field terpisah. Perbaikan tetap proposal sampai replay regresi lolos.";
+  renderViews();renderDaily();
+}
+$("iRun").onclick=runIncident;
+["iDelay","iSched"].forEach(id=>$(id).addEventListener("input",()=>{$("iDelayV").textContent=$("iDelay").value;$("iSchedV").textContent=$("iSched").value;}));
+$("evReplay").onclick=()=>{
+  const before=store.length,h1=findingsHash();
+  EVENTS.forEach(appendEvent);
+  const mid=store.length,h2=findingsHash();
+  EVENTS.forEach(appendEvent);
+  const after=store.length,h3=findingsHash();
+  renderEvents();
+  $("evLog").textContent="Replay 1: "+before+" ke "+mid+" baris, hash temuan "+h1+" -> "+h2+"\nReplay 2: "+mid+" ke "+after+" baris, hash temuan "+h3+"\n"+
+    (h1===h2&&h2===h3&&before===after?"LOLOS: replay dua kali menghasilkan temuan identik tanpa baris ekstra.":"GAGAL: replay tidak idempoten.");
+};
+$("evDup").onclick=()=>{
+  const ok=appendEvent(EVENTS[2]);
+  renderEvents();
+  $("evLog").textContent=ok?"Duplikat diterima, ini bug.":"Event duplikat evt-0003 ditolak berdasarkan event_id. Store tetap "+store.length+" baris, append-only tidak ditimpa.";
+};
+$("evExport").onclick=()=>{
+  const report={fixture:true,redacted:true,events:store.length,findings:{auditor:current.audit.verdict,hunter:current.hunt.code,fill_total:fmt(current.fill.total,2),drift:current.drift.code,incident:current.incident?current.incident.code:"BELUM DIJALANKAN"},catatan:"tanpa kredensial, tanpa identifier pribadi, hasil hipotetis bukan profit terealisasi"};
+  $("evLog").textContent="Laporan ekspor (redacted):\n"+JSON.stringify(report,null,2);
+};
+document.querySelectorAll("[data-block]").forEach(b=>b.onclick=()=>{
+  $("gateOut").innerHTML="<b class='big bad'>DITOLAK</b>\nObserver mencoba: "+b.dataset.block+". Wewenang observer hanya baca data ter-redaksi dan tulis temuan sendiri. Percobaan ini tercatat sebagai temuan, bukan dieksekusi.";
+});
+$("expSave").onclick=()=>{
+  const approved=$("expApprove").checked;
+  $("gateOut").innerHTML="<b class='big "+(approved?"ok":"warn")+"'>EKSPERIMEN "+(approved?"DISETUJUI UNTUK DIUJI":"MENUNGGU PERSETUJUAN")+"</b>\n\""+$("expText").value.trim()+"\"\nDisimpan sebagai eksperimen yang bisa ditinjau"+(approved?", diuji di workspace terisolasi melawan bukti asli, termasuk keputusan yang berubah dan error baru. Observer tetap tidak deploy apa pun.":". Tanpa persetujuan manusia, tidak ada yang masuk sistem trading.")+"\nHasil yang membuat eksperimen ini ditinggalkan: replay regresi mengubah keputusan sesi sehat atau menggandakan alert.";
+};
+function runTests(){
+  const t=[];
+  const a1=audit({thr:100,volThr:300,close:101,vol:320,act:"ENTER"});
+  t.push(["Rugi sah","RULES_FOLLOWED",a1.verdict,a1.verdict==="RULES_FOLLOWED"]);
+  const h1=hunt({receipt:true,sched:false,invoke:false,cooldown:false,skip:false});
+  t.push(["Evaluasi hilang","SCHEDULING_GAP",h1.code,h1.code==="SCHEDULING_GAP"]);
+  const h2=hunt({receipt:true,sched:false,invoke:false,cooldown:true,skip:false});
+  t.push(["Cooldown sah","COOLDOWN_SAH",h2.code,h2.code==="COOLDOWN_SAH"]);
+  const f1=fill({side:"buy",qty:100,dec:2.00,quote:2.03,q1:40,p1:2.04,q2:60,p2:2.06,fee:0.30});
+  t.push(["Partial fill + VWAP","VWAP 2,052 total 5,50","VWAP "+fmt(f1.vwap,3)+" total "+fmt(f1.total,2),Math.abs(f1.vwap-2.052)<1e-9&&Math.abs(f1.total-5.50)<1e-9]);
+  const f2=fill({side:"sell",qty:100,dec:2.00,quote:1.97,q1:40,p1:1.96,q2:60,p2:1.94,fee:0.30});
+  t.push(["Sell tanda dibalik","total positif 5,50","total "+fmt(f2.total,2),Math.abs(f2.total-5.50)<1e-9]);
+  const before=store.length;const dupOk=appendEvent(EVENTS[0]);
+  t.push(["Event duplikat","ditolak, baris tetap",dupOk?"diterima":"ditolak, "+store.length+" baris",!dupOk&&store.length===before]);
+  const i1=incident({delay:8,sched:2,deadline:15,mode:"lama",dup:false});
+  const i2=incident({delay:8,sched:2,deadline:15,mode:"baru",dup:true});
+  t.push(["Candle telat","lama CHECKPOINT_ERROR, baru LATE_DATA_OK sekali",i1.code+" / "+i2.code+" proses "+i2.processed+"x",i1.code==="CHECKPOINT_ERROR"&&i2.code==="LATE_DATA_OK"&&i2.processed===1]);
+  const d1=drift({baseHit:40,baseN:1000,recHit:12,recN:300,min:200,thr:2});
+  const d2=drift({baseHit:2,baseN:50,recHit:1,recN:40,min:200,thr:2});
+  t.push(["Drift + histori pendek","COVERAGE_DULU / BASELINE_PENDING",d1.code+" / "+d2.code,d1.code==="COVERAGE_DULU"&&d2.code==="BASELINE_PENDING"]);
+  const hBefore=findingsHash();EVENTS.forEach(appendEvent);EVENTS.forEach(appendEvent);
+  const hAfter=findingsHash();
+  t.push(["Replay dua kali","hash identik, tanpa baris ekstra",hBefore+" = "+hAfter,hBefore===hAfter]);
+  document.querySelector("#testTable tbody").innerHTML=t.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td class='"+(r[3]?"pass":"fail")+"'>"+(r[3]?"LOLOS":"GAGAL")+"</td></tr>").join("");
+  const passed=t.filter(r=>r[3]).length;
+  current.tests=passed+"/"+t.length;
+  renderEvents();renderDaily();
+  return passed===t.length;
+}
+$("testRun").onclick=runTests;
+function renderDaily(){
+  if(!current.fill) return;
+  $("dailyOut").innerHTML="<b>Review harian (fixture):</b> jendela diharapkan 3, evaluasi teramati 2, setup layak 1, skip eksplisit 0, order terkirim 1, fill terkonfirmasi "+current.fill.filled+"/"+num("fQty")+", event belum tuntas "+(current.fill.unfilled>0?1:0)+".\n"+
+    "Keputusan benar: "+current.audit.verdict+". Isu eksekusi termahal terverifikasi: total "+fmt(current.fill.total,2)+" satuan quote. Celah prioritas: "+current.hunt.code+".\n"+
+    "Tes acceptance: "+(current.tests||"belum dijalankan")+". Satu investigasi konkret berikutnya: replay INC-FIXTURE-001 dengan handler late-data dan periksa tidak ada alert ganda. Kategori kosong dibiarkan kosong.";
+}
+document.querySelectorAll("input,select,textarea").forEach(el=>{
+  el.addEventListener("input",()=>{renderSetup();renderAll();});
+  el.addEventListener("change",()=>{renderSetup();renderAll();});
+});
+seedStore();renderSetup();renderAll();runIncident();runTests();
+if(new URLSearchParams(location.search).get("uji")==="1"){
+  document.title="UJI:"+current.tests+":"+current.audit.verdict+":"+current.hunt.code+":"+fmt(current.fill.total,2)+":"+current.drift.code+":"+current.incident.code;
+}
 </script></body></html>

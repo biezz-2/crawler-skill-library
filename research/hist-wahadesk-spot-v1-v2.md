@@ -15,5 +15,11 @@ v2 wahadesk_10s_v2.mp4 5.287.007 byte, sama format, -16,8 LUFS, TP -0,4 dBTP, SH
 Milik Maringai; semua suara sintetis, tanpa aset/musik pihak ketiga. Nama WhatsApp hanya deskriptif produk, bukan aset resmi.
 
 ## Tidak terverifikasi / deviasi
-Rasa timing/suara belum dinilai telinga manusia. Maringai menilai v2 masih AI slop (panggung gelap, dot grid, glow, bento generik) sehingga arah diganti v3 — demo mempertahankan mock interaktif + kini frame asli v1/v2 kecil; jangan jadikan v2 acuan gaya.
+Rasa timing/suara belum dinilai telinga manusia. Maringai menilai v2 masih AI slop (panggung gelap, dot grid, glow, bento generik) sehingga arah diganti v3; jangan jadikan v2 acuan gaya.
 Status fidelitas: 1:1 dengan deviasi tercatat.
+
+## Gelombang 2 (2026-12-16) — demo dibangun ulang
+
+Artefak diverifikasi ulang: hash/ukuran kedua MP4 cocok README (v1 `f20d1aef…103d459`, v2 `190cab9f…ffe12`), 1920x1080 60fps 600 frame 10,000 dtk, decode penuh bersih; frame final diekstrak dan diperiksa visual. Provenance nama terbukti dari konstanta hardcoded `render.py:179-182` / `render_v2.py:209-212` (Grup Demo Komunitas, Andi Contoh, Rani Contoh, Grup Pengembang Demo) — generik berlabel, tanpa nomor, bukan kontak asli. Jendela chat v1/v2 prosedural Pillow; UI WahaDesk asli headless baru v5/v7 sehingga tidak dipakai di entri ini (RADS tidak disentuh).
+
+Demo lama divonis mock generik salah isi (bubble "Halo!", v1 dibuat gelap, nama/pesan karangan termasuk "Sari Contoh" yang tidak ada di artefak, end card/bento salah, screenshot menangkap transisi setengah). Demo baru: pemutar canvas menjalankan ulang beat sheet README (v1 terang klik 3,80 frame 228 + chip + wipe 7,30–8,19; v2 gelap kamera follow-zoom klik 4,00 + bento hidup + wipe 7,50–8,30), mode banding split v1|v2 detik sama, scrub+hitungan frame, chip beat, suara WebAudio sintetis (v2 bed 120 BPM Am-F-C-G), strip 10 frame asli dari MP4 final klik-lompat, panel bukti/provenance/deviasi. Terverifikasi CDP klik penuh + screenshot desktop/mobile; banding lengkap di `docs/screenshots/histori-gelombang2/hist-wahadesk-spot-v1-v2/BANDING.md`. Deviasi: rekonstruksi canvas bukan MP4 (partikel/grain disederhanakan, font pengganti), audio pendekatan, timing v2 selain klik 4,00/stamp 4,75 dibaca dari frame.
