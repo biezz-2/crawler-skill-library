@@ -51,9 +51,14 @@ npx shadcn@latest add button dialog tabs switch sonner
   `showCloseButton={false}` menyembunyikan tombol tutup.
 - Tabs/Switch/Sonner: keyboard/fokus/ARIA dari Radix/Base UI — jangan
   bangun ulang dengan div klik.
-- Ukuran pola [LIKELY]: Button h-9 px-4 rounded-md text-sm font-medium
-  (sm h-8, lg h-10), Input h-9, TabsList h-9 bg-muted rounded-lg
-  p-[3px], Switch w-8 h-[1.15rem] thumb size-4.
+- Ukuran pola base-nova [VERIFIED class homepage ui.shadcn.com
+  2026-12-16]: Button pill `rounded-4xl` h-[35px] px-3 text-sm
+  font-medium, hover `bg-primary/80` (sm h-[31px] text-[0.8rem]);
+  Card `rounded-[min(var(--radius-4xl),24px)]` ring-1
+  ring-foreground/5 shadow-sm, `--card-spacing` 20px; Badge
+  rounded-full px-2 py-0.5 text-xs. Pola lama (Button h-9 rounded-md,
+  TabsList h-9 bg-muted p-[3px], Switch w-8 h-[1.15rem]) masih
+  [LIKELY] untuk style selain base-nova.
 
 ## Workflow
 

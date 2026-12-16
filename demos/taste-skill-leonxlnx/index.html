@@ -3,337 +3,469 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taste Skill — sebelum/sesudah menurut aturannya sendiri</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Taste Skill — rekreasi hero tasteskill.dev + aturan aslinya</title>
 <style>
-  /* Token "sesudah" persis dari repo Leonxlnx/taste-skill 2.5.1:
-     palet flour-terracotta (library/palettes.json), font Nunito (library/type.json),
-     skala tipe place + radius persegi/2px + gerak (assets/system.css, references/motion.md) */
-  :root{
-    --bg:#f6f1e7; --surface:#ebe3d4; --ink:#2b241e; --muted:#6a5f54; --accent:#a3472b;
-    --ease:cubic-bezier(.2,.8,.2,1); --ease-enter:cubic-bezier(.22,1,.36,1);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:#ece7dd;color:#211d18;
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  .page{max-width:1180px;margin:auto;padding:28px 20px 44px}
-  .head h1{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
-  .head p{margin:0;color:rgba(0,0,0,.65);font-size:14.5px;line-height:1.65;max-width:78ch}
-  .head a{color:#211d18}
-  .seg{display:inline-flex;background:#fff;border:1px solid rgba(0,0,0,.15);border-radius:999px;
-    padding:4px;margin:18px 0 14px;gap:2px;flex-wrap:wrap}
-  .seg button{font:inherit;font-size:13.5px;font-weight:600;border:0;background:none;
-    padding:8px 16px;border-radius:999px;cursor:pointer;color:rgba(0,0,0,.6)}
-  .seg button[aria-pressed="true"]{background:#211d18;color:#fff}
-  .seg button:focus-visible{outline:2px solid #211d18;outline-offset:2px}
-  .stage{position:relative;border:1px solid rgba(0,0,0,.18);overflow:hidden;background:var(--bg)}
-  .layer{position:relative}
-  .layer.before{position:absolute;inset:0;display:none}
-  .stage[data-mode="before"] .layer.after{visibility:hidden}
-  .stage[data-mode="before"] .layer.before{display:block}
-  .stage[data-mode="compare"] .layer.before{display:block;clip-path:inset(0 0 0 var(--cut,50%))}
-  .cutline{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#211d18;
-    display:none;z-index:6;pointer-events:none}
-  .stage[data-mode="compare"] .cutline{display:block}
-  .cutline span{position:absolute;top:14px;left:10px;background:#211d18;color:#fff;
-    font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
-  .cutline span:first-child{left:auto;right:10px}
-  input[type=range]{width:100%;margin:12px 0 0;accent-color:#211d18;display:none}
-  .stage-wrap[data-mode="compare"] input[type=range]{display:block}
+/* Rekreasi clean-room hero https://www.tasteskill.dev (screenshot sumber
+   1440x900, 2026-12-16): gradien cokelat gelap -> oranye terukur piksel
+   (#170b06 / #2f1409 / #702107 / #9c3009 / #f85d15 / #ff9557 / #fbe0cb),
+   nav pill melayang, H1 dua baris, pill perintah install + tombol putih,
+   tab karya, mock browser miring. Font sumber Google Sans Flex diganti
+   Nunito lokal (OFL, vendor/) — terminal membulatnya paling dekat.
+   Bagian "sesudah" memakai token repo Leonxlnx/taste-skill 2.5.1 (MIT):
+   palet flour-terracotta, skala tipe place, radius persegi/2px. */
+@font-face{font-family:Nunito;src:url(vendor/Nunito.ttf);font-weight:200 1000;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(vendor/JetBrainsMono.ttf);font-weight:100 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#fff7f0;color:#2b1a10;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #ff7a26;outline-offset:2px}
 
-  /* ---------- SESUDAH: kind=place, satu sistem ---------- */
-  .after{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
-  .after .wrap{max-width:1200px;margin:auto;padding-inline:clamp(24px,8vw,120px)}
-  .after nav{display:flex;align-items:center;gap:32px;height:72px}
-  .after .mark{font-weight:700;font-size:19px;letter-spacing:-.02em}
-  .after nav .links{display:flex;gap:26px;margin-left:auto}
-  .after nav a{color:var(--ink);text-decoration:none;font-size:15px;position:relative;padding:6px 0}
-  .after nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;
-    background:var(--ink);transition:right .15s var(--ease)}
-  .after nav a:hover::after{right:0}
-  .after .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:2px;
-    background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:0;
-    transition:transform .15s var(--ease),background .15s var(--ease)}
-  .after .btn:hover{transform:translateY(-1px);background:#8f3d24}
-  .after .btn:active{transform:translateY(1px) scale(.985);transition-duration:.09s}
-  .after .btn:focus-visible,.after a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .after .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
-    padding:40px 0 56px}
-  .after h2{font-size:clamp(32px,1.524vw + 26.06px,48px);line-height:1.104;font-weight:400;
-    letter-spacing:-.02em;margin:0 0 18px;max-width:14ch}
-  .after .sub{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 28px;max-width:44ch}
-  .after .actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-  .after .textlink{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;
-    border-bottom:1px solid rgba(43,36,30,.35);padding-bottom:2px}
-  .after .textlink:hover{border-bottom-color:var(--ink)}
-  .after .photo{overflow:hidden;border-radius:0}
-  .after .photo img{width:100%;height:100%;aspect-ratio:4/3.4;object-fit:cover;display:block;
-    transition:transform .6s var(--ease)}
-  .after a.photo:hover img{transform:scale(1.03);transition-duration:.6s}
-  .after .facts{display:flex;gap:0;border-top:1px solid rgba(43,36,30,.18)}
-  .after .facts div{flex:1;padding:18px 20px 22px 0}
-  .after .facts b{display:block;font-size:20px;font-weight:700}
-  .after .facts span{color:var(--muted);font-size:14px}
-  /* hero entrance: h1 per baris naik, lead+tombol menyusul, foto menetap dari 1.05, ±1.1s */
-  .enter .rise{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
-  .enter .rise>span{display:block;transform:translateY(110%);animation:rise .7s var(--ease-enter) forwards}
-  .enter .rise:nth-child(2)>span{animation-delay:.09s}
-  .enter .fade{opacity:0;transform:translateY(14px);animation:fade .6s var(--ease-enter) .28s forwards}
-  .enter .fade2{opacity:0;transform:translateY(14px);animation:fade .6s var(--ease-enter) .4s forwards}
-  .enter .photo img{animation:settle 1.1s var(--ease-enter)}
-  @keyframes rise{to{transform:none}}
-  @keyframes fade{to{opacity:1;transform:none}}
-  @keyframes settle{from{transform:scale(1.05)}to{transform:scale(1)}}
+/* ---------- HERO: rekreasi tasteskill.dev ---------- */
+.hero{position:relative;overflow:hidden;color:#fff6ef;
+  background:linear-gradient(180deg,#170b06 0,#241008 12%,#2f1409 24%,#4f1b08 36%,
+    #702107 47%,#9c3009 56%,#cf490f 64%,#f85d15 71%,#ff7326 78%,#ff9557 85%,
+    #ffc098 92%,#fbe0cb 100%)}
+.nav{position:relative;z-index:5;display:flex;align-items:center;gap:34px;
+  width:min(724px,calc(100% - 32px));height:52px;margin:18px auto 0;padding:0 8px 0 20px;
+  background:rgba(50,35,29,.82);border:1px solid rgba(255,220,200,.14);border-radius:14px;
+  backdrop-filter:blur(14px)}
+.nav .mark{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16.5px;letter-spacing:-.01em}
+.nav .mark svg{display:block}
+.nav .links{display:flex;gap:30px;margin:0 auto;font-size:15px;font-weight:600;color:#f3e2d5}
+.nav .links a{text-decoration:none}
+.nav .links a:hover{color:#fff}
+.gh{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#1c110a;
+  font-weight:700;font-size:14.5px;padding:9px 15px;border-radius:10px;text-decoration:none}
+.gh:hover{background:#ffe9da}
+.hero-in{position:relative;z-index:2;text-align:center;padding:110px 24px 0}
+.tc{display:inline-flex;align-items:center;gap:9px;background:rgba(43,26,18,.55);
+  border:1px solid rgba(255,220,200,.28);border-radius:999px;padding:6px 16px 6px 7px;
+  font-size:14.5px;color:#ffe4d2;text-decoration:none;backdrop-filter:blur(8px)}
+.tc b{color:#fff}
+.tc .dot{width:26px;height:26px;border-radius:50%;background:#170b06;display:grid;place-items:center}
+.hero h1{font-size:clamp(42px,5.3vw,76px);line-height:1.05;font-weight:750;
+  letter-spacing:-.028em;margin:34px auto 0;max-width:900px}
+.hero .sub{font-size:19px;line-height:1.55;color:#ffe9db;max-width:640px;margin:26px auto 0;font-weight:600}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.cmd{display:inline-flex;align-items:center;gap:12px;background:rgba(23,11,6,.88);
+  border:1px solid rgba(255,220,200,.22);border-radius:12px;padding:8px 8px 8px 18px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px}
+.cmd .dol{color:#c98a63}
+.cmd button{background:rgba(255,220,200,.14);border:0;color:#ffe4d2;border-radius:8px;
+  width:38px;height:38px;display:grid;place-items:center}
+.cmd button:hover{background:rgba(255,220,200,.26)}
+.btn-doc{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1c110a;
+  font-weight:700;font-size:16px;padding:0 24px;height:56px;border-radius:12px;text-decoration:none}
+.btn-doc:hover{background:#ffe9da}
+.tabs{display:inline-flex;gap:2px;margin-top:62px;padding:5px;border-radius:14px;
+  background:rgba(255,214,188,.42);border:1px solid rgba(255,240,228,.55);backdrop-filter:blur(10px)}
+.tabs button{border:0;background:none;color:#5c2c12;font-size:15px;font-weight:700;
+  padding:9px 20px;border-radius:10px}
+.tabs button[aria-selected="true"]{background:#fff;color:#2b1a10;box-shadow:0 2px 10px rgba(120,40,0,.18)}
+.mock-wrap{perspective:1400px;margin:26px auto 0;width:min(1060px,calc(100% - 48px))}
+.mock{transform:rotateX(9deg);transform-origin:50% 0;border-radius:26px 26px 0 0;
+  border:6px solid rgba(255,244,234,.85);border-bottom:0;overflow:hidden;background:#101114;
+  box-shadow:0 -18px 60px rgba(90,30,0,.35);min-height:430px;text-align:left}
+.mock .bar{display:flex;align-items:center;gap:28px;padding:20px 34px;font-size:14px;font-weight:700}
+.mock .bar .sp{margin-left:auto;display:flex;gap:26px;font-weight:600;opacity:.85}
+.mock .body{padding:56px 64px 70px}
+.mock h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06;letter-spacing:-.025em;margin:0;font-weight:750}
+.mock p{font-size:17px;line-height:1.55;opacity:.78;max-width:52ch;font-weight:600}
+.mock .mbtn{display:inline-block;margin-top:14px;padding:13px 24px;border-radius:10px;
+  font-weight:800;font-size:15px;text-decoration:none}
+.mock[hidden]{display:none}
+.m-pulse{background:#101114;color:#f4f4f5}
+.m-pulse .mbtn{background:#ff4d1c;color:#fff}
+.m-salt{background:#e9e2d4;color:#22301f}
+.m-salt .mbtn{background:#22301f;color:#f2ecdd}
+.m-arch{background:#f4f1ea;color:#191919}
+.m-arch .mbtn{background:#191919;color:#fff}
+.m-oriel{background:#1d2733;color:#eef3f7}
+.m-oriel .mbtn{background:#e8b34b;color:#1d2733}
+.mock .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.mock img{width:100%;height:300px;object-fit:cover;display:block;border-radius:4px}
 
-  /* ---------- SEBELUM: generik, melanggar aturan yang sama ---------- */
-  .before{background:linear-gradient(135deg,#7c3aed,#db2777 60%,#f59e0b);color:#fff;
-    font-family:Arial,Helvetica,sans-serif;text-align:center;padding:0 24px}
-  .before nav{display:flex;justify-content:center;gap:28px;padding:22px 0;font-size:14px;opacity:.92}
-  .before .glow{position:absolute;width:420px;height:420px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);top:-140px;left:50%;
-    transform:translateX(-50%);filter:blur(10px);pointer-events:none}
-  .before h2{font-size:clamp(30px,4.5vw,52px);margin:26px auto 14px;max-width:18ch;line-height:1.12;
-    text-shadow:0 4px 30px rgba(0,0,0,.35)}
-  .before p{max-width:52ch;margin:0 auto 26px;line-height:1.65;opacity:.94}
-  .before .btn{display:inline-block;background:#fff;color:#7c3aed;font-weight:700;border-radius:999px;
-    padding:14px 34px;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.35)}
-  .before .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:38px auto 0}
-  .before .cards div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
-    border-radius:20px;padding:20px;backdrop-filter:blur(6px);font-size:14px;line-height:1.55}
-  .before .cards b{display:block;font-size:26px;margin-bottom:6px}
-  .before figure{margin:30px auto 0;max-width:860px}
-  .before figure img{width:100%;height:150px;object-fit:cover;border-radius:20px;display:block}
-  .before figcaption{font-size:12.5px;opacity:.85;margin-top:8px;padding-bottom:26px}
+/* ---------- SECTIONS (Bahasa Indonesia) ---------- */
+.sec{max-width:1180px;margin:auto;padding:84px 24px 8px}
+.sec h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+.sec .lead{font-size:18px;line-height:1.6;color:#6d4a33;max-width:72ch;margin:0 0 40px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid #f0ddcb;border-radius:18px;padding:26px}
+.card h3{margin:0 0 10px;font-size:20px;letter-spacing:-.01em}
+.card p{margin:0;color:#6d4a33;line-height:1.6;font-size:15.5px;font-weight:600}
+.card .ph{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.card .ph img{width:100%;height:92px;object-fit:cover;border-radius:8px;display:block}
+.widths{display:flex;gap:8px;margin-bottom:18px}
+.widths span{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;
+  background:#fff1e4;border:1px solid #f0ddcb;border-radius:8px;padding:7px 12px}
+.checks{list-style:none;margin:0 0 18px;padding:0;font-family:"JetBrains Mono",monospace;font-size:13px}
+.checks li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f6e7d7}
+.checks .st{font-weight:800}
+.checks .fail{color:#c22e0e}.checks .warn{color:#b97a08}.checks .fixed{color:#1d7a3a}
+.run{background:#2b1a10;color:#fff6ef;border:0;border-radius:10px;padding:12px 20px;
+  font-weight:800;font-size:15px}
+.run:hover{background:#472a18}
+.round{display:block;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:13px;color:#6d4a33;font-weight:700}
 
-  /* ---------- di bawah stage: section sesudah ---------- */
-  .below{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;
-    border:1px solid rgba(0,0,0,.18);border-top:0}
-  .below .wrap{max-width:1200px;margin:auto;padding:52px clamp(24px,8vw,120px)}
-  .below h3{font-size:clamp(24px,.762vw + 21px,32px);line-height:1.25;font-weight:400;
-    letter-spacing:-.02em;margin:0 0 8px}
-  .below .lead{color:var(--muted);font-size:16px;margin:0 0 30px}
-  .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-  .menu div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;
-    border-bottom:1px solid rgba(43,36,30,.14);font-size:16px}
-  .menu span{color:var(--muted)}
-  .menu b{font-weight:700;white-space:nowrap}
-  .photos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
-  .photos a{overflow:hidden;display:block}
-  .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s var(--ease)}
-  .photos a:hover img{transform:scale(1.03)}
-  .moment{padding:64px clamp(24px,8vw,120px);max-width:1200px;margin:auto}
-  .moment p{font-size:clamp(24px,2.6vw,36px);line-height:1.35;font-weight:400;margin:0;max-width:26ch}
-  .moment .w{color:rgba(43,36,30,.28);transition:color .3s linear}
-  .moment .w.on{color:var(--ink)}
-  .below footer{border-top:1px solid rgba(43,36,30,.18)}
-  .below footer .wrap{padding-top:26px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:14px 34px;
-    align-items:baseline;font-size:14px;color:var(--muted)}
-  .below footer .mark{font-weight:700;color:var(--ink);font-size:17px}
-  .below details{font-size:13px}
-  .below summary{cursor:pointer}
-  .rules{margin-top:26px;background:#fff;border:1px solid rgba(0,0,0,.14);padding:8px 22px}
-  .rules h3{font-size:17px;margin:16px 0 6px}
-  .rules table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-  .rules td{padding:10px 14px 10px 0;border-top:1px solid rgba(0,0,0,.09);vertical-align:top}
-  .rules td:first-child{font-weight:700;white-space:nowrap;width:1%}
-  .rules .bad{color:#9a3412}
-  .note{margin-top:16px;color:rgba(0,0,0,.62);font-size:13px;line-height:1.7;max-width:84ch}
-  .note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
-  @media(max-width:760px){
-    .after .hero{grid-template-columns:1fr;gap:28px;padding-top:24px}
-    .after nav .links{display:none}
-    .after .facts{flex-direction:column}
-    .before .cards{grid-template-columns:1fr}
-    .menu,.photos{grid-template-columns:1fr}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .enter .rise>span,.enter .fade,.enter .fade2{animation:none;transform:none;opacity:1}
-    .enter .photo img{animation:none}
-    .moment .w{color:var(--ink)}
-  }
+/* ---------- sebelum / sesudah (token repo) ---------- */
+.seg{display:inline-flex;background:#fff;border:1px solid #ecd9c4;border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;font-size:14px;font-weight:800;padding:9px 18px;border-radius:999px;color:#8a6248}
+.seg button[aria-pressed="true"]{background:#2b241e;color:#fff}
+.stage{position:relative;margin-top:18px;border:1px solid #ecd9c4;overflow:hidden;background:#f6f1e7}
+.layer.before{position:absolute;inset:0;display:none}
+.stage[data-mode="before"] .layer.after{visibility:hidden}
+.stage[data-mode="before"] .layer.before{display:block}
+.stage[data-mode="compare"] .layer.before{display:block;clip-path:inset(0 0 0 var(--cut,50%))}
+.cutline{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#2b241e;display:none;z-index:6}
+.stage[data-mode="compare"] .cutline{display:block}
+.cutline span{position:absolute;top:14px;left:10px;background:#2b241e;color:#fff;font-size:11px;
+  font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.cutline span:first-child{left:auto;right:10px}
+input[type=range]{width:100%;margin:12px 0 0;accent-color:#2b241e;display:none}
+.stage-wrap[data-mode="compare"] input[type=range]{display:block}
+.after{background:#f6f1e7;color:#2b241e}
+.after .wrap{max-width:1200px;margin:auto;padding-inline:clamp(24px,8vw,120px)}
+.after nav{display:flex;align-items:center;gap:32px;height:72px}
+.after .mark{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.after nav .links{display:flex;gap:26px;margin-left:auto}
+.after nav a{color:#2b241e;text-decoration:none;font-size:15px;font-weight:600;position:relative;padding:6px 0}
+.after nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;
+  background:#2b241e;transition:right .15s cubic-bezier(.2,.8,.2,1)}
+.after nav a:hover::after{right:0}
+.after .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:2px;
+  background:#a3472b;color:#fff;font-weight:700;font-size:15px;text-decoration:none;
+  transition:transform .15s cubic-bezier(.2,.8,.2,1),background .15s}
+.after .btn:hover{transform:translateY(-1px);background:#8f3d24}
+.after .btn:active{transform:translateY(1px) scale(.985);transition-duration:.09s}
+.after .hero2{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:40px 0 56px}
+.after h3{font-size:clamp(32px,1.524vw + 26px,48px);line-height:1.104;font-weight:600;
+  letter-spacing:-.02em;margin:0 0 18px}
+.after .sub2{font-size:18px;line-height:1.55;color:#6a5f54;margin:0 0 28px;max-width:44ch;font-weight:600}
+.after .actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.after .textlink{color:#2b241e;font-weight:700;font-size:15px;text-decoration:none;
+  border-bottom:1px solid rgba(43,36,30,.35);padding-bottom:2px}
+.after .photo{overflow:hidden;display:block}
+.after .photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;display:block;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.after a.photo:hover img{transform:scale(1.03)}
+.after .facts{display:flex;border-top:1px solid rgba(43,36,30,.18)}
+.after .facts div{flex:1;padding:18px 20px 22px 0}
+.after .facts b{display:block;font-size:20px}
+.after .facts span{color:#6a5f54;font-size:14px;font-weight:600}
+.enter .rise{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.enter .rise>span{display:block;transform:translateY(110%);animation:rise .7s cubic-bezier(.22,1,.36,1) forwards}
+.enter .rise:nth-child(2)>span{animation-delay:.09s}
+.enter .fade{opacity:0;transform:translateY(14px);animation:fade .6s cubic-bezier(.22,1,.36,1) .28s forwards}
+.enter .fade2{opacity:0;transform:translateY(14px);animation:fade .6s cubic-bezier(.22,1,.36,1) .4s forwards}
+.enter .photo img{animation:settle 1.1s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.05)}to{transform:scale(1)}}
+.before{background:linear-gradient(135deg,#7c3aed,#db2777 60%,#f59e0b);color:#fff;text-align:center;padding:0 24px}
+.before nav{display:flex;justify-content:center;gap:28px;padding:22px 0;font-size:14px;font-weight:600}
+.before h3{font-size:clamp(30px,4.5vw,52px);margin:26px auto 14px;max-width:18ch;line-height:1.12}
+.before p{max-width:52ch;margin:0 auto 26px;line-height:1.65;font-weight:600}
+.before .btn{display:inline-block;background:#fff;color:#7c3aed;font-weight:800;border-radius:999px;
+  padding:14px 34px;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.before .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:38px auto 0}
+.before .cards div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:20px;padding:20px;font-size:14px;line-height:1.55;font-weight:600}
+.before .cards b{display:block;font-size:26px;margin-bottom:6px}
+.before figure{margin:30px auto 0;max-width:860px}
+.before figure img{width:100%;height:150px;object-fit:cover;border-radius:20px;display:block}
+.before figcaption{font-size:12.5px;margin-top:8px;padding-bottom:26px;font-weight:600}
+
+.rules{margin-top:26px;background:#fff;border:1px solid #f0ddcb;border-radius:18px;padding:10px 26px 18px}
+.rules h3{font-size:19px;margin:18px 0 6px}
+.rules table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+.rules td{padding:11px 16px 11px 0;border-top:1px solid #f6e7d7;vertical-align:top;font-weight:600;color:#4a3220}
+.rules td:first-child{font-weight:800;white-space:nowrap;width:1%;color:#2b1a10}
+.rules .bad{color:#9a3412}
+.rules code,.note code{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.note{margin:22px auto 0;color:#6d4a33;font-size:14px;line-height:1.75;max-width:1180px;padding:0 24px 56px;font-weight:600}
+@media(max-width:820px){
+  .cmd{font-size:12.5px;white-space:nowrap}
+  .hero-in{padding-top:72px}
+  .nav .links{display:none}
+  .grid3{grid-template-columns:1fr}
+  .after .hero2{grid-template-columns:1fr;gap:28px}
+  .after nav .links{display:none}
+  .after .facts{flex-direction:column}
+  .before .cards{grid-template-columns:1fr}
+  .mock .cols{grid-template-columns:1fr}
+  .mock .body{padding:36px 28px 48px}
+  .tabs{flex-wrap:wrap;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .enter .rise>span,.enter .fade,.enter .fade2{animation:none;transform:none;opacity:1}
+  .enter .photo img{animation:none}
+  .mock{transform:none}
+}
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="head">
-    <h1>Taste Skill — aturan yang sama, halaman yang sama</h1>
-    <p>Contoh kedai kopi fiktif dibangun dua kali. Versi <b>sesudah</b> menerapkan aturan
-      asli <a href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a>
-      v2.5.1 (MIT) untuk kind <code>place</code>: palet <code>flour-terracotta</code>,
-      font Nunito, skala tipe place, foto persegi, tombol radius 2px, tepi sama rata,
-      copy kategori+tempat, tanpa caption, nol efek. Versi <b>sebelum</b> melanggar
-      aturan itu satu per satu. Geser mode Bandingkan untuk melihat keduanya sekaligus.</p>
-  </div>
 
+<!-- HERO rekreasi tasteskill.dev -->
+<header class="hero">
+  <nav class="nav" aria-label="Utama">
+    <span class="mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3v18M5 8c4.5-2.4 9.5-2.4 14 0M7.5 13.5c3-1.6 6-1.6 9 0" stroke="#fff6ef" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="12" cy="19.4" r="1.7" fill="#ff7a26"/>
+      </svg>Taste Skill</span>
+    <span class="links">
+      <a href="https://www.tasteskill.dev/docs">Docs</a>
+      <a href="https://www.tasteskill.dev/guide">Guide</a>
+      <a href="https://www.tasteskill.dev/changelog">Changelog</a>
+      <a href="https://www.tasteskill.dev/blog">Blog</a>
+    </span>
+    <a class="gh" href="https://github.com/Leonxlnx/taste-skill" aria-label="Taste Skill di GitHub, 129,7 ribu star">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="#1c110a" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      129.7k</a>
+  </nav>
+
+  <div class="hero-in">
+    <a class="tc" href="https://tastecode.dev">
+      <span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 8c4.5-2.4 9.5-2.4 14 0" stroke="#fff6ef" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span><b>TasteCode</b> for desktop</span><span aria-hidden="true">→</span>
+    </a>
+    <h1>The design skill for<br>AI coding agents</h1>
+    <p class="sub">Taste Skill gives your agent design references, imagery and rules for
+      avoiding generic layouts. It checks the result in a browser, down to
+      the spacing on a phone.</p>
+    <div class="cta">
+      <span class="cmd"><span class="dol">$</span><span id="installCmd">npx skills add Leonxlnx/taste-skill</span>
+        <button type="button" id="copyBtn" aria-label="Salin perintah install">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button></span>
+      <a class="btn-doc" href="https://www.tasteskill.dev/docs">Open documentation <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Contoh karya">
+      <button type="button" role="tab" data-mock="pulse" aria-selected="true">Pulsefeed</button>
+      <button type="button" role="tab" data-mock="salt" aria-selected="false">Saltmarsh</button>
+      <button type="button" role="tab" data-mock="arch" aria-selected="false">Architecture</button>
+      <button type="button" role="tab" data-mock="oriel" aria-selected="false">Oriel</button>
+    </div>
+
+    <div class="mock-wrap">
+      <section class="mock m-pulse" data-panel="pulse" aria-label="Contoh Pulsefeed">
+        <div class="bar"><span>Pulsefeed</span>
+          <span class="sp"><span>Product</span><span>Setup</span><span>SDKs</span><span>Pricing</span></span>
+          <a class="mbtn" style="margin:0;padding:9px 16px;font-size:13.5px" href="#cara">Start the free plan</a></div>
+        <div class="body"><h2>SDKs for JavaScript,<br>Python and Go</h2>
+          <p>Feed infrastruktur dengan latensi terukur dan dokumentasi yang bisa
+            dijalankan, bukan sekadar dibaca.</p>
+          <a class="mbtn" href="#cara">Read the SDK guide</a></div>
+      </section>
+      <section class="mock m-salt" data-panel="salt" hidden aria-label="Contoh Saltmarsh">
+        <div class="bar"><span>Saltmarsh</span>
+          <span class="sp"><span>Kamar</span><span>Makan</span><span>Lokasi</span></span></div>
+        <div class="body"><div class="cols"><div>
+          <h2>Penginapan di tepi rawa garam</h2>
+          <p>Delapan kamar, sarapan pukul 07.00, dan dermaga kayu untuk perahu kecil.</p>
+          <a class="mbtn" href="#sesudah">Lihat kamar dan harga</a></div>
+          <img src="img/cake.webp" alt="Meja sarapan di penginapan"></div></div>
+      </section>
+      <section class="mock m-arch" data-panel="arch" hidden aria-label="Contoh Architecture">
+        <div class="bar"><span>Studio Arsitektur</span>
+          <span class="sp"><span>Proyek</span><span>Studio</span><span>Kontak</span></span></div>
+        <div class="body"><div class="cols"><div>
+          <h2>Rumah bata di lahan sempit</h2>
+          <p>Proyek selesai 2025: 6×18 meter, halaman tengah, cahaya dari dua sisi.</p>
+          <a class="mbtn" href="#sesudah">Lihat proyek selesai</a></div>
+          <img src="img/pour.webp" alt="Detail material bangunan"></div></div>
+      </section>
+      <section class="mock m-oriel" data-panel="oriel" hidden aria-label="Contoh Oriel">
+        <div class="bar"><span>Oriel</span>
+          <span class="sp"><span>Fitur</span><span>Harga</span><span>Masuk</span></span></div>
+        <div class="body"><h2>Dashboard keuangan<br>untuk tim kecil</h2>
+          <p>Arus kas, faktur, dan laporan bulanan dalam satu layar yang tenang.</p>
+          <a class="mbtn" href="#cara">Coba 14 hari</a></div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<!-- Cara agen bekerja -->
+<section class="sec" id="cara">
+  <h2>How your agent works with Taste Skill</h2>
+  <p class="lead">Tiga mekanisme yang dipamerkan situs aslinya, dijalankan di sini dalam
+    bentuk kecil: pustaka foto berlisensi, pemeriksaan browser per lebar layar, dan
+    perbaikan beronde sampai bersih. Klik <b>Jalankan pemeriksaan</b> untuk melihat
+    ronde FAIL/WARN menjadi Fixed seperti panel di tasteskill.dev.</p>
+  <div class="grid3">
+    <article class="card">
+      <div class="ph">
+        <img src="img/hero.webp" alt="Tangan memegang cangkir latte art">
+        <img src="img/pour.webp" alt="Air panas dituang ke dripper pour over">
+        <img src="img/cake.webp" alt="Dua cappuccino dan sepotong kue">
+      </div>
+      <h3>Photo library</h3>
+      <p>413 foto Wikimedia Commons/Unsplash terkurasi per trade di pustaka skill,
+        kredit satu baris di footer. Tiga foto CC0 di atas disalin lokal dari
+        pustaka itu — bukan foto stok karangan, bukan gambar AI.</p>
+    </article>
+    <article class="card">
+      <div class="widths"><span>1440</span><span>768</span><span>390</span></div>
+      <ul class="checks" id="checkList">
+        <li><span>few-pictures — baru 2 foto, perlu 4</span><span class="st fail">FAIL</span></li>
+        <li><span>off-centre — margin 140px / 60px di 1440</span><span class="st fail">FAIL</span></li>
+        <li><span>edge-text — teks 10px dari tepi di 390</span><span class="st fail">FAIL</span></li>
+        <li><span>blank-gap — 380px kosong</span><span class="st warn">WARN</span></li>
+        <li><span>off-centre — margin beda 24px di 768</span><span class="st warn">WARN</span></li>
+      </ul>
+      <button class="run" type="button" id="runCheck">Jalankan pemeriksaan</button>
+      <span class="round" id="roundLabel">Round 1 · 3 FAIL, 2 WARN</span>
+    </article>
+    <article class="card">
+      <div class="widths"><span>64 palet</span><span>39 font</span><span>11 hero</span></div>
+      <h3>Deal, bukan selera</h3>
+      <p>Palet per trade, pasangan Google Fonts, layout hero, dan 1–2 “dealt moment”
+        di-deal script skill — ambil hasil pertama, tidak pernah violet/lavender.
+        Jenis bisnis (<code>software/gaming/tech/product/service/place</code>)
+        menentukan segalanya; shader hanya untuk tech/gaming/software.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Sebelum / sesudah -->
+<section class="sec" id="sesudah">
+  <h2>Aturan yang sama, halaman yang sama</h2>
+  <p class="lead">Kedai kopi fiktif dibangun dua kali. Versi <b>sesudah</b> menerapkan
+    aturan asli tasteskill 2.5.1 untuk kind <code>place</code>: palet
+    <code>flour-terracotta</code> (#f6f1e7/#ebe3d4/#2b241e/#a3472b), skala tipe place,
+    foto persegi, tombol radius 2px, tepi sama rata, copy kategori+tempat, tanpa
+    caption, nol efek. Versi <b>sebelum</b> melanggar aturan itu satu per satu.</p>
   <div class="seg" role="group" aria-label="Mode perbandingan">
     <button type="button" data-mode="after" aria-pressed="true">Sesudah (aturan Taste)</button>
     <button type="button" data-mode="before" aria-pressed="false">Sebelum (generik)</button>
     <button type="button" data-mode="compare" aria-pressed="false">Bandingkan</button>
   </div>
-
   <div class="stage-wrap" id="stageWrap" data-mode="after">
     <div class="stage" id="stage" data-mode="after">
-      <!-- SESUDAH -->
       <section class="layer after" aria-label="Hero kedai kopi menurut aturan Taste Skill">
         <div class="wrap">
-          <nav>
-            <span class="mark">Sela Kopi</span>
-            <div class="links">
-              <a href="#menu">Menu dan harga</a><a href="#jam">Jam buka</a><a href="#kunjungi">Kunjungi kedai</a>
-            </div>
+          <nav><span class="mark">Sela Kopi</span>
+            <div class="links"><a href="#sesudah">Menu dan harga</a><a href="#sesudah">Jam buka</a><a href="#sesudah">Kunjungi kedai</a></div>
           </nav>
-          <div class="hero enter" id="heroAfter">
+          <div class="hero2 enter" id="heroAfter">
             <div>
-              <h2><span class="rise"><span>Kedai kopi di Jalan</span></span>
-                  <span class="rise"><span>Braga, Bandung</span></span></h2>
-              <p class="sub fade">Espresso, pour over, dan roti panggang dari pukul 07.00,
+              <h3><span class="rise"><span>Kedai kopi di Jalan</span></span>
+                  <span class="rise"><span>Braga, Bandung</span></span></h3>
+              <p class="sub2 fade">Espresso, pour over, dan roti panggang dari pukul 07.00,
                 Selasa sampai Minggu.</p>
               <div class="actions fade2">
-                <a class="btn" href="#menu">Lihat menu dan harga</a>
-                <a class="textlink" href="#kunjungi">Lihat rute ke kedai</a>
+                <a class="btn" href="#sesudah">Lihat menu dan harga</a>
+                <a class="textlink" href="#sesudah">Lihat rute ke kedai</a>
               </div>
             </div>
-            <a class="photo" href="#menu" aria-label="Lihat menu dan harga">
-              <img src="img/hero.webp" alt="Tangan memegang cangkir latte art di kedai kopi">
-            </a>
+            <a class="photo" href="#sesudah" aria-label="Lihat menu dan harga">
+              <img src="img/hero.webp" alt="Tangan memegang cangkir latte art di kedai kopi"></a>
           </div>
-          <div class="facts" id="jam">
+          <div class="facts">
             <div><b>07.00–21.00</b><span>Selasa sampai Minggu</span></div>
             <div><b>Rp18 ribu</b><span>Espresso, harga mulai</span></div>
             <div><b>24 kursi</b><span>Di dalam dan di teras</span></div>
           </div>
         </div>
       </section>
-      <!-- SEBELUM -->
       <section class="layer before" aria-label="Hero generik yang melanggar aturan">
-        <div class="glow"></div>
         <nav><span>Home</span><span>About</span><span>Features</span><span>Testimonials</span><span>Contact</span></nav>
-        <h2>Elevate Your Coffee Experience ✨</h2>
+        <h3>Elevate Your Coffee Experience ✨</h3>
         <p>Discover a world of flavor crafted with passion. We blend innovation and
           tradition to bring you an unforgettable journey in every single cup.</p>
-        <a class="btn" href="#menu">Learn More</a>
+        <a class="btn" href="#sesudah">Learn More</a>
         <div class="cards">
           <div><b>☕</b>Premium Quality Beans sourced from the finest regions</div>
           <div><b>🚀</b>Fast &amp; Friendly Service that exceeds expectations</div>
           <div><b>💎</b>Cozy Ambiance designed for your comfort</div>
         </div>
-        <figure>
-          <img src="img/hero.webp" alt="">
-          <figcaption>Our barista crafting your perfect cup with love and passion.</figcaption>
-        </figure>
+        <figure><img src="img/hero.webp" alt="">
+          <figcaption>Our barista crafting your perfect cup with love and passion.</figcaption></figure>
       </section>
       <div class="cutline"><span>SESUDAH</span><span>SEBELUM</span></div>
     </div>
     <input type="range" id="cut" min="4" max="96" value="50" aria-label="Geser batas perbandingan">
   </div>
 
-  <!-- Section lanjutan versi sesudah: menu, foto, moment, footer -->
-  <div class="below">
-    <div class="wrap" id="menu">
-      <h3>Menu dan harga</h3>
-      <p class="lead">Biji arabika dari Pangalengan dan Gayo, disangrai tiap Senin.</p>
-      <div class="menu">
-        <div><span>Espresso</span><b>Rp18 ribu</b></div>
-        <div><span>Pour over V60</span><b>Rp28 ribu</b></div>
-        <div><span>Kopi susu Sela</span><b>Rp24 ribu</b></div>
-        <div><span>Cappuccino</span><b>Rp26 ribu</b></div>
-        <div><span>Roti panggang srikaya</span><b>Rp20 ribu</b></div>
-        <div><span>Kue pisang</span><b>Rp16 ribu</b></div>
-      </div>
-      <div class="photos">
-        <a href="#menu" aria-label="Pour over di menu"><img src="img/pour.webp" alt="Air panas dituang ke dripper pour over" loading="lazy"></a>
-        <a href="#menu" aria-label="Kue di menu"><img src="img/cake.webp" alt="Dua cappuccino dan sepotong kue di meja kayu" loading="lazy"></a>
-      </div>
-    </div>
-    <div class="moment" id="moment" aria-label="Pernyataan kedai">
-      <p id="momentText">Kami menyangrai biji tiap Senin, menyeduh per cangkir, dan menutup dapur pukul sembilan malam.</p>
-    </div>
-    <footer id="kunjungi">
-      <div class="wrap">
-        <span class="mark">Sela Kopi</span>
-        <span>Jalan Braga, Bandung</span>
-        <span>Selasa–Minggu 07.00–21.00</span>
-        <details>
-          <summary>Kredit foto</summary>
-          <span>Foto stand-in terlisensi dari pustaka Taste Skill (Wikimedia Commons, CC0):
-            Chevanon Photography, Kim Sanso, Alisa Anton. Kedai, harga, dan jam di halaman
-            ini contoh fiktif untuk demo.</span>
-        </details>
-      </div>
-    </footer>
-  </div>
-
   <div class="rules">
-    <h3>Aturan asli → yang diterapkan di versi sesudah</h3>
+    <h3>Aturan asli → yang diterapkan</h3>
     <table>
       <tr><td>Kind menentukan segalanya</td>
-          <td>Kafe = <code>place</code>: foto + tipografi + warna flat, nol WebGL/shader.
-              <span class="bad">Sebelum: gradien violet + glow (violet dilarang mutlak).</span></td></tr>
-      <tr><td>Deal, bukan selera</td>
-          <td>Palet <code>flour-terracotta</code> (#f6f1e7/#ebe3d4/#2b241e/#a3472b) dan Nunito
-              dari library skill untuk trade cafe; terracotta hanya tombol utama.</td></tr>
+        <td>Kafe = <code>place</code>: foto + tipografi + warna flat, nol WebGL/shader.
+          <span class="bad">Sebelum: gradien violet + glow (violet dilarang mutlak).</span></td></tr>
       <tr><td>Copy lima aturan</td>
-          <td>H1 kategori+tempat 34 karakter, fakta keras di layar pertama (07.00, Selasa–Minggu),
-              tombol kata kerja+objek "Lihat menu dan harga".
-              <span class="bad">Sebelum: "Elevate Your…", "Learn More".</span></td></tr>
+        <td>H1 kategori+tempat, fakta keras di layar pertama (07.00, Selasa–Minggu),
+          tombol kata kerja+objek. <span class="bad">Sebelum: “Elevate Your…”, “Learn More”.</span></td></tr>
       <tr><td>Satu sistem, equal edges</td>
-          <td>Container 1200px, gut sama kiri-kanan, skala tipe place (h1 maks 48px),
-              foto persegi, tombol radius 2px, satu gaya tombol.
-              <span class="bad">Sebelum: bento kaca, pill, radius campur.</span></td></tr>
+        <td>Container 1200px, gut sama kiri-kanan, h1 place maks 48px, foto persegi,
+          tombol radius 2px. <span class="bad">Sebelum: bento kaca, pill, radius campur.</span></td></tr>
       <tr><td>Tanpa caption</td>
-          <td>Tidak ada teks di bawah foto; kredit CC0 satu baris footer yang bisa dibuka.
-              <span class="bad">Sebelum: caption sentimental di bawah gambar.</span></td></tr>
+        <td>Tidak ada teks di bawah foto; kredit CC0 satu baris di catatan bawah.
+          <span class="bad">Sebelum: caption sentimental di bawah gambar.</span></td></tr>
       <tr><td>Gerak terukur</td>
-          <td>Hero entrance ±1.1s sekali (baris naik, foto menetap dari 1.05), hover foto
-              zoom 1.03/600ms, tombol naik 1px/150ms, press scale .985/90ms, ease
-              cubic-bezier(.2,.8,.2,1). Scroll hanya menggerakkan moment pernyataan di atas.</td></tr>
+        <td>Entrance ±1,1 detik sekali (baris naik, foto menetap dari scale 1.05), hover
+          foto zoom 1.03/600ms, tombol naik 1px/150ms, press scale .985/90ms, ease
+          <code>cubic-bezier(.2,.8,.2,1)</code>.</td></tr>
       <tr><td>Checker + gate</td>
-          <td>Di pemakaian asli halaman dicek headless Chrome 1440/1024/820/768/390 lalu
-              finish gate sampai <code>GATE: PASS</code>. Demo katalog ini tidak menjalankan
-              gate — kepatuhan dinilai manual dari token/aturan (lihat dossier).</td></tr>
+        <td>Di pemakaian asli: headless Chrome 1440/1024/820/768/390, &gt;100 cek,
+          finish gate maks 3 ronde sampai <code>GATE: PASS</code>. Panel pemeriksaan
+          di atas adalah simulasi kecilnya; gate asli tidak dijalankan pada demo ini.</td></tr>
     </table>
   </div>
+</section>
 
-  <p class="note">Taste Skill © Leonxlnx, MIT — pasang dengan
-    <code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code>
-    (butuh Node 22+ dan Chrome/Chromium). Foto CC0 dari pustaka skill, disalin lokal ke
-    <code>img/</code>. Dossier: <code>research/taste-skill-leonxlnx.md</code>.</p>
-</div>
+<p class="note">Rekreasi studi dari <a href="https://www.tasteskill.dev">tasteskill.dev</a>
+  dan repo <a href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a>
+  (tasteskill 2.5.1, MIT © 2026 Leonxlnx) — bukan situs resmi. Pasang skill aslinya:
+  <code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code>
+  (Node 22+ dan Chrome/Chromium, tanpa API key). Foto CC0 dari pustaka skill
+  (Wikimedia Commons: Chevanon Photography, Kim Sanso, Alisa Anton), disalin lokal ke
+  <code>img/</code>; kedai, harga, dan jam contoh fiktif. Font Nunito + JetBrains Mono
+  (OFL) di <code>vendor/</code>. Dossier: <code>research/taste-skill-leonxlnx.md</code>.</p>
 
 <script>
-const stage=document.querySelector('#stage'), wrap=document.querySelector('#stageWrap');
-const hero=document.querySelector('#heroAfter');
+/* Salin perintah install */
+const copyBtn=document.querySelector('#copyBtn');
+copyBtn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.querySelector('#installCmd').textContent);}
+  catch(e){/* clipboard tidak tersedia di konteks ini */}
+  copyBtn.setAttribute('aria-label','Perintah tersalin');
+  copyBtn.style.background='rgba(120,255,170,.25)';
+  setTimeout(()=>{copyBtn.style.background='';copyBtn.setAttribute('aria-label','Salin perintah install');},1400);
+});
+/* Tab karya -> mock browser */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  document.querySelectorAll('.mock').forEach(m=>m.hidden=m.dataset.panel!==b.dataset.mock);
+}));
+/* Panel pemeriksaan: ronde 1 FAIL/WARN -> ronde 2 Fixed */
+const items=[...document.querySelectorAll('#checkList .st')];
+const roundLabel=document.querySelector('#roundLabel');
+let fixed=false;
+document.querySelector('#runCheck').addEventListener('click',e=>{
+  fixed=!fixed;
+  items.forEach((s,i)=>{
+    if(fixed){s.textContent='Fixed';s.className='st fixed';}
+    else{s.textContent=i<3?'FAIL':'WARN';s.className='st '+(i<3?'fail':'warn');}
+  });
+  roundLabel.textContent=fixed?'Round 2 · 0 FAIL, 0 WARN':'Round 1 · 3 FAIL, 2 WARN';
+  e.currentTarget.textContent=fixed?'Ulangi dari ronde 1':'Jalankan pemeriksaan';
+});
+/* Sebelum/sesudah/bandingkan */
+const stage=document.querySelector('#stage'),wrap=document.querySelector('#stageWrap');
+const heroAfter=document.querySelector('#heroAfter');
 function setMode(mode){
-  stage.dataset.mode=mode; wrap.dataset.mode=mode;
-  document.querySelectorAll('.seg button').forEach(b=>
-    b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  if(mode!=='before'){ /* putar ulang entrance tiap kembali ke sesudah */
-    hero.classList.remove('enter'); void hero.offsetWidth; hero.classList.add('enter');
-  }
+  stage.dataset.mode=mode;wrap.dataset.mode=mode;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  if(mode!=='before'){heroAfter.classList.remove('enter');void heroAfter.offsetWidth;heroAfter.classList.add('enter');}
 }
-document.querySelectorAll('.seg button').forEach(b=>
-  b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 const cut=document.querySelector('#cut');
 cut.addEventListener('input',()=>stage.style.setProperty('--cut',cut.value+'%'));
-
-/* Dealt moment place: word-highlight — kata menyala mengikuti scroll di section-nya sendiri */
-const mt=document.querySelector('#momentText');
-mt.innerHTML=mt.textContent.trim().split(/\s+/)
-  .map(w=>`<span class="w">${w}</span>`).join(' ');
-const words=[...mt.querySelectorAll('.w')];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function highlight(){
-  if(reduced){words.forEach(w=>w.classList.add('on'));return;}
-  const r=document.querySelector('#moment').getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(r.height+innerHeight*0.35)));
-  const n=Math.round(p*words.length);
-  words.forEach((w,i)=>w.classList.toggle('on',i<n));
-}
-addEventListener('scroll',highlight,{passive:true});
-addEventListener('resize',highlight);
-highlight();
 </script>
 </body>
 </html>

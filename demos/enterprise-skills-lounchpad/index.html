@@ -27,7 +27,7 @@ a{color:#7db4ff}button{font:inherit;cursor:pointer}:focus-visible{outline:3px so
 .stack .lbl{border:0;background:none;color:#9a9aa8;font-weight:600}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:44px 0 18px}
 .toolbar h2{margin:0;letter-spacing:-.03em;font-size:28px}
-.toolbar input{flex:1;min-width:200px;background:#0a0a0e;border:1px solid #2a2a36;color:#fff;border-radius:999px;padding:12px 20px;font:inherit}
+.toolbar input{flex:1 1 260px;min-width:200px;background:#0a0a0e;border:1px solid #2a2a36;color:#fff;border-radius:999px;padding:12px 20px;font:inherit}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){.grid{grid-template-columns:1fr}}
@@ -36,13 +36,17 @@ a{color:#7db4ff}button{font:inherit;cursor:pointer}:focus-visible{outline:3px so
 .card.in{opacity:1;filter:blur(0);transform:none}
 .card:hover{border-color:#3a3a4a}
 .card .row{display:flex;align-items:center;gap:10px}
-.glyph{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff}
+.glyph{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:17px;background:#14141c;border:1px solid #2c2c3a}
 .card h3{margin:0;font-size:18px;letter-spacing:-.02em}
 .ver{margin-left:auto;font:700 12px ui-monospace,monospace;border:1px solid #2c2c3a;border-radius:999px;padding:4px 10px;color:#c9c9d6;flex:none}
 .card p{margin:0;color:#a7a7b5;font-size:14px;flex:1}
 .card .desclbl{font:600 10.5px ui-monospace,monospace;letter-spacing:.06em;color:#77778a;text-transform:uppercase}
 .recon{color:#ffd166;font-weight:700}
-.card .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#9a9aa8;flex-wrap:wrap}
+.card .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#9a9aa8;flex-wrap:nowrap;justify-content:space-between}
+.status{background:#171106;border-bottom:1px solid #3a2a10;color:#f2d49b;padding:11px clamp(16px,4vw,48px);font-size:14px;text-align:center}
+.status b{color:#ffd166}
+.count{color:#9a9aa8;font-size:13.5px;font-weight:600;white-space:nowrap}
+html.shot .card{transition:none;opacity:1;filter:none;transform:none}
 .connect{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#17171f;border:1px solid #2c2c3a;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800}
 .connect:hover{border-color:#ff7a59}
 .generic{border-style:dashed}
@@ -62,6 +66,7 @@ footer{color:#77778a;font-size:13px;max-width:860px;margin:44px auto 0;text-alig
   <span class="sp"></span>
   <button class="btn coral" data-access>Request Access</button>
 </header>
+<div class="status" role="status"><b>Status sumber 2026-12-16: deployment lounchpad.com sedang paused</b> (HTTP 402 <code>DEPLOYMENT_DISABLED</code>, Vercel — terverifikasi dari dua jaringan). Demo ini mempertahankan permukaan katalog yang diamati live 2026-12-15; “Request Access”/“Connect Now” saat ini tidak bisa dilanjutkan di situs asli.</div>
 <main class="wrap">
   <section class="hero">
     <p class="kick">Katalog premium AI skills · enterprise</p>
@@ -77,20 +82,20 @@ footer{color:#77778a;font-size:13px;max-width:860px;margin:44px auto 0;text-alig
   </section>
 
   <div class="toolbar">
-    <h2>Katalog skill</h2>
+    <h2>Katalog skill</h2><span class="count" id="count">38 kartu · 12 tercatat · 26 generik</span>
     <input id="q" type="search" placeholder="Cari skill… (mis. motion, ui, 3d)" aria-label="Cari skill">
   </div>
   <section class="grid" id="grid" aria-live="polite"></section>
   <p id="empty" hidden style="color:#a7a7b5">Tidak ada kartu yang cocok dengan pencarian.</p>
 
   <div class="note"><b>Cara membaca katalog ini:</b> 12 nama + versi di atas tercatat persis dari pengamatan live. Situs menampilkan 38 kartu dan demo ini kini juga 38 (12 bernama + 26 generik); kartu yang namanya tidak tercatat ditampilkan sebagai kartu generik berlabel jujur, bukan nama karangan. Ikon Claude pada tombol dan logo Google di modal adalah gambar ulang aproksimasi, bukan aset sumber. Pencarian kartu adalah tambahan demo, bukan fitur teramati sumber. Angka unduhan di kartu asli adalah <span class="claim">klaim situs, belum terverifikasi</span>, dan nilai persisnya tidak tercatat di temuan — jadi demo tidak mengarang angkanya. “Connect Now” dan “Request Access” di situs asli berhenti di dinding masuk Google; demo meniru dinding itu sebagai modal, tanpa login sungguhan. Deskripsi singkat tiap kartu adalah ringkasan demo dari namanya, bukan teks situs.</div>
-  <footer>Demo rekreasi untuk crawler-skill-library. Bukan situs Lounchpad; tidak ada skill, prompt, atau aset Lounchpad yang disalin. Perhatikan ejaan domain: lounchpad.com.</footer>
+  <footer>Demo rekreasi untuk crawler-skill-library, permukaan katalog per pengamatan live 2026-12-15; status sumber diperiksa ulang 2026-12-16 (deployment paused). Bukan situs Lounchpad; tidak ada skill, prompt, atau aset Lounchpad yang disalin. Perhatikan ejaan domain: lounchpad.com.</footer>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg">
   <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M44 24.5c0-1.7-.2-3.3-.5-4.9H24v9.3h11.2c-.5 2.6-2 4.9-4.2 6.4v5.3h6.8c4-3.7 6.2-9.1 6.2-16.1z"/><path fill="#34A853" d="M24 46c5.7 0 10.5-1.9 14-5.1l-6.8-5.3c-1.9 1.3-4.3 2-7.2 2-5.5 0-10.2-3.7-11.9-8.8H5v5.5C8.5 41.2 15.8 46 24 46z"/><path fill="#FBBC05" d="M12.1 28.8c-.4-1.3-.7-2.6-.7-4s.2-2.7.7-4V15.3H5C3.7 17.9 3 21 3 24s.7 6.1 2 8.7l7.1-3.9z"/><path fill="#EA4335" d="M24 12.4c3.1 0 5.9 1.1 8.1 3.2l6-6C34.5 6.1 29.7 4 24 4 15.8 4 8.5 8.8 5 15.3l7.1 3.9C13.8 16.1 18.5 12.4 24 12.4z"/></svg>
   <h3 id="dlgTitle">Masuk untuk melanjutkan</h3>
-  <p>Di situs asli, langkah ini berhenti di dinding masuk Google dan tidak ada harga publik. Demo berhenti di sini juga — tidak ada login, tidak ada data yang dikirim.</p>
+  <p>Saat diamati live 2026-12-15, langkah ini berhenti di dinding masuk Google dan tidak ada harga publik. Per 2026-12-16 deployment situs asli sedang paused. Demo berhenti di sini juga — tidak ada login, tidak ada data yang dikirim.</p>
   <button class="gbtn" id="gBtn">Lanjutkan dengan Google (di situs asli)</button>
   <button class="btn ghost" id="closeBtn">Kembali ke katalog</button>
   <p id="gMsg" role="status" style="min-height:1.4em;color:#ffd166;font-weight:700"></p>
@@ -117,11 +122,11 @@ const grid=document.getElementById("grid");
 const claudeIcon='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></g></svg>';
 function card(name,ver,desc,i,generic){
  const el=document.createElement("article");el.className="card"+(generic?" generic":"");
- const hue=i%2?18:215;
- el.innerHTML='<div class="row"><span class="glyph" style="background:linear-gradient(135deg,hsl('+hue+' 85% 52%),hsl('+(hue+40)+' 85% 38%))">'+(generic?"?":name[0])+'</span>'
+ const hue=i%2?'#ff7a59':'#7db4ff';
+ el.innerHTML='<div class="row"><span class="glyph" style="color:'+hue+'">'+(generic?"?":name[0])+'</span>'
   +'<h3>'+name+'</h3>'+(ver?'<span class="ver">'+ver+'</span>':"")+'</div>'
   +'<p>'+desc+'</p><span class="desclbl">'+(generic?'label jujur demo':'deskripsi ringkasan demo, bukan teks situs')+'</span>'
-  +'<div class="meta"><span>↓ unduhan: angka <span class="claim">klaim situs</span></span>'
+  +'<div class="meta"><span>↓ <span class="claim">angka klaim situs</span></span>'
   +'<button class="connect" data-access data-skill="'+name+'">'+claudeIcon+'Connect Now</button></div>';
  el.dataset.search=(name+" "+(ver||"")).toLowerCase();
  return el;
@@ -133,12 +138,12 @@ for(let i=0;i<GENERIC;i++)grid.appendChild(card("Kartu lain di katalog situs",""
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
 [...grid.children].forEach(c=>io.observe(c));
 const params=new URLSearchParams(location.search);
-if(params.has("katalog"))setTimeout(()=>{[...grid.children].forEach(c=>c.classList.add("in"));window.scrollTo(0,0);},60);
+if(params.has("katalog")){document.documentElement.classList.add("shot");[...grid.children].forEach(c=>c.classList.add("in"));}
 if(params.has("modal"))setTimeout(()=>{document.getElementById("dlgTitle").textContent='Connect “Skill Engineer”';dlg.showModal();},80);
 const q=document.getElementById("q");
 q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();let n=0;
  [...grid.children].forEach(c=>{const show=!v||c.dataset.search.includes(v);c.style.display=show?"":"none";if(show){n++;c.classList.add("in");}});
- document.getElementById("empty").hidden=n>0;});
+ document.getElementById("empty").hidden=n>0;document.getElementById("count").textContent=v?n+' dari 38 kartu cocok' :'38 kartu · 12 tercatat · 26 generik';});
 const dlg=document.getElementById("dlg");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-access]");if(!b)return;
  document.getElementById("dlgTitle").textContent=b.dataset.skill?'Connect “'+b.dataset.skill+'”':"Request Access";

@@ -6,7 +6,9 @@ description: Taste Skill (tasteskill 2.5.1, Leonxlnx) — skill anti-slop yang m
 # Taste Skill (Leonxlnx)
 
 Repo teridentifikasi dari profil katalog: `Leonxlnx/taste-skill` (MIT, skill
-`design-taste-frontend`, tasteskill 2.5.1). Dossier: `research/taste-skill-leonxlnx.md`.
+`design-taste-frontend`, tasteskill 2.5.1); situs resmi https://www.tasteskill.dev
+(hero gradien cokelat-oranye, tab karya, panel pemeriksaan browser).
+Dossier: `research/taste-skill-leonxlnx.md`.
 
 ## Kapan dipakai
 
@@ -71,7 +73,8 @@ di-deal untuk cafe, hero foto, visit block layar kedua, gate PASS.
 ## Sumber + lisensi
 
 - Sumber awal katalog: profil GitHub Leonxlnx; repo teridentifikasi `Leonxlnx/taste-skill`
-- Versi dibaca: tasteskill 2.5.1, commit `952435f` (2026-11-27), dicek 2026-12-15
+- Versi dibaca: tasteskill 2.5.1, commit `952435f` (2026-11-27), dicek 2026-12-15;
+  tasteskill.dev dibuka + screenshot 1440×900 pada 2026-12-16 (gelombang 2)
 - Lisensi: MIT © 2026 Leonxlnx; foto pustaka berlisensi per foto (kredit wajib)
 - Tingkat verifikasi: deep dive dari clone; checker/gate tidak dijalankan pada demo katalog
 

@@ -64,3 +64,38 @@ dari pengamatan browser live 2026-12-15; kartu galeri prosedural, bukan katalog 
 
 - Isi katalog prompt lengkap, isi/periode paket $49, syarat refund 34 hari,
   cakupan lisensi sebenarnya, stack/library 3D di balik prompt.
+
+## Gelombang 2 — cek ulang 2026-12-16 08:51 WIB
+
+- [VERIFIED] Sumber **mati saat dicek**: `3d.site.recordmee.com` dan
+  `design.recordmee.com` membalas HTTP 402 (deployment Vercel nonaktif,
+  `X-Vercel-Error: DEPLOYMENT_DISABLED`); `recordmee.com` ter-crawl
+  2026-12-15 18:46 UTC sebagai halaman 404 berjudul
+  “Recordmee - Design Inspiration & Resources”. Tidak ada pembelian,
+  pendaftaran, atau bypass yang dilakukan/dicoba.
+- [VERIFIED] Pencarian web 2026-12-16 tidak menemukan halaman publik
+  Recordmee yang hidup maupun bukti beda positioning “premium” vs entri
+  pasangan; label premium tetap hanya dari pos kurator. Hasil pencarian
+  layanan prompt lain berharga mirip ($49) adalah produk berbeda dan
+  **tidak** diklaim sebagai rebrand Recordmee tanpa bukti.
+- Screenshot sumber 1440x900 tidak bisa diambil dari VM ini: headless
+  Chromium lokal gagal lewat proxy (`ERR_TUNNEL_CONNECTION_FAILED` /
+  `ERR_NO_SUPPORTED_PROXIES`) untuk host sumber. Bukti status di atas dari
+  alat baca browser (402) + crawl root (404). Screenshot sumber perlu
+  browser live induk bila diinginkan; jangan mengarang gambar sumber.
+- Demo dibangun ulang: banner status mati di atas, kartu orb gradasi
+  generik diganti wireframe 3D prosedural bergeometri nyata dan berbeda
+  per kartu (torus knot, terrain, sphere, icosahedron, helix, tunnel,
+  dll; monokrom biru/putih), panel “Audit klaim premium” sebagai pembeda
+  entri ini dari pasangan `3d-website-dev-recordmee` (pembeda sudut
+  pandang, bukan produk — produknya memang sama dan kini sama-sama mati).
+- Screenshot: `docs/screenshots/webui-gelombang2/premium-3d-website-recordmee/`
+  (`demo-before-1440x900.png`, `demo-after-1440x900.png`,
+  `demo-after-full-1440x2600.png`, `demo-after-mobile-390x844.png`,
+  `comparison-before-after.png`); `demos/.../screenshot.png` diperbarui
+  dari hasil 1440x900. Visual dicek desktop + mobile, tanpa overflow.
+- Usulan fidelitas: turun ke `partial terhalang` — rekreasi setia pada
+  keadaan terakhir terverifikasi live 2026-12-15, tetapi sumber mati
+  2026-12-16 sehingga perbandingan 1:1 segar (termasuk screenshot sumber
+  1440x900) terhalang. Naik lagi hanya bila situs hidup dan dibandingkan
+  ulang. Katalog tidak diubah oleh tugas ini.

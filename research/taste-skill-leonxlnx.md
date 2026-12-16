@@ -135,3 +135,50 @@ CC0 dari pustaka itu dengan kredit di footer demo.
   sendiri), disalin lokal ke `demos/taste-skill-leonxlnx/img/` (WebP hasil resize) agar demo offline.
 - Tidak ada dealt moment terpisah, section penuh, atau gate run; daftar aturan di demo
   menandai mana yang diterapkan dan mana yang di luar cakupan satu layar.
+
+## Pembangunan ulang 2026-12-16 (web-ui gelombang 2, 1:1)
+
+- Sumber dibuka live kali ini (dossier lama belum membuka situsnya):
+  https://www.tasteskill.dev + https://github.com/Leonxlnx/taste-skill,
+  screenshot 1440×900 via Chrome di host biezz (OmniGate server-ops tier-1;
+  Chrome lokal VM terhalang proxy egress, `web_site_open` Craft tier-2 butuh
+  approval manusia sehingga tidak dipakai). Bukti:
+  `docs/screenshots/webui-gelombang2/taste-skill-leonxlnx/source.png`
+  (sha256 `861b9e72…`) + `source-github.png` (`b952c999…`).
+- Repo di-clone ulang dangkal, commit sama `952435f` (2026-11-27);
+  diverifikasi sebagai teks: frontmatter tasteskill 2.5.1, MIT © 2026
+  Leonxlnx, 64 palet (`flour-terracotta` persis seperti dossier), 39
+  pasangan font. Script repo (checker/gate) tidak dijalankan.
+- Token terukur dari piksel sumber: gradien hero `#170b06 → #2f1409 →
+  #702107 → #9c3009 → #f85d15 → #ff9557 → #fbe0cb`, nav pill melayang
+  ±724×52 radius 14 `rgba(50,35,29,.82)`, pill TasteCode, H1 dua baris
+  ±76px `#fff6ef`, pill perintah `$ npx skills add Leonxlnx/taste-skill`
+  + tombol putih "Open documentation", tab Pulsefeed/Saltmarsh/
+  Architecture/Oriel, mock browser gelap miring (rotateX) mengintip di
+  bawah fold, pill GitHub "129.7k" [VERIFIED screenshot + HTML situs].
+- Nilai demo lama: bukan slop (token repo diterapkan benar), tetapi tidak
+  menyerupai material sumber sama sekali — hanya contoh sebelum/sesudah
+  kedai kopi. Dibangun ulang: hero rekreasi tasteskill.dev di atas,
+  section "How your agent works" (pustaka foto CC0 lokal, panel
+  pemeriksaan interaktif FAIL/WARN → Fixed dua ronde meniru panel situs,
+  deal palet/font/hero), lalu sebelum/sesudah place lama dipertahankan
+  ringkas di bawahnya. Tab karya mengganti mock, tombol salin perintah
+  bekerja; diuji Playwright lokal tanpa error halaman.
+- Font di-vendor lokal agar offline: Nunito + JetBrains Mono (OFL,
+  `demos/taste-skill-leonxlnx/vendor/` + lisensi).
+- Verifikasi visual: `result.png` 1440×900 berdampingan dengan
+  `source.png` (komposisi, gradien, posisi tab/mock cocok; subjudul
+  membungkus 3 baris di keduanya), `result-mobile.png` 390×844,
+  `result-compare.png` mode Bandingkan.
+- Deviasi jujur: (1) font sumber Google Sans Flex diganti Nunito —
+  H1 sedikit lebih membulat/lebar; (2) logo Taste Skill digambar ulang
+  sederhana (bukan aset asli), ikon GitHub SVG standar; (3) isi mock
+  Saltmarsh/Architecture/Oriel karangan demo berbahasa Indonesia dengan
+  foto CC0 lokal, hanya Pulsefeed yang meniru yang terlihat di sumber
+  ("SDKs for JavaScript," + tombol oranye); (4) sponsor, blog, dan
+  section bawah situs asli tidak direkreasi; (5) panel pemeriksaan
+  simulasi, bukan checker/gate asli; (6) angka star 129.7k per
+  2026-12-16, akan basi.
+- agy CLI di biezz terverifikasi ada (1.5.31); tidak ada subcommand
+  kuota di `agy --help`, dan tidak dipakai agar tidak membakar kuota.
+- Fidelitas usulan tetap: **1:1 dengan deviasi tercatat**.

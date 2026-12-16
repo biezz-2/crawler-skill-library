@@ -109,3 +109,44 @@ ini + slider perbandingan seret. Deviasi tersisa: teks Indonesia, font
 stack tanpa bundel berkas, kabut gradien CSS, mock orisinal, Motion Pro
 tidak direkreasi, MCP nyata belum teruji tanpa akun.
 Laporan: `docs/audit-1-1/thinkui.md`. Vonis: **1:1 dengan deviasi tercatat**.
+
+## Gelombang 2 — 2026-12-16 (WIB)
+
+Sumber dibuka ulang: https://thinkui.xyz/ HTTP 200, HTML 81.824 byte
+(last-modified 2026-12-15), teks via browser + mirror aset asli via curl
+(65 berkas, 2,4 MB, di /tmp — Chromium headless tidak menembus proxy egress,
+jadi screenshot sumber adalah render lokal aset asli, bukan tangkapan live).
+Screenshot 1440x900: `docs/screenshots/webui-gelombang2/thinkui/`
+(sumber / demo-sebelum / hasil / mobile / banding).
+
+Perubahan sumber sejak audit gelombang 1: hero compare kini konsep desain
+Alta Trails (landing pendakian Dolomites, label Before/Drag to compare/After),
+bukan dashboard; urutan halaman hero → works with → statistik panel 3x2 →
+harga dua kartu (Monthly $7.99 coret $9.99, Pro $15.99 coret $19.99,
+Lifetime $152) → Motion 36 (Card Fan, 6 gratis) → 4 kelompok hasil →
+3 langkah → konfigurasi → 7+1 pasangan prompt → FAQ 6 → CTA penutup.
+Angka korpus dan harga tidak berubah. Token terukur dari CSS asli:
+--bg #141414, panel #1b1b1b/#202020, krem #f0dcc8/#f7e8d8/#e3cbb1,
+display clamp(44px,7.2vw,92px) lh .99 ls -.038em, wrap 1320px,
+kabut hero di atas #1e0d0d dengan overlay radial gelap (sangat tipis,
+bukan magenta jenuh), compare aspect 1600/1000 radius 20px handle krem 44px.
+
+Cacat demo gelombang 1 yang diperbaiki: kabut magenta terlalu kuat,
+font jatuh ke system-ui (kini Instrument Sans variable OFL 1.1 dibundel
+lokal + OFL.txt), H1 3 baris (kini 2), compare dashboard di hero
+(kini Alta Trails orisinal, dashboard jadi pasangan kedua), statistik
+kartu terpisah (kini panel 3x2 berdivider), tanpa seksi harga/Motion/FAQ
+sesuai urutan sumber (kini ada; Card Fan orisinal hover/fokus).
+
+Material + lisensi: foto Dolomites "Dolomite Mountains" CC0 1.0
+(Rawpixel via Openverse, landing rawpixel.com/image/5969569) disimpan
+`demos/thinkui/alta-dolomites.jpg` (desaturasi ringan); font OFL;
+mock/screenshot study-only sumber tidak disalin; teks Indonesia ditulis
+ulang, angka/harga/tool persis sumber.
+
+Deviasi tersisa: teks Indonesia (H1 dipendekkan agar 2 baris), kabut
+gradien CSS bukan aset fog/WebGL sumber, ikon klien diganti titik krem
+(logo pihak ketiga tidak disalin), galeri Motion hanya Card Fan orisinal
+bukan 36 animasi Pro, 7 pasangan prompt diringkas jadi 1 compare penuh +
+chip prompt, MCP nyata belum teruji tanpa akun/kunci.
+Vonis usulan: **1:1 dengan deviasi tercatat**.

@@ -1,9 +1,10 @@
 # Dossier: shadcn-ui
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
-(nilai token/radius/typography persis docs resmi yang dibuka; demo
-HTML/CSS/JS mandiri meniru perilaku Radix/Base UI, bukan React; belum
-dibandingkan screenshot live karena screenshot di luar cakupan).
+Tanggal riset: 2026-12-15, bangun ulang gelombang 2: 2026-12-16.
+Status fidelitas usulan: **1:1 dengan deviasi tercatat** (demo kini
+cermin homepage ui.shadcn.com: header/hero/showcase 4 kolom persis
+screenshot sumber 1440x900; token/radius persis docs; demo HTML/CSS/JS
+mandiri meniru perilaku Radix/Base UI, bukan React).
 
 ## Sumber yang benar-benar dibuka (2026-12-15)
 
@@ -84,8 +85,8 @@ Card rounded-xl border shadow-sm, header p-6, title font-semibold.
 
 ## Lisensi
 
-**MIT** (repo shadcn-ui/ui) [LIKELY kuat: konsisten di pencarian;
-file LICENSE tidak dibuka langsung dalam riset ini]. Kode komponen yang
+**MIT** (repo shadcn-ui/ui) [VERIFIED 2026-12-16: LICENSE.md raw
+GitHub dibuka, "MIT License, Copyright (c) 2023 shadcn"]. Kode komponen yang
 disalin CLI menjadi milik proyek pemakai; simpan notice MIT bila
 mendistribusikan ulang. Registry pihak ketiga di atasnya berlisensi
 sendiri-sendiri.
@@ -102,3 +103,67 @@ sendiri-sendiri.
 4. Belum perbandingan screenshot live (di luar cakupan).
 
 Audit ulang 2026-12-15 vs scaffold theming yang dibuka ulang: demo kekurangan token sidebar-primary-foreground, sidebar-accent-foreground, sidebar-ring (light+dark) dan radius-3xl/4xl — ditambah persis scaffold; sisa token oklch cocok nilai demi nilai.
+
+## Gelombang 2 — bangun ulang 1:1 homepage (2026-12-16)
+
+Sumber yang benar-benar dibuka sesi ini:
+
+- https://ui.shadcn.com/ (resolved_url katalog) — screenshot headless
+  lokal 1440x900 + 1440x2600 dan HTML mentah 720 KB dianalisis
+  class-nya [VERIFIED]. Bukti:
+  `docs/screenshots/webui-gelombang2/shadcn-ui/source.png`.
+- https://ui.shadcn.com/docs/theming — token neutral tidak berubah
+  (`--background`/`--primary`/`--radius: 0.625rem` sama) [VERIFIED].
+- https://raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md —
+  MIT [VERIFIED].
+
+Temuan baru dari class resmi homepage (style base-nova, menggantikan
+ukuran [LIKELY] lama untuk homepage): header h-16 tanpa logo, nav
+Home/Docs/Components/Blocks/Charts/Directory/Typeset/Create, search
+"Search documentation...", GitHub 131k, toggle tema, tombol "+ New"
+h-[31px]; hero container py-20 text-center gap-4, badge secondary
+bg-muted "Trace, Code Block and AI Elements", h1 text-5xl
+font-semibold tracking-tight max-w-4xl, sub text-lg text-foreground,
+CTA pill; Button `rounded-4xl` h-[35px] px-3 text-sm font-medium
+hover:bg-primary/80; showcase `bg-muted p-6 gap-6` (dark:bg-background)
+dengan fade bawah; Card `rounded-[min(var(--radius-4xl),24px)]`
+ring-1 ring-foreground/5 shadow-sm `--card-spacing: 20px`; input
+terisi bg-muted pill. Isi showcase 4 kolom persis urutan sumber:
+kontrol (Button/Secondary/Outline, Name, Message, badge/radio/
+checkbox/switch, Alert Dialog, Button Group), menu Planning/Support
+dan Overview/Account, Savings Targets; Contribution History,
+Claimable Balance, Q2 Dividend Income; Set a new milestone, Payout
+Threshold, Account Access; QR Ledger, New Chat, Payments.
+
+Perubahan demo: ditulis ulang dari halaman docs-ish menjadi cermin
+homepage di atas. Interaksi nyata: toggle tema .dark, command palette
+Cmd+K (filter + panah + Enter), Alert Dialog (Esc/backdrop/fokus
+kembali), dropdown Button Group, radio/checkbox/switch, menu aktif
+per kartu, form milestone/akun + toast ala Sonner, slider threshold
+$50-$10.000 live, chat kirim + balasan, dismiss kartu, Get Code
+dialog salin perintah CLI (muncul setelah scroll, di sumber tak
+terlihat di fold pertama), animasi bar/progress CSS. Screenshot hasil
+1440x900 + banding berdampingan dilihat visual dan cacat diperbaiki
+(Outline wrap, baris badge wrap, tombol x wrap, label KV uppercase,
+composer chat, animasi vs screenshot):
+`docs/screenshots/webui-gelombang2/shadcn-ui/{result,comparison}.png`.
+Dark mode dan mobile 390px juga dicek visual. `demos/shadcn-ui/
+screenshot.png` diperbarui 1200x800. SKILL.md diperbarui parameter
+base-nova terverifikasi.
+
+Deviasi jujur gelombang 2:
+
+1. Bukan React/Tailwind/Base UI; perilaku (dialog, palette, switch,
+   toast) ditiru manual HTML/CSS/JS satu file.
+2. Font Geist tidak dimuat (offline); stack sistem — lebar teks
+   sedikit beda, dirapatkan padding/gap agar baris tidak wrap.
+3. Pola QR dekoratif deterministik di canvas, bukan kode valid yang
+   bisa dipindai (dinyatakan di footer demo).
+4. Angka showcase (131k, $420,000, $1,211.29, dll.) menyalin tampilan
+   sumber saat screenshot; bukan data live.
+5. Nav/search/CTA tidak menavigasi ke docs asli; membuka palette,
+   dialog, atau scroll ke showcase (toast menyatakan simulasinya).
+6. Kolom showcase sumber di layar sangat lebar punya rail skeleton
+   tambahan (>=2200px) dan versi mobile sumber memakai gambar
+   dashboard; demo memakai grid responsif 4/2/1 kolom yang sama.
+7. Ikon digambar ulang gaya Lucide (ISC), bukan aset resmi.

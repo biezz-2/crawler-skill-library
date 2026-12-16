@@ -1,11 +1,13 @@
 ---
 name: premium-3d-website-recordmee
-description: Memakai Recordmee (3d.site.recordmee.com, redirect ke recordmee.com) sebagai galeri prompt website 3D — pilih kartu, salin prompt, jalankan di agen koding; harga $49/diskon/refund adalah klaim situs belum terverifikasi, tidak ada landing premium terpisah.
+description: Memakai Recordmee (3d.site.recordmee.com, redirect ke recordmee.com) sebagai galeri prompt website 3D — pilih kartu, salin prompt, jalankan di agen koding; harga $49/diskon/refund adalah klaim situs belum terverifikasi, tidak ada landing premium terpisah, dan per 2026-12-16 situsnya mati (402/404) sehingga tidak bisa diakses/dibeli.
 ---
 
 # Premium 3D Website (recordmee)
 
 ## Kapan dipakai
+
+> **Status 2026-12-16: sumber mati.** `3d.site.recordmee.com` dan `design.recordmee.com` membalas HTTP 402 (deployment Vercel nonaktif), `recordmee.com` ter-crawl 404. Workflow di bawah adalah keadaan terakhir terverifikasi live 2026-12-15; cek status situs dulu sebelum menyuruh siapa pun membuka/membeli. Jangan beli/daftar/bypass.
 
 Saat butuh titik awal prompt untuk website 3D, bukan aset jadi.
 [VERIFIED live 2026-12-15] `3d.site.recordmee.com` dan subdomain pasangannya sama-sama
@@ -77,7 +79,7 @@ Code, lalu mengganti objek dan copy untuk landing produk sendiri.
 - Dossier: research/premium-3d-website-recordmee.md (browser live 2026-12-15)
 - Lisensi: komersial/resale menurut teks modal kartu contoh (klaim situs);
   verifikasi ketentuan asli sebelum pemakaian komersial.
-- Tingkat verifikasi: 1:1 dengan deviasi tercatat.
+- Tingkat verifikasi: usulan gelombang 2 `partial terhalang` (sumber mati 2026-12-16; rekreasi keadaan live 2026-12-15).
 
 ## Checklist rilis
 

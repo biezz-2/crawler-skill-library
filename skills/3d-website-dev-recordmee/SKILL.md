@@ -85,3 +85,8 @@ Code, lalu mengganti objek dan copy untuk landing produk sendiri.
 - [ ] Aset/merek sendiri; bukan tiruan dekat.
 - [ ] Diuji mobile dan desktop; reduced-motion aman.
 - [ ] Performa 3D terukur; screenshot final disimpan.
+
+Catatan gelombang 2 (2026-12-16): cek ulang alat baca teks menemukan
+`design.recordmee.com` HTTP 402 dan salinan crawler `recordmee.com` 404 —
+verifikasi ulang di browser live sebelum mengutip harga/fitur; acuan
+terakhir yang terverifikasi adalah observasi live 2026-12-15 di dossier.

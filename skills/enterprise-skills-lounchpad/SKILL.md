@@ -15,6 +15,11 @@ revenue besar (klaim pemasaran, belum terverifikasi), tanpa harga publik,
 “Request Access” berhenti di dinding masuk Google. Stack disebut: Claude,
 React Native/Flutter, AWS/GCP/Azure, Docker/Kubernetes, CI/CD.
 
+**Status 2026-12-16 [VERIFIED]: deployment lounchpad.com dan
+skill.lounchpad.com sedang paused** (HTTP 402 `DEPLOYMENT_DISABLED`,
+Vercel). Katalog di bawah adalah permukaan teramati live 2026-12-15;
+Request Access/Connect Now tidak bisa dilanjutkan sampai situs hidup lagi.
+
 Kartu tercatat persis: Skill Engineer V39, Motion Magic M12,
 Graphic Designer VD28, Animation Studio A15, UI Component UI7,
 Icon Generator I5, Motion Templates M11, Color Palette D7,
@@ -31,7 +36,9 @@ Typography Master D6, 3D Design 3D4, DesignFlow HF21, ComputeMax HS18.
 Instalasi/akses: `Buka https://skill.lounchpad.com/ lalu Request Access (dinding masuk Google)`
 
 1. Buka skill.lounchpad.com; catat kamu diarahkan ke lounchpad.com dan
-   pastikan ejaan domainnya (bukan launchpad.com).
+   pastikan ejaan domainnya (bukan launchpad.com). Bila muncul halaman
+   "deployment paused"/402, berhenti — situs sedang mati (terverifikasi
+   2026-12-16), jangan cari jalur bypass.
 2. Telusuri katalog publiknya: nama, versi, dan klaim unduhan tiap kartu.
    Perlakukan 300+ skills, unduhan, dan revenue sebagai klaim belum
    terverifikasi, bukan bukti kualitas.

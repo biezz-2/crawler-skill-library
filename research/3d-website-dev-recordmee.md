@@ -64,3 +64,23 @@ dari pengamatan browser live 2026-12-15; kartu galeri prosedural, bukan katalog 
 
 - Isi katalog prompt lengkap, isi/periode paket $49, syarat refund 34 hari,
   cakupan lisensi sebenarnya, stack/library 3D di balik prompt.
+
+## Gelombang 2 (2026-12-16)
+
+- Cek ulang sumber via alat baca teks: `design.recordmee.com` **HTTP 402**,
+  salinan crawler `recordmee.com` (2026-12-15 18:46 UTC) **404**. Screenshot
+  sumber 1440x900 terhalang untuk subagent tanpa browser live; perlu cek
+  ulang browser live untuk memastikan situs berubah/mati sejak 2026-12-15.
+  Acuan rekreasi tetap observasi live 2026-12-15 di atas.
+- Demo dibangun ulang: hero rapat (galeri masuk fold pertama 1440x900),
+  kartu canvas prosedural per tema berbentuk thumbnail situs 3D (chrome UI
+  mini + objek tema: karakter, orbital, gunung, galeri, sneaker, dashboard,
+  krom, maskot, jam, monolit, misi, partikel), animasi hanya kartu terlihat,
+  infinite scroll dibatasi 24 varian berlabel, klik harga membuka dialog
+  masuk (meniru gerbang asli), modal berisi kotak prompt contoh orisinal.
+- Bukti: `docs/screenshots/webui-gelombang2/3d-website-dev-recordmee/`
+  (demo 1440x900, galeri 1440x2300, modal, mobile 390x844, BANDING.md).
+- Deviasi tambahan: urutan masonry CSS columns per kolom; jumlah kartu
+  dibatasi; token warna/font tetap belum terukur dari sumber.
+- Fidelitas usulan tetap: `1:1 dengan deviasi tercatat` (permukaan publik
+  terukur 2026-12-15; katalog/prompt asli berbayar tidak direkreasi).

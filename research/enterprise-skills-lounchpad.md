@@ -2,7 +2,9 @@
 
 Status fidelitas: `1:1 dengan deviasi tercatat` — katalog publik dan dinding
 akses dari pengamatan browser live 2026-12-15; isi skill di balik dinding
-masuk tidak teramati.
+masuk tidak teramati. **Per 2026-12-16 deployment sumber sedang paused**
+(lihat Gelombang 2 di bawah), jadi demo adalah permukaan historis
+2026-12-15, bukan cermin situs live saat ini.
 
 ## Sumber yang benar-benar dibuka
 
@@ -48,9 +50,9 @@ masuk tidak teramati.
 
 ## Deviasi dari 1:1 + alasan
 
-- Demo menampilkan 12 kartu bernama persis + 6 kartu generik berlabel
-  “kartu lain di katalog situs” (mewakili 38 kartu tampil tanpa mengarang
-  26 nama sisanya).
+- Demo menampilkan 38 kartu: 12 bernama persis + 26 generik berlabel
+  “kartu lain di katalog situs” (jumlah sama dengan tampilan live tanpa
+  mengarang 26 nama sisanya).
 - Angka unduhan tidak dikarang: kartu demo berlabel “angka klaim situs”.
 - Deskripsi singkat kartu adalah ringkasan demo dari namanya, bukan teks situs.
 - Dinding masuk Google ditiru sebagai modal; tidak ada login sungguhan.
@@ -61,3 +63,36 @@ masuk tidak teramati.
 
 - Isi/format skill sebenarnya, harga, lisensi, kebenaran klaim 300+ skills,
   angka unduhan dan revenue, 26 nama kartu sisanya.
+
+## Gelombang 2 — pemeriksaan ulang 2026-12-16
+
+- [VERIFIED] `https://lounchpad.com/` dan `https://skill.lounchpad.com/`
+  sama-sama HTTP 402 `DEPLOYMENT_DISABLED` (Vercel, body "Payment required /
+  DEPLOYMENT_DISABLED"), terverifikasi dari VM Muse dan dari host biezz
+  (curl header + Chrome headless). Screenshot sumber 1440x900:
+  `docs/screenshots/webui-gelombang2/enterprise-skills-lounchpad/source-1440x900.png`
+  — isinya halaman Vercel "This deployment is temporarily paused", bukan
+  katalog. Alat baca teks masih mengembalikan crawl lama 2026-12-15
+  (judul "Skill Engineer: Free Design Tool…", isi SPA kosong); itu bukan
+  bukti situs masih hidup. Tidak ada pendaftaran/login/bypass Request Access.
+- Akibatnya material asli (font/hex/aset/26 nama kartu) tidak bisa diukur
+  ulang; demo mempertahankan permukaan teramati live 2026-12-15 dan kini
+  memasang banner status paused di atas hero + teks modal/footer bertanggal,
+  supaya tidak menyajikan situs mati sebagai live.
+- Perbaikan demo gelombang 2: banner status sumber; baris meta kartu tidak
+  lagi membungkus tombol Connect Now ke baris kedua (label dipendekkan
+  "↓ angka klaim situs"); glyph kartu gradien diganti tile datar gelap
+  berhuruf coral/biru (anti slop, tetap aproksimasi berlabel); hitungan
+  katalog "38 kartu · 12 tercatat · 26 generik" di toolbar dan ikut berubah
+  saat pencarian; mode screenshot `?katalog` deterministik (transisi reveal
+  dimatikan) setelah screenshot tall sempat menangkap kartu tak terlihat.
+- Bukti hasil: `result-1440x900.png`, `result-modal-1440x900.png`,
+  `result-mobile-390x844.png`, `compare-source-vs-result.png` di folder
+  screenshot gelombang 2 yang sama; `demos/enterprise-skills-lounchpad/screenshot.png`
+  diperbarui 1280x1750 (hero + katalog). Dump DOM headless: 38 elemen kartu.
+  Semua screenshot dilihat visual.
+- Fidelitas usulan tetap `1:1 dengan deviasi tercatat` (deviasi lama di
+  atas + banner status adalah tambahan demo yang disengaja). Jangan naikkan
+  ke terverifikasi penuh: tidak ada perbandingan pixel terhadap katalog
+  asli, dan sumbernya kini paused. Bila deployment hidup lagi, ukur ulang
+  token/nama kartu sebelum mengubah status.
