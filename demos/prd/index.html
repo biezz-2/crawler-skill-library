@@ -1,126 +1,340 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PRD — demo CSL</title><style>
-:root{--paper:#eef2f5;--ink:#14202b;--acc:#1d6fb8;--acc2:#7fd1f0;--card:#ffffff;--line:#c9d6e0;--mut:#54687a;--stage:#0a1f33;--stageink:#eaf4fc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+<title>PRD — builder dokumen · demo CSL</title>
+<style>
+:root{--paper:#f4f2ec;--card:#fffdf8;--ink:#1b1d21;--mut:#5c6068;--line:#ddd8cb;--acc:#17457c;--warn:#9a4a08;--warnbg:#fdf0e2;--ok:#1c6b3c;--okbg:#e6f3ea;--bad:#a4261f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1240px;margin:auto;padding:20px 24px}
+header{padding-bottom:4px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
 .badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
+h1{font-family:Georgia,serif;font-size:clamp(26px,3.6vw,40px);margin:8px 0 6px;line-height:1.08}
+.sub{color:var(--mut);max-width:920px;margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px;padding:0;list-style:none}
+.flow li{font:600 12px ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.flow li b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;padding-top:14px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:14px;padding-right:14px}}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+section.card>h2{font-family:Georgia,serif;font-size:19px;margin:0 0 2px}
+section.card>h2 .no{font:700 12px ui-monospace,monospace;color:var(--acc);margin-right:8px}
+.hint{color:var(--mut);font-size:13px;margin:0 0 12px}
+label{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:64px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+.item .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item .id{font:700 12px ui-monospace,monospace;color:var(--acc)}
+button{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+button.del{background:transparent;border-color:var(--line);color:var(--bad);padding:4px 10px;font-size:12px}
+button:hover{filter:brightness(1.08)}
+.add{margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0;text-transform:none;letter-spacing:0;font-family:system-ui,sans-serif;color:var(--ink)}
+.chk input{width:17px;height:17px;accent-color:var(--acc)}
+.out{position:sticky;top:14px}
+@media(max-width:960px){.out{position:static}}
+.score{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.score .big{font:800 30px/1 ui-monospace,monospace;color:var(--acc)}
+.bar{flex:1;height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.checks{list-style:none;margin:0 0 12px;padding:0;font-size:13px}
+.checks li{padding:3px 0 3px 24px;position:relative;color:var(--mut)}
+.checks li::before{content:"○";position:absolute;left:2px}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";color:var(--ok);font-weight:700}
+.lint{border-radius:10px;padding:11px 13px;font-size:13px;margin:0 0 12px;display:none}
+.lint.warn{display:block;background:var(--warnbg);color:var(--warn);border:1px solid #ecc9a3}
+.lint.good{display:block;background:var(--okbg);color:var(--ok);border:1px solid #b5dcc2}
+.lint ul{margin:6px 0 0;padding-left:18px}
+pre#md{background:#171b21;color:#e6ebf2;border-radius:12px;padding:16px;font:12.5px/1.6 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;word-break:break-word;max-height:560px;overflow:auto;margin:0}
+.outbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{color:var(--mut);font-size:13px;line-height:1.65}
 footer a{color:var(--acc)}
 </style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>PRD</h1><p class="sub">Menghasilkan Product Requirements Document berkualitas untuk sistem perangkat lunak dan fitur AI: ringkasan eksekutif, user story, spesifikasi teknis, kebutuhan sistem AI, risiko dan roadmap, dengan standar kebutuhan konkret yang bisa diuji. [VERIFIED frontmatter: license MIT]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Discovery → analisis → drafting teknis</div>
-<h2>Kebutuhan konkret, bukan kata sifat</h2>
+<header>
+<span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>PRD — susun dokumennya, bukan cuma dibaca</h1>
+<p class="sub">Builder Product Requirements Document mengikuti workflow skill <b>prd</b>: discovery masalah → tujuan &amp; batas cakupan → user story → requirement konkret yang bisa diuji → kebutuhan AI + evaluasi → metrik → risiko &amp; roadmap. Hasilnya dokumen Markdown yang bisa disalin atau diunduh. Pemeriksa kualitas menandai kata sifat kabur (“cepat”, “intuitif”) dan bagian skema yang masih kosong.</p>
+<ol class="flow">
+<li><b>1</b> Discovery</li><li><b>2</b> Analisis &amp; scoping</li><li><b>3</b> Drafting skema ketat</li><li><b>4</b> Kebutuhan konkret</li><li><b>5</b> Risiko, roadmap, metrik</li>
+</ol>
+<div class="toolbar">
+<button type="button" id="preset">Muat contoh: pencarian cerdas</button>
+<button type="button" id="clear" class="ghost">Kosongkan</button>
+</div>
+</header>
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>1 · Discovery</b><span>wawancara: masalah, pengguna, batasan</span></div></div><div class="item"><span class="n">2</span><div><b>2 · Analisis &amp; scoping</b><span>prioritas dan di luar cakupan</span></div></div><div class="item"><span class="n">3</span><div><b>3 · Drafting teknis</b><span>spesifikasi yang bisa diuji</span></div></div><div class="item"><span class="n">4</span><div><b>Skema ketat</b><span>ringkasan eksekutif s.d. risiko &amp; roadmap</span></div></div><div class="item"><span class="n">5</span><div><b>Contoh penuh</b><span>sistem pencarian cerdas sebagai acuan</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main><div class="grid">
+<div id="form">
+<section class="card"><h2><span class="no">01</span>Masalah &amp; ringkasan eksekutif</h2>
+<p class="hint">Discovery: masalah siapa, seberapa sering, apa akibatnya bila tidak diselesaikan.</p>
+<label for="judul">Judul produk / fitur</label><input type="text" id="judul" placeholder="mis. Pencarian Cerdas Katalog">
+<label for="masalah">Masalah yang diselesaikan</label><textarea id="masalah" placeholder="Pengguna … mengalami … sebanyak … sehingga …"></textarea>
+<label for="pengguna">Pengguna sasaran</label><input type="text" id="pengguna" placeholder="mis. pembeli aplikasi mobile, ±40 ribu pengguna aktif/bulan">
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Discovery: wawancara kebutuhan</li><li>Analisis dan scoping prioritas</li><li>Drafting teknis mengikuti skema ketat</li><li>Tulis kebutuhan konkret, hindari kata sifat kabur</li><li>Sertakan risiko, roadmap, dan metrik</li></ol>
-<div class="note"><b>Contoh pakai.</b> PRD fitur pencarian cerdas: user story, arsitektur AI, dan evaluasi ditulis konkret dan terukur.</div>
-<div class="note"><b>Deviasi demo.</b> Demo memetakan tiga fase dan skemanya; contoh PRD sumber tidak disalin.</div>
-<div class="note"><b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/prd">github.com/julianromli/ai-skills/skills/prd</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/prd.md.</footer>
+
+<section class="card"><h2><span class="no">02</span>Tujuan &amp; batas cakupan</h2>
+<p class="hint">Scoping: tujuan terukur, dan yang secara eksplisit <i>tidak</i> dikerjakan rilis ini.</p>
+<label for="tujuan">Tujuan (satu per baris)</label><textarea id="tujuan" placeholder="Menurunkan pencarian tanpa hasil dari 18% ke ≤8% dalam 2 bulan"></textarea>
+<label for="luar">Di luar cakupan (satu per baris)</label><textarea id="luar" placeholder="Rekomendasi personal berbasis riwayat belanja"></textarea>
+</section>
+
+<section class="card"><h2><span class="no">03</span>User story</h2>
+<p class="hint">Format: sebagai [peran], saya ingin [kemampuan], sehingga [manfaat]. Plus kriteria terima yang bisa diuji.</p>
+<div id="stories"></div>
+<button type="button" class="ghost add" data-add="story">+ Tambah user story</button>
+</section>
+
+<section class="card"><h2><span class="no">04</span>Requirement</h2>
+<p class="hint">Konkret dan bisa diuji: angka, ambang, kondisi. Kata sifat kabur akan ditandai pemeriksa di panel kanan.</p>
+<div id="reqs"></div>
+<button type="button" class="ghost add" data-add="req">+ Tambah requirement</button>
+</section>
+
+<section class="card"><h2><span class="no">05</span>Kebutuhan sistem AI</h2>
+<p class="hint">Jebakan umum skill ini: fitur AI tanpa rencana evaluasi. Bagian ini wajib bila produk memakai AI.</p>
+<label class="chk"><input type="checkbox" id="aiOn"> Produk ini memakai AI / model</label>
+<div id="aiFields" hidden>
+<label for="aiModel">Model &amp; pendekatan</label><input type="text" id="aiModel" placeholder="mis. embedding teks + reranker, indeks diperbarui tiap jam">
+<label for="aiData">Data latih / data acuan</label><textarea id="aiData" placeholder="Sumber data, jumlah, izin pakai, cara memperbarui"></textarea>
+<label for="aiEval">Rencana evaluasi</label><textarea id="aiEval" placeholder="Metrik offline (mis. nDCG@10 ≥ 0,72 pada 500 kueri berlabel) + uji A/B online"></textarea>
+<label for="aiFallback">Perilaku saat model gagal / tidak yakin</label><input type="text" id="aiFallback" placeholder="mis. jatuh ke pencarian kata kunci biasa, tanpa halaman kosong">
+</div>
+</section>
+
+<section class="card"><h2><span class="no">06</span>Metrik sukses</h2>
+<p class="hint">Baseline → target → cara mengukur. Tanpa baseline, target tidak berarti.</p>
+<div id="metrics"></div>
+<button type="button" class="ghost add" data-add="metric">+ Tambah metrik</button>
+</section>
+
+<section class="card"><h2><span class="no">07</span>Risiko &amp; roadmap</h2>
+<div id="risks"></div>
+<button type="button" class="ghost add" data-add="risk">+ Tambah risiko</button>
+<label for="roadmap">Roadmap (satu fase per baris: fase — isi — target waktu)</label>
+<textarea id="roadmap" placeholder="Fase 1 — MVP pencarian semantik — 6 minggu"></textarea>
+</section>
+</div>
+
+<aside class="out">
+<section class="card">
+<h2><span class="no">✓</span>Kelengkapan skema</h2>
+<div class="score"><span class="big" id="score">0%</span><div class="bar"><i id="bar"></i></div></div>
+<ul class="checks" id="checks"></ul>
+<div class="lint" id="lint" role="status"></div>
+<h2 style="font-family:Georgia,serif;font-size:19px;margin:6px 0 10px">Dokumen PRD (Markdown)</h2>
+<pre id="md" aria-label="Pratinjau dokumen PRD dalam Markdown"></pre>
+<div class="outbtns">
+<button type="button" id="copy">Salin Markdown</button>
+<button type="button" id="download" class="ghost">Unduh .md</button>
+<span id="copied" style="align-self:center;font-size:13px;color:var(--ok)"></span>
+</div>
+</section>
+</aside>
+</div></main>
+
+<footer>
+<b>Contoh pakai.</b> PRD fitur pencarian cerdas: user story, arsitektur AI, dan evaluasi ditulis konkret dan terukur — tombol “Muat contoh” di atas mengisinya (teks orisinal demo ini, bukan salinan contoh sumber).<br>
+<b>Deviasi demo.</b> Workflow dan skema skill direplikasi sebagai builder interaktif; contoh PRD sumber tidak disalin, dan wawancara discovery diganti isian terpandu.<br>
+<b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]. Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/prd">github.com/julianromli/ai-skills/skills/prd</a> (HEAD b5f7deb, dibaca 2026-12-15). Dossier: research/prd.md.
+</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=id=>document.getElementById(id).value.trim();
+const lines=id=>val(id).split('\n').map(s=>s.trim()).filter(Boolean);
+const TPL={
+ story:i=>`<div class="item" data-kind="story"><div class="top"><span class="id">US-${i}</span><button type="button" class="del">Hapus</button></div>
+  <div class="row"><div><label>Sebagai (peran)</label><input type="text" data-f="peran" placeholder="pembeli"></div>
+  <div><label>Saya ingin</label><input type="text" data-f="ingin" placeholder="menemukan produk walau salah ketik"></div></div>
+  <label>Sehingga</label><input type="text" data-f="sehingga" placeholder="tidak perlu mengulang pencarian dari awal">
+  <label>Kriteria terima (satu per baris)</label><textarea data-f="kriteria" placeholder="Kueri dengan 1 huruf salah tetap menampilkan produk yang dimaksud di 5 hasil teratas"></textarea></div>`,
+ req:i=>`<div class="item" data-kind="req"><div class="top"><span class="id">FR-${i}</span><button type="button" class="del">Hapus</button></div>
+  <label>Requirement</label><textarea data-f="isi" placeholder="Sistem mengembalikan hasil dalam p95 ≤ 400 ms untuk katalog 100 ribu produk"></textarea>
+  <div class="row"><div><label>Prioritas</label><select data-f="prio"><option>Must</option><option>Should</option><option>Could</option><option>Won't (rilis ini)</option></select></div>
+  <div><label>Cara menguji</label><input type="text" data-f="uji" placeholder="uji beban 50 rps, ukur p95"></div></div></div>`,
+ metric:i=>`<div class="item" data-kind="metric"><div class="top"><span class="id">M-${i}</span><button type="button" class="del">Hapus</button></div>
+  <label>Nama metrik</label><input type="text" data-f="nama" placeholder="Pencarian tanpa hasil">
+  <div class="row"><div><label>Baseline</label><input type="text" data-f="base" placeholder="18%"></div>
+  <div><label>Target</label><input type="text" data-f="target" placeholder="≤ 8% dalam 2 bulan"></div></div>
+  <label>Cara mengukur</label><input type="text" data-f="ukur" placeholder="event analitik search_zero_result / total pencarian"></div>`,
+ risk:i=>`<div class="item" data-kind="risk"><div class="top"><span class="id">R-${i}</span><button type="button" class="del">Hapus</button></div>
+  <label>Risiko</label><input type="text" data-f="isi" placeholder="Hasil semantik menampilkan produk tidak relevan">
+  <div class="row"><div><label>Dampak</label><select data-f="dampak"><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select></div>
+  <div><label>Mitigasi</label><input type="text" data-f="mitigasi" placeholder="ambang skor minimum + fallback kata kunci"></div></div></div>`
+};
+const BOX={story:'#stories',req:'#reqs',metric:'#metrics',risk:'#risks'};
+function renumber(kind){
+  $$(BOX[kind]+' .item').forEach((el,i)=>{
+    el.querySelector('.id').textContent=el.querySelector('.id').textContent.replace(/\d+/,String(i+1).padStart(2,'0'));
+  });
+}
+function addRow(kind,data){
+  const box=$(BOX[kind]), n=box.children.length+1;
+  box.insertAdjacentHTML('beforeend',TPL[kind](String(n).padStart(2,'0')));
+  const el=box.lastElementChild;
+  if(data) for(const [k,v] of Object.entries(data)){const f=el.querySelector(`[data-f="${k}"]`); if(f)f.value=v;}
+  el.querySelector('.del').addEventListener('click',()=>{el.remove();renumber(kind);render();});
+  return el;
+}
+$$('[data-add]').forEach(b=>b.addEventListener('click',()=>{addRow(b.dataset.add);render();}));
+function rows(kind){
+  return $$(BOX[kind]+' .item').map(el=>{
+    const o={}; el.querySelectorAll('[data-f]').forEach(f=>o[f.dataset.f]=f.value.trim()); return o;
+  });
+}
+const KABUR=['cepat','intuitif','mudah digunakan','user-friendly','user friendly','bagus','modern','seamless','robust','powerful','canggih','nyaman','menarik','optimal','efisien','fleksibel','skalabel','real-time','real time','pintar'];
+function lintIssues(){
+  const out=[];
+  const scan=(label,text)=>{
+    const t=' '+text.toLowerCase()+' ';
+    KABUR.forEach(w=>{ if(t.includes(w)) out.push(`${label}: kata kabur “${w}” — ganti angka/ambang yang bisa diuji.`); });
+  };
+  rows('req').forEach((r,i)=>{ if(r.isi){scan('FR-'+String(i+1).padStart(2,'0'),r.isi);
+    if(!/\d/.test(r.isi)) out.push(`FR-${String(i+1).padStart(2,'0')}: belum ada angka/ambang — requirement konkret menyebut batas terukur.`);
+    if(!r.uji) out.push(`FR-${String(i+1).padStart(2,'0')}: cara menguji kosong.`);} });
+  rows('story').forEach((s,i)=>{ if(s.ingin && !s.kriteria) out.push(`US-${String(i+1).padStart(2,'0')}: kriteria terima kosong.`); });
+  rows('metric').forEach((m,i)=>{ if(m.nama && !m.base) out.push(`M-${String(i+1).padStart(2,'0')}: baseline kosong — target tanpa baseline tidak bisa dinilai.`); });
+  if($('#aiOn').checked && !val('aiEval')) out.push('Sistem AI aktif tetapi rencana evaluasi kosong — jebakan utama skill ini.');
+  return out;
+}
+function buildMD(){
+  const L=[], judul=val('judul')||'(judul belum diisi)';
+  L.push('# PRD: '+judul,'');
+  L.push('## 1. Ringkasan eksekutif & masalah','');
+  L.push(val('masalah')||'_(belum diisi)_','');
+  if(val('pengguna')) L.push('**Pengguna sasaran:** '+val('pengguna'),'');
+  L.push('## 2. Tujuan & batas cakupan','','### Tujuan','');
+  const tj=lines('tujuan'); L.push(...(tj.length?tj.map(s=>'- '+s):['_(belum diisi)_']),'');
+  L.push('### Di luar cakupan','');
+  const lu=lines('luar'); L.push(...(lu.length?lu.map(s=>'- '+s):['_(belum diisi — wajib eksplisit)_']),'');
+  L.push('## 3. User story','');
+  const st=rows('story').filter(s=>s.peran||s.ingin);
+  if(!st.length) L.push('_(belum diisi)_','');
+  st.forEach((s,i)=>{
+    L.push(`### US-${String(i+1).padStart(2,'0')}`,'',
+      `Sebagai **${s.peran||'…'}**, saya ingin **${s.ingin||'…'}**, sehingga **${s.sehingga||'…'}**.`,'');
+    const k=s.kriteria.split('\n').map(x=>x.trim()).filter(Boolean);
+    if(k.length){L.push('Kriteria terima:','',...k.map(x=>'- [ ] '+x),'');}
+  });
+  L.push('## 4. Requirement','');
+  const rq=rows('req').filter(r=>r.isi);
+  if(!rq.length) L.push('_(belum diisi)_','');
+  else{
+    L.push('| ID | Requirement | Prioritas | Cara menguji |','|---|---|---|---|');
+    rq.forEach((r,i)=>L.push(`| FR-${String(i+1).padStart(2,'0')} | ${r.isi.replace(/\n/g,' ')} | ${r.prio} | ${r.uji||'—'} |`));
+    L.push('');
+  }
+  if($('#aiOn').checked){
+    L.push('## 5. Kebutuhan sistem AI','',
+      '- **Model & pendekatan:** '+(val('aiModel')||'_(belum diisi)_'),
+      '- **Data:** '+(val('aiData')||'_(belum diisi)_'),
+      '- **Evaluasi:** '+(val('aiEval')||'_(belum diisi — wajib)_'),
+      '- **Fallback:** '+(val('aiFallback')||'_(belum diisi)_'),'');
+  }
+  L.push('## 6. Metrik sukses','');
+  const mt=rows('metric').filter(m=>m.nama);
+  if(!mt.length) L.push('_(belum diisi)_','');
+  else{
+    L.push('| Metrik | Baseline | Target | Cara mengukur |','|---|---|---|---|');
+    mt.forEach(m=>L.push(`| ${m.nama} | ${m.base||'—'} | ${m.target||'—'} | ${m.ukur||'—'} |`));
+    L.push('');
+  }
+  L.push('## 7. Risiko & roadmap','','### Risiko','');
+  const rk=rows('risk').filter(r=>r.isi);
+  if(!rk.length) L.push('_(belum diisi)_','');
+  else{
+    L.push('| ID | Risiko | Dampak | Mitigasi |','|---|---|---|---|');
+    rk.forEach((r,i)=>L.push(`| R-${String(i+1).padStart(2,'0')} | ${r.isi} | ${r.dampak} | ${r.mitigasi||'—'} |`));
+    L.push('');
+  }
+  L.push('### Roadmap','');
+  const rm=lines('roadmap'); L.push(...(rm.length?rm.map(s=>'- '+s):['_(belum diisi)_']),'');
+  return L.join('\n');
+}
+function render(){
+  const ai=$('#aiOn').checked;
+  $('#aiFields').hidden=!ai;
+  const checks=[
+    ['Judul + masalah terisi', !!val('judul')&&!!val('masalah')],
+    ['Tujuan terisi', lines('tujuan').length>0],
+    ['Di luar cakupan eksplisit', lines('luar').length>0],
+    ['≥1 user story berkriteria terima', rows('story').some(s=>s.ingin&&s.kriteria)],
+    ['≥1 requirement berangka + cara uji', rows('req').some(r=>/\d/.test(r.isi)&&r.uji)],
+    ...(ai?[['Rencana evaluasi AI terisi', !!val('aiEval')]]:[]),
+    ['≥1 metrik berbaseline & target', rows('metric').some(m=>m.nama&&m.base&&m.target)],
+    ['≥1 risiko bermitigasi', rows('risk').some(r=>r.isi&&r.mitigasi)],
+    ['Roadmap terisi', lines('roadmap').length>0]
+  ];
+  const done=checks.filter(c=>c[1]).length, pct=Math.round(done/checks.length*100);
+  $('#score').textContent=pct+'%'; $('#bar').style.width=pct+'%';
+  $('#checks').innerHTML=checks.map(c=>`<li class="${c[1]?'ok':''}">${esc(c[0])}</li>`).join('');
+  const issues=lintIssues(), lint=$('#lint');
+  if(issues.length){lint.className='lint warn';lint.innerHTML='<b>Pemeriksa kualitas:</b><ul>'+issues.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';}
+  else if(pct===100){lint.className='lint good';lint.textContent='Skema lengkap dan tidak ada kata kabur terdeteksi. Dokumen siap dibagikan.';}
+  else{lint.className='lint';lint.innerHTML='';}
+  $('#md').textContent=buildMD();
+}
+document.addEventListener('input',render);
+$('#aiOn').addEventListener('change',render);
+function clearAll(){
+  ['judul','masalah','pengguna','tujuan','luar','aiModel','aiData','aiEval','aiFallback','roadmap']
+    .forEach(id=>document.getElementById(id).value='');
+  $('#aiOn').checked=false;
+  Object.values(BOX).forEach(s=>$(s).innerHTML='');
+  addRow('story');addRow('req');addRow('metric');addRow('risk');
+  render();
+}
+$('#clear').addEventListener('click',clearAll);
+$('#preset').addEventListener('click',()=>{
+  clearAll();
+  const set=(id,v)=>document.getElementById(id).value=v;
+  set('judul','Pencarian Cerdas Katalog');
+  set('masalah','18% pencarian katalog berakhir tanpa hasil karena pembeli memakai sinonim atau salah ketik, dan 31% dari sesi itu meninggalkan aplikasi tanpa membeli. Pencarian kata kunci persis tidak menangkap maksud kueri.');
+  set('pengguna','Pembeli aplikasi mobile, ±40 ribu pengguna aktif/bulan');
+  set('tujuan','Menurunkan pencarian tanpa hasil dari 18% ke ≤8% dalam 2 bulan setelah rilis\nMenaikkan klik hasil pencarian pertama dari 42% ke ≥55%');
+  set('luar','Rekomendasi personal berbasis riwayat belanja\nPencarian suara dan pencarian gambar');
+  $('#stories').innerHTML='';
+  addRow('story',{peran:'pembeli',ingin:'menemukan produk walau kueri memakai sinonim atau salah ketik',sehingga:'tidak perlu mengulang pencarian dari awal',
+    kriteria:'Kueri “sepatu lari” menampilkan kategori running shoes di 5 hasil teratas\nKueri dengan 1 huruf salah tetap menampilkan produk yang dimaksud di 5 hasil teratas'});
+  addRow('story',{peran:'penjual',ingin:'produk barunya muncul di pencarian ≤15 menit setelah diterbitkan',sehingga:'promosi hari yang sama tidak terbuang',
+    kriteria:'Produk baru terindeks dan bisa ditemukan ≤15 menit setelah status terbit'});
+  $('#reqs').innerHTML='';
+  addRow('req',{isi:'Sistem mengembalikan 20 hasil pertama dengan latensi p95 ≤ 400 ms pada katalog 100 ribu produk dan beban 50 rps',prio:'Must',uji:'Uji beban 50 rps selama 10 menit, ukur p95 dari log gateway'});
+  addRow('req',{isi:'Kueri tanpa hasil di atas ambang relevansi menampilkan 5 saran kueri terdekat, bukan halaman kosong',prio:'Must',uji:'100 kueri uji tanpa padanan: 100% menampilkan saran'});
+  addRow('req',{isi:'Indeks pencarian diperbarui ≤15 menit setelah produk diterbitkan atau diubah',prio:'Should',uji:'Terbitkan produk uji, ukur waktu sampai bisa ditemukan'});
+  $('#aiOn').checked=true;
+  set('aiModel','Embedding teks multibahasa untuk kueri dan judul produk + reranker ringan; indeks vektor diperbarui inkremental');
+  set('aiData','Judul dan deskripsi 100 ribu produk aktif; 500 kueri berlabel relevansi dari log pencarian 3 bulan terakhir, dianonimkan');
+  set('aiEval','Offline: nDCG@10 ≥ 0,72 pada 500 kueri berlabel sebelum rilis. Online: uji A/B 50/50 selama 2 minggu, metrik utama pencarian tanpa hasil');
+  set('aiFallback','Skor relevansi di bawah ambang → hasil kata kunci biasa; layanan model mati → pencarian kata kunci penuh, tanpa halaman kosong');
+  $('#metrics').innerHTML='';
+  addRow('metric',{nama:'Pencarian tanpa hasil',base:'18%',target:'≤8% dalam 2 bulan',ukur:'event search_zero_result / total pencarian'});
+  addRow('metric',{nama:'Klik hasil pertama',base:'42%',target:'≥55%',ukur:'event search_click posisi 1 / total pencarian'});
+  $('#risks').innerHTML='';
+  addRow('risk',{isi:'Hasil semantik menampilkan produk tidak relevan sehingga kepercayaan pembeli turun',dampak:'Tinggi',mitigasi:'Ambang skor minimum + evaluasi nDCG sebelum rilis + fallback kata kunci'});
+  addRow('risk',{isi:'Biaya inferensi embedding naik seiring katalog',dampak:'Sedang',mitigasi:'Embedding hanya saat produk berubah, cache kueri populer 24 jam'});
+  set('roadmap','Fase 1 — MVP pencarian semantik + evaluasi offline — 6 minggu\nFase 2 — Uji A/B dan penalaan ambang relevansi — 3 minggu\nFase 3 — Rilis penuh dan pemantauan metrik — 2 minggu');
+  render();
+});
+$('#copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(buildMD());$('#copied').textContent='Tersalin.';}
+  catch(e){const r=document.createRange();r.selectNodeContents($('#md'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');$('#copied').textContent='Tersalin.';}
+  setTimeout(()=>$('#copied').textContent='',2500);
+});
+$('#download').addEventListener('click',()=>{
+  const slug=(val('judul')||'prd').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'prd';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([buildMD()],{type:'text/markdown'}));
+  a.download='prd-'+slug+'.md';a.click();URL.revokeObjectURL(a.href);
+});
+$('#preset').click();
 </script></body></html>

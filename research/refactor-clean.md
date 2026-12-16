@@ -40,15 +40,44 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/refactor-clean/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Hapus yang mati, buktikan tidak regresi" — Dead code · verifikasi tes tiap langkah. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/refactor-clean/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang 2026-12-16 (gelombang 3 referensi). Vonis demo lama jujur:
+**AI slop** — template generik berisi CSS tak terpakai (browser/sidebar/
+film/morph/dither/grain) dan interaksi hanya menyorot 5 kartu langkah;
+tidak ada codebase, pemindaian, penghapusan, verifikasi, atau diff nyata.
+
+Demo baru menjalankan workflow sumber sungguhan pada contoh codebase
+orisinal **toko-mini** (8 berkas, Bahasa Indonesia):
+
+1. **Baseline** — gerbang build (resolusi impor/re-export) + 4 tes JS nyata
+   dieksekusi pada model codebase; tanpa hijau, pindai terkunci.
+2. **Deteksi** — referensi masuk tiap ekspor/wrapper/re-export/berkas/
+   dependensi dihitung dari graf impor: 9 kandidat (6 aman, 2 hati-hati,
+   1 duplikat), baris kandidat ditandai di penampil berkas.
+3. **Kategorikan** — aman vs hati-hati diturunkan aturan: 0 referensi statis
+   tetapi nama muncul sebagai string (handler registry, dependensi dimuat
+   dinamis) = hati-hati, jangan hapus.
+4. **Loop hapus aman** — centang satu kelompok, hapus, gerbang build + tes
+   memverifikasi; merah = rollback otomatis. Terbukti: menghapus ekspor mati
+   tanpa re-export-nya ditolak build; memaksa hapus item hati-hati ditolak
+   tes; kelompok aman diterima hijau.
+5. **Konsolidasi + laporan** — duplikat `bulatkan()` lokal diganti impor
+   `bulatkanHarga` kanonik dengan verifikasi yang sama; laporan akhir berisi
+   statistik dan diff sebelum→sesudah yang digenerate dari model
+   (hasil uji: 7 item terhapus, diff −9/+1 baris, 2 langkah hijau,
+   2 item hati-hati dipertahankan).
+
+Verifikasi 2026-12-16 via Chromium headless (CDP): alur penuh diklik
+programatik, 15/15 asersi PASS, 0 error konsol, overflow 390px = 0 dan
+desktop 0. Screenshot `demos/refactor-clean/screenshot.png` (1200×800,
+keadaan sesudah baseline + pindai). Bukti banding:
+`docs/screenshots/referensi-gelombang3/refactor-clean/`
+(`lama-desktop.png`, `baru-desktop.png`, `baru-mobile.png`).
 
 ## Deviasi dari 1:1 + alasan
 
-1. Tidak ada codebase yang dibersihkan; loop amannya yang divisualkan.
+1. Codebase-nya contoh orisinal toko-mini, bukan repo pengguna; deteksi,
+   gerbang build/tes, rollback, konsolidasi, dan diff-nya nyata di halaman,
+   tetapi alat eksternal deteksi dead code tidak dijalankan.
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke

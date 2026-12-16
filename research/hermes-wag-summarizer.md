@@ -40,15 +40,26 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/hermes-wag-summarizer/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Digest grup terjadwal, plug & play" — Cron ringkasan grup WhatsApp · Hermes. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/hermes-wag-summarizer/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Demo lama gelombang awal dinilai SLOP pada audit gelombang 3 (2026-12-16):
+templat 5 kartu highlight "Putar urutan" + CSS mati, tanpa kerja skill apa pun.
+Dibangun ulang satu berkas menjalankan alur skill lokal di browser: input chat
+yang bisa diedit (format `[07.01] Peran: pesan` dan ekspor WhatsApp), ekstraksi
+nyata keputusan/tugas (penanggung jawab + tenggat)/pertanyaan dengan aturan kata
+kunci transparan, pratinjau bubble berlabel kategori + filter, wrapper per grup,
+jadwal cron (jam + hari → ekspresi cron dan jalan berikutnya terhitung), prompt
+kustom, JSON konfigurasi cronjob, jalankan-sekarang dengan log, salin/unduh
+digest Markdown. Bridge dimatikan menahan cron (jebakan skill), pola nomor
+telepon otomatis disamarkan. Seluruh data demo peran generik fiktif (Koordinator,
+Desainer, Bendahara, Sekretaris, Pengembang; Moderator, Pemateri, Peserta A/B,
+Admin Jadwal) — tanpa nama/nomor WhatsApp asli, tanpa data terkirim keluar.
+Bukti: contoh A 14 pesan → 3 keputusan/5 tugas/3 pertanyaan, contoh B 10 pesan
+→ 2/3/2; 0 error konsol (CDP), overflow 390 = 0. Screenshot
+`demos/hermes-wag-summarizer/screenshot.png` (1200×800) dari Chromium headless;
+banding lengkap di `docs/screenshots/referensi-gelombang3/hermes-wag-summarizer/BANDING.md`.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Tidak ada akun WhatsApp/Hermes yang disentuh; demo hanya alur pemasangannya, tanpa data grup nyata.
+1. Tidak ada akun WhatsApp/Hermes yang disentuh; bridge, wrapper, dan cron disimulasikan lokal, ekstraksi memakai aturan kata kunci transparan menggantikan LLM Hermes, dan seluruh data demo fiktif generik.
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke

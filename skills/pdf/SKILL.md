@@ -51,4 +51,4 @@ Laporan 12 halaman dibuat dengan reportlab lalu tiap halaman dirender untuk mema
 
 - Sumber: https://github.com/julianromli/ai-skills/tree/main/skills/pdf
 - Lisensi: Apache-2.0 (LICENSE.txt di folder skill) [VERIFIED clone b5f7deb].
-- Deviasi demo perpustakaan: Tidak ada PDF yang diproses di demo; alur render-periksa yang divisualkan.
+- Deviasi demo perpustakaan: generator/perender/parser prosedural lokal di browser menggantikan reportlab/Poppler/pdfplumber di mesin pengguna; PDF hasil generate dan ekstraksi baliknya nyata dan divalidasi Poppler (lihat `research/pdf.md`).

@@ -40,15 +40,26 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/receiving-code-review/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Verifikasi dulu, baru implementasi" — Rigor teknis · bukan persetujuan performatif. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/receiving-code-review/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang 2026-12-16 (referensi gelombang 3). Demo lama dinilai AI slop:
+5 kartu langkah yang di-highlight bergantian plus CSS sisa template tak
+terpakai (browser/sidebar/film/morph/dll.), tanpa komentar review yang
+diproses. Demo baru meja triase interaktif: skenario fiktif PR ekspor CSV
+dengan 4 komentar masuk (bug valid, kabur, saran plugin/YAGNI dari bot,
+saran menghapus validasi yang keliru); per komentar berurutan klasifikasi →
+verifikasi teknis → keputusan (implementasikan/klarifikasi/push back) →
+draf balasan thread yang diperiksa linter pola terlarang (persetujuan
+performatif mengunci tombol selesai). Keputusan implementasi masuk antrean
+satu per satu, akhir ada tabel ringkasan triase, plus panel komentar sendiri
+dengan klasifikasi heuristik kata kunci yang dinyatakan terbuka.
+Screenshot `demos/receiving-code-review/screenshot.png` (1200×800) diperbarui;
+bukti banding + verifikasi (alur 4/4, overflow 390 = 0, konsol bersih) di
+`docs/screenshots/referensi-gelombang3/receiving-code-review/BANDING.md`.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Demo menampilkan pola responsnya; tidak ada review nyata yang diproses.
+1. Skenario/komentar/kode contoh fiktif orisinal; tidak ada review nyata atau
+   thread GitHub yang diproses/diposting. Klasifikasi panel komentar sendiri
+   heuristik kata kunci, bukan penilaian model.
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke

@@ -40,19 +40,45 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/prd/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Kebutuhan konkret, bukan kata sifat" — Discovery → analisis → drafting teknis. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/prd/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang gelombang 3 referensi, 2026-12-16. Demo lama dinilai
+jujur **AI slop**: template generik 11.941 byte yang sebagian besar CSS
+scene tak terpakai, interaksinya hanya menyorot 5 kartu teks berurutan,
+tanpa isian dan tanpa dokumen PRD yang dihasilkan.
+
+Demo baru adalah builder PRD interaktif satu berkas (24.363 byte),
+Bahasa Indonesia, mengikuti workflow sumber: (1) masalah & ringkasan
+eksekutif, (2) tujuan & di luar cakupan, (3) user story berkriteria
+terima, (4) requirement berprioritas MoSCoW + cara uji, (5) kebutuhan
+sistem AI (model, data, evaluasi, fallback) bila toggle AI aktif,
+(6) metrik baseline→target→cara ukur, (7) risiko/mitigasi & roadmap.
+Baris US-/FR-/M-/R- dinamis (tambah/hapus, penomoran ulang). Panel
+kelengkapan skema memberi skor % + checklist; pemeriksa kualitas
+menandai kata kabur ("cepat", "intuitif", dst.), requirement tanpa
+angka/cara uji, story tanpa kriteria terima, metrik tanpa baseline,
+dan AI tanpa rencana evaluasi. Pratinjau Markdown langsung, bisa
+disalin dan diunduh sebagai berkas .md. Preset contoh "Pencarian
+Cerdas Katalog" (teks orisinal demo) termuat saat dibuka.
+
+Verifikasi Chromium headless (CDP) 2026-12-16: preset skor 100% dan
+Markdown 76 baris; uji lint kata kabur menghasilkan 3 temuan;
+tambah/hapus baris dan kosongkan (skor 0%) bekerja; overflow
+horizontal 1200px = 0 dan 390px = 0; konsol bersih. Bukti banding di
+`docs/screenshots/referensi-gelombang3/prd/` (`lama-desktop.png`,
+`baru-desktop.png`, `baru-mobile.png`, `BANDING.md`); screenshot
+katalog `demos/prd/screenshot.png` (1200×800) diperbarui dari demo baru.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Demo memetakan tiga fase dan skemanya; contoh PRD sumber tidak disalin.
-2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
+1. Wawancara discovery sumber diganti isian terpandu; tidak ada agen
+   yang bertanya balik seperti saat skill dijalankan.
+2. Contoh PRD sumber (Intelligent Search System) tidak disalin; preset
+   pencarian cerdas ditulis orisinal untuk demo ini.
+3. Pemeriksa kata kabur memakai daftar kata tetap, bukan penilaian
+   model bahasa.
+4. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
-3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
-   perpustakaan; tautan sumber di atas adalah rujukan resminya.
+5. Berkas pendukung sumber tidak disalin ke perpustakaan; tautan
+   sumber di atas adalah rujukan resminya.
 
 ## Yang tidak terverifikasi
 

@@ -1,126 +1,343 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Receiving Code Review — demo CSL</title><style>
-:root{--paper:#edf4ee;--ink:#16241b;--acc:#1e7a4c;--acc2:#8fe3b4;--card:#fbfffc;--line:#c4dccb;--mut:#50665a;--stage:#0d2818;--stageink:#eafff2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Receiving Code Review</h1><p class="sub">Menerima umpan balik code review dengan rigor teknis: verifikasi sebelum implementasi, bukan persetujuan performatif atau implementasi buta, terutama bila umpan balik kabur atau meragukan secara teknis. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Rigor teknis · bukan persetujuan performatif</div>
-<h2>Verifikasi dulu, baru implementasi</h2>
+<title>Receiving Code Review — demo CSL</title>
+<style>
+:root{--paper:#f4f6f3;--ink:#17211a;--mut:#5a6a5f;--acc:#1e7a4c;--acc2:#145c38;--card:#fff;--line:#d5ded6;--bad:#b3261e;--warn:#9a6200;--info:#175cd3;--code:#0f1f16;--codeink:#d9f2e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1240px;margin:auto;padding:20px 28px}
+header{padding-bottom:4px}
+.cat{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc2);border-radius:99px;padding:3px 10px;margin-left:8px;white-space:nowrap}
+h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,44px);margin:8px 0 6px;line-height:1.05}
+.sub{color:var(--mut);max-width:920px;line-height:1.55;margin:0}
+.principle{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.principle span{background:#e7f2ea;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+.principle b{color:var(--acc2)}
+.progress{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 4px;font:600 13px ui-monospace,monospace}
+.bar{flex:1;min-width:140px;height:10px;background:#dfe8e0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:16px;padding-top:14px;align-items:start}
+@media(max-width:1020px){.layout{grid-template-columns:1fr 1fr}.col-process{grid-column:1/-1}}
+@media(max-width:680px){.layout{grid-template-columns:minmax(0,1fr)}header,main,footer{padding-left:16px;padding-right:16px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.panel h2,.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+.hint{font-size:13px;color:var(--mut);line-height:1.55;margin:0 0 12px}
+.comment{display:block;width:100%;text-align:left;background:#fbfdfb;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;cursor:pointer;font:inherit;color:inherit}
+.comment:hover{border-color:var(--acc)}
+.comment.active{border-color:var(--acc);box-shadow:0 0 0 3px #1e7a4c22}
+.comment.done{opacity:.82}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:600 11px ui-monospace,monospace;color:var(--mut);margin-bottom:6px}
+.tag{border-radius:99px;padding:2px 8px;background:#edf3ee;border:1px solid var(--line)}
+.tag.bot{background:#eef2ff;color:var(--info)}
+.tag.status-done{background:#e7f2ea;color:var(--acc2)}
+.comment p{margin:0;font-size:14px;line-height:1.5}
+.file{font:600 12px ui-monospace,monospace;color:var(--mut);margin-top:8px;word-break:break-all}
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:14px;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0}
+pre .hl{background:#b3261e55;border-radius:3px;padding:0 2px}
+pre .cm{opacity:.55}
+.step{border-top:1px solid var(--line);padding:14px 0}
+.step:first-of-type{border-top:0;padding-top:2px}
+.step h4{margin:0 0 6px;font-size:15px}
+.step h4 .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:800 12px ui-monospace,monospace;margin-right:8px;vertical-align:-6px}
+.step.locked{opacity:.45}
+.step p{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.55}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;color:inherit;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--acc);background:#eef7f0}
+.opt.wrong{border-color:var(--bad);background:#fdf0ef}
+.feedback{display:none;border-radius:10px;padding:11px 12px;font-size:13.5px;line-height:1.55;margin-top:10px}
+.feedback.show{display:block}
+.feedback.ok{background:#eef7f0;border:1px solid #bfe0cc}
+.feedback.no{background:#fdf0ef;border:1px solid #f0c6c2}
+.feedback.warn{background:#fff7e6;border:1px solid #ecd9a8}
+button.act{font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.act:disabled{opacity:.45;cursor:default}
+button.ghost{background:#fff;color:var(--acc2)}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px;font:14px/1.55 system-ui,sans-serif;resize:vertical;min-height:96px;color:inherit;background:#fff}
+textarea:focus{outline:2px solid #1e7a4c55;border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.queue{margin:0;padding-left:20px;line-height:1.6;font-size:14px}
+.queue li{margin:5px 0}
+.empty{color:var(--mut);font-size:13.5px;line-height:1.55}
+.summary{display:none;margin-top:16px}
+.summary.show{display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
+th{font:700 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2)}
+.tablewrap{overflow-x:auto}
+.own{margin-top:16px}
+.check{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:14px}
+footer{color:var(--mut);font-size:13px;line-height:1.65;padding-top:4px}
+footer a{color:var(--acc2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>Receiving Code Review</h1>
+<p class="sub">Meja triase komentar review: baca semuanya dulu, pahami, verifikasi teknis terhadap kode, baru tanggapi — tanpa defensif, tanpa persetujuan performatif, dan implementasikan satu per satu. Skenario fiktif: PR “tambah ekspor CSV laporan” menerima 4 komentar. Selesaikan keempatnya.</p>
+<div class="principle" aria-label="Prinsip">
+<span><b>1</b> Baca tanpa bereaksi</span><span><b>2</b> Pahami maksudnya</span><span><b>3</b> Verifikasi ke kode</span>
+<span><b>4</b> Tanggapi berbukti</span><span><b>5</b> Implementasi satu per satu</span>
+</div>
+<div class="progress"><span id="progText">0 / 4 komentar selesai</span><div class="bar" aria-hidden="true"><i id="progBar"></i></div>
+<button class="act ghost" id="reset" type="button">Ulangi latihan</button></div>
+</header>
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Baca &amp; pahami</b><span>jangan langsung mengiyakan</span></div></div><div class="item"><span class="n">2</span><div><b>Verifikasi teknis</b><span>cek klaim reviewer terhadap kode</span></div></div><div class="item"><span class="n">3</span><div><b>Klarifikasi yang kabur</b><span>tanya sebelum mengubah</span></div></div><div class="item"><span class="n">4</span><div><b>Cek YAGNI</b><span>fitur profesional yang tak dibutuhkan</span></div></div><div class="item"><span class="n">5</span><div><b>Push back bila perlu</b><span>dengan bukti, bukan ego</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main>
+<div class="layout">
+  <section class="panel" aria-label="Komentar masuk">
+    <h2>Komentar masuk</h2>
+    <p class="hint">Baca keempatnya sebelum menanggapi satu pun. Sumbernya beda-beda: reviewer manusia dan bot diperlakukan sama — klaimnya yang diverifikasi, bukan siapa yang bicara.</p>
+    <div id="commentList"></div>
+  </section>
+
+  <section class="panel" aria-label="Detail komentar dan kode">
+    <h2 id="detailTitle">Pilih komentar</h2>
+    <div id="detailMeta" class="meta"></div>
+    <p id="detailText" style="font-size:16px;line-height:1.6;margin:4px 0"></p>
+    <h3 style="margin-top:16px">Kode yang dikomentari</h3>
+    <pre id="detailCode"></pre>
+    <p class="hint" id="detailContext"></p>
+    <div class="step" style="border-top:1px solid var(--line)">
+      <h4><span class="no">!</span>Respons terlarang</h4>
+      <p>“Siap, langsung diubah!” sebelum memeriksa, terima kasih berlebihan, atau setuju hanya agar terlihat kooperatif. Itu persetujuan performatif — draf balasanmu di panel kanan diperiksa terhadap pola ini.</p>
+    </div>
+  </section>
+
+  <section class="panel col-process" aria-label="Proses tanggapan">
+    <h2>Proses tanggapan</h2>
+    <div id="steps"></div>
+    <h3 style="margin-top:18px">Antrean implementasi</h3>
+    <p class="hint">Hanya keputusan “implementasikan” yang masuk antrean, diurutkan dari yang memblokir. Satu selesai dan terverifikasi, baru berikutnya.</p>
+    <ol class="queue" id="queue"></ol>
+    <p class="empty" id="queueEmpty">Belum ada yang masuk antrean.</p>
+  </section>
+</div>
+
+<section class="panel summary" id="summary" aria-label="Ringkasan">
+  <h2>Ringkasan triase</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Komentar</th><th>Klasifikasi</th><th>Bukti verifikasi</th><th>Keputusan</th><th>Balasan thread</th></tr></thead>
+    <tbody id="summaryBody"></tbody>
+  </table></div>
+  <p class="hint" style="margin-top:12px">Pola yang sama untuk review nyata: yang benar diakui dengan menyebut perubahan spesifiknya, yang kabur diklarifikasi sebelum kode disentuh, yang tidak dibutuhkan ditolak dengan bukti pemakaian nyata — dan kalau push back-mu ternyata keliru, koreksi secara terbuka dengan bukti barunya, bukan dipertahankan demi gengsi.</p>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Baca seluruh umpan balik tanpa bereaksi</li><li>Pahami dan verifikasi tiap poin terhadap kode</li><li>Klarifikasi yang tidak jelas</li><li>Nilai YAGNI untuk saran fitur tambahan</li><li>Implementasi berurutan atau push back berbukti</li></ol>
-<div class="note"><b>Contoh pakai.</b> Reviewer menyarankan abstraksi baru; agen memeriksa pemakaian nyata dan menolak dengan bukti satu pemanggil saja.</div>
-<div class="note"><b>Deviasi demo.</b> Demo menampilkan pola responsnya; tidak ada review nyata yang diproses.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/receiving-code-review">github.com/julianromli/ai-skills/skills/receiving-code-review</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/receiving-code-review.md.</footer>
+
+<section class="panel own" aria-label="Komentar saya">
+  <h2>Coba komentar review-mu sendiri</h2>
+  <p class="hint">Tempel satu komentar. Demo ini mengklasifikasikannya dengan heuristik kata kunci sederhana (bukan model AI) dan menyusun checklist verifikasi + kerangka balasan. Vonis akhirnya tetap hasil verifikasimu terhadap kode.</p>
+  <textarea id="ownInput" placeholder="Contoh: Sekalian bikin sistem plugin biar format ekspornya fleksibel ke depannya"></textarea>
+  <div class="row"><button class="act" id="ownBtn" type="button">Klasifikasikan</button></div>
+  <div id="ownOut"></div>
+</section>
+</main>
+
+<footer>
+Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/receiving-code-review">github.com/julianromli/ai-skills/skills/receiving-code-review</a>
+(HEAD b5f7deb, dibaca 2026-12-15). Tanpa lisensi eksplisit — demo ini ringkasan + implementasi orisinal berbahasa Indonesia dengan atribusi; teks/kode sumber tidak disalin, skenario dan kode contoh fiktif. Dossier: research/receiving-code-review.md.
+</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+"use strict";
+const COMMENTS=[
+{id:"c1",src:"reviewer manusia",file:"src/ekspor.ts:14",text:"Baris ini akan crash kalau user belum punya profil. profile bisa null untuk akun lama.",
+ code:'function barisCsv(user) {\n  return [\n    user.email,\n    <span class="hl">user.profile.name</span>,  <span class="cm">// profile: Profil | null</span>\n    user.dibuatPada,\n  ].join(",");\n}',
+ context:"Tipe di codebase: profile memang Profil | null, dan akun lama hasil migrasi belum punya baris profil.",
+ classes:["Bug valid — klaim bisa dibuktikan di kode","Kabur — maksudnya belum jelas","Fitur tambahan — perlu cek YAGNI","Saran keliru — bertentangan dengan fakta kode"],
+ classAnswer:0,classWhy:"Klaimnya spesifik dan bisa dicek: tipe profile memuat null, jadi akses .name tanpa penjaga memang jalur crash.",
+ verifies:["Jalankan reproduksi: user tanpa profil diekspor, lihat apakah crash","Tanya reviewer apakah dia yakin","Langsung tambah try/catch membungkus semuanya"],
+ verifyAnswer:0,verifyWhy:"Reproduksi membuktikan klaim sebelum kode diubah — dan jadi tes regresi setelah perbaikan. Try/catch menyeluruh menyembunyikan bug lain.",
+ decisions:["Implementasikan perbaikan terverifikasi","Klarifikasi dulu, jangan ubah kode","Push back dengan bukti"],
+ decisionAnswer:0,decisionWhy:"Bug terbukti dan memblokir ekspor akun lama: ini yang pertama diimplementasikan.",
+ draft:"Betul, terverifikasi: ekspor akun tanpa profil crash di baris ini. Saya tambahkan penjaga null (nama kosong bila profil belum ada) plus tes regresinya.",
+ queueLabel:"Penjaga null profile + tes regresi (memblokir ekspor akun lama)"},
+{id:"c2",src:"reviewer manusia",file:"src/ekspor.ts:8",text:"Bagian ini kayaknya bisa lebih rapi deh.",
+ code:'const baris = users\n  .filter(u =&gt; u.aktif)\n  .map(barisCsv)\n  .join("\\n");',
+ context:"Tidak disebut bagian mana, masalah apa, atau hasil seperti apa yang diharapkan. “Rapi” bisa berarti nama, struktur, atau performa.",
+ classes:["Bug valid — klaim bisa dibuktikan di kode","Kabur — maksudnya belum jelas","Fitur tambahan — perlu cek YAGNI","Saran keliru — bertentangan dengan fakta kode"],
+ classAnswer:1,classWhy:"Tidak ada klaim yang bisa diverifikasi: tidak ada lokasi masalah, dampak, maupun arah perbaikan.",
+ verifies:["Refactor bebas sampai terasa lebih rapi","Minta contoh konkret: bagian mana dan masalahnya apa","Abaikan saja tanpa membalas"],
+ verifyAnswer:1,verifyWhy:"Komentar kabur diklarifikasi sebelum kode disentuh. Mengabaikan tanpa balasan juga salah — thread-nya tetap dijawab.",
+ decisions:["Implementasikan perbaikan terverifikasi","Klarifikasi dulu, jangan ubah kode","Push back dengan bukti"],
+ decisionAnswer:1,decisionWhy:"Belum ada yang bisa diimplementasikan secara terverifikasi. Satu pertanyaan spesifik menghemat refactor tebakan.",
+ draft:"Boleh contoh konkretnya? Bagian mana yang terasa tidak rapi — penamaan, alur filter/map-nya, atau ada kasus yang hasilnya salah? Biar perbaikannya tepat sasaran.",
+ queueLabel:null},
+{id:"c3",src:"bot review (AI)",file:"src/ekspor.ts:1",text:"Sebaiknya sekalian dibuat sistem plugin + berkas konfigurasi YAML agar format ekspor fleksibel untuk kebutuhan masa depan.",
+ code:'<span class="cm">// satu-satunya pemanggil:</span>\n<span class="cm">// tombol "Unduh CSV" di halaman laporan</span>\nexport function eksporCsv(users) { ... }',
+ context:"Pencarian di codebase: eksporCsv dipanggil dari satu tempat, satu format (CSV), tidak ada kebutuhan format kedua yang tercatat.",
+ classes:["Bug valid — klaim bisa dibuktikan di kode","Kabur — maksudnya belum jelas","Fitur tambahan — perlu cek YAGNI","Saran keliru — bertentangan dengan fakta kode"],
+ classAnswer:2,classWhy:"Ini saran fitur “profesional” untuk masa depan hipotetis — persis yang harus melewati cek YAGNI, apalagi dari bot yang tidak tahu konteks produk.",
+ verifies:["Hitung pemanggil & format nyata yang dibutuhkan sekarang","Bangun plugin-nya, toh fleksibel itu bagus","Tolak karena yang menyarankan bot"],
+ verifyAnswer:0,verifyWhy:"Buktinya pemakaian nyata: satu pemanggil, satu format. Menolak karena sumbernya bot sama tidak teknisnya dengan menerima tanpa cek.",
+ decisions:["Implementasikan perbaikan terverifikasi","Klarifikasi dulu, jangan ubah kode","Push back dengan bukti"],
+ decisionAnswer:2,decisionWhy:"Abstraksi tanpa pemakai kedua adalah biaya perawatan hari ini untuk manfaat yang belum tentu datang.",
+ draft:"Saya cek pemakaiannya: eksporCsv baru dipanggil dari satu tombol dan formatnya hanya CSV, jadi sistem plugin + YAML belum ada pemakainya. Saya lewati dulu; kalau format kedua benar-benar dibutuhkan, abstraksinya dibuat saat itu dengan dua kasus nyata.",
+ queueLabel:null},
+{id:"c4",src:"reviewer manusia",file:"src/ekspor.ts:20",text:"Validasi rentang tanggal di sini hapus saja, frontend sudah memvalidasi sebelum mengirim.",
+ code:'if (dari &gt; sampai) {\n  throw new Error("rentang tanggal terbalik");\n}\n<span class="cm">// endpoint ini publik: /api/laporan/ekspor</span>',
+ context:"Endpoint ekspor bisa dipanggil langsung tanpa frontend (curl, integrasi lain). Validasi frontend hanya pengalaman pengguna, bukan batas kepercayaan.",
+ classes:["Bug valid — klaim bisa dibuktikan di kode","Kabur — maksudnya belum jelas","Fitur tambahan — perlu cek YAGNI","Saran keliru — bertentangan dengan fakta kode"],
+ classAnswer:3,classWhy:"Premisnya salah: yang memanggil endpoint bukan hanya frontend kita, jadi validasi server bukan duplikasi.",
+ verifies:["Panggil endpoint langsung dengan rentang terbalik, tanpa frontend","Percaya saja, reviewer lebih senior","Hapus validasinya, frontend memang sudah memvalidasi"],
+ verifyAnswer:0,verifyWhy:"Satu panggilan langsung membuktikan batas kepercayaannya. Senioritas bukan bukti teknis — untuk kedua arah.",
+ decisions:["Implementasikan perbaikan terverifikasi","Klarifikasi dulu, jangan ubah kode","Push back dengan bukti"],
+ decisionAnswer:2,decisionWhy:"Mengimplementasikan saran yang salah lebih buruk daripada push back yang sopan dan berbukti.",
+ draft:"Saya uji panggil endpoint-nya langsung tanpa frontend: rentang terbalik tetap masuk, jadi validasi server ini batas kepercayaannya, bukan duplikasi. Saya pertahankan; validasi frontend tetap berguna untuk pesan error yang cepat.",
+ queueLabel:null}
+];
+const FORBIDDEN=[
+{re:/siap,?\s*(langsung|segera)?\s*(diubah|dikerjakan|dilaksanakan)/i,msg:"“Siap, langsung diubah” = persetujuan performatif sebelum verifikasi."},
+{re:/terima kasih (banyak|sekali|banget)/i,msg:"Terima kasih berlebihan mengaburkan isi teknis balasan."},
+{re:/(anda|kamu) (memang )?(benar|betul) sekali/i,msg:"“Anda benar sekali” tanpa menyebut bukti/perubahan spesifik terdengar menjilat, bukan mengakui."},
+{re:/maaf (banget|sekali|banyak)/i,msg:"Minta maaf berlebihan tidak menggantikan penjelasan teknis."},
+{re:/pokoknya|terserah (anda|kamu)/i,msg:"Menyerah tanpa alasan teknis bukan tanggapan review."}
+];
+const state={}; // id -> {stage:0..4, done, draft}
+COMMENTS.forEach(c=>state[c.id]={stage:0,done:false,draft:""});
+let active=COMMENTS[0].id;
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+function renderList(){
+ $("#commentList").innerHTML=COMMENTS.map(c=>{
+  const st=state[c.id];
+  return `<button type="button" class="comment ${c.id===active?"active":""} ${st.done?"done":""}" data-id="${c.id}" aria-pressed="${c.id===active}">
+   <span class="meta"><span class="tag ${c.src.includes("bot")?"bot":""}">${esc(c.src)}</span>
+   ${st.done?'<span class="tag status-done">selesai</span>':st.stage>0?'<span class="tag">sedang diproses</span>':'<span class="tag">belum ditanggapi</span>'}</span>
+   <p>${esc(c.text)}</p><div class="file">${esc(c.file)}</div></button>`;
+ }).join("");
+ document.querySelectorAll(".comment").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.id;render();}));
+}
+function optBlock(c,kind,opts,answer,why,stageNeeded){
+ const st=state[c.id], locked=st.stage<stageNeeded, answered=st.stage>stageNeeded;
+ return `<div class="opts" role="group">${opts.map((o,i)=>{
+   let cls="opt";
+   if(answered&&i===answer)cls+=" right";
+   if(st["wrong_"+kind]===i)cls+=" wrong";
+   return `<button type="button" class="${cls}" data-kind="${kind}" data-i="${i}" ${locked||answered?"disabled":""}>${esc(o)}</button>`;
+ }).join("")}</div>
+ <div class="feedback ${answered?"show ok":st["wrong_"+kind]!=null?"show no":""}" id="fb-${kind}">${answered?esc(why):st["wrong_"+kind]!=null?esc(st["wrongmsg_"+kind]||""):""}</div>`;
+}
+const WRONG={
+ classes:"Belum tepat. Baca lagi komentarnya dan konteks kodenya: klaim apa yang sebenarnya dibuat, dan bisakah dibuktikan?",
+ verifies:"Itu bukan verifikasi. Cari langkah yang menghasilkan bukti dari kode/perilaku nyata, bukan dari otoritas atau tebakan.",
+ decisions:"Keputusan harus mengikuti hasil verifikasi, bukan mendahuluinya. Cocokkan lagi dengan klasifikasinya."
+};
+function renderSteps(){
+ const c=COMMENTS.find(x=>x.id===active), st=state[c.id];
+ const stage=st.stage;
+ let html=`
+ <div class="step"><h4><span class="no">1</span>Klasifikasi</h4>
+ <p>Sebelum bereaksi: komentar ini jenis apa?</p>${optBlock(c,"classes",c.classes,c.classAnswer,c.classWhy,0)}</div>
+ <div class="step ${stage<1?"locked":""}"><h4><span class="no">2</span>Verifikasi teknis</h4>
+ <p>Bukti apa yang menentukan benar-salahnya klaim ini?</p>${optBlock(c,"verifies",c.verifies,c.verifyAnswer,c.verifyWhy,1)}</div>
+ <div class="step ${stage<2?"locked":""}"><h4><span class="no">3</span>Keputusan</h4>
+ <p>Implementasikan, klarifikasi, atau push back — berdasarkan bukti di langkah 2.</p>${optBlock(c,"decisions",c.decisions,c.decisionAnswer,c.decisionWhy,2)}</div>
+ <div class="step ${stage<3?"locked":""}"><h4><span class="no">4</span>Draf balasan thread</h4>
+ <p>Sunting bila perlu. Sebut bukti dan tindakan spesifiknya; pemeriksa pola terlarang berjalan saat kamu mengetik.</p>
+ <textarea id="draft" ${stage<3?"disabled":""} aria-label="Draf balasan">${esc(st.draft||(stage>=3?c.draft:""))}</textarea>
+ <div class="feedback" id="lint"></div>
+ <div class="row"><button type="button" class="act" id="finish" ${stage<3||st.done?"disabled":""}>${st.done?"Komentar selesai":"Tandai selesai & lanjut"}</button></div></div>`;
+ $("#steps").innerHTML=html;
+ document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+   const kind=b.dataset.kind,i=+b.dataset.i;
+   const answers={classes:c.classAnswer,verifies:c.verifyAnswer,decisions:c.decisionAnswer};
+   if(i===answers[kind]){st.stage++;delete st["wrong_"+kind];if(st.stage===3&&!st.draft)st.draft=c.draft;}
+   else{st["wrong_"+kind]=i;st["wrongmsg_"+kind]=WRONG[kind];}
+   render();
+ }));
+ const ta=$("#draft");
+ if(ta){ta.addEventListener("input",()=>{st.draft=ta.value;lint(ta.value);});
+   if(stage>=3)lint(ta.value);}
+ const fin=$("#finish");
+ if(fin)fin.addEventListener("click",()=>{
+   st.done=true;st.draft=$("#draft").value;
+   const next=COMMENTS.find(x=>!state[x.id].done);
+   if(next)active=next.id;
+   render();
+ });
+}
+function lint(text){
+ const box=$("#lint");if(!box)return;
+ const hits=FORBIDDEN.filter(f=>f.re.test(text));
+ if(hits.length){box.className="feedback show warn";box.innerHTML="<b>Pola terlarang terdeteksi:</b><br>"+hits.map(h=>esc(h.msg)).join("<br>");}
+ else if(text.trim()){box.className="feedback show ok";box.textContent="Bersih dari pola performatif. Balasan menyebut bukti/tindakan, bukan sekadar mengiyakan.";}
+ else{box.className="feedback";box.textContent="";}
+ const fin=$("#finish");if(fin&&!state[active].done)fin.disabled=hits.length>0||!text.trim();
+}
+function renderQueue(){
+ const items=COMMENTS.filter(c=>state[c.id].done&&c.queueLabel);
+ $("#queue").innerHTML=items.map(c=>`<li>${esc(c.queueLabel)}</li>`).join("");
+ $("#queueEmpty").style.display=items.length?"none":"";
+ $("#queueEmpty").textContent="Belum ada yang masuk antrean. Komentar yang diklarifikasi/ditolak berbukti memang tidak menghasilkan perubahan kode.";
+}
+function renderSummary(){
+ const done=COMMENTS.filter(c=>state[c.id].done);
+ const show=done.length===COMMENTS.length;
+ $("#summary").classList.toggle("show",show);
+ if(!show)return;
+ const label=["Bug valid","Kabur","Fitur tambahan (YAGNI)","Saran keliru"];
+ const dec=["Implementasikan","Klarifikasi","Push back berbukti"];
+ $("#summaryBody").innerHTML=COMMENTS.map(c=>`<tr><td>${esc(c.text)}</td><td>${label[c.classAnswer]}</td>
+  <td>${esc(c.verifies[c.verifyAnswer])}</td><td>${dec[c.decisionAnswer]}</td><td>${esc(state[c.id].draft)}</td></tr>`).join("");
+}
+function render(){
+ const c=COMMENTS.find(x=>x.id===active);
+ $("#detailTitle").textContent="Komentar · "+c.file;
+ $("#detailMeta").innerHTML=`<span class="tag ${c.src.includes("bot")?"bot":""}">${esc(c.src)}</span>`;
+ $("#detailText").textContent="“"+c.text+"”";
+ $("#detailCode").innerHTML=c.code;
+ $("#detailContext").textContent=c.context;
+ const done=COMMENTS.filter(x=>state[x.id].done).length;
+ $("#progText").textContent=done+" / "+COMMENTS.length+" komentar selesai";
+ $("#progBar").style.width=(done/COMMENTS.length*100)+"%";
+ renderList();renderSteps();renderQueue();renderSummary();
+}
+$("#reset").addEventListener("click",()=>{
+ COMMENTS.forEach(c=>state[c.id]={stage:0,done:false,draft:""});
+ active=COMMENTS[0].id;render();
+});
+
+/* --- komentar sendiri: heuristik kata kunci, dinyatakan terbuka --- */
+function classifyOwn(t){
+ const s=t.toLowerCase();
+ const rules=[
+  {k:"yagni",label:"Kemungkinan fitur tambahan — cek YAGNI",re:/sekalian|plugin|fleksibel|abstraksi|generalisasi|masa depan|konfigurasi|framework|biar bisa|supaya bisa/,
+   checks:["Hitung pemanggil/kasus nyata yang membutuhkan ini sekarang","Cari kebutuhan tercatat (issue/roadmap), bukan dugaan masa depan","Perkirakan biaya rawat abstraksinya vs manfaat hari ini"],
+   draft:"Saya cek pemakaian nyatanya dulu: [jumlah pemanggil/kasus saat ini]. Kalau baru satu kasus, saya lewati abstraksinya sampai kasus kedua benar-benar ada, supaya tidak merawat fleksibilitas yang belum terpakai."},
+  {k:"kabur",label:"Kemungkinan kabur — klarifikasi dulu",re:/kayaknya|sepertinya|lebih rapi|lebih bagus|kurang enak|agak|mungkin|deh\b|gitu/,
+   checks:["Tandai bagian persis yang dimaksud — belum disebut","Tanyakan masalah/dampaknya, bukan hanya kesan","Minta contoh hasil yang diharapkan"],
+   draft:"Boleh contoh konkretnya? Bagian mana yang bermasalah dan dampaknya apa, supaya perbaikannya tepat sasaran dan tidak jadi refactor tebakan."},
+  {k:"hapus",label:"Kemungkinan saran menghapus penjaga — verifikasi batas kepercayaan",re:/hapus|buang|tidak perlu|nggak perlu|udah divalidasi|sudah divalidasi|duplikasi/,
+   checks:["Siapa saja pemanggil jalur ini selain yang disebut reviewer?","Uji langsung tanpa lapisan yang katanya sudah menjaga","Apa dampak terburuk bila penjaga ini hilang?"],
+   draft:"Saya uji jalurnya langsung: [hasil uji]. Berdasarkan itu penjaganya [dipertahankan/dihapus] karena [bukti batas kepercayaannya]."},
+  {k:"bug",label:"Kemungkinan klaim bug — buktikan dengan reproduksi",re:/crash|error|null|gagal|bocor|race|deadlock|salah|bug|exception|timeout/,
+   checks:["Buat reproduksi terkecil dari klaimnya","Cek tipe/kontrak data di kode yang dikomentari","Siapkan tes regresi sebelum memperbaiki"],
+   draft:"Saya reproduksi dulu: [hasilnya]. Perbaikannya [perubahan spesifik] plus tes regresi untuk kasus ini."}
+ ];
+ const hit=rules.find(r=>r.re.test(s));
+ if(hit)return hit;
+ return{label:"Belum terklasifikasi heuristik — baca & verifikasi manual",checks:["Tulis ulang klaimnya dalam satu kalimat yang bisa dibuktikan/dibantah","Cek klaim itu terhadap kode, bukan terhadap siapa yang menulis","Baru putuskan: implementasikan, klarifikasi, atau push back berbukti"],
+  draft:"Saya verifikasi klaimnya terhadap kode: [bukti]. Keputusannya [implementasi/klarifikasi/push back] karena [alasan teknis]."};
+}
+$("#ownBtn").addEventListener("click",()=>{
+ const t=$("#ownInput").value.trim(),out=$("#ownOut");
+ if(!t){out.innerHTML='<div class="feedback show warn">Tempel komentarnya dulu.</div>';return;}
+ const r=classifyOwn(t);
+ out.innerHTML=`<div class="feedback show ok"><b>${esc(r.label)}</b> (heuristik kata kunci — vonis akhir dari verifikasimu)</div>
+ <ul class="check">${r.checks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <p class="hint" style="margin-top:12px">Kerangka balasan (isi bagian dalam kurung dengan buktimu):</p>
+ <textarea aria-label="Kerangka balasan komentar sendiri">${esc(r.draft)}</textarea>`;
+});
+render();
+</script>
+</body>
+</html>

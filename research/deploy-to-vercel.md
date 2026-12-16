@@ -40,15 +40,35 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/deploy-to-vercel/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Pilih jalur deploy dari keadaan proyek" — Vercel · linked vs fallback tanpa auth. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/deploy-to-vercel/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Demo satu berkas adalah mesin keputusan alur skill yang dijalankan di
+browser (dibangun ulang gelombang 3, 2026-12-16; demo lama templat generik
+5 kartu highlight dinilai slop — vonis + bukti di
+`docs/screenshots/referensi-gelombang3/deploy-to-vercel/BANDING.md`):
+keadaan proyek bisa diubah (git remote, tautan `.vercel/` project.json/
+repo.json, CLI + autentikasi, tim, target preview/production, branch;
+4 skenario preset), deteksi framework dari isi folder (Next.js/Vite/
+Astro/statis/tidak dikenal → preset/build/output), tabel env per scope
+yang bisa dikosongkan/diisi/ditambah, metode deploy dihitung dari keadaan
+(push / `vercel deploy [--prod]` / link dulu / fallback sandbox tanpa
+auth / pasang CLI) beserta urutan perintahnya, simulasi deploy bertahap
+di terminal dengan kegagalan nyata untuk env wajib kosong dan egress
+terblokir + troubleshooting, lalu verifikasi URL dan vonis. Screenshot
+`demos/deploy-to-vercel/screenshot.png` (1200×800) dari demo baru,
+Chromium headless lokal; error konsol 0, overflow mobile 390 = 0
+[VERIFIED 2026-12-16]. Struktur folder sumber dicek ulang hari yang sama
+via halaman GitHub (`resources/`, `Archive.zip`, `SKILL.md` — sama dengan
+inventaris clone); halaman sumber tidak terpotret lokal
+(`ERR_TUNNEL_CONNECTION_FAILED`), bukti banding berupa kartu berlabel
+BANDING.md + tangkapan lama vs baru.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Tidak ada deploy nyata yang dilakukan; demo adalah pohon keputusan jalurnya.
+1. Tidak ada deploy nyata yang dilakukan; demo adalah mesin keputusan +
+   simulasi lokal deterministik (terminal, URL `.vercel.app` proyek
+   contoh, dan cek HTTP disimulasikan, dinyatakan terbuka di demo).
+   Deteksi framework disederhanakan ke lima isi folder dengan konvensi
+   preset umum Vercel; skrip fallback sumber dirujuk namanya, tidak
+   dijalankan/disalin. (Deviasi gelombang 3, 2026-12-16.)
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke

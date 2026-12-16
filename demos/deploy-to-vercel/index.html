@@ -1,126 +1,455 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deploy to Vercel — demo CSL</title><style>
-:root{--paper:#f5efe3;--ink:#1a1712;--acc:#c2410c;--acc2:#e9b44c;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252;--stage:#131720;--stageink:#f4f1e8}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Deploy to Vercel</h1><p class="sub">Alur deploy aplikasi ke Vercel: periksa keadaan proyek (git remote, tautan .vercel, autentikasi CLI, tim), pilih metode yang tepat, termasuk fallback tanpa auth untuk sandbox. [VERIFIED frontmatter: author vercel v3.0.0]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Vercel · linked vs fallback tanpa auth</div>
-<h2>Pilih jalur deploy dari keadaan proyek</h2>
+<title>Deploy to Vercel — simulator alur skill (demo CSL)</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#171717;--mut:#666;--line:#eaeaea;--line2:#d4d4d4;
+--ok:#0a7d33;--okbg:#e8f7ee;--warn:#9a5b00;--warnbg:#fff4e0;--err:#c81e1e;--errbg:#fdecec;
+--term:#0a0a0a;--termink:#ededed;--blue:#0070f3;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.hwrap{max-width:1240px;margin:auto;padding:18px 24px 16px}
+.crumb{font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tri{display:inline-block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:15px solid #000;vertical-align:-2px}
+.badge{border:1px solid var(--line2);border-radius:99px;padding:1px 9px;font-size:11.5px;color:var(--mut)}
+h1{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.02em;margin:10px 0 4px}
+.sub{color:var(--mut);max-width:920px;margin:0}
+.sub b{color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:18px 24px 8px}
+.scen{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.scen .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+button{font:600 13.5px inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line2);
+background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:#999}
+button.act{background:#000;color:#fff;border-color:#000}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+.grid>*{min-width:0}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}main,.hwrap{padding-left:14px;padding-right:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 4px}
+.card h2 .step{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+background:#000;color:#fff;font-size:11px;margin-right:7px;vertical-align:-4px}
+.card .hint{color:var(--mut);font-size:13px;margin:0 0 12px}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+select,input[type=text]{width:100%;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;
+font:14px inherit;background:#fff;color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;padding:8px 6px;font-size:13px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.act{background:#000;color:#fff}
+.check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.check:first-of-type{border-top:0}
+.check .st{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:5px;padding:2px 7px;margin-top:1px}
+.st.ok{background:var(--okbg);color:var(--ok)} .st.no{background:var(--errbg);color:var(--err)}
+.st.mid{background:var(--warnbg);color:var(--warn)}
+.check small{display:block;color:var(--mut)}
+.check .cmd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+.tblwrap{overflow-x:auto}
+th{text-align:left;color:var(--mut);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td .mono{font-size:12.5px}
+.pill{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.pill.req{background:var(--errbg);color:var(--err)} .pill.opt{background:#f0f0f0;color:var(--mut)}
+.pill.prod{background:#000;color:#fff} .pill.prev{background:var(--warnbg);color:var(--warn)}
+.envbtn{padding:4px 10px;font-size:12px}
+.decide{border:1.5px solid #000;border-radius:var(--radius);padding:16px 18px;background:#fff;margin-bottom:16px}
+.decide .method{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:2px 0}
+.decide .why{color:var(--mut);margin:4px 0 10px;font-size:14px}
+pre.cmds{background:var(--term);color:var(--termink);border-radius:9px;padding:13px 15px;margin:0;
+font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+pre.cmds .c{color:#8b8b8b}
+.term{background:var(--term);color:var(--termink);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+.term .bar{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid #262626;
+font:12px ui-monospace,Menlo,monospace;color:#a3a3a3}
+.dot{width:11px;height:11px;border-radius:50%}
+.term .out{padding:14px 16px;font:13px/1.75 ui-monospace,Menlo,Consolas,monospace;
+white-space:pre-wrap;word-break:break-word;min-height:190px;max-height:420px;overflow-y:auto}
+.term .ok{color:#4ade80}.term .err{color:#f87171}.term .warn{color:#fbbf24}.term .dim{color:#8b8b8b}
+.prog{height:5px;background:#262626}.prog i{display:block;height:100%;width:0;background:#fff;transition:width .35s}
+.runrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.runrow .note{color:var(--mut);font-size:12.5px}
+#runBtn{background:#000;color:#fff;border-color:#000;padding:10px 22px;font-size:14.5px}
+.out-url{font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all}
+.out-url a{color:var(--blue);text-decoration:none}
+.verdict{border-radius:9px;padding:11px 14px;font-size:14px;margin-top:12px;display:none}
+.verdict.ok{display:block;background:var(--okbg);color:#075e26}
+.verdict.err{display:block;background:var(--errbg);color:#8f1212}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:5px 14px;font-size:13.5px;margin-top:10px}
+.kv dt{color:var(--mut)} .kv dd{margin:0;word-break:break-word}
+@media(max-width:480px){.kv{grid-template-columns:110px 1fr}}
+footer{max-width:1240px;margin:auto;padding:10px 24px 34px;color:var(--mut);font-size:13px;line-height:1.65}
+footer a{color:var(--blue)}
+.deviasi{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+<div class="crumb"><span class="tri" aria-hidden="true"></span><span>referensi · julianromli/ai-skills</span>
+<span class="badge">1:1 dengan deviasi tercatat</span><span class="badge">simulasi lokal — tanpa kredensial, tanpa deploy sungguhan</span></div>
+<h1>Deploy to Vercel</h1>
+<p class="sub">Mesin keputusan alur skill-nya, dijalankan sungguhan di browser: <b>kumpulkan keadaan proyek</b>
+(git remote, tautan <span class="mono">.vercel/</span>, CLI + autentikasi, tim), <b>deteksi framework</b>,
+<b>periksa env</b>, lalu <b>pilih metode deploy</b> yang sah untuk keadaan itu — termasuk fallback tanpa auth
+untuk sandbox. Ubah keadaannya, keputusannya berubah.</p>
+</div></header>
 
-<div class="items"><div class="item"><span class="n">1</span><div><b>Kumpulkan keadaan</b><span>git remote? folder .vercel/? CLI terautentikasi?</span></div></div><div class="item"><span class="n">2</span><div><b>Linked + remote</b><span>deploy lewat git push</span></div></div><div class="item"><span class="n">3</span><div><b>Linked tanpa remote</b><span>vercel deploy langsung</span></div></div><div class="item"><span class="n">4</span><div><b>Belum linked</b><span>link dulu, pilih tim, baru deploy</span></div></div><div class="item"><span class="n">5</span><div><b>Tanpa auth</b><span>fallback sandbox claude.ai/Codex</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main>
+<div class="scen" role="group" aria-label="Skenario keadaan proyek">
+<span class="lbl">Skenario</span>
+<button type="button" data-scen="linkedRemote" class="act">Linked + git remote</button>
+<button type="button" data-scen="linkedNoRemote">Linked, tanpa remote</button>
+<button type="button" data-scen="notLinked">Belum linked</button>
+<button type="button" data-scen="sandbox">Sandbox tanpa auth</button>
+</div>
+
+<div class="grid">
+<div>
+<section class="card" aria-labelledby="h-state">
+<h2 id="h-state"><span class="step">1</span>Keadaan proyek</h2>
+<p class="hint">Empat pemeriksaan pembuka skill. Ini masukan mesin keputusan, bukan hiasan.</p>
+
+<label class="f" for="remote">Git remote (<span class="mono">git remote -v</span>)</label>
+<select id="remote">
+<option value="github">Ada — origin → github.com/contoh/toko-web</option>
+<option value="none">Tidak ada remote</option>
+</select>
+
+<label class="f" for="linked">Tautan lokal Vercel (folder <span class="mono">.vercel/</span>)</label>
+<select id="linked">
+<option value="project">Ada — .vercel/project.json</option>
+<option value="repo">Ada — .vercel/repo.json</option>
+<option value="none">Tidak ada — belum linked</option>
+</select>
+
+<label class="f" for="cli">Vercel CLI</label>
+<select id="cli">
+<option value="auth">Terpasang + terautentikasi (vercel whoami ✓)</option>
+<option value="noauth">Terpasang, belum login</option>
+<option value="missing">Belum terpasang</option>
+</select>
+
+<label class="f" for="team">Tim tujuan (<span class="mono">vercel teams list</span>)</label>
+<select id="team">
+<option value="toko-web-team">toko-web-team (tim proyek ini)</option>
+<option value="pribadi">akun pribadi</option>
+<option value="tim-lain">tim-klien-lain ⚠ bukan tim proyek</option>
+</select>
+
+<label class="f">Target deployment</label>
+<div class="seg" role="group" aria-label="Target deployment">
+<button type="button" id="tPrev">Preview</button>
+<button type="button" id="tProd" class="act">Production</button>
+</div>
+
+<label class="f" for="branch">Branch git saat ini</label>
+<select id="branch">
+<option value="main">main</option>
+<option value="fitur-checkout">fitur-checkout</option>
+</select>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Periksa git remote dan tautan .vercel</li><li>Cek CLI terpasang dan terautentikasi, daftar tim</li><li>Pilih metode: push, deploy langsung, atau link dulu</li><li>Jalankan deploy dan ambil URL hasil</li><li>Tangani error jaringan/egress sandbox bila muncul</li></ol>
-<div class="note"><b>Contoh pakai.</b> &quot;Deploy dan beri tautannya&quot;: agen memeriksa keadaan proyek lalu memilih jalur tercepat yang sah.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada deploy nyata yang dilakukan; demo adalah pohon keputusan jalurnya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin; metadata author: vercel (tanpa field license)</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/deploy-to-vercel">github.com/julianromli/ai-skills/skills/deploy-to-vercel</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/deploy-to-vercel.md.</footer>
+
+<section class="card" aria-labelledby="h-fw">
+<h2 id="h-fw"><span class="step">2</span>Deteksi framework</h2>
+<p class="hint">Pilih isi folder proyek; preset, perintah build, dan output diturunkan dari berkas penandanya.</p>
+<label class="f" for="preset">Isi folder proyek</label>
+<select id="preset">
+<option value="next">package.json berisi next + folder app/</option>
+<option value="vite">package.json berisi vite + index.html di root</option>
+<option value="astro">package.json berisi astro + astro.config.mjs</option>
+<option value="static">Hanya index.html + aset statis</option>
+<option value="unknown">package.json tanpa framework dikenal</option>
+</select>
+<div id="fwOut" style="margin-top:12px"></div>
+</section>
+
+<section class="card" aria-labelledby="h-env">
+<h2 id="h-env"><span class="step">3</span>Environment variable</h2>
+<p class="hint">Klik status untuk mengosongkan/mengisi. Env wajib yang kosong di scope target menggagalkan build — coba buktikan.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Nama</th><th>Scope</th><th>Status</th><th></th></tr></thead>
+<tbody id="envBody"></tbody>
+</table></div>
+<label class="f" for="envName">Tambah env</label>
+<div style="display:flex;gap:8px">
+<input type="text" id="envName" placeholder="NAMA_ENV_BARU" autocomplete="off">
+<button type="button" id="envAdd">Tambah</button>
+</div>
+</section>
+</div>
+
+<div>
+<section class="decide" aria-labelledby="h-decide">
+<h2 id="h-decide" style="font-size:13px;letter-spacing:.09em;text-transform:uppercase;margin:0">
+<span class="step" style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#000;color:#fff;font-size:11px;margin-right:7px;vertical-align:-4px">4</span>Metode terpilih</h2>
+<div class="method" id="method">—</div>
+<p class="why" id="why">—</p>
+<pre class="cmds" id="cmds" aria-label="Urutan perintah"></pre>
+<div class="runrow">
+<button type="button" id="runBtn">Jalankan simulasi deploy</button>
+<label style="font-size:13px;color:var(--mut)"><input type="checkbox" id="egress">
+Simulasikan egress sandbox terblokir (troubleshooting)</label>
+</div>
+<div class="runrow"><span class="note">Simulasi lokal deterministik: tidak ada jaringan, kredensial, atau deploy sungguhan.
+Perintah di atas adalah urutan yang akan dijalankan agen mengikuti skill.</span></div>
+</section>
+
+<section class="term" aria-label="Terminal simulasi">
+<div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span>
+<span class="dot" style="background:#28c840"></span><span id="termTitle">toko-web — deploy</span></div>
+<div class="prog"><i id="progBar"></i></div>
+<div class="out" id="termOut" aria-live="polite"></div>
+</section>
+
+<section class="card" aria-labelledby="h-verify">
+<h2 id="h-verify"><span class="step">5</span>Verifikasi &amp; keluaran</h2>
+<p class="hint">Skill selesai bila URL deployment kembali dan terverifikasi, bukan saat perintah terkirim.</p>
+<div id="verifyBody"><p style="color:var(--mut);margin:0">Belum ada deployment. Jalankan simulasi di atas.</p></div>
+<div class="verdict" id="verdict"></div>
+</section>
+
+<section class="card" aria-labelledby="h-check">
+<h2 id="h-check">Daftar periksa keadaan</h2>
+<p class="hint">Ringkasan empat pemeriksaan pembuka + kesiapan build, dihitung dari masukanmu.</p>
+<div id="checklist"></div>
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+<p><b>Contoh pakai.</b> “Deploy dan beri tautannya”: agen memeriksa keadaan proyek dulu, memilih jalur tercepat
+yang sah untuk keadaan itu, menjalankan deploy, lalu mengembalikan URL terverifikasi — persis urutan di halaman ini.</p>
+<p class="deviasi"><b>Deviasi demo.</b> Tidak ada deploy nyata: terminal, URL, dan cek HTTP adalah simulasi lokal
+deterministik (URL memakai domain contoh <span class="mono">.vercel.app</span> fiktif untuk proyek contoh).
+Deteksi framework disederhanakan ke lima isi folder; preset/build/output mengikuti konvensi umum Vercel.
+Fallback tanpa auth ditampilkan sebagai jalur skrip sandbox sumber, tanpa menjalankan skripnya.</p>
+<p><b>Lisensi.</b> Sumber tanpa lisensi eksplisit (tanpa LICENSE root/folder) — entri ini ringkasan orisinal +
+atribusi; teks/kode sumber tidak disalin. Metadata author skill: vercel, v3.0.0.</p>
+<p>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/deploy-to-vercel">github.com/julianromli/ai-skills/skills/deploy-to-vercel</a>
+(HEAD b5f7deb, dibaca 2026-12-15; struktur folder dicek ulang 2026-12-16). Dossier: research/deploy-to-vercel.md.</p>
+</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+"use strict";
+const $=s=>document.querySelector(s);
+const state={target:"production",running:false,deployCount:0,
+env:[
+ {name:"DATABASE_URL",scope:"production",req:true,filled:true},
+ {name:"NEXT_PUBLIC_API_URL",scope:"semua",req:true,filled:true},
+ {name:"STRIPE_SECRET_KEY",scope:"production",req:true,filled:true},
+ {name:"ANALYTICS_ID",scope:"semua",req:false,filled:false},
+]};
+const FW={
+ next:{preset:"Next.js",marker:"dependensi next di package.json",install:"npm install",build:"next build",output:".next (dikelola Vercel)",note:"Preset terdeteksi otomatis; jangan set output manual."},
+ vite:{preset:"Vite",marker:"dependensi vite + index.html root",install:"npm install",build:"vite build",output:"dist",note:"SPA: tambahkan rewrite ke index.html bila memakai router sisi klien."},
+ astro:{preset:"Astro",marker:"astro.config.mjs",install:"npm install",build:"astro build",output:"dist",note:"Output statis kecuali adapter SSR terpasang."},
+ static:{preset:"Statis (Other)",marker:"index.html tanpa package.json",install:"— (tidak ada)",build:"— (tidak ada)",output:". (root)",note:"Tanpa langkah build; berkas disajikan apa adanya."},
+ unknown:{preset:"Other — perlu konfigurasi manual",marker:"package.json tanpa framework dikenal",install:"npm install",build:"npm run build",output:"public / dist — wajib dipastikan",note:"⚠ Preset tidak terdeteksi: set Build Command + Output Directory manual, atau build bisa hijau tapi situs 404."},
+};
+const SCEN={
+ linkedRemote:{remote:"github",linked:"project",cli:"auth",team:"toko-web-team",branch:"main"},
+ linkedNoRemote:{remote:"none",linked:"project",cli:"auth",team:"toko-web-team",branch:"main"},
+ notLinked:{remote:"github",linked:"none",cli:"auth",team:"toko-web-team",branch:"main"},
+ sandbox:{remote:"none",linked:"none",cli:"noauth",team:"pribadi",branch:"main"},
+};
+function inputs(){return{remote:$("#remote").value,linked:$("#linked").value,cli:$("#cli").value,
+ team:$("#team").value,branch:$("#branch").value,preset:$("#preset").value,target:state.target};}
+function envMissing(target){return state.env.filter(e=>e.req&&!e.filled&&
+ (e.scope==="semua"||e.scope===target));}
+/* Mesin keputusan: urutan aturan mengikuti alur skill —
+   keadaan dulu, metode kemudian; fallback tanpa auth hanya bila CLI tak bisa dipakai. */
+function decide(i){
+ const prod=i.target==="production";
+ const linked=i.linked!=="none", remote=i.remote!=="none", auth=i.cli==="auth";
+ if(!auth){
+   if(i.cli==="missing")return{key:"install",method:"Pasang CLI dulu, atau fallback sandbox",
+     why:"CLI belum terpasang dan tidak ada sesi terautentikasi: jalur terautentikasi belum bisa dipakai. Pasang CLI + login untuk jalur normal; di sandbox tanpa auth, skill memakai skrip fallback yang menghasilkan URL yang bisa diklaim.",
+     cmds:["npm i -g vercel   # atau pakai npx vercel","vercel login","# alternatif sandbox tanpa auth: resources/deploy.sh (skrip sumber, tidak dijalankan di demo ini)"]};
+   return{key:"fallback",method:"Fallback tanpa auth (sandbox)",
+     why:"CLI ada tapi belum login dan ini konteks sandbox (claude.ai/Codex): skill tidak memaksa login interaktif, melainkan memakai skrip fallback sumber yang mengunggah proyek dan mengembalikan URL deployment yang bisa diklaim ke akunmu nanti.",
+     cmds:["# jalankan skrip fallback dari folder skill sumber:","resources/deploy.sh ."+(prod?" --prod":""),
+       "# keluaran: URL deployment + tautan klaim"]};
+ }
+ if(linked&&remote){
+   const branchOk=prod?i.branch==="main":i.branch!=="main";
+   return{key:"push",method:prod?"Deploy production lewat git push":"Deploy preview lewat git push",
+     why:"Proyek sudah linked"+(i.linked==="repo"?" (repo.json)":" (project.json)")+" dan punya git remote: integrasi Git Vercel yang membangun. "+
+       (prod?"Push ke branch production (main) memicu deployment production.":"Push branch non-production memicu deployment preview dengan URL unik per commit.")+
+       (branchOk?"":" ⚠ Branch saat ini "+i.branch+" tidak cocok dengan target "+i.target+" — ganti branch atau target."),
+     cmds:["git add -A && git commit -m \"deploy: "+i.target+"\"",
+       "git push origin "+i.branch,
+       "# Vercel membangun otomatis; ambil URL dari status commit / dashboard"]};
+ }
+ if(linked&&!remote)return{key:"direct",method:prod?"vercel deploy --prod (langsung dari folder)":"vercel deploy (preview, langsung dari folder)",
+   why:"Sudah linked tapi tanpa git remote: tidak ada pemicu Git, jadi CLI mengunggah folder kerja apa adanya. Cocok untuk proyek lokal; riwayat commit tidak ikut.",
+   cmds:["vercel deploy"+(prod?" --prod":"")+" --yes","# keluaran: URL deployment "+i.target]};
+ if(!linked)return{key:"link",method:"Link dulu ke tim, baru deploy",
+   why:"Belum ada folder .vercel/: deploy langsung akan membuat proyek baru diam-diam (sering ke tim yang salah). Skill menautkan dulu secara eksplisit ke tim terpilih, baru deploy.",
+   cmds:["vercel link --scope "+i.team+" --yes","vercel deploy"+(prod?" --prod":"")+" --yes",
+     "# keluaran: URL deployment "+i.target+" di tim "+i.team]};
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){
+ const i=inputs(),d=decide(i),fw=FW[i.preset];
+ $("#method").textContent=d.method;
+ $("#why").textContent=d.why;
+ $("#cmds").innerHTML=d.cmds.map(c=>c.startsWith("#")
+   ?'<span class="c">'+esc(c)+"</span>":esc(c)).join("\n");
+ $("#fwOut").innerHTML='<dl class="kv" style="margin-top:0">'
+  +"<dt>Preset</dt><dd><b>"+esc(fw.preset)+"</b></dd>"
+  +"<dt>Penanda</dt><dd>"+esc(fw.marker)+"</dd>"
+  +"<dt>Install</dt><dd class='mono'>"+esc(fw.install)+"</dd>"
+  +"<dt>Build</dt><dd class='mono'>"+esc(fw.build)+"</dd>"
+  +"<dt>Output</dt><dd class='mono'>"+esc(fw.output)+"</dd></dl>"
+  +'<p style="color:var(--mut);font-size:13px;margin:10px 0 0">'+esc(fw.note)+"</p>";
+ renderEnv();renderCheck(i,d);
+ return d;
+}
+function renderEnv(){
+ $("#envBody").innerHTML=state.env.map((e,k)=>
+  "<tr><td class='mono'>"+esc(e.name)+" "+(e.req?'<span class="pill req">wajib</span>':'<span class="pill opt">opsional</span>')+"</td>"
+  +"<td>"+(e.scope==="production"?'<span class="pill prod">production</span>':'<span class="pill prev">'+esc(e.scope)+"</span>")+"</td>"
+  +"<td>"+(e.filled?'<span class="pill" style="background:var(--okbg);color:var(--ok)">terisi</span>'
+                     :'<span class="pill req">kosong</span>')+"</td>"
+  +'<td><button type="button" class="envbtn" data-env="'+k+'">'+(e.filled?"Kosongkan":"Isi")+"</button></td></tr>"
+ ).join("");
+ document.querySelectorAll("[data-env]").forEach(b=>b.addEventListener("click",()=>{
+   const e=state.env[+b.dataset.env];e.filled=!e.filled;render();}));
+}
+function checkRow(st,label,sub,cmd){
+ return '<div class="check"><span class="st '+st+'">'+(st==="ok"?"OK":st==="no"?"GAGAL":"CEK")+"</span><div><b>"
+  +esc(label)+"</b><small>"+esc(sub)+'</small><span class="cmd">'+esc(cmd)+"</span></div></div>";
+}
+function renderCheck(i,d){
+ const miss=envMissing(i.target);
+ $("#checklist").innerHTML=
+  checkRow(i.remote!=="none"?"ok":"mid","Git remote",
+    i.remote!=="none"?"origin terdaftar — jalur push tersedia":"tidak ada remote — jalur push tertutup","git remote -v")
+ +checkRow(i.linked!=="none"?"ok":"no","Tautan .vercel/",
+    i.linked==="project"?".vercel/project.json ada — proyek linked":
+    i.linked==="repo"?".vercel/repo.json ada — proyek linked (salah satu berkas cukup)":
+    "belum linked — wajib link eksplisit sebelum deploy","ls .vercel/")
+ +checkRow(i.cli==="auth"?"ok":i.cli==="noauth"?"mid":"no","CLI + autentikasi",
+    i.cli==="auth"?"terpasang dan terautentikasi":
+    i.cli==="noauth"?"terpasang, belum login — fallback sandbox yang sah":"belum terpasang","vercel --version && vercel whoami")
+ +checkRow(i.team==="tim-lain"?"no":"ok","Tim tujuan",
+    i.team==="tim-lain"?"⚠ tim-klien-lain bukan tim proyek ini — jebakan klasik skill: deploy ke tim yang salah":
+    "tim terpilih: "+i.team,"vercel teams list")
+ +checkRow(miss.length?"no":"ok","Env wajib scope "+i.target,
+    miss.length?"kosong: "+miss.map(e=>e.name).join(", ")+" — build akan gagal":
+    "semua env wajib terisi untuk target ini","vercel env ls "+i.target)
+ +checkRow("ok","Metode terpilih",d.method,"—");
+}
+/* Simulasi deploy: tahapan mengikuti metode terpilih; kegagalan nyata
+   untuk env kosong dan egress terblokir, masing-masing dengan jalan keluar. */
+function run(){
+ if(state.running)return;
+ const i=inputs(),d=decide(i),fw=FW[i.preset],miss=envMissing(i.target);
+ const out=$("#termOut"),bar=$("#progBar"),verdict=$("#verdict");
+ state.running=true;$("#runBtn").disabled=true;
+ out.innerHTML="";verdict.className="verdict";verdict.textContent="";
+ $("#verifyBody").innerHTML='<p style="color:var(--mut);margin:0">Deployment berjalan…</p>';
+ const L=[];
+ const push=(t,cls)=>L.push([t,cls||""]);
+ push("$ "+d.cmds.find(c=>!c.startsWith("#")),"dim");
+ push("Memeriksa keadaan: remote="+(i.remote!=="none"?"ada":"tidak")+
+      " · linked="+(i.linked!=="none"?i.linked+".json":"tidak")+
+      " · CLI="+i.cli+" · tim="+i.team);
+ if(i.team==="tim-lain")push("⚠ PERINGATAN: tim tujuan tim-klien-lain tidak cocok dengan tim proyek. Skill berhenti di sini dan meminta konfirmasi.","warn");
+ if(d.key==="link")push("Menautkan proyek ke tim "+i.team+" (.vercel/project.json dibuat)…","ok");
+ if(d.key==="fallback")push("Mode sandbox tanpa auth: mengemas folder proyek untuk skrip fallback…");
+ if(d.key==="install")push("CLI belum ada: memasang vercel CLI (simulasi) lalu login diperlukan sebelum deploy terautentikasi.","warn");
+ push("Framework terdeteksi: "+fw.preset+" · build: "+fw.build+" · output: "+fw.output);
+ push("Mengunggah berkas proyek (simulasi, tanpa jaringan)…");
+ let fail=null;
+ if($("#egress").checked){
+   push("✗ Error: koneksi keluar terblokir (egress sandbox). Unggahan tidak mencapai Vercel.","err");
+   fail={title:"Gagal: egress terblokir",
+     body:"Troubleshooting skill: ini batas jaringan sandbox, bukan kesalahan proyek. Jalan keluar: izinkan domain Vercel di pengaturan egress, jalankan dari mesin lokal, atau serahkan perintah deploy ke pengguna. Jangan mengulang deploy membabi buta."};
+ }else if(miss.length){
+   push("Menjalankan build ("+fw.build+")…");
+   miss.forEach(e=>push("✗ Build gagal: env wajib "+e.name+" kosong pada scope "+i.target+".","err"));
+   fail={title:"Gagal: env wajib kosong ("+miss.map(e=>e.name).join(", ")+")",
+     body:"Isi env itu untuk scope "+i.target+" (vercel env add "+miss[0].name+" "+i.target+"), lalu deploy ulang. Env scope production tidak otomatis tersedia di preview — dan sebaliknya."};
+ }else{
+   push("Menjalankan build ("+fw.build+")…");
+   push("✓ Build selesai · output "+fw.output,"ok");
+   push("Mengassign domain "+i.target+"…");
+ }
+ let k=0;
+ const tick=()=>{
+   if(k<L.length){
+     const[t,cls]=L[k++];
+     out.innerHTML+=cls?'<span class="'+cls+'">'+esc(t)+"</span>\n":esc(t)+"\n";
+     out.scrollTop=out.scrollHeight;
+     bar.style.width=Math.round(k/L.length*100)+"%";
+     setTimeout(tick,340);
+     return;
+   }
+   state.running=false;$("#runBtn").disabled=false;
+   if(fail){
+     bar.style.width="100%";
+     $("#verifyBody").innerHTML="<p style='margin:0'><b>"+esc(fail.title)+"</b></p>"
+       +"<p style='color:var(--mut);margin:6px 0 0'>"+esc(fail.body)+"</p>";
+     verdict.className="verdict err";
+     verdict.textContent="✗ Tidak ada URL deployment. Perbaiki penyebab di atas, lalu jalankan lagi — keadaan proyek tidak berubah oleh kegagalan ini.";
+     return;
+   }
+   state.deployCount++;
+   const hash=(state.deployCount*7919+104729).toString(36);
+   const url=i.target==="production"
+     ?"https://toko-web.vercel.app"
+     :"https://toko-web-git-"+i.branch+"-"+hash+".vercel.app";
+   out.innerHTML+='<span class="ok">✓ Deployment siap: '+esc(url)+"</span>\n";
+   out.scrollTop=out.scrollHeight;
+   $("#verifyBody").innerHTML=
+     '<div class="out-url"><a href="#" onclick="return false">'+esc(url)+"</a></div>"
+     +'<dl class="kv">'
+     +"<dt>Target</dt><dd>"+(i.target==="production"?"Production":"Preview")+"</dd>"
+     +"<dt>Metode</dt><dd>"+esc(d.method)+"</dd>"
+     +"<dt>Tim</dt><dd>"+esc(i.team)+(d.key==="fallback"?" (URL bisa diklaim ke akunmu)":"")+"</dd>"
+     +"<dt>Framework</dt><dd>"+esc(fw.preset)+" · build <span class='mono'>"+esc(fw.build)+"</span></dd>"
+     +"<dt>Cek HTTP</dt><dd>GET / → 200 (simulasi) · judul halaman cocok</dd>"
+     +"<dt>Env</dt><dd>"+state.env.filter(e=>e.filled).length+"/"+state.env.length+" terisi · scope "+i.target+" lengkap</dd>"
+     +"</dl>";
+   verdict.className="verdict ok";
+   verdict.textContent="✓ Selesai: URL "+i.target+" terverifikasi dan siap dilaporkan ke pengguna, beserta metode yang dipakai.";
+ };
+ tick();
+}
+function applyScen(name){
+ const s=SCEN[name];if(!s)return;
+ $("#remote").value=s.remote;$("#linked").value=s.linked;$("#cli").value=s.cli;
+ $("#team").value=s.team;$("#branch").value=s.branch;
+ document.querySelectorAll("[data-scen]").forEach(b=>b.classList.toggle("act",b.dataset.scen===name));
+ render();
+}
+document.querySelectorAll("[data-scen]").forEach(b=>
+ b.addEventListener("click",()=>applyScen(b.dataset.scen)));
+["remote","linked","cli","team","branch","preset"].forEach(id=>
+ $("#"+id).addEventListener("change",()=>{
+   document.querySelectorAll("[data-scen]").forEach(b=>b.classList.remove("act"));render();}));
+function setTarget(t){state.target=t;
+ $("#tPrev").classList.toggle("act",t==="preview");
+ $("#tProd").classList.toggle("act",t==="production");render();}
+$("#tPrev").addEventListener("click",()=>setTarget("preview"));
+$("#tProd").addEventListener("click",()=>setTarget("production"));
+$("#envAdd").addEventListener("click",()=>{
+ const v=$("#envName").value.trim().toUpperCase().replace(/[^A-Z0-9_]/g,"_");
+ if(!v||state.env.some(e=>e.name===v))return;
+ state.env.push({name:v,scope:"semua",req:true,filled:false});
+ $("#envName").value="";render();});
+$("#runBtn").addEventListener("click",run);
+render();
+$("#termOut").innerHTML='<span class="dim">Siap. Keadaan awal: linked + git remote, target production.\nKlik “Jalankan simulasi deploy”, atau ubah keadaan/skenario dulu dan lihat metode berubah.</span>';
+</script>
+</body>
+</html>

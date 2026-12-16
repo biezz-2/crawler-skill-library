@@ -1,6 +1,6 @@
 # Dossier: pdf
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
+Tanggal riset: 2026-12-15, dibaca ulang dan demo dibangun ulang 2026-12-16 (referensi gelombang 3). Status fidelitas: **1:1 dengan deviasi tercatat**
 (identitas, alur, dan parameter kunci skill direplikasi dalam demo orisinal;
 teks/kode/aset sumber tidak disalin — lihat Deviasi).
 
@@ -40,24 +40,48 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/pdf/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Render halaman, periksa secara visual" — Poppler render · reportlab · pdfplumber · pypdf. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/pdf/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Vonis demo lama (gelombang awal): **SLOP** - templat generik 5 kartu + tombol "Putar urutan",
+CSS mati adegan lain, nol PDF diproses. Bukti banding:
+`docs/screenshots/referensi-gelombang3/pdf/` (`00-sebelum-demo-lama.png`, `BANDING.md`).
+
+Demo gelombang 3 (satu berkas, tanpa CDN, Bahasa Indonesia) menjalankan alur sumber nyata
+lokal di browser: editor dokumen + 2 preset orisinal (laporan bersih, dokumen bermasalah);
+mesin layout A4 satu sumber kebenaran untuk pratinjau render SVG (peran `pdftoppm`: garis
+margin, zoom, navigasi halaman, penanda blok cacat) dan PDF yang benar-benar diunduh
+(generator prosedural peran reportlab, multi-halaman, header/footer/nomor halaman, tabel);
+pemeriksa cacat menurut Quality expectations + Final checks (dash Unicode/U+2011, placeholder,
+glif luar WinAnsi/kotak hitam, tabel tak berlabel/rusak, teks terpotong, header/footer/nomor
+halaman, margin/font, nama berkas) dengan skor dan klik-temuan-ke-kolom; ekstraktor PDF lokal
+(peran pdfplumber/pypdf: unggah/seret atau dari PDF hasil generate, stream FlateDecode,
+baris tabel dari sel sebaris, statistik halaman/kata/font/metadata, gagal dilaporkan jujur);
+panel perintah `pdftoppm -png output/pdf/<nama> tmp/pdfs/<prefix>` + instalasi dependensi.
+Screenshot `demos/pdf/screenshot.png` (1200x800) diperbarui dari demo baru.
+
+Cakupan jujur: skill sumber tidak memuat gabung/pisah berkas, isi form, atau OCR, jadi demo
+tidak mengarang kemampuan itu.
+
+Verifikasi 2026-12-16 [VERIFIED]: preset bersih skor 100/0 cacat, PDF 4.048 byte divalidasi
+Poppler asli (`pdfinfo` A4 PDF 1.4, `pdftotext` utuh, `pdftoppm -png` berhasil, dokumen
+8 seksi = 2 halaman dengan nomor halaman benar); ekstraksi balik 137 kata/5 baris tabel;
+stream FlateDecode buatan terbaca; Chromium headless selftest desktop 1440 + mobile 390:
+rusak skor 0 (6 cacat, 6 peringatan), overflow 0, error konsol 0.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Tidak ada PDF yang diproses di demo; alur render-periksa yang divisualkan.
-2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
-   istilah teknis dan angka parameter yang memang harus persis.
-3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
-   perpustakaan; tautan sumber di atas adalah rujukan resminya.
+1. Generator PDF, perender pratinjau, dan parser ekstraksi prosedural lokal di browser
+   menggantikan reportlab/Poppler/pdfplumber di mesin pengguna; dinyatakan terbuka di demo.
+2. Lebar karakter Helvetica dari tabel metrik kelas karakter, bukan AFM penuh.
+3. Ekstraktor tidak menangani PDF terenkripsi, object stream terkompresi, atau pindaian
+   (OCR di luar skill sumber); kegagalan dilaporkan, tidak ditebak.
+4. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali perintah/istilah teknis
+   dan parameter yang memang harus persis.
+5. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke perpustakaan; tautan
+   sumber di atas adalah rujukan resminya.
 
 ## Yang tidak terverifikasi
 
-- Perilaku runtime alat eksternal yang dirujuk skill (bila ada) tidak
-  dijalankan dalam riset ini.
+- reportlab/pdfplumber/pypdf tidak dijalankan; yang divalidasi Poppler asli (`pdfinfo`/
+  `pdftotext`/`pdftoppm`) atas PDF hasil generator demo, 2026-12-16.
 - Kepemilikan hak atas aset pihak ketiga di folder sumber tidak diaudit
   di luar berkas lisensi yang ada.
 

@@ -1,126 +1,700 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PDF — demo CSL</title><style>
-:root{--paper:#f7eeee;--ink:#2b1616;--acc:#b3402a;--acc2:#ffb59d;--card:#fffafa;--line:#e3c9c2;--mut:#7a5a52;--stage:#2e0f22;--stageink:#ffeef4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+<title>PDF - demo CSL: buat, render, periksa, ekstrak</title>
+<style>
+:root{--paper:#f4f1ea;--ink:#1c1713;--acc:#b3402a;--acc2:#8f2f1e;--card:#fffdf8;--line:#ddd3c4;--mut:#6f6154;--ok:#1e7a3c;--warn:#9a6a00;--err:#b3261e;--desk:#2a211b}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1440px;margin:auto;padding:18px 24px}
 .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
 .badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+h1{font-family:Georgia,serif;font-size:clamp(26px,3.6vw,42px);margin:8px 0 6px;line-height:1.05}
+.sub{color:var(--mut);max-width:980px;line-height:1.55;margin:0}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.step b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.step .st{font:700 11px ui-monospace,monospace;letter-spacing:.06em}
+.step.done{border-color:var(--ok)}.step.done .st{color:var(--ok)}
+.step.bad{border-color:var(--err)}.step.bad .st{color:var(--err)}
+.grid{display:grid;grid-template-columns:350px minmax(0,1fr) 330px;gap:18px;padding-top:14px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.checks{grid-column:1/-1}}
+@media(max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}header,main,footer{padding-left:14px;padding-right:14px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.panel h3{margin:0 0 12px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+label{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 5px}
+label:first-of-type{margin-top:0}
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;font:14px/1.45 system-ui,sans-serif;background:#fff;color:var(--ink)}
+textarea{resize:vertical}textarea.mono{font-family:ui-monospace,monospace;font-size:13px}
+input:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);border-color:var(--acc)}
+.flash{outline:3px solid var(--err)!important}
+.hint{font-size:12px;color:var(--mut);line-height:1.5;margin-top:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{min-width:0}
+input[type=range]{accent-color:var(--acc);flex:1}
+.val{font:700 12px ui-monospace,monospace;white-space:nowrap}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;text-transform:none;letter-spacing:0;font-family:system-ui,sans-serif;color:var(--ink)}
+button{font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button:hover{background:var(--acc2)}
+button.ghost{background:transparent;color:var(--acc)}
+button.small{padding:6px 12px;font-size:13px}
+.stage{background:var(--desk);border-radius:16px;padding:18px;min-width:0}
+.stage .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:#f0e6da;margin-bottom:14px}
+.stage .bar .kick{font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#ffb59d;margin-right:auto}
+.stage button.ghost{color:#ffd9c9;border-color:#ffb59d}
+.stage .val{color:#f0e6da}
+.pagewrap{overflow:auto;text-align:center;padding:6px 2px 10px}
+.pagewrap svg{background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);max-width:100%;height:auto}
+.score{font:800 44px/1 ui-monospace,monospace}
+.score small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.14em;color:var(--mut);margin-top:5px}
+.find{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:9px;padding:9px 11px;margin-top:9px;font-size:13px;line-height:1.45;cursor:pointer;background:#fff}
+.find.error{border-left-color:var(--err)}
+.find b{display:block;font-size:13px}
+.find .rule{font:700 10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.okbox{border:1px solid var(--ok);color:var(--ok);border-radius:9px;padding:10px 12px;margin-top:10px;font-size:14px;background:#f2faf4}
+ul.final{margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:14px}
+ul.final li.pass{color:var(--ok)}ul.final li.fail{color:var(--err)}
+section.wide{margin-top:18px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mut);font-size:14px;background:#fff}
+.drop.over{border-color:var(--acc);color:var(--acc)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+.stat b{font:800 16px ui-monospace,monospace;display:block}
+pre.cmd{background:#241a14;color:#f3e7d8;border-radius:10px;padding:12px 14px;font:13px/1.6 ui-monospace,monospace;overflow-x:auto;margin:8px 0}
+.note{font-size:13px;line-height:1.6;color:var(--mut)}
+.note a,footer a{color:var(--acc)}
+footer{color:var(--mut);font-size:13px;line-height:1.65;padding-bottom:34px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header><span class="cat">referensi · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>PDF</h1><p class="sub">Untuk tugas membaca, membuat, atau meninjau PDF yang rendering dan layoutnya penting: periksa visual dengan me-render halaman (Poppler), pakai reportlab/pdfplumber/pypdf untuk generate dan ekstraksi. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Poppler render · reportlab · pdfplumber · pypdf</div>
-<h2>Render halaman, periksa secara visual</h2>
-
-<div class="items"><div class="item"><span class="n">1</span><div><b>Baca</b><span>ekstrak teks/struktur dengan pdfplumber/pypdf</span></div></div><div class="item"><span class="n">2</span><div><b>Buat</b><span>generate dengan reportlab, layout terkendali</span></div></div><div class="item"><span class="n">3</span><div><b>Render</b><span>halaman jadi gambar via Poppler</span></div></div><div class="item"><span class="n">4</span><div><b>Periksa visual</b><span>tata letak dinilai dari render, bukan asumsi</span></div></div><div class="item"><span class="n">5</span><div><b>Cek akhir</b><span>jumlah halaman, font, margin, tautan</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<header>
+<span class="cat">referensi - julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>PDF: buat, render, periksa, ekstrak</h1>
+<p class="sub">Skill sumber: membaca, membuat, atau meninjau PDF yang rendering dan layoutnya penting.
+Render halaman dan periksa visual (Poppler <code>pdftoppm</code>), <code>reportlab</code> untuk generate,
+<code>pdfplumber</code>/<code>pypdf</code> untuk ekstraksi dan cek cepat - bukan untuk menilai layout.
+Demo ini menjalankan alur itu nyata di browser: dokumen yang Anda edit di-layout sekali, pratinjau render
+dan berkas PDF yang diunduh memakai layout yang sama, lalu PDF-nya bisa diekstrak balik di sini.</p>
+<div class="flow" id="flow"></div>
+</header>
+<main>
+<div class="grid">
+<section class="panel" aria-label="Editor dokumen">
+<h3>1 - Dokumen (peran reportlab)</h3>
+<div class="row">
+<button type="button" class="ghost small" id="presetBersih">Preset: laporan bersih</button>
+<button type="button" class="ghost small" id="presetRusak">Preset: dokumen bermasalah</button>
+</div>
+<label for="fTitle">Judul dokumen</label>
+<input type="text" id="fTitle">
+<label for="fHeader">Header halaman</label>
+<input type="text" id="fHeader">
+<label for="fSections">Isi - baris diawali "# " jadi judul seksi, "- " jadi butir</label>
+<textarea id="fSections" rows="11"></textarea>
+<label for="fCaption">Keterangan tabel (wajib berlabel)</label>
+<input type="text" id="fCaption">
+<label for="fTable">Tabel - sel dipisah tanda | , baris pertama header</label>
+<textarea id="fTable" class="mono" rows="5"></textarea>
+<label for="fMargin">Margin halaman</label>
+<div class="row"><input type="range" id="fMargin" min="18" max="90" step="2"><span class="val" id="vMargin"></span></div>
+<label for="fFont">Ukuran font isi</label>
+<div class="row"><input type="range" id="fFont" min="8" max="14" step="0.5"><span class="val" id="vFont"></span></div>
+<label class="chk"><input type="checkbox" id="fFooter"> Footer halaman</label>
+<label class="chk"><input type="checkbox" id="fPageNum"> Nomor halaman</label>
+<label for="fName">Nama berkas output (stabil, deskriptif)</label>
+<input type="text" id="fName" class="mono">
+<p class="hint">Konvensi sumber: berkas antara di <code>tmp/pdfs/</code> (hapus sesudah selesai),
+artefak final di <code>output/pdf/</code>.</p>
+<div class="row" style="margin-top:12px">
+<button type="button" id="btnDownload">Unduh PDF hasil generate</button>
+</div>
+<p class="hint" id="dlStatus"></p>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Tentukan operasi: baca, buat, atau review</li><li>Ekstrak/generate dengan alat Python yang tepat</li><li>Render halaman ke gambar dengan Poppler</li><li>Periksa visual tiap halaman penting</li><li>Cek akhir sebelum kirim</li></ol>
-<div class="note"><b>Contoh pakai.</b> Laporan 12 halaman dibuat dengan reportlab lalu tiap halaman dirender untuk memastikan tabel tidak terpotong.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada PDF yang diproses di demo; alur render-periksa yang divisualkan.</div>
-<div class="note"><b>Lisensi.</b> Apache-2.0 (LICENSE.txt di folder skill) [VERIFIED clone b5f7deb]</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/pdf">github.com/julianromli/ai-skills/skills/pdf</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/pdf.md.</footer>
+
+<section class="stage" aria-label="Render halaman">
+<div class="bar">
+<span class="kick">2 - Render halaman (peran pdftoppm)</span>
+<button type="button" class="ghost small" id="pgPrev">Sebelumnya</button>
+<span class="val" id="pgInfo"></span>
+<button type="button" class="ghost small" id="pgNext">Berikutnya</button>
+</div>
+<div class="bar">
+<label class="chk" style="color:#f0e6da;margin:0"><input type="checkbox" id="fGuides" checked> Garis margin</label>
+<span class="val">Zoom</span>
+<input type="range" id="fZoom" min="55" max="130" step="5" value="100" style="max-width:170px">
+<span class="val" id="vZoom">100%</span>
+</div>
+<div class="pagewrap" id="pageWrap"></div>
+<p class="note" style="color:#cdb9a6">Pratinjau ini dirender dari layout yang sama persis dengan PDF yang
+diunduh (A4, Helvetica). Garis merah putus-putus menandai blok yang kena temuan cacat.
+Skill sumber mewajibkan inspeksi visual ini sesudah tiap perubahan berarti: alignment, spacing, keterbacaan.</p>
+</section>
+
+<aside class="panel checks" aria-label="Pemeriksaan kualitas">
+<h3>3 - Periksa visual + cek akhir</h3>
+<div class="score"><span id="scoreNum">-</span><small>SKOR KUALITAS RENDER</small></div>
+<div id="findings"></div>
+<h3 style="margin-top:20px">Cek akhir sebelum kirim</h3>
+<ul class="final" id="finalChecks"></ul>
+<p class="note" style="margin-top:12px">Aturan sumber yang diperiksa di sini: teks terpotong, elemen tumpang
+tindih, tabel rusak/tak berlabel, kotak hitam/glif tak terbaca, tanda hubung ASCII saja (hindari U+2011 dan
+dash Unicode lain), sitasi terbaca manusia tanpa token placeholder, header/footer/nomor halaman rapi.
+Klik temuan untuk melompat ke kolom penyebabnya.</p>
+</aside>
+</div>
+
+<section class="panel wide" aria-label="Ekstraksi teks">
+<h3>4 - Baca + ekstrak (peran pdfplumber / pypdf)</h3>
+<div class="cols">
+<div>
+<div class="drop" id="drop">Tarik berkas PDF ke sini, atau
+<label for="fFile" style="display:inline;text-transform:none;letter-spacing:0;font:600 14px system-ui;color:var(--acc);cursor:pointer;text-decoration:underline">pilih berkas</label>
+<input type="file" id="fFile" accept="application/pdf,.pdf" hidden>
+<br><span class="hint">Diproses lokal di browser, tidak diunggah ke mana pun.</span></div>
+<div class="row" style="margin-top:12px">
+<button type="button" id="btnExtractGen">Ekstrak dari PDF hasil generate di atas</button>
+</div>
+<div class="stats" id="exStats"></div>
+<p class="hint">Parser prosedural lokal: membaca stream teks (termasuk FlateDecode), mengelompokkan
+baris menurut posisi, dan mengenali baris tabel dari sel sebaris. PDF terenkripsi atau object stream
+terkompresi tidak didukung dan akan dilaporkan jujur sebagai gagal, bukan ditebak. Sesuai skill sumber,
+hasil ekstraksi untuk cek cepat saja - jangan menilai fidelitas layout dari teks ini.</p>
+</div>
+<div>
+<label for="exOut" style="margin-top:0">Teks hasil ekstraksi</label>
+<textarea id="exOut" class="mono" rows="14" readonly placeholder="Belum ada ekstraksi."></textarea>
+</div>
+</div>
+</section>
+
+<section class="panel wide" aria-label="Perintah dan dependensi">
+<h3>Perintah setara di mesin Anda (dari skill sumber)</h3>
+<div class="cols">
+<div>
+<p class="note"><b>Render untuk inspeksi visual</b> - nama mengikuti kolom nama berkas di atas:</p>
+<pre class="cmd" id="cmdRender"></pre>
+<p class="note"><b>Dependensi Python</b> (utamakan uv):</p>
+<pre class="cmd">uv pip install reportlab pdfplumber pypdf
+# bila uv tidak ada:
+python3 -m pip install reportlab pdfplumber pypdf</pre>
+</div>
+<div>
+<p class="note"><b>Poppler untuk rendering:</b></p>
+<pre class="cmd"># macOS (Homebrew)
+brew install poppler
+# Ubuntu/Debian
+sudo apt-get install -y poppler-utils</pre>
+<p class="note">Tidak ada environment variable wajib. Bila instalasi tidak mungkin, skill sumber
+meminta memberi tahu pengguna dependensi mana yang kurang dan cara memasangnya lokal - bukan
+mengarang hasil render.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/pdf">github.com/julianromli/ai-skills/skills/pdf</a>
+(Apache-2.0, LICENSE.txt di folder skill; dibaca ulang 2026-12-16). Demo implementasi orisinal perpustakaan,
+bukan salinan kode/teks sumber. Deviasi: generator PDF, perender pratinjau, dan parser ekstraksi di sini
+prosedural lokal di browser sebagai pengganti reportlab/Poppler/pdfplumber yang berjalan di mesin pengguna;
+kemampuan gabung/pisah berkas, isi form, dan OCR tidak ada di skill sumber sehingga tidak dibuat-buat di demo.
+Dossier: research/pdf.md.
+</footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+/* ===== Mesin layout + generator PDF + pemeriksa + ekstraktor (murni, bisa diuji di Node) ===== */
+var PAGE_W=595.28, PAGE_H=841.89; /* A4 pt */
+function charW(ch,size,bold){
+  var w;
+  if(ch===" ")w=278;
+  else if("iIlj.,:;'!|".indexOf(ch)>=0)w=278;
+  else if("ftr-()[]".indexOf(ch)>=0)w=333;
+  else if(ch>="0"&&ch<="9")w=556;
+  else if(ch==="m")w=833; else if(ch==="w")w=722;
+  else if(ch==="M")w=833; else if(ch==="W")w=944;
+  else if(ch>="A"&&ch<="Z")w=667;
+  else if(ch>="a"&&ch<="z")w=556;
+  else w=556;
+  return w/1000*size*(bold?1.04:1);
+}
+function textW(s,size,bold){var t=0;for(var i=0;i<s.length;i++)t+=charW(s[i],size,bold);return t;}
+function wrapText(s,maxW,size,bold){
+  var words=String(s).split(/\s+/).filter(Boolean),lines=[],cur="";
+  words.forEach(function(wd){
+    var trial=cur?cur+" "+wd:wd;
+    if(textW(trial,size,bold)<=maxW||!cur){cur=trial;}
+    else{lines.push(cur);cur=wd;}
+  });
+  if(cur)lines.push(cur);
+  return lines.length?lines:[""];
+}
+function parseSections(raw){
+  var blocks=[];
+  String(raw||"").split(/\n/).forEach(function(line){
+    var t=line.trim(); if(!t)return;
+    if(t.indexOf("# ")===0)blocks.push({type:"h2",text:t.slice(2).trim()});
+    else if(t.indexOf("- ")===0)blocks.push({type:"bullet",text:t.slice(2).trim()});
+    else blocks.push({type:"p",text:t});
+  });
+  return blocks;
+}
+function parseTable(raw){
+  return String(raw||"").split(/\n/).map(function(l){return l.trim();}).filter(Boolean)
+    .map(function(l){return l.split("|").map(function(c){return c.trim();});});
+}
+/* Layout: satu sumber kebenaran untuk pratinjau SVG dan PDF unduhan. */
+function layoutDoc(doc){
+  var m=doc.margin, cw=PAGE_W-2*m, fs=doc.fontSize, lh=fs*1.45;
+  var top=m+34, bottom=PAGE_H-m-30;
+  var pages=[], items=[], y=top, pageNo=1;
+  function newPage(){pages.push({no:pageNo,items:items});items=[];pageNo++;y=top;}
+  function need(h){if(y+h>bottom&&items.length)newPage();}
+  function push(it){it.page=pageNo;items.push(it);}
+  /* Judul hanya halaman 1 */
+  wrapText(doc.title||"(tanpa judul)",cw,fs*1.9,true).forEach(function(ln){
+    push({kind:"title",x:m,y:y,text:ln,size:fs*1.9,bold:true});y+=fs*1.9*1.25;});
+  y+=8;push({kind:"rule",x:m,y:y,w:cw});y+=16;
+  parseSections(doc.sections).forEach(function(b){
+    if(b.type==="h2"){
+      need(fs*1.35*1.4+lh); /* judul seksi jangan yatim di kaki halaman */
+      y+=6;push({kind:"h2",x:m,y:y,text:b.text,size:fs*1.35,bold:true});y+=fs*1.35*1.4;
+    }else{
+      var indent=b.type==="bullet"?16:0;
+      wrapText(b.text,cw-indent,fs,false).forEach(function(ln,i){
+        need(lh);
+        push({kind:b.type,x:m+indent,y:y,text:(b.type==="bullet"&&i===0?"-  ":"")+ln,size:fs});
+        y+=lh;
+      });
+      y+=fs*0.45;
+    }
+  });
+  var rows=parseTable(doc.table);
+  if(rows.length){
+    var cols=Math.max.apply(null,rows.map(function(r){return r.length;}));
+    var colW=cw/cols, cellFs=Math.max(8,fs-0.5), cellLh=cellFs*1.35, pad=5;
+    if(doc.caption.trim()){
+      need(lh+6);y+=4;
+      wrapText(doc.caption,cw,fs-0.5,true).forEach(function(ln){
+        push({kind:"caption",x:m,y:y,text:ln,size:fs-0.5,bold:true});y+=lh;});
+      y+=2;
+    }
+    rows.forEach(function(row,ri){
+      var cellLines=[];
+      for(var c=0;c<cols;c++)cellLines.push(wrapText(row[c]||"",colW-2*pad,cellFs,ri===0));
+      var rowH=Math.max.apply(null,cellLines.map(function(l){return l.length;}))*cellLh+2*pad;
+      need(rowH);
+      push({kind:"trow",x:m,y:y,w:cw,h:rowH,header:ri===0,colW:colW,cols:cols,
+        cells:cellLines,size:cellFs,lh:cellLh,pad:pad});
+      y+=rowH;
+    });
+  }
+  pages.push({no:pageNo,items:items});
+  return {pages:pages,margin:m,contentW:cw};
+}
+function escPdf(s){
+  return String(s).replace(/[^\x00-\xFF]/g,"?")
+    .replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+}
+function buildPdf(doc,layout){
+  var objs=[], offsets=[];
+  function addObj(body){objs.push(body);return objs.length;}
+  var fontReg=addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  var fontBold=addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  var pageIds=[], contentIds=[];
+  layout.pages.forEach(function(pg){
+    var s="", m=doc.margin;
+    function text(x,yTop,str,size,bold,gray){
+      var y=PAGE_H-yTop-size;
+      s+="BT /"+(bold?"F2":"F1")+" "+size.toFixed(1)+" Tf "+(gray?"0.45 g ":"0 g ")
+        +x.toFixed(1)+" "+y.toFixed(1)+" Td ("+escPdf(str)+") Tj ET\n";
+    }
+    function line(x1,y1,x2,y2,w,gray){
+      s+=(gray?"0.75 G ":"0.2 G ")+w+" w "+x1.toFixed(1)+" "+(PAGE_H-y1).toFixed(1)
+        +" m "+x2.toFixed(1)+" "+(PAGE_H-y2).toFixed(1)+" l S\n";
+    }
+    if(doc.header.trim())text(m,m-6,doc.header,8.5,false,true);
+    line(m,m+8,PAGE_W-m,m+8,0.6,true);
+    pg.items.forEach(function(it){
+      if(it.kind==="rule")line(it.x,it.y,it.x+it.w,it.y,1.4,false);
+      else if(it.kind==="trow"){
+        if(it.header){s+="0.92 g "+it.x.toFixed(1)+" "+(PAGE_H-it.y-it.h).toFixed(1)
+          +" "+it.w.toFixed(1)+" "+it.h.toFixed(1)+" re f\n";}
+        for(var c=0;c<=it.cols;c++)line(it.x+c*it.colW,it.y,it.x+c*it.colW,it.y+it.h,0.5,true);
+        line(it.x,it.y,it.x+it.w,it.y,0.5,true);
+        line(it.x,it.y+it.h,it.x+it.w,it.y+it.h,0.5,true);
+        it.cells.forEach(function(lines,ci){
+          lines.forEach(function(ln,li){
+            text(it.x+ci*it.colW+it.pad,it.y+it.pad+li*it.lh,ln,it.size,it.header,false);
+          });
+        });
+      }else text(it.x,it.y,it.text,it.size,it.bold,false);
+    });
+    line(m,PAGE_H-m+4,PAGE_W-m,PAGE_H-m+4,0.6,true);
+    if(doc.footer)text(m,PAGE_H-m+10,doc.header||doc.title,8.5,false,true);
+    if(doc.pageNum){
+      var label="Halaman "+pg.no+" dari "+layout.pages.length;
+      text(PAGE_W-m-textW(label,8.5,false),PAGE_H-m+10,label,8.5,false,true);
+    }
+    contentIds.push(addObj("<< /Length "+s.length+" >>\nstream\n"+s+"endstream"));
+    pageIds.push(null);
+  });
+  var pagesId=objs.length+layout.pages.length+1;
+  layout.pages.forEach(function(pg,i){
+    pageIds[i]=addObj("<< /Type /Page /Parent "+pagesId+" 0 R /MediaBox [0 0 "
+      +PAGE_W+" "+PAGE_H+"] /Contents "+contentIds[i]+" 0 R /Resources << /Font << /F1 "
+      +fontReg+" 0 R /F2 "+fontBold+" 0 R >> >> >>");
+  });
+  addObj("<< /Type /Pages /Kids ["+pageIds.map(function(id){return id+" 0 R";}).join(" ")
+    +"] /Count "+pageIds.length+" >>");
+  var catalogId=addObj("<< /Type /Catalog /Pages "+pagesId+" 0 R >>");
+  var infoId=addObj("<< /Title ("+escPdf(doc.title)+") /Creator (CSL demo pdf - generator prosedural lokal) >>");
+  var out="%PDF-1.4\n";
+  objs.forEach(function(body,i){offsets[i]=out.length;out+=(i+1)+" 0 obj\n"+body+"\nendobj\n";});
+  var xref=out.length;
+  out+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+  offsets.forEach(function(o){out+=("0000000000"+o).slice(-10)+" 00000 n \n";});
+  out+="trailer\n<< /Size "+(objs.length+1)+" /Root "+catalogId+" 0 R /Info "+infoId
+    +" 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  var bytes=new Uint8Array(out.length);
+  for(var i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&0xFF;
+  return bytes;
+}
+/* Pemeriksa cacat menurut Quality expectations + Final checks skill sumber. */
+function checkDoc(doc,layout){
+  var F=[];
+  function add(sev,rule,msg,target){F.push({sev:sev,rule:rule,msg:msg,target:target});}
+  var allText=[doc.title,doc.header,doc.sections,doc.caption,doc.table].join("\n");
+  var dash=allText.match(/[\u2010-\u2015\u2212]/g);
+  if(dash)add("error","Quality: tanda hubung ASCII saja",
+    dash.length+" dash Unicode ditemukan ("+dash.slice(0,3).join(" ")+"). Skill sumber: pakai tanda hubung ASCII \"-\" saja, hindari U+2011 dan dash Unicode lain.","fSections");
+  var ph=allText.match(/\{\{[^}]*\}\}|\[(?:INSERT|TODO|NAMA|XXX)[^\]]*\]|TODO|Lorem ipsum/gi);
+  if(ph)add("error","Quality: tanpa placeholder",
+    "Token placeholder masih ada: "+ph.slice(0,3).join(", ")+". Sitasi dan isi harus terbaca manusia, bukan token alat.","fSections");
+  var glyph=allText.match(/[^\x00-\xFF]/g);
+  var glyphBad=(glyph||[]).filter(function(c){return !/[\u2010-\u2015\u2212]/.test(c);});
+  if(glyphBad.length)add("error","Quality: kotak hitam / glif tak terbaca",
+    glyphBad.length+" karakter di luar WinAnsi ("+glyphBad.slice(0,4).join(" ")+") tidak bisa digambar Helvetica dan akan jadi \"?\" atau kotak hitam di PDF.","fSections");
+  if(!doc.title.trim())add("error","Quality: hierarki seksi","Judul dokumen kosong.","fTitle");
+  if(!doc.header.trim())add("warn","Final checks: header/footer","Header halaman kosong, transisi antarhalaman terasa telanjang.","fHeader");
+  if(!doc.footer)add("warn","Final checks: header/footer","Footer dimatikan. Cek akhir sumber menuntut header/footer rapi sebelum kirim.","fFooter");
+  if(!doc.pageNum)add("warn","Final checks: nomor halaman","Nomor halaman dimatikan.","fPageNum");
+  if(doc.margin<36)add("warn","Quality: margin","Margin "+doc.margin+" pt di bawah 36 pt (0,5 inci): teks rawan terpotong saat dicetak.","fMargin");
+  if(doc.fontSize<9.5)add("warn","Quality: keterbacaan","Font isi "+doc.fontSize+" pt terlalu kecil untuk dibaca nyaman.","fFont");
+  var rows=parseTable(doc.table);
+  if(rows.length&&!doc.caption.trim())
+    add("error","Quality: tabel berlabel","Tabel ada tetapi keterangan kosong. Tabel, grafik, dan gambar harus tajam, sejajar, dan berlabel jelas.","fCaption");
+  if(rows.length>1){
+    var counts=rows.map(function(r){return r.length;});
+    if(Math.max.apply(null,counts)!==Math.min.apply(null,counts))
+      add("error","Quality: tabel rusak","Jumlah sel tidak seragam antarbaris ("+counts.join(", ")+"): tabel akan tampak rusak saat dirender.","fTable");
+  }
+  /* Kata tunggal lebih lebar dari kolom isi = terpotong (clipped). */
+  var cw=layout.contentW;
+  allText.split(/\s+/).forEach(function(wd){
+    if(wd.length>12&&textW(wd,doc.fontSize,false)>cw)
+      add("error","Quality: teks terpotong","Kata \""+wd.slice(0,28)+"...\" lebih lebar dari kolom isi dan akan terpotong di tepi halaman.","fSections");
+  });
+  if(!/^[a-z0-9][a-z0-9-]*\.pdf$/.test(doc.filename))
+    add("warn","Konvensi output","Nama berkas \""+doc.filename+"\" belum stabil/deskriptif. Pakai huruf kecil, tanda hubung, akhiran .pdf, simpan di output/pdf/.","fName");
+  var errors=F.filter(function(f){return f.sev==="error";}).length;
+  var warns=F.length-errors;
+  return {findings:F,errors:errors,warns:warns,score:Math.max(0,100-12*errors-5*warns)};
+}
+/* Ekstraktor teks PDF prosedural: stream biasa + FlateDecode, kelompok per posisi. */
+function decodePdfString(s){
+  return s.replace(/\\([nrtbf()\\])/g,function(_,c){
+    return {n:"\n",r:"\r",t:"\t",b:"\b",f:"\f","(":"(",")":")","\\":"\\"}[c];})
+    .replace(/\\([0-7]{1,3})/g,function(_,o){return String.fromCharCode(parseInt(o,8));});
+}
+function textFromContentStream(content){
+  var items=[], re=/(-?[\d.]+)\s+(-?[\d.]+)\s+Td\s*\(((?:\\.|[^()\\])*)\)\s*Tj/g, m;
+  while((m=re.exec(content))!==null)
+    items.push({x:parseFloat(m[1]),y:parseFloat(m[2]),text:decodePdfString(m[3])});
+  var re2=/\(((?:\\.|[^()\\])*)\)\s*Tj/g, plain=[];
+  while((m=re2.exec(content))!==null)plain.push(decodePdfString(m[1]));
+  var reTJ=/\[((?:\(((?:\\.|[^()\\])*)\)|-?[\d.]+\s*)+)\]\s*TJ/g;
+  while((m=reTJ.exec(content))!==null){
+    var parts=[],reP=/\(((?:\\.|[^()\\])*)\)/g,p;
+    while((p=reP.exec(m[1]))!==null)parts.push(decodePdfString(p[1]));
+    if(parts.length)plain.push(parts.join(""));
+  }
+  if(items.length){
+    var lines={};
+    items.forEach(function(it){
+      var key=Math.round(it.y/2)*2;
+      (lines[key]=lines[key]||[]).push(it);
+    });
+    return Object.keys(lines).map(Number).sort(function(a,b){return b-a;}).map(function(k){
+      var row=lines[k].sort(function(a,b){return a.x-b.x;});
+      return row.map(function(r){return r.text;}).join(row.length>1?" | ":"");
+    });
+  }
+  return plain;
+}
+function extractPdf(bytes){
+  var raw="";for(var i=0;i<bytes.length;i+=8192)
+    raw+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  if(raw.indexOf("%PDF-")!==0)throw new Error("Berkas ini tidak diawali tanda %PDF-, bukan PDF yang valid.");
+  var pageCount=(raw.match(/\/Type\s*\/Page[^s]/g)||[]).length;
+  var fonts=[];var fm;var reF=/\/BaseFont\s*\/([A-Za-z0-9+\-]+)/g;
+  while((fm=reF.exec(raw))!==null)if(fonts.indexOf(fm[1])<0)fonts.push(fm[1]);
+  var titleM=raw.match(/\/Title\s*\(((?:\\.|[^()\\])*)\)/);
+  var streams=[], reS=/stream\r?\n/g, sm;
+  while((sm=reS.exec(raw))!==null){
+    var start=sm.index+sm[0].length, end=raw.indexOf("endstream",start);
+    if(end<0)break;
+    var dict=raw.slice(Math.max(0,sm.index-300),sm.index);
+    var lenM=dict.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);
+    if(lenM&&start+parseInt(lenM[1],10)<=end)end=start+parseInt(lenM[1],10);
+    streams.push({start:start,end:end,flate:/FlateDecode/.test(dict)});
+    reS.lastIndex=end+9;
+  }
+  function inflate(data){
+    if(typeof DecompressionStream==="undefined")
+      return Promise.reject(new Error("Browser ini tidak mendukung DecompressionStream untuk stream FlateDecode."));
+    var ds=new DecompressionStream("deflate");
+    return new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer()
+      .then(function(buf){return new Uint8Array(buf);});
+  }
+  var jobs=streams.map(function(st){
+    var data=bytes.subarray(st.start,st.end);
+    if(!st.flate)return Promise.resolve(data);
+    return inflate(data).catch(function(){return null;});
+  });
+  return Promise.all(jobs).then(function(decoded){
+    var lines=[], failed=0;
+    decoded.forEach(function(data){
+      if(!data){failed++;return;}
+      var txt="";for(var j=0;j<data.length;j+=8192)
+        txt+=String.fromCharCode.apply(null,data.subarray(j,j+8192));
+      if(txt.indexOf(" Tj")>=0||txt.indexOf(" TJ")>=0)
+        lines=lines.concat(textFromContentStream(txt));
+    });
+    if(!lines.length)throw new Error("Tidak ada teks yang bisa diekstrak. Kemungkinan PDF hasil pindai (butuh OCR, di luar skill sumber), terenkripsi, atau memakai object stream terkompresi.");
+    var text=lines.join("\n");
+    return {text:text,pages:pageCount||null,fonts:fonts,
+      title:titleM?decodePdfString(titleM[1]):"",
+      words:text.split(/\s+/).filter(Boolean).length,
+      lines:lines.length,
+      tableLines:lines.filter(function(l){return l.indexOf(" | ")>=0;}).length,
+      failedStreams:failed};
+  });
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={layoutDoc:layoutDoc,buildPdf:buildPdf,checkDoc:checkDoc,
+    extractPdf:extractPdf,parseTable:parseTable,textW:textW};
+}
+/* ===== Antarmuka ===== */
+if(typeof document!=="undefined"){
+var $=function(id){return document.getElementById(id);};
+var PRESETS={
+ bersih:{title:"Laporan Kualitas Render PDF",header:"Laporan Kualitas Render - CSL",
+  sections:"# Ringkasan\nDokumen ini dibuat secara programatis, lalu tiap halaman dirender menjadi gambar dan diperiksa secara visual sebelum dikirim. Ekstraksi teks hanya dipakai untuk cek cepat, bukan untuk menilai layout.\n# Temuan\n- Alignment tabel sejajar dengan margin kiri dan kanan.\n- Tidak ada teks terpotong, elemen tumpang tindih, atau glif tak terbaca.\n- Header, footer, dan nomor halaman konsisten di semua halaman.\n# Kesimpulan\nRender terakhir menunjukkan nol cacat visual, sehingga dokumen layak dikirim. Berkas antara di tmp/pdfs/ dihapus, artefak final disimpan di output/pdf/.",
+  caption:"Tabel 1. Hasil pemeriksaan render per halaman",
+  table:"Halaman | Pemeriksaan | Hasil\n1 | Judul dan hierarki seksi | Lolos\n1 | Tabel berlabel dan sejajar | Lolos\n2 | Header, footer, nomor halaman | Lolos",
+  margin:54,fontSize:11,footer:true,pageNum:true,filename:"laporan-kualitas-render.pdf"},
+ rusak:{title:"Laporan Q3 \u2014 draf untuk {{nama_klien}}",header:"",
+  sections:"# Ringkasan\nDokumen ini masih memakai dash panjang \u2014 dan tanda hubung non-breaking \u2011, plus emoji \uD83D\uDE80 yang tidak bisa digambar font standar.\n# Catatan\n- Placeholder {{tanggal_kirim}} belum diganti.\n- Kata supervalidasiantidisestablishmentarianismeinihanyacontohkatayangsangatpanjangsekalihinggamelewatilebarkolomisidanterusberlanjutmelewatitepihalamansebelahkanan akan terpotong di tepi halaman.\n- TODO: lengkapi sitasi sebelum kirim.",
+  caption:"",
+  table:"Item | Status | Catatan\nRender | Lolos\nEkstraksi | Belum | menunggu berkas\nLayout | Gagal | tabel rusak",
+  margin:24,fontSize:8.5,footer:false,pageNum:false,filename:"Laporan Final (2).pdf"}
+};
+var state={page:1,downloaded:false,extracted:false,reviewed:false};
+function readDoc(){
+  return {title:$("fTitle").value,header:$("fHeader").value,sections:$("fSections").value,
+    caption:$("fCaption").value,table:$("fTable").value,
+    margin:+$("fMargin").value,fontSize:+$("fFont").value,
+    footer:$("fFooter").checked,pageNum:$("fPageNum").checked,filename:$("fName").value.trim()};
+}
+function applyPreset(p){
+  $("fTitle").value=p.title;$("fHeader").value=p.header;$("fSections").value=p.sections;
+  $("fCaption").value=p.caption;$("fTable").value=p.table;$("fMargin").value=p.margin;
+  $("fFont").value=p.fontSize;$("fFooter").checked=p.footer;$("fPageNum").checked=p.pageNum;
+  $("fName").value=p.filename;state.page=1;state.downloaded=false;$("dlStatus").textContent="";
+  render();
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function renderPage(doc,layout,check){
+  var pg=layout.pages[Math.min(state.page,layout.pages.length)-1];
+  var m=doc.margin, zoom=+$("fZoom").value;
+  var badKinds={};
+  check.findings.forEach(function(f){
+    if(f.target==="fTable"||f.target==="fCaption")badKinds.trow=1;
+    if(f.target==="fSections"){badKinds.p=1;badKinds.bullet=1;badKinds.h2=1;}
+    if(f.target==="fTitle")badKinds.title=1;
+  });
+  var s='<svg viewBox="0 0 '+PAGE_W+" "+PAGE_H+'" width="'+Math.round(560*zoom/100)+
+    '" role="img" aria-label="Render halaman '+pg.no+'">';
+  if($("fGuides").checked)
+    s+='<rect x="'+m+'" y="'+m+'" width="'+layout.contentW+'" height="'+(PAGE_H-2*m)+
+      '" fill="none" stroke="#b3402a" stroke-width="0.7" stroke-dasharray="5 4" opacity="0.55"/>';
+  if(doc.header.trim())
+    s+='<text x="'+m+'" y="'+(m+2)+'" font-family="Helvetica,Arial" font-size="8.5" fill="#777">'+esc(doc.header)+"</text>";
+  s+='<line x1="'+m+'" y1="'+(m+8)+'" x2="'+(PAGE_W-m)+'" y2="'+(m+8)+'" stroke="#ccc"/>';
+  pg.items.forEach(function(it){
+    var bad=badKinds[it.kind]&&check.errors>0;
+    if(it.kind==="rule"){
+      s+='<line x1="'+it.x+'" y1="'+it.y+'" x2="'+(it.x+it.w)+'" y2="'+it.y+'" stroke="#333" stroke-width="1.4"/>';
+    }else if(it.kind==="trow"){
+      if(it.header)s+='<rect x="'+it.x+'" y="'+it.y+'" width="'+it.w+'" height="'+it.h+'" fill="#eee7da"/>';
+      if(bad)s+='<rect x="'+(it.x-3)+'" y="'+(it.y-2)+'" width="'+(it.w+6)+'" height="'+(it.h+4)+
+        '" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="4 3"/>';
+      for(var c=0;c<=it.cols;c++)
+        s+='<line x1="'+(it.x+c*it.colW)+'" y1="'+it.y+'" x2="'+(it.x+c*it.colW)+'" y2="'+(it.y+it.h)+'" stroke="#c9bda6"/>';
+      s+='<line x1="'+it.x+'" y1="'+it.y+'" x2="'+(it.x+it.w)+'" y2="'+it.y+'" stroke="#c9bda6"/>';
+      s+='<line x1="'+it.x+'" y1="'+(it.y+it.h)+'" x2="'+(it.x+it.w)+'" y2="'+(it.y+it.h)+'" stroke="#c9bda6"/>';
+      it.cells.forEach(function(lines,ci){
+        lines.forEach(function(ln,li){
+          s+='<text x="'+(it.x+ci*it.colW+it.pad)+'" y="'+(it.y+it.pad+li*it.lh+it.size)+
+            '" font-family="Helvetica,Arial" font-size="'+it.size+'"'+(it.header?' font-weight="bold"':"")+">"+esc(ln)+"</text>";
+        });
+      });
+    }else{
+      if(bad&&it.kind!=="caption")
+        s+='<rect x="'+(it.x-3)+'" y="'+(it.y-2)+'" width="'+Math.min(layout.contentW+6,textW(it.text,it.size,it.bold)+8)+
+          '" height="'+(it.size*1.5)+'" fill="none" stroke="#b3261e" stroke-width="1" stroke-dasharray="4 3" opacity="0.8"/>';
+      s+='<text x="'+it.x+'" y="'+(it.y+it.size)+'" font-family="Helvetica,Arial" font-size="'+it.size+'"'+
+        (it.bold?' font-weight="bold"':"")+">"+esc(it.text)+"</text>";
+    }
+  });
+  s+='<line x1="'+m+'" y1="'+(PAGE_H-m+4)+'" x2="'+(PAGE_W-m)+'" y2="'+(PAGE_H-m+4)+'" stroke="#ccc"/>';
+  if(doc.footer)
+    s+='<text x="'+m+'" y="'+(PAGE_H-m+18)+'" font-family="Helvetica,Arial" font-size="8.5" fill="#777">'+esc(doc.header||doc.title)+"</text>";
+  if(doc.pageNum){
+    var label="Halaman "+pg.no+" dari "+layout.pages.length;
+    s+='<text x="'+(PAGE_W-m-textW(label,8.5,false))+'" y="'+(PAGE_H-m+18)+
+      '" font-family="Helvetica,Arial" font-size="8.5" fill="#777">'+label+"</text>";
+  }
+  s+="</svg>";
+  $("pageWrap").innerHTML=s;
+  $("pgInfo").textContent="Halaman "+pg.no+" / "+layout.pages.length;
+}
+function render(){
+  var doc=readDoc(), layout=layoutDoc(doc), check=checkDoc(doc,layout);
+  if(state.page>layout.pages.length)state.page=layout.pages.length;
+  $("vMargin").textContent=doc.margin+" pt";
+  $("vFont").textContent=doc.fontSize+" pt";
+  $("vZoom").textContent=$("fZoom").value+"%";
+  renderPage(doc,layout,check);
+  $("scoreNum").textContent=check.score;
+  $("scoreNum").style.color=check.errors?"var(--err)":(check.warns?"var(--warn)":"var(--ok)");
+  $("findings").innerHTML=check.findings.length?check.findings.map(function(f,i){
+    return '<div class="find '+f.sev+'" data-target="'+f.target+'" tabindex="0"><span class="rule">'+
+      (f.sev==="error"?"Cacat":"Peringatan")+" - "+esc(f.rule)+"</span><b>"+esc(f.msg)+"</b></div>";
+  }).join(""):'<div class="okbox">Nol cacat pada render terakhir. Sesuai cek akhir skill sumber, dokumen boleh dikirim.</div>';
+  Array.prototype.forEach.call(document.querySelectorAll(".find"),function(el){
+    el.addEventListener("click",function(){
+      state.reviewed=true;
+      var t=$(el.getAttribute("data-target"));
+      if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.focus&&t.focus();
+        t.classList.add("flash");setTimeout(function(){t.classList.remove("flash");},1600);}
+      renderFlow(doc,layout,check);
+    });
+  });
+  var finals=[
+    ["Render terakhir nol cacat visual",check.errors===0],
+    ["Header terisi",!!doc.header.trim()],
+    ["Footer tampil",doc.footer],
+    ["Nomor halaman tampil",doc.pageNum],
+    ["Nama berkas stabil dan deskriptif",/^[a-z0-9][a-z0-9-]*\.pdf$/.test(doc.filename)],
+    ["Artefak final di output/pdf/, berkas antara dibersihkan",state.downloaded]
+  ];
+  $("finalChecks").innerHTML=finals.map(function(f){
+    return '<li class="'+(f[1]?"pass":"fail")+'">'+(f[1]?"Lolos":"Belum")+" - "+esc(f[0])+"</li>";
+  }).join("");
+  var base=doc.filename.replace(/\.pdf$/i,"")||"dokumen";
+  $("cmdRender").textContent="mkdir -p tmp/pdfs output/pdf\npdftoppm -png output/pdf/"+doc.filename+" tmp/pdfs/"+base;
+  renderFlow(doc,layout,check);
+  return {doc:doc,layout:layout,check:check};
+}
+function renderFlow(doc,layout,check){
+  var steps=[
+    ["1. Tentukan operasi","Buat + review (atau baca di panel ekstraksi)",true,false],
+    ["2. Generate / ekstrak",state.extracted?"PDF dibuat dan teks diekstrak":"PDF dibuat dari editor kiri",true,false],
+    ["3. Render halaman",layout.pages.length+" halaman dirender untuk inspeksi",true,false],
+    ["4. Periksa visual",check.errors?check.errors+" cacat, "+check.warns+" peringatan":"nol cacat pada render terakhir",check.errors===0,check.errors>0],
+    ["5. Cek akhir sebelum kirim",state.downloaded?(check.errors?"diunduh walau masih ada cacat":"diunduh, siap kirim"):"belum diunduh",state.downloaded&&check.errors===0,state.downloaded&&check.errors>0]
+  ];
+  $("flow").innerHTML=steps.map(function(s){
+    return '<div class="step '+(s[3]?"bad":s[2]?"done":"")+'"><b>'+esc(s[0])+'</b>'+esc(s[1])+
+      '<br><span class="st">'+(s[3]?"PERLU PERBAIKAN":s[2]?"SELESAI":"MENUNGGU")+"</span></div>";
+  }).join("");
+}
+["fTitle","fHeader","fSections","fCaption","fTable","fName"].forEach(function(id){
+  $(id).addEventListener("input",function(){state.downloaded=false;render();});
+});
+["fMargin","fFont","fFooter","fPageNum","fGuides","fZoom"].forEach(function(id){
+  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+});
+$("presetBersih").addEventListener("click",function(){applyPreset(PRESETS.bersih);});
+$("presetRusak").addEventListener("click",function(){applyPreset(PRESETS.rusak);});
+$("pgPrev").addEventListener("click",function(){state.page=Math.max(1,state.page-1);render();});
+$("pgNext").addEventListener("click",function(){state.page=state.page+1;render();});
+$("btnDownload").addEventListener("click",function(){
+  var r=render(), bytes=buildPdf(r.doc,r.layout);
+  var url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+  var a=document.createElement("a");a.href=url;a.download=r.doc.filename||"dokumen.pdf";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  state.downloaded=true;
+  $("dlStatus").textContent="Terunduh: "+a.download+" ("+bytes.length+" byte, "+r.layout.pages.length+" halaman)."+
+    (r.check.errors?" Peringatan: masih ada "+r.check.errors+" cacat - skill sumber melarang kirim sebelum nol cacat.":" Nol cacat, siap disimpan ke output/pdf/.");
+  render();
+});
+function showExtract(res,sourceLabel){
+  state.extracted=true;
+  $("exOut").value=res.text;
+  $("exStats").innerHTML=
+    '<div class="stat"><b>'+(res.pages||"?")+"</b>halaman</div>"+
+    '<div class="stat"><b>'+res.words+"</b>kata</div>"+
+    '<div class="stat"><b>'+res.lines+"</b>baris</div>"+
+    '<div class="stat"><b>'+res.tableLines+"</b>baris tabel</div>"+
+    '<div class="stat"><b>'+esc(res.fonts.join(", ")||"-")+"</b>font tertanam/rujukan</div>"+
+    (res.title?'<div class="stat"><b>'+esc(res.title)+"</b>judul metadata</div>":"")+
+    '<div class="stat"><b>'+esc(sourceLabel)+"</b>sumber ekstraksi</div>";
+  render();
+}
+function showExtractError(err){
+  $("exOut").value="Ekstraksi gagal: "+err.message;
+  $("exStats").innerHTML='<div class="stat"><b>gagal</b>tidak ditebak, dilaporkan apa adanya</div>';
+}
+$("btnExtractGen").addEventListener("click",function(){
+  var r=render(), bytes=buildPdf(r.doc,r.layout);
+  extractPdf(bytes).then(function(res){showExtract(res,"PDF hasil generate");},showExtractError);
+});
+function handleFile(file){
+  if(!file)return;
+  file.arrayBuffer().then(function(buf){
+    return extractPdf(new Uint8Array(buf));
+  }).then(function(res){showExtract(res,file.name);},showExtractError);
+}
+$("fFile").addEventListener("change",function(){handleFile(this.files[0]);});
+var drop=$("drop");
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");});});
+drop.addEventListener("drop",function(e){handleFile(e.dataTransfer.files[0]);});
+applyPreset(location.search.indexOf("preset=rusak")>=0?PRESETS.rusak:PRESETS.bersih);
+/* Hook uji mandiri untuk verifikasi headless: ?selftest=1 */
+if(location.search.indexOf("selftest")>=0){
+  var errs=[];window.addEventListener("error",function(e){errs.push(e.message);});
+  var out=[];
+  applyPreset(PRESETS.bersih);
+  var r1=render();
+  out.push("bersih skor="+r1.check.score+" error="+r1.check.errors+" halaman="+r1.layout.pages.length);
+  var bytes=buildPdf(r1.doc,r1.layout);
+  out.push("pdf byte="+bytes.length+" header="+String.fromCharCode(bytes[0],bytes[1],bytes[2],bytes[3]));
+  extractPdf(bytes).then(function(res){
+    out.push("ekstrak halaman="+res.pages+" kata="+res.words+" barisTabel="+res.tableLines+" judul="+res.title);
+    applyPreset(PRESETS.rusak);
+    var r2=render();
+    out.push("rusak skor="+r2.check.score+" error="+r2.check.errors+" warn="+r2.check.warns);
+    applyPreset(PRESETS.bersih);
+    out.push("overflowX="+(document.documentElement.scrollWidth-window.innerWidth));
+    out.push("consoleErrors="+errs.length);
+    var pre=document.createElement("pre");pre.id="selftest";pre.textContent=out.join("\n");
+    document.body.appendChild(pre);
+  },function(e){
+    var pre=document.createElement("pre");pre.id="selftest";pre.textContent=out.join("\n")+"\nGAGAL "+e.message;
+    document.body.appendChild(pre);
+  });
+}
+}
 </script></body></html>
