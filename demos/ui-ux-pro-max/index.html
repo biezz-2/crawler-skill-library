@@ -1,126 +1,596 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UI/UX Pro Max — demo CSL</title><style>
-:root{--paper:#f1eef8;--ink:#221a38;--acc:#6d3fd4;--acc2:#c4a8ff;--card:#fdfcff;--line:#d6cdee;--mut:#625a7d;--stage:#1b1035;--stageink:#f0eaff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+<title>UI/UX Pro Max — generator design system · demo CSL</title>
+<style>
+:root{--paper:#f4f1ea;--ink:#191713;--mut:#5d574c;--line:#d8d2c4;--card:#fdfcf8;--acc:#0f6b5c;--accink:#fff;--warn:#9a3412;--code:#171512;--codeink:#e8e2d4}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1180px;margin:auto;padding:20px 28px}
+@media(max-width:640px){header,main,footer{padding-left:16px;padding-right:16px}.cat{display:block}.badge{display:inline-block;margin:8px 0 0}}
 .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
 .badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
+h1{font-size:clamp(28px,4.4vw,46px);margin:8px 0 6px;line-height:1.05;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:920px;margin:0}
+.sub b{color:var(--ink)}
+.notice{margin-top:14px;border:1px solid #e3b48f;background:#fdf3e7;color:#6b3410;border-radius:12px;padding:12px 16px;font-size:14px}
+.notice code{font-family:ui-monospace,monospace;font-size:13px}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.step{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.lede{color:var(--mut);margin:0 0 16px;max-width:820px;font-size:15px}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0}
+@media(max-width:640px){section.block{padding:18px 14px}}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+@media(max-width:920px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font:700 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+label.f:first-child{margin-top:0}
+input[type=text],select{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:15px system-ui,sans-serif}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14px system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn{min-height:48px;padding:12px 22px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc);color:var(--accink);font:700 15px system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.cmd{background:var(--code);color:var(--codeink);border-radius:12px;padding:14px 16px;font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin-top:18px}
+.cmd .dim{opacity:.55}
+/* preview mock */
+.preview{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--p-surface,#fff);color:var(--p-ink,#111);transition:background .3s,color .3s}
+.pbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent);font:12px ui-monospace,monospace}
+.pbar .dot{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--p-ink) 25%,transparent)}
+.pbody{padding:22px}
+.pnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.plogo{font-weight:800;letter-spacing:-.01em}
+.plogo i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--p-primary);margin-right:8px}
+.plinks{font-size:13px;opacity:.75;display:flex;gap:14px}
+@media(max-width:480px){.plinks{display:none}}
+.pbody h3{font-family:var(--p-head,Georgia,serif);font-size:clamp(24px,3.4vw,34px);line-height:1.12;margin:0 0 8px;letter-spacing:-.01em}
+.pbody .psub{opacity:.78;margin:0 0 18px;max-width:46ch}
+.pcta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.pbtn{min-height:44px;padding:11px 20px;border-radius:var(--p-radius,10px);border:1.5px solid var(--p-primary);background:var(--p-primary);color:var(--p-onprimary,#fff);font:700 14px system-ui,sans-serif;cursor:pointer}
+.pbtn.alt{background:transparent;color:var(--p-ink);border-color:color-mix(in srgb,var(--p-ink) 35%,transparent)}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.pcards{grid-template-columns:minmax(0,1fr)}}
+.pcard{border:1px solid color-mix(in srgb,var(--p-ink) 16%,transparent);border-radius:var(--p-radius,10px);padding:14px;background:color-mix(in srgb,var(--p-surface) 55%,#fff 0%)}
+.pcard .k{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.pcard .v{font-size:24px;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.pcard .d{font-size:13px;color:var(--p-accent);font-weight:700}
+.pchart{margin-top:14px;border:1px solid color-mix(in srgb,var(--p-ink) 16%,transparent);border-radius:var(--p-radius,10px);padding:14px}
+.pchart .k{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:84px}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:var(--p-primary);min-width:0}
+.bars i.hot{background:var(--p-accent)}
+/* output tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.18);vertical-align:-4px;margin-right:8px}
+.mono{font-family:ui-monospace,monospace;font-size:13px}
+.pass{color:var(--acc);font-weight:700}.fail{color:var(--warn);font-weight:700}
+.spec-h{font-family:var(--p-head,Georgia,serif);font-size:30px;line-height:1.15;margin:6px 0 2px}
+.spec-b{margin:0;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.tab{min-height:44px;padding:9px 16px;border-radius:10px 10px 0 0;border:1.5px solid var(--line);border-bottom:none;background:var(--paper);font:600 13px ui-monospace,monospace;cursor:pointer;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--code);color:var(--codeink);border-color:var(--code)}
+pre.out{background:var(--code);color:var(--codeink);border-radius:0 12px 12px 12px;padding:16px;font:12.5px/1.65 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin:0;max-height:420px;overflow:auto}
+.anti{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:14.5px}
+.anti li{margin:4px 0}
+.reason{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:16px 0;color:var(--mut);font-size:15px}
+.reason b{color:var(--ink)}
+/* priority table */
+.tblwrap{overflow-x:auto}
+tr.prow{cursor:pointer}tr.prow:hover td{background:#f7f3e9}
+tr.prow[aria-selected=true] td{background:#e9f2ee}
+.imp{font:700 11px ui-monospace,monospace;letter-spacing:.08em;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.imp.crit{background:#fbe3d5;color:#8a2f0b}.imp.high{background:#fdf0cd;color:#7a5410}.imp.med{background:#e4ecdf;color:#3d5a2a}.imp.low{background:#e6e2d8;color:#5d574c}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.detail h3{margin:0 0 6px;font-size:18px}
+.detail p{margin:6px 0;color:var(--mut);font-size:14.5px}
+.detail b{color:var(--ink)}
+/* domain search */
+.results{display:grid;gap:10px;margin-top:16px}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff}
+.rule .rid{font:700 13px ui-monospace,monospace;color:var(--acc)}
+.rule .rcat{font:600 11px ui-monospace,monospace;color:var(--mut);margin-left:8px;text-transform:uppercase;letter-spacing:.1em}
+.rule p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.empty{color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+/* checklist */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+@media(max-width:760px){.checks{grid-template-columns:1fr}}
+.checks h3{font:700 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:18px 0 6px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--acc)}
+.chk.done span{color:var(--mut);text-decoration:line-through}
+.progress{height:10px;border-radius:99px;background:#e6e0d0;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s ease-out}
+footer{color:var(--mut);font-size:13.5px;line-height:1.65;padding-top:4px}
 footer a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>UI/UX Pro Max</h1><p class="sub">Inteligensi desain UI/UX web dan mobile: 50+ gaya, 161 palet warna, 57 pasangan font, 161 tipe produk, 99 panduan UX, 25 tipe chart di 10 stack, dengan alur analisis kebutuhan lalu generate design system (master + override). [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">50+ gaya · 161 palet · 57 pasangan font</div>
-<h2>Sistem desain dihasilkan, bukan ditebak</h2>
+<header>
+<span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+<h1>UI/UX Pro Max</h1>
+<p class="sub">Skill inteligensi desain: analisis kebutuhan → <b>generate design system (wajib)</b> → persist
+<code>MASTER.md</code> + override per halaman → pencarian detail per domain → panduan stack.
+Angka penulis “50+ gaya · 161 palet · 57 pasangan font · 161 tipe produk · 99 panduan UX · 25 tipe chart ·
+10 stack” adalah <b>klaim frontmatter sumber, belum terverifikasi</b> — basis datanya tidak ikut repo (lihat catatan).</p>
+<div class="notice"><b>Kenapa demo ini replikasi, bukan menjalankan sumbernya:</b> di repo sumber, berkas
+<code>data</code> dan <code>scripts</code> hanya penunjuk 31/34 byte ke path di luar repo
+(<code>../../../src/…</code>), jadi <code>scripts/search.py</code> dan basis data desainnya tidak ada di clone.
+Alat di bawah mewujudkan alur, kategori prioritas, dan aturan skill itu dengan data orisinal ringkas —
+perintah CLI yang ditampilkan adalah bentuk persis dari SKILL.md, tapi tidak bisa dijalankan dari repo tersebut.</div>
+</header>
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Aksesibilitas</b><span>KRITIS — kontras, fokus, target sentuh</span></div></div><div class="item"><span class="n">2</span><div><b>Sentuh &amp; interaksi</b><span>umpan balik dan gestur yang benar</span></div></div><div class="item"><span class="n">3</span><div><b>Gaya &amp; layout</b><span>50+ gaya, responsif terstruktur</span></div></div><div class="item"><span class="n">4</span><div><b>Tipografi &amp; warna</b><span>161 palet, 57 pasangan font</span></div></div><div class="item"><span class="n">5</span><div><b>Animasi</b><span>gerak bermakna, bukan dekorasi</span></div></div><div class="item"><span class="n">6</span><div><b>Grafik &amp; data</b><span>25 tipe chart untuk 10 stack</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<main>
+<!-- STEP 1-2 -->
+<section class="block" aria-labelledby="h-gen">
+<div class="step">Langkah 1–2 · Analisis → Generate design system (wajib)</div>
+<h2 id="h-gen">Generator design system</h2>
+<p class="lede">Skill mewajibkan mulai dari <code class="mono">--design-system</code>: pencarian paralel domain
+product/style/color/landing/typography, lalu aturan penalaran memilih pasangan terbaik + anti-pattern.
+Pilih masukan di kiri; sistem, pratinjau, dan perintahnya dihasilkan di kanan.</p>
+<div class="grid2">
+<div>
+<label class="f" for="pname">Nama proyek (-p)</label>
+<input type="text" id="pname" value="Serenity Spa" autocomplete="off">
+<label class="f" for="ptype">Tipe produk + industri</label>
+<select id="ptype"></select>
+<label class="f">Kata kunci gaya</label>
+<div class="chips" id="kw"></div>
+<label class="f" for="stack">Stack target (langkah 4)</label>
+<select id="stack"></select>
+<label class="f" for="page">Override halaman (--page, opsional)</label>
+<select id="page">
+<option value="">— tanpa override, MASTER saja —</option>
+<option value="dashboard">dashboard</option>
+<option value="checkout">checkout</option>
+<option value="landing">landing</option>
+</select>
+<div class="row">
+<button class="btn" id="gen" type="button">Generate design system</button>
+<button class="btn ghost" id="shuffle" type="button">Kata kunci lain</button>
+</div>
+<div class="cmd" id="cmd" aria-label="Perintah CLI setara"></div>
+<h3 style="margin:22px 0 6px;font-size:16px">Skenario → mulai dari mana</h3>
+<div class="tblwrap"><table aria-label="Skenario pemakaian skill">
+<thead><tr><th>Skenario</th><th>Mulai dari</th></tr></thead><tbody>
+<tr><td>Proyek / halaman baru</td><td>Langkah 1 → 2 (design system)</td></tr>
+<tr><td>Komponen baru</td><td>Langkah 3 (domain style, ux)</td></tr>
+<tr><td>Pilih gaya / warna / font</td><td>Langkah 2 (design system)</td></tr>
+<tr><td>Tinjau UI yang ada</td><td>Checklist Quick Reference</td></tr>
+<tr><td>Perbaiki bug UI</td><td>Quick Reference bagian terkait</td></tr>
+<tr><td>Dark mode</td><td>Langkah 3 (domain style “dark mode”)</td></tr>
+<tr><td>Tambah chart / data viz</td><td>Langkah 3 (domain chart)</td></tr>
+<tr><td>Praktik terbaik stack</td><td>Langkah 4 (pencarian stack)</td></tr>
+</tbody></table></div>
+<p class="lede" style="margin-top:12px;font-size:13.5px">Kriteria keputusan sumber: bila tugas mengubah
+bagaimana fitur <b>terlihat, terasa, bergerak, atau diinteraksikan</b>, skill ini dipakai; backend/API/DevOps murni dilewati.</p>
+<p class="lede" style="margin-top:10px;font-size:13.5px">Tips sumber: pakai kata kunci multi-dimensi
+(produk + industri + nada + kepadatan), bukan sekadar “app”. Bila ragu gaya/warna, jalankan ulang
+dengan kata kunci berbeda — tombol “Kata kunci lain” meniru itu.</p>
+</div>
+<div>
+<div class="preview" id="preview" aria-label="Pratinjau antarmuka hasil generate"></div>
+<div class="reason" id="reason"></div>
+<h3 style="margin:18px 0 6px;font-size:16px">Token warna semantik + kontras terhitung</h3>
+<div class="tblwrap"><table id="tokens" aria-label="Token warna dan rasio kontras"></table></div>
+<h3 style="margin:20px 0 2px;font-size:16px">Tipografi</h3>
+<div id="typo"></div>
+<h3 style="margin:20px 0 2px;font-size:16px">Anti-pattern untuk produk ini</h3>
+<ul class="anti" id="anti"></ul>
+<div class="tabs" role="tablist" aria-label="Format keluaran dan persist">
+<button class="tab" role="tab" data-tab="ascii" aria-selected="true" type="button">ASCII box (default)</button>
+<button class="tab" role="tab" data-tab="md" aria-selected="false" type="button">Markdown (-f markdown)</button>
+<button class="tab" role="tab" data-tab="master" aria-selected="false" type="button">design-system/MASTER.md</button>
+<button class="tab" role="tab" data-tab="override" aria-selected="false" type="button" id="tab-override">pages/—.md</button>
+</div>
+<pre class="out" id="out" tabindex="0"></pre>
+<div class="row"><button class="btn ghost" id="copy" type="button">Salin keluaran</button>
+<span class="mono" id="copied" aria-live="polite"></span></div>
+<p class="lede" style="margin-top:12px;font-size:13.5px">Persist = pengambilan hierarkis antar-sesi:
+saat membangun halaman, cek <code class="mono">design-system/pages/&lt;halaman&gt;.md</code> dulu;
+bila ada, aturannya meng-override MASTER; bila tidak, pakai MASTER sepenuhnya.</p>
+</div>
+</div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Analisis kebutuhan produk</li><li>Generate design system (wajib)</li><li>Persist master + override per halaman</li><li>Pencarian detail per domain bila perlu</li><li>Terapkan panduan stack yang dipilih</li></ol>
-<div class="note"><b>Contoh pakai.</b> Aplikasi fintech: palet, pasangan font, dan aturan chart dipilih dari basis data desain, bukan selera.</div>
-<div class="note"><b>Deviasi demo.</b> Basis data desainnya tidak ada di repo (penunjuk rusak), jadi demo hanya memetakan kategori dan alurnya.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/ui-ux-pro-max">github.com/julianromli/ai-skills/skills/ui-ux-pro-max</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/ui-ux-pro-max.md.</footer>
+
+<!-- PRIORITY -->
+<section class="block" aria-labelledby="h-prio">
+<div class="step">Referensi cepat · Rule Categories by Priority</div>
+<h2 id="h-prio">10 kategori aturan, urut prioritas 1→10</h2>
+<p class="lede">Ikuti urutan ini untuk memutuskan fokus dulu; detailnya dicari dengan
+<code class="mono">--domain</code>. Klik baris untuk cek wajib + anti-pattern kategorinya (ringkasan orisinal).</p>
+<div class="row" style="margin:0 0 14px" id="impfilter" role="group" aria-label="Saring dampak"></div>
+<div class="tblwrap"><table aria-label="Kategori aturan berdasarkan prioritas">
+<thead><tr><th>#</th><th>Kategori</th><th>Dampak</th><th>Domain</th><th>Cek kunci</th></tr></thead>
+<tbody id="priobody"></tbody></table></div>
+<div class="detail" id="priodetail" aria-live="polite"></div>
+</section>
+
+<!-- DOMAIN SEARCH -->
+<section class="block" aria-labelledby="h-dom">
+<div class="step">Langkah 3 · Supplement with detailed searches</div>
+<h2 id="h-dom">Pencarian per domain</h2>
+<p class="lede">Bentuk perintahnya <code class="mono">search.py "&lt;kata kunci&gt;" --domain &lt;domain&gt; [-n hasil]</code>.
+Basis data di sini ringkasan orisinal dari Quick Reference sumber — bukan 99 panduan penuh yang diklaim penulis.</p>
+<div class="grid2">
+<div>
+<label class="f" for="domain">Domain</label>
+<select id="domain"></select>
+<label class="f" for="dq">Kata kunci</label>
+<input type="text" id="dq" value="kontras fokus" autocomplete="off">
+<div class="cmd" id="dcmd"></div>
+</div>
+<div><div class="results" id="dresults" aria-live="polite"></div></div>
+</div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="block" aria-labelledby="h-chk">
+<div class="step">Pre-delivery checklist</div>
+<h2 id="h-chk">Cek sebelum kirim</h2>
+<p class="lede">Sumber mewajibkan lari ulang domain <code class="mono">ux "animation accessibility z-index loading"</code>,
+meninjau §1–§3, uji 375px + landscape, reduced-motion, Dynamic Type terbesar, dan kontras dark mode terpisah.
+Centang untuk melacak; progresnya nyata.</p>
+<div class="mono" id="chkcount"></div>
+<div class="progress" aria-hidden="true"><i id="chkbar"></i></div>
+<div class="checks" id="checks"></div>
+</section>
+</main>
+
+<footer>
+<p><b>Sumber + atribusi:</b> skill <code>ui-ux-pro-max</code> dari koleksi
+<a href="https://github.com/julianromli/ai-skills/tree/main/skills/ui-ux-pro-max">julianromli/ai-skills</a>
+(SKILL.md dibaca penuh 2026-12-16; riset awal clone HEAD <code>b5f7deb</code>).
+<b>Lisensi:</b> tidak ada lisensi eksplisit (tanpa LICENSE root/folder) — karena itu entri ini ringkasan +
+implementasi orisinal berbahasa Indonesia; teks, kode, dan aset sumber tidak disalin, hanya istilah teknis,
+nama perintah/flag, dan angka klaim penulis yang memang harus persis (ditandai belum terverifikasi).</p>
+<p><b>Deviasi demo:</b> basis data desain sumber (gaya/palet/font/produk/chart) tidak ada di repo — berkas
+<code>data</code>/<code>scripts</code> penunjuk rusak — jadi preset produk, palet, dan aturan penalaran di sini
+data orisinal ringkas yang mewujudkan alurnya, bukan isi basis data penulis. Dossier:
+<code>research/ui-ux-pro-max.md</code>.</p>
+</footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
+"use strict";
+const $=s=>document.querySelector(s);
+/* ---------- data orisinal ringkas (bukan basis data sumber) ---------- */
+const PRODUCTS=[
+{id:"spa",label:"Beauty / spa / wellness service",query:"beauty spa wellness service",
+ style:"Elegant minimalism — ruang lega, serif display, aksen tanah",
+ pattern:"Landing: hero tenang → layanan → testimoni → booking CTA tunggal",
+ effects:"Bayangan lembut satu skala elevasi; radius 14px; transisi 200–300ms ease-out",
+ chart:"Line lembut untuk tren booking; hindari pie >5 kategori layanan",
+ typo:{pair:"Serif display + sans humanis",head:"Georgia,'Times New Roman',serif",body:"system-ui,sans-serif",scale:"12 · 14 · 16 · 20 · 28 · 40"},
+ pal:{primary:"#7c4a3a",onPrimary:"#ffffff",accent:"#a86a2c",surface:"#faf6f1",ink:"#2e211c",muted:"#6f5b52"},
+ reason:"Produk jasa wellness menjual ketenangan: palet tanah hangat + serif memberi rasa premium tanpa dekorasi ramai; satu CTA booking menjaga hierarki.",
+ anti:["Gradasi ungu-biru generik yang tidak terkait merek","Emoji sebagai ikon layanan (pakai SVG satu keluarga)","Teks abu muda di atas krem di bawah kontras 4.5:1","Dua CTA utama bersaing di satu layar"]},
+{id:"fintech",label:"Fintech / aplikasi keuangan",query:"fintech finance dashboard trust",
+ style:"Minimalism data-dense — grid ketat, angka tabular, warna semantik",
+ pattern:"Dashboard: ringkasan saldo → chart tren → transaksi → aksi cepat",
+ effects:"Flat, border 1px, radius 10px; skeleton saat muat >300ms",
+ chart:"Line untuk tren, bar untuk perbandingan periode; label langsung, bukan warna saja",
+ typo:{pair:"Sans geometris + angka tabular",head:"system-ui,sans-serif",body:"system-ui,sans-serif",scale:"12 · 14 · 16 · 18 · 24 · 32"},
+ pal:{primary:"#0b5cad",onPrimary:"#ffffff",accent:"#0a7a55",surface:"#f7f9fc",ink:"#0f1b2d",muted:"#4c5d73"},
+ reason:"Keuangan butuh kepercayaan + keterbacaan angka: biru institusional, hijau hanya untuk makna positif, dan tabular figures mencegah layout bergeser saat angka berubah.",
+ anti:["Merah/hijau sebagai satu-satunya penanda naik-turun","Angka proporsional yang membuat kolom bergoyang","Chart tanpa tabel alternatif untuk screen reader","Target sentuh aksi transfer <44px"]},
+{id:"aisearch",label:"Tool AI / mesin pencari",query:"AI search tool modern minimal",
+ style:"Content-first minimal, dark-ready — fokus pada kolom cari",
+ pattern:"Hero satu kolom: judul, kolom cari besar, saran query, hasil bertahap",
+ effects:"Radius 12px; fokus ring 3px jelas; animasi hasil stagger 30–50ms",
+ chart:"Bar horizontal untuk relevansi sumber; tooltip wajib saat hover/tap",
+ typo:{pair:"Sans netral + mono untuk metadata",head:"system-ui,sans-serif",body:"system-ui,sans-serif",scale:"13 · 14 · 16 · 20 · 28 · 36"},
+ pal:{primary:"#5b4bc4",onPrimary:"#ffffff",accent:"#0e7c86",surface:"#f6f6f8",ink:"#17171c",muted:"#55555f"},
+ reason:"Tool pencarian dinilai dari kecepatan menemukan jawaban: hierarki tunggal ke kolom cari, metadata mono, dan status loading yang tidak menggeser layout.",
+ anti:["Placeholder sebagai satu-satunya label kolom cari","Hasil muncul tanpa indikator loading >300ms","Hover-only untuk aksi penting (salin, sumber)","Animasi dekoratif yang menunda teks jawaban"]},
+{id:"ecom",label:"E-commerce / fashion retail",query:"ecommerce fashion retail product",
+ style:"Editorial flat — foto produk memimpin, UI mundur",
+ pattern:"Katalog: filter → grid produk → detail → checkout satu CTA",
+ effects:"Radius 8px; bayangan hanya pada kartu hover/pressed tanpa geser layout",
+ chart:"Bar untuk penjualan per kategori; donut hanya ≤5 kategori",
+ typo:{pair:"Sans tegas untuk harga + serif editorial judul",head:"Georgia,serif",body:"system-ui,sans-serif",scale:"12 · 14 · 16 · 20 · 26 · 34"},
+ pal:{primary:"#191713",onPrimary:"#ffffff",accent:"#c2410c",surface:"#fffdf9",ink:"#1c1917",muted:"#5f574e"},
+ reason:"Retail fashion: produk adalah warna; UI hitam-netral + satu aksen oranye untuk harga/promo menjaga foto tetap menonjol dan CTA checkout tak ambigu.",
+ anti:["Badge promo menutupi foto produk","Harga tanpa format lokal (Rp, pemisah ribuan)","Filter yang mereset posisi scroll saat kembali","Tombol beli <44px di grid mobile"]},
+{id:"health",label:"Healthcare / klinik",query:"healthcare clinic appointment calm",
+ style:"Calm clinical — bersih, kontras tinggi, bahasa sederhana",
+ pattern:"Layanan → jadwal dokter → booking bertahap dengan indikator langkah",
+ effects:"Radius 12px; status sukses/error selalu ikon + teks, bukan warna saja",
+ chart:"Line untuk tren hasil lab dengan satuan sumbu eksplisit",
+ typo:{pair:"Sans humanis ukuran besar",head:"system-ui,sans-serif",body:"system-ui,sans-serif",scale:"14 · 16 · 18 · 22 · 28 · 36"},
+ pal:{primary:"#0e6e7e",onPrimary:"#ffffff",accent:"#1c7a3f",surface:"#f4fafa",ink:"#12303a",muted:"#44626c"},
+ reason:"Kesehatan: pengguna cemas dan beragam usia — teks dasar lebih besar, kontras di atas minimum, dan alur booking bertahap dengan jalan keluar jelas.",
+ anti:["Istilah medis tanpa penjelasan (helper text)","Error hanya di atas formulir, jauh dari field","Zoom dinonaktifkan di viewport meta","Ikon saja tanpa label untuk menu kritis"]},
+{id:"social",label:"Entertainment / sosial vibrant",query:"entertainment social vibrant content-dense",
+ style:"Vibrant content-dense — warna berani, kartu padat, gerak bermakna",
+ pattern:"Feed: tab atas → kartu konten → bottom nav ≤5 berlabel",
+ effects:"Radius 16px; scale press 0.97; stagger masuk 30–50ms, maks 1–2 elemen animasi per view",
+ chart:"Bar untuk engagement; legenda interaktif untuk toggle seri",
+ typo:{pair:"Sans rounded tegas + sans netral",head:"system-ui,sans-serif",body:"system-ui,sans-serif",scale:"12 · 14 · 16 · 20 · 26 · 34"},
+ pal:{primary:"#c2185b",onPrimary:"#ffffff",accent:"#b25e00",surface:"#fff7fb",ink:"#2a1220",muted:"#6b4a5c"},
+ reason:"Hiburan sosial hidup dari konten: warna primer berani untuk aksi, tapi permukaan tetap terang agar media pengguna yang berwarna-warni tidak bertabrakan.",
+ anti:["Bottom nav >5 item atau ikon tanpa label","Swipe horizontal di konten utama bentrok gestur sistem","Animasi >500ms untuk transisi biasa","Warna aksen dipakai untuk teks kecil di bawah 4.5:1"]},
+{id:"saas",label:"SaaS / dashboard admin",query:"saas dashboard admin analytics",
+ style:"Bento grid terstruktur — modul sejajar, elevasi konsisten",
+ pattern:"Sidebar ≥1024px, bottom/top nav di kecil; KPI → chart → tabel sortable",
+ effects:"Radius 12px; satu skala bayangan; skeleton untuk panel >300ms",
+ chart:"Line tren + bar perbandingan; gridline kontras rendah; ekspor CSV",
+ typo:{pair:"Sans netral + mono data",head:"system-ui,sans-serif",body:"system-ui,sans-serif",scale:"12 · 13 · 14 · 16 · 20 · 28"},
+ pal:{primary:"#4338ca",onPrimary:"#ffffff",accent:"#0e7490",surface:"#f8f9fc",ink:"#151a2e",muted:"#4e5875"},
+ reason:"Admin SaaS: kepadatan informasi tinggi menuntut grid dan token semantik ketat; sidebar di layar besar, navigasi adaptif di kecil, tabel dengan aria-sort.",
+ anti:["Hex mentah di komponen, bukan token semantik","Campur tab + sidebar + bottom nav satu hierarki","Tabel tanpa sortir/aria-sort","Z-index acak tanpa skala lapisan"]},
+{id:"portfolio",label:"Portfolio kreatif / brutalism",query:"portfolio creative brutalism bold",
+ style:"Brutalism terkendali — tipografi besar, border tegas, satu aksen",
+ pattern:"Hero tipografi → indeks karya bernomor → studi kasus → kontak",
+ effects:"Radius 0–4px; bayangan keras offset; hover tanpa geser layout",
+ chart:"Jarang; bila perlu bar monokrom berlabel langsung",
+ typo:{pair:"Grotesque besar + mono indeks",head:"'Arial Black',system-ui,sans-serif",body:"system-ui,sans-serif",scale:"13 · 16 · 20 · 32 · 48 · 72"},
+ pal:{primary:"#111111",onPrimary:"#ffffff",accent:"#d63c00",surface:"#f5f0e6",ink:"#141210",muted:"#575046"},
+ reason:"Portfolio kreatif menjual sudut pandang: tipografi sebagai gambar, aksen tunggal untuk penanda, tapi kontras dan target sentuh tetap memenuhi kategori 1–2.",
+ anti:["Brutalism jadi alasan kontras rendah","Teks berjalan miring yang tak terbaca di 375px","Kursor kustom yang menghilangkan affordance klik","Karya hanya gambar tanpa alt/teks ringkasan"]}];
+const KEYWORDS=[
+{id:"minimal",label:"minimal",note:"efek diratakan, radius diperkecil"},
+{id:"dark",label:"dark mode",note:"permukaan digelapkan, kontras dihitung ulang"},
+{id:"playful",label:"playful",note:"radius membesar, aksen naik peran"},
+{id:"vibrant",label:"vibrant",note:"aksen menjadi primer"},
+{id:"elegant",label:"elegant",note:"judul serif"},
+{id:"content-first",label:"content-first",note:"skala judul diturunkan, teks memimpin"}];
+const STACKS=["React","Next.js","Vue","Svelte","SwiftUI","React Native","Flutter","Tailwind","shadcn/ui","HTML/CSS"];
+const STACK_NOTE={
+"React":"komponen + memoisasi daftar; hindari re-render tak perlu",
+"Next.js":"Server Components untuk shell, client hanya interaktif",
+"Vue":"SFC + token CSS variable bersama",
+"Svelte":"transisi bawaan 150–300ms, hormati reduced-motion",
+"SwiftUI":"Dynamic Type + accessibilityLabel; target ≥44pt",
+"React Native":"FlatList untuk 50+ item; hitSlop untuk ikon kecil (stack fokus SKILL.md ini)",
+"Flutter":"Material 3 type roles; target ≥48dp",
+"Tailwind":"token di config, bukan hex acak di class",
+"shadcn/ui":"komponen dari registry via MCP; token semantik CSS variable",
+"HTML/CSS":"custom properties + container query; tanpa framework"};
+const OVERRIDES={
+dashboard:["Kepadatan naik: skala spasi 4/8dp versi rapat, KPI di atas chart","Sidebar wajib ≥1024px; di bawah itu top nav","Tabel sortable dengan aria-sort; ekspor CSV"],
+checkout:["Satu CTA utama; ringkasan harga selalu terlihat (sticky)","Validasi saat blur, error di bawah field + ringkasan berjangkar","Indikator langkah + tombol kembali yang dapat diprediksi"],
+landing:["Hero satu pesan + satu CTA; bukti sosial setelahnya","Judul maks 2 baris di 375px; tidak ada scroll horizontal","CTA berulang hanya setelah seksi bukti, bukan di tiap seksi"]};
+/* kategori prioritas: ringkasan orisinal dari tabel sumber */
+const PRIO=[
+[1,"Aksesibilitas","CRITICAL","ux","Kontras 4.5:1 · alt text · navigasi keyboard · aria-label","Menghapus focus ring; tombol ikon tanpa label","Fondasi: bila gagal di sini, gaya sebagus apa pun tidak menyelamatkan. Cek kontras, fokus terlihat 2–4px, urutan tab = urutan visual, hierarki heading tanpa lompat."],
+[2,"Sentuh & Interaksi","CRITICAL","ux","Target ≥44×44px · jarak ≥8px · umpan balik loading","Mengandalkan hover saja; perubahan status instan 0ms","Tap adalah interaksi utama mobile: umpan balik tekan 80–150ms, tombol nonaktif saat async, gestur selalu punya alternatif kontrol terlihat."],
+[3,"Performa","HIGH","ux","WebP/AVIF · lazy loading · CLS <0.1","Layout thrashing; cumulative layout shift","Cadangkan ruang gambar/font, skeleton untuk muat >1s, kerja per frame <16ms, input latency <100ms."],
+[4,"Pemilihan Gaya","HIGH","style, product","Gaya cocok tipe produk · konsisten · ikon SVG","Campur flat & skeuomorphic acak; emoji sebagai ikon","Satu bahasa visual per produk: ikon satu keluarga, elevasi satu skala, varian terang/gelap dirancang berpasangan."],
+[5,"Layout & Responsif","HIGH","ux","Mobile-first · viewport meta · tanpa scroll horizontal","Scroll horizontal; lebar container px tetap; zoom mati","Breakpoint sistematis 375/768/1024/1440, spasi 4/8dp, min-h-dvh, konten inti dulu di mobile."],
+[6,"Tipografi & Warna","MEDIUM","typography, color","Dasar 16px · line-height 1.5 · token semantik","Teks body <12px; abu di atas abu; hex mentah di komponen","Skala tipe konsisten, pasangan font sekarakter, dark mode = varian tonal lebih terang bukan inversi."],
+[7,"Animasi","MEDIUM","ux","150–300ms · gerak bermakna · kontinuitas spasial","Animasi dekoratif saja; animasi width/height; tanpa reduced-motion","Transform/opacity saja, ease-out masuk ease-in keluar, keluar 60–70% durasi masuk, bisa diinterupsi."],
+[8,"Formulir & Umpan Balik","MEDIUM","ux","Label terlihat · error dekat field · helper text","Label placeholder saja; error hanya di atas; semua di muka","Validasi saat blur, pesan = sebab + cara perbaiki, toast 3–5s aria-live polite, konfirmasi aksi destruktif."],
+[9,"Pola Navigasi","HIGH","ux","Back dapat diprediksi · bottom nav ≤5 · deep linking","Nav kelebihan beban; back rusak; tanpa deep link","Nav adaptif: sidebar layar besar, bottom/top nav kecil; jangan campur pola satu hierarki; modal bukan navigasi utama."],
+[10,"Grafik & Data","LOW","chart","Legenda · tooltip · warna aksesibel","Mengandalkan warna saja untuk makna","Tipe chart cocok data, tabel alternatif, label langsung, pie hanya ≤5 kategori, target sentuh chart ≥44pt."]];
+const DOMAINS=["product","style","typography","color","landing","chart","ux","google-fonts","react","web","prompt"];
+const RULES=[
+["color-contrast","ux","Aksesibilitas","Kontras teks normal minimum 4.5:1; teks besar 3:1.","kontras contrast warna accessibility"],
+["focus-states","ux","Aksesibilitas","Focus ring terlihat 2–4px pada elemen interaktif.","fokus focus keyboard ring"],
+["keyboard-nav","ux","Aksesibilitas","Urutan tab mengikuti urutan visual; dukungan keyboard penuh.","keyboard tab navigasi"],
+["aria-labels","ux","Aksesibilitas","aria-label untuk tombol ikon saja; label aksesibilitas di native.","aria label ikon screen reader"],
+["reduced-motion","ux","Aksesibilitas","Hormati prefers-reduced-motion; kurangi/matikan animasi bila diminta.","motion animasi gerak reduced"],
+["touch-target-size","ux","Sentuh","Target minimum 44×44pt (Apple) / 48×48dp (Material); perluas area sentuh bila perlu.","sentuh touch target 44 tap"],
+["loading-buttons","ux","Sentuh","Nonaktifkan tombol saat async; tampilkan spinner/progres.","loading tombol spinner async"],
+["duration-timing","ux","Animasi","Mikro-interaksi 150–300ms; transisi kompleks ≤400ms; hindari >500ms.","animasi duration timing ms"],
+["transform-performance","ux","Animasi","Animasi transform/opacity saja; hindari width/height/top/left.","animasi transform performa layout"],
+["stagger-sequence","ux","Animasi","Stagger item daftar/grid 30–50ms per item.","animasi stagger daftar masuk"],
+["horizontal-scroll","ux","Layout","Tidak ada scroll horizontal di mobile; konten muat lebar viewport.","layout scroll horizontal mobile overflow"],
+["spacing-scale","ux","Layout","Sistem spasi kelipatan 4/8dp.","layout spasi spacing 8dp"],
+["breakpoint-consistency","ux","Layout","Breakpoint sistematis, mis. 375 / 768 / 1024 / 1440.","layout breakpoint responsif"],
+["input-labels","ux","Formulir","Label terlihat per input, bukan placeholder saja.","form label input placeholder"],
+["error-placement","ux","Formulir","Error ditampilkan di bawah field terkait.","form error validasi"],
+["inline-validation","ux","Formulir","Validasi saat blur, bukan tiap ketukan.","form validasi blur"],
+["bottom-nav-limit","ux","Navigasi","Bottom navigation maksimum 5 item, ikon + label.","navigasi bottom nav menu"],
+["deep-linking","ux","Navigasi","Layar kunci terjangkau deep link/URL untuk berbagi.","navigasi deep link url"],
+["image-optimization","ux","Performa","WebP/AVIF, srcset responsif, lazy load aset nonkritis.","performa gambar image webp lazy"],
+["content-jumping","ux","Performa","Cadangkan ruang konten async agar tidak ada lompatan layout (CLS).","performa cls layout shift loading"],
+["style-match","style","Gaya","Cocokkan gaya dengan tipe produk (pakai --design-system).","style gaya produk glassmorphism minimalism"],
+["no-emoji-icons","style","Gaya","Ikon SVG (Heroicons/Lucide), bukan emoji.","style ikon emoji svg"],
+["dark-mode-pairing","style","Gaya","Rancang varian terang/gelap bersama agar merek + kontras konsisten.","style dark mode gelap"],
+["color-palette-from-product","color","Warna","Pilih palet dari produk/industri (cari --domain color).","color warna palet palette fintech beauty"],
+["color-semantic","color","Warna","Token semantik (primary, surface, error), bukan hex mentah di komponen.","color warna token semantic"],
+["color-accessible-pairs","color","Warna","Pasangan depan/latar ≥4.5:1 (AA) atau 7:1 (AAA); verifikasi dengan alat.","color warna kontras contrast aa"],
+["font-pairing","typography","Tipografi","Pasangan font judul/body sekarakter.","typography font pairing pasangan elegant playful"],
+["font-scale","typography","Tipografi","Skala tipe konsisten, mis. 12 14 16 18 24 32.","typography font scale skala ukuran"],
+["number-tabular","typography","Tipografi","Angka tabular/monospace untuk kolom data, harga, timer.","typography angka tabular data harga"],
+["chart-type","chart","Grafik","Tren→line, perbandingan→bar, proporsi→pie/donut.","chart grafik line bar pie tren"],
+["no-pie-overuse","chart","Grafik","Hindari pie/donut untuk >5 kategori; ganti bar.","chart pie donut kategori"],
+["data-table","chart","Grafik","Sediakan alternatif tabel; chart saja tidak ramah screen reader.","chart tabel data aksesibilitas"],
+["legend-visible","chart","Grafik","Legenda selalu terlihat, dekat chart.","chart legenda legend"],
+["hero-cta","landing","Landing","Satu CTA utama per layar; sekunder subordinat visual.","landing hero cta social proof"],
+["social-proof","landing","Landing","Bukti sosial setelah klaim utama, sebelum CTA berulang.","landing testimonial social proof bukti"],
+["product-pattern","product","Produk","Pola mengikuti tipe produk: SaaS, e-commerce, healthcare, beauty, service.","product produk saas ecommerce healthcare beauty"],
+["rerender-memo","react","React","Memoisasi daftar/item berat; hindari re-render tak perlu.","react rerender memo list performa"],
+["touch-safe-areas","web","Web/App","Target sentuh jauh dari notch/gesture bar; accessibilityLabel jelas.","web accessibilitylabel touch safe area"],
+["prompt-keywords","prompt","Prompt","Kata kunci CSS/prompt AI mengikuti nama gaya terpilih.","prompt minimalism css keywords gaya"],
+["variable-font","google-fonts","Google Fonts","Font variabel populer mengurangi berkas; preload hanya yang kritis.","google fonts sans variable popular"]];
+const CHECKS=[
+["Kualitas visual",["Tidak ada emoji sebagai ikon (SVG saja)","Semua ikon satu keluarga + gaya konsisten","Token tema semantik, tanpa hex ad-hoc per layar","Status pressed tidak menggeser layout"]],
+["Interaksi",["Umpan balik tekan jelas (ripple/opacity/elevasi)","Target sentuh ≥44×44pt iOS / ≥48×48dp Android","Mikro-interaksi 150–300ms easing native","Elemen nonaktif jelas + benar-benar noninteraktif"]],
+["Terang/gelap",["Kontras teks utama ≥4.5:1 di kedua mode","Kontras teks sekunder ≥3:1 di kedua mode","Divider + status terlihat di kedua tema","Kedua tema diuji, bukan disimpulkan dari satu"]],
+["Layout",["Safe area dihormati (header/tab bar/CTA bawah)","Konten scroll tidak tertutup bar tetap","Teruji ponsel kecil, ponsel besar, tablet (potret+lanskap)","Ritme spasi 4/8dp konsisten"]],
+["Aksesibilitas",["Gambar/ikon bermakna punya label aksesibilitas","Warna bukan satu-satunya indikator","Reduced motion + ukuran teks dinamis tanpa rusak layout","Peran/status aksesibilitas diumumkan benar"]]];
+
+/* ---------- state + helpers ---------- */
+const state={kw:new Set(["elegant"]),tab:"ascii",imp:"SEMUA"};
+const ptype=$("#ptype"),stackSel=$("#stack"),domainSel=$("#domain");
+PRODUCTS.forEach(p=>ptype.add(new Option(p.label,p.id)));
+STACKS.forEach(s=>stackSel.add(new Option(s,s)));
+stackSel.value="React Native";
+DOMAINS.forEach(d=>domainSel.add(new Option(d,d)));
+domainSel.value="ux";
+KEYWORDS.forEach(k=>{
+  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=k.label;
+  b.title=k.note;b.setAttribute("aria-pressed",state.kw.has(k.id));
+  b.onclick=()=>{state.kw.has(k.id)?state.kw.delete(k.id):state.kw.add(k.id);
+    b.setAttribute("aria-pressed",state.kw.has(k.id));generate();};
+  b.dataset.kw=k.id;$("#kw").appendChild(b);});
+function lum(hex){const c=hex.replace("#","");const f=i=>{let v=parseInt(c.substr(i,2),16)/255;
+  return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(0)+.7152*f(2)+.0722*f(4)}
+function ratio(a,b){const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05))}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function current(){
+  const p=PRODUCTS.find(x=>x.id===ptype.value),pal={...p.pal};
+  let radius=12,head=p.typo.head,effects=p.effects,notes=[];
+  if(state.kw.has("vibrant")){const t=pal.primary;pal.primary=pal.accent;pal.accent=t;notes.push("vibrant: aksen naik jadi primer");}
+  if(state.kw.has("dark")){pal.surface="#14161c";pal.ink="#f2f3f7";pal.muted="#a7adbd";notes.push("dark mode: permukaan gelap, kontras dihitung ulang terpisah (bukan inversi)");}
+  if(state.kw.has("playful")){radius=20;notes.push("playful: radius 20px, press scale 0.97");}
+  if(state.kw.has("minimal")){radius=Math.min(radius,8);effects="Flat: border 1px, tanpa bayangan dekoratif; gerak hanya penjelas status";notes.push("minimal: efek diratakan");}
+  if(state.kw.has("elegant")){head="Georgia,'Times New Roman',serif";notes.push("elegant: judul serif");}
+  if(state.kw.has("content-first")){notes.push("content-first: teks memimpin, dekorasi mundur");}
+  return{p,pal,radius,head,effects,notes};
+}
+function queryOf(c){return (c.p.query+" "+[...state.kw].join(" ")).trim()}
+function cmdOf(c){
+  const name=$("#pname").value.trim()||"Proyek";
+  let cmd='python3 skills/ui-ux-pro-max/scripts/search.py "'+queryOf(c)+'" --design-system -p "'+name+'"';
+  const page=$("#page").value;
+  if(page)cmd+=' --persist --page "'+page+'"';
+  return cmd;
+}
+let lastOut={};
+function generate(){
+  const c=current(),{p,pal}=c,name=$("#pname").value.trim()||"Proyek",page=$("#page").value;
+  $("#cmd").innerHTML=esc(cmdOf(c))+'\n<span class="dim"># setara CLI sumber — tidak jalan dari repo ini: scripts/ penunjuk rusak</span>';
+  const pv=$("#preview");
+  pv.style.setProperty("--p-surface",pal.surface);pv.style.setProperty("--p-ink",pal.ink);
+  pv.style.setProperty("--p-primary",pal.primary);pv.style.setProperty("--p-onprimary",pal.onPrimary);
+  pv.style.setProperty("--p-accent",pal.accent);pv.style.setProperty("--p-radius",c.radius+"px");
+  pv.style.setProperty("--p-head",c.head);
+  const bars=[38,55,44,70,62,88,76].map((h,i)=>'<i style="height:'+h+'%"'+(i===5?' class="hot"':'')+'></i>').join("");
+  pv.innerHTML='<div class="pbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>'+esc(name)+' — pratinjau hasil generate</span></div>'
+   +'<div class="pbody"><div class="pnav"><span class="plogo"><i></i>'+esc(name)+'</span><span class="plinks"><span>Beranda</span><span>Layanan</span><span>Harga</span></span></div>'
+   +'<h3>'+esc(p.label.split("/")[0].trim())+', dirancang dari sistem</h3>'
+   +'<p class="psub">'+esc(p.pattern)+'</p>'
+   +'<div class="pcta"><button class="pbtn" type="button">Aksi utama</button><button class="pbtn alt" type="button">Pelajari dulu</button></div>'
+   +'<div class="pcards">'
+   +'<div class="pcard"><div class="k">Kontras teks</div><div class="v">'+ratio(pal.ink,pal.surface).toFixed(2)+':1</div><div class="d">'+(ratio(pal.ink,pal.surface)>=4.5?"lulus AA":"di bawah AA")+'</div></div>'
+   +'<div class="pcard"><div class="k">Target sentuh</div><div class="v">44px</div><div class="d">minimum kategori 2</div></div>'
+   +'<div class="pcard"><div class="k">Radius</div><div class="v">'+c.radius+'px</div><div class="d">token, bukan acak</div></div></div>'
+   +'<div class="pchart"><div class="k">Chart — '+esc(p.chart.split(";")[0])+'</div><div class="bars" role="img" aria-label="Contoh bar chart tujuh periode, tertinggi periode enam">'+bars+'</div></div>'
+   +'</div>';
+  $("#reason").innerHTML="<b>Penalaran:</b> "+esc(p.reason)
+    +(c.notes.length?"<br><b>Penyesuaian kata kunci:</b> "+esc(c.notes.join(" · ")):"")
+    +"<br><b>Stack "+esc(stackSel.value)+":</b> "+esc(STACK_NOTE[stackSel.value])+".";
+  const rows=[["primary",pal.primary,pal.surface,"teks/ikon primer di permukaan"],
+    ["on-primary",pal.onPrimary,pal.primary,"label tombol utama"],
+    ["accent",pal.accent,pal.surface,"penanda/aksen di permukaan"],
+    ["ink",pal.ink,pal.surface,"teks utama"],
+    ["muted",pal.muted,pal.surface,"teks sekunder"],
+    ["surface",pal.surface,pal.ink,"permukaan (vs ink)"]];
+  $("#tokens").innerHTML="<thead><tr><th>Token</th><th>Nilai</th><th>Kontras</th><th>Vonis</th></tr></thead><tbody>"
+   +rows.map(r=>{const v=ratio(r[1],r[2]);const ok=v>=4.5;
+     return "<tr><td class='mono'>--color-"+r[0]+"</td><td><span class='sw' style='background:"+r[1]+"'></span><span class='mono'>"+r[1]+"</span><br><small>"+r[3]+"</small></td>"
+     +"<td class='mono'>"+v.toFixed(2)+":1</td><td class='"+(ok?"pass":"fail")+"'>"+(ok?"AA lulus":"<4.5 — hanya teks besar/ikon")+"</td></tr>"}).join("")
+   +"</tbody>";
+  $("#typo").innerHTML='<div class="spec-h" style="--p-head:'+c.head+'">Judul yang memimpin, bukan menghias</div>'
+   +'<p class="spec-b">Pasangan: <b>'+esc(p.typo.pair)+'</b> · skala '+esc(p.typo.scale)
+   +' · dasar 16px, line-height 1.5–1.75, panjang baris 65–75 karakter. Pratinjau memakai font sistem setara; nama pasangan adalah rekomendasi, bukan berkas font yang dimuat.</p>';
+  $("#anti").innerHTML=p.anti.map(a=>"<li>"+esc(a)+"</li>").join("");
+  /* outputs */
+  const L=[];
+  L.push("DESIGN SYSTEM — "+name);L.push("Query: "+queryOf(c)+"  |  Stack: "+stackSel.value);
+  L.push("Pattern : "+p.pattern);L.push("Style   : "+p.style);
+  L.push("Colors  : primary "+pal.primary+" · accent "+pal.accent+" · surface "+pal.surface+" · ink "+pal.ink);
+  L.push("Type    : "+p.typo.pair+" · skala "+p.typo.scale);
+  L.push("Effects : "+c.effects);L.push("Chart   : "+p.chart);
+  L.push("Avoid   : "+p.anti.join("; "));
+  const wrap=t=>{const words=t.split(" ");const lines=[];let cur="";
+    words.forEach(w=>{if((cur+" "+w).trim().length>54){lines.push(cur);cur="  "+w}else cur=(cur+" "+w).trim()});
+    if(cur)lines.push(cur);return lines};
+  const ascii="+"+"-".repeat(58)+"+\n"+L.flatMap(wrap).map(t=>"| "+t.padEnd(56)+" |").join("\n")
+    +"\n+"+"-".repeat(58)+"+";
+  const md="# Design System — "+name+"\n\n- **Query:** `"+queryOf(c)+"`\n- **Stack:** "+stackSel.value
+    +"\n- **Pattern:** "+p.pattern+"\n- **Style:** "+p.style
+    +"\n- **Colors:** primary `"+pal.primary+"`, accent `"+pal.accent+"`, surface `"+pal.surface+"`, ink `"+pal.ink+"`, muted `"+pal.muted+"`"
+    +"\n- **Typography:** "+p.typo.pair+" (skala "+p.typo.scale+")"
+    +"\n- **Effects:** "+c.effects+"\n- **Chart:** "+p.chart
+    +"\n\n## Anti-pattern\n"+p.anti.map(a=>"- "+a).join("\n")
+    +"\n\n## Aturan yang selalu berlaku\n- Kontras teks ≥4.5:1, target sentuh ≥44px, fokus terlihat\n- Animasi 150–300ms transform/opacity, hormati reduced-motion\n- Token semantik, bukan hex mentah di komponen";
+  const master="<!-- design-system/MASTER.md — Global Source of Truth -->\n"+md
+    +"\n\n<!-- Dibaca dulu untuk setiap halaman; override di design-system/pages/<halaman>.md menang bila ada. -->";
+  const over=page?("<!-- design-system/pages/"+page+".md — override MASTER untuk halaman "+page+" -->\n"
+    +"# Override: "+page+" ("+name+")\n\nMeng-override MASTER hanya pada:\n"
+    +OVERRIDES[page].map(o=>"- "+o).join("\n")
+    +"\n\nSelebihnya ikuti MASTER.md (warna, tipografi, anti-pattern).")
+    :"Belum ada override: pilih halaman pada menu “Override halaman” (--page) untuk membuat design-system/pages/<halaman>.md.\nTanpa berkas itu, MASTER.md berlaku sepenuhnya.";
+  lastOut={ascii,md,master,override:over};
+  $("#tab-override").textContent="pages/"+(page||"—")+".md";
+  $("#out").textContent=lastOut[state.tab];
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  state.tab=t.dataset.tab;
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
+  $("#out").textContent=lastOut[state.tab];});
+$("#gen").onclick=generate;
+$("#shuffle").onclick=()=>{
+  const pool=KEYWORDS.map(k=>k.id).filter(id=>!state.kw.has(id));
+  state.kw=new Set([pool[Math.floor(Math.random()*pool.length)]]);
+  document.querySelectorAll("#kw .chip").forEach(b=>b.setAttribute("aria-pressed",state.kw.has(b.dataset.kw)));
+  generate();};
+["pname","ptype","stack","page"].forEach(id=>$("#"+id).addEventListener("input",generate));
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(lastOut[state.tab]);
+  $("#copied").textContent="tersalin ✓";}catch(e){$("#copied").textContent="salin manual dari kotak di atas";}
+  setTimeout(()=>$("#copied").textContent="",2500);};
+
+/* ---------- priority ---------- */
+const impCls={CRITICAL:"crit",HIGH:"high",MEDIUM:"med",LOW:"low"};
+["SEMUA","CRITICAL","HIGH","MEDIUM","LOW"].forEach(v=>{
+  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=v;
+  b.setAttribute("aria-pressed",v==="SEMUA");
+  b.onclick=()=>{state.imp=v;document.querySelectorAll("#impfilter .chip")
+    .forEach(x=>x.setAttribute("aria-pressed",x===b));renderPrio();};
+  $("#impfilter").appendChild(b);});
+function renderPrio(){
+  const rows=PRIO.filter(r=>state.imp==="SEMUA"||r[2]===state.imp);
+  $("#priobody").innerHTML=rows.map(r=>'<tr class="prow" tabindex="0" data-n="'+r[0]+'" aria-selected="false">'
+    +"<td class='mono'>"+r[0]+"</td><td><b>"+r[1]+"</b></td>"
+    +'<td><span class="imp '+impCls[r[2]]+'">'+r[2]+"</span></td>"
+    +"<td class='mono'>"+r[3]+"</td><td>"+r[4]+"</td></tr>").join("");
+  document.querySelectorAll(".prow").forEach(tr=>{
+    const pick=()=>{document.querySelectorAll(".prow").forEach(x=>x.setAttribute("aria-selected",x===tr));
+      const r=PRIO[+tr.dataset.n-1];
+      $("#priodetail").innerHTML="<h3>"+r[0]+". "+r[1]+' <span class="imp '+impCls[r[2]]+'">'+r[2]+"</span></h3>"
+       +"<p><b>Cek wajib:</b> "+r[4]+"</p><p><b>Anti-pattern:</b> "+r[5]+"</p><p>"+r[6]+"</p>"
+       +'<p class="mono">search.py "…" --domain '+r[3].split(",")[0].trim()+"</p>";};
+    tr.onclick=pick;tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};});
+  const first=document.querySelector(".prow");if(first)first.click();
+}
+renderPrio();
+
+/* ---------- domain search ---------- */
+function domainSearch(){
+  const d=domainSel.value,q=$("#dq").value.trim().toLowerCase();
+  $("#dcmd").textContent='python3 skills/ui-ux-pro-max/scripts/search.py "'+($("#dq").value.trim()||"…")
+    +'" --domain '+d+" -n 3";
+  const terms=q.split(/\s+/).filter(Boolean);
+  const hits=RULES.filter(r=>r[1]===d).map(r=>{
+    const hay=(r[0]+" "+r[2]+" "+r[3]+" "+r[4]).toLowerCase();
+    return{r,score:terms.filter(t=>hay.includes(t)).length};})
+    .filter(x=>!terms.length||x.score>0).sort((a,b)=>b.score-a.score).slice(0,6);
+  $("#dresults").innerHTML=hits.length?hits.map(x=>'<div class="rule"><span class="rid">`'+x.r[0]
+    +'`</span><span class="rcat">'+x.r[2]+" · --domain "+d+"</span><p>"+x.r[3]+"</p></div>").join("")
+    :'<div class="empty">Tidak ada aturan ringkas yang cocok di domain <b>'+d+'</b> untuk kata kunci itu. '
+     +'Sumber menyarankan mencoba kata kunci lain untuk kebutuhan yang sama.</div>';
+}
+domainSel.addEventListener("input",domainSearch);
+$("#dq").addEventListener("input",domainSearch);
+domainSearch();
+
+/* ---------- checklist ---------- */
+let total=0;
+$("#checks").innerHTML=CHECKS.map(g=>"<div><h3>"+g[0]+"</h3>"+g[1].map(item=>{
+  total++;return '<label class="chk"><input type="checkbox"><span>'+item+"</span></label>"}).join("")+"</div>").join("");
+function chkUpdate(){
+  const boxes=[...document.querySelectorAll(".chk input")];
+  const done=boxes.filter(b=>b.checked).length;
+  boxes.forEach(b=>b.closest(".chk").classList.toggle("done",b.checked));
+  $("#chkcount").textContent=done+" / "+total+" tercentang"+(done===total?" — siap kirim menurut checklist ini":"");
+  $("#chkbar").style.width=(done/total*100)+"%";
+}
+document.querySelectorAll(".chk input").forEach(b=>b.addEventListener("change",chkUpdate));
+chkUpdate();
+generate();
 </script></body></html>

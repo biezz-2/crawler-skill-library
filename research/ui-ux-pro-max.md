@@ -1,6 +1,6 @@
 # Dossier: ui-ux-pro-max
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat**
+Tanggal riset: 2026-12-15; demo dibangun ulang gelombang 7 pada 2026-12-16 (SKILL.md sumber dibaca ulang penuh via GitHub). Status fidelitas: **1:1 dengan deviasi tercatat**
 (identitas, alur, dan parameter kunci skill direplikasi dalam demo orisinal;
 teks/kode/aset sumber tidak disalin — lihat Deviasi).
 
@@ -24,7 +24,7 @@ teks/kode/aset sumber tidak disalin — lihat Deviasi).
 
 ## Ringkasan isi (orisinal, bukan salinan)
 
-Inteligensi desain UI/UX web dan mobile: 50+ gaya, 161 palet warna, 57 pasangan font, 161 tipe produk, 99 panduan UX, 25 tipe chart di 10 stack, dengan alur analisis kebutuhan lalu generate design system (master + override). [VERIFIED frontmatter sumber]
+Klaim penulis di frontmatter: 50+ gaya, 161 palet warna, 57 pasangan font, 161 tipe produk, 99 panduan UX, 25 tipe chart di 10 stack (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui, HTML/CSS). Angka-angka itu **klaim penulis, belum terverifikasi**: basis datanya tidak ada di repo (lihat deviasi 1), jadi tidak bisa dihitung/dibuktikan dari clone.
 
 Alur inti: Analisis kebutuhan produk → Generate design system (wajib) → Persist master + override per halaman → Pencarian detail per domain bila perlu → Terapkan panduan stack yang dipilih.
 
@@ -40,15 +40,50 @@ tidak ada teks panjang, kode, atau aset sumber yang disalin ke repo publik ini.
 
 ## Demo yang dibangun (`demos/ui-ux-pro-max/index.html`)
 
-Demo satu berkas menampilkan identitas visual dan alur skill:
-"Sistem desain dihasilkan, bukan ditebak" — 50+ gaya · 161 palet · 57 pasangan font. Interaksi: tombol urutan/toggle/slider
-sesuai sifat skill, panel alur kerja, contoh pakai, deviasi, dan lisensi
-selalu terlihat. Screenshot `demos/ui-ux-pro-max/screenshot.png` (1200×800)
-diambil dari demo lokal dengan Chromium headless.
+Dibangun ulang gelombang 7 (2026-12-16), menggantikan demo lama yang hanya
+6 kartu kategori + tombol putar urutan. Sekarang alat interaktif nyata satu
+berkas yang mewujudkan sistem/aturan skill:
+
+1. **Generator design system (Langkah 1–2)**: nama proyek, 8 preset tipe
+   produk+industri (termasuk contoh sumber beauty spa wellness dan AI search
+   tool), kata kunci gaya (minimal/dark/playful/vibrant/elegant/content-first),
+   10 stack, override halaman. Keluaran: pratinjau UI yang benar-benar
+   dirender dari token hasil generate, penalaran, tabel token semantik dengan
+   rasio kontras WCAG terhitung, spesimen tipografi, anti-pattern per produk,
+   dan perintah CLI setara persis bentuknya
+   (`search.py "<query>" --design-system -p "<nama>" [--persist --page "<halaman>"]`)
+   dengan catatan jujur perintah itu tidak jalan dari repo sumber.
+2. **Format keluaran + persist (Langkah 2b)**: tab ASCII box (default),
+   Markdown (`-f markdown`), `design-system/MASTER.md`, dan
+   `design-system/pages/<halaman>.md`, bisa disalin; aturan pengambilan
+   hierarkis (override menang atas MASTER) dinyatakan di demo.
+3. **10 kategori aturan prioritas 1→10**: tabel dampak (CRITICAL/HIGH/MEDIUM/LOW)
+   + domain, bisa disaring per dampak, klik baris menampilkan cek wajib,
+   anti-pattern, dan perintah `--domain` terkait (ringkasan orisinal).
+4. **Pencarian per domain (Langkah 3)**: 11 domain sumber
+   (product/style/typography/color/landing/chart/ux/google-fonts/react/web/prompt)
+   atas 40 aturan ringkas orisinal dari Quick Reference, dengan perintah
+   `--domain … -n 3` yang terbentuk live.
+5. **Pre-delivery checklist**: 20 item 5 kelompok, bisa dicentang dengan
+   progres nyata.
+
+Screenshot: `demos/ui-ux-pro-max/screenshot.png` (1200×800) diperbarui;
+desktop 1440×1100 + mobile 390×844 di
+`docs/screenshots/web-ui-gelombang7/ui-ux-pro-max/`. Verifikasi Chromium
+headless (CDP): interaksi generate fintech+dark+override dashboard, pencarian
+domain chart, saring CRITICAL (2 baris), dan checklist teruji; overflow-x = 0
+di 390px maupun 1440px.
 
 ## Deviasi dari 1:1 + alasan
 
-1. Basis data desainnya tidak ada di repo (penunjuk rusak), jadi demo hanya memetakan kategori dan alurnya.
+1. Basis data desainnya tidak ada di repo: `data`/`scripts` berkas penunjuk
+   31/34 byte ke `../../../src/…` di luar repo, sehingga `scripts/search.py`
+   dan basis data (gaya/palet/font/produk/chart) tidak bisa dijalankan atau
+   dihitung dari clone. Demo mewujudkan alur + aturannya dengan data orisinal
+   ringkas (8 preset produk, 40 aturan domain), bukan isi basis data penulis;
+   angka klaim penulis ditandai belum terverifikasi di demo dan dossier ini.
+   Catatan tambahan: frontmatter mengklaim 10 stack, tetapi badan SKILL.md
+   mempersempit Langkah 4 ke React Native saja; demo menampilkan keduanya apa adanya.
 2. Teks SKILL.md sumber diringkas orisinal, bukan verbatim, kecuali
    istilah teknis dan angka parameter yang memang harus persis.
 3. Berkas pendukung sumber (skrip, referensi, aset) tidak disalin ke
@@ -56,8 +91,9 @@ diambil dari demo lokal dengan Chromium headless.
 
 ## Yang tidak terverifikasi
 
-- Perilaku runtime alat eksternal yang dirujuk skill (bila ada) tidak
-  dijalankan dalam riset ini.
+- Perilaku runtime `search.py` tidak dijalankan (tidak ada di repo).
+- Angka klaim penulis (50+ gaya, 161 palet, 57 pasangan font, 161 tipe
+  produk, 99 panduan UX, 25 tipe chart) belum terverifikasi.
 - Kepemilikan hak atas aset pihak ketiga di folder sumber tidak diaudit
   di luar berkas lisensi yang ada.
 

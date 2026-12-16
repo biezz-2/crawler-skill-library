@@ -1,126 +1,936 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>React Native Skills — demo CSL</title><style>
-:root{--paper:#eef2f5;--ink:#14202b;--acc:#1d6fb8;--acc2:#7fd1f0;--card:#ffffff;--line:#c9d6e0;--mut:#54687a;--stage:#0a1f33;--stageink:#eaf4fc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>React Native Skills</h1><p class="sub">Praktik terbaik React Native dan Expo dari Vercel: performa list, animasi, navigasi native, pola UI, manajemen state, rendering, monorepo, dan konfigurasi, dalam puluhan berkas rules/. [VERIFIED frontmatter: author vercel, license MIT]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">React Native + Expo · performa mobile</div>
-<h2>List dan animasi adalah medan tempurnya</h2>
+<title>React Native Skills — demo CSL</title>
+<meta name="description" content="Demo interaktif skill React Native Skills (Vercel, via julianromli/ai-skills): 36 rule, 14 kategori berprioritas, simulator performa list, animasi, dan rendering di dalam bingkai ponsel.">
+<style>
+:root{
+  --ink:#0e1620;--paper:#f3f6f8;--card:#fff;--mut:#5a6b7a;--faint:#8a9aa8;
+  --line:#dbe4ec;--line2:#c3d2de;--acc:#087ea4;--acc2:#61dafb;--dark:#0b1520;
+  --red:#d92d20;--orange:#dc6803;--amber:#b54708;--green:#067647;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+code{font-family:var(--mono);font-size:.92em}
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Performa list</b><span>virtualisasi, item memo, key stabil</span></div></div><div class="item"><span class="n">2</span><div><b>Animasi</b><span>nilai turunan, gesture detector press</span></div></div><div class="item"><span class="n">3</span><div><b>Navigasi</b><span>navigator native, bukan tiruan JS</span></div></div><div class="item"><span class="n">4</span><div><b>Pola UI</b><span>design system compound, font config plugin</span></div></div><div class="item"><span class="n">5</span><div><b>State</b><span>arsitektur state yang tidak re-render semua</span></div></div><div class="item"><span class="n">6</span><div><b>Monorepo</b><span>satu versi dependensi native</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Virtualisasi list dan memo item</li><li>Animasi dengan nilai turunan di UI thread</li><li>Navigasi native</li><li>Design system compound components</li><li>Kunci versi dependensi native di monorepo</li></ol>
-<div class="note"><b>Contoh pakai.</b> Feed 1.000 item tetap mulus: virtualisasi, item memo, gambar berukuran tepat.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada aplikasi mobile yang dijalankan; kategori aturannya yang dipetakan.</div>
-<div class="note"><b>Lisensi.</b> MIT (frontmatter SKILL.md) [VERIFIED clone b5f7deb]; author: vercel</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/react-native-skills">github.com/julianromli/ai-skills/skills/react-native-skills</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/react-native-skills.md.</footer>
+/* bilah demo */
+.demo-bar{background:var(--card);border-bottom:1px solid var(--line)}
+.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-top:12px;padding-bottom:12px}
+.cat{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.badge{font:600 11px var(--mono);border:1px solid var(--ink);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.demo-bar .sp{flex:1}
+.demo-bar .src{font:12px var(--mono);color:var(--mut)}
+
+/* hero */
+.hero{background:radial-gradient(900px 420px at 85% -10%,#123a52 0,var(--dark) 55%);color:#e8f4fa}
+.hero .wrap{padding-top:52px;padding-bottom:0}
+.eyebrow{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font:600 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9fc6da}
+.eyebrow b{color:var(--acc2)}
+.atom{width:30px;height:30px;flex:0 0 30px}
+.hero h1{font-size:clamp(36px,5.4vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:750;margin:20px 0 16px;max-width:22ch}
+.hero h1 .dim{color:#7fa8bd}
+.hero .lede{color:#c4dcea;font-size:clamp(15.5px,1.6vw,18px);line-height:1.6;max-width:760px;margin:0}
+.hero .lede b{color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1e3a4f;margin-top:42px}
+.hero-stats>div{padding:20px 22px 24px 0;border-right:1px solid #1e3a4f;min-width:0}
+.hero-stats>div+div{padding-left:22px}
+.hero-stats>div:last-child{border-right:0}
+.hero-stats .n{font:750 clamp(26px,3vw,38px)/1 var(--mono);color:var(--acc2)}
+.hero-stats .t{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9fc6da;margin-top:8px;line-height:1.5}
+@media(max-width:760px){.hero-stats{grid-template-columns:1fr 1fr}.hero-stats>div:nth-child(2){border-right:0}.hero-stats>div:nth-child(3){padding-left:0}}
+
+/* lab */
+.lab{padding:34px 0 8px}
+.lab-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.lab-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0}
+.lab-head p{color:var(--mut);margin:6px 0 0;max-width:640px;line-height:1.55}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;flex-wrap:wrap}
+.tabs button{font:600 13.5px var(--sans);border:0;background:transparent;color:var(--mut);padding:8px 16px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.lab-grid{display:grid;grid-template-columns:330px minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:1080px){.lab-grid{grid-template-columns:minmax(0,1fr) 330px}.col-ctrl{grid-column:1/-1;order:3}.col-phone{order:1}.col-met{order:2}}
+@media(max-width:700px){.lab-grid{grid-template-columns:minmax(0,1fr)}.col-phone{order:1}.col-ctrl{order:2}.col-met{order:3}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h3{margin:0 0 4px;font:700 11.5px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--acc)}
+.panel .hint{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0 0 14px}
+.ctl{border-top:1px solid var(--line);padding:13px 0}
+.ctl:first-of-type{border-top:0;padding-top:2px}
+.ctl .lbl{font-weight:650;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ctl .lbl output{font:700 13px var(--mono);color:var(--acc);white-space:nowrap}
+.ctl .sub{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:3px}
+.ctl .sub code{color:var(--ink)}
+.seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:3px;margin-top:9px}
+.seg button{flex:1;font:600 12.5px var(--sans);border:0;background:transparent;color:var(--mut);padding:8px 6px;border-radius:8px;cursor:pointer;line-height:1.3}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button small{display:block;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 2px}
+.switch{display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer}
+.switch input{position:absolute;opacity:0}
+.switch .tr{flex:0 0 44px;width:44px;height:25px;border-radius:99px;background:var(--line2);position:relative;transition:background .2s}
+.switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .2s}
+.switch input:checked+.tr{background:var(--green)}
+.switch input:checked+.tr::after{left:22px}
+.switch input:focus-visible+.tr{outline:2px solid var(--acc);outline-offset:2px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font:600 13.5px var(--sans);padding:10px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.imp{font:700 10px var(--mono);letter-spacing:.1em;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.imp.CRITICAL{background:var(--red)}.imp.HIGH{background:var(--orange)}
+.imp.MEDIUM{background:#b54708}.imp.LOW{background:#667085}
+
+/* ponsel */
+.col-phone{display:grid;justify-items:center;gap:12px}
+.phone{width:min(348px,100%);background:#111;border-radius:48px;padding:11px;box-shadow:0 30px 60px rgba(11,21,32,.35),inset 0 0 0 2px #2c2c2e}
+.screen{background:#f2f2f7;border-radius:38px;overflow:hidden;height:640px;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#111;border-radius:99px;z-index:30}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font:600 13.5px var(--sans);color:#111;z-index:20}
+.statusbar .icons{font:600 10px var(--mono);letter-spacing:.06em}
+.apphead{padding:8px 18px 10px;background:rgba(242,242,247,.92);border-bottom:1px solid #dddde3;z-index:15}
+.apphead .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.apphead h4{margin:0;font-size:27px;letter-spacing:-.02em;color:#111}
+.apphead .rr{font:700 10.5px var(--mono);color:var(--amber);background:#fffaeb;border:1px solid #fedf89;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.apphead .sub2{font-size:12.5px;color:#6b6b72;margin-top:2px}
+.viewport{flex:1;overflow-y:auto;position:relative;overscroll-behavior:contain;scrollbar-width:thin}
+.spacer{position:relative;width:100%}
+.window{position:absolute;top:0;left:0;right:0;will-change:transform}
+.rowitem{height:64px;display:flex;gap:11px;align-items:center;padding:8px 16px;background:#fff;border-bottom:1px solid #ececf1}
+.rowitem.flash{background:#fff4e5}
+.avatar{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px var(--sans)}
+.rowitem .tx{flex:1;min-width:0}
+.rowitem .tt{font-weight:600;font-size:14.5px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .ss{font-size:12.5px;color:#6b6b72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.thumb{flex:0 0 auto;border-radius:9px;background:linear-gradient(135deg,#7dd3fc,#2563eb)}
+.thumb.big{width:42px;height:42px}.thumb.small{width:42px;height:42px;opacity:.92}
+.heart{flex:0 0 auto;border:0;background:none;font-size:17px;color:#c7c7cc;cursor:pointer;padding:4px}
+.heart.on{color:#ff2d55}
+.tabbar{display:flex;border-top:1px solid #dddde3;background:rgba(249,249,251,.96);padding:8px 10px 20px;z-index:15}
+.tabbar button{flex:1;border:0;background:none;font:600 10.5px var(--sans);color:#8e8e93;cursor:pointer;display:grid;gap:2px;justify-items:center;padding:2px 0}
+.tabbar button .ic{font-size:19px;line-height:1}
+.tabbar button[aria-selected="true"]{color:var(--acc)}
+.phone-cap{font:600 11.5px var(--mono);color:var(--mut);letter-spacing:.02em;text-align:center;max-width:348px;line-height:1.6}
+
+/* layar animasi + rendering di ponsel */
+.scr{display:none;flex:1;overflow-y:auto;padding:16px;position:relative}
+.scr.on{display:block}
+.anim-stage{background:#fff;border:1px solid #e3e3ea;border-radius:16px;height:196px;position:relative;overflow:hidden}
+.anim-card{z-index:2;position:absolute;left:18px;top:18px;width:118px;height:118px;border-radius:20px;background:linear-gradient(140deg,#0ea5c6,#1d4ed8);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);text-align:center;padding:10px;will-change:transform,opacity}
+.loadnodes{position:absolute;left:0;right:0;bottom:0;max-height:46px;overflow:hidden;display:flex;flex-wrap:wrap;gap:2px;padding:4px;opacity:.55}
+.loadnodes i{width:9px;height:9px;background:#cbd5e1;border-radius:2px;display:block}
+.derived-card{margin:16px auto 4px;width:150px;height:104px;border-radius:18px;background:linear-gradient(140deg,#f59e0b,#dc2626);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);text-align:center;padding:10px;will-change:transform,opacity}
+.scr .cap{font-size:12px;color:#6b6b72;text-align:center;line-height:1.5;margin:8px 4px 0}
+.pressable{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;padding:16px;background:#111;color:#fff;font:650 15px var(--sans);cursor:pointer;will-change:transform,opacity;touch-action:none;user-select:none;-webkit-user-select:none}
+.redbox{background:#b42318;color:#fff;border-radius:14px;padding:18px;font-family:var(--mono);font-size:13px;line-height:1.65}
+.redbox b{display:block;font-size:15px;margin-bottom:8px;letter-spacing:.04em}
+.result-card{background:#fff;border:1px solid #e3e3ea;border-radius:16px;padding:18px;min-height:150px;position:relative}
+.result-card .stray{position:absolute;top:10px;left:14px;font:700 15px var(--mono);color:var(--red)}
+.result-card .ok{font-size:16px;color:#111;line-height:1.55}
+.result-card .cart{margin-top:14px;background:#f2f2f7;border-radius:11px;padding:12px 14px;font-size:14px;color:#333}
+
+/* metrik + kode */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.met{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.met .v{font:750 21px/1.1 var(--mono);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.met .v small{font-size:12px;color:var(--mut)}
+.met .k{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:5px;line-height:1.45}
+.met.warn .v{color:var(--red)}.met.good .v{color:var(--green)}
+#fpsgraph{width:100%;height:64px;display:block;background:var(--dark);border-radius:11px}
+.graph-cap{display:flex;justify-content:space-between;font:600 10.5px var(--mono);color:var(--mut);margin-top:6px;letter-spacing:.05em}
+.codebox{margin-top:14px}
+.codebox .cb-head{display:flex;gap:8px;align-items:center;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:12px 0 6px}
+.codebox .cb-head .tag{padding:2px 8px;border-radius:6px;color:#fff}
+.tag.bad{background:var(--red)}.tag.good{background:var(--green)}
+.codebox pre{margin:0;background:var(--dark);color:#d7ecf7;border-radius:11px;padding:13px 14px;font:12.5px/1.6 var(--mono);overflow-x:auto}
+.codebox pre .cm{color:#7fa8bd}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* penjelajah rule */
+.rules{padding:40px 0 10px}
+.rules h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0 0 8px}
+.rules .lede2{color:var(--mut);line-height:1.6;max-width:780px;margin:0 0 20px}
+.rule-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:600 12.5px var(--sans);border:1px solid var(--line2);background:var(--card);color:var(--mut);padding:7px 14px;border-radius:99px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rule-tools input[type=search]{flex:1;min-width:200px;font:14px var(--sans);padding:10px 16px;border:1px solid var(--line2);border-radius:99px;background:var(--card);color:var(--ink)}
+.rule-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+@media(max-width:960px){.rule-grid{grid-template-columns:minmax(0,1fr)}}
+.cat-block{margin-bottom:22px}
+.cat-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.cat-head h3{margin:0;font-size:16.5px;letter-spacing:-.01em}
+.cat-head .cnt{font:600 11.5px var(--mono);color:var(--faint)}
+.rule-list{display:grid;gap:8px}
+.rule{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 15px;cursor:pointer;font-family:var(--sans)}
+.rule:hover{border-color:var(--line2)}
+.rule[aria-current="true"]{border-color:var(--acc);box-shadow:0 0 0 2px rgba(8,126,164,.18)}
+.rule .fn{font:600 11px var(--mono);color:var(--faint);display:block;margin-top:2px;word-break:break-all}
+.rule .rt{font-weight:650;font-size:14.5px;color:var(--ink)}
+.rule .grow{flex:1;min-width:0}
+.detail{position:sticky;top:18px}
+@media(max-width:960px){.detail{position:static}}
+.detail .fn{font:600 11.5px var(--mono);color:var(--faint);word-break:break-all}
+.detail h3{font-size:20px;letter-spacing:-.01em;margin:8px 0 6px;text-transform:none;font-family:var(--sans);color:var(--ink)}
+.detail p{color:var(--mut);line-height:1.6;font-size:14.5px;margin:0 0 6px}
+.empty{color:var(--mut);background:var(--card);border:1px dashed var(--line2);border-radius:13px;padding:22px;text-align:center}
+
+/* alur + footer */
+.flow{padding:36px 0 44px}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.flow-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.flow-grid{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px}
+.step .n{font:750 13px var(--mono);color:var(--acc)}
+.step h3{margin:8px 0 6px;font-size:16px}
+.step p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.6}
+footer{border-top:1px solid var(--line);background:var(--card)}
+footer .wrap{padding-top:26px;padding-bottom:34px;color:var(--mut);font-size:13.5px;line-height:1.7}
+footer b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><div class="wrap">
+  <span class="cat">web-ui · julianromli/ai-skills</span>
+  <span class="badge">1:1 dengan deviasi tercatat</span>
+  <span class="sp"></span>
+  <a class="src" href="https://github.com/julianromli/ai-skills/tree/main/skills/react-native-skills">sumber: github.com/julianromli/ai-skills/skills/react-native-skills</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">
+    <svg class="atom" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3.2" fill="#61dafb"/><g fill="none" stroke="#61dafb" stroke-width="1.6"><ellipse cx="20" cy="20" rx="17" ry="7"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(120 20 20)"/></g></svg>
+    <span>Skill <b>react-native-skills</b> · author vercel · v1.0.0 · MIT</span>
+  </div>
+  <h1>React Native, <span class="dim">tanpa jank.</span></h1>
+  <p class="lede">36 rule praktik terbaik React Native + Expo dalam 14 kategori berprioritas — dari rendering
+  <b>CRITICAL</b> yang bikin crash sampai font <b>LOW</b>. Demo ini bukan daftar bacaan: tiap aturan inti
+  dijalankan sebagai simulator di ponsel sebelah, dan angkanya <b>diukur live</b> di browser kamu.</p>
+  <div class="hero-stats">
+    <div><div class="n">36</div><div class="t">rule di folder rules/</div></div>
+    <div><div class="n">14</div><div class="t">kategori, urut prioritas</div></div>
+    <div><div class="n">2</div><div class="t">rule CRITICAL (crash)</div></div>
+    <div><div class="n">60<span style="font-size:.55em"> fps</span></div><div class="t">target frame di UI thread</div></div>
+  </div>
+</div></header>
+
+<main>
+<section class="lab"><div class="wrap">
+  <div class="lab-head">
+    <div>
+      <h2>Lab performa</h2>
+      <p>Pilih medan tempurnya, ubah polanya dari yang salah ke yang benar, lalu baca metriknya.
+      Pola salah dan benar di bawah adalah ringkasan orisinal dari rule sumber.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Pilih simulator">
+      <button role="tab" data-tab="feed" aria-selected="true">List &amp; scroll</button>
+      <button role="tab" data-tab="anim" aria-selected="false">Animasi</button>
+      <button role="tab" data-tab="render" aria-selected="false">Rendering</button>
+    </div>
+  </div>
+
+  <div class="lab-grid">
+    <!-- KONTROL -->
+    <div class="col-ctrl">
+      <div class="panel" data-panel="feed">
+        <h3>List Performance · HIGH</h3>
+        <p class="hint">8 rule list + 1 rule scroll. Ujinya: feed ribuan item yang tetap mulus saat di-scroll dan saat parent re-render.</p>
+        <div class="ctl">
+          <div class="lbl">Cara render list</div>
+          <div class="seg" id="seg-listmode">
+            <button data-v="scrollview" aria-pressed="false">ScrollView<small>render semua</small></button>
+            <button data-v="virtual" aria-pressed="true">FlashList / LegendList<small>virtualisasi</small></button>
+          </div>
+          <div class="sub"><code>list-performance-virtualize</code> — hanya item di layar (+ overscan) yang dipasang.</div>
+        </div>
+        <div class="ctl">
+          <div class="lbl">Jumlah item <output id="out-count">2.000</output></div>
+          <input type="range" id="rng-count" min="200" max="10000" step="200" value="2000" aria-label="Jumlah item feed">
+          <div class="sub">Mode ScrollView pada 10.000 item sengaja dibiarkan berat — itu pelajarannya.</div>
+        </div>
+        <div class="ctl">
+          <label class="switch"><span><span class="lbl">Item memo + props primitif</span>
+          <span class="sub" style="display:block"><code>list-performance-item-memo</code> — kirim string/angka, bukan objek utuh.</span></span>
+          <input type="checkbox" id="sw-memo" checked><span class="tr"></span></label>
+        </div>
+        <div class="ctl">
+          <label class="switch"><span><span class="lbl">Callback di-hoist ke root list</span>
+          <span class="sub" style="display:block"><code>list-performance-callbacks</code> + <code>inline-objects</code> — referensi stabil, bukan fungsi/objek baru tiap render.</span></span>
+          <input type="checkbox" id="sw-callback" checked><span class="tr"></span></label>
+        </div>
+        <div class="ctl">
+          <label class="switch"><span><span class="lbl">Gambar terkompresi seukuran tampil</span>
+          <span class="sub" style="display:block"><code>list-performance-images</code> — thumbnail 96px, bukan foto 4.000px yang diperkecil.</span></span>
+          <input type="checkbox" id="sw-images" checked><span class="tr"></span></label>
+        </div>
+        <div class="ctl">
+          <div class="lbl">Lacak posisi scroll untuk header</div>
+          <div class="seg" id="seg-scrollmode">
+            <button data-v="state" aria-pressed="false">useState<small>re-render tiap event</small></button>
+            <button data-v="shared" aria-pressed="true">Shared value<small>tanpa re-render</small></button>
+          </div>
+          <div class="sub"><code>scroll-position-no-state</code> — scroll hidup di UI thread, bukan di state React.</div>
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="btn-autoscroll" type="button">Uji auto-scroll 3 dtk</button>
+          <button class="btn ghost" id="btn-tick" type="button">Tick parent (re-render)</button>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="anim" hidden>
+        <h3>Animation · HIGH</h3>
+        <p class="hint">3 rule animasi: properti GPU, gesture press, nilai turunan. Kartu biru beranimasi terus; ukur frame-nya.</p>
+        <div class="ctl">
+          <div class="lbl">Properti yang dianimasikan</div>
+          <div class="seg" id="seg-animmode">
+            <button data-v="layout" aria-pressed="false">width / top<small>layout tiap frame</small></button>
+            <button data-v="gpu" aria-pressed="true">transform / opacity<small>GPU compositor</small></button>
+          </div>
+          <div class="sub"><code>animation-gpu-properties</code> — layout memaksa hitung ulang posisi semua saudara kartunya.</div>
+        </div>
+        <div class="ctl">
+          <label class="switch"><span><span class="lbl">Beban 300 node saudara</span>
+          <span class="sub" style="display:block">Mensimulasikan layar ramai: makin banyak node, makin mahal animasi layout.</span></span>
+          <input type="checkbox" id="sw-load" checked><span class="tr"></span></label>
+        </div>
+        <div class="ctl">
+          <div class="lbl">Shared value (satu sumber) <output id="out-shared">50</output></div>
+          <input type="range" id="rng-shared" min="0" max="100" value="50" aria-label="Shared value">
+          <div class="sub">Kartu oranye menurunkan skala, rotasi, dan opacity dari satu nilai ini.</div>
+        </div>
+        <div class="ctl">
+          <div class="lbl">Jalur nilai turunan</div>
+          <div class="seg" id="seg-derived">
+            <button data-v="state" aria-pressed="false">useState + reaction<small>re-render React</small></button>
+            <button data-v="derived" aria-pressed="true">useDerivedValue<small>UI thread</small></button>
+          </div>
+          <div class="sub"><code>animation-derived-value</code> — geser slidernya dan bandingkan penghitung re-render.</div>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="btn-anim-toggle" type="button">Jeda animasi kartu</button>
+        </div>
+        <p class="note"><code>animation-gesture-detector-press</code>: tekan-tahan tombol hitam di ponsel — skalanya mengikuti gestur di UI thread, bukan menunggu JS. Pola yang sama dipakai komponen <code>Pressable</code> (<code>ui-pressable</code>).</p>
+      </div>
+
+      <div class="panel" data-panel="render" hidden>
+        <h3>Core Rendering · CRITICAL</h3>
+        <p class="hint">Dua rule tertinggi prioritasnya: keduanya bukan soal lambat, tapi UI rusak atau crash.</p>
+        <div class="ctl">
+          <div class="lbl">Isi keranjang <output id="out-cart">0 item</output></div>
+          <input type="range" id="rng-cart" min="0" max="3" step="1" value="0" aria-label="Isi keranjang">
+          <div class="sub">Turunkan ke 0 dan lihat apa yang bocor ke layar.</div>
+        </div>
+        <div class="ctl">
+          <div class="lbl">Pola render kondisional</div>
+          <div class="seg" id="seg-falsy">
+            <button data-v="and" aria-pressed="true">count &amp;&amp; &lt;Text&gt;<small>falsy bocor</small></button>
+            <button data-v="ternary" aria-pressed="false">count ? … : null<small>aman</small></button>
+          </div>
+          <div class="sub"><code>rendering-no-falsy-and</code> — <code>0 &amp;&amp; …</code> menghasilkan angka 0 yang ikut ter-render.</div>
+        </div>
+        <div class="ctl">
+          <label class="switch"><span><span class="lbl">String dibungkus &lt;Text&gt;</span>
+          <span class="sub" style="display:block"><code>rendering-text-in-text-component</code> — matikan untuk melihat redbox-nya.</span></span>
+          <input type="checkbox" id="sw-text" checked><span class="tr"></span></label>
+        </div>
+        <p class="note">Di web, string telanjang di dalam <code>&lt;div&gt;</code> itu wajar. Di React Native tidak ada DOM: teks hanya hidup di dalam komponen <code>Text</code>, dan melanggarnya menghentikan render.</p>
+      </div>
+    </div>
+
+    <!-- PONSEL -->
+    <div class="col-phone">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="statusbar"><span>9:41</span><span class="icons">5G ▂▄▆ █</span></div>
+        <div class="apphead" id="apphead">
+          <div class="row1"><h4 id="app-title">Feed</h4><span class="rr" id="head-rr">header re-render: 0</span></div>
+          <div class="sub2" id="app-sub">2.000 item · virtualisasi aktif</div>
+        </div>
+
+        <div class="viewport" id="feed-vp" aria-label="Feed contoh, bisa di-scroll">
+          <div class="spacer" id="feed-spacer"><div class="window" id="feed-window"></div></div>
+        </div>
+
+        <div class="scr" id="scr-anim">
+          <div class="anim-stage" id="anim-stage">
+            <div class="anim-card" id="anim-card">kartu<br>beranimasi</div>
+            <div class="loadnodes" id="loadnodes" aria-hidden="true"></div>
+          </div>
+          <p class="cap" id="anim-cap">transform + opacity — compositor yang bekerja, layout diam.</p>
+          <div class="derived-card" id="derived-card">nilai turunan<br><span id="derived-read">skala 1,00 · rotasi 0°</span></div>
+          <p class="cap">Satu shared value → skala, rotasi, opacity. Geser slider di panel kontrol.</p>
+          <button class="pressable" id="pressable" type="button">Pressable — tekan &amp; tahan</button>
+          <p class="cap" id="press-cap">GestureDetector membaca tekanan di UI thread.</p>
+        </div>
+
+        <div class="scr" id="scr-render">
+          <div id="render-out"></div>
+          <p class="cap" id="render-cap"></p>
+        </div>
+
+        <nav class="tabbar" aria-label="Tab aplikasi contoh">
+          <button data-tab="feed" aria-selected="true"><span class="ic">▦</span>Feed</button>
+          <button data-tab="anim" aria-selected="false"><span class="ic">◐</span>Animasi</button>
+          <button data-tab="render" aria-selected="false"><span class="ic">⚠</span>Rendering</button>
+        </nav>
+      </div></div>
+      <p class="phone-cap">Bingkai ponsel = analogi layar perangkat. Tab bawah meniru pola navigator native
+      (<code>navigation-native-navigators</code>): stack &amp; tab asli platform, bukan tiruan JS.</p>
+    </div>
+
+    <!-- METRIK -->
+    <div class="col-met">
+      <div class="panel">
+        <h3>Metrik terukur live</h3>
+        <p class="hint">Angka di bawah hasil pengukuran browser ini saat ini juga — bukan klaim perangkat asli.</p>
+        <div class="mgrid">
+          <div class="met" id="met-nodes"><div class="v">–</div><div class="k">node item terpasang</div></div>
+          <div class="met" id="met-render"><div class="v">–</div><div class="k">render awal list</div></div>
+          <div class="met" id="met-rerender"><div class="v">0</div><div class="k">re-render item (tick terakhir)</div></div>
+          <div class="met" id="met-fps"><div class="v" style="font-size:15px;padding-top:4px">mengukur…</div><div class="k">fps · frame p95</div></div>
+        </div>
+        <canvas id="fpsgraph" width="560" height="128" aria-label="Grafik waktu frame"></canvas>
+        <div class="graph-cap"><span>waktu frame · garis 16,7ms</span><span id="graph-max"></span></div>
+        <div class="codebox" id="codebox"></div>
+        <p class="note" id="met-note"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="rules"><div class="wrap">
+  <h2>36 rule, urut prioritas</h2>
+  <p class="lede2">Struktur persis skill sumber: satu berkas per rule di <code>rules/</code>, kategori disimpulkan dari
+  awalan nama berkas, level impact menentukan urutan pengerjaan. Klik rule untuk ringkasan orisinal dan pola salah/benarnya.
+  Teks sumber tidak disalin — untuk instruksi lengkap buka repositorinya.</p>
+  <div class="rule-tools">
+    <div class="chips" id="chips">
+      <button data-imp="ALL" aria-pressed="true">Semua</button>
+      <button data-imp="CRITICAL" aria-pressed="false">CRITICAL</button>
+      <button data-imp="HIGH" aria-pressed="false">HIGH</button>
+      <button data-imp="MEDIUM" aria-pressed="false">MEDIUM</button>
+      <button data-imp="LOW" aria-pressed="false">LOW</button>
+    </div>
+    <input type="search" id="rule-search" placeholder="Cari rule… mis. memo, modal, monorepo" aria-label="Cari rule">
+  </div>
+  <div class="rule-grid">
+    <div id="rule-list"></div>
+    <aside class="panel detail" id="rule-detail" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="flow"><div class="wrap">
+  <div class="flow-grid">
+    <div class="step"><div class="n">01</div><h3>Mulai dari impact tertinggi</h3>
+      <p>CRITICAL dulu (crash), lalu HIGH (list, animasi, scroll, navigasi). MEDIUM dan LOW menyusul — urutan kategori di skill memang disusun begitu.</p></div>
+    <div class="step"><div class="n">02</div><h3>Satu berkas, satu rule</h3>
+      <p>Tiap rule hidup di <code>rules/area-deskripsi.md</code> dengan frontmatter title/impact/tags, contoh salah, lalu contoh benar.</p></div>
+    <div class="step"><div class="n">03</div><h3>Dikompilasi untuk agen</h3>
+      <p><code>AGENTS.md</code> adalah dokumen gabungan hasil generate dari semua rule; <code>metadata.json</code> menyimpan versi dan organisasinya (vercel, v1.0.0).</p></div>
+    <div class="step"><div class="n">04</div><h3>Rule baru ikut templat</h3>
+      <p>Salin <code>rules/_template.md</code>, pilih awalan area yang tepat, isi contoh salah/benar — kategori terbaca otomatis dari nama berkas.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Sumber:</b> skill <code>react-native-skills</code> dari koleksi
+  <a href="https://github.com/julianromli/ai-skills/tree/main/skills/react-native-skills">julianromli/ai-skills</a>
+  (dibaca 2026-12-15, HEAD b5f7deb; inventaris 42 berkas, 36 di antaranya rule).
+  <b>Lisensi:</b> MIT menurut frontmatter SKILL.md sumber, author vercel — ringkasan dan demo di sini tetap ditulis orisinal berbahasa Indonesia, tanpa menyalin teks/kode/aset sumber.</p>
+  <p><b>Deviasi demo:</b> tidak ada aplikasi React Native/Expo asli yang dijalankan; perilaku list, animasi, scroll, dan rendering
+  disimulasikan di DOM browser sebagai analogi UI thread vs JS thread, dan metriknya adalah pengukuran browser ini, bukan perangkat mobile.
+  Rule yang tidak bisa disimulasikan (monorepo, font, konfigurasi, dsb.) dipetakan di penjelajah rule. Dossier: <code>research/react-native-skills.md</code>.</p>
+</div></footer>
+
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString("id-ID");
+
+/* ===== data rule: ringkasan orisinal dari inventaris sumber =====
+   [berkas, kategori, impact, judul, ringkasan, pola salah, pola benar] */
+const RULES=[
+["rendering-text-in-text-component","Core Rendering","CRITICAL","String wajib di dalam Text",
+ "React Native tidak punya DOM: setiap string harus dibungkus komponen Text. String telanjang di dalam View menghentikan render dengan error.",
+ "<View>Halo</View>","<View><Text>Halo</Text></View>"],
+["rendering-no-falsy-and","Core Rendering","CRITICAL","Hindari && dengan nilai falsy",
+ "Pola count && <Text> membocorkan angka 0 ke layar saat count nol. Pakai ternary atau ubah kondisi jadi boolean murni.",
+ "{count && <Text>{count} item</Text>}","{count > 0 ? <Text>{count} item</Text> : null}"],
+["list-performance-virtualize","List Performance","HIGH","List panjang wajib virtualisasi",
+ "ScrollView memasang semua item sekaligus. FlashList/LegendList hanya memasang item yang terlihat dan mendaur ulang sisanya.",
+ "<ScrollView>{items.map(renderItem)}</ScrollView>","<FlashList data={items} renderItem={renderItem} />"],
+["list-performance-function-references","List Performance","HIGH","Referensi objek harus stabil",
+ "Objek dan array baru di tiap render menggagalkan memo. Angkat konstanta keluar komponen atau bekukan dengan useMemo.",
+ "const style = { padding: 12 }; // baru tiap render","const ROW_STYLE = { padding: 12 }; // di luar komponen"],
+["list-performance-callbacks","List Performance","HIGH","Callback di-hoist ke root list",
+ "Handler per item dibuat sekali di root dan menerima id sebagai argumen, bukan closure baru untuk tiap baris.",
+ "onPress={() => open(item.id)} // per baris","onPress={open} // root, terima id"],
+["list-performance-inline-objects","List Performance","HIGH","Jangan objek inline di renderItem",
+ "Objek style/data inline di renderItem selalu dianggap berubah, jadi semua item re-render walau isinya sama.",
+ "renderItem={({item}) => <Row style={{margin:4}} />}","renderItem={({item}) => <Row style={ROW} />}"],
+["list-performance-item-memo","List Performance","HIGH","Kirim primitif agar memo bekerja",
+ "Item yang di-memo hanya berguna bila props-nya primitif (string, angka, boolean) yang bisa dibandingkan murah.",
+ "<Row data={item} /> // objek utuh","<Row title={item.title} likes={item.likes} />"],
+["list-performance-item-expensive","List Performance","HIGH","Item list harus ringan",
+ "Komponen berat (grafik, blur, layout kompleks) di tiap baris membebani scroll. Sederhanakan baris, tunda yang mahal.",
+ "<Row><Chart/><BlurView/></Row>","<Row><Text/><Image/></Row> // ringan"],
+["list-performance-images","List Performance","HIGH","Gambar list terkompresi",
+ "Thumbnail seukuran tampil dan terkompresi; foto resolusi penuh yang diperkecil tetap menghabiskan memori decode.",
+ "<Image source={foto4000px} style={thumb} />","<Image source={thumb96px} style={thumb} />"],
+["list-performance-item-types","List Performance","HIGH","Item type untuk list heterogen",
+ "List campuran (header, kartu, iklan) perlu tipe item agar daur ulang view tidak mencampur layout yang berbeda.",
+ "satu renderItem untuk semua bentuk","getItemType={item => item.kind}"],
+["animation-gpu-properties","Animation","HIGH","Animasikan transform & opacity",
+ "Transform dan opacity dikerjakan compositor/GPU. Width, height, dan top memaksa layout ulang tiap frame.",
+ "animate({ width: 200, top: 40 })","animate({ transform: [{scale: 1.2}], opacity: 1 })"],
+["animation-gesture-detector-press","Animation","HIGH","Press pakai GestureDetector",
+ "Animasi tekan yang dibaca gestur di UI thread terasa seketika; handler JS selalu selangkah di belakang jari.",
+ "onPressIn={() => setPressed(true)}","Gesture.Tap().onBegin(scale ke 0.96)"],
+["animation-derived-value","Animation","HIGH","Nilai turunan, bukan reaction",
+ "useDerivedValue menghitung nilai turunan langsung dari shared value di UI thread, tanpa memicu render React.",
+ "useAnimatedReaction + setState","const opacity = useDerivedValue(() => 1 - p.get())"],
+["scroll-position-no-state","Scroll Performance","HIGH","Posisi scroll jangan di useState",
+ "Menyimpan offset scroll di state me-re-render layar puluhan kali per detik. Simpan di shared value, turunkan gaya header darinya.",
+ "onScroll={e => setY(e.nativeEvent.contentOffset.y)}","scrollY shared value + gaya turunan"],
+["navigation-native-navigators","Navigation","HIGH","Navigator native, bukan tiruan JS",
+ "Native stack dan native tabs memakai transisi serta gestur asli platform; navigator JS terasa asing dan lebih lambat.",
+ "stack navigator murni JS","createNativeStackNavigator()"],
+["react-state-dispatcher","React State","MEDIUM","Update state secara fungsional",
+ "setState yang bergantung nilai sebelumnya wajib memakai bentuk fungsi agar tidak membaca nilai basi.",
+ "setCount(count + 1)","setCount(c => c + 1)"],
+["react-state-fallback","React State","MEDIUM","State = niat pengguna saja",
+ "Simpan pilihan pengguna, turunkan sisanya saat render. State turunan yang disalin cepat basi dan bertentangan.",
+ "const [label, setLabel] = useState(...)","const label = derive(pilihan)"],
+["react-state-minimize","React State","MEDIUM","Minimalkan variabel state",
+ "Sedikit state, banyak turunan: tiap variabel state ekstra adalah sumber re-render dan inkonsistensi.",
+ "isOpen, isClosed, isAnimating terpisah","satu status: 'open' | 'closed'"],
+["state-ground-truth","State Architecture","MEDIUM","State mewakili kebenaran dasar",
+ "Satu sumber kebenaran per fakta; jangan duplikasi data server ke state lokal yang lalu harus disinkronkan manual.",
+ "salin data API ke useState lalu sinkronkan","cache query = sumber kebenaran"],
+["react-compiler-destructure-functions","React Compiler","MEDIUM","Destructure fungsi lebih awal",
+ "Mengambil fungsi dari props/objek di awal membantu React Compiler menstabilkan referensi dan memo otomatis.",
+ "props.onSave() di mana-mana","const { onSave } = props;"],
+["react-compiler-reanimated-shared-values","React Compiler","MEDIUM","Shared value via .get()/.set()",
+ "Akses shared value Reanimated lewat .get() dan .set() agar kompatibel dengan React Compiler, bukan .value langsung.",
+ "progress.value = 0.5","progress.set(0.5)"],
+["ui-expo-image","User Interface","MEDIUM","Pakai expo-image",
+ "expo-image memberi cache, placeholder, dan transisi gambar yang jauh lebih baik dari Image bawaan untuk kebanyakan kasus.",
+ "<Image source={uri} />","<Image source={uri} placeholder={blurhash} /> // expo-image"],
+["ui-image-gallery","User Interface","MEDIUM","Galeri/lightbox pakai Galeria",
+ "Lightbox gambar butuh gestur zoom dan transisi native yang mulus; pustaka khusus seperti Galeria mengurusnya.",
+ "modal gambar rakitan sendiri","<Galeria>…</Galeria>"],
+["ui-menus","User Interface","MEDIUM","Menu native dengan Zeego",
+ "Dropdown dan context menu asli platform (Zeego) terasa dan berperilaku seperti aplikasi native, bukan popover JS.",
+ "popover menu rakitan JS","menu native via Zeego"],
+["ui-native-modals","User Interface","MEDIUM","Modal native formSheet",
+ "Modal bawaan dengan presentasi formSheet memberi gestur tutup dan tampilan lembar asli iOS/Android.",
+ "overlay absolut rakitan sendiri","<Modal presentationStyle=\"formSheet\">"],
+["ui-pressable","User Interface","MEDIUM","Pressable, bukan TouchableOpacity",
+ "Pressable adalah API sentuh modern: state pressed untuk gaya, hitSlop, dan aksesibilitas yang lebih lengkap.",
+ "<TouchableOpacity onPress={…}>","<Pressable style={({pressed}) => …}>"],
+["ui-measure-views","User Interface","MEDIUM","Mengukur dimensi view",
+ "Ukur view lewat onLayout atau ref measure secara sadar biaya; pengukuran berulang di jalur scroll itu mahal.",
+ "measure() di tiap frame scroll","onLayout sekali, simpan hasilnya"],
+["ui-safe-area-scroll","User Interface","MEDIUM","Safe area lewat contentInsetAdjustmentBehavior",
+ "Biarkan platform menyesuaikan inset scroll terhadap safe area, bukan padding manual yang rapuh di tiap perangkat.",
+ "paddingTop manual per perangkat","contentInsetAdjustmentBehavior=\"automatic\""],
+["ui-scrollview-content-inset","User Interface","MEDIUM","contentInset untuk jarak dinamis",
+ "Jarak atas/bawah scroll yang berubah (header melayang, keyboard) diatur lewat contentInset, bukan spacer palsu.",
+ "<View style={{height: 80}} /> spacer","contentInset={{ top: 80 }}"],
+["ui-styling","User Interface","MEDIUM","Styling modern: gap, boxShadow, gradien",
+ "React Native modern mendukung gap, boxShadow, dan gradien; pakai itu ketimbang margin manual dan trik elevasi lama.",
+ "margin antar anak satu-satu","gap: 12, boxShadow: '0 4px 16px …'"],
+["design-system-compound-components","Design System","MEDIUM","Compound components",
+ "Komponen majemuk (Card.Header, Card.Body) memberi API fleksibel tanpa prop boolean yang meledak jumlahnya.",
+ "<Card title showHeader showFooter />","<Card><Card.Header/><Card.Body/></Card>"],
+["monorepo-native-deps-in-app","Monorepo","LOW","Dependensi native di folder app",
+ "Paket native dipasang di direktori aplikasi, bukan root monorepo, agar autolinking dan build native menemukannya.",
+ "react-native-* di root workspace","react-native-* di apps/mobile"],
+["monorepo-single-dependency-versions","Monorepo","LOW","Satu versi per dependensi",
+ "Dua versi react-native/reanimated dalam satu monorepo adalah resep error native yang sulit dilacak. Kunci satu versi.",
+ "reanimated 3.x dan 4.x berdampingan","satu versi terkunci untuk semua app"],
+["imports-design-system-folder","Third-Party Dependencies","LOW","Impor dari folder design system",
+ "Komponen UI diimpor lewat folder design system proyek, bukan langsung dari pustaka pihak ketiga di tiap layar.",
+ "import { Button } from 'lib-ui' di layar","import { Button } from '@/design-system'"],
+["js-hoist-intl","JavaScript","LOW","Hoist pembuatan formatter Intl",
+ "Intl.NumberFormat/DateTimeFormat mahal dibuat; buat sekali di luar komponen dan pakai ulang, apalagi di list.",
+ "new Intl.NumberFormat() per baris","const fmt = new Intl.NumberFormat() // sekali"],
+["fonts-config-plugin","Fonts","LOW","Font dimuat native saat build",
+ "Font lewat config plugin Expo dimuat native sejak build: tidak ada kedip font berganti dan tidak menunggu runtime.",
+ "useFonts() saat runtime","config plugin font di app.json"],
+];
+</script>
+
+<script>
+/* ===== keadaan lab ===== */
+const S={tab:"feed",listMode:"virtual",count:2000,memo:true,callback:true,images:true,
+  scrollMode:"shared",animMode:"gpu",load:true,derivedMode:"derived",animPlay:true,
+  cart:0,falsy:"and",textOk:true,headRR:0,reactRR:0};
+const ROW_H=64, OVERSCAN=5;
+const TITLES=["Perjalanan","Rilis fitur","Foto sore","Komunitas","Tutorial","Acara","Ulasan","Kabar tim"];
+const NAMES=["Alya","Bima","Citra","Dimas","Eka","Fajar","Gita","Hadi"];
+const HUES=[210,160,265,20,330,120,45,190];
+
+function rowHTML(i){
+  const h=HUES[i%8], name=NAMES[i%8];
+  const thumb=S.images
+    ? '<div class="thumb small" title="thumbnail 96px terkompresi"></div>'
+    : '<div class="thumb big" title="foto 4000px diperkecil" style="background:linear-gradient(135deg,#fda4af,#7c3aed)"></div>';
+  return '<div class="rowitem" data-i="'+i+'"><div class="avatar" style="background:hsl('+h+' 65% 45%)">'+name[0]+'</div>'
+    +'<div class="tx"><div class="tt">#'+fmt(i+1)+' · '+TITLES[i%8]+'</div>'
+    +'<div class="ss">'+name+' · '+(S.images?"96px · ±18 KB":"4000px · ±3,8 MB")+'</div></div>'
+    +thumb+'<button class="heart" type="button" aria-label="Suka item '+(i+1)+'">♥</button></div>';
+}
+
+/* ===== metrik ===== */
+function setMet(id,val,cls){
+  const el=$(id); el.querySelector(".v").innerHTML=val;
+  el.classList.toggle("warn",cls==="warn"); el.classList.toggle("good",cls==="good");
+}
+const frameTimes=[];
+let lastT=performance.now(), fpsShown=0;
+function fpsLoop(t){
+  const dt=t-lastT; lastT=t;
+  if(dt>0&&dt<250){frameTimes.push(dt); if(frameTimes.length>110)frameTimes.shift();}
+  requestAnimationFrame(fpsLoop);
+}
+requestAnimationFrame(fpsLoop);
+setInterval(()=>{
+  if(frameTimes.length<10)return;
+  const sorted=[...frameTimes].sort((a,b)=>a-b);
+  const p95=sorted[Math.floor(sorted.length*.95)];
+  const avg=frameTimes.reduce((a,b)=>a+b,0)/frameTimes.length;
+  fpsShown=Math.min(120,Math.round(1000/avg));
+  setMet("#met-fps",fpsShown+' <small>fps · p95 '+p95.toFixed(1).replace(".",",")+' ms</small>',
+    p95>34?"warn":(p95<=18?"good":""));
+  drawGraph();
+},500);
+function drawGraph(){
+  const c=$("#fpsgraph"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  ctx.fillStyle="#0b1520";ctx.fillRect(0,0,W,H);
+  const y16=H-(16.7/50)*H;
+  ctx.strokeStyle="#61dafb";ctx.setLineDash([6,5]);ctx.beginPath();
+  ctx.moveTo(0,y16);ctx.lineTo(W,y16);ctx.stroke();ctx.setLineDash([]);
+  const data=frameTimes.slice(-90), bw=W/90;
+  data.forEach((dt,i)=>{
+    const h=Math.min(H,(dt/50)*H);
+    ctx.fillStyle=dt>34?"#f04438":(dt>20?"#f79009":"#32d583");
+    ctx.fillRect(i*bw,H-h,Math.max(2,bw-1.5),h);
+  });
+  const mx=data.length?Math.max(...data):0;
+  $("#graph-max").textContent="maks "+mx.toFixed(0)+" ms";
+}
+
+/* ===== feed: virtualisasi vs render semua ===== */
+const vp=$("#feed-vp"), spacer=$("#feed-spacer"), win=$("#feed-window");
+let mounted=0;
+function renderFeed(measure){
+  void vp.clientHeight; /* panaskan layout halaman: yang diukur biaya list-nya saja */
+  const t0=performance.now();
+  if(S.listMode==="virtual"){
+    spacer.style.height=(S.count*ROW_H)+"px";
+    renderWindow();
+  }else{
+    spacer.style.height="auto"; win.style.transform="none";
+    let html=""; for(let i=0;i<S.count;i++)html+=rowHTML(i);
+    win.innerHTML=html; mounted=S.count;
+  }
+  const ms=performance.now()-t0;
+  if(measure!==false){
+    setMet("#met-nodes",fmt(mounted)+(S.listMode==="virtual"?' <small>/ '+fmt(S.count)+'</small>':""),
+      S.listMode==="virtual"?"good":(mounted>1500?"warn":""));
+    setMet("#met-render",ms<10?ms.toFixed(1).replace(".",",")+' <small>ms</small>':Math.round(ms)+' <small>ms</small>',
+      ms>120?"warn":(ms<30?"good":""));
+  }
+  $("#app-sub").textContent=fmt(S.count)+" item · "+(S.listMode==="virtual"?"virtualisasi aktif":"ScrollView: semua terpasang");
+  updateCodebox(); updateNote();
+}
+function renderWindow(){
+  if(S.listMode!=="virtual")return;
+  const start=Math.max(0,Math.floor(vp.scrollTop/ROW_H)-OVERSCAN);
+  const end=Math.min(S.count,Math.ceil((vp.scrollTop+vp.clientHeight)/ROW_H)+OVERSCAN);
+  let html=""; for(let i=start;i<end;i++)html+=rowHTML(i);
+  win.innerHTML=html; mounted=end-start;
+  win.style.transform="translateY("+(start*ROW_H)+"px)";
+}
+let scrollRaf=false;
+vp.addEventListener("scroll",()=>{
+  if(S.scrollMode==="state"){ S.headRR++; $("#head-rr").textContent="header re-render: "+fmt(S.headRR); }
+  const p=Math.min(1,vp.scrollTop/160);
+  $("#apphead").style.background="rgba(255,255,255,"+(0.92)+")";
+  $("#apphead").style.boxShadow="0 "+(p*10)+"px "+(p*18)+"px rgba(11,21,32,"+(p*0.14)+")";
+  $("#app-title").style.fontSize=(27-p*7)+"px";
+  if(!scrollRaf){scrollRaf=true;requestAnimationFrame(()=>{scrollRaf=false;renderWindow();
+    if(S.listMode==="virtual")setMet("#met-nodes",fmt(mounted)+' <small>/ '+fmt(S.count)+'</small>',"good");});}
+},{passive:true});
+win.addEventListener("click",e=>{
+  const h=e.target.closest(".heart"); if(h)h.classList.toggle("on");
+});
+
+/* tick parent: membuktikan memo + callback stabil */
+$("#btn-tick").addEventListener("click",()=>{
+  const stable=S.memo&&S.callback;
+  const rows=$$("#feed-window .rowitem");
+  const n=stable?0:rows.length;
+  if(!stable)rows.forEach(r=>{r.classList.add("flash");setTimeout(()=>r.classList.remove("flash"),650);});
+  setMet("#met-rerender",fmt(n),stable?"good":"warn");
+  updateNote(stable
+    ? "Tick parent: 0 item re-render. Props primitif + callback stabil membuat memo bekerja persis seperti rule-nya."
+    : "Tick parent: "+fmt(n)+" item terpasang ikut re-render (berkedip oranye). "+(!S.memo?"Props objek utuh menggagalkan memo. ":"")+(!S.callback?"Callback inline selalu referensi baru.":""));
+});
+
+/* auto-scroll uji */
+let autoTimer=null;
+$("#btn-autoscroll").addEventListener("click",()=>{
+  if(autoTimer){cancelAnimationFrame(autoTimer);autoTimer=null;$("#btn-autoscroll").textContent="Uji auto-scroll 3 dtk";return;}
+  $("#btn-autoscroll").textContent="Berhenti";
+  const startTop=vp.scrollTop, dist=Math.min(vp.scrollHeight-vp.clientHeight-startTop, ROW_H*260);
+  const t0=performance.now(); let frames=0,dropped=0,prev=t0;
+  (function step(t){
+    const p=Math.min(1,(t-t0)/3000);
+    vp.scrollTop=startTop+dist*p;
+    const dt=t-prev; prev=t; frames++; if(dt>34)dropped++;
+    if(p<1){autoTimer=requestAnimationFrame(step);}
+    else{autoTimer=null;$("#btn-autoscroll").textContent="Uji auto-scroll 3 dtk";
+      updateNote("Auto-scroll selesai: "+frames+" frame, "+dropped+" frame terbuang (>34 ms) dalam mode "
+        +(S.listMode==="virtual"?"virtualisasi":"ScrollView "+fmt(S.count)+" node")+". Angka ini pengukuran browser ini.");}
+  })(t0);
+});
+
+/* ===== animasi ===== */
+const card=$("#anim-card"), stage=$("#anim-stage");
+let animT0=performance.now(), animPausedAt=0;
+function animLoop(t){
+  if(S.tab==="anim"&&S.animPlay){
+    const p=(Math.sin((t-animT0)/620)+1)/2; // 0..1
+    if(S.animMode==="gpu"){
+      card.style.width="118px";card.style.height="118px";card.style.left="18px";card.style.top="18px";
+      card.style.transform="translate("+(p*150)+"px,"+(p*34)+"px) scale("+(1+p*0.16)+") rotate("+(p*7-3.5)+"deg)";
+      card.style.opacity=String(0.72+p*0.28);
+    }else{
+      card.style.transform="none";card.style.opacity="1";
+      card.style.width=(118+p*150)+"px";card.style.height=(118+p*34)+"px";
+      card.style.left=(18+p*10)+"px";card.style.top=(18+p*8)+"px";
+    }
+  }
+  requestAnimationFrame(animLoop);
+}
+requestAnimationFrame(animLoop);
+function buildLoad(){
+  $("#loadnodes").innerHTML=S.load?("<i></i>".repeat(300)):"";
+}
+buildLoad();
+$("#btn-anim-toggle").addEventListener("click",e=>{
+  S.animPlay=!S.animPlay;
+  if(S.animPlay)animT0=performance.now()-(animPausedAt-animT0);
+  else animPausedAt=performance.now();
+  e.target.textContent=S.animPlay?"Jeda animasi kartu":"Putar animasi kartu";
+});
+
+/* nilai turunan */
+function applyShared(v){
+  const p=v/100, scale=0.72+p*0.56, rot=-9+p*18, op=0.4+p*0.6;
+  const dc=$("#derived-card");
+  dc.style.transform="scale("+scale.toFixed(3)+") rotate("+rot.toFixed(1)+"deg)";
+  dc.style.opacity=String(op.toFixed(2));
+  $("#derived-read").textContent="skala "+scale.toFixed(2).replace(".",",")+" · rotasi "+Math.round(rot)+"°";
+  $("#out-shared").textContent=v;
+  if(S.derivedMode==="state"){
+    S.reactRR++;
+    setMet("#met-rerender",fmt(S.reactRR),"warn");
+  }
+}
+$("#rng-shared").addEventListener("input",e=>applyShared(+e.target.value));
+applyShared(50);
+
+/* pressable: skala mengikuti gestur */
+const press=$("#pressable"); let pressScale=1, pressTarget=1, pressRaf=null;
+function pressLoop(){
+  pressScale+=(pressTarget-pressScale)*0.28;
+  press.style.transform="scale("+pressScale.toFixed(3)+")";
+  press.style.opacity=String(0.82+(pressScale-0.94)/0.06*0.18);
+  if(Math.abs(pressTarget-pressScale)>0.001)pressRaf=requestAnimationFrame(pressLoop);
+  else pressRaf=null;
+}
+function pressTo(v){pressTarget=v; if(!pressRaf)pressRaf=requestAnimationFrame(pressLoop);}
+press.addEventListener("pointerdown",e=>{press.setPointerCapture(e.pointerId);pressTo(0.94);
+  $("#press-cap").textContent="Ditekan: skala 0,94 mengikuti gestur, tanpa re-render React.";});
+["pointerup","pointercancel"].forEach(ev=>press.addEventListener(ev,()=>{pressTo(1);
+  $("#press-cap").textContent="Dilepas: kembali ke skala 1 dengan pegas di UI thread.";}));
+
+/* ===== rendering ===== */
+function renderRender(){
+  const out=$("#render-out"), cap=$("#render-cap");
+  $("#out-cart").textContent=S.cart+" item";
+  if(!S.textOk){
+    out.innerHTML='<div class="redbox"><b>REDBOX — render berhenti</b>'
+      +'String telanjang ditemukan di dalam View.<br>Teks hanya boleh hidup di dalam komponen &lt;Text&gt;.'
+      +'<br><br>rendering-text-in-text-component · CRITICAL</div>';
+    cap.textContent="Ini bukan peringatan gaya: di perangkat asli layar diganti redbox (dev) atau crash (rilis).";
+    return;
+  }
+  let stray="", cart="";
+  if(S.falsy==="and"&&S.cart===0)stray='<div class="stray">0</div>';
+  if(S.cart>0)cart='<div class="cart">Keranjang: '+S.cart+' item — siap checkout.</div>';
+  else if(S.falsy==="ternary")cart='<div class="cart">Keranjang kosong. (null ter-render: bersih)</div>';
+  out.innerHTML='<div class="result-card">'+stray+'<div class="ok"><b>Toko Contoh</b><br>'
+    +'<span style="color:#6b6b72;font-size:14px">Halaman produk, dibungkus &lt;Text&gt; dengan benar.</span></div>'+cart+'</div>';
+  cap.textContent=(S.falsy==="and"&&S.cart===0)
+    ? "Angka 0 merah di kiri atas itu bocorannya: 0 && <Text> menghasilkan 0, dan 0 ikut ter-render."
+    : (S.cart===0?"Ternary menghasilkan null saat kosong: tidak ada yang bocor.":"Isi keranjang tampil normal di kedua pola — bug && hanya muncul saat nol.");
+  updateCodebox(); updateNote();
+}
+
+/* ===== kotak kode salah/benar per tab ===== */
+const CODE={
+ feed:{
+  bad:["ScrollView + objek inline","<ScrollView>\n  {items.map(item => (\n    <Row key={item.id} data={item}\n         style={{ margin: 4 }}\n         onPress={() => open(item.id)} />\n  ))}\n</ScrollView>"],
+  good:["FlashList + primitif + callback stabil","<FlashList data={items}\n  renderItem={({ item }) => (\n    <Row title={item.title}\n      likes={item.likes}\n      style={ROW_STYLE}\n      onPress={open} />\n  )} />"]},
+ anim:{
+  bad:["Animasi layout + state","// width/top: layout ulang tiap frame\nanimate({ width: 268, top: 52 })\n\n// scroll & turunan lewat state React\nonScroll={e => setY(e.offsetY)}"],
+  good:["GPU + shared value turunan","// transform/opacity: compositor saja\nanimate({ opacity: 1,\n  transform: [{ scale: 1.16 }] })\n\nconst headerOpacity =\n  useDerivedValue(\n    () => 1 - scrollY.get() / 160)"]},
+ render:{
+  bad:["Falsy && dan string telanjang","<View>\n  Halo dunia\n  {count && <Text>{count} item</Text>}\n</View>"],
+  good:["Ternary dan Text yang benar","<View>\n  <Text>Halo dunia</Text>\n  {count > 0\n    ? <Text>{count} item</Text>\n    : null}\n</View>"]}
+};
+function updateCodebox(){
+  const c=CODE[S.tab];
+  $("#codebox").innerHTML=
+    '<div class="cb-head"><span class="tag bad">Salah</span>'+c.bad[0]+'</div><pre></pre>'
+    +'<div class="cb-head"><span class="tag good">Benar</span>'+c.good[0]+'</div><pre></pre>';
+  const pres=$("#codebox").querySelectorAll("pre");
+  pres[0].textContent=c.bad[1]; pres[1].textContent=c.good[1];
+}
+function updateNote(msg){
+  const el=$("#met-note");
+  if(msg){el.textContent=msg;return;}
+  if(S.tab==="feed")el.textContent=S.listMode==="virtual"
+    ? "Virtualisasi memasang ±"+fmt(mounted)+" node untuk "+fmt(S.count)+" item. Scroll feed-nya, lalu tekan Tick parent untuk menguji memo."
+    : "ScrollView memasang "+fmt(S.count)+" node sekaligus. Naikkan jumlah item dan rasakan render awal serta scroll-nya memberat.";
+  else if(S.tab==="anim")el.textContent=S.animMode==="gpu"
+    ? "Mode GPU: kartu bergerak lewat transform/opacity. Bandingkan p95 frame-nya dengan mode layout, apalagi dengan beban 300 node."
+    : "Mode layout: width/top berubah tiap frame dan 300 node saudara ikut dihitung ulang. Di ponsel kelas bawah selisihnya jauh lebih terasa daripada di browser desktop ini.";
+  else el.textContent="Dua rule CRITICAL: yang satu membocorkan angka 0, yang lain menghentikan render. Keduanya dicegah pola yang sangat sederhana.";
+}
+
+/* ===== kontrol umum ===== */
+function seg(id,fn){
+  const el=$(id);
+  el.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b)return;
+    el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    fn(b.dataset.v);
+  });
+}
+seg("#seg-listmode",v=>{S.listMode=v;vp.scrollTop=0;renderFeed();});
+seg("#seg-scrollmode",v=>{S.scrollMode=v;
+  if(v==="shared")updateNote("Shared value: scroll feed sekeras apa pun, penghitung header re-render tidak bergerak. Header tetap berubah gaya lewat nilai turunan.");
+  else updateNote("useState: sekarang scroll feed-nya dan perhatikan lencana oranye di header ponsel menghitung re-render.");});
+seg("#seg-animmode",v=>{S.animMode=v;
+  $("#anim-cap").textContent=v==="gpu"
+    ? "transform + opacity — compositor yang bekerja, layout diam."
+    : "width + top — layout dihitung ulang tiap frame, 300 node saudara ikut terdampak.";
+  updateNote();});
+seg("#seg-derived",v=>{S.derivedMode=v;S.reactRR=0;
+  setMet("#met-rerender","0",v==="derived"?"good":"");
+  updateNote(v==="derived"
+    ? "useDerivedValue: geser slider shared value — kartu berubah tanpa satu pun re-render React."
+    : "useState + reaction: geser slider yang sama dan hitung re-render React yang terpicu.");});
+seg("#seg-falsy",v=>{S.falsy=v;renderRender();});
+
+let countDeb=null;
+$("#rng-count").addEventListener("input",e=>{
+  S.count=+e.target.value; $("#out-count").textContent=fmt(S.count);
+  clearTimeout(countDeb); countDeb=setTimeout(()=>{vp.scrollTop=0;renderFeed();},180);
+});
+$("#sw-memo").addEventListener("change",e=>{S.memo=e.target.checked;updateNote();});
+$("#sw-callback").addEventListener("change",e=>{S.callback=e.target.checked;updateNote();});
+$("#sw-images").addEventListener("change",e=>{S.images=e.target.checked;renderFeed(false);
+  updateNote(e.target.checked
+    ? "Thumbnail 96px: decode murah, memori kecil, scroll tetap ringan."
+    : "Foto 4000px diperkecil tampilannya saja: biaya decode dan memorinya tetap ukuran penuh di tiap baris.");});
+$("#sw-load").addEventListener("change",e=>{S.load=e.target.checked;buildLoad();});
+$("#rng-cart").addEventListener("input",e=>{S.cart=+e.target.value;renderRender();});
+$("#sw-text").addEventListener("change",e=>{S.textOk=e.target.checked;renderRender();});
+
+/* ===== tab ===== */
+const TABMETA={feed:["Feed",null],anim:["Animasi","GPU · gestur · nilai turunan"],render:["Rendering","dua rule CRITICAL"]};
+function setTab(tab){
+  S.tab=tab;
+  $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false"));
+  $$(".tabbar button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false"));
+  $$("[data-panel]").forEach(p=>p.hidden=p.dataset.panel!==tab);
+  vp.style.display=tab==="feed"?"":"none";
+  $("#scr-anim").classList.toggle("on",tab==="anim");
+  $("#scr-render").classList.toggle("on",tab==="render");
+  $("#app-title").textContent=TABMETA[tab][0];
+  $("#app-title").style.fontSize="27px";
+  $("#head-rr").style.display=tab==="feed"?"":"none";
+  if(tab==="feed")renderFeed(false);
+  if(tab==="render")renderRender();
+  updateCodebox(); updateNote();
+}
+$$(".tabs button,.tabbar button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+
+/* ===== penjelajah rule ===== */
+let impFilter="ALL", query="", selected=RULES[2][0];
+function renderRules(){
+  const cats=[];
+  RULES.forEach(r=>{ if(!cats.find(c=>c.name===r[1]))cats.push({name:r[1],imp:r[2]}); });
+  let html="", shown=0;
+  cats.forEach(c=>{
+    const items=RULES.filter(r=>r[1]===c.name
+      &&(impFilter==="ALL"||r[2]===impFilter)
+      &&(!query||(r[0]+" "+r[3]+" "+r[4]).toLowerCase().includes(query)));
+    if(!items.length)return;
+    shown+=items.length;
+    html+='<div class="cat-block"><div class="cat-head"><h3>'+c.name+'</h3>'
+      +'<span class="imp '+c.imp+'">'+c.imp+'</span>'
+      +'<span class="cnt">'+items.length+' rule</span></div><div class="rule-list">'
+      +items.map(r=>'<button class="rule" type="button" data-fn="'+r[0]+'" aria-current="'+(r[0]===selected)+'">'
+        +'<span class="grow"><span class="rt">'+r[3]+'</span><span class="fn">rules/'+r[0]+'.md</span></span>'
+        +'<span class="imp '+r[2]+'">'+r[2]+'</span></button>').join("")
+      +'</div></div>';
+  });
+  $("#rule-list").innerHTML=shown?html:'<div class="empty">Tidak ada rule yang cocok. Coba kata lain, mis. “memo” atau “modal”.</div>';
+  $$("#rule-list .rule").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.fn;renderRules();renderDetail();}));
+}
+function renderDetail(){
+  const r=RULES.find(x=>x[0]===selected)||RULES[0];
+  $("#rule-detail").innerHTML=
+    '<span class="imp '+r[2]+'">'+r[2]+'</span> <span class="fn">'+r[1]+'</span>'
+    +'<h3>'+r[3]+'</h3><div class="fn">rules/'+r[0]+'.md</div>'
+    +'<p style="margin-top:10px">'+r[4]+'</p>'
+    +'<div class="codebox"><div class="cb-head"><span class="tag bad">Salah</span></div><pre></pre>'
+    +'<div class="cb-head"><span class="tag good">Benar</span></div><pre></pre></div>'
+    +'<p class="note">Ringkasan orisinal CSL. Contoh salah/benar di atas ilustrasi pola, bukan salinan berkas sumber.</p>';
+  const pres=$("#rule-detail").querySelectorAll("pre");
+  pres[0].textContent=r[5]; pres[1].textContent=r[6];
+}
+$("#chips").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  impFilter=b.dataset.imp;
+  $$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  renderRules();
+});
+$("#rule-search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderRules();});
+
+/* ===== mulai ===== */
+renderFeed();
+drawGraph();
+if(["#anim","#render"].includes(location.hash))setTab(location.hash.slice(1));
+renderRules();
+renderDetail();
+updateCodebox();
+</script>
+</body>
+</html>

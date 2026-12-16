@@ -1,126 +1,540 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sidebar Polish — demo CSL</title><style>
-:root{--paper:#eef2f5;--ink:#14202b;--acc:#1d6fb8;--acc2:#7fd1f0;--card:#ffffff;--line:#c9d6e0;--mut:#54687a;--stage:#0a1f33;--stageink:#eaf4fc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar Polish — 5 knob, satu spine (demo CSL)</title>
+<style>
+:root{
+  --paper:#ececea; --panel:#fbfbfa; --ink:#1b1b1f; --mut:#6a6a72; --line:#dcdcd6;
+  --acc:#4f46e5; --acc-soft:#e6e5fb; --ok:#16794c; --ok-soft:#e2f2e9;
+  --bad:#b3382e; --bad-soft:#f9e8e5; --guide:#e11d78;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+a{color:var(--acc)}
+svg.ic{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+header.page{max-width:1280px;margin:auto;padding:22px 24px 4px}
 .cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
-</style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>Sidebar Polish</h1><p class="sub">Memoles dan menyelaraskan sidebar aplikasi dengan sistem token parametrik: 5 knob dasar, matematika spine cermin turunan, ritme header/top-bar bersama, baris saling menyentuh, dan gerak lipat seksi yang crisp. [VERIFIED frontmatter + aturan sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">5 knob parametrik · spine cermin · ritme band</div>
-<h2>Proyek</h2>
-
-<div class="shell" id="target"><div class="side"><div class="srow"><i>⌂</i><span class="lbl">Beranda</span></div><div class="srow act"><i>▤</i><span class="lbl">Proyek</span></div><div class="srow"><i>◔</i><span class="lbl">Analitik</span></div><div class="srow"><i>✉</i><span class="lbl">Pesan</span></div><div class="srow"><i>⚙</i><span class="lbl">Pengaturan</span></div></div><div class="mainv"><h4>Proyek</h4><div class="skel" style="width:82%"></div><div class="skel" style="width:64%"></div><div class="skel" style="width:73%"></div><p style="color:#6b6252;font-size:14px;line-height:1.55">Lima knob dasar (mis. --sb-row 32px default, lebar 240px) menurunkan semua token: spine vertikal cermin, baris saling menyentuh (gap 0px), header dan top-bar berbagi garis tengah --sb-band.</p></div></div>
-<div class="controls"><button id="toggle" type="button" data-cls="mini" aria-pressed="false">Uji kepadatan baris</button><span class="readout" id="readout"></span></div>
-</section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Definisikan hanya lima angka mentah di root sidebar</li><li>Turunkan semua dimensi dari knob itu</li><li>Spine cermin: ikon dan label sejajar matematis</li><li>Baris gap 0px; spasi seksi yang memisahkan grup</li><li>Verifikasi checklist alignment</li></ol>
-<div class="note"><b>Contoh pakai.</b> Mengubah --sb-row dari 32px ke 28px membuat seluruh sidebar rapat tanpa merusak alignment.</div>
-<div class="note"><b>Deviasi demo.</b> Demo menunjukkan shell sidebar-nya; matematika token lengkap ada di dossier.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/sidebar-polish">github.com/julianromli/ai-skills/skills/sidebar-polish</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/sidebar-polish.md.</footer>
+.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);
+  border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+h1{font-size:clamp(26px,3.6vw,40px);margin:8px 0 6px;line-height:1.08;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:920px;line-height:1.55;margin:0}
+.sub code{font:12.5px ui-monospace,monospace;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+main{max-width:1280px;margin:auto;padding:18px 24px 8px;display:grid;
+  grid-template-columns:minmax(0,1fr) 348px;gap:20px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}header.page,main,footer{padding-left:14px;padding-right:14px}}
+/* Token di shell (bukan root sidebar) supaya top-bar mewarisi --sb-band (resep §2). */
+.shell{
+  --sidebar-width:240px; --sb-pad:8px; --sb-icon:16px; --sb-gap:8px; --sb-row:32px; --sb-radius:6px;
+  --sb-inset:calc((var(--sb-row) - var(--sb-icon)) / 2);
+  --sb-spine:calc(var(--sb-pad) + var(--sb-row) / 2);
+  --sb-band:calc(var(--sb-row) + 2 * var(--sb-pad));
+  --sb-nudge:calc(var(--sb-icon) / 16);
+  --sb-section:calc(var(--sb-row) / 2);
+  --sb-label:calc(var(--sb-row) - var(--sb-pad));
+  --sidebar-width-icon:calc(var(--sb-row) + 2 * var(--sb-pad));
+  --text-x:calc(var(--sb-spine) + var(--sb-icon) / 2 + var(--sb-gap));
+  --right-x:calc(var(--sidebar-width) - var(--sb-spine));
+  position:relative;display:flex;height:648px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(27,27,31,.13);
+}
+@media(max-width:640px){.shell{height:600px}}
+.sidebar{width:var(--sidebar-width);flex:0 0 auto;background:#f7f7f5;box-shadow:inset -1px 0 0 var(--line); /* bukan border: lebar konten harus persis 240px */
+  display:flex;flex-direction:column;min-height:0;
+  transition:width 200ms cubic-bezier(0.23,1,0.32,1)}
+.shell.collapsed .sidebar{width:var(--sidebar-width-icon)}
+.sb-header{position:relative;height:var(--sb-band);padding:var(--sb-pad);flex:0 0 auto;transition:height .25s ease}
+.brand{display:flex;align-items:center;gap:var(--sb-gap);height:100%;
+  padding-left:var(--sb-inset);max-width:calc(100% - var(--sb-row) - var(--sb-gap));
+  transition:opacity 150ms ease-out}
+.shell.collapsed .brand{opacity:0}
+.monogram{width:var(--sb-icon);height:var(--sb-icon);flex:0 0 var(--sb-icon);
+  border-radius:calc(var(--sb-icon) / 4);background:var(--acc);color:#fff;
+  display:grid;place-items:center;font-weight:700;line-height:1;font-size:calc(var(--sb-icon) * 0.625)}
+.brand b{font-size:13.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:var(--sb-row);height:var(--sb-row);flex:0 0 var(--sb-row);
+  border-radius:var(--sb-radius);display:grid;place-items:center;color:var(--mut);
+  transition:background-color .15s,color .15s,border-radius .25s}
+.icon-btn:hover{background:#ececea;color:var(--ink)}
+.icon-btn .glyph{width:var(--sb-icon);height:var(--sb-icon)}
+.collapse-btn{position:absolute;top:var(--sb-pad);left:calc(100% - var(--sb-pad) - var(--sb-row))}
+.nav-scroll{flex:1;min-height:0;overflow-x:clip;overflow-y:auto;
+  padding-inline:var(--sb-pad);padding-top:max(0px,calc(var(--sb-section) - var(--sb-pad)));
+  padding-bottom:var(--sb-pad);display:flex;flex-direction:column;gap:var(--sb-section);transition:gap .25s ease}
+.group{display:flex;flex-direction:column;gap:0;transition:gap .25s ease}
+.heading{height:var(--sb-label);flex:0 0 auto;display:flex;align-items:center;width:100%;text-align:left;
+  padding-left:calc(var(--sb-inset) + var(--sb-nudge));padding-right:var(--sb-inset);
+  color:var(--mut);transition:padding-left .25s ease}
+.heading .htext{font:700 11px/1 system-ui;letter-spacing:.09em;text-transform:uppercase;
+  white-space:nowrap;transition:opacity 150ms ease-out}
+.heading .chev{margin-left:auto;width:var(--sb-icon);height:var(--sb-icon);flex:0 0 var(--sb-icon);
+  transition:transform 200ms cubic-bezier(0.23,1,0.32,1),opacity 150ms ease-out}
+@media(hover:hover){.heading .chev{opacity:0}.heading:hover .chev,.heading:focus-visible .chev{opacity:1}}
+.group.closed .chev{transform:rotate(-90deg);opacity:1}
+.shell.collapsed .heading .htext,.shell.collapsed .heading .chev{opacity:0}
+.fold{display:flex;flex-direction:column;overflow:hidden;transition:gap .25s ease}
+.group.closed .fold{height:0!important;opacity:0;
+  transition:height 150ms cubic-bezier(0.32,0.72,0,1),opacity 150ms cubic-bezier(0.32,0.72,0,1)}
+.group:not(.closed) .fold{transition:height 200ms cubic-bezier(0.32,0.72,0,1),opacity 200ms cubic-bezier(0.32,0.72,0,1)}
+.row{position:relative;width:100%;height:var(--sb-row);flex:0 0 auto;display:flex;align-items:center;
+  gap:var(--sb-gap);padding-inline:var(--sb-inset);padding-block:0;border-radius:var(--sb-radius);
+  white-space:nowrap;overflow:hidden;text-align:left;color:#33333a;
+  transition:background-color .15s,color .15s,border-radius .25s}
+.row:hover{background:#ececea}
+.row.active{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.row .ibox{width:var(--sb-icon);height:var(--sb-icon);flex:0 0 var(--sb-icon);display:grid;place-items:center}
+.swatch{width:calc(var(--sb-icon) * 0.875);height:calc(var(--sb-icon) * 0.875);border-radius:calc(var(--sb-icon) / 4)}
+.row .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;transition:opacity 150ms ease-out}
+.shell.collapsed .row .lbl{opacity:0}
+.row.has-count{padding-right:calc(var(--sb-inset) + var(--sb-icon) + var(--sb-gap))}
+.count{position:absolute;right:var(--sb-inset);top:50%;translate:0 -50%;
+  width:var(--sb-icon);text-align:center;font:600 11.5px ui-monospace,monospace;
+  font-variant-numeric:tabular-nums;color:var(--mut);transition:all .2s ease}
+.row.active .count{color:var(--acc)}
+.shell.collapsed .count{width:7px;height:7px;border-radius:50%;background:var(--acc);
+  color:transparent;font-size:0;right:auto;
+  left:calc(var(--sb-inset) + var(--sb-icon) - 4px);
+  top:calc((var(--sb-row) - var(--sb-icon)) / 2 - 3px);translate:none}
+.sb-footer{height:var(--sb-band);padding:var(--sb-pad);flex:0 0 auto;border-top:1px solid var(--line);transition:height .25s ease}
+.foot-row{display:flex;align-items:center;height:100%;
+  padding-left:calc(var(--sb-inset) - var(--sb-icon) / 4);
+  gap:calc(var(--sb-gap) - var(--sb-icon) / 4)}
+.avatar{width:calc(var(--sb-icon) * 1.5);height:calc(var(--sb-icon) * 1.5);
+  flex:0 0 calc(var(--sb-icon) * 1.5);border-radius:50%;background:#0f766e;color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:11px;line-height:1}
+.foot-row .who{min-width:0;transition:opacity 150ms ease-out}
+.foot-row .who b{display:block;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot-row .who small{display:block;color:var(--mut);font-size:11px;line-height:1.2;white-space:nowrap}
+.foot-row .icon-btn{margin-left:auto;transition:opacity 150ms ease-out,background-color .15s,border-radius .25s}
+.shell.collapsed .foot-row .who,.shell.collapsed .foot-row .icon-btn{opacity:0;pointer-events:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:var(--sb-band);padding-inline:var(--sb-pad);flex:0 0 auto;
+  display:flex;align-items:center;gap:var(--sb-gap);border-bottom:1px solid var(--line);transition:height .25s ease}
+.topbar h2{font-size:15px;margin:0;padding-left:var(--sb-inset);letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.content{flex:1;overflow-y:auto;padding:20px;min-width:0}
+.content h3{margin:0 0 4px;font-size:19px;letter-spacing:-.015em}
+.content p.lede{color:var(--mut);margin:0 0 16px;max-width:560px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);min-width:0}
+.card small{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.card b{display:block;font-size:24px;letter-spacing:-.02em;margin:2px 0}
+.card span{color:var(--mut);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;
+  padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #efefea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600}
+.pill.run{background:var(--acc-soft);color:var(--acc)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+@media(max-width:640px){.content{padding:14px}td:nth-child(3),th:nth-child(3){display:none}
+.cards{grid-template-columns:1fr}.content p.lede{font-size:13px}
+.topbar .icon-btn:last-child{display:none}.topbar h2{font-size:13.5px}
+table{font-size:12.5px}td,th{padding:8px 6px}}
+.guides{position:absolute;inset:0;pointer-events:none;z-index:5}
+.guides i{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--guide);opacity:.75}
+.guides i.mid{left:0;right:0;height:0;width:auto;border-left:0;
+  border-top:1px dashed var(--guide);top:calc(var(--sb-band) / 2)}
+.guides em{position:absolute;top:4px;transform:translateX(4px);font:700 10px ui-monospace,monospace;
+  font-style:normal;color:var(--guide);background:rgba(255,255,255,.85);padding:0 3px;border-radius:3px}
+.guides .g-spine{left:var(--sb-spine)} .guides .g-text{left:var(--text-x)} .guides .g-right{left:var(--right-x)}
+.guides em.g-spine{top:auto;bottom:4px}
+.shell:not(.show-guides) .guides{display:none}
+.shell.collapsed .g-text,.shell.collapsed .g-right{display:none}
+/* Mode "sebelum": offset rusak per elemen supaya checklist terukur benar-benar gagal. */
+[data-spine],[data-label],[data-right]{transition:transform .25s ease}
+.shell.b1 [data-spine]{transform:translateX(var(--bx,0px))}
+.shell.b2 [data-label]{transform:translateX(var(--lx,0px))}
+.shell.b2 .heading{padding-left:calc(var(--sb-inset) + var(--sb-icon) + var(--sb-gap))}
+.shell.b3 [data-right]{transform:translateX(var(--rx,0px))}
+.shell.b4 .fold{gap:6px} .shell.b4 .nav-scroll{gap:6px}
+.shell.b5 .sb-header{height:calc(var(--sb-band) + 12px)}
+.shell.b5 .topbar{height:calc(var(--sb-band) - 10px)}
+.shell.b5 .sb-footer{height:calc(var(--sb-band) - 6px)}
+.shell.b5 .row{border-radius:99px}
+.shell.b5 .icon-btn{border-radius:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel + .panel{margin-top:16px}
+.panel h3{margin:0 0 4px;font:700 12px ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--acc)}
+.panel .hint{color:var(--mut);font-size:12.5px;margin:0 0 12px;line-height:1.5}
+.master{display:flex;gap:8px;margin-bottom:14px}
+.master button{flex:1;padding:9px 10px;border-radius:9px;border:1.5px solid var(--acc);font-weight:600;font-size:13px}
+.master button.fill{background:var(--acc);color:#fff}
+.master button:not(.fill){color:var(--acc)}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #efefea}
+.rule .txt{flex:1;min-width:0}
+.rule b{font-size:13.5px;display:block}
+.rule span{color:var(--mut);font-size:12.5px;line-height:1.45;display:block}
+.rule .state{font:700 10.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.rule.on .state{color:var(--ok)} .rule:not(.on) .state{color:var(--bad)}
+.switch{position:relative;width:44px;height:24px;flex:0 0 44px;border-radius:99px;background:#cfcfc8;transition:background .2s;margin-top:2px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.switch[aria-checked="true"]{background:var(--ok)}
+.switch[aria-checked="true"]::after{left:23px}
+.knob{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:10px;padding:7px 0}
+.knob label{font:600 12.5px ui-monospace,monospace}
+.knob output{font:700 12.5px ui-monospace,monospace;text-align:right}
+.knob input[type=range]{width:100%;accent-color:var(--acc);min-width:0}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}
+.seg button{flex:1;padding:7px 2px;font:600 12px ui-monospace,monospace;color:var(--mut);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.derived{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;
+  background:#f4f4f1;border:1px solid #e8e8e2;border-radius:10px;padding:12px 14px;font:12.5px ui-monospace,monospace}
+.derived b{float:right}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toggles button{padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:13px;background:#fff}
+.toggles button[aria-pressed="true"]{border-color:var(--guide);color:var(--guide)}
+.check{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #efefea;font-size:13px}
+.check li:first-child{border-top:0}
+.check .mark{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-weight:800;background:var(--ok-soft);color:var(--ok)}
+.check li.fail .mark{background:var(--bad-soft);color:var(--bad)}
+.check .val{display:block;color:var(--mut);font:12px ui-monospace,monospace;margin-top:1px}
+.note{font-size:13px;line-height:1.6;color:var(--mut)}
+.note b{color:var(--ink)}
+footer{max-width:1280px;margin:auto;padding:10px 24px 34px;color:var(--mut);font-size:13px;line-height:1.65}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="page">
+  <span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
+  <h1>Sidebar Polish</h1>
+  <p class="sub">App shell nyata yang dibangun dari lima knob saja —
+  <code>--sb-pad</code> <code>--sb-icon</code> <code>--sb-gap</code> <code>--sb-row</code> <code>--sb-radius</code> —
+  dan semua dimensi lain diturunkan dengan <code>calc()</code>. Matikan tiap aturan untuk melihat
+  keadaan <b>sebelum</b> dipoles, nyalakan lagi untuk <b>sesudah</b>; checklist di kanan diukur
+  langsung dari DOM, bukan diklaim. Garis putus merah muda = spine, tepi label, spine kanan, dan garis tengah band.</p>
+</header>
+<main>
+  <section class="shell show-guides" id="shell" aria-label="Demo app shell dengan sidebar terpolish">
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-header">
+        <div class="brand">
+          <span class="monogram" data-spine style="--bx:-5px">R</span>
+          <b data-label style="--lx:6px">Ruang Kerja</b>
+        </div>
+        <button class="icon-btn collapse-btn" id="collapseBtn" type="button" data-right style="--rx:-7px"
+          aria-expanded="true" aria-label="Ciutkan sidebar ke rail ikon" title="Ciutkan / bentangkan">
+          <span class="glyph"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg></span>
+        </button>
+      </div>
+      <nav class="nav-scroll" aria-label="Navigasi utama">
+        <div class="group" id="groupMain">
+          <button class="heading" type="button" data-fold="groupMain" aria-expanded="true">
+            <span class="htext">Utama</span>
+            <span class="chev" data-right style="--rx:6px"><svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="fold">
+            <button class="row active" type="button">
+              <span class="ibox" data-spine style="--bx:4px"><svg class="ic" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span>
+              <span class="lbl" data-label style="--lx:-4px">Beranda</span>
+            </button>
+            <button class="row has-count" type="button">
+              <span class="ibox" data-spine style="--bx:-4px"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span class="lbl" data-label style="--lx:7px">Kotak masuk</span>
+              <span class="count" data-right style="--rx:-6px">4</span>
+            </button>
+            <button class="row" type="button">
+              <span class="ibox" data-spine style="--bx:6px"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+              <span class="lbl" data-label style="--lx:-7px">Kalender</span>
+            </button>
+            <button class="row has-count" type="button">
+              <span class="ibox" data-spine style="--bx:-6px"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+              <span class="lbl" data-label style="--lx:3px">Laporan keuangan kuartal berjalan</span>
+              <span class="count" data-right style="--rx:5px">12</span>
+            </button>
+          </div>
+        </div>
+        <div class="group" id="groupProj">
+          <button class="heading" type="button" data-fold="groupProj" aria-expanded="true">
+            <span class="htext">Proyek</span>
+            <span class="chev" data-right style="--rx:-5px"><svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="fold">
+            <button class="row" type="button">
+              <span class="ibox" data-spine style="--bx:5px"><span class="swatch" style="background:#4f46e5"></span></span>
+              <span class="lbl" data-label style="--lx:-5px">Gateway MCP</span>
+            </button>
+            <button class="row" type="button">
+              <span class="ibox" data-spine style="--bx:-3px"><span class="swatch" style="background:#0f766e"></span></span>
+              <span class="lbl" data-label style="--lx:5px">Klien desktop</span>
+            </button>
+            <button class="row has-count" type="button">
+              <span class="ibox" data-spine style="--bx:3px"><span class="swatch" style="background:#d97706"></span></span>
+              <span class="lbl" data-label style="--lx:-3px">Video motion</span>
+              <span class="count" data-right style="--rx:-4px">3</span>
+            </button>
+          </div>
+        </div>
+        <div class="group" id="groupSys">
+          <button class="heading" type="button" data-fold="groupSys" aria-expanded="true">
+            <span class="htext">Sistem</span>
+            <span class="chev" data-right style="--rx:7px"><svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="fold">
+            <button class="row" type="button">
+              <span class="ibox" data-spine style="--bx:-5px"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+              <span class="lbl" data-label style="--lx:6px">Server</span>
+            </button>
+            <button class="row" type="button">
+              <span class="ibox" data-spine style="--bx:4px"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+              <span class="lbl" data-label style="--lx:-6px">Pengaturan</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+      <div class="sb-footer">
+        <div class="foot-row">
+          <span class="avatar" data-spine style="--bx:6px">M</span>
+          <span class="who" data-label style="--lx:-5px"><b>Maringai</b><small>Admin workspace</small></span>
+          <button class="icon-btn" type="button" data-right style="--rx:6px" aria-label="Pengaturan akun" title="Pengaturan akun">
+            <span class="glyph"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+    <div class="main">
+      <div class="topbar" id="topbar">
+        <h2>Beranda</h2>
+        <span class="spacer"></span>
+        <button class="icon-btn" type="button" aria-label="Cari" title="Cari">
+          <span class="glyph"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Buat baru" title="Buat baru">
+          <span class="glyph"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+      </div>
+      <div class="content">
+        <h3>Ringkasan workspace</h3>
+        <p class="lede">Top-bar ini berbagi tinggi <span class="mono">--sb-band</span> yang sama dengan
+        header dan footer sidebar, jadi garis tengahnya selalu segaris — ubah <span class="mono">--sb-row</span>
+        dan ketiganya bergerak bersama.</p>
+        <div class="cards">
+          <div class="card"><small>Proyek aktif</small><b>7</b><span>2 selesai pekan ini</span></div>
+          <div class="card"><small>Tugas terbuka</small><b>23</b><span>4 jatuh tempo hari ini</span></div>
+          <div class="card"><small>Uptime server</small><b>99,9%</b><span>30 hari terakhir</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Proyek</th><th>Status</th><th>Diperbarui</th></tr></thead>
+          <tbody>
+            <tr><td>Gateway MCP</td><td><span class="pill run">Berjalan</span></td><td>Hari ini</td></tr>
+            <tr><td>Klien desktop</td><td><span class="pill run">Berjalan</span></td><td>Kemarin</td></tr>
+            <tr><td>Video motion</td><td><span class="pill done">Selesai</span></td><td>Pekan lalu</td></tr>
+            <tr><td>Dokumentasi</td><td><span class="pill done">Selesai</span></td><td>Pekan lalu</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="guides" aria-hidden="true">
+      <i class="g-spine"></i><em class="g-spine" id="tagSpine">spine 24</em>
+      <i class="g-text"></i><em class="g-text" id="tagText">textX 40</em>
+      <i class="g-right"></i><em class="g-right" id="tagRight">216</em>
+      <i class="mid"></i>
+    </div>
+  </section>
+  <div>
+    <section class="panel">
+      <h3>Lima aturan alignment</h3>
+      <p class="hint">Tiap saklar mematikan satu aturan (keadaan sebelum dipoles) tanpa menyentuh
+      aturan lain. Checklist di bawah mengukur ulang DOM sesudahnya.</p>
+      <div class="master">
+        <button type="button" id="allBefore">Semua sebelum</button>
+        <button type="button" id="allAfter" class="fill">Semua sesudah</button>
+      </div>
+      <div id="rules"></div>
+    </section>
+    <section class="panel">
+      <h3>Lima knob dasar</h3>
+      <p class="hint">Hanya lima angka mentah ini yang ditulis; sisanya turunan
+      <span class="mono">calc()</span>. Lebar sidebar konstanta layout 240px. --sb-row: 28 rapat, 32 default, 40 lega.</p>
+      <div class="knob"><label>--sb-row</label>
+        <div class="seg" id="rowSeg" role="group" aria-label="Tinggi baris">
+          <button type="button" data-row="28" aria-pressed="false" title="28px rapat">28</button>
+          <button type="button" data-row="32" aria-pressed="true" title="32px default">32</button>
+          <button type="button" data-row="40" aria-pressed="false" title="40px lega">40</button>
+        </div><output id="oRow">32px</output></div>
+      <div class="knob"><label for="kPad">--sb-pad</label>
+        <input type="range" id="kPad" min="4" max="16" step="2" value="8"><output id="oPad">8px</output></div>
+      <div class="knob"><label for="kIcon">--sb-icon</label>
+        <input type="range" id="kIcon" min="12" max="20" step="2" value="16"><output id="oIcon">16px</output></div>
+      <div class="knob"><label for="kGap">--sb-gap</label>
+        <input type="range" id="kGap" min="4" max="14" step="1" value="8"><output id="oGap">8px</output></div>
+      <div class="knob"><label for="kRadius">--sb-radius</label>
+        <input type="range" id="kRadius" min="0" max="14" step="1" value="6"><output id="oRadius">6px</output></div>
+      <div class="derived" id="derived"></div>
+      <div class="toggles">
+        <button type="button" id="guideBtn" aria-pressed="true">Garis ukur</button>
+        <button type="button" id="collapseBtn2" aria-pressed="false">Ciutkan ke rail ikon</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h3>Checklist verifikasi — terukur</h3>
+      <p class="hint">Diukur dari <span class="mono">getBoundingClientRect()</span> elemen nyata
+      relatif tepi kiri sidebar, setiap saklar/knob berubah.</p>
+      <ul class="check" id="check"></ul>
+    </section>
+    <section class="panel">
+      <h3>Beda dari collapsible-sidebar</h3>
+      <p class="note">Demo gelombang 4 (<span class="mono">collapsible-sidebar</span>) membahas
+      <b>mekanika fade label</b> dan a11y rail. Demo ini membahas <b>matematika alignment</b>:
+      spine, tepi label, cermin kanan, baris menyentuh, dan ritme band. Collapse di sini hanya
+      bukti §6 sumber: lebar berubah, ikon tidak bergeser dari spine, tombol mendarat di spine,
+      count menjadi titik, heading memudar tapi tingginya tetap.</p>
+      <p class="note"><b>Gerak (§4):</b> hover hanya warna; lipat seksi 200ms buka / 150ms tutup
+      <span class="mono">cubic-bezier(0.32,0.72,0,1)</span>; chevron berputar −90°→0° 200ms dan
+      muncul saat hover; lebar rail 200ms <span class="mono">cubic-bezier(0.23,1,0.32,1)</span>;
+      <span class="mono">prefers-reduced-motion</span> dihormati. Coba klik heading “Proyek”.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/sidebar-polish">github.com/julianromli/ai-skills/skills/sidebar-polish</a>
+  (SKILL.md dibaca 2026-12-16; kredit di dalamnya untuk @Nil_phy_dreamer dan @karrisaarinen).
+  Tidak ada lisensi eksplisit di repo sumber, jadi entri ini ringkasan orisinal berbahasa Indonesia
+  + demo implementasi sendiri; yang disalin persis hanya istilah teknis dan angka parameter.
+  Dossier: <span class="mono">research/sidebar-polish.md</span>.
+</footer>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const shell=$('#shell'), sidebar=$('#sidebar');
+const RULES=[
+ {cls:'b1',name:'1 · Satu spine ikon',desc:'Monogram, ikon nav, swatch, dan avatar berpusat di --sb-spine = pad + row/2.'},
+ {cls:'b2',name:'2 · Satu tepi label',desc:'Semua label mulai di textX yang sama; heading sejajar tepi kiri kolom ikon (+nudge 1px).'},
+ {cls:'b3',name:'3 · Kanan cermin kiri',desc:'Count, chevron, dan tombol trailing berpusat di rightItemX = lebar − spine.'},
+ {cls:'b4',name:'4 · Baris menyentuh',desc:'Gap 0px antarbaris segrup; --sb-section yang memisahkan grup.'},
+ {cls:'b5',name:'5 · Band & radius bersama',desc:'Header, footer, top-bar setinggi --sb-band; satu --sb-radius untuk semua kontrol.'},
+];
+const rulesEl=$('#rules');
+RULES.forEach((r,i)=>{
+  const div=document.createElement('div');div.className='rule on';div.id='rule'+i;
+  div.innerHTML='<div class="txt"><b>'+r.name+'</b><span>'+r.desc+'</span>'+
+    '<span class="state">Sesudah — aturan aktif</span></div>'+
+    '<button class="switch" type="button" role="switch" aria-checked="true" aria-label="'+r.name+'"></button>';
+  rulesEl.appendChild(div);
+  div.querySelector('.switch').addEventListener('click',()=>{
+    const on=div.classList.toggle('on');
+    div.querySelector('.switch').setAttribute('aria-checked',on);
+    div.querySelector('.state').textContent=on?'Sesudah — aturan aktif':'Sebelum — aturan mati';
+    shell.classList.toggle(r.cls,!on); applyKnobs();
+  });
+});
+function setAll(on){
+  RULES.forEach((r,i)=>{
+    const div=$('#rule'+i); div.classList.toggle('on',on);
+    div.querySelector('.switch').setAttribute('aria-checked',on);
+    div.querySelector('.state').textContent=on?'Sesudah — aturan aktif':'Sebelum — aturan mati';
+    shell.classList.toggle(r.cls,!on);
+  });
+  applyKnobs();
+}
+$('#allBefore').addEventListener('click',()=>setAll(false));
+$('#allAfter').addEventListener('click',()=>setAll(true));
+const knobs={row:32,pad:8,icon:16,gap:8,radius:6};
+function applyKnobs(){
+  shell.style.setProperty('--sb-row',knobs.row+'px');
+  shell.style.setProperty('--sb-pad',knobs.pad+'px');
+  shell.style.setProperty('--sb-icon',knobs.icon+'px');
+  shell.style.setProperty('--sb-gap',knobs.gap+'px');
+  shell.style.setProperty('--sb-radius',knobs.radius+'px');
+  const inset=(knobs.row-knobs.icon)/2, spine=knobs.pad+knobs.row/2,
+        textX=spine+knobs.icon/2+knobs.gap, rightX=240-spine,
+        band=knobs.row+2*knobs.pad, section=knobs.row/2,
+        label=knobs.row-knobs.pad, rail=knobs.row+2*knobs.pad;
+  const f=n=>Number.isInteger(n)?n:n.toFixed(1);
+  $('#derived').innerHTML=
+    '<span>--sb-inset <b>'+f(inset)+'px</b></span><span>--sb-spine <b>'+f(spine)+'px</b></span>'+
+    '<span>textX <b>'+f(textX)+'px</b></span><span>rightItemX <b>'+f(rightX)+'px</b></span>'+
+    '<span>--sb-band <b>'+f(band)+'px</b></span><span>--sb-section <b>'+f(section)+'px</b></span>'+
+    '<span>--sb-label <b>'+f(label)+'px</b></span><span>rail ikon <b>'+f(rail)+'px</b></span>';
+  $('#tagSpine').textContent='spine '+f(spine);
+  $('#tagText').textContent='textX '+f(textX);
+  $('#tagRight').textContent=f(rightX);
+  $$('.fold').forEach(fold=>{ if(!fold.parentElement.classList.contains('closed'))
+    fold.style.height=(fold.querySelectorAll('.row').length*knobs.row + (shell.classList.contains('b4')?6*(fold.querySelectorAll('.row').length-1):0))+'px'; });
+  scheduleMeasure();
+}
+$$('#rowSeg button').forEach(b=>b.addEventListener('click',()=>{
+  knobs.row=+b.dataset.row;
+  $$('#rowSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#oRow').textContent=knobs.row+'px'; applyKnobs();
+}));
+[['kPad','pad','oPad'],['kIcon','icon','oIcon'],['kGap','gap','oGap'],['kRadius','radius','oRadius']]
+.forEach(([id,key,out])=>{
+  $('#'+id).addEventListener('input',e=>{
+    knobs[key]=+e.target.value; $('#'+out).textContent=knobs[key]+'px'; applyKnobs();
+  });
+});
+$$('[data-fold]').forEach(h=>{
+  const group=document.getElementById(h.dataset.fold), fold=group.querySelector('.fold');
+  fold.style.height=fold.scrollHeight+'px';
+  h.addEventListener('click',()=>{
+    const closed=group.classList.toggle('closed');
+    h.setAttribute('aria-expanded',!closed);
+    if(!closed){fold.style.height='0px';requestAnimationFrame(()=>{fold.style.height=fold.scrollHeight+'px';});}
+    scheduleMeasure();
+  });
+});
+function setCollapsed(c){
+  shell.classList.toggle('collapsed',c);
+  $('#collapseBtn').setAttribute('aria-expanded',!c);
+  $('#collapseBtn2').setAttribute('aria-pressed',c);
+  $('#collapseBtn2').textContent=c?'Bentangkan sidebar':'Ciutkan ke rail ikon';
+  scheduleMeasure();
+}
+$('#collapseBtn').addEventListener('click',()=>setCollapsed(!shell.classList.contains('collapsed')));
+$('#collapseBtn2').addEventListener('click',()=>setCollapsed(!shell.classList.contains('collapsed')));
+$('#guideBtn').addEventListener('click',e=>{
+  const on=shell.classList.toggle('show-guides');
+  e.currentTarget.setAttribute('aria-pressed',on);
+});
+let measureTimer=null;
+function scheduleMeasure(){clearTimeout(measureTimer);measureTimer=setTimeout(measure,300);}
+function measure(){
+  const sb=sidebar.getBoundingClientRect();
+  const rel=el=>{const r=el.getBoundingClientRect();return{left:r.left-sb.left,cx:r.left-sb.left+r.width/2};};
+  const spread=a=>Math.max(...a)-Math.min(...a);
+  const f=n=>(Math.round(n*10)/10).toString().replace('.',',');
+  const collapsed=shell.classList.contains('collapsed');
+  const spineXs=$$('[data-spine]').map(el=>rel(el).cx);
+  const labelXs=$$('[data-label]').map(el=>rel(el).left);
+  const rightXs=$$('[data-right]').map(el=>rel(el).cx);
+  const rows=$$('#groupMain .row');
+  const gap=rows.length>1?rows[1].getBoundingClientRect().top-rows[0].getBoundingClientRect().bottom:0;
+  const headMid=$('.sb-header').getBoundingClientRect();
+  const topMid=$('#topbar').getBoundingClientRect();
+  const midDiff=Math.abs((headMid.top+headMid.height/2)-(topMid.top+topMid.height/2));
+  const items=[
+    {ok:spread(spineXs)<0.6,t:'Semua ikon, monogram, avatar di satu spine',
+     v:'pusat X '+f(Math.min(...spineXs))+'–'+f(Math.max(...spineXs))+'px · sebaran '+f(spread(spineXs))+'px'},
+    {ok:collapsed||spread(labelXs)<0.6,t:'Semua label mulai di textX yang sama',
+     v:collapsed?'rail: label memudar di tempat, tidak diukur':'tepi kiri '+f(Math.min(...labelXs))+'–'+f(Math.max(...labelXs))+'px · sebaran '+f(spread(labelXs))+'px'},
+    {ok:collapsed?Math.abs(rel($('#collapseBtn')).cx-spineXs[0])<0.6:spread(rightXs)<0.6,
+     t:collapsed?'Tombol collapse mendarat di spine':'Trailing (count, chevron, tombol) di rightItemX',
+     v:collapsed?'pusat tombol '+f(rel($('#collapseBtn')).cx)+'px = spine '+f(spineXs[0])+'px'
+                :'pusat X '+f(Math.min(...rightXs))+'–'+f(Math.max(...rightXs))+'px · sebaran '+f(spread(rightXs))+'px'},
+    {ok:Math.abs(gap)<0.6,t:'Baris segrup gap 0px, grup dipisah --sb-section',
+     v:'gap antarbaris terukur '+f(gap)+'px'},
+    {ok:midDiff<0.6,t:'Garis tengah header = garis tengah top-bar (--sb-band/2)',
+     v:'selisih garis tengah '+f(midDiff)+'px · band '+f(headMid.height)+'px vs top-bar '+f(topMid.height)+'px'},
+    {ok:collapsed?Math.abs(sb.width-(knobs.row+2*knobs.pad))<0.6:true,
+     t:collapsed?'Lebar rail = row + 2·pad, baris jadi kotak row×row':'Ganti --sb-row 28/32/40: kelima invarian tetap utuh',
+     v:collapsed?'lebar rail terukur '+f(sb.width)+'px':'row '+knobs.row+'px · spine '+f(knobs.pad+knobs.row/2)+'px · tanpa override manual'},
+  ];
+  $('#check').innerHTML=items.map(it=>
+    '<li class="'+(it.ok?'':'fail')+'"><span class="mark">'+(it.ok?'✓':'✕')+'</span>'+
+    '<span>'+it.t+'<span class="val">'+it.v+'</span></span></li>').join('');
+}
+window.addEventListener('resize',scheduleMeasure);
+applyKnobs(); measure();
+</script>
+</body>
+</html>

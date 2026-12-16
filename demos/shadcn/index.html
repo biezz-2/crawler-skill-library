@@ -1,126 +1,1081 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>shadcn — demo CSL</title><style>
-:root{--paper:#f5efe3;--ink:#1a1712;--acc:#c2410c;--acc2:#e9b44c;--card:#fffaf0;--line:#d8cdb4;--mut:#6b6252;--stage:#131720;--stageink:#f4f1e8}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1180px;margin:auto;padding:20px 28px}header{padding-bottom:2px}
-.cat{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
-.badge{font:600 11px ui-monospace,monospace;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:3px 10px;margin-left:10px;white-space:nowrap}
-h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,44px);margin:8px 0 6px;line-height:1.05}
-.sub{color:var(--mut);max-width:900px;line-height:1.55;margin:0}
-.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:20px;padding-top:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}}
-.stage{background:var(--stage);color:var(--stageink);border-radius:16px;padding:26px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(20,16,10,.20)}
-.stage h2{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);margin:4px 0 6px;line-height:1.12}
-.kick{font:700 11px ui-monospace,monospace;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase}
-.metric{font:800 clamp(34px,5vw,58px)/1 ui-monospace,monospace;color:var(--acc2)}
-.metric small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.75;margin-top:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h3{margin:0 0 10px;font:700 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-ol.flow{margin:0;padding-left:20px;line-height:1.5}ol.flow li{margin:7px 0;color:var(--mut)}ol.flow li b{color:var(--ink)}
-.note{font-size:13px;line-height:1.55;color:var(--mut);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.note a{color:var(--acc)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-button{font:600 14px system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:1.5px solid var(--acc2);background:var(--acc2);color:#14100c;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-1px)}button.ghost{background:transparent;color:var(--stageink)}
-input[type=range]{accent-color:var(--acc2);width:190px}
-.readout{font:700 12px ui-monospace,monospace;letter-spacing:.08em;opacity:.85}
-.items{display:grid;gap:10px;margin-top:16px}
-.item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;transition:border-color .25s,background .25s,transform .25s}
-.item.on{border-color:var(--acc2);background:rgba(255,255,255,.13);transform:translateX(4px)}
-.item .n{font:800 13px ui-monospace,monospace;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
-.item b{display:block;font-size:15px}.item span{font-size:13px;opacity:.78;line-height:1.45}
-.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols2{grid-template-columns:1fr}}
-/* browser scene */
-.browser{background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px}
-.bbar{display:flex;gap:7px;align-items:center;background:#e8e4da;padding:9px 12px;font:12px ui-monospace,monospace}
-.dot{width:11px;height:11px;border-radius:50%}.url{flex:1;background:#fff;border-radius:7px;padding:4px 10px;color:#555}
-.bbody{padding:18px}.ref{font:700 11px ui-monospace,monospace;color:#fff;background:var(--acc);border-radius:5px;padding:1px 6px;margin-right:6px}
-.field{border:1.5px solid #cfc9ba;border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff;font-size:14px}
-.field.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-/* sidebar scene */
-.shell{display:flex;background:#f7f5f0;color:#1c1a17;border-radius:12px;overflow:hidden;margin-top:16px;min-height:290px}
-.side{width:216px;background:#ece7db;padding:14px 10px;transition:width .45s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
-.shell.mini .side{width:62px}
-.srow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;white-space:nowrap}
-.srow.act{background:var(--acc);color:#fff}.srow i{font-style:normal;width:18px;text-align:center;flex:0 0 18px}
-.srow .lbl{transition:opacity .18s,display .18s;transition-behavior:allow-discrete}
-.shell.mini .lbl{opacity:0;display:none}
-@starting-style{.shell:not(.mini) .lbl{opacity:0}}
-.mainv{flex:1;padding:18px}.mainv h4{margin:0 0 8px;font-family:Georgia,serif;font-size:20px}
-.skel{height:12px;border-radius:6px;background:#ddd6c6;margin:9px 0}
-/* film scene */
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.frame{aspect-ratio:4/5;border-radius:9px;padding:10px;font:700 11px ui-monospace,monospace;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);transition:transform .3s,outline-color .3s;outline:2px solid transparent}
-.frame.on{transform:translateY(-5px);outline-color:var(--acc2)}
-.tl{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.tl i{display:block;height:100%;width:0;background:var(--acc2);transition:width .5s cubic-bezier(.2,.8,.2,1)}
-/* swatches */
-.sw{display:flex;height:120px;border-radius:12px;overflow:hidden;margin-top:16px}
-.sw div{display:grid;place-items:center;text-align:center;padding:4px;font:700 12px ui-monospace,monospace;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
-/* morph */
-.morphwrap{min-height:300px;display:grid;place-items:center;margin-top:8px}
-.morph{width:76px;height:76px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 26px Georgia,serif;cursor:pointer;overflow:hidden;transition:width .5s cubic-bezier(.34,1.4,.4,1),height .5s cubic-bezier(.34,1.4,.4,1),border-radius .5s}
-.morph .menu{opacity:0;transition:opacity .2s ease-out .18s;font:400 14px system-ui;text-align:left;width:230px;padding:16px}
-.morph.open{width:262px;height:238px;border-radius:20px;place-items:start}
-.morph.open .menu{opacity:1}.morph .menu div{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
-.morph .init{transition:opacity .12s}.morph.open .init{display:none}
-/* plus-lighter */
-.pl{border-radius:12px;padding:30px;margin-top:16px;background:linear-gradient(120deg,#123a8f,#7a1e6e 55%,#c2410c)}
-.pl p{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15;color:#fff}
-.pl .dim{opacity:.45}.pl .lit{mix-blend-mode:plus-lighter;color:#ffd9a8}
-/* gutter */
-.gut{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.gut .box{background:#f7f5f0;color:#1c1a17;border-radius:12px;padding:14px;height:230px;overflow-y:auto}
-.gut .stable{scrollbar-gutter:stable}.gut .row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e2dccb;font:13px ui-monospace,monospace}
-.gut h5{margin:0 0 8px;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
-/* dither */
-.dith{font:700 clamp(15px,2vw,20px)/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:16px;min-height:150px}
-/* grain canvas */
-canvas.grain{width:100%;height:300px;border-radius:12px;display:block;margin-top:16px}
-/* iso */
-.iso{display:grid;place-items:center;margin-top:10px}
-.iso svg{width:min(430px,90%);height:auto}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.hop{animation:hop 1.6s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{max-width:1180px;margin:auto;padding:6px 28px 30px;color:var(--mut);font-size:13px;line-height:1.6}
-footer a{color:var(--acc)}
+<title>shadcn (skill julianromli) — demo CSL</title>
+<meta name="description" content="Demo interaktif skill shadcn dari julianromli/ai-skills: konteks proyek components.json, pencarian registry, workflow CLI, audit aturan kritis, komposisi komponen, dan theming token oklch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Token semantik shadcn/ui asli (oklch) — :root terang, .dark gelap.
+   Komponen hanya memakai token ini; ganti variabel = ganti semua komponen. */
+:root{--radius:.625rem;
+--background:oklch(1 0 0);--foreground:oklch(.145 0 0);
+--card:oklch(1 0 0);--card-foreground:oklch(.145 0 0);
+--popover:oklch(1 0 0);--popover-foreground:oklch(.145 0 0);
+--primary:oklch(.205 0 0);--primary-foreground:oklch(.985 0 0);
+--secondary:oklch(.97 0 0);--secondary-foreground:oklch(.205 0 0);
+--muted:oklch(.97 0 0);--muted-foreground:oklch(.556 0 0);
+--accent:oklch(.97 0 0);--accent-foreground:oklch(.205 0 0);
+--destructive:oklch(.577 .245 27.325);--destructive-foreground:oklch(.985 0 0);
+--border:oklch(.922 0 0);--input:oklch(.922 0 0);--ring:oklch(.708 0 0);
+--chart-1:oklch(.646 .222 41.116);--chart-2:oklch(.6 .118 184.704);--chart-3:oklch(.398 .07 227.392);--chart-4:oklch(.828 .189 84.429);--chart-5:oklch(.769 .188 70.08);
+--sidebar:oklch(.985 0 0);--sidebar-foreground:oklch(.145 0 0);--sidebar-primary:oklch(.205 0 0);--sidebar-primary-foreground:oklch(.985 0 0);--sidebar-accent:oklch(.97 0 0);--sidebar-accent-foreground:oklch(.205 0 0);--sidebar-border:oklch(.922 0 0);--sidebar-ring:oklch(.708 0 0)}
+.dark{--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);
+--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);
+--popover:oklch(.205 0 0);--popover-foreground:oklch(.985 0 0);
+--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
+--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);
+--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);
+--accent:oklch(.269 0 0);--accent-foreground:oklch(.985 0 0);
+--destructive:oklch(.704 .191 22.216);--destructive-foreground:oklch(.985 0 0);
+--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
+--chart-1:oklch(.488 .243 264.376);--chart-2:oklch(.696 .17 162.48);--chart-3:oklch(.769 .188 70.08);--chart-4:oklch(.627 .265 303.9);--chart-5:oklch(.645 .246 16.439);
+--sidebar:oklch(.205 0 0);--sidebar-foreground:oklch(.985 0 0);--sidebar-primary:oklch(.488 .243 264.376);--sidebar-primary-foreground:oklch(.985 0 0);--sidebar-accent:oklch(.269 0 0);--sidebar-accent-foreground:oklch(.985 0 0);--sidebar-border:oklch(1 0 0/10%);--sidebar-ring:oklch(.556 0 0)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--foreground);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:inherit}code,kbd,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1220px;margin:auto;padding:0 24px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+@media(max-width:820px){nav .navlinks{display:none}}
+/* nav ala docs shadcn */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in oklch,var(--background) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.navin{display:flex;align-items:center;gap:18px;height:56px;min-width:0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.logo svg{width:22px;height:22px;flex:0 0 22px}
+.navlinks{display:flex;gap:16px;font-size:13.5px;color:var(--muted-foreground);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.navlinks::-webkit-scrollbar{display:none}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--foreground)}
+.navright{margin-left:auto;display:flex;gap:8px;align-items:center;flex:0 0 auto}
+/* komponen shadcn (replikasi CSS orisinal dari token + varian sumber) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-radius:calc(var(--radius) - 2px);font:500 13.5px Inter,sans-serif;height:36px;padding:0 16px;border:1px solid transparent;background:var(--primary);color:var(--primary-foreground);cursor:pointer;transition:background .15s,opacity .15s;text-decoration:none}
+.btn:hover{opacity:.9}.btn:disabled{opacity:.5;pointer-events:none}
+.btn svg{width:16px;height:16px;flex:0 0 16px}
+.btn.secondary{background:var(--secondary);color:var(--secondary-foreground)}
+.btn.outline{background:var(--background);border-color:var(--border);color:var(--foreground)}
+.btn.outline:hover{background:var(--accent);color:var(--accent-foreground);opacity:1}
+.btn.ghost{background:transparent;color:var(--foreground)}.btn.ghost:hover{background:var(--accent);opacity:1}
+.btn.destructive{background:var(--destructive);color:var(--destructive-foreground)}
+.btn.sm{height:32px;padding:0 12px;font-size:12.5px;border-radius:calc(var(--radius) - 4px)}
+.btn.icon{width:36px;padding:0}.btn.icon.sm{width:32px}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;border:1px solid transparent;padding:2px 10px;font:600 11.5px Inter,sans-serif;background:var(--primary);color:var(--primary-foreground);white-space:nowrap}
+.badge.secondary{background:var(--secondary);color:var(--secondary-foreground)}
+.badge.outline{background:transparent;border-color:var(--border);color:var(--foreground)}
+.badge.destructive{background:var(--destructive);color:var(--destructive-foreground)}
+.card{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px oklch(0 0 0/5%)}
+.card-h{padding:20px 20px 0;display:flex;flex-direction:column;gap:6px}
+.card-t{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.card-d{font-size:13.5px;color:var(--muted-foreground)}
+.card-c{padding:20px}.card-f{padding:0 20px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.input,.textarea,.sel{width:100%;height:36px;border:1px solid var(--input);border-radius:calc(var(--radius) - 2px);background:transparent;color:var(--foreground);padding:0 12px;font:400 13.5px Inter,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s;min-width:0}
+.textarea{height:auto;min-height:76px;padding:9px 12px;resize:vertical}
+.input:focus,.textarea:focus,.sel:focus{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 35%,transparent)}
+.input[aria-invalid="true"]{border-color:var(--destructive);box-shadow:0 0 0 3px color-mix(in oklch,var(--destructive) 25%,transparent)}
+.input::placeholder{color:var(--muted-foreground)}
+.label{font:500 13.5px Inter,sans-serif}
+.sep{height:1px;background:var(--border);border:0;margin:0}
+.avatar{width:40px;height:40px;border-radius:999px;background:var(--muted);color:var(--muted-foreground);display:grid;place-items:center;font:600 13px Inter,sans-serif;flex:0 0 40px;overflow:hidden}
+.avatar.sm{width:32px;height:32px;flex-basis:32px;font-size:11.5px}
+.switch{width:36px;height:20px;border-radius:999px;border:0;background:var(--input);position:relative;cursor:pointer;flex:0 0 36px;transition:background .2s;padding:0}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:999px;background:var(--background);box-shadow:0 1px 2px oklch(0 0 0/25%);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--primary)}.switch[aria-checked="true"]::after{transform:translateX(16px)}
+.checkbox{width:16px;height:16px;border-radius:4px;border:1px solid var(--primary);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--primary-foreground);padding:0;flex:0 0 16px}
+.checkbox[aria-checked="true"]{background:var(--primary)}.checkbox svg{width:12px;height:12px;opacity:0}.checkbox[aria-checked="true"] svg{opacity:1}
+.tabslist{display:inline-flex;background:var(--muted);border-radius:calc(var(--radius) - 2px);padding:3px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabslist::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:var(--muted-foreground);font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:calc(var(--radius) - 4px);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--background);color:var(--foreground);box-shadow:0 1px 2px oklch(0 0 0/12%)}
+.togglegroup{display:inline-flex;gap:2px;flex-wrap:wrap}
+.tg{border:1px solid transparent;background:transparent;color:var(--foreground);font:500 13px Inter,sans-serif;height:32px;padding:0 12px;border-radius:calc(var(--radius) - 4px);cursor:pointer}
+.tg:hover{background:var(--muted)}.tg[aria-pressed="true"]{background:var(--accent);color:var(--accent-foreground);border-color:var(--border)}
+.alert{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;background:var(--card)}
+.alert svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+.alert b{display:block;font-size:13.5px}.alert p{margin:2px 0 0;font-size:13px;color:var(--muted-foreground)}
+.alert.destructive{color:var(--destructive);border-color:color-mix(in oklch,var(--destructive) 45%,transparent)}
+.alert.destructive p{color:color-mix(in oklch,var(--destructive) 80%,var(--foreground))}
+.progress{height:8px;border-radius:999px;background:var(--muted);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--primary);border-radius:999px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.skel{border-radius:calc(var(--radius) - 4px);background:var(--muted);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.spinner{width:16px;height:16px;border-radius:999px;border:2px solid color-mix(in oklch,currentColor 30%,transparent);border-top-color:currentColor;animation:spin .7s linear infinite;flex:0 0 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kbd{font:500 11px "JetBrains Mono",monospace;background:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--muted-foreground)}
+/* layout halaman */
+header.hero{padding:52px 0 8px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:16px 0 14px;max-width:860px}
+h1 .mut{color:var(--muted-foreground)}
+.lede{font-size:17px;color:var(--muted-foreground);max-width:780px;margin:0}
+.lede b{color:var(--foreground);font-weight:600}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0 6px}
+@media(max-width:900px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.principles{grid-template-columns:minmax(0,1fr)}}
+.principle{padding:16px}.principle .n{font:700 11px "JetBrains Mono",monospace;color:var(--muted-foreground)}
+.principle b{display:block;margin:7px 0 4px;font-size:14.5px;letter-spacing:-.01em}
+.principle p{margin:0;font-size:13px;color:var(--muted-foreground)} .principle code{font-size:12px;color:var(--foreground)}
+section.blk{padding:38px 0 4px;scroll-margin-top:64px}
+.sec-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.sec-h h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.03em;font-weight:750;margin:0}
+.sec-h .path{font:500 12.5px "JetBrains Mono",monospace;color:var(--muted-foreground);padding-bottom:6px}
+.sec-sub{color:var(--muted-foreground);max-width:820px;margin:4px 0 20px;font-size:14.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid2r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:16px;align-items:start}
+.gridEq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:960px){.grid2,.grid2r,.gridEq{grid-template-columns:minmax(0,1fr)}}
+pre.code{margin:0;background:oklch(.145 0 0);color:oklch(.985 0 0);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-size:12.5px;line-height:1.65;overflow:auto;max-width:100%}
+.dark pre.code{background:oklch(.205 0 0)}
+pre.code .cm{color:oklch(.708 0 0)}pre.code .kw{color:oklch(.769 .188 70.08)}pre.code .st{color:oklch(.696 .17 162.48)}pre.code .del{color:oklch(.704 .191 22.216)}pre.code .add{color:oklch(.696 .17 162.48)}
+.cmdbar{display:flex;align-items:center;gap:10px;background:oklch(.145 0 0);color:oklch(.985 0 0);border-radius:calc(var(--radius) - 2px);padding:9px 10px 9px 14px;font:500 12.5px "JetBrains Mono",monospace;min-width:0}
+.dark .cmdbar{background:oklch(.269 0 0)}
+.cmdbar .cmd{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.cmdbar .cmd::-webkit-scrollbar{display:none}
+.cmdbar .dollar{color:oklch(.708 0 0)}
+.copybtn{flex:0 0 auto;border:1px solid oklch(1 0 0/18%);background:transparent;color:inherit;border-radius:7px;height:28px;padding:0 10px;font:500 11.5px Inter,sans-serif;cursor:pointer}
+.copybtn:hover{background:oklch(1 0 0/10%)}
+.fieldgroup{display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field[data-invalid] .label{color:var(--destructive)}
+.field .desc{font-size:12.5px;color:var(--muted-foreground);margin:0}
+.field[data-invalid] .desc{color:var(--destructive)}
+.field.horiz{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+.field.horiz .txt{min-width:0}.field.horiz .txt b{display:block;font-size:13.5px;font-weight:500}
+.inputgroup{display:flex;align-items:center;border:1px solid var(--input);border-radius:calc(var(--radius) - 2px);overflow:hidden;min-width:0}
+.inputgroup:focus-within{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 35%,transparent)}
+.inputgroup input{flex:1;min-width:0;border:0;background:transparent;color:var(--foreground);height:36px;padding:0 12px;font:400 13.5px Inter,sans-serif;outline:none}
+.inputgroup .addon{display:flex;align-items:center;gap:6px;padding:0 8px;color:var(--muted-foreground)}
+.inputgroup .addon svg{width:16px;height:16px}
+select.sel{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted-foreground) 50%),linear-gradient(135deg,var(--muted-foreground) 50%,transparent 50%);background-position:calc(100% - 18px) 15px,calc(100% - 13px) 15px;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px;cursor:pointer}
+.ctrlgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.ctrlgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.ctrlgrid{grid-template-columns:minmax(0,1fr)}}
+.ctrl label{display:block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:7px}
 </style></head><body>
-<header><span class="cat">web-ui · julianromli/ai-skills</span><span class="badge">1:1 dengan deviasi tercatat</span>
-<h1>shadcn</h1><p class="sub">Mengelola komponen dan proyek shadcn: menambah, mencari, memperbaiki, men-debug, menata, dan menyusun UI, dengan konteks proyek, dokumentasi komponen, registry, dan preset. Berlaku untuk proyek dengan components.json. [VERIFIED frontmatter sumber]</p></header>
-<main><div class="grid">
-<section class="stage"><div class="kick">Komponen, registry, preset · components.json</div>
-<h2>Pakai komponen, bukan markup kustom</h2>
+<nav><div class="wrap navin">
+<a class="logo" href="#atas" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20 20 4"/><path d="M4 13.5 13.5 4"/><path d="M10.5 20 20 10.5"/></svg>shadcn<span style="color:var(--muted-foreground);font-weight:500">skill</span></a>
+<div class="navlinks"><a href="#konteks">Konteks proyek</a><a href="#registry">Registry &amp; workflow</a><a href="#playground">Komposisi</a><a href="#audit">Audit aturan</a><a href="#referensi">CLI &amp; MCP</a></div>
+<div class="navright"><span class="badge outline" title="Beda dari entri shadcn-ui gelombang 2">julianromli/ai-skills</span>
+<button class="btn outline icon sm" id="darkBtn" type="button" aria-label="Ganti mode gelap/terang" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</div></nav>
 
-<div class="items cols2"><div class="item"><span class="n">1</span><div><b>Konteks proyek</b><span>components.json menentukan gaya &amp; alias</span></div></div><div class="item"><span class="n">2</span><div><b>Tambah komponen</b><span>dari registry, bukan menulis ulang</span></div></div><div class="item"><span class="n">3</span><div><b>Styling &amp; Tailwind</b><span>token tema, bukan warna acak</span></div></div><div class="item"><span class="n">4</span><div><b>Form &amp; input</b><span>pola form yang konsisten</span></div></div><div class="item"><span class="n">5</span><div><b>Komposisi</b><span>susun dari komponen yang ada</span></div></div><div class="item"><span class="n">6</span><div><b>Ikon</b><span>satu set ikon yang konsisten</span></div></div></div>
-<div class="controls"><button id="play" type="button">Putar urutan</button><button id="next" type="button" class="ghost">Langkah berikut</button><span class="readout" id="readout"></span></div>
+<header class="hero wrap" id="atas">
+<div class="eyebrow"><span class="badge">skill agent</span><span class="badge secondary">user-invocable: false</span><span class="badge outline">components.json</span><span class="badge outline">1:1 dengan deviasi tercatat</span></div>
+<h1>Komponen ditambah sebagai <span class="mut">source code ke proyekmu</span>, bukan diimpor dari library.</h1>
+<p class="lede">Skill <b>shadcn</b> dari koleksi <b>julianromli/ai-skills</b> mengajari agent mengelola proyek shadcn/ui: membaca konteks proyek, mencari registry, menambah komponen lewat CLI, lalu menyusun UI dengan aturan styling, form, komposisi, dan ikon yang selalu ditegakkan. Halaman ini menjalankan workflow itu sebagai <b>simulasi lokal interaktif</b> — ubah konfigurasi, cari komponen, pasang, dan audit kode; semua perintah dan token dihitung ulang dari pilihanmu.</p>
+<div class="principles">
+<div class="card principle"><span class="n">PRINSIP 1</span><b>Komponen yang ada dulu</b><p>Cek registry dengan <code>search</code> sebelum menulis UI kustom. Registry komunitas juga.</p></div>
+<div class="card principle"><span class="n">PRINSIP 2</span><b>Komposisi, bukan reinvensi</b><p>Settings = Tabs + Card + form controls. Dashboard = Sidebar + Card + Chart + Table.</p></div>
+<div class="card principle"><span class="n">PRINSIP 3</span><b>Varian bawaan dulu</b><p><code>variant="outline"</code>, <code>size="sm"</code> sebelum style kustom apa pun.</p></div>
+<div class="card principle"><span class="n">PRINSIP 4</span><b>Warna semantik</b><p><code>bg-primary</code>, <code>text-muted-foreground</code> — tidak pernah nilai mentah seperti <code>bg-blue-500</code>.</p></div>
+</div>
+</header>
+<style>
+/* seksi */
+.stepper{display:flex;flex-direction:column;gap:2px}
+.step{display:flex;gap:12px;text-align:left;width:100%;border:0;background:transparent;color:var(--foreground);padding:10px 12px;border-radius:calc(var(--radius) - 2px);cursor:pointer;font:400 13.5px Inter,sans-serif;align-items:flex-start}
+.step:hover{background:var(--accent)}
+.step .dot{width:24px;height:24px;flex:0 0 24px;border-radius:999px;border:1px solid var(--border);display:grid;place-items:center;font:600 11px "JetBrains Mono",monospace;color:var(--muted-foreground);background:var(--background)}
+.step.done .dot{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.step.act{background:var(--accent)} .step.act .dot{border-color:var(--primary);color:var(--foreground)}
+.step b{display:block;font-weight:600;font-size:13.5px}.step span{color:var(--muted-foreground);font-size:12.5px}
+.reglist{display:flex;flex-direction:column;gap:2px;max-height:420px;overflow:auto;padding-right:2px}
+.regitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--foreground);padding:10px 12px;border-radius:calc(var(--radius) - 2px);cursor:pointer;font:400 13.5px Inter,sans-serif;min-width:0}
+.regitem:hover{background:var(--accent)}
+.regitem.sel{border-color:var(--border);background:var(--accent)}
+.regitem .grow{flex:1;min-width:0}.regitem b{display:block;font-weight:600}
+.regitem .d{color:var(--muted-foreground);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.regitem code{font-size:12px}
+.checklist{display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+.checklist .ci{display:flex;gap:10px;align-items:flex-start;color:var(--muted-foreground)}
+.checklist .ci.on{color:var(--foreground)}
+.checklist .box{width:18px;height:18px;flex:0 0 18px;border-radius:5px;border:1px solid var(--border);display:grid;place-items:center;margin-top:1px}
+.checklist .ci.on .box{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.checklist .box svg{width:12px;height:12px;opacity:0}.checklist .ci.on .box svg{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat .big{font-size:30px;font-weight:750;letter-spacing:-.03em;line-height:1.1}
+.stat .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:34px;height:34px;border-radius:999px;border:2px solid var(--border);cursor:pointer;padding:0;position:relative}
+.swatch[aria-pressed="true"]{border-color:var(--foreground);box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--foreground)}
+input[type=range]{width:100%;accent-color:var(--primary);min-width:0}
+.tokentable{width:100%;border-collapse:collapse;font-size:12.5px}
+.tokentable td,.tokentable th{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.tokentable th{font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
+.tokentable .chip{width:18px;height:18px;border-radius:5px;border:1px solid var(--border);display:inline-block;vertical-align:-4px;margin-right:8px}
+.tblwrap{overflow-x:auto;max-width:100%}
+.audititem{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px;align-items:flex-start}
+.audititem:last-child{border-bottom:0}
+.audititem .ic{width:20px;height:20px;flex:0 0 20px;border-radius:999px;display:grid;place-items:center;margin-top:1px}
+.audititem .ic svg{width:12px;height:12px}
+.audititem.ok .ic{background:var(--secondary);color:var(--secondary-foreground)}
+.audititem.bad .ic{background:var(--destructive);color:var(--destructive-foreground)}
+.audititem b{font-weight:600}.audititem p{margin:2px 0 0;color:var(--muted-foreground);font-size:12.5px}
+.audititem code{font-size:12px}
+textarea.codearea{width:100%;min-height:300px;background:oklch(.145 0 0);color:oklch(.985 0 0);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font:400 12.5px/1.65 "JetBrains Mono",monospace;resize:vertical;outline:none}
+.dark textarea.codearea{background:oklch(.205 0 0)}
+textarea.codearea:focus{box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 35%,transparent)}
+.empty{border:1.5px dashed var(--border);border-radius:var(--radius);padding:36px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty .media{width:44px;height:44px;border-radius:calc(var(--radius) - 2px);background:var(--muted);display:grid;place-items:center;color:var(--muted-foreground)}
+.empty .media svg{width:20px;height:20px}
+.empty b{font-size:15px}.empty p{margin:0;color:var(--muted-foreground);font-size:13.5px;max-width:380px}
+.selectwrap{position:relative;min-width:0}
+.selectbtn{width:100%;height:36px;border:1px solid var(--input);border-radius:calc(var(--radius) - 2px);background:transparent;color:var(--foreground);padding:0 12px;font:400 13.5px Inter,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.selectbtn:hover{background:var(--accent)}
+.selectmenu{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);box-shadow:0 10px 30px oklch(0 0 0/14%);padding:5px;z-index:30}
+.selectmenu .glabel{font:600 11px Inter,sans-serif;color:var(--muted-foreground);padding:7px 9px 4px}
+.selectmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:0;background:transparent;color:inherit;font:400 13.5px Inter,sans-serif;padding:7px 9px;border-radius:6px;cursor:pointer;text-align:left}
+.selectmenu button:hover{background:var(--accent)}
+.selectmenu button svg{width:14px;height:14px;opacity:0}.selectmenu button[aria-selected="true"] svg{opacity:1}
+.overlay{position:fixed;inset:0;background:oklch(0 0 0/55%);display:grid;place-items:center;padding:18px;z-index:60}
+.dialog{background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius);width:min(440px,100%);max-height:calc(100dvh - 36px);overflow:auto;box-shadow:0 24px 60px oklch(0 0 0/30%);animation:pop .18s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.dialog-h{padding:22px 22px 0;display:flex;flex-direction:column;gap:6px}
+.dialog-t{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.dialog-d{font-size:13.5px;color:var(--muted-foreground)}
+.dialog-c{padding:18px 22px}.dialog-f{padding:0 22px 22px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:9px;max-width:min(360px,calc(100vw - 36px))}
+.toast{background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);box-shadow:0 12px 32px oklch(0 0 0/18%);padding:13px 15px;display:flex;gap:11px;align-items:flex-start;animation:slidein .25s cubic-bezier(.2,.9,.3,1.1);font-size:13.5px}
+@keyframes slidein{from{opacity:0;transform:translateX(16px)}}
+.toast svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+.toast b{display:block}.toast p{margin:1px 0 0;color:var(--muted-foreground);font-size:12.5px}
+.toast .act{margin-left:auto;flex:0 0 auto}
+.radio-row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);padding:12px 14px;cursor:pointer;font-size:13.5px}
+.radio-row:hover{background:var(--accent)}
+.radio-row input{margin-top:3px;accent-color:var(--primary);flex:0 0 auto}
+.radio-row b{display:block}.radio-row span{color:var(--muted-foreground);font-size:12.5px}
+.radio-row code{font-size:11.5px;word-break:break-all}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+footer{border-top:1px solid var(--border);margin-top:56px;padding:28px 0 40px;color:var(--muted-foreground);font-size:13px}
+footer a{color:var(--foreground)}
+.footgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:800px){.footgrid{grid-template-columns:minmax(0,1fr)}}
+footer b{color:var(--foreground);display:block;margin-bottom:6px;font-size:13.5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<main class="wrap">
+
+<!-- 1. KONTEKS PROYEK -->
+<section class="blk" id="konteks">
+<div class="sec-h"><h2>Konteks proyek dulu</h2><span class="path">SKILL.md · Current Project Context · Key Fields</span></div>
+<p class="sec-sub">Skill ini tidak pernah menebak. Konteks proyek disuntikkan dari <code class="mono">npx shadcn@latest info --json</code> dan setiap keputusan — runner CLI, alias import, <code class="mono">asChild</code> vs <code class="mono">render</code>, paket ikon, file CSS tujuan — dibaca dari field-nya. Ubah konfigurasi di kiri; JSON, perintah, dan cuplikan kode di seluruh halaman ikut berubah.</p>
+<div class="grid2r">
+<div class="card"><div class="card-h"><div class="card-t">Konfigurasi proyek</div><div class="card-d">Setara isi <span class="mono">components.json</span> + deteksi framework.</div></div>
+<div class="card-c"><div class="ctrlgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="ctrl"><label for="cfgBase">base</label><select class="sel" id="cfgBase"><option value="radix">radix</option><option value="base">base</option></select></div>
+<div class="ctrl"><label for="cfgStyle">style</label><select class="sel" id="cfgStyle"><option value="nova">nova</option><option value="vega">vega</option><option value="maia">maia</option><option value="lyra">lyra</option><option value="mira">mira</option></select></div>
+<div class="ctrl"><label for="cfgPm">packageManager</label><select class="sel" id="cfgPm"><option value="npm">npm</option><option value="pnpm">pnpm</option><option value="bun">bun</option><option value="yarn">yarn</option></select></div>
+<div class="ctrl"><label for="cfgFw">framework</label><select class="sel" id="cfgFw"><option value="next">next</option><option value="vite">vite</option><option value="start">start</option><option value="react-router">react-router</option><option value="astro">astro</option><option value="laravel">laravel</option></select></div>
+<div class="ctrl"><label for="cfgIcons">iconLibrary</label><select class="sel" id="cfgIcons"><option value="lucide">lucide</option><option value="tabler">tabler</option><option value="hugeicons">hugeicons</option><option value="phosphor">phosphor</option></select></div>
+<div class="ctrl"><label for="cfgTw">tailwindVersion</label><select class="sel" id="cfgTw"><option value="v4">v4</option><option value="v3">v3</option></select></div>
+<div class="ctrl"><label for="cfgAlias">aliases.ui</label><select class="sel" id="cfgAlias"><option value="@/components/ui">@/components/ui</option><option value="~/components/ui">~/components/ui</option><option value="@workspace/ui/components">@workspace/ui/components</option></select></div>
+<div class="ctrl"><label for="cfgPreset">preset</label><select class="sel" id="cfgPreset"><option value="">— (manual)</option><option value="radix-nova">radix-nova</option><option value="base-nova">base-nova</option><option value="a2r6bw">a2r6bw (kode)</option></select></div>
+</div>
+<hr class="sep" style="margin:20px 0">
+<div class="fieldgroup" style="gap:14px">
+<div class="field horiz"><div class="txt"><b>isRSC</b><p class="desc">Komponen interaktif butuh <span class="mono">"use client"</span>.</p></div><button class="switch" id="cfgRsc" role="switch" aria-checked="true" aria-label="isRSC"></button></div>
+<div class="field horiz"><div class="txt"><b>Monorepo</b><p class="desc">Template <span class="mono">--monorepo</span> (laravel tidak mendukung).</p></div><button class="switch" id="cfgMono" role="switch" aria-checked="false" aria-label="Monorepo"></button></div>
+</div>
+<div id="cfgWarn" style="margin-top:16px"></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<div class="cmdbar"><span class="dollar">$</span><span class="cmd" id="infoCmd">npx shadcn@latest info --json</span><button class="copybtn" type="button" data-copy="#infoCmd">Salin</button></div>
+<pre class="code" id="infoJson" aria-live="polite"></pre>
+<div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><b>Runner mengikuti packageManager proyek</b><p id="runnerNote">npm → <span class="mono">npx shadcn@latest</span>. Jangan hardcode runner atau alias; keduanya dibaca dari konteks.</p></div></div>
+</div>
+</div>
 </section>
-<aside class="panel"><h3>Alur kerja skill</h3><ol class="flow"><li>Baca konteks proyek dari components.json</li><li>Cari komponen/registry yang tepat</li><li>Tambah komponen lewat CLI</li><li>Susun UI dari komponen, ikuti aturan styling/form</li><li>Perbarui komponen dengan hati-hati</li></ol>
-<div class="note"><b>Contoh pakai.</b> Menambah dialog dan form login dari registry lalu menatanya dengan token tema proyek.</div>
-<div class="note"><b>Deviasi demo.</b> Tidak ada proyek shadcn yang dijalankan; prinsip komposisinya yang dipetakan. Entri shadcn-ui lama di katalog tetap terpisah.</div>
-<div class="note"><b>Lisensi.</b> Tidak ada lisensi eksplisit (tanpa LICENSE root/folder) [VERIFIED clone b5f7deb] — entri ini ringkasan orisinal + atribusi; teks sumber tidak disalin</div>
-</aside></div></main>
-<footer>Sumber: <a href="https://github.com/julianromli/ai-skills/tree/main/skills/shadcn">github.com/julianromli/ai-skills/skills/shadcn</a>
-(HEAD b5f7deb, dibaca 2026-12-15). Demo ini implementasi orisinal perpustakaan untuk menunjukkan
-identitas dan alur skill; bukan salinan kode/teks sumber. Dossier: research/shadcn.md.</footer>
+
+<!-- 2. WORKFLOW + REGISTRY -->
+<section class="blk" id="registry">
+<div class="sec-h"><h2>Workflow &amp; registry</h2><span class="path">SKILL.md · Workflow · cli.md · mcp.md</span></div>
+<p class="sec-sub">Sembilan langkah workflow skill, dijalankan terhadap registry simulasi. Cari komponen (fuzzy, seperti <code class="mono">search -q</code>), baca docs-nya, pratinjau dengan <code class="mono">--dry-run</code>/<code class="mono">--diff</code>, baru pasang — lalu audit hasil pasangannya. Registry tidak pernah ditebak: tanpa registry eksplisit, agent wajib bertanya.</p>
+<div class="grid2">
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div class="card"><div class="card-h"><div class="card-t">Cari di registry</div><div class="card-d"><span class="mono" id="searchCmd">npx shadcn@latest search @shadcn -q "sidebar"</span></div></div>
+<div class="card-c" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<div class="inputgroup" style="flex:1 1 220px"><span class="addon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><input id="regQuery" type="search" placeholder='Cari komponen… mis. "dialog", "form", "sidebar"' aria-label="Cari komponen di registry"><span class="addon"><span class="kbd">⌘K</span></span></div>
+<select class="sel" id="regSel" style="width:auto;flex:0 1 170px" aria-label="Registry">
+<option value="@shadcn">@shadcn</option><option value="@magicui">@magicui</option><option value="@tailark">@tailark</option><option value="@acme">@acme</option><option value="">(tanpa registry)</option></select>
+</div>
+<div id="regWarn"></div>
+<div class="reglist" id="regList" role="listbox" aria-label="Hasil pencarian registry"></div>
+<p class="desc" style="color:var(--muted-foreground);font-size:12.5px;margin:0" id="regCount"></p>
+</div></div>
+
+<div class="card" id="detailCard"><div class="card-h"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="card-t mono" id="dName">@shadcn/dialog</div><span id="dBadge"></span></div><div class="card-d" id="dDesc"></div></div>
+<div class="card-c" style="display:flex;flex-direction:column;gap:14px">
+<div class="tabslist" role="tablist" aria-label="Aksi komponen">
+<button class="tab" role="tab" aria-selected="true" data-dtab="docs" type="button">docs</button>
+<button class="tab" role="tab" aria-selected="false" data-dtab="dry" type="button">add --dry-run</button>
+<button class="tab" role="tab" aria-selected="false" data-dtab="diff" type="button">add --diff</button>
+<button class="tab" role="tab" aria-selected="false" data-dtab="view" type="button">view</button>
+</div>
+<div class="cmdbar"><span class="dollar">$</span><span class="cmd" id="dCmd"></span><button class="copybtn" type="button" data-copy="#dCmd">Salin</button></div>
+<pre class="code" id="dOut" style="max-height:300px"></pre>
+<div id="overwriteBox"></div>
+</div>
+<div class="card-f"><button class="btn" id="installBtn" type="button">Pasang komponen</button>
+<button class="btn outline" id="docsBtn" type="button">Ambil docs &amp; contoh</button>
+<span style="font-size:12.5px;color:var(--muted-foreground)" id="installNote">Simulasi lokal — tidak ada CLI yang benar-benar dijalankan.</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div class="card"><div class="card-h"><div class="card-t">Workflow skill</div><div class="card-d">Klik langkah untuk melihat perintah &amp; alasannya. Langkah tercentang mengikuti aksi nyatamu di halaman ini.</div></div>
+<div class="card-c"><div class="stepper" id="stepper"></div>
+<hr class="sep" style="margin:14px 0">
+<div class="cmdbar"><span class="dollar">$</span><span class="cmd" id="stepCmd"></span><button class="copybtn" type="button" data-copy="#stepCmd">Salin</button></div>
+<p id="stepWhy" style="font-size:13px;color:var(--muted-foreground);margin:12px 0 0"></p>
+</div></div>
+<div class="card"><div class="card-h"><div class="card-t">Audit checklist pasca-pasang</div><div class="card-d">Setara tool MCP <span class="mono">shadcn:get_audit_checklist</span> — verifikasi import, dependensi, lint, TypeScript.</div></div>
+<div class="card-c"><div class="checklist" id="auditList"></div>
+<div style="margin-top:16px"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted-foreground);margin-bottom:7px"><span>Kemajuan audit</span><span class="mono" id="auditPct">0%</span></div>
+<div class="progress"><i id="auditBar" style="width:0%"></i></div></div>
+</div></div>
+<div class="card"><div class="card-h"><div class="card-t">Terpasang di proyek</div><div class="card-d">Dari field <span class="mono">components</span> pada konteks — cek ini sebelum <span class="mono">add</span>, jangan pasang ulang yang sudah ada.</div></div>
+<div class="card-c"><div class="chips" id="installedChips"></div></div></div>
+</div>
+</div>
+</section>
+
+<!-- 3. KOMPOSISI + THEMING -->
+<section class="blk" id="playground">
+<div class="sec-h"><h2>Komposisi, bukan markup kustom</h2><span class="path">rules/composition.md · rules/forms.md · customization.md</span></div>
+<p class="sec-sub">Halaman settings dan dashboard di bawah disusun persis seperti resep skill: <b>Tabs + Card + FieldGroup/Field + Switch + ToggleGroup</b> dan <b>Card utuh + Badge + Skeleton</b>. Semua warna berasal dari token semantik oklch — ganti tema, radius, atau mode gelap dan seluruh komponen berubah tanpa satu pun override <code class="mono">dark:</code> manual.</p>
+
+<div class="stats" id="statCards" style="margin-bottom:16px"></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px;align-items:center">
+<button class="btn outline sm" id="skelBtn" type="button" aria-pressed="false">Tampilkan Skeleton (loading)</button>
+<button class="btn outline sm" id="emptyBtn" type="button" aria-pressed="false">Tampilkan Empty state</button>
+<button class="btn outline sm" id="toastBtn" type="button">toast() via sonner</button>
+<span style="font-size:12.5px;color:var(--muted-foreground)">Callout = <span class="mono">Alert</span> · kosong = <span class="mono">Empty</span> · loading = <span class="mono">Skeleton</span> · status = <span class="mono">Badge</span></span>
+</div>
+<div id="emptySlot" style="margin-bottom:16px"></div>
+
+<div class="grid2">
+<div class="card"><div class="card-h"><div class="card-t">Pengaturan</div><div class="card-d">Komposisi settings dari Prinsip 2. Validasi memakai <span class="mono">data-invalid</span> pada Field + <span class="mono">aria-invalid</span> pada kontrol.</div></div>
+<div class="card-c">
+<div class="tabslist" role="tablist" aria-label="Tab pengaturan" style="margin-bottom:20px">
+<button class="tab" role="tab" aria-selected="true" data-stab="akun" type="button">Akun</button>
+<button class="tab" role="tab" aria-selected="false" data-stab="notif" type="button">Notifikasi</button>
+<button class="tab" role="tab" aria-selected="false" data-stab="tampilan" type="button">Tampilan</button>
+</div>
+<form id="settingsForm" novalidate>
+<div data-spane="akun"><div class="fieldgroup">
+<div class="field"><label class="label" for="fName">Nama lengkap</label><input class="input" id="fName" value="Maringai" autocomplete="name"><p class="desc">Ditampilkan di profil publik.</p></div>
+<div class="field" id="emailField"><label class="label" for="fEmail">Email</label>
+<div class="inputgroup"><span class="addon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><input id="fEmail" type="email" value="halo@biezz.my.id" aria-invalid="false" autocomplete="email"></div>
+<p class="desc" id="emailDesc">InputGroup + InputGroupInput — bukan Input mentah di dalam grup.</p></div>
+<div class="field"><span class="label" id="planLabel">Paket (Select + SelectGroup)</span>
+<div class="selectwrap"><button class="selectbtn" id="planBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="planVal">Pro</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="selectmenu" id="planMenu" hidden role="listbox" aria-labelledby="planLabel">
+<div class="glabel">Paket</div>
+<button type="button" role="option" aria-selected="false" data-plan="Gratis">Gratis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+<button type="button" role="option" aria-selected="true" data-plan="Pro">Pro<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+<button type="button" role="option" aria-selected="false" data-plan="Tim">Tim<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div></div><p class="desc">Item selalu di dalam Group-nya: SelectItem → SelectGroup.</p></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<div class="avatar" aria-hidden="true">MA</div>
+<div style="min-width:0;flex:1"><b style="font-size:13.5px;display:block">Avatar + AvatarFallback</b><span style="font-size:12.5px;color:var(--muted-foreground)">Fallback wajib ada untuk saat gambar gagal dimuat.</span></div>
+<button class="btn outline sm" id="dialogBtn" type="button">Edit profil (Dialog)</button>
+</div>
+</div></div>
+<div data-spane="notif" hidden><fieldset style="border:0;margin:0;padding:0"><legend class="label" style="padding:0">Preferensi notifikasi</legend>
+<p class="desc" style="color:var(--muted-foreground);font-size:12.5px;margin:6px 0 16px">FieldSet + FieldLegend mengelompokkan kontrol terkait. Toggle independen memakai Switch — bukan loop Button dengan state aktif manual.</p>
+<div class="fieldgroup" style="gap:14px" id="notifList"></div></fieldset></div>
+<div data-spane="tampilan" hidden><div class="fieldgroup">
+<div class="field horiz"><div class="txt"><b>Tema</b><p class="desc">ToggleGroup untuk 2–5 pilihan; benar-benar mengganti mode halaman ini.</p></div>
+<div class="togglegroup" role="group" aria-label="Tema" id="themeTG">
+<button class="tg" type="button" data-theme="light" aria-pressed="true">Terang</button>
+<button class="tg" type="button" data-theme="dark" aria-pressed="false">Gelap</button>
+<button class="tg" type="button" data-theme="system" aria-pressed="false">Sistem</button>
+</div></div>
+<hr class="sep">
+<div class="field"><label class="label" for="densityRange">Kepadatan antarmuka (Slider): <span class="mono" id="densityVal">50</span></label>
+<input type="range" id="densityRange" min="0" max="100" step="1" value="50">
+<p class="desc" id="sliderNote">Radix: nilai selalu array — <span class="mono">defaultValue={[50]}</span>.</p></div>
+<div class="field horiz"><div class="txt"><b>Mode kompak</b><p class="desc">Checkbox untuk form, Switch untuk pengaturan.</p></div>
+<button class="checkbox" id="compactChk" role="checkbox" aria-checked="false" aria-label="Mode kompak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+</div></div>
+</form>
+</div>
+<div class="card-f"><button class="btn" id="saveBtn" type="button">Simpan perubahan</button>
+<button class="btn ghost" id="resetBtn" type="button">Atur ulang</button>
+<span style="font-size:12.5px;color:var(--muted-foreground)">Button tidak punya <span class="mono">isLoading</span> — komposisi Spinner + <span class="mono">data-icon</span> + disabled.</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div class="card"><div class="card-h"><div class="card-t">Theming: token oklch</div><div class="card-d">Variabel CSS di <span class="mono" id="cssFileNote">app/globals.css</span> → utilitas Tailwind → komponen. Pasangan <span class="mono">nama / nama-foreground</span>.</div></div>
+<div class="card-c" style="display:flex;flex-direction:column;gap:18px">
+<div class="field"><span class="label">Warna primary (preset tema)</span>
+<div class="swatches" id="themeSwatches"></div>
+<p class="desc" id="themeNote">Netral bawaan shadcn: <span class="mono">--primary: oklch(0.205 0 0)</span>.</p></div>
+<div class="field"><label class="label" for="radiusRange">--radius: <span class="mono" id="radiusVal">0.625rem</span></label>
+<input type="range" id="radiusRange" min="0" max="1" step="0.125" value="0.625">
+<p class="desc"><span class="mono">rounded-lg = var(--radius)</span>, <span class="mono">rounded-md = calc(var(--radius) - 2px)</span> — semua komponen di halaman ini mengikutinya.</p></div>
+<div class="tblwrap"><table class="tokentable" id="tokenTable"><thead><tr><th>Token</th><th>Nilai aktif</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+<div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+<div><b>Alert, bukan div bergaya kustom</b><p>Callout, empty state, toast, separator, skeleton, dan badge semuanya komponen yang sudah ada — jangan bangun markup tiruannya.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- 4. AUDIT ATURAN -->
+<section class="blk" id="audit">
+<div class="sec-h"><h2>Audit aturan kritis</h2><span class="path">rules/styling.md · forms.md · composition.md · icons.md · base-vs-radix.md</span></div>
+<p class="sec-sub">Inti skill ini adalah aturan yang <b>selalu ditegakkan</b>. Tempel atau edit cuplikan TSX, lalu jalankan audit: pemeriksa lokal ini menerapkan aturan dari berkas <code class="mono">rules/</code> sumber (regex, bukan parser penuh — deviasi tercatat di dossier). Tiga contoh bawaan diambil dari skenario eval sumber: form settings, dialog profil, dashboard statistik.</p>
+<div class="grid2">
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Contoh kode">
+<button class="btn outline sm" type="button" data-sample="salah">Contoh salah</button>
+<button class="btn outline sm" type="button" data-sample="form">Eval 1 · form settings (benar)</button>
+<button class="btn outline sm" type="button" data-sample="dialog">Eval 2 · dialog profil (benar)</button>
+<button class="btn outline sm" type="button" data-sample="dash">Eval 3 · dashboard (benar)</button>
+</div>
+<textarea class="codearea" id="auditCode" spellcheck="false" aria-label="Cuplikan TSX untuk diaudit"></textarea>
+<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+<button class="btn" id="auditRun" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Jalankan audit</button>
+<span style="font-size:12.5px;color:var(--muted-foreground)" id="auditMeta">Aturan aktif menyesuaikan <span class="mono">base</span> + <span class="mono">iconLibrary</span> proyek.</span>
+</div>
+</div>
+<div class="card"><div class="card-h"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div class="card-t">Hasil audit</div><span class="badge secondary" id="auditScore">belum dijalankan</span></div>
+<div class="card-d" id="auditSummary">Pilih contoh lalu jalankan audit.</div></div>
+<div class="card-c"><div class="progress" style="margin-bottom:8px"><i id="auditScoreBar" style="width:0%"></i></div><div id="auditResults"></div></div></div>
+</div>
+
+<div class="gridEq" style="margin-top:16px">
+<div class="card"><div class="card-h"><div class="card-t">Base vs Radix</div><div class="card-d">API berbeda menurut field <span class="mono">base</span> — cuplikan ini mengikuti konfigurasi proyekmu (<b id="baseName">radix</b>).</div></div>
+<div class="card-c"><pre class="code" id="baseCode"></pre></div></div>
+<div class="card"><div class="card-h"><div class="card-t">Ganti preset</div><div class="card-d">Agent wajib bertanya dulu: reinstall, merge, atau skip? Kode preset tidak pernah didekode manual — diteruskan apa adanya ke CLI.</div></div>
+<div class="card-c" style="display:flex;flex-direction:column;gap:12px">
+<div class="field"><label class="label" for="presetCode">Kode / nama preset</label>
+<input class="input mono" id="presetCode" value="a2r6bw" style="font-size:13px">
+<p class="desc">Preset bernama: <span class="mono">base-nova</span>, <span class="mono">radix-nova</span>. Kode: base62 diawali huruf <span class="mono">a</span>, dari ui.shadcn.com.</p></div>
+<label class="radio-row"><input type="radio" name="presetMode" value="reinstall"><span><b>Reinstall</b><span>Timpa semua komponen dengan gaya preset baru. Untuk proyek tanpa kustomisasi.</span><br><code data-preset-cmd="reinstall"></code></span></label>
+<label class="radio-row"><input type="radio" name="presetMode" value="merge" checked><span><b>Merge</b><span>Perbarui config + CSS, lalu smart-merge tiap komponen via <span class="mono">--dry-run</span>/<span class="mono">--diff</span>.</span><br><code data-preset-cmd="merge"></code></span></label>
+<label class="radio-row"><input type="radio" name="presetMode" value="skip"><span><b>Skip</b><span>Hanya config + CSS yang berubah; komponen dibiarkan apa adanya.</span><br><code data-preset-cmd="skip"></code></span></label>
+<div class="cmdbar"><span class="dollar">$</span><span class="cmd" id="presetCmd"></span><button class="copybtn" type="button" data-copy="#presetCmd">Salin</button></div>
+<p style="font-size:12.5px;color:var(--muted-foreground);margin:0">Jalankan di direktori proyek: CLI mempertahankan <span class="mono">base</span> saat ini dari components.json. Di direktori sementara, wajib <span class="mono">--base &lt;base-saat-ini&gt;</span> eksplisit — kode preset tidak mengkodekan base.</p>
+</div></div>
+</div>
+</section>
+
+<!-- 5. REFERENSI CLI + MCP -->
+<section class="blk" id="referensi">
+<div class="sec-h"><h2>Referensi CLI &amp; MCP</h2><span class="path">cli.md · mcp.md · customization.md</span></div>
+<p class="sec-sub">Hanya flag yang terdokumentasi yang boleh dipakai — flag yang tidak terdaftar berarti tidak ada (tidak ada <code class="mono">--package-manager</code>; CLI mendeteksi dari lockfile). Server MCP bawaan CLI menangani operasi registry; konfigurasi proyek tetap lewat <code class="mono">info</code>.</p>
+<div class="grid2">
+<div class="card"><div class="card-h"><div class="card-t">Perintah CLI</div><div class="card-d">Klik perintah untuk contohnya dengan runner proyekmu.</div></div>
+<div class="card-c" style="display:flex;flex-direction:column;gap:14px">
+<div class="inputgroup"><span class="addon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><input id="cliQuery" type="search" placeholder="Saring perintah / flag…" aria-label="Saring perintah CLI"></div>
+<div class="reglist" id="cliList" style="max-height:360px"></div>
+<div class="cmdbar"><span class="dollar">$</span><span class="cmd" id="cliCmd"></span><button class="copybtn" type="button" data-copy="#cliCmd">Salin</button></div>
+<p id="cliNote" style="font-size:13px;color:var(--muted-foreground);margin:0"></p>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div class="card"><div class="card-h"><div class="card-t">Tool MCP <span class="mono" style="font-size:13px">shadcn mcp</span></div><div class="card-d">stdio; <span class="mono">shadcn mcp init</span> menulis config editor (.mcp.json, .cursor/mcp.json, .vscode/mcp.json, opencode.json).</div></div>
+<div class="card-c"><div class="chips" id="mcpChips"></div>
+<p id="mcpNote" style="font-size:13px;color:var(--muted-foreground);margin:14px 0 0">Klik tool untuk melihat inputnya.</p>
+<hr class="sep" style="margin:16px 0">
+<p style="font-size:13px;color:var(--muted-foreground);margin:0">Registry dikonfigurasi di components.json: nama diawali <span class="mono">@</span>, URL wajib mengandung <span class="mono">{name}</span>, <span class="mono">${VAR}</span> dibaca dari environment. <span class="mono">@shadcn</span> selalu bawaan.</p>
+</div></div>
+<div class="card"><div class="card-h"><div class="card-t">Urutan kustomisasi</div><div class="card-d">Dari yang paling disukai (customization.md).</div></div>
+<div class="card-c"><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px;font-size:13.5px">
+<li><b>Varian bawaan</b> — <span class="mono">&lt;Button variant="outline" size="sm"&gt;</span></li>
+<li><b>className untuk layout</b> — <span class="mono">max-w-md mx-auto</span>, bukan menimpa warna/tipografi</li>
+<li><b>Varian baru via cva</b> — edit source komponen di proyekmu</li>
+<li><b>Wrapper</b> — komposisi primitif, mis. ConfirmDialog dari AlertDialog</li>
+</ol>
+<hr class="sep" style="margin:16px 0">
+<p style="font-size:13px;color:var(--muted-foreground);margin:0" id="customColorNote"></p>
+</div></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="footgrid">
+<div><b>Sumber &amp; atribusi</b>Skill <span class="mono">shadcn</span> dari <a href="https://github.com/julianromli/ai-skills/tree/main/skills/shadcn">julianromli/ai-skills/skills/shadcn</a> (HEAD <span class="mono">ea6d477</span>, dibaca 2026-12-16). Beda dari entri <span class="mono">shadcn-ui</span> gelombang 2 yang mereplikasi landing shadcn/ui; entri ini mewujudkan workflow agent-nya.</div>
+<div><b>Lisensi</b>Tidak ada lisensi eksplisit di repo sumber (tanpa LICENSE root/folder) [VERIFIED clone ea6d477]. Karena itu demo ini ringkasan + implementasi orisinal berbahasa Indonesia: tidak ada teks panjang, kode, atau aset sumber yang disalin; istilah teknis, nama komponen, flag CLI, dan nilai token yang memang harus persis dipertahankan.</div>
+<div><b>Deviasi demo</b>Tidak ada proyek shadcn/React/Tailwind yang benar-benar dijalankan dan tidak ada CLI yang dieksekusi: registry, pemasangan, dan audit adalah simulasi lokal deterministik di browser. Komponen direplikasi dengan CSS dari token oklch semantik shadcn. Rincian: <span class="mono">research/shadcn.md</span>.</div>
+</div></div></footer>
+
+<div id="dialogSlot"></div>
+<div id="toasts" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let step=-1,timer=null;
-function setStep(i){const it=$$('.item,.frame');if(!it.length)return;step=((i%it.length)+it.length)%it.length;
- it.forEach((el,k)=>el.classList.toggle('on',k===step));
- const r=$('#readout');if(r)r.textContent='Langkah '+(step+1)+' / '+it.length;
- const bar=$('#tlbar');if(bar)bar.style.width=((step+1)/it.length*100)+'%';}
-const play=$('#play');
-if(play)play.addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;play.textContent='Putar urutan';return}
- play.textContent='Jeda';setStep(step+1);timer=setInterval(()=>setStep(step+1),1400);});
-const nxt=$('#next');if(nxt)nxt.addEventListener('click',()=>setStep(step+1));
-const tog=$('#toggle');
-if(tog)tog.addEventListener('click',()=>{const t=$('#target');if(t)t.classList.toggle(tog.dataset.cls||'mini');
- tog.setAttribute('aria-pressed',t&&t.classList.contains(tog.dataset.cls||'mini'));});
-const rng=$('#range');
-if(rng)rng.addEventListener('input',()=>{document.documentElement.style.setProperty('--v',rng.value);
- const r=$('#readout');if(r)r.textContent=rng.dataset.label+' '+rng.value+(rng.dataset.unit||'');
- if(window.onRange)window.onRange(+rng.value);});
-</script></body></html>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RUNNERS={npm:'npx shadcn@latest',pnpm:'pnpm dlx shadcn@latest',bun:'bunx --bun shadcn@latest',yarn:'yarn dlx shadcn@latest'};
+const ICON_PKG={lucide:'lucide-react',tabler:'@tabler/icons-react',hugeicons:'@hugeicons/react',phosphor:'@phosphor-icons/react'};
+const cfg={base:'radix',style:'nova',pm:'npm',fw:'next',icons:'lucide',tw:'v4',alias:'@/components/ui',preset:'',rsc:true,mono:false};
+const runner=()=>RUNNERS[cfg.pm];
+const installed=new Set(['button','card','input','label','badge','separator','switch','tabs','avatar']);
+const REGISTRY=[
+{n:'button',r:'@shadcn',d:'Tombol dengan varian default/secondary/outline/ghost/destructive/link dan ukuran sm/lg/icon.',need:'aksi',deps:'@radix-ui/react-slot, class-variance-authority',files:['components/ui/button.tsx']},
+{n:'card',r:'@shadcn',d:'Card utuh: Header/Title/Description/Content/Footer — jangan tumpuk semua di Content.',need:'data',deps:'—',files:['components/ui/card.tsx']},
+{n:'dialog',r:'@shadcn',d:'Modal untuk tugas terfokus yang butuh input. DialogTitle wajib (sr-only bila tersembunyi).',need:'overlay',deps:'@radix-ui/react-dialog',files:['components/ui/dialog.tsx']},
+{n:'alert-dialog',r:'@shadcn',d:'Konfirmasi aksi destruktif.',need:'overlay',deps:'@radix-ui/react-alert-dialog',files:['components/ui/alert-dialog.tsx']},
+{n:'sheet',r:'@shadcn',d:'Panel samping untuk detail/filter.',need:'overlay',deps:'@radix-ui/react-dialog',files:['components/ui/sheet.tsx']},
+{n:'drawer',r:'@shadcn',d:'Bottom sheet mobile-first.',need:'overlay',deps:'vaul',files:['components/ui/drawer.tsx']},
+{n:'field',r:'@shadcn',d:'FieldGroup + Field + FieldLabel/Description untuk layout form yang benar.',need:'form',deps:'—',files:['components/ui/field.tsx','components/ui/label.tsx','components/ui/separator.tsx']},
+{n:'input-group',r:'@shadcn',d:'Input dengan addon; wajib InputGroupInput, bukan Input mentah.',need:'form',deps:'—',files:['components/ui/input-group.tsx','components/ui/input.tsx','components/ui/textarea.tsx','components/ui/button.tsx']},
+{n:'toggle-group',r:'@shadcn',d:'Pilihan 2–7 opsi; jangan loop Button dengan state aktif manual.',need:'form',deps:'@radix-ui/react-toggle-group',files:['components/ui/toggle-group.tsx']},
+{n:'select',r:'@shadcn',d:'Dropdown opsi tetap. SelectItem selalu di dalam SelectGroup.',need:'form',deps:'@radix-ui/react-select',files:['components/ui/select.tsx']},
+{n:'combobox',r:'@shadcn',d:'Dropdown yang bisa dicari.',need:'form',deps:'cmdk, @radix-ui/react-popover',files:['components/ui/combobox.tsx','components/ui/command.tsx','components/ui/popover.tsx']},
+{n:'input-otp',r:'@shadcn',d:'Kode OTP/verifikasi.',need:'form',deps:'input-otp',files:['components/ui/input-otp.tsx']},
+{n:'sidebar',r:'@shadcn',d:'Navigasi sidebar komposabel untuk dashboard.',need:'navigasi',deps:'@radix-ui/react-slot, class-variance-authority',files:['components/ui/sidebar.tsx','components/ui/button.tsx','components/ui/input.tsx','components/ui/separator.tsx','components/ui/skeleton.tsx','components/ui/tooltip.tsx','hooks/use-mobile.ts']},
+{n:'chart',r:'@shadcn',d:'Chart membungkus Recharts dengan token --chart-1..5.',need:'data',deps:'recharts',files:['components/ui/chart.tsx']},
+{n:'table',r:'@shadcn',d:'Tabel data semantik.',need:'data',deps:'—',files:['components/ui/table.tsx']},
+{n:'empty',r:'@shadcn',d:'Empty state: EmptyHeader/Media/Title/Description/Content.',need:'feedback',deps:'—',files:['components/ui/empty.tsx']},
+{n:'alert',r:'@shadcn',d:'Callout — pengganti div bergaya kustom.',need:'feedback',deps:'—',files:['components/ui/alert.tsx']},
+{n:'skeleton',r:'@shadcn',d:'Placeholder loading — bukan div animate-pulse kustom.',need:'feedback',deps:'—',files:['components/ui/skeleton.tsx']},
+{n:'sonner',r:'@shadcn',d:'Toast via toast() dari sonner.',need:'feedback',deps:'sonner, next-themes',files:['components/ui/sonner.tsx']},
+{n:'command',r:'@shadcn',d:'Command palette di dalam Dialog; CommandItem di dalam CommandGroup.',need:'navigasi',deps:'cmdk',files:['components/ui/command.tsx','components/ui/dialog.tsx']},
+{n:'dropdown-menu',r:'@shadcn',d:'Menu aksi; item di dalam DropdownMenuGroup.',need:'menu',deps:'@radix-ui/react-dropdown-menu',files:['components/ui/dropdown-menu.tsx']},
+{n:'accordion',r:'@shadcn',d:'Bagian yang bisa dilipat; API type/defaultValue beda base vs radix.',need:'layout',deps:'@radix-ui/react-accordion',files:['components/ui/accordion.tsx']},
+{n:'shimmer-button',r:'@magicui',d:'Tombol berkilau dari registry komunitas Magic UI.',need:'aksi',deps:'—',files:['components/magicui/shimmer-button.tsx']},
+{n:'marquee',r:'@magicui',d:'Baris berjalan (marquee) Magic UI.',need:'layout',deps:'—',files:['components/magicui/marquee.tsx']},
+{n:'stats-01',r:'@tailark',d:'Blok statistik Tailark untuk landing/dashboard.',need:'data',deps:'—',files:['components/stats-01.tsx','components/ui/card.tsx']},
+{n:'login-01',r:'@tailark',d:'Blok login Tailark — registry harus disebut eksplisit, jangan ditebak.',need:'form',deps:'—',files:['components/login-01.tsx','components/ui/button.tsx','components/ui/input.tsx','components/ui/label.tsx']},
+{n:'form',r:'@acme',d:'Form registry internal contoh (@acme di components.json).',need:'form',deps:'react-hook-form, zod',files:['components/acme/form.tsx']}];
+let selected=REGISTRY.find(x=>x.n==='dialog'),dtab='docs',overwriteOK=false;
+const done={info:true,installed:false,search:false,docs:false,install:false,imports:false,review:false,registry:true,preset:false};
+const STEPS=[
+{id:'info',t:'Ambil konteks proyek',s:'info --json sudah disuntikkan',cmd:()=>runner()+' info --json',why:'Framework, alias, versi Tailwind, base, iconLibrary, dan resolvedPaths dibaca dari sini — bukan ditebak.'},
+{id:'installed',t:'Cek komponen terpasang',s:'Jangan impor/pasang ulang yang sudah ada',cmd:()=>runner()+' info',why:'Periksa daftar components dari konteks atau isi direktori resolvedPaths.ui sebelum menjalankan add.'},
+{id:'search',t:'Cari komponen',s:'search di registry, termasuk komunitas',cmd:()=>runner()+' search '+( $('#regSel').value||'@shadcn')+' -q "'+($('#regQuery').value.trim()||'sidebar')+'"',why:'Prinsip 1: komponen yang ada dulu. Fuzzy search; tanpa -q menampilkan semua item (limit bawaan 100).'},
+{id:'docs',t:'Ambil docs & contoh',s:'docs <komponen> lalu fetch URL-nya',cmd:()=>runner()+' docs '+(selected?selected.n:'button dialog select'),why:'Selalu ambil docs sebelum membuat/memperbaiki/memakai komponen agar API-nya benar, bukan tebakan. view untuk item yang belum terpasang; add --diff untuk pratinjau perubahan.'},
+{id:'install',t:'Pasang / perbarui',s:'add; update via --dry-run + --diff',cmd:()=>runner()+' add '+(selected?selRef():'button card dialog'),why:'Update komponen yang sudah diubah lokal memakai smart merge: --dry-run melihat file terdampak, --diff melihat perubahan upstream vs lokal. --overwrite tidak pernah tanpa persetujuan eksplisit.'},
+{id:'imports',t:'Perbaiki import pihak ketiga',s:'Samakan alias + iconLibrary proyek',cmd:()=>runner()+' info',why:'Komponen registry komunitas bisa membawa path hardcoded @/components/ui/... dan ikon lucide-react. Tulis ulang ke alias ui proyek dan paket ikon dari iconLibrary.'},
+{id:'review',t:'Review file yang ditambahkan',s:'Selalu baca file hasil add',cmd:()=>runner()+' add '+(selected?selected.n:'button')+' --diff',why:'Cek sub-komponen yang hilang (SelectItem tanpa SelectGroup), import hilang, komposisi salah, dan pelanggaran aturan kritis sebelum lanjut.'},
+{id:'registry',t:'Registry harus eksplisit',s:'Jangan tebak registry untuk user',cmd:()=>runner()+' search @tailark -q "stats"',why:'“Tambah blok login” tanpa registry = bertanya dulu (@shadcn? @tailark?). Agent tidak memilih registry atas nama user.'},
+{id:'preset',t:'Ganti preset',s:'Tanya: reinstall / merge / skip',cmd:()=>presetCommand(),why:'Kode preset diteruskan apa adanya ke init --preset; tidak pernah didekode/di-fetch manual.'}];
+let actStep='search';
+function selRef(){return selected?(selected.r==='@shadcn'?selected.n:selected.r+'/'+selected.n):''}
+function toast(title,desc,actionLabel){
+ const t=document.createElement('div');t.className='toast';
+ t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><div><b>'+esc(title)+'</b>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div>'+(actionLabel?'<button class="btn outline sm act" type="button">'+esc(actionLabel)+'</button>':'');
+ $('#toasts').appendChild(t);
+ const kill=()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),320)};
+ if(actionLabel)t.querySelector('.act').onclick=kill;
+ setTimeout(kill,5200);
+}
+function cssFile(){return cfg.fw==='next'?'app/globals.css':cfg.fw==='laravel'?'resources/css/app.css':'src/index.css'}
+function renderContext(){
+ const aliasBase=cfg.alias.replace(/\/components\/ui$/,'').replace(/\/components$/,'');
+ const info={framework:cfg.fw,frameworkVersion:cfg.fw==='next'?'15.2.4':'—',isSrcDir:cfg.fw!=='next',isRSC:cfg.rsc&&cfg.fw==='next',isTsx:true,
+ tailwindVersion:cfg.tw,tailwindCssFile:cssFile(),aliasPrefix:aliasBase,packageManager:cfg.pm,
+ base:cfg.base,style:cfg.style,iconLibrary:cfg.icons,
+ aliases:{components:aliasBase+'/components',utils:aliasBase+'/lib/utils',ui:cfg.alias,lib:aliasBase+'/lib',hooks:aliasBase+'/hooks'},
+ resolvedPaths:{ui:cfg.alias.replace(/^@\//,'').replace(/^~\//,'src/').replace(/^@workspace\/ui\//,'packages/ui/src/'),utils:'lib/utils.ts'},
+ registries:{'@magicui':'https://magicui.design/r/{name}.json','@tailark':'https://tailark.com/r/{name}.json','@acme':'https://acme.com/r/{name}.json'},
+ components:[...installed].sort()};
+ $('#infoJson').textContent=JSON.stringify(info,null,2);
+ $('#infoCmd').textContent=runner()+' info --json';
+ $('#runnerNote').innerHTML=cfg.pm+' → <span class="mono">'+esc(runner())+'</span>. allowed-tools skill: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *).';
+ $('#cssFileNote').textContent=cssFile();
+ $('#baseName').textContent=cfg.base;
+ const warns=[];
+ if(cfg.preset&&cfg.preset.startsWith('base-')&&cfg.base!=='base')warns.push('Preset '+cfg.preset+' untuk base, tetapi base proyek radix — preset bernama harus cocok dengan base.');
+ if(cfg.preset&&cfg.preset.startsWith('radix-')&&cfg.base!=='radix')warns.push('Preset '+cfg.preset+' untuk radix, tetapi base proyek base.');
+ if(cfg.fw==='laravel'&&cfg.mono)warns.push('Template laravel tidak mendukung --monorepo.');
+ if(cfg.rsc&&cfg.fw!=='next')warns.push('isRSC hanya relevan untuk framework RSC (Next.js App Router); untuk '+cfg.fw+' field ini false.');
+ $('#cfgWarn').innerHTML=warns.length?'<div class="alert destructive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div><b>Konfigurasi tidak konsisten</b>'+warns.map(w=>'<p>'+esc(w)+'</p>').join('')+'</div></div>':'';
+ $('#sliderNote').innerHTML=cfg.base==='radix'?'Radix: nilai selalu array — <span class="mono">defaultValue={[50]}</span>.':'Base: angka polos untuk satu thumb — <span class="mono">defaultValue={50}</span>.';
+ $('#customColorNote').innerHTML=cfg.tw==='v4'
+ ?'Warna kustom (Tailwind v4): definisikan <span class="mono">--warning: oklch(0.84 0.16 84)</span> di '+esc(cssFile())+', lalu daftarkan di <span class="mono">@theme inline { --color-warning: var(--warning) }</span>. Selalu edit file tailwindCssFile itu — jangan buat file CSS baru.'
+ :'Warna kustom (Tailwind v3): definisikan variabel di '+esc(cssFile())+', lalu daftarkan di <span class="mono">tailwind.config.js</span> sebagai <span class="mono">warning: "oklch(var(--warning) / &lt;alpha-value&gt;)"</span>.';
+ renderInstalled();renderSteps();renderDetail();renderBaseCode();renderPreset();renderCli();
+}
+function renderInstalled(){
+ $('#installedChips').innerHTML=[...installed].sort().map(n=>'<span class="badge secondary mono" style="font-weight:500">'+esc(n)+'</span>').join('')||'<span style="color:var(--muted-foreground);font-size:13px">Belum ada komponen.</span>';
+}
+function renderSteps(){
+ $('#stepper').innerHTML=STEPS.map((s,i)=>'<button type="button" class="step'+(done[s.id]?' done':'')+(actStep===s.id?' act':'')+'" data-step="'+s.id+'"><span class="dot">'+(done[s.id]?'✓':i+1)+'</span><span><b>'+esc(s.t)+'</b><span>'+esc(s.s)+'</span></span></button>').join('');
+ $$('#stepper .step').forEach(b=>b.onclick=()=>{actStep=b.dataset.step;renderSteps()});
+ const s=STEPS.find(x=>x.id===actStep);
+ $('#stepCmd').textContent=s.cmd();$('#stepWhy').textContent=s.why;
+}
+const AUDIT_ITEMS=[
+{id:'ctx',t:'Konteks proyek dibaca (info --json)',on:()=>true},
+{id:'docs',t:'Docs & contoh komponen diambil sebelum dipakai',on:()=>done.docs},
+{id:'group',t:'Item di dalam Group-nya (SelectItem→SelectGroup, dst.)',on:()=>done.install},
+{id:'alias',t:'Import disamakan ke alias ui proyek',on:()=>done.imports},
+{id:'icons',t:'Import ikon diganti ke iconLibrary proyek',on:()=>done.imports},
+{id:'rules',t:'Tidak ada pelanggaran aturan kritis (styling/form/komposisi/ikon)',on:()=>done.review},
+{id:'lint',t:'Lint + TypeScript bersih',on:()=>done.review}];
+function renderAuditChecklist(){
+ const states=AUDIT_ITEMS.map(a=>a.on());
+ $('#auditList').innerHTML=AUDIT_ITEMS.map((a,i)=>'<div class="ci'+(states[i]?' on':'')+'"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>'+esc(a.t)+'</span></div>').join('');
+ const pct=Math.round(states.filter(Boolean).length/states.length*100);
+ $('#auditPct').textContent=pct+'%';$('#auditBar').style.width=pct+'%';
+}
+function fuzzy(q,s){q=q.toLowerCase();s=s.toLowerCase();if(s.includes(q))return true;let i=0;for(const c of s)if(c===q[i])i++;return i===q.length}
+function renderRegistry(){
+ const q=$('#regQuery').value.trim(),reg=$('#regSel').value;
+ $('#searchCmd').textContent=runner()+' search '+(reg||'<registry?>')+(q?' -q "'+q+'"':'');
+ $('#regWarn').innerHTML=reg?'':'<div class="alert destructive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div><b>Registry belum disebut</b><p>Aturan workflow #8: agent wajib bertanya registry mana (@shadcn, @tailark, …) — tidak boleh menebak atau memilihkan untuk user. Hasil di bawah ditampilkan untuk pratinjau saja.</p></div></div>';
+ const hits=REGISTRY.filter(x=>(!reg||x.r===reg)&&(!q||fuzzy(q,x.n)||fuzzy(q,x.need)||x.d.toLowerCase().includes(q.toLowerCase())));
+ $('#regList').innerHTML=hits.length?hits.map(x=>'<button type="button" role="option" aria-selected="'+(selected===x)+'" class="regitem'+(selected===x?' sel':'')+'" data-reg="'+x.r+'" data-name="'+x.n+'"><span class="grow"><b><code>'+esc(x.r)+'/'+esc(x.n)+'</code></b><span class="d">'+esc(x.d)+'</span></span>'+(installed.has(x.n)?'<span class="badge secondary">terpasang</span>':'<span class="badge outline">'+esc(x.need)+'</span>')+'</button>').join('')
+ :'<div class="empty" style="padding:26px 16px"><div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><b>Tidak ada hasil</b><p>Coba kata kunci lain atau registry komunitas — prinsip 1 menyuruh memeriksa registry komunitas juga sebelum menulis UI kustom.</p></div>';
+ $('#regCount').textContent=hits.length+' item · limit bawaan search: 100 per registry (--limit/--offset untuk paging)';
+ $$('#regList .regitem').forEach(b=>b.onclick=()=>{selected=REGISTRY.find(x=>x.r===b.dataset.reg&&x.n===b.dataset.name);overwriteOK=false;done.installed=true;renderRegistry();renderDetail();renderSteps();renderAuditChecklist()});
+}
+function detailCmd(){
+ if(!selected)return'';
+ if(dtab==='docs')return runner()+' docs '+selected.n;
+ if(dtab==='dry')return runner()+' add '+selRef()+' --dry-run';
+ if(dtab==='diff')return runner()+' add '+selRef()+' --diff '+selected.files[0].split('/').pop();
+ return runner()+' view '+selected.r+'/'+selected.n;
+}
+function detailOut(){
+ if(!selected)return'';
+ const x=selected,ui=cfg.alias;
+ if(dtab==='docs')return 'base  '+cfg.base+'\n\n'+x.n+'\n  docs      https://ui.shadcn.com/docs/components/'+cfg.base+'/'+x.n+'\n  examples  https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/'+cfg.base+'-ui/examples/'+x.n+'-example.tsx\n\n'+(cfg.rsc&&cfg.fw==='next'?'isRSC=true → file yang memakai useState/event handler butuh "use client".':'isRSC=false → tidak perlu "use client".')+'\nImport:  import { … } from "'+ui+'/'+x.n+'"';
+ if(dtab==='dry')return 'Dry run — tidak ada file yang ditulis.\n\n'+x.files.map(f=>'  '+(installed.has(x.n)?'~ ':'+ ')+f.replace('components/ui',ui.replace(/^@\//,'').replace(/^~\//,'src/'))).join('\n')+'\n\nDependensi: '+x.deps+'\nCSS: '+(x.n==='sidebar'||x.n==='chart'?'variabel --sidebar-*/--chart-* ditambahkan ke '+cssFile():'tidak ada perubahan CSS')+'\n\n--dry-run vs view: dry-run menunjukkan persis yang terjadi di proyekmu\n(path ter-resolve, diff, CSS); view hanya metadata registry mentah.';
+ if(dtab==='diff'){
+  if(!installed.has(x.n))return x.files[0]+' belum ada di proyek — --diff menampilkan file baru secara utuh.\n\n+ (seluruh isi '+x.n+'.tsx dari registry '+x.r+')\n\nUntuk update komponen yang sudah diubah lokal: jalankan --dry-run,\nlalu --diff per file, dan putuskan per file:\n  · tanpa perubahan lokal  → aman ditimpa\n  · ada perubahan lokal    → terapkan update upstream, pertahankan modifikasi\n  · "update semuanya"      → --overwrite, konfirmasi dulu';
+  return '--- a/'+x.files[0]+' (lokal)\n+++ b/'+x.files[0]+' (upstream '+x.r+')\n@@ komposisi @@\n-  <div className="space-y-4">\n+  <div className="flex flex-col gap-4">\n-  <span className="text-emerald-600">+20.1%</span>\n+  <Badge variant="secondary">+20.1%</Badge>\n\nPerubahan lokalmu di file ini dipertahankan saat smart merge.\nJangan pernah fetch file mentah dari GitHub manual — selalu lewat CLI.';
+ }
+ return JSON.stringify({name:x.n,type:'registry:ui',registry:x.r,description:x.d,dependencies:x.deps==='—'?[]:x.deps.split(', '),files:x.files.map(f=>({path:f,type:'registry:ui'}))},null,2);
+}
+function renderDetail(){
+ if(!selected)return;
+ const x=selected,isIn=installed.has(x.n);
+ $('#dName').textContent=x.r+'/'+x.n;
+ $('#dDesc').textContent=x.d;
+ $('#dBadge').innerHTML=isIn?'<span class="badge secondary">sudah terpasang</span>':'<span class="badge outline">belum terpasang</span>';
+ $$('[data-dtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.dtab===dtab?'true':'false'));
+ $('#dCmd').textContent=detailCmd();
+ $('#dOut').textContent=detailOut();
+ $('#installBtn').textContent=isIn?'Perbarui (smart merge)':'Pasang komponen';
+ $('#installBtn').disabled=isIn&&!overwriteOK&&false;
+ $('#overwriteBox').innerHTML=isIn?'<label class="radio-row"><input type="checkbox" id="owChk" '+(overwriteOK?'checked':'')+'><span><b>Izinkan --overwrite</b><span>Komponen sudah terpasang. Skill melarang <span class="mono">--overwrite</span> tanpa persetujuan eksplisit user — tanpa centang ini, update berjalan sebagai smart merge per file.</span></span></label>':'';
+ const ow=$('#owChk');if(ow)ow.onchange=()=>{overwriteOK=ow.checked;$('#installNote').textContent=overwriteOK?'--overwrite diizinkan eksplisit: '+runner()+' add '+selRef()+' --overwrite':'Smart merge: --dry-run → --diff per file → terapkan, pertahankan perubahan lokal.'};
+ if(!isIn)$('#installNote').textContent='Simulasi lokal — tidak ada CLI yang benar-benar dijalankan.';
+}
+</script>
+<script>
+/* ---------- playground: stats, settings, theming ---------- */
+const STATS=[{t:'Total pendapatan',v:'Rp48,2 jt',b:'+20.1%',d:'vs bulan lalu'},{t:'Pengguna aktif',v:'12.480',b:'+12.4%',d:'vs bulan lalu'},{t:'Konversi',v:'3,86%',b:'+0.8%',d:'vs bulan lalu'},{t:'Churn',v:'1,24%',b:'-0.3%',d:'vs bulan lalu'}];
+let showSkel=false;
+function renderStats(){
+ $('#statCards').innerHTML=STATS.map(s=>'<div class="card stat"><div class="card-h" style="padding:16px 16px 0"><div class="row"><span style="font-size:13px;font-weight:500;color:var(--muted-foreground)">'+s.t+'</span><span class="badge secondary">'+s.b+'</span></div></div><div class="card-c" style="padding:10px 16px 16px">'+(showSkel?'<div class="skel" style="height:34px;width:70%"></div><div class="skel" style="height:13px;width:45%;margin-top:9px"></div>':'<div class="big">'+s.v+'</div><div style="font-size:12.5px;color:var(--muted-foreground);margin-top:3px">'+s.d+'</div>')+'</div></div>').join('');
+}
+const NOTIFS=[{id:'email',t:'Email',d:'Ringkasan aktivitas dan tagihan.',on:true},{id:'sms',t:'SMS',d:'Hanya peringatan keamanan penting.',on:false},{id:'push',t:'Push',d:'Notifikasi real-time di perangkat.',on:true}];
+function renderNotifs(){
+ $('#notifList').innerHTML=NOTIFS.map(n=>'<div class="field horiz"><div class="txt"><b>'+n.t+'</b><p class="desc">'+n.d+'</p></div><button class="switch" role="switch" aria-checked="'+n.on+'" data-notif="'+n.id+'" aria-label="Notifikasi '+n.t+'"></button></div>').join('');
+ $$('[data-notif]').forEach(b=>b.onclick=()=>{const n=NOTIFS.find(x=>x.id===b.dataset.notif);n.on=!n.on;b.setAttribute('aria-checked',n.on);toast('Notifikasi '+n.t+(n.on?' diaktifkan':' dimatikan'),'Switch independen — bukan ToggleGroup, karena tiap kanal berdiri sendiri.')});
+}
+const THEMES=[
+{id:'neutral',label:'Netral',light:{p:'oklch(.205 0 0)',pf:'oklch(.985 0 0)',ring:'oklch(.708 0 0)'},dark:{p:'oklch(.922 0 0)',pf:'oklch(.205 0 0)',ring:'oklch(.556 0 0)'},note:'Netral bawaan shadcn: --primary: oklch(0.205 0 0).'},
+{id:'blue',label:'Biru',light:{p:'oklch(.488 .243 264.376)',pf:'oklch(.985 0 0)',ring:'oklch(.623 .214 259.815)'},dark:{p:'oklch(.623 .214 259.815)',pf:'oklch(.985 0 0)',ring:'oklch(.488 .243 264.376)'},note:'Biru: --primary: oklch(0.488 0.243 264.376) — lightness, chroma, hue.'},
+{id:'green',label:'Hijau',light:{p:'oklch(.527 .154 150.069)',pf:'oklch(.985 0 0)',ring:'oklch(.723 .219 149.579)'},dark:{p:'oklch(.723 .219 149.579)',pf:'oklch(.145 0 0)',ring:'oklch(.527 .154 150.069)'},note:'Hijau: --primary: oklch(0.527 0.154 150.069).'},
+{id:'rose',label:'Rose',light:{p:'oklch(.586 .253 17.585)',pf:'oklch(.985 0 0)',ring:'oklch(.712 .194 13.428)'},dark:{p:'oklch(.712 .194 13.428)',pf:'oklch(.145 0 0)',ring:'oklch(.586 .253 17.585)'},note:'Rose: --primary: oklch(0.586 0.253 17.585).'},
+{id:'violet',label:'Violet',light:{p:'oklch(.541 .281 293.009)',pf:'oklch(.985 0 0)',ring:'oklch(.702 .183 293.541)'},dark:{p:'oklch(.702 .183 293.541)',pf:'oklch(.145 0 0)',ring:'oklch(.541 .281 293.009)'},note:'Violet: --primary: oklch(0.541 0.281 293.009).'}];
+let themeId='neutral',darkMode=false;
+function applyTheme(){
+ const t=THEMES.find(x=>x.id===themeId),v=darkMode?t.dark:t.light,r=document.documentElement.style;
+ r.setProperty('--primary',v.p);r.setProperty('--primary-foreground',v.pf);r.setProperty('--ring',v.ring);
+ r.setProperty('--sidebar-primary',v.p);r.setProperty('--sidebar-primary-foreground',v.pf);
+ document.documentElement.classList.toggle('dark',darkMode);
+ $('#darkBtn').setAttribute('aria-pressed',darkMode);
+ $$('#themeTG .tg').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.theme===(darkMode?'dark':'light'))?'true':'false'));
+ $('#themeNote').textContent=t.note+(darkMode?' Mode gelap: kelas .dark di root menukar seluruh token.':'');
+ renderTokens();
+}
+function renderSwatches(){
+ $('#themeSwatches').innerHTML=THEMES.map(t=>'<button type="button" class="swatch" data-theme-id="'+t.id+'" aria-pressed="'+(t.id===themeId)+'" aria-label="Tema '+t.label+'" title="'+t.label+'" style="background:'+t.light.p+'"></button>').join('');
+ $$('[data-theme-id]').forEach(b=>b.onclick=()=>{themeId=b.dataset.themeId;renderSwatches();applyTheme();toast('Tema '+THEMES.find(t=>t.id===themeId).label+' diterapkan','Satu variabel --primary berubah; semua komponen mengikutinya.')});
+}
+function renderTokens(){
+ const cs=getComputedStyle(document.documentElement);
+ const names=['--background','--foreground','--card','--primary','--primary-foreground','--secondary','--muted','--muted-foreground','--accent','--destructive','--border','--input','--ring','--radius'];
+ $('#tokenTable tbody').innerHTML=names.map(n=>{const v=cs.getPropertyValue(n).trim();
+  return '<tr><td class="mono" style="font-size:12px">'+(n==='--radius'?'':'<span class="chip" style="background:var('+n+')"></span>')+n+'</td><td class="mono" style="font-size:11.5px;color:var(--muted-foreground)">'+esc(v)+'</td></tr>'}).join('');
+}
+function openDialog(){
+ $('#dialogSlot').innerHTML='<div class="overlay" id="ovl"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">'+
+ '<div class="dialog-h"><div class="dialog-t" id="dlgTitle">Edit profil</div><div class="dialog-d">DialogTitle wajib untuk aksesibilitas (className="sr-only" bila disembunyikan visual).</div></div>'+
+ '<div class="dialog-c"><div class="fieldgroup">'+
+ '<div style="display:flex;gap:12px;align-items:center"><div class="avatar">MA</div><div><b style="font-size:13.5px;display:block">Maringai</b><span style="font-size:12.5px;color:var(--muted-foreground)">AvatarFallback “MA” tampil bila gambar gagal.</span></div></div>'+
+ '<div class="field"><label class="label" for="dlgName">Nama</label><input class="input" id="dlgName" value="Maringai"></div>'+
+ '<div class="field"><label class="label" for="dlgBio">Bio</label><textarea class="textarea" id="dlgBio">Builder-operator: OmniGate, WahaDesk, video Blender.</textarea></div>'+
+ '</div></div><div class="dialog-f"><button class="btn outline" id="dlgCancel" type="button">Batal</button>'+
+ '<button class="btn" id="dlgSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-icon="inline-start"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Simpan</button></div></div></div>';
+ const close=()=>{$('#dialogSlot').innerHTML='';document.removeEventListener('keydown',onKey)};
+ const onKey=e=>{if(e.key==='Escape')close()};
+ document.addEventListener('keydown',onKey);
+ $('#ovl').addEventListener('click',e=>{if(e.target.id==='ovl')close()});
+ $('#dlgCancel').onclick=close;
+ $('#dlgSave').onclick=e=>{const b=e.currentTarget;b.disabled=true;b.innerHTML='<span class="spinner" data-icon="inline-start"></span>Menyimpan…';
+  setTimeout(()=>{close();toast('Profil tersimpan','toast.success() dari sonner — bukan alert kustom.','Urungkan')},900)};
+ $('#dlgName').focus();
+}
+/* ---------- audit aturan ---------- */
+const SAMPLES={
+salah:`export function Settings() {
+  return (
+    <div className="space-y-4 bg-blue-500 text-white dark:bg-gray-950">
+      <div className="border border-input bg-transparent hover:bg-accent px-4">
+        <span className="text-emerald-600">+20.1%</span>
+        <span className="text-red-600">-3.2%</span>
+      </div>
+      <hr />
+      <div className="animate-pulse h-4 w-3/4 rounded bg-gray-200" />
+      <span className="rounded-full bg-green-100 px-2">Aktif</span>
+      <Select>
+        <SelectContent>
+          <SelectItem value="pro">Pro</SelectItem>
+        </SelectContent>
+      </Select>
+      <Dialog>
+        <DialogContent>
+          <Input aria-invalid={false} />
+        </DialogContent>
+      </Dialog>
+      <Avatar className="w-10 h-10" />
+      <Button isLoading>
+        <SearchIcon className="mr-2 size-4" />
+        Cari
+      </Button>
+      <div className={\`flex \${active ? "bg-primary" : "bg-muted"}\`} />
+    </div>
+  )
+}`,
+form:`import { FieldGroup, Field, FieldLabel, FieldDescription } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Switch } from "@/components/ui/switch"
+import { Button } from "@/components/ui/button"
+
+export function SettingsForm() {
+  return (
+    <form className="flex flex-col gap-6">
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="name">Nama lengkap</FieldLabel>
+          <Input id="name" />
+        </Field>
+        <Field data-invalid>
+          <FieldLabel htmlFor="email">Email</FieldLabel>
+          <Input id="email" type="email" aria-invalid />
+          <FieldDescription>Alamat email tidak valid.</FieldDescription>
+        </Field>
+        <Field orientation="horizontal">
+          <FieldLabel htmlFor="notif-email">Notifikasi email</FieldLabel>
+          <Switch id="notif-email" />
+        </Field>
+        <Field orientation="horizontal">
+          <FieldLabel htmlFor="notif-push">Notifikasi push</FieldLabel>
+          <Switch id="notif-push" />
+        </Field>
+      </FieldGroup>
+      <Button type="submit">Simpan</Button>
+    </form>
+  )
+}`,
+dialog:`import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { SaveIcon } from "ICON_PKG"
+
+export function EditProfile() {
+  return (
+    <Dialog>
+      <DialogTrigger TRIGGER>
+        <Button>Edit profil</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Edit profil</DialogTitle>
+        </DialogHeader>
+        <Avatar className="size-10">
+          <AvatarImage src="/avatar.png" alt="Maringai" />
+          <AvatarFallback>MA</AvatarFallback>
+        </Avatar>
+        <Input id="name" />
+        <DialogFooter>
+          <Button>
+            <SaveIcon data-icon="inline-start" />
+            Simpan
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}`,
+dash:`import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Skeleton } from "@/components/ui/skeleton"
+
+export function Stats({ loading }: { loading: boolean }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-4">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-muted-foreground">Total pendapatan</CardTitle>
+          <CardDescription>vs bulan lalu</CardDescription>
+        </CardHeader>
+        <CardContent className="flex items-center gap-2">
+          {loading ? <Skeleton className="h-8 w-24" /> : <span className="text-3xl font-bold">Rp48,2 jt</span>}
+          <Badge variant="secondary">+20.1%</Badge>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}`};
+function sampleText(k){
+ let s=SAMPLES[k];
+ s=s.replace('ICON_PKG',ICON_PKG[cfg.icons]);
+ if(cfg.base==='radix')s=s.replace('TRIGGER','asChild');
+ else s=s.replace('<DialogTrigger TRIGGER>\n        <Button>Edit profil</Button>','<DialogTrigger render={<Button />}>Edit profil');
+ return s;
+}
+const RULES=[
+{id:'space',file:'rules/styling.md',t:'Tanpa space-x-*/space-y-*',bad:c=>/space-[xy]-/.test(c),fix:'Pakai flex dengan gap-*: space-y-4 → flex flex-col gap-4.'},
+{id:'raw',file:'rules/styling.md',t:'Warna semantik, bukan nilai mentah',bad:c=>/\b(bg|text|border)-(blue|red|green|emerald|gray|zinc|slate|amber|rose|violet)-\d{2,3}\b/.test(c),fix:'bg-primary, text-muted-foreground, text-destructive — atau Badge variant untuk status.'},
+{id:'dark',file:'rules/styling.md',t:'Tanpa override dark: manual',bad:c=>/\bdark:(bg|text|border)-/.test(c),fix:'Token semantik menangani terang/gelap lewat variabel CSS.'},
+{id:'variant',file:'rules/styling.md',t:'Varian bawaan sebelum style kustom',bad:c=>/border border-input bg-transparent hover:bg-accent/.test(c),fix:'Itu persis variant="outline" — pakai variannya.'},
+{id:'size',file:'rules/styling.md',t:'size-* bila lebar = tinggi',bad:c=>/\bw-(\d+) h-\1\b/.test(c),fix:'size-10, bukan w-10 h-10 (avatar, ikon, skeleton).'},
+{id:'cn',file:'rules/styling.md',t:'cn() untuk class kondisional',bad:c=>/className=\{`[^`]*\$\{[^}]*\?/.test(c),fix:'cn("flex items-center", aktif ? "bg-primary" : "bg-muted") dari alias utils proyek.'},
+{id:'zindex',file:'rules/styling.md',t:'Tanpa z-index manual di overlay',bad:c=>/(Dialog|Sheet|Popover|DropdownMenu)[^>]*className="[^"]*\bz-(\d|\[)/.test(c),fix:'Overlay mengatur stacking-nya sendiri; jangan z-50/z-[999].'},
+{id:'field',file:'rules/forms.md',t:'Form memakai FieldGroup + Field',bad:c=>/<form[\s>]/.test(c)&&!/<FieldGroup/.test(c)&&/<(Input|Textarea|Select)[\s>]/.test(c),fix:'Bukan div mentah dengan space-y-*/grid gap-* untuk layout form.'},
+{id:'inputgroup',file:'rules/forms.md',t:'InputGroup memakai InputGroupInput',bad:c=>/<InputGroup>[\s\S]*?<(Input|Textarea)[\s>]/.test(c),fix:'Input mentah di dalam InputGroup dilarang; pakai InputGroupInput/InputGroupTextarea.'},
+{id:'invalid',file:'rules/forms.md',t:'Validasi: data-invalid + aria-invalid berpasangan',bad:c=>(/data-invalid/.test(c)!==/aria-invalid(?!=)/.test(c))||/aria-invalid=\{false\}/.test(c),fix:'data-invalid di Field (label/deskripsi), aria-invalid di kontrol. Disabled: data-disabled + disabled.'},
+{id:'group',file:'rules/composition.md',t:'Item selalu di dalam Group',bad:c=>/<(Select|DropdownMenu|Command)Content>[\s\S]*?<(Select|DropdownMenu|Command)Item/.test(c)&&!/<(Select|DropdownMenu|Command)Group>/.test(c),fix:'SelectItem→SelectGroup, DropdownMenuItem→DropdownMenuGroup, CommandItem→CommandGroup.'},
+{id:'title',file:'rules/composition.md',t:'Dialog/Sheet/Drawer wajib punya Title',bad:c=>/<(Dialog|Sheet|Drawer)Content>/.test(c)&&!/<(Dialog|Sheet|Drawer)Title/.test(c),fix:'Title wajib untuk aksesibilitas; className="sr-only" bila disembunyikan visual.'},
+{id:'card',file:'rules/composition.md',t:'Komposisi Card utuh',bad:c=>/<Card>/.test(c)&&!/<CardHeader>/.test(c),fix:'CardHeader/Title/Description/Content/Footer — jangan tumpuk semua di CardContent.'},
+{id:'loading',file:'rules/composition.md',t:'Button tanpa isPending/isLoading',bad:c=>/<Button[^>]*\b(isLoading|isPending)\b/.test(c),fix:'Komposisi Spinner + data-icon + disabled.'},
+{id:'avatar',file:'rules/composition.md',t:'Avatar selalu dengan AvatarFallback',bad:c=>/<Avatar[\s>]/.test(c)&&!/<AvatarFallback/.test(c),fix:'Fallback untuk saat gambar gagal dimuat.'},
+{id:'tabs',file:'rules/composition.md',t:'TabsTrigger di dalam TabsList',bad:c=>/<Tabs[\s>]/.test(c)&&/<TabsTrigger/.test(c)&&!/<TabsList>/.test(c),fix:'Jangan render trigger langsung di dalam Tabs.'},
+{id:'custom',file:'rules/composition.md',t:'Komponen yang ada, bukan markup kustom',bad:c=>/<hr\b/.test(c)||/animate-pulse/.test(c)||/rounded-full bg-\w+-\d+/.test(c),fix:'<hr>→Separator, animate-pulse→Skeleton, span status→Badge, callout→Alert, kosong→Empty.'},
+{id:'icon',file:'rules/icons.md',t:'Ikon di Button memakai data-icon, tanpa class ukuran',bad:c=>/<\w+Icon[^>]*className="[^"]*\b(size-\d|w-\d|h-\d|mr-\d)/.test(c),fix:'data-icon="inline-start"/"inline-end"; komponen mengatur ukuran ikon via CSS.'},
+{id:'iconpkg',file:'rules/icons.md',t:'Paket ikon sesuai iconLibrary proyek',bad:c=>{const pkgs=Object.values(ICON_PKG).filter(p=>p!==ICON_PKG[cfg.icons]);return pkgs.some(p=>c.includes('from "'+p+'"'))},fix:()=>'iconLibrary proyek = '+cfg.icons+' → import dari "'+ICON_PKG[cfg.icons]+'". Jangan asumsikan lucide-react.'},
+{id:'trigger',file:'rules/base-vs-radix.md',t:'Trigger kustom sesuai base proyek',bad:c=>cfg.base==='radix'?/\brender=\{/.test(c)&&/(Trigger|Close)/.test(c):/\basChild\b/.test(c),fix:()=>cfg.base==='radix'?'Radix memakai asChild untuk mengganti elemen bawaan.':'Base memakai render={<Button />}; elemen non-button butuh nativeButton={false}.'}];
+function runAudit(){
+ const code=$('#auditCode').value;
+ const relevant=RULES.filter(r=>r.id!=='field'||/<form[\s>]/.test(code));
+ const results=relevant.map(r=>({r,bad:r.bad(code)}));
+ const bad=results.filter(x=>x.bad),score=Math.round((results.length-bad.length)/results.length*100);
+ $('#auditScore').textContent=score+'% · '+(results.length-bad.length)+'/'+results.length+' aturan lolos';
+ $('#auditScore').className='badge '+(bad.length?'destructive':'secondary');
+ $('#auditScoreBar').style.width=score+'%';
+ $('#auditSummary').textContent=bad.length?bad.length+' pelanggaran ditemukan. Perbaiki dari yang paling atas — semuanya aturan “selalu ditegakkan”.':'Tidak ada pelanggaran. Komposisi ini mengikuti aturan kritis skill.';
+ const ordered=[...bad,...results.filter(x=>!x.bad)];
+ $('#auditResults').innerHTML=ordered.map(({r,bad:isBad})=>'<div class="audititem '+(isBad?'bad':'ok')+'"><span class="ic">'+(isBad?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>')+'</span><div style="min-width:0"><b>'+esc(r.t)+'</b> <span class="mono" style="font-size:11px;color:var(--muted-foreground)">'+esc(r.file)+'</span>'+(isBad?'<p>'+esc(typeof r.fix==='function'?r.fix():r.fix)+'</p>':'')+'</div></div>').join('');
+ if(!bad.length){done.review=true;renderSteps();renderAuditChecklist()}
+ return bad.length;
+}
+function renderBaseCode(){
+ const radix=cfg.base==='radix';
+ $('#baseCode').textContent=radix?
+`// base: radix — asChild mengganti elemen bawaan
+<DialogTrigger asChild>
+  <Button>Buka</Button>
+</DialogTrigger>
+<Button asChild><a href="/docs">Baca docs</a></Button>
+
+// Select: JSX inline, placeholder di SelectValue
+<Select>
+  <SelectTrigger><SelectValue placeholder="Pilih buah" /></SelectTrigger>
+  <SelectContent position="popper">
+    <SelectGroup>
+      <SelectItem value="apel">Apel</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</Select>
+
+// ToggleGroup: type + defaultValue string
+<ToggleGroup type="single" defaultValue="harian" spacing={2}>…</ToggleGroup>
+
+// Slider: selalu array
+<Slider defaultValue={[50]} max={100} step={1} />
+
+// Accordion: type + collapsible, defaultValue string
+<Accordion type="single" collapsible defaultValue="item-1">…</Accordion>`:
+`// base: base — render mengganti elemen bawaan
+<DialogTrigger render={<Button />}>Buka</DialogTrigger>
+// elemen non-button wajib nativeButton={false}
+<Button render={<a href="/docs" />} nativeButton={false}>Baca docs</Button>
+
+// Select: prop items wajib; placeholder = item value:null
+const items = [
+  { label: "Pilih buah", value: null },
+  { label: "Apel", value: "apel" },
+]
+<Select items={items}>
+  <SelectTrigger><SelectValue /></SelectTrigger>
+  <SelectContent alignItemWithTrigger={false} side="bottom">
+    <SelectGroup>{/* SelectItem dari items */}</SelectGroup>
+  </SelectContent>
+</Select>
+// Base juga: multiple + nilai objek (itemToStringValue)
+
+// ToggleGroup: multiple boolean, defaultValue selalu array
+<ToggleGroup defaultValue={["harian"]} spacing={2}>…</ToggleGroup>
+
+// Slider: angka polos untuk satu thumb
+<Slider defaultValue={50} max={100} step={1} />
+
+// Accordion: tanpa type, defaultValue selalu array
+<Accordion defaultValue={["item-1"]}>…</Accordion>`;
+}
+/* ---------- preset, CLI, MCP ---------- */
+function presetCommand(){
+ const code=($('#presetCode').value.trim()||'a2r6bw');
+ const mode=(document.querySelector('input[name=presetMode]:checked')||{}).value||'merge';
+ if(mode==='reinstall')return runner()+' init --preset '+code+' --force --reinstall';
+ if(mode==='skip')return runner()+' init --preset '+code+' --force --no-reinstall';
+ return runner()+' init --preset '+code+' --force --no-reinstall  # lalu info + smart merge per komponen';
+}
+function renderPreset(){
+ const code=($('#presetCode').value.trim()||'a2r6bw');
+ const map={reinstall:runner()+' init --preset '+code+' --force --reinstall',
+ merge:runner()+' init --preset '+code+' --force --no-reinstall',
+ skip:runner()+' init --preset '+code+' --force --no-reinstall'};
+ $$('[data-preset-cmd]').forEach(el=>el.textContent=map[el.dataset.presetCmd]);
+ $('#presetCmd').textContent=presetCommand();
+}
+const CLI=[
+{n:'init',d:'Inisialisasi proyek lama / buat proyek baru (--name). Alias: create.',cmd:()=>runner()+' init --name my-app --preset '+(cfg.base==='base'?'base-nova':'radix-nova')+(cfg.mono&&cfg.fw!=='laravel'?' --monorepo':'')+(cfg.fw!=='next'?' --template '+cfg.fw:''),note:'Flag: --template -t, --preset -p, --yes -y, --defaults -d (= --template=next --preset=base-nova), --force -f, --cwd -c, --name -n, --silent -s, --rtl, --reinstall, --monorepo/--no-monorepo.'},
+{n:'add',d:'Tambah komponen: nama, @registry/nama, URL, atau path lokal.',cmd:()=>runner()+' add button card dialog',note:'Flag: --yes -y, --overwrite -o, --cwd -c, --all -a, --path -p, --silent -s, --dry-run, --diff [path], --view [path]. --diff/--view tanpa path menampilkan 5 file pertama.'},
+{n:'search',d:'Fuzzy search registry. Alias: list.',cmd:()=>runner()+' search @shadcn -q "sidebar"',note:'Flag: --query -q, --limit -l (bawaan 100), --offset -o, --cwd -c. Tanpa -q menampilkan semua item.'},
+{n:'view',d:'Detail item registry termasuk isi file (belum terpasang).',cmd:()=>runner()+' view @shadcn/button',note:'Untuk pratinjau dampak ke proyekmu, add --dry-run/--diff/--view lebih tepat daripada view.'},
+{n:'docs',d:'URL dokumentasi, contoh, dan API komponen.',cmd:()=>runner()+' docs button dialog select',note:'Selalu jalankan + fetch URL-nya sebelum membuat/memperbaiki/memakai komponen.'},
+{n:'info',d:'Info proyek + konfigurasi components.json. Jalankan pertama.',cmd:()=>runner()+' info --json',note:'Field: framework, isRSC, tailwindVersion, tailwindCssFile, aliasPrefix, packageManager, base, style, iconLibrary, aliases, resolvedPaths, registries.'},
+{n:'build',d:'Bangun registry kustom: registry.json → JSON per item.',cmd:()=>runner()+' build',note:'Bawaan: input ./registry.json, output ./public/r (--output -o, --cwd -c).'},
+{n:'mcp',d:'Server MCP bawaan CLI (stdio) + init config editor.',cmd:()=>'shadcn mcp init',note:'Tool MCP menangani operasi registry; konfigurasi proyek tetap lewat info (tidak ada padanan MCP-nya).'}];
+let cliSel='add';
+function renderCli(){
+ const q=($('#cliQuery').value||'').trim().toLowerCase();
+ const hits=CLI.filter(c=>!q||c.n.includes(q)||c.d.toLowerCase().includes(q)||c.note.toLowerCase().includes(q));
+ $('#cliList').innerHTML=hits.length?hits.map(c=>'<button type="button" class="regitem'+(cliSel===c.n?' sel':'')+'" data-cli="'+c.n+'"><span class="grow"><b><code>'+c.n+'</code></b><span class="d">'+esc(c.d)+'</span></span></button>').join('')
+ :'<p style="color:var(--muted-foreground);font-size:13px;margin:6px">Tidak ada perintah/flag cocok. Flag yang tidak terdokumentasi berarti tidak ada — jangan mengarangnya.</p>';
+ $$('#cliList [data-cli]').forEach(b=>b.onclick=()=>{cliSel=b.dataset.cli;renderCli()});
+ const c=CLI.find(x=>x.n===cliSel)||CLI[0];
+ $('#cliCmd').textContent=c.cmd();$('#cliNote').textContent=c.note;
+}
+const MCP=[
+{n:'shadcn:get_project_registries',d:'Nama registry dari components.json. Error bila components.json tidak ada. Input: tidak ada.'},
+{n:'shadcn:list_items_in_registries',d:'Daftar item dari satu/lebih registry. Input: registries (string[]), limit?, offset?.'},
+{n:'shadcn:search_items_in_registries',d:'Fuzzy search lintas registry. Input: registries (string[]), query (string), limit?, offset?.'},
+{n:'shadcn:view_items_in_registries',d:'Detail item termasuk isi file penuh. Input: items (string[]), mis. ["@shadcn/button"].'},
+{n:'shadcn:get_item_examples_from_registries',d:'Contoh pemakaian/demo + source. Input: registries, query mis. "accordion-demo".'},
+{n:'shadcn:get_add_command_for_items',d:'Perintah CLI untuk memasang item. Input: items (string[]).'},
+{n:'shadcn:get_audit_checklist',d:'Checklist verifikasi komponen (import, dependensi, lint, TypeScript). Input: tidak ada.'}];
+function renderMcp(){
+ $('#mcpChips').innerHTML=MCP.map((m,i)=>'<button type="button" class="badge outline mono" data-mcp="'+i+'" style="cursor:pointer;font-weight:500;padding:5px 11px">'+esc(m.n)+'</button>').join('');
+ $$('[data-mcp]').forEach(b=>b.onclick=()=>{$('#mcpNote').textContent=MCP[+b.dataset.mcp].d});
+}
+</script>
+<script>
+/* ---------- wiring ---------- */
+function bindCfg(id,key,after){$(id).addEventListener('change',e=>{cfg[key]=e.target.value;if(after)after();renderContext();renderRegistry()})}
+bindCfg('#cfgBase','base',()=>{$('#auditCode').value=sampleText('dialog')});
+bindCfg('#cfgStyle','style');bindCfg('#cfgPm','pm');bindCfg('#cfgFw','fw');
+bindCfg('#cfgIcons','icons',()=>{$('#auditCode').value=sampleText('dialog')});
+bindCfg('#cfgTw','tw');bindCfg('#cfgAlias','alias');
+$('#cfgPreset').addEventListener('change',e=>{cfg.preset=e.target.value;
+ if(cfg.preset){$('#presetCode').value=cfg.preset;
+  if(cfg.preset==='base-nova'){cfg.base='base';$('#cfgBase').value='base'}
+  if(cfg.preset==='radix-nova'){cfg.base='radix';$('#cfgBase').value='radix'}
+  cfg.style='nova';$('#cfgStyle').value='nova';done.preset=true}
+ renderContext();renderRegistry();renderSteps()});
+function bindSwitch(id,key){$(id).onclick=()=>{cfg[key]=!cfg[key];$(id).setAttribute('aria-checked',cfg[key]);renderContext()}}
+bindSwitch('#cfgRsc','rsc');bindSwitch('#cfgMono','mono');
+$('#darkBtn').onclick=()=>{darkMode=!darkMode;applyTheme()};
+$('#regQuery').addEventListener('input',()=>{done.search=true;renderRegistry();renderSteps();renderAuditChecklist()});
+$('#regSel').addEventListener('change',()=>{done.registry=$('#regSel').value!=='';renderRegistry();renderSteps()});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#regQuery').focus();$('#regQuery').scrollIntoView({block:'center',behavior:'smooth'})}});
+$$('[data-dtab]').forEach(b=>b.onclick=()=>{dtab=b.dataset.dtab;renderDetail()});
+$('#docsBtn').onclick=()=>{dtab='docs';done.docs=true;renderDetail();renderSteps();renderAuditChecklist();
+ toast('Docs '+selected.n+' diambil','URL docs + contoh untuk base '+cfg.base+' — fetch isinya sebelum menulis kode.')};
+$('#installBtn').onclick=e=>{
+ const x=selected,wasIn=installed.has(x.n),b=e.currentTarget;
+ b.disabled=true;const old=b.textContent;b.innerHTML='<span class="spinner" data-icon="inline-start"></span>'+(wasIn?'Menggabungkan…':'Memasang…');
+ setTimeout(()=>{
+  b.disabled=false;
+  x.files.forEach(f=>{const m=f.match(/ui\/([\w-]+)\.tsx/);if(m)installed.add(m[1])});
+  installed.add(x.n);
+  done.install=true;done.docs=true;
+  const thirdParty=x.r!=='@shadcn';
+  done.imports=true;
+  renderContext();renderRegistry();renderAuditChecklist();
+  toast(wasIn?(overwriteOK?x.n+' ditimpa (--overwrite)':x.n+' diperbarui via smart merge'):x.r+'/'+x.n+' terpasang',
+   thirdParty?'Import disamakan ke '+cfg.alias+' dan ikon ke '+ICON_PKG[cfg.icons]+'; file hasil add sudah direview.':'File ditulis ke '+cfg.alias.replace(/^@\//,'')+'/'+x.n+'.tsx; review komposisi + aturan kritis lolos.',
+   'Urungkan');
+ },850);
+};
+$$('[data-stab]').forEach(b=>b.onclick=()=>{
+ $$('[data-stab]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ $$('[data-spane]').forEach(p=>p.hidden=p.dataset.spane!==b.dataset.stab);
+});
+function validateEmail(){
+ const v=$('#fEmail').value.trim(),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+ const f=$('#emailField');
+ if(ok){f.removeAttribute('data-invalid');$('#fEmail').setAttribute('aria-invalid','false');
+  $('#emailDesc').textContent='InputGroup + InputGroupInput — bukan Input mentah di dalam grup.'}
+ else{f.setAttribute('data-invalid','');$('#fEmail').setAttribute('aria-invalid','true');
+  $('#emailDesc').textContent='Alamat email tidak valid. (data-invalid di Field, aria-invalid di kontrol.)'}
+ return ok;
+}
+$('#fEmail').addEventListener('input',validateEmail);
+$('#planBtn').onclick=()=>{const m=$('#planMenu');m.hidden=!m.hidden;$('#planBtn').setAttribute('aria-expanded',!m.hidden)};
+document.addEventListener('click',e=>{if(!e.target.closest('.selectwrap')){$('#planMenu').hidden=true;$('#planBtn').setAttribute('aria-expanded','false')}});
+$$('#planMenu [data-plan]').forEach(b=>b.onclick=()=>{
+ $$('#planMenu [data-plan]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ $('#planVal').textContent=b.dataset.plan;$('#planMenu').hidden=true;
+ toast('Paket '+b.dataset.plan+' dipilih','SelectItem di dalam SelectGroup — item tidak pernah telanjang di SelectContent.')});
+$('#dialogBtn').onclick=openDialog;
+$$('#themeTG .tg').forEach(b=>b.onclick=()=>{
+ const t=b.dataset.theme;
+ darkMode=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ applyTheme();
+ $$('#themeTG .tg').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+});
+$('#densityRange').addEventListener('input',e=>{$('#densityVal').textContent=e.target.value});
+$('#compactChk').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-checked')!=='true';
+ b.setAttribute('aria-checked',on);document.body.style.fontSize=on?'14px':'15px'};
+$('#saveBtn').onclick=e=>{
+ if(!validateEmail()){toast('Periksa kembali formulir','Email tidak valid — Field ditandai data-invalid.');$('#fEmail').focus();return}
+ const b=e.currentTarget;b.disabled=true;b.innerHTML='<span class="spinner" data-icon="inline-start"></span>Menyimpan…';
+ setTimeout(()=>{b.disabled=false;b.textContent='Simpan perubahan';
+  toast('Perubahan tersimpan','toast.success() dari sonner. Button: Spinner + data-icon + disabled, tanpa isLoading.','Urungkan')},950);
+};
+$('#resetBtn').onclick=()=>{$('#fName').value='Maringai';$('#fEmail').value='halo@biezz.my.id';validateEmail();toast('Formulir diatur ulang','Nilai awal dikembalikan.')};
+$('#skelBtn').onclick=e=>{showSkel=!showSkel;e.currentTarget.setAttribute('aria-pressed',showSkel);
+ e.currentTarget.textContent=showSkel?'Sembunyikan Skeleton':'Tampilkan Skeleton (loading)';renderStats()};
+$('#emptyBtn').onclick=e=>{
+ const on=e.currentTarget.getAttribute('aria-pressed')!=='true';
+ e.currentTarget.setAttribute('aria-pressed',on);
+ e.currentTarget.textContent=on?'Sembunyikan Empty state':'Tampilkan Empty state';
+ $('#emptySlot').innerHTML=on?'<div class="empty"><div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 20a2 2 0 0 0 2-2V8l-3.1-5.1A2 2 0 0 0 17.2 2H6.8a2 2 0 0 0-1.7.9L2 8v10a2 2 0 0 0 2 2Z"/><path d="M2 8h20"/></svg></div><b>Belum ada proyek</b><p>EmptyHeader + EmptyMedia + EmptyTitle + EmptyDescription + EmptyContent — bukan markup kosong kustom.</p><button class="btn sm" type="button" id="emptyCta">Buat proyek</button></div>':'';
+ const cta=$('#emptyCta');if(cta)cta.onclick=()=>toast('Proyek dibuat','Empty state diganti konten nyata.');
+};
+$('#toastBtn').onclick=()=>toast('File dihapus','toast("File dihapus", { action: { label: "Urungkan" } })','Urungkan');
+$('#radiusRange').addEventListener('input',e=>{
+ document.documentElement.style.setProperty('--radius',e.target.value+'rem');
+ $('#radiusVal').textContent=(+e.target.value).toFixed(3).replace(/0+$/,'').replace(/\.$/,'.0')+'rem';
+ renderTokens();
+});
+$$('[data-sample]').forEach(b=>b.onclick=()=>{$('#auditCode').value=sampleText(b.dataset.sample);runAudit()});
+$('#auditRun').onclick=()=>{const n=runAudit();toast(n?n+' pelanggaran aturan kritis':'Audit bersih',n?'Lihat perbaikan per aturan di panel hasil.':'Semua aturan yang relevan lolos.')};
+$('#presetCode').addEventListener('input',renderPreset);
+$$('input[name=presetMode]').forEach(r=>r.addEventListener('change',()=>{done.preset=true;renderPreset();renderSteps()}));
+$('#cliQuery').addEventListener('input',renderCli);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-copy]');if(!b)return;
+ const txt=$(b.dataset.copy).textContent.trim();
+ const doneCopy=()=>{const o=b.textContent;b.textContent='Tersalin';setTimeout(()=>b.textContent=o,1400)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(doneCopy).catch(doneCopy);
+ else doneCopy();
+});
+/* init */
+renderStats();renderNotifs();renderSwatches();renderMcp();
+$('#auditCode').value=sampleText('salah');
+renderContext();renderRegistry();renderAuditChecklist();applyTheme();runAudit();
+</script>
+</body></html>
