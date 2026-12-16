@@ -125,3 +125,21 @@ logo, atau teks skill verbatim panjang; atribusi + tautan di kaki demo.
 - Ketersediaan umum flag metronome / get_motion_context di akun Figma biasa
   (beta; tidak diuji live).
 - Versi paket `motion` yang diasumsikan snippet saat ini.
+
+## Pembangunan ulang demo 2026-12-16 (anti AI slop)
+
+Demo lama memakai placeholder gradien berlabel "foto-produk.jpg" dan teks kode
+statis. Diganti: ilustrasi cangkir SVG orisinal (uap = `<path>` asli
+`pathLength="1"` dianimasikan stroke-dashoffset, sesuai aturan path-level SVG
+SKILL.md), editor kurva cubic-bezier dengan handle bisa diseret yang mengubah
+animasi WAAPI dan kode motion.dev/CSS yang digenerate dari nilai live yang
+sama, playhead + berlian keyframe bisa diklik untuk scrub cohort 1400 ms,
+node split badge (rotasi statis wrapper vs track inner), dan node mask
+42-20 sebagai `TODO motion unsupported`. Bukti gerak:
+`docs/screenshots/motion-gelombang1/figma-motion-plugin/t{0,350,700,1050,1400}.png`
+(t=0 kartu kosong, t=700 badge mid-pop + playhead di tengah, t=1400 resting)
+dan `demos/figma-motion-plugin/example.mp4` (1280×960, 35 frame @20fps,
+1,75 dtk, dirender dari frame scrub nyata demo, bukan rekaman Figma).
+Deviasi tetap sama seperti di atas: tanpa MCP/file Figma sungguhan, nilai
+animasi contoh buatan, permukaan editor adalah rekreasi workflow orisinal
+tanpa logo/aset Figma; fidelitas tidak naik dari "1:1 dengan deviasi tercatat".

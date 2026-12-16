@@ -97,3 +97,43 @@ terblokir); velocity lepas drag digabung `Math.hypot` sehingga
 arah hilang — kini per sumbu x/y/rotate. Reduced-motion kini juga
 mematikan animasi inView. Screenshot audit diambil lewat HTTP
 lokal agar vendor benar-benar termuat.
+
+## Gelombang 1 anti-slop 2026-12-16
+
+Vonis demo lama: spring/gestur drag/inView/scroll sudah nyata dari vendor
+Motion 12.43.0 yang sama, tetapi (a) layout transition yang diklaim katalog
+tidak didemokan sama sekali, (b) kurva spring tanpa metrik numerik dan di
+screenshot lama kurvanya nyaris kosong, (c) velocity lepas tidak ditampilkan,
+(d) kicker tiket wrap dua baris, outline posisi asal tertutup tiket.
+
+Demo dibangun ulang (vendor tidak disentuh) [VERIFIED headless Chromium
+lokal via HTTP, 0 error halaman]:
+
+- Metrik spring terukur dari `animate` objek 0→100 yang sama: default docs
+  100/10/1 puncak 115.7, overshoot 15.7%, masuk pita ±1 setelah 0.87 dtk;
+  Bouncy 400/15 puncak 126.8, overshoot 26.8%, 0.59 dtk. Mode kedua spring
+  durasi+bounce docs: duration 0.80/bounce 0.25 puncak 102.8, overshoot
+  2.8%, 0.57 dtk.
+- Layout: FLIP eksplisit (First/Last/Invert diukur `getBoundingClientRect`,
+  diputar ke nol oleh spring aktif) untuk acak urutan, grid↔list, dan kartu
+  melebar; delta per kartu ditampilkan, mis. acak urutan Δ sampai (724,0) px.
+  Interupsi di tengah animasi mulai dari rect visual terakhir.
+- Gestur: drag tiket menampilkan velocity tangan/lepas per sumbu (uji:
+  lepas vx 118, vy 47 px/s diteruskan ke spring); pad hover/tap meniru
+  `whileHover` 1.03 / `whileTap` 0.97 spring 300/24.
+- Scroll-linked: jarum 0→360° + persen dari callback `scroll()` yang sama
+  dengan progress bar (uji 83.7%/301°, akhir 100%/360°); inView empat baris
+  opacity akhir 1 semua. Mobile 390px overflow nol.
+- `example.mp4` lokal 1100×820, 24fps, 13.75 dtk: drag+spring pulang,
+  preset Bouncy, acak urutan, grid→list, scroll. Direkam frame-stepping jam
+  virtual 1/24 dtk di harness uji (headless mentok ~5fps screencast), solver
+  Motion-nya tetap yang asli; metrik plot di harness itu tidak dipakai.
+- Screenshot banding: `docs/screenshots/motion-gelombang1/motion-motiondivision/`
+  (lama-desktop, baru-desktop, baru-layout-bergerak, baru-bawah, baru-mobile);
+  `demos/motion-motiondivision/screenshot.png` diperbarui ke baru-desktop.
+
+Deviasi tambahan: layout bukan prop React `layout`/`layoutId` dan tidak ada
+`AnimatePresence`/exit (entry DOM vanilla tidak mengekspornya); yang
+didemokan teknik FLIP yang sama secara eksplisit dan dilabeli begitu di
+halaman. Hover/tap juga tiruan vanilla dari `whileHover`/`whileTap`, bukan
+komponen React. Fidelitas tetap **1:1 dengan deviasi tercatat**.

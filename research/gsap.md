@@ -1,8 +1,9 @@
 # Deep Dive — GSAP (GreenSock Animation Platform)
 
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat** — library
-asli dipakai via CDN persis versi repo; adegan demo orisinal (bukan replika gsap.com),
-belum dibandingkan screenshot sumber.
+Tanggal riset: 2026-12-15, demo dibangun ulang 2026-12-16 (motion gelombang 1).
+Status fidelitas: **1:1 dengan deviasi tercatat** — mesin GSAP 3.15.1 asli
+divendor lokal; permukaan mengikuti token gsap.com terukur pihak ketiga
+[LIKELY], adegan orisinal, bukan replika/pixel-per-pixel gsap.com.
 
 ## Sumber yang benar-benar dibuka [VERIFIED]
 
@@ -86,3 +87,42 @@ Node: gsap.version=3.15.1, default duration 0.5, ease race terukur
 (power3.out 0,5→0,9375; back.out(1.7) 0,5→1,0875 overshoot). Skill
 diperbarui agar tidak lagi mengklaim CDN untuk demo. Visual gsap.com tidak
 dibandingkan (screenshot sumber gagal proxy); adegan demo orisinal.
+
+
+## Bangun ulang demo 2026-12-16 (motion gelombang 1)
+
+Vonis lama: mesin asli, permukaan template — tiga kartu generik, hijau lama
+`#88ce02`, balapan ease 10 lane; tidak ada permukaan gsap.com. Demo baru
+`demos/gsap/index.html` mengikuti token gsap.com dari ekstraktor pihak ketiga
+(sitepeel/emblematic/designmd, ekstraksi 2026-11-05 s.d. 2026-11-12) [LIKELY]:
+latar `#0e100f` (`--color-just-black`), teks `#fffce1`
+(`--color-surface-white`), aksen `#0ae448` (`--color-shockingly-green`),
+oranye `#ff8709`, pink `#fec5fb`, muted `#7c7c6f`, outline `#42433d`, tombol
+pill, nav Tools/Showcase/Community/Learn/Docs/Demos + "Get GSAP", hero
+"Animate Anything". Fetch gsap.com langsung gagal hari ini (browser-service
+error) dan tidak diulang, jadi token bukan pengukuran sendiri.
+
+Isi demo: panggung kinetik satu timeline berlabel (masuk 0 / bentuk 0.78 /
+path 1.42 / akhir 2.57 dtk) + editor timeline yang klipnya dibaca dari
+`tl.getChildren()` (span terukur: chars 0–1.34, star 0.78–1.48, circle
+0.90–1.95, ring 1.08–1.73, chip 1.33–1.88, draw/dot 1.42–2.57, ui
+1.67–2.39), transport play/reverse/restart/timeScale/scrub + tombol label;
+lab ease dengan kurva disampel `gsap.parseEase()` dan bola vs ghost linear
+(`back.out(1.7)` terukur maks 1.100); ScrollTrigger scrub:1 panel lengket
+dengan toggle `markers` asli; MotionPath dot mengikuti squiggle hero.
+Vendor tidak berubah: core/ScrollTrigger/MotionPathPlugin 3.15.1 utuh,
+sha256 `3d1bea37…`/`b5bb3606…`/`695284c7…`, lisensi Standard "no charge"
+(`demos/gsap/vendor/NOTICE.md`) [VERIFIED].
+
+Verifikasi Chromium headless (CDP): frame progress 0/0.35/0.55/0.7/1 dilihat,
+scroll tengah zona progress 69–77%, markers memunculkan 2 elemen marker,
+overflow desktop 1440 + mobile 390 nol, error konsol nol. Contoh video
+`demos/gsap/example.mp4` 1280×720@30, 105 frame, 3.5 dtk, 194.269 byte,
+sha256 `88694f56…`, di-step dari timeline asli. Bukti banding:
+`docs/screenshots/motion-gelombang1/gsap/` (sebelum/sesudah desktop+mobile,
+contact sheet MP4, PERBANDINGAN.md).
+
+Deviasi tambahan gelombang 1: font Mori proprietary diganti stack sistem;
+SplitText/DrawSVG tidak divendor (huruf manual, draw `strokeDashoffset`
+manual); logo tidak disalin (wordmark teks + strip penanda demo); adegan
+orisinal berbahasa Indonesia, bukan replika halaman gsap.com.

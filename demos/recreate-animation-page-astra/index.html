@@ -1,383 +1,418 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recreate Animation Page — Dua Format Vertikal (Bruno)</title>
+<title>Recreate Animation Page — Animasi sebagai Kode (Bruno @BrunoF566)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#ece9e2;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
-background:radial-gradient(900px 520px at 18% -6%,#3a1420,transparent 60%),
-radial-gradient(900px 520px at 86% 4%,#14263a,transparent 60%),#0c0c10}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #e8b33c;outline-offset:2px}
-.wrap{max-width:1120px;margin:auto;padding:26px 20px 42px}
+*{box-sizing:border-box}body{margin:0;color:#ece9e2;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b0b0f}
+button{font:inherit;cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #e8b33c;outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 46px}
 .lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#e8b33c}
-h1{font-size:clamp(32px,5vw,56px);line-height:1.04;margin:8px 0 10px;letter-spacing:-.025em;max-width:20ch}
-.sub{max-width:84ch;margin:0 0 14px;color:#b6b2a6}.sub b{color:#ece9e2}
-.sistem{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font:700 12.5px ui-monospace,monospace}
-.sistem span{border:1.5px solid #34343e;border-radius:999px;padding:5px 12px;background:#17171e}
-.frames{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-@media(max-width:760px){.frames{grid-template-columns:1fr}}
-.frame{position:relative;max-width:440px;margin:auto;width:100%;aspect-ratio:9/16;background:#000;
- border:1px solid #3d3d4a;border-radius:26px;overflow:hidden;
- box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 6px #17171e,0 0 90px var(--glow,#b3231b33)}
-.frame::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
- background-image:repeating-conic-gradient(#000 0 .0001turn,#fff .0002turn .0003turn);background-size:3px 3px}
-.tc{position:absolute;top:14px;left:16px;z-index:3;font:700 12px ui-monospace,monospace;letter-spacing:.14em;
- color:#f4f1e6;background:rgba(5,5,9,.66);padding:6px 11px;border-radius:99px}
-.tc i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:8px;
- animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
-.qc{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
-.qc figure{margin:0}.qc canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:10px;
- border:1px solid #34343e;background:#000}
-.qc figcaption{max-width:none;margin:6px 0 0;font:11px ui-monospace,monospace;color:#8f8b7e;text-align:center}
-@media(max-width:700px){.qc{grid-template-columns:repeat(3,1fr)}}
-.frame canvas{width:100%;height:100%;display:block}
-figcaption{max-width:420px;margin:12px auto 0;color:#b6b2a6;font-size:14px}
-figcaption b{color:#ece9e2}
-.vote{position:absolute;left:5%;right:5%;bottom:4.5%;background:#f4efe2;color:#191510;border-radius:14px;
- padding:12px 14px;box-shadow:0 10px 28px #0009}
-.vote p{margin:0 0 9px;font-weight:800;font-size:15px}
-.vote .row{display:flex;gap:8px}
-.vote button{flex:1;border:2px solid #191510;background:#fff;border-radius:9px;padding:8px 6px;font-weight:700}
-.vote button.picked{background:#b3231b;border-color:#b3231b;color:#fff}
-.vote .hasil{margin:9px 0 0;font:12px ui-monospace,monospace;color:#5c5546}
-.controls{display:flex;gap:10px;align-items:center;margin:18px 0 26px;flex-wrap:wrap}
-.controls button{border:1.5px solid #34343e;background:#17171e;color:#ece9e2;border-radius:10px;padding:9px 20px;font-weight:700}
-.state{font:12.5px ui-monospace,monospace;color:#8f8b7e}
-.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.panel{background:#17171e;border:1px solid #2c2c36;border-radius:14px;padding:18px 20px}
-.panel h2{font-size:18px;margin:0 0 6px}.panel p{color:#b6b2a6;font-size:14px;margin:0 0 12px}
-ol.prompts{margin:0;padding-left:22px}ol.prompts li{margin:0 0 11px;font-size:14.5px}
-ol.prompts b{color:#e8b33c}ol.prompts code{color:#9fd8a8;font-size:13px}
-ul.params{margin:0;padding-left:19px;font-size:14.5px}ul.params li{margin:0 0 8px}
-ul.params b{color:#e8b33c}
-.note{margin-top:22px;font-size:14px;color:#b6b2a6;max-width:90ch}.note b{color:#e8b33c}
-</style></head><body>
-<div class="wrap">
-<p class="lab">DEMO · ARTIKEL X BRUNO @BrunoF566 · 14 DES 2026</p>
-<h1>Animasi sebagai kode: curi formatnya, bukan karakternya</h1>
-<p class="sub">Dua format contoh dari artikel, dibangun ulang prosedural dalam frame
-<b>720×1280</b>: horor vektor datar (gaya oddhourtales) dan menyetir malam low-poly
-(gaya allyollyo). Model “GPT 6.3 Astra” adalah <b>klaim penulis</b>. Aturan penulis:
-<b>hook di detik pertama</b>, caption &lt;6 kata, penutup dua opsi.</p>
-<p class="sistem"><span>ANIMASI = KODE</span><span>KARAKTER = FUNGSI</span><span>CAPTION FONT ASLI</span><span>KAMERA = ANGKA</span></p>
-
-<div class="frames">
-<figure style="margin:0">
-<div class="frame" style="--glow:#b3231b40">
-<span class="tc" style="left:auto;right:16px;top:150px"><i></i>720×1280 · 30FPS</span>
-<canvas id="horor" width="720" height="1280" aria-label="Format horor vektor datar: kamar gelap, pintu terbuka, notepad aturan, HUD game"></canvas>
-<div class="vote" id="vote">
-<p>Kartu voting — buka pintunya?</p>
-<div class="row">
-<button type="button" data-v="buka">BUKA</button>
-<button type="button" data-v="jangan">JANGAN</button>
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.05;margin:8px 0 10px;letter-spacing:-.025em;max-width:22ch}
+.sub{max-width:86ch;margin:0 0 14px;color:#b6b2a6}.sub b{color:#ece9e2}.sub a{color:#e8b33c}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font:700 12.5px ui-monospace,monospace}
+.chips span{border:1.5px solid #34343e;border-radius:999px;padding:5px 12px;background:#15151c}
+.studio{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:26px;align-items:start}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.phone{position:relative;width:100%;aspect-ratio:9/16;background:#000;border:1px solid #3d3d4a;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 6px #15151c}
+.phone canvas{width:100%;height:100%;display:block}
+.tc{position:absolute;top:12px;left:14px;font:700 12px ui-monospace,monospace;letter-spacing:.12em;background:rgba(5,5,9,.68);padding:5px 11px;border-radius:99px}
+.tc i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:8px}
+.transport{display:flex;gap:8px;align-items:center;margin:14px 0 8px;flex-wrap:wrap}
+.btn{background:#1c1c26;color:#ece9e2;border:1.5px solid #3a3a48;border-radius:10px;padding:8px 16px;font-weight:700}
+.btn:hover{border-color:#e8b33c}.btn.primary{background:#e8b33c;color:#171207;border-color:#e8b33c}
+.btn[aria-pressed="true"]{background:#e8b33c;color:#171207;border-color:#e8b33c}
+input[type=range]{flex:1;min-width:110px;accent-color:#e8b33c}
+.vote{display:none;gap:8px;margin-top:8px}.vote.show{display:flex}
+.vote button{flex:1;background:#201016;border:1.5px solid #7a2230;color:#f3d9dc;border-radius:10px;padding:10px;font-weight:800}
+.vote button:hover{border-color:#ff3b30}
+.panel{background:#121218;border:1px solid #2b2b36;border-radius:16px;padding:18px;margin-bottom:18px}
+.panel h2{margin:0 0 6px;font-size:19px}.panel p{color:#b6b2a6;margin:0 0 12px}
+textarea{width:100%;height:430px;background:#0a0a0e;color:#d8e6c8;border:1px solid #33333f;border-radius:12px;padding:14px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.msg{font:700 13px ui-monospace,monospace;margin-top:10px;min-height:20px}
+.msg.ok{color:#8fd18a}.msg.err{color:#ff7a70}
+.qc{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.qc figure{margin:0}.qc img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid #33333f;display:block;background:#000}
+.qc figcaption{font:700 11px ui-monospace,monospace;color:#b6b2a6;text-align:center;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.prompt{border-left:3px solid #e8b33c;padding:2px 0 2px 14px;margin:0 0 16px}
+.prompt h3{margin:0 0 4px;font-size:16px}.prompt p{margin:0;color:#b6b2a6}
+.prompt code{color:#e8b33c;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid #2b2b36;padding:7px 8px;text-align:left;vertical-align:top}
+th{color:#e8b33c;font:700 11px ui-monospace,monospace;letter-spacing:.12em}
+td:first-child{font-family:ui-monospace,monospace;color:#d8e6c8;white-space:nowrap}
+.unsure{color:#ff7a70;font-weight:700}
+.diff label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #23232e;cursor:pointer;color:#d9d5ca}
+.diff input{margin-top:4px;accent-color:#e8b33c;width:17px;height:17px}
+.foot{color:#8b877c;font-size:13px;max-width:88ch}.foot a{color:#e8b33c}
+</style></head><body><div class="wrap">
+<div class="lab">MOTION-3D · ARTIKEL X · REKREASI FORMAT, BUKAN KARAKTER/CERITA</div>
+<h1>Animasi sebagai kode: episode baru cukup JSON baru</h1>
+<p class="sub">Sistem <b>Bruno (@BrunoF566)</b> dari <a href="https://x.com/BrunoF566/status/2132221526166683784">artikel X 14 Des 2026</a>:
+karakter adalah <b>fungsi</b>, kamera adalah <b>angka</b>, caption sinkron timestamp JSON, render
+<b>720×1280 30fps</b>, hook di detik pertama, 6 still QC sebelum render penuh. Di bawah ini bukan
+gambar tempel: canvas digerakkan JSON episode yang bisa kamu edit — ubah caption, timing, atau
+angka kamera, tekan <b>Terapkan JSON</b>, dan episode berubah tanpa menyentuh kode renderer.
+Dua format contoh penulis direkreasi prosedural dengan cerita orisinal kami: horor vektor datar
+(notepad aturan + HUD + kartu voting) dan menyetir malam low-poly (16:9 dalam bar hitam, 4 shot hard cut, tanpa voice).
+“GPT 6.3 Astra” adalah klaim penulis, belum terverifikasi independen.</p>
+<div class="chips"><span>720×1280</span><span>30 fps</span><span>1 JSON / episode</span><span>caption &lt;6 kata · 1 kata aksen</span><span>hook ≤1 dtk</span><span>6 still QC</span><span>SFX sintesis per timestamp</span></div>
+<div class="studio">
+<div>
+  <div class="phone"><canvas id="cv" width="720" height="1280"></canvas><div class="tc"><i></i><span id="tc">00:00.0 / 15.0s</span></div></div>
+  <div class="transport">
+    <button class="btn primary" id="play">▶ Putar</button>
+    <input type="range" id="scrub" min="0" max="15" step="0.01" value="0" aria-label="Geser waktu">
+    <button class="btn" id="sfxBtn" aria-pressed="false">SFX: mati</button>
+  </div>
+  <div class="transport" role="group" aria-label="Pilih format">
+    <button class="btn" id="fmtHoror" aria-pressed="true">Format A · horor notepad</button>
+    <button class="btn" id="fmtDrive" aria-pressed="false">Format B · menyetir malam</button>
+  </div>
+  <div class="vote" id="vote"></div>
+  <p class="foot" id="voteNote"></p>
 </div>
-<p class="hasil" id="hasil">Pilih satu — hasil contoh tampil di sini.</p>
+<div>
+  <section class="panel">
+    <h2>JSON episode — ini naskahnya</h2>
+    <p>Satu fungsi renderer per scene membaca JSON ini. Validator menegakkan aturan penulis:
+    caption &lt;6 kata, kata aksen ada di caption, beat pertama (hook) mulai ≤1 detik, beat urut.
+    Coba ubah <code>caption</code>, <code>camera.pushTo</code>, atau <code>figure</code>, lalu terapkan.</p>
+    <textarea id="editor" spellcheck="false" aria-label="Editor JSON episode"></textarea>
+    <div class="transport">
+      <button class="btn primary" id="apply">Terapkan JSON</button>
+      <button class="btn" id="reset">Reset preset</button>
+      <button class="btn" id="download">Unduh episode.json</button>
+    </div>
+    <div class="msg ok" id="msg"></div>
+  </section>
+  <section class="panel">
+    <h2>6 still QC sebelum render penuh</h2>
+    <p>Dirender dari fungsi scene yang sama pada 6 titik waktu episode aktif — gerbang QC
+    penulis sebelum membakar render MP4 penuh. Berubah mengikuti JSON yang diterapkan.</p>
+    <div class="qc" id="qc"></div>
+  </section>
 </div>
 </div>
-<figcaption><b>(a) Horor vektor datar.</b> Kamera tetap + slow push-in, notepad aturan,
-HUD game (nyawa + sanity), caption lower-third &lt;6 kata dengan 1 kata aksen merah,
-kartu voting interaktif di akhir beat.</figcaption>
-</figure>
-
-<figure style="margin:0">
-<div class="frame" style="--glow:#e8b33c33">
-<span class="tc"><i></i>16:9 DALAM 9:16</span>
-<canvas id="drive" width="720" height="1280" aria-label="Format menyetir malam low-poly: 16 banding 9 dalam frame vertikal, bar hitam caption"></canvas>
-</div>
-<figcaption><b>(b) Menyetir malam low-poly prosedural.</b> Scene 16:9 di dalam frame vertikal,
-bar hitam atas-bawah untuk caption, <b>4 shot hard cut</b> berganti tiap 3 detik,
-tanpa voice — audio hanya kejadian layar (di demo ini: tanpa audio).</figcaption>
-</figure>
-</div>
-
-<section class="panel" style="margin-top:26px">
-<h2>6 still QC sebelum render penuh</h2>
-<p>Parameter penulis: periksa enam still dulu, baru render. Strip ini dirender dari fungsi
-scene yang sama pada enam titik waktu — bukan frame asli akun contoh.</p>
-<div class="qc" id="qc"></div>
-</section>
-<div class="controls">
-<button id="toggle" type="button">❚❚ Jeda kedua format</button>
-<span class="state" id="state">720×1280 · 30fps target render · canvas prosedural</span>
-</div>
-
-<div class="grid">
+<div class="grid2" style="margin-top:26px">
 <section class="panel">
-<h2>4 prompt inti (diringkas berparameter)</h2>
-<p>Teks prompt panjang tidak disalin; struktur dan parameternya dipertahankan.</p>
-<ol class="prompts">
-<li><b>Style bible JSON</b> dari 4 video <code>{{VIDEO}}</code>: canvas, palette hex, character,
-backgrounds, camera, captions, audio, structure beat/detik, engagement, fixed vs variable.
-Tulis <code>unsure</code>, jangan menebak.</li>
-<li><b>Renderer</b> MP4 vertikal: satu fungsi per scene, satu JSON per episode
-<code>{{EPISODE_JSON}}</code>.</li>
-<li><b>Diff loop</b>: daftar 10 perbedaan terbesar vs referensi, perbaiki 5 teratas,
-ulangi sampai sisa &lt;3.</li>
-<li><b>Episode baru = JSON baru saja</b>: caption &lt;6 kata, penutup dua opsi / pelajaran.</li>
-</ol>
+  <h2>Style bible (prompt 1) — format A</h2>
+  <p>Diekstrak dari 4 video referensi menurut penulis; yang tidak terbukti ditulis
+  <span class="unsure">unsure</span>, jangan menebak. Nilai di bawah milik rekonstruksi kami.</p>
+  <table>
+    <tr><th>Kunci</th><th>Nilai</th></tr>
+    <tr><td>canvas</td><td>720×1280, 30fps, vertikal</td></tr>
+    <tr><td>palette</td><td>#1a1216 dinding · #e8b33c lampu · #ff3b30 aksen · #f4f1e6 caption</td></tr>
+    <tr><td>character</td><td>fungsi siluet berparameter (figure 0→1), bukan aset</td></tr>
+    <tr><td>camera</td><td>tetap + slow push-in 1.00→1.18 (angka di JSON)</td></tr>
+    <tr><td>captions</td><td>lower-third, &lt;6 kata, 1 kata aksen merah</td></tr>
+    <tr><td>audio</td><td>SFX disintesis di kode, sinkron timestamp beat</td></tr>
+    <tr><td>structure</td><td>hook ≤1dtk → eskalasi per beat → kartu voting 2 opsi</td></tr>
+    <tr><td>font caption asli</td><td><span class="unsure">unsure</span> — lisensi font akun contoh tidak tercatat; demo memakai sans sistem</td></tr>
+    <tr><td>hex persis sumber</td><td><span class="unsure">unsure</span> — tidak tercatat di temuan; palet dipilih kami</td></tr>
+  </table>
 </section>
-<section class="panel">
-<h2>Parameter sistem</h2>
-<ul class="params">
-<li><b>720×1280 · 30fps</b>, JSON per episode</li>
-<li><b>6 still QC</b> sebelum render penuh</li>
-<li>SFX <b>disintesis di kode</b>, sinkron timestamp JSON</li>
-<li>Stack: Python + Cairo <i>atau</i> HTML Canvas + FFmpeg</li>
-<li>Bahan penulis: Codex / ChatGPT desktop + model klaim penulis</li>
-<li>Aturan: curi <b>format</b>, bukan karakter/cerita; hook detik pertama</li>
-</ul>
+<section class="panel diff">
+  <h2>Diff loop (prompt 3)</h2>
+  <p>Daftar 10 perbedaan terbesar vs referensi, perbaiki 5 teratas, ulangi sampai sisa &lt;3.
+  Centang yang sudah diperbaiki; penghitungnya hidup.</p>
+  <div id="diffList"></div>
+  <div class="msg ok" id="diffMsg"></div>
 </section>
 </div>
-<p class="note"><b>Monetisasi (klaim penulis, bukan rekomendasi):</b> artikel menyebut afiliasi
-Glitchy + ManyChat DM keyword (tautan affiliateops.uk). Dicatat sebagai klaim penulis saja.
-<b>Deviasi:</b> adegan, caption, dan angka voting adalah rekonstruksi kami mengikuti parameter
-format dari temuan browser; bukan frame asli oddhourtales/allyollyo.</p>
+<section class="panel">
+  <h2>4 prompt inti penulis (diringkas berparameter, bukan salinan)</h2>
+  <div class="prompt"><h3>1 · Style bible JSON</h3><p>Dari <code>{{4_VIDEO}}</code> ekstrak canvas, palette hex, character, backgrounds, camera, captions, audio, structure beat/detik, engagement, fixed vs variable. Yang tidak terbukti tulis <code>unsure</code>.</p></div>
+  <div class="prompt"><h3>2 · Renderer MP4 vertikal</h3><p>Python + Cairo <b>atau</b> HTML Canvas + FFmpeg. Satu fungsi per scene, satu <code>{{EPISODE_JSON}}</code> per episode, karakter digambar fungsi dari parameter.</p></div>
+  <div class="prompt"><h3>3 · Diff loop</h3><p>Bandingkan hasil vs referensi: 10 perbedaan terbesar, perbaiki 5 teratas, ulangi sampai sisa &lt;3. Loloskan 6 still QC sebelum render penuh.</p></div>
+  <div class="prompt"><h3>4 · Episode baru = JSON baru</h3><p>Tanpa kode baru: caption &lt;6 kata 1 kata aksen, hook detik pertama, penutup dua opsi/pelajaran. Curi formatnya, bukan karakter/ceritanya.</p></div>
+  <p class="foot">Monetisasi yang disebut artikel (afiliasi Glitchy + ManyChat DM keyword) adalah klaim
+  penulis, bukan rekomendasi, dan tidak diuji di sini. Prompt “FREE” bukan lisensi atas format,
+  karakter, atau font akun contoh. Contoh render lokal dari JSON format A:
+  <a href="example.mp4">example.mp4</a> (720×1280, 30fps, SFX sintesis).</p>
+</section>
 </div>
 <script>
 "use strict";
+const PRESETS={
+horor:{format:"horor-notepad",canvas:{w:720,h:1280,fps:30},duration:15,
+ palette:{wall:"#1a1216",lamp:"#e8b33c",accent:"#ff3b30",caption:"#f4f1e6"},
+ camera:{pushFrom:1.0,pushTo:1.18,shake:0},
+ beats:[
+  {t:0,dur:2.5,caption:"JANGAN buka pintu itu",accent:"JANGAN",sfx:"thump",figure:0,sanity:100,flicker:0},
+  {t:2.5,dur:2.5,caption:"Aturan pertama: tetap diam",accent:"diam",sfx:"paper",figure:0,sanity:96,flicker:0},
+  {t:5,dur:2.5,caption:"Sesuatu berdiri di koridor",accent:"Sesuatu",sfx:"step",figure:0.45,sanity:78,flicker:0.2},
+  {t:7.5,dur:2.5,caption:"Lampu berkedip. Jangan menoleh",accent:"berkedip",sfx:"buzz",figure:0.7,sanity:55,flicker:1},
+  {t:10,dur:2.5,caption:"Ia sudah di dalam",accent:"dalam",sfx:"thump",figure:1,sanity:32,flicker:0.3},
+  {t:12.5,dur:2.5,caption:"Pilih. Sekarang juga.",accent:"Pilih",sfx:"sting",figure:1,sanity:32,flicker:0}],
+ ending:{type:"vote",options:["Buka pintu","Tetap diam"]}},
+drive:{format:"drive-night",canvas:{w:720,h:1280,fps:30},duration:12,
+ palette:{sky:"#0a1226",accent:"#ffd76a",caption:"#f4f1e6"},
+ camera:{pushFrom:1.0,pushTo:1.0,shake:1},
+ beats:[
+  {t:0,dur:3,caption:"Jam 2 pagi. Jalan kosong",accent:"kosong",sfx:"engine",shot:1,speed:60},
+  {t:3,dur:3,caption:"Bensin tinggal satu strip",accent:"satu",sfx:"blip",shot:2,speed:72},
+  {t:6,dur:3,caption:"Lampu jalan mulai jarang",accent:"jarang",sfx:"engine",shot:3,speed:84},
+  {t:9,dur:3,caption:"Kota berikutnya: 40 km",accent:"40",sfx:"blip",shot:4,speed:66}],
+ ending:{type:"lesson",options:["Isi bensin sebelum gelap"]}}
+};
+let ep=structuredClone(PRESETS.horor),presetName="horor",playing=false,tCur=0,lastTs=0,sfxOn=false,actx=null,fired=new Set(),votes=[0,0];
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 const $=id=>document.getElementById(id);
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const W=720,H=1280;
-
-/* ---------- (a) HOROR VEKTOR DATAR ---------- */
-const CAPTIONS=[["JANGAN","buka","pintu","itu."],["Dia","masih","berdiri","di","sana."],["Lampu","kedip","tiga","kali."]];
-function drawHoror(ctx,t){
-  const cyc=t%14, push=1+0.13*(cyc/14); /* kamera tetap + slow push-in */
-  ctx.save();ctx.translate(W/2,H/2);ctx.scale(push,push);ctx.translate(-W/2,-H/2);
-  const g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,"#191c28");g.addColorStop(.72,"#12141e");g.addColorStop(1,"#0a0b11");
-  ctx.fillStyle=g;ctx.fillRect(-80,-80,W+160,H+160);
-  /* lantai + karpet */
-  ctx.fillStyle="#1d1a24";ctx.beginPath();
-  ctx.moveTo(-80,940);ctx.lineTo(W+80,940);ctx.lineTo(W+80,H+80);ctx.lineTo(-80,H+80);ctx.fill();
-  ctx.fillStyle="#3a1f24";ctx.beginPath();
-  ctx.moveTo(150,1010);ctx.lineTo(570,1010);ctx.lineTo(650,1210);ctx.lineTo(70,1210);ctx.fill();
-  ctx.strokeStyle="#5a2c31";ctx.lineWidth=5;ctx.stroke();
-  /* jendela + cahaya bulan */
-  ctx.fillStyle="#232a3d";ctx.fillRect(64,290,190,300);
-  ctx.strokeStyle="#0c0e16";ctx.lineWidth=10;ctx.strokeRect(64,290,190,300);
-  ctx.beginPath();ctx.moveTo(159,290);ctx.lineTo(159,590);ctx.moveTo(64,440);ctx.lineTo(254,440);ctx.stroke();
-  ctx.fillStyle="#e8e4cf";ctx.beginPath();ctx.arc(205,355,30,0,7);ctx.fill();
-  ctx.fillStyle="#aebbd622";ctx.beginPath();
-  ctx.moveTo(254,380);ctx.lineTo(520,940);ctx.lineTo(300,940);ctx.lineTo(120,590);ctx.fill();
-  /* lukisan miring */
-  ctx.save();ctx.translate(322,520);ctx.rotate(-0.07);
-  ctx.fillStyle="#2a2118";ctx.fillRect(-70,-90,140,180);
-  ctx.fillStyle="#46506b";ctx.fillRect(-54,-74,108,148);
-  ctx.fillStyle="#141824";ctx.beginPath();ctx.arc(0,-14,26,0,7);ctx.fill();
-  ctx.beginPath();ctx.moveTo(-34,74);ctx.quadraticCurveTo(0,4,34,74);ctx.fill();ctx.restore();
-  /* pintu terbuka + celah cahaya + sosok */
-  ctx.fillStyle="#0c0e16";ctx.fillRect(468,190,196,750);
-  const slit=ctx.createLinearGradient(468,0,664,0);
-  slit.addColorStop(0,"#f0d492");slit.addColorStop(.25,"#8a6f3c");slit.addColorStop(1,"#171310");
-  ctx.fillStyle=slit;ctx.fillRect(480,202,172,726);
-  const appear=Math.min(1,Math.max(0,(cyc-3)/5));
-  ctx.fillStyle="rgba(8,8,12,"+(0.25+0.75*appear)+")";
-  ctx.beginPath();ctx.arc(566,470,52,0,7);ctx.fill();           /* kepala */
-  ctx.beginPath();ctx.moveTo(486,928);ctx.quadraticCurveTo(500,560,566,540);
-  ctx.quadraticCurveTo(632,560,646,928);ctx.fill();              /* badan */
-  ctx.fillStyle="rgba(240,220,170,"+(0.85*appear)+")";           /* mata */
-  ctx.beginPath();ctx.arc(548,462,6,0,7);ctx.arc(584,462,6,0,7);ctx.fill();
-  ctx.fillStyle="#241c14";ctx.beginPath();                        /* daun pintu */
-  ctx.moveTo(468,190);ctx.lineTo(398,238);ctx.lineTo(398,884);ctx.lineTo(468,940);ctx.fill();
-  ctx.fillStyle="#c9a24d";ctx.beginPath();ctx.arc(428,575,9,0,7);ctx.fill();
-  /* lampu gantung berayun + kedip */
-  const sway=Math.sin(t*0.9)*0.06, flick=(Math.sin(t*23)>0.86)?0.25:1;
-  ctx.save();ctx.translate(360,0);ctx.rotate(sway);
-  ctx.strokeStyle="#05060a";ctx.lineWidth=6;
-  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,150);ctx.stroke();
-  ctx.fillStyle="#2c2c34";ctx.beginPath();
-  ctx.moveTo(-58,205);ctx.lineTo(58,205);ctx.lineTo(26,148);ctx.lineTo(-26,148);ctx.fill();
-  ctx.fillStyle="rgba(255,214,130,"+flick+")";
-  ctx.beginPath();ctx.arc(0,212,17,0,7);ctx.fill();
-  const lg=ctx.createRadialGradient(0,212,10,0,212,330);
-  lg.addColorStop(0,"rgba(255,205,110,"+(0.30*flick)+")");lg.addColorStop(1,"rgba(255,205,110,0)");
-  ctx.fillStyle=lg;ctx.beginPath();ctx.arc(0,212,330,0,7);ctx.fill();
-  ctx.restore();
-  ctx.restore();
-  /* notepad aturan (tetap, di luar push-in) */
-  ctx.save();ctx.translate(128,128);ctx.rotate(-0.045);
-  ctx.fillStyle="#0008";ctx.fillRect(-104,-84,224,196);
-  ctx.fillStyle="#f2ead2";ctx.fillRect(-112,-92,224,196);
-  ctx.fillStyle="#b3231b";ctx.fillRect(-112,-92,224,34);
-  ctx.fillStyle="#fff";ctx.font="800 21px system-ui";ctx.textAlign="center";
-  ctx.fillText("ATURAN RUMAH",0,-68);
-  ctx.fillStyle="#2a2418";ctx.font="600 17px system-ui";ctx.textAlign="left";
-  ctx.fillText("1. Jangan buka pintu.",-96,-24);
-  ctx.fillText("2. Abaikan ketukan.",-96,10);
-  ctx.fillText("3. Kedip = diam saja.",-96,44);
-  ctx.strokeStyle="#cbbfa0";ctx.lineWidth=2;
-  [62,84].forEach(y=>{ctx.beginPath();ctx.moveTo(-96,y);ctx.lineTo(96,y);ctx.stroke();});
-  ctx.restore();
-  /* HUD game */
-  ctx.textAlign="right";ctx.font="38px system-ui";ctx.fillStyle="#e0453a";
-  ctx.fillText("♥♥",W-96,80);ctx.fillStyle="#4a4a55";ctx.fillText("♥",W-40,80);
-  ctx.font="700 19px ui-monospace,monospace";ctx.fillStyle="#cfd2dd";
-  ctx.fillText("SANITY",W-40,112);
-  ctx.fillStyle="#2c2f3d";ctx.fillRect(W-220,124,180,14);
-  ctx.fillStyle="#e8b33c";ctx.fillRect(W-220,124,180*(0.82-0.35*appear),14);
-  /* caption lower-third: <6 kata, 1 kata aksen */
-  const cap=CAPTIONS[Math.floor(t/3.5)%CAPTIONS.length];
-  ctx.fillStyle="rgba(5,5,9,.85)";ctx.fillRect(0,866,W,96);
-  ctx.fillStyle="#b3231b";ctx.fillRect(0,866,10,96);
-  ctx.font="800 46px system-ui";ctx.textAlign="left";
-  const widths=cap.map(w=>ctx.measureText(w+" ").width);
-  let x=(W-widths.reduce((a,b)=>a+b,0))/2;
-  cap.forEach((w,n)=>{ctx.fillStyle=n===0?"#ff5a4e":"#f4f1e6";ctx.fillText(w,x,928);x+=widths[n];});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+function beatAt(t){let b=ep.beats[0];for(const x of ep.beats)if(t>=x.t)b=x;return b}
+function interp(t,key,def){const bs=ep.beats;if(t<=bs[0].t)return bs[0][key]??def;
+ for(let i=0;i<bs.length-1;i++){const a=bs[i],b=bs[i+1];
+  if(t>=a.t&&t<b.t){const k=clamp((t-a.t)/Math.max(.001,b.t-a.t),0,1);return lerp(a[key]??def,b[key]??def,k*k*(3-2*k))}}
+ return bs[bs.length-1][key]??def}
+function caption(c,t,beat,y,size,center){
+ const words=beat.caption.split(/\s+/);c.textBaseline="middle";c.textAlign="left";
+ c.font=`800 ${size}px system-ui,sans-serif`;
+ while(size>24&&words.reduce((a,w)=>a+c.measureText(w).width,0)+size*.32*(words.length-1)>648){size-=2;c.font=`800 ${size}px system-ui,sans-serif`}
+ const widths=words.map(w=>c.measureText(w).width),sp=size*.32,total=widths.reduce((a,b)=>a+b,0)+sp*(words.length-1);
+ let x=center?(720-total)/2:56;const pop=clamp((t-beat.t)/.18,0,1),yy=y+(1-pop)*14;
+ c.save();c.globalAlpha=pop;
+ words.forEach((w,i)=>{c.lineWidth=size*.16;c.strokeStyle="rgba(0,0,0,.85)";c.strokeText(w,x,yy);
+  c.fillStyle=w.replace(/[.:,]/g,"")===beat.accent?ep.palette.accent:ep.palette.caption;c.fillText(w,x,yy);x+=widths[i]+sp});
+ c.restore()}
+function grain(c,t){let s=Math.floor(t*30)*7919+13;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};
+ c.save();c.globalAlpha=.05;c.fillStyle="#fff";for(let i=0;i<260;i++)c.fillRect(rnd()*720,rnd()*1280,1.6,1.6);c.restore()}
+function vignette(c){const g=c.createRadialGradient(360,600,320,360,640,900);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.62)");c.fillStyle=g;c.fillRect(0,0,720,1280)}
+/* karakter = fungsi: siluet berparameter figure 0..1 (kehadiran/jarak) */
+function drawFigure(c,x,y,h,alpha){if(alpha<=.01)return;c.save();c.globalAlpha=alpha;c.fillStyle="#050507";
+ c.beginPath();c.arc(x,y-h*.88,h*.105,0,7);c.fill();
+ c.beginPath();c.moveTo(x-h*.17,y);c.quadraticCurveTo(x-h*.2,y-h*.62,x-h*.1,y-h*.72);
+ c.lineTo(x+h*.1,y-h*.72);c.quadraticCurveTo(x+h*.2,y-h*.62,x+h*.17,y);c.closePath();c.fill();
+ c.strokeStyle="#050507";c.lineWidth=h*.055;c.lineCap="round";
+ c.beginPath();c.moveTo(x-h*.13,y-h*.66);c.lineTo(x-h*.26,y-h*.2);c.moveTo(x+h*.13,y-h*.66);c.lineTo(x+h*.26,y-h*.2);c.stroke();
+ c.fillStyle="#f4f1e6";c.beginPath();c.arc(x-h*.045,y-h*.87,h*.016,0,7);c.arc(x+h*.045,y-h*.87,h*.016,0,7);c.fill();c.restore()}
+/* SCENE A: horor vektor datar — kamera tetap + slow push-in (angka JSON) */
+function sceneHoror(c,t){
+ const beat=beatAt(t),fig=interp(t,"figure",0),san=interp(t,"sanity",100),fl=interp(t,"flicker",0);
+ const push=lerp(ep.camera.pushFrom,ep.camera.pushTo,clamp(t/ep.duration,0,1));
+ const flick=fl>0?(Math.sin(t*47)+Math.sin(t*31)>.4?1-fl*.75:1):1;
+ c.fillStyle="#0d090c";c.fillRect(0,0,720,1280);
+ c.save();c.translate(360,640);c.scale(push,push);c.translate(-360,-640);
+ const wg=c.createLinearGradient(0,0,0,1280);wg.addColorStop(0,"#24161d");wg.addColorStop(.62,ep.palette.wall);wg.addColorStop(.63,"#120c10");wg.addColorStop(1,"#080608");
+ c.fillStyle=wg;c.fillRect(-80,-80,880,1440);
+ /* wallpaper stripes + wainscot */
+ c.fillStyle="rgba(255,255,255,.035)";for(let x=0;x<720;x+=56)c.fillRect(x,0,26,800);
+ c.fillStyle="#160f13";c.fillRect(-80,792,880,14);
+ /* floor boards perspective */
+ c.strokeStyle="rgba(232,179,60,.14)";c.lineWidth=3;
+ for(let i=-4;i<=4;i++){c.beginPath();c.moveTo(360+i*44,806);c.lineTo(360+i*190,1280);c.stroke()}
+ for(let i=0;i<5;i++){const y=830+i*i*22+i*30;c.beginPath();c.moveTo(-80,y);c.lineTo(800,y);c.stroke()}
+ /* door center-right with light gap widening as figure grows */
+ const dx=408,dy=250,dw=210,dh=556;
+ c.fillStyle="#2c1c22";c.fillRect(dx-14,dy-14,dw+28,dh+14);
+ c.fillStyle="#3a2530";c.fillRect(dx,dy,dw,dh);
+ c.strokeStyle="rgba(0,0,0,.5)";c.lineWidth=4;c.strokeRect(dx+24,dy+30,dw-48,210);c.strokeRect(dx+24,dy+272,dw-48,240);
+ const gap=4+fig*26;
+ const lg=c.createLinearGradient(dx,0,dx+gap+60,0);lg.addColorStop(0,`rgba(255,214,120,${.95*flick})`);lg.addColorStop(1,"rgba(255,214,120,0)");
+ c.fillStyle=lg;c.fillRect(dx,dy,gap+60,dh);
+ c.fillStyle=`rgba(255,230,160,${flick})`;c.fillRect(dx,dy,gap,dh);
+ c.fillStyle="#c9a24a";c.beginPath();c.arc(dx+dw-30,dy+dh*.52,11,0,7);c.fill();
+ /* figure in doorway, grows toward camera */
+ drawFigure(c,dx+dw*.46,dy+dh-6,230+fig*300,clamp(fig*1.6,0,1));
+ /* hanging lamp */
+ c.strokeStyle="#000";c.lineWidth=5;c.beginPath();c.moveTo(210,0);c.lineTo(210,150);c.stroke();
+ const sway=Math.sin(t*1.4)*6*(1+fl*3);
+ c.save();c.translate(210+sway,150);c.fillStyle="#101014";c.beginPath();c.moveTo(-52,44);c.lineTo(52,44);c.lineTo(20,0);c.lineTo(-20,0);c.closePath();c.fill();
+ const cone=c.createLinearGradient(0,44,0,760);cone.addColorStop(0,`rgba(232,179,60,${.34*flick})`);cone.addColorStop(1,"rgba(232,179,60,0)");
+ c.fillStyle=cone;c.beginPath();c.moveTo(-46,44);c.lineTo(46,44);c.lineTo(210,760);c.lineTo(-210,760);c.closePath();c.fill();
+ c.fillStyle=`rgba(255,224,150,${flick})`;c.beginPath();c.arc(0,50,15,0,7);c.fill();c.restore();
+ /* notepad rules, checks appear per beat */
+ const nx=44,ny=330,nw=238,nh=330;c.save();c.translate(nx+nw/2,ny+nh/2);c.rotate(-.035);c.translate(-nw/2,-nh/2);
+ c.fillStyle="rgba(0,0,0,.45)";c.fillRect(8,10,nw,nh);
+ c.fillStyle="#efe6cf";c.fillRect(0,0,nw,nh);c.fillStyle="#d8c9a3";c.fillRect(0,0,nw,40);
+ c.fillStyle="#33261a";c.font="800 21px ui-monospace,monospace";c.textAlign="left";c.textBaseline="middle";
+ c.fillText("ATURAN KAMAR 13",16,21);
+ const rules=["1. Jangan buka pintu","2. Tetap diam","3. Jangan menoleh","4. Abaikan ketukan","5. Pilih sebelum 3"];
+ c.font="600 16.5px ui-monospace,monospace";
+ rules.forEach((r,i)=>{const y=78+i*48;c.fillStyle="#4a3a28";c.fillText(r,16,y);
+  c.strokeStyle="rgba(74,58,40,.35)";c.lineWidth=1;c.beginPath();c.moveTo(14,y+20);c.lineTo(nw-14,y+20);c.stroke();
+  if(t>=2.5+i*2.5){c.strokeStyle="#b3231b";c.lineWidth=4;c.lineCap="round";
+   c.beginPath();c.moveTo(nw-44,y+2);c.lineTo(nw-32,y+12);c.lineTo(nw-12,y-14);c.stroke()}});
+ c.restore();
+ /* HUD game: hearts + sanity bar */
+ c.textAlign="left";c.textBaseline="middle";
+ for(let i=0;i<3;i++){c.fillStyle=san>66||i<Math.ceil(san/34)?"#ff3b30":"rgba(255,255,255,.18)";
+  const hx=58+i*42,hy=82;c.beginPath();c.moveTo(hx,hy+14);
+  c.bezierCurveTo(hx-20,hy-2,hx-12,hy-18,hx,hy-6);c.bezierCurveTo(hx+12,hy-18,hx+20,hy-2,hx,hy+14);c.fill()}
+ c.fillStyle="rgba(0,0,0,.55)";c.fillRect(44,116,250,22);
+ c.fillStyle=san>40?"#8fd18a":"#ff3b30";c.fillRect(47,119,244*clamp(san,0,100)/100,16);
+ c.fillStyle="#f4f1e6";c.font="700 17px ui-monospace,monospace";c.fillText("SANITY "+Math.round(san),44,158);
+ c.textAlign="right";c.fillText("KAMAR 13",676,86);c.textAlign="left";
+ c.restore();
+ vignette(c);grain(c,t);
+ /* ending vote card */
+ if(ep.ending&&ep.ending.type==="vote"&&t>=ep.beats[ep.beats.length-1].t){
+  const k=clamp((t-ep.beats[ep.beats.length-1].t)/.4,0,1);
+  c.save();c.globalAlpha=k;c.translate(0,(1-k)*30);
+  c.fillStyle="rgba(8,6,10,.88)";c.strokeStyle="#7a2230";c.lineWidth=2;
+  c.beginPath();c.roundRect(70,860,580,150,18);c.fill();c.stroke();
+  c.fillStyle="#f4f1e6";c.font="800 30px system-ui";c.textAlign="center";c.textBaseline="middle";
+  c.fillText("EPISODE BERIKUTNYA DITENTUKAN KAMU",360,900);
+  c.font="800 34px system-ui";c.fillStyle="#ff8a80";
+  c.fillText(ep.ending.options[0]+"   ·   "+ep.ending.options[1],360,958);c.restore()}
+ caption(c,t,beat,1110,47,false);
 }
-
-/* ---------- (b) MENYETIR MALAM LOW-POLY ---------- */
-const SHOTS=[
- {cap:"Jalan kosong. Lampu satu-satu.",curve:0,rain:0,car:0,sign:0},
- {cap:"Ada lampu dari lawan arah.",curve:0,rain:0,car:1,sign:1},
- {cap:"Tikungan. Pelan-pelan saja.",curve:1,rain:0,car:0,sign:0},
- {cap:"Hujan mulai turun.",curve:0,rain:1,car:0,sign:1}
-];
-function drawDrive(ctx,t){
-  const shot=Math.floor(t/3)%4, s=SHOTS[shot], lt=t%3;
-  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
-  const sy=300, sh=405, horizon=sy+168; /* scene 16:9 di tengah frame vertikal */
-  ctx.save();ctx.beginPath();ctx.rect(0,sy,W,sh);ctx.clip();
-  const sky=ctx.createLinearGradient(0,sy,0,horizon);
-  sky.addColorStop(0,"#0a1030");sky.addColorStop(1,"#2c2a55");
-  ctx.fillStyle=sky;ctx.fillRect(0,sy,W,sh);
-  let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
-  ctx.fillStyle="#fff";
-  for(let n=0;n<70;n++){ctx.globalAlpha=0.3+rnd()*0.7;ctx.fillRect(rnd()*W,sy+rnd()*130,2.4,2.4);}
-  ctx.globalAlpha=1;
-  ctx.fillStyle="#f2ead2";ctx.beginPath();ctx.arc(596,sy+58,26,0,7);ctx.fill();
-  /* pegunungan low-poly */
-  const ridge=(base,amp,col,sd)=>{let q=sd;const r=()=>{q=(q*1103515245+12345)%2147483648;return q/2147483648;};
-    ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,horizon);
-    for(let x=0;x<=W;x+=60)ctx.lineTo(x,horizon-base-r()*amp);
-    ctx.lineTo(W,horizon);ctx.fill();};
-  ridge(26,64,"#1b2044",11);ridge(8,38,"#12162f",23);
-  /* jalan perspektif (curve menggeser titik hilang) */
-  const vx=W/2+(s.curve?Math.sin(lt/3*Math.PI)*130:0);
-  ctx.fillStyle="#0d1420";ctx.fillRect(0,horizon,W,sy+sh-horizon);
-  ctx.fillStyle="#1d2027";ctx.beginPath();
-  ctx.moveTo(vx-26,horizon);ctx.lineTo(vx+26,horizon);ctx.lineTo(W+60,sy+sh);ctx.lineTo(-60,sy+sh);ctx.fill();
-  ctx.strokeStyle="#c8c2a4";ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(vx-26,horizon);ctx.lineTo(-60,sy+sh);
-  ctx.moveTo(vx+26,horizon);ctx.lineTo(W+60,sy+sh);ctx.stroke();
-  /* marka jalan bergerak */
-  ctx.fillStyle="#e8e2c8";
-  for(let n=0;n<7;n++){
-    const p=((n/7)+(t*0.55)%(1/7)*7/7)%1, y=horizon+Math.pow(p,2.1)*(sy+sh-horizon);
-    const wdt=2+p*13, len=4+p*44, cx=vx+(W/2-vx)*Math.pow(p,1.6);
-    ctx.fillRect(cx-wdt/2,y,wdt,len);
-  }
-  /* lampu jalan lewat */
-  for(let side=-1;side<=1;side+=2)for(let n=0;n<4;n++){
-    const p=((n/4)+(t*0.34))%1, sc=Math.pow(p,2.2);
-    const y=horizon+sc*(sy+sh-horizon), x=vx+side*(44+sc*430)+(W/2-vx)*sc*0.4;
-    const hgt=14+sc*230;
-    ctx.strokeStyle="#05070d";ctx.lineWidth=2+sc*7;
-    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-hgt);ctx.lineTo(x-side*(8+sc*52),y-hgt);ctx.stroke();
-    const lx=x-side*(8+sc*52), ly=y-hgt;
-    const lg=ctx.createRadialGradient(lx,ly,2,lx,ly,8+sc*44);
-    lg.addColorStop(0,"rgba(255,214,130,.95)");lg.addColorStop(.35,"rgba(255,196,92,.45)");lg.addColorStop(1,"rgba(255,196,92,0)");
-    ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lx,ly,8+sc*44,0,7);ctx.fill();
-    ctx.fillStyle="#ffe9b8";ctx.beginPath();ctx.arc(lx,ly,2.5+sc*6,0,7);ctx.fill();
-  }
-  /* rambu */
-  if(s.sign){
-    const p=Math.min(1,lt/2.6), sc=Math.pow(p,2), x=vx+70+sc*300, y=horizon+sc*(sy+sh-horizon)-30-sc*190;
-    ctx.fillStyle="#0a5c36";ctx.fillRect(x,y,26+sc*120,18+sc*64);
-    ctx.strokeStyle="#dfe8dd";ctx.lineWidth=2;ctx.strokeRect(x+3,y+3,20+sc*114,12+sc*58);
-    if(sc>0.35){ctx.fillStyle="#fff";ctx.font="800 "+(10+sc*26)+"px system-ui";ctx.textAlign="center";
-      ctx.fillText("NGAMPRAH →",x+(26+sc*120)/2,y+(18+sc*64)/2+sc*9);}
-  }
-  /* mobil lawan arah */
-  if(s.car){
-    const p=Math.min(1,lt/2.8), sc=Math.pow(p,2.4);
-    const x=vx-40-sc*330, y=horizon+sc*(sy+sh-horizon)-6-sc*60;
-    [-1,1].forEach(d=>{
-      const hx=x+d*(6+sc*44);
-      const hg=ctx.createRadialGradient(hx,y,2,hx,y,10+sc*80);
-      hg.addColorStop(0,"rgba(255,244,200,1)");hg.addColorStop(1,"rgba(255,244,200,0)");
-      ctx.fillStyle=hg;ctx.beginPath();ctx.arc(hx,y,10+sc*80,0,7);ctx.fill();
-    });
-    ctx.fillStyle="#0a0c14";ctx.fillRect(x-(16+sc*70),y-(16+sc*66),(16+sc*70)*2,14+sc*58);
-  }
-  /* hujan */
-  if(s.rain){
-    ctx.strokeStyle="rgba(180,200,235,.55)";ctx.lineWidth=2;
-    for(let n=0;n<90;n++){
-      const x=(rnd()*W+t*260)%W, y=sy+((rnd()*sh+t*620)%sh);
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-7,y+22);ctx.stroke();
-    }
-  }
-  /* dashboard + setir */
-  ctx.fillStyle="#0b0d13";ctx.beginPath();
-  ctx.moveTo(0,sy+sh);ctx.lineTo(0,sy+sh-58);
-  ctx.quadraticCurveTo(W/2,sy+sh-118,W,sy+sh-58);ctx.lineTo(W,sy+sh);ctx.fill();
-  ctx.strokeStyle="#2e3342";ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(0,sy+sh-58);
-  ctx.quadraticCurveTo(W/2,sy+sh-118,W,sy+sh-58);ctx.stroke();
-  ctx.strokeStyle="#343947";ctx.lineWidth=17;
-  ctx.beginPath();ctx.arc(212,sy+sh-26,86,0,7);ctx.stroke();
-  ctx.lineWidth=13;ctx.beginPath();
-  ctx.moveTo(126,sy+sh-26);ctx.lineTo(298,sy+sh-26);
-  ctx.moveTo(212,sy+sh-26);ctx.lineTo(212,sy+sh+52);ctx.stroke();
-  ctx.strokeStyle="#e8b33c";ctx.lineWidth=5;
-  ctx.beginPath();ctx.arc(468,sy+sh-44,40,Math.PI*0.85,Math.PI*(0.85+0.9*(0.45+0.3*Math.sin(t*0.7))));ctx.stroke();
-  ctx.fillStyle="#9fd8a8";ctx.font="700 20px ui-monospace,monospace";ctx.textAlign="center";
-  ctx.fillText((58+Math.round(9*Math.sin(t*0.7)))+" km/j",468,sy+sh-10);
-  ctx.restore();
-  /* bar hitam: atas label, bawah caption */
-  ctx.textAlign="center";ctx.fillStyle="#8f8b7e";
-  ctx.font="700 21px ui-monospace,monospace";
-  ctx.fillText("TANPA VOICE · AUDIO KEJADIAN LAYAR",W/2,150);
-  ctx.fillStyle="#e8b33c";ctx.font="800 24px ui-monospace,monospace";
-  ctx.fillText("SHOT "+(shot+1)+" / 4 — HARD CUT",W/2,196);
-  ctx.fillStyle="#f4f1e6";ctx.font="800 40px system-ui";
-  ctx.fillText(s.cap,W/2,sy+sh+150);
-  for(let n=0;n<4;n++){
-    ctx.fillStyle=n===shot?"#e8b33c":"#33333d";
-    ctx.fillRect(W/2-96+n*52,sy+sh+196,40,8);
-  }
+/* SCENE B: menyetir low-poly malam — 16:9 dalam bar hitam, 4 shot hard cut, tanpa voice */
+function road(c,t,speed,vx,vy,vw,vh,horizon){
+ const sky=c.createLinearGradient(0,vy,0,vy+vh);sky.addColorStop(0,ep.palette.sky);sky.addColorStop(.55,"#16264d");sky.addColorStop(.56,"#0a0f1e");sky.addColorStop(1,"#05070d");
+ c.fillStyle=sky;c.fillRect(vx,vy,vw,vh);
+ c.fillStyle="#e8ecf4";c.beginPath();c.arc(vx+vw*.8,vy+vh*.16,26,0,7);c.fill();
+ c.fillStyle=ep.palette.sky;c.beginPath();c.arc(vx+vw*.8+12,vy+vh*.13,22,0,7);c.fill();
+ let s=42;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};
+ c.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<70;i++)c.fillRect(vx+rnd()*vw,vy+rnd()*vh*.42,2,2);
+ /* low-poly hills */
+ c.fillStyle="#0e1a33";c.beginPath();c.moveTo(vx,horizon);
+ [[.12,.1],[.3,.04],[.48,.12],[.66,.05],[.84,.11],[1,.06]].forEach(p=>c.lineTo(vx+vw*p[0],horizon-vh*p[1]));
+ c.lineTo(vx+vw,horizon);c.closePath();c.fill();
+ /* road trapezoid + moving dashes (speed from JSON) */
+ const cx=vx+vw/2;c.fillStyle="#141821";c.beginPath();
+ c.moveTo(cx-vw*.055,horizon);c.lineTo(cx+vw*.055,horizon);c.lineTo(cx+vw*.52,vy+vh);c.lineTo(cx-vw*.52,vy+vh);c.closePath();c.fill();
+ const phase=(t*speed/22)%1;
+ for(let i=0;i<9;i++){const k=((i+phase)/9),y=lerp(horizon,vy+vh,k*k),w=lerp(3,16,k),h=lerp(4,44,k*k);
+  c.fillStyle="rgba(244,241,230,.9)";c.fillRect(cx-w/2,y,w,h)}
+ c.strokeStyle="rgba(255,215,106,.85)";c.lineWidth=4;
+ c.beginPath();c.moveTo(cx-vw*.055,horizon);c.lineTo(cx-vw*.52,vy+vh);c.moveTo(cx+vw*.055,horizon);c.lineTo(cx+vw*.52,vy+vh);c.stroke();
+ /* streetlights passing */
+ for(let i=0;i<5;i++){const k=((i+phase*1.6)/5)%1,y=lerp(horizon,vy+vh,k*k),sc=lerp(.25,2.4,k*k);
+  [-1,1].forEach(side=>{const x=cx+side*lerp(vw*.09,vw*.6,k*k);
+   c.strokeStyle="#2a3242";c.lineWidth=3*sc;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-64*sc);c.lineTo(x-side*22*sc,y-64*sc);c.stroke();
+   const g=c.createRadialGradient(x-side*24*sc,y-62*sc,2,x-side*24*sc,y-62*sc,15*sc);
+   g.addColorStop(0,"rgba(255,215,106,.55)");g.addColorStop(1,"rgba(255,215,106,0)");
+   c.fillStyle=g;c.beginPath();c.arc(x-side*24*sc,y-62*sc,15*sc,0,7);c.fill()})}
 }
-
-/* ---------- loop ---------- */
-const cH=$("horor").getContext("2d"), cD=$("drive").getContext("2d");
-let playing=!reduced, raf=null, t0=performance.now(), frozen=1.6;
-function frame(now){
-  const t=frozen+(now-t0)/1000;
-  drawHoror(cH,t);drawDrive(cD,t);
-  if(playing)raf=requestAnimationFrame(frame);
+function dashboard(c,t,speed,vy,vh,big){
+ const y=vy+vh-(big?190:120);c.fillStyle="#0a0c11";c.fillRect(0,y,720,vy+vh-y);
+ c.fillStyle="#141926";c.beginPath();c.roundRect(30,y+18,660,big?150:86,26);c.fill();
+ /* speedometer */
+ const sx=big?360:520,sy=y+(big?92:60),r=big?74:44;
+ c.strokeStyle="#3a4356";c.lineWidth=6;c.beginPath();c.arc(sx,sy,r,Math.PI*.75,Math.PI*2.25);c.stroke();
+ const ang=Math.PI*.75+clamp(speed,0,160)/160*Math.PI*1.5;
+ c.strokeStyle="#ff3b30";c.lineWidth=5;c.beginPath();c.moveTo(sx,sy);c.lineTo(sx+Math.cos(ang)*r*.86,sy+Math.sin(ang)*r*.86);c.stroke();
+ c.fillStyle="#f4f1e6";c.font=`800 ${big?34:22}px ui-monospace,monospace`;c.textAlign="center";c.textBaseline="middle";
+ c.fillText(Math.round(speed),sx,sy+r*.52);
+ c.font=`700 ${big?16:12}px ui-monospace,monospace`;c.fillStyle="#8b93a5";c.fillText("km/j",sx,sy+r*.52+(big?26:18));
+ /* fuel strip */
+ c.textAlign="left";c.fillStyle="#8b93a5";c.font="700 15px ui-monospace,monospace";c.fillText("BENSIN",64,y+44);
+ for(let i=0;i<5;i++){c.fillStyle=i===0?(Math.sin(t*6)>0?"#ff3b30":"#7a2230"):"rgba(255,255,255,.14)";c.fillRect(64+i*30,y+58,24,14)}
+ /* steering wheel */
+ const wx=big?150:190,wy=y+(big?96:66),wr=big?82:56,rot=Math.sin(t*.9)*.22;
+ c.save();c.translate(wx,wy);c.rotate(rot);c.strokeStyle="#232b3a";c.lineWidth=big?17:13;
+ c.beginPath();c.arc(0,0,wr,0,7);c.stroke();c.lineWidth=big?13:10;
+ c.beginPath();c.moveTo(-wr,0);c.lineTo(wr,0);c.moveTo(0,0);c.lineTo(0,wr);c.stroke();
+ c.fillStyle="#2c3648";c.beginPath();c.arc(0,0,big?24:17,0,7);c.fill();c.restore();
 }
-let elapsed=0;
-function setPlaying(p){
-  if(!p&&playing)elapsed=frozen+(performance.now()-t0)/1000;
-  if(p)frozen=elapsed||frozen;
-  playing=p;
-  $("toggle").textContent=p?"❚❚ Jeda kedua format":"▶ Putar kedua format";
-  $("state").textContent=reduced?"reduced-motion: frame diam, voting tetap bisa diklik":
-    p?"720×1280 · 30fps target render · canvas prosedural":"dijeda";
-  cancelAnimationFrame(raf);
-  if(p){t0=performance.now();raf=requestAnimationFrame(frame);}
+function sceneDrive(c,t){
+ const beat=beatAt(t),shot=beat.shot||1,speed=interp(t,"speed",60);
+ c.fillStyle="#000";c.fillRect(0,0,720,1280);
+ const vy=330,vh=405,horizon=vy+vh*.56; /* 720x405 = 16:9 */
+ c.save();c.beginPath();c.rect(0,vy,720,vh);c.clip();
+ const shake=ep.camera.shake?Math.sin(t*39)*1.6:0;c.translate(0,shake);
+ if(shot===1){road(c,t,speed,0,vy,720,vh,horizon);dashboard(c,t,speed,vy,vh,false)}
+ else if(shot===2){road(c,t,speed,-180,vy-40,1080,vh+120,horizon-30);dashboard(c,t,speed,vy,vh,true)}
+ else if(shot===3){road(c,t,speed,60,vy,720,vh,horizon);dashboard(c,t,speed,vy,vh,false);
+  /* side mirror */
+  c.fillStyle="#0a0c11";c.beginPath();c.roundRect(496,vy+36,196,118,20);c.fill();
+  c.save();c.beginPath();c.roundRect(506,vy+46,176,98,14);c.clip();road(c,t*.7,speed,506,vy+46,176,98,vy+100);c.restore();
+  c.fillStyle="#8b93a5";c.font="700 14px ui-monospace,monospace";c.textAlign="center";c.fillText("spion",594,vy+176)}
+ else{road(c,t,speed,0,vy,720,vh,horizon);
+  /* road sign */
+  const k=clamp((t-beat.t)/beat.dur,0,1),sx=lerp(430,640,k*k),sy=lerp(horizon-16,vy+vh-150,k*k),sc=lerp(.3,1.7,k*k);
+  c.fillStyle="#1d4d33";c.strokeStyle="#dfe6da";c.lineWidth=3*sc;
+  c.beginPath();c.roundRect(sx-78*sc,sy-15*sc,156*sc,62*sc,8*sc);c.fill();c.stroke();
+  c.fillStyle="#f4f1e6";c.font=`800 ${21*sc}px system-ui`;c.textAlign="center";c.textBaseline="middle";
+  c.fillText("KOTA 40 km",sx,sy-13*sc);
+  c.strokeStyle="#2a3242";c.lineWidth=5*sc;c.beginPath();c.moveTo(sx,sy+18*sc);c.lineTo(sx,sy+86*sc);c.stroke();
+  dashboard(c,t,speed,vy,vh,false)}
+ c.restore();
+ c.fillStyle="#f4f1e6";c.font="700 17px ui-monospace,monospace";c.textAlign="left";c.textBaseline="middle";
+ c.fillText("SHOT "+shot+" / 4 · HARD CUT",44,120);
+ c.fillStyle="#8b93a5";c.fillText("tanpa voice · audio kejadian layar",44,150);
+ if(ep.ending&&t>=ep.beats[ep.beats.length-1].t+1.6){
+  c.fillStyle="#ffd76a";c.font="800 30px system-ui";c.textAlign="center";
+  c.fillText("Pelajaran: "+ep.ending.options[0],360,240)}
+ caption(c,t,beat,900,46,true);
+ grain(c,t);
 }
-drawHoror(cH,frozen);drawDrive(cD,frozen);
-setPlaying(playing);
-$("toggle").onclick=()=>setPlaying(!playing);
-
-/* voting interaktif (angka contoh, diberi label) */
-document.querySelectorAll("#vote button").forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll("#vote button").forEach(x=>x.classList.toggle("picked",x===b));
-    $("hasil").textContent=b.dataset.v==="buka"
-      ?"Kamu memilih BUKA · contoh hasil: 38% buka / 62% jangan"
-      :"Kamu memilih JANGAN · contoh hasil: 38% buka / 62% jangan";
-  };
-});
-/* 6 still QC: tiga horor + tiga menyetir dari fungsi scene yang sama */
-(function(){
- const qc=$("qc"),times=[[drawHoror,1.2,"horor · hook"],[drawHoror,6.5,"horor · sosok"],
- [drawHoror,11,"horor · kedip"],[drawDrive,1.5,"shot 1"],[drawDrive,7.5,"shot 3"],[drawDrive,10.5,"shot 4"]];
- qc.innerHTML=times.map((x,i)=>`<figure><canvas width="360" height="640" data-qc="${i}"></canvas><figcaption>${x[2]}</figcaption></figure>`).join("");
- document.querySelectorAll("[data-qc]").forEach((cv,i)=>{
-   const g=cv.getContext("2d");g.scale(0.5,0.5);times[i][0](g,times[i][1]);});
-})();
-</script></body></html>
+function draw(c,t){if(ep.format==="drive-night")sceneDrive(c,t);else sceneHoror(c,t)}
+/* SFX disintesis di kode, dipicu timestamp beat JSON */
+function sfx(kind){if(!sfxOn)return;actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ const t0=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);
+ const tone=(f0,f1,dur,type,vol)=>{o.type=type;o.frequency.setValueAtTime(f0,t0);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t0+dur);
+  g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.start(t0);o.stop(t0+dur)};
+ if(kind==="thump")tone(72,38,.5,"sine",.5);else if(kind==="sting")tone(880,220,.7,"sawtooth",.12);
+ else if(kind==="buzz")tone(120,118,.6,"square",.06);else if(kind==="blip")tone(990,990,.12,"sine",.15);
+ else if(kind==="paper")tone(320,180,.18,"triangle",.1);else if(kind==="step")tone(95,55,.22,"sine",.3);
+ else if(kind==="engine")tone(58,74,1.4,"sawtooth",.07)}
+function validate(e){
+ if(!e||!Array.isArray(e.beats)||!e.beats.length)return"beats kosong";
+ if(!(e.duration>0))return"duration harus > 0";
+ if(e.beats[0].t>1)return"hook beat pertama harus mulai ≤1 detik (sekarang "+e.beats[0].t+")";
+ for(let i=0;i<e.beats.length;i++){const b=e.beats[i];
+  if(i&&b.t<e.beats[i-1].t)return"beat tidak urut di indeks "+i;
+  const w=String(b.caption||"").trim().split(/\s+/).filter(Boolean);
+  if(!w.length)return"caption kosong di beat "+i;
+  if(w.length>=6)return"caption beat "+i+" "+w.length+" kata — aturan penulis <6 kata";
+  if(b.accent&&!w.some(x=>x.replace(/[.:,]/g,"")===b.accent))return"kata aksen '"+b.accent+"' tidak ada di caption beat "+i}
+ return null}
+function renderQC(){const box=$("qc");box.innerHTML="";
+ for(let i=0;i<6;i++){const t=ep.duration*(i+.5)/6,off=document.createElement("canvas");
+  off.width=720;off.height=1280;draw(off.getContext("2d"),t);
+  const fig=document.createElement("figure"),img=document.createElement("img");
+  img.src=off.toDataURL("image/jpeg",.82);img.alt="Still QC "+(i+1)+" pada "+t.toFixed(1)+" detik";
+  const cap=document.createElement("figcaption");cap.textContent="QC"+(i+1)+" · "+t.toFixed(1)+"s";
+  fig.append(img,cap);box.append(fig)}}
+function renderVote(){const v=$("vote");v.innerHTML="";votes=[0,0];
+ if(ep.ending&&ep.ending.type==="vote"){v.classList.add("show");
+  ep.ending.options.forEach((op,i)=>{const b=document.createElement("button");b.textContent=op;
+   b.onclick=()=>{votes[i]++;const tot=votes[0]+votes[1];
+    $("voteNote").textContent="Suara lokal sesi ini: "+ep.ending.options.map((o,j)=>o+" "+votes[j]+" ("+Math.round(votes[j]/tot*100)+"%)").join(" · ")+". Angka mulai dari 0 — bukan data penonton asli."};
+   v.append(b)});
+  $("voteNote").textContent="Kartu voting penutup format A — klik untuk mencoba (hitung lokal, mulai 0)."}
+ else{v.classList.remove("show");$("voteNote").textContent=""}}
+function setEpisode(e,name){ep=e;presetName=name||presetName;tCur=0;fired.clear();
+ $("editor").value=JSON.stringify(ep,null,1);$("scrub").max=ep.duration;$("scrub").value=0;
+ $("fmtHoror").setAttribute("aria-pressed",ep.format!=="drive-night");
+ $("fmtDrive").setAttribute("aria-pressed",ep.format==="drive-night");
+ renderQC();renderVote();frame()}
+function frame(){draw(ctx,tCur);
+ const mm=String(Math.floor(tCur/60)).padStart(2,"0"),ss=(tCur%60).toFixed(1).padStart(4,"0");
+ $("tc").textContent=mm+":"+ss+" / "+ep.duration.toFixed(1)+"s · "+ep.canvas.w+"×"+ep.canvas.h+" "+ep.canvas.fps+"fps";
+ if(document.activeElement!==$("scrub"))$("scrub").value=tCur}
+function loop(ts){if(!playing)return;const dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;
+ const prev=tCur;tCur+=dt;
+ ep.beats.forEach((b,i)=>{if(prev<b.t&&tCur>=b.t&&!fired.has(i)){fired.add(i);sfx(b.sfx)}});
+ if(tCur>=ep.duration){tCur=ep.duration;playing=false;$("play").textContent="▶ Putar ulang"}
+ frame();if(playing)requestAnimationFrame(loop)}
+$("play").onclick=()=>{if(tCur>=ep.duration){tCur=0;fired.clear()}
+ playing=!playing;$("play").textContent=playing?"⏸ Jeda":"▶ Putar";lastTs=performance.now();
+ if(playing){if(tCur===0)sfx(ep.beats[0].sfx);requestAnimationFrame(loop)}};
+$("scrub").oninput=e=>{tCur=parseFloat(e.target.value);fired.clear();frame()};
+$("sfxBtn").onclick=()=>{sfxOn=!sfxOn;$("sfxBtn").textContent="SFX: "+(sfxOn?"hidup":"mati");
+ $("sfxBtn").setAttribute("aria-pressed",sfxOn);if(sfxOn)sfx("blip")};
+$("fmtHoror").onclick=()=>setEpisode(structuredClone(PRESETS.horor),"horor");
+$("fmtDrive").onclick=()=>setEpisode(structuredClone(PRESETS.drive),"drive");
+$("reset").onclick=()=>setEpisode(structuredClone(PRESETS[presetName]),presetName);
+$("apply").onclick=()=>{let e;try{e=JSON.parse($("editor").value)}
+ catch(err){$("msg").className="msg err";$("msg").textContent="✗ JSON tidak valid: "+err.message;return}
+ const err=validate(e);
+ if(err){$("msg").className="msg err";$("msg").textContent="✗ Ditolak validator: "+err;return}
+ setEpisode(e,presetName);$("msg").className="msg ok";
+ $("msg").textContent="✓ Episode diterapkan: "+e.beats.length+" beat, hook "+e.beats[0].t+"s, semua caption <6 kata. Renderer tidak berubah — hanya JSON."};
+$("download").onclick=()=>{const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([$("editor").value],{type:"application/json"}));
+ a.download="episode.json";a.click();URL.revokeObjectURL(a.href)};
+const DIFF=["Hook terbaca di frame pertama (≤1 dtk)","Caption <6 kata, 1 kata aksen, lower-third","Kamera: push-in/shot sesuai angka style bible","Karakter fungsi: proporsi & siluet konsisten","HUD/notepad terbaca di layar HP","Timing beat per detik sama dengan struktur","SFX sinkron timestamp, bukan tempel akhir","Penutup dua opsi/pelajaran jelas","Palet hex sama dengan style bible","6 still QC lolos sebelum render penuh"];
+$("diffList").innerHTML=DIFF.map((d,i)=>`<label><input type="checkbox" data-i="${i}"><span>${i+1}. ${d}</span></label>`).join("");
+function diffMsg(){const done=document.querySelectorAll("#diffList input:checked").length,left=DIFF.length-done;
+ $("diffMsg").textContent=left<3?"✓ Sisa perbedaan "+left+" (<3) — lolos gerbang diff loop penulis, render penuh boleh jalan."
+  :"Sisa perbedaan: "+left+" — perbaiki 5 teratas dulu, ulangi (target sisa <3)."}
+$("diffList").addEventListener("change",diffMsg);diffMsg();
+setEpisode(structuredClone(PRESETS.horor),"horor");
+$("msg").textContent="✓ Preset format A termuat dan lolos validator. Edit JSON lalu Terapkan.";
+window.__astra={drawAt:t=>{tCur=t;frame()},setFormat:n=>setEpisode(structuredClone(PRESETS[n]),n),episode:()=>ep};
+</script>
+</body></html>

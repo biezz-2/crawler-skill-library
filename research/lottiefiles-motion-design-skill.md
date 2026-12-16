@@ -107,3 +107,32 @@ frame (`getAnimations().currentTime`), jadi durasi/offset/stagger/overshoot
 yang terlihat persis tabel archetype; viewport 1200×675 (scroll 60px) diskala
 FFmpeg (libx264, CRF 23, yuv420p, faststart) ke 960×540. Tanpa audio.
 Diverifikasi ffprobe + ekstrak frame tengah tidak kosong.
+
+## Bangun ulang 2026-12-16 (anti AI slop)
+
+Demo lama (WAAPI tanpa scrub, tanpa scale-in, tanpa lapis ambient, tanpa artefak
+Lottie) dibangun ulang di `demos/lottiefiles-motion-design-skill/`:
+
+- Timeline entrance 1600ms bisa diputar/jeda/di-scrub per milidetik (WAAPI
+  `currentTime` semua animasi disinkronkan), penanda resep 0 skeleton / 100 hero /
+  kartu stagger / chart secondary / 650+ ambient; skeleton shimmer 0–200ms.
+- Scale-in per archetype kini diterapkan (Playful 75%, Premium 96,5%, Corporate
+  92,5%, Energetic 60% — titik tengah rentang tabel) bersama offset slide.
+- Kurva easing archetype digambar di canvas dengan titik progres hero yang
+  mengikuti timeline; overshoot Playful terlihat melewati garis 1,0.
+- Artefak Lottie nyata: `success-check.json` (5.575 byte) orisinal ditulis tangan
+  mengikuti resep success skill — pop scale 0,9→1,0 200ms handle bezier
+  bounce-settle (0.175,0.885,0.32,1.275), checkmark trim-draw 150ms delay 100ms,
+  48 frame @60fps — diputar/scrub per frame oleh lottie-web 5.12.2 (MIT,
+  di-vendor lokal `lottie.min.js` 305.543 byte agar offline; bukan aset
+  LottieFiles, tidak ada aset tak berlisensi yang disalin).
+- `example.mp4` direkam ulang: 6,0 dtk, 960×540@30, 180 frame, 169.017 byte;
+  empat archetype × 1,5 dtk, timeline di-scrub deterministik via CDP
+  (Chromium headless-shell), frame 0,5/2,2/3,7/5,2 dtk diekstrak dan diperiksa
+  visual. Screenshot: `docs/screenshots/motion-gelombang1/lottiefiles-motion-design-skill/`
+  (desktop Playful tengah overshoot, desktop Corporate mendarat, mobile Energetic
+  390px; overflow-x 0). `screenshot.png` demo diperbarui dari tangkapan Corporate.
+- Deviasi tambahan: titik tengah rentang dipakai untuk offset/scale-in (tabel
+  memberi rentang); denyut ambient diwujudkan brightness batang tersibuk
+  (resep: ambient pulse mulai 650ms, bentuk persisnya tidak ditentukan skill);
+  total timeline 1600ms adalah jendela observasi kami, bukan angka skill.

@@ -85,3 +85,32 @@ yang sama, label timecode, glow+grain bingkai, perbaikan bug jeda/resume.
 Frame berurutan membuktikan sosok muncul bertahap, sanity menurun, shot
 hard cut 2→3→4→1. Laporan: `docs/audit-1-1/recreate-animation-page-astra.md`.
 Vonis: **1:1 dengan deviasi tercatat** (bukan terverifikasi penuh).
+
+## Gelombang 1 motion 2026-12-16 (bangun ulang demo)
+
+Demo dibangun ulang anti-templat: canvas 720×1280 digerakkan **JSON episode yang bisa
+diedit di halaman** (editor + validator aturan penulis: caption <6 kata, kata aksen ada,
+hook beat pertama ≤1 dtk, beat urut — penolakan caption 6 kata terverifikasi headless),
+karakter siluet = fungsi berparameter `figure`, kamera = angka `camera.pushFrom/pushTo`,
+caption lower-third sinkron timestamp beat (1 kata aksen, auto-fit), SFX disintesis
+WebAudio per timestamp beat (toggle, mati default), strip 6 still QC dari fungsi scene
+yang sama, tabel style bible dengan `unsure` untuk font/hex sumber, checklist diff loop
+interaktif (target sisa <3), kartu voting lokal mulai 0 suara (bukan data penonton).
+Dua format tetap: (a) horor notepad+HUD sanity/hati+push-in+voting, cerita orisinal
+"Kamar 13"; (b) menyetir malam 16:9 dalam bar hitam, 4 shot hard cut (kokpit, dashboard
+dekat, spion, rambu), caption di bar bawah, tanpa voice, penutup pelajaran.
+
+Render lokal `demos/recreate-animation-page-astra/example.mp4` dari fungsi `draw()` yang
+sama (450 frame headless Chromium + FFmpeg): 720×1280, 30fps, 15,0 dtk, H.264+AAC,
+SFX sintesis sinkron timestamp beat, 2.894.155 byte, SHA256 `65d79e71…f3b39c`.
+Bukti visual: `docs/screenshots/motion-gelombang1/recreate-animation-page-astra/`
+(desktop horor/voting/drive, mobile drive, JSON diedit, frame-horor-1..6,
+frame-drive-1..4, comparison-sheet, mp4-frames). Cacat yang ditemukan & diperbaiki
+sebelum selesai: caption 5 kata terpotong (auto-fit), glyph hati HUD tidak render
+(digambar path), glow lampu jalan berlebihan, sosok terlalu besar di beat tengah.
+
+Deviasi tetap jujur: adegan/caption/palet/font adalah rekonstruksi kami (font caption
+asli & hex persis akun contoh `unsure`, tidak tercatat di temuan); karakter/cerita
+oddhourtales/allyollyo tidak disalin; tidak ada screenshot sumber X baru (subagen tanpa
+live browser), jadi vonis tetap **1:1 dengan deviasi tercatat**, bukan terverifikasi
+penuh. "GPT 6.3 Astra" dan monetisasi afiliasi = klaim penulis.

@@ -85,6 +85,21 @@ keputusan komposisi, bukan dekorasi). Demo merekreasi persis tabel ini dalam kom
   (power2.out) adalah pilihan demo, dilabeli di demo. Frame awal demo =
   poster 3,5 dtk (judul sudah terbit); `?t=<detik>` untuk frame tertentu.
 - Render MP4 HyperFrames tidak dijalankan; demo adalah komposisi HTML interaktifnya.
+- Gelombang motion 1 (2026-12-16): demo lama dinilai bukan templat generik (loop
+  Brief→Code→Render→Watch→Fix, clip `data-start`/`data-duration`/`data-track-index`,
+  GSAP paused `window.__timelines`, parameter persis, 10 prompt, perintah setup, klaim
+  dilabeli), jadi HTML dipertahankan dan ditambah hasil render lokal
+  `demos/gpt-astra-motion-studio-course/example.mp4` (1920×1080, 10,0 dtk, 30fps,
+  650.408 byte, SHA256 `3aaf566d…e6ab2`): komposisi yang sama dirender per frame
+  Python/PIL + FFmpeg lokal tanpa kredit, easing GSAP powerN.out = 1−(1−t)^(N+1),
+  SFX hit sintesis kode di 0,2/1,1/6,8/7,5 dtk. Ini menjalankan loop penulis
+  (render→tonton→fix: kawah bulan dua kali terlalu gelap, diperbaiki), tetapi
+  toolchain-nya bukan HyperFrames/Codex penulis. Font render Liberation Serif/Mono
+  (pengganti Georgia/monospace demo HTML). Bukti frame t=0,5/1,8/3,5/7,0/8,5 +
+  contact-sheet + poster demo HTML di
+  `docs/screenshots/motion-gelombang1/gpt-astra-motion-studio-course/`; frame 1,8 dtk
+  membuktikan judul terbit dari balik horizon, 7,0 fade judul, 8,5 end-card. Tidak ada
+  screenshot sumber X untuk perbandingan pixel; status fidelitas tidak naik.
 
 ## Status fidelitas
 

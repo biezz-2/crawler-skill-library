@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Motion Asli — Laboratorium Spring, Gestur, inView, scroll</title>
+<title>Motion Asli — Laboratorium Spring, Layout, Gestur, inView, scroll</title>
 <style>
 :root{--paper:#fbfaf7;--ink:#14161c;--mut:#646b7a;--line:#e3e1d8;--blue:#0368ff;--violet:#8d30ff;--pink:#ff2b6e}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -8,31 +8,54 @@
 .wrap{max-width:1120px;margin:auto;padding:34px 24px 64px}
 .kicker{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--blue)}
 h1{font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.025em;margin:10px 0}
-.sub{color:var(--mut);line-height:1.65;max-width:780px}
+.sub{color:var(--mut);line-height:1.65;max-width:800px}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:var(--violet)}
 .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:26px}
 @media(max-width:840px){.grid{grid-template-columns:1fr}}
-.stage{position:relative;background:#14161c;border-radius:20px;min-height:440px;overflow:hidden;touch-action:none}
-.home{position:absolute;left:50%;top:46%;width:216px;height:272px;transform:translate(-50%,-50%);border:2px dashed #3a3f52;border-radius:18px}
-#tiket{position:absolute;left:50%;top:46%;width:216px;height:272px;margin:-136px 0 0 -108px;background:#fff;border-radius:18px;padding:20px;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 24px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.stage{position:relative;background:#14161c;border-radius:20px;min-height:470px;overflow:hidden;touch-action:none}
+.home{position:absolute;left:50%;top:44%;width:232px;height:288px;transform:translate(-50%,-50%);border:2px dashed #454c66;border-radius:20px}
+.home span{position:absolute;top:-22px;left:2px;font:600 11px ui-monospace,Menlo,monospace;color:#8b94ad;letter-spacing:.08em}
+#tiket{position:absolute;left:50%;top:44%;width:216px;height:272px;margin:-136px 0 0 -108px;background:#fff;border-radius:18px;padding:20px;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 24px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
 #tiket:active{cursor:grabbing}
-#tiket .k{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--pink)}
+#tiket .k{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.13em;color:var(--pink);white-space:nowrap}
 #tiket b{font-size:24px;line-height:1.15;margin:8px 0 4px}
 #tiket span{color:var(--mut);font-size:13.5px;line-height:1.5}
 #tiket .perf{border-top:2px dashed var(--line);margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;font:700 13px ui-monospace,Menlo,monospace}
-.hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#9aa3b8;font-size:13px}
+.hint{position:absolute;left:0;right:0;bottom:38px;text-align:center;color:#9aa3b8;font-size:13px;margin:0}
+#vel{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#c8d2ea;font:600 12.5px ui-monospace,Menlo,monospace;margin:0}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
 .panel h2{margin:0 0 6px;font-size:23px;letter-spacing:-.01em}
 .panel p{color:var(--mut);font-size:14px;line-height:1.6}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.presets button{font:600 13px system-ui;padding:8px 13px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;cursor:pointer}
-.presets button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.presets,.modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.presets button,.modes button,.tools button{font:600 13px system-ui;padding:8px 13px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;cursor:pointer;color:var(--ink)}
+.presets button[aria-pressed="true"],.modes button[aria-pressed="true"],.tools button[aria-pressed="true"]{background:var(--ink);color:#fff}
 label{font:600 12px ui-monospace,Menlo,monospace;color:var(--mut);display:flex;justify-content:space-between;margin:14px 0 4px}
 input[type=range]{width:100%;accent-color:var(--blue)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 canvas{width:100%;height:130px;background:#f4f2ea;border:1px solid var(--line);border-radius:12px;margin-top:14px}
-.readout{font:600 12.5px ui-monospace,Menlo,monospace;color:var(--mut);margin-top:8px}
+.readout{font:600 12.5px ui-monospace,Menlo,monospace;color:var(--mut);margin-top:8px;line-height:1.7;overflow-wrap:anywhere}
+.readout b{color:var(--ink)}
 h2.sec{font-size:28px;margin:46px 0 6px;letter-spacing:-.01em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#layoutBox{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#layoutBox.list{grid-template-columns:1fr}
+@media(max-width:640px){#layoutBox{grid-template-columns:repeat(2,1fr)}#layoutBox.list{grid-template-columns:1fr}}
+.kartu{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;transform-origin:top left;cursor:pointer;min-height:104px}
+.kartu .jam{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+.kartu b{display:block;font-size:17px;margin:6px 0 4px;line-height:1.25}
+.kartu span{color:var(--mut);font-size:13.5px;line-height:1.5}
+.kartu.lebar{grid-column:span 2}
+@media(max-width:640px){.kartu.lebar{grid-column:span 2}}
+#layoutBox.list .kartu.lebar{grid-column:span 1}
+.gestureRow{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+@media(max-width:840px){.gestureRow{grid-template-columns:1fr}}
+#pad{border:1.5px solid var(--ink);border-radius:16px;background:#fff;padding:26px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+#pad b{font-size:19px}#pad span{display:block;color:var(--mut);font-size:13.5px;margin-top:6px;line-height:1.55}
+.dialBox{display:flex;align-items:center;gap:20px;background:#14161c;border-radius:16px;padding:22px;color:#e8ecf6}
+#dial{flex:none;width:104px;height:104px;border:2px solid #454c66;border-radius:50%;position:relative}
+#needle{position:absolute;left:50%;top:50%;width:3px;height:44px;background:var(--pink);border-radius:2px;transform-origin:50% 0}
+.dialBox p{margin:0;color:#aeb8d0;font-size:14px;line-height:1.6}
+.dialBox .readout{color:#c8d2ea}.dialBox .readout b{color:#fff}
 .baris{display:flex;justify-content:space-between;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);opacity:0}
 .baris b{font-size:17px}.baris span{color:var(--mut);font-size:14px;text-align:right}
 .fallback{display:none;border:1.5px dashed var(--pink);border-radius:12px;padding:16px;color:#8a1038;margin-top:18px;line-height:1.6;background:#fff5f8}
@@ -41,21 +64,27 @@ footer a{color:var(--blue)}
 </style></head><body><div id="progress"></div><div class="wrap">
 <p class="kicker">MOTION · MOTIONDIVISION · NPM motion@12.43.0 · VENDOR LOKAL ESM (OFFLINE)</p>
 <h1>Pegasnya asli. Tarik saja.</h1>
-<p class="sub">Demo ini memuat Motion sungguhan sebagai modul ES dari <code>vendor/</code> lokal (bundle ESM jsDelivr yang sama, disalin utuh) dan memakai API JavaScript resminya — <code>animate</code>, <code>inView</code>, <code>scroll</code>. Default spring menurut docs: <code>stiffness:100, damping:10, mass:1</code>. Lepas tiketnya dengan lemparan: velocity tanganmu diteruskan ke spring pulang, persis perilaku yang didokumentasikan.</p>
+<p class="sub">Demo ini memuat Motion sungguhan sebagai modul ES dari <code>vendor/</code> lokal (bundle ESM jsDelivr yang sama, disalin utuh) dan memakai API JavaScript resminya — <code>animate</code>, <code>inView</code>, <code>scroll</code>. Default spring menurut docs: <code>stiffness:100, damping:10, mass:1</code>. Lepas tiketnya dengan lemparan: velocity tanganmu diteruskan ke spring pulang, persis perilaku yang didokumentasikan. Semua angka di halaman ini diukur dari solver yang sama, bukan ditulis tangan.</p>
 <div class="fallback" id="fallback">Modul Motion lokal di <code>vendor/</code> gagal dimuat. Penyebab tersering: halaman dibuka lewat <code>file://</code>, yang memblokir modul ES lokal. Sajikan folder ini lewat HTTP (mis. GitHub Pages atau server lokal) lalu muat ulang. Tiket, panel spring, dan jadwal di bawah tetap terbaca.</div>
 
 <div class="grid">
 <section class="stage" id="stage" aria-label="Panggung tarik tiket">
-<div class="home"></div>
+<div class="home"><span>POSISI ASAL</span></div>
 <div id="tiket" role="button" tabindex="0" aria-label="Tiket konser, seret lalu lepas">
 <span class="k">TIKET · KELAS FESTIVAL</span><b>Senja di<br>Lapangan Banteng</b>
 <span>Sabtu, 19.30 WIB<br>Gerbang B · Baris bebas<br>1 orang</span>
 <div class="perf"><span>BNT-2481</span><span>Rp185rb</span></div></div>
 <p class="hint">Seret tiketnya, lalu lepas — spring yang mengembalikan, bukan timer.</p>
+<p id="vel">velocity lepas: — px/s</p>
 </section>
 
 <aside class="panel"><h2>Atur pegasnya</h2>
-<p>Preset pertama adalah default persis docs Motion, preset kedua contoh spring di homepage motion.dev (200/18/1). Sisanya pola rasa umum [LIKELY], bukan preset resmi. Geser slider lalu lempar tiket lagi; kurva di bawah disampel dari solver Motion yang sama (<code>animate</code> pada objek 0→100).</p>
+<p>Preset pertama adalah default persis docs Motion, preset kedua contoh spring di homepage motion.dev (200/18/1). Sisanya pola rasa umum [LIKELY], bukan preset resmi. Mode kedua adalah spring berbasis durasi dari docs (<code>duration</code> default 0.3s, <code>bounce</code> default 0.25). Kurva dan metrik di bawah disampel dari solver Motion yang sama (<code>animate</code> pada objek 0→100).</p>
+<div class="modes" role="group" aria-label="Mode spring">
+<button id="modeFisik" aria-pressed="true">Fisik: stiffness/damping/mass</button>
+<button id="modeDurasi" aria-pressed="false">Durasi + bounce</button>
+</div>
+<div id="fisikCtl">
 <div class="presets" role="group" aria-label="Preset spring">
 <button data-p="100,10,1" aria-pressed="true">Default docs 100/10</button>
 <button data-p="200,18,1" aria-pressed="false">Contoh motion.dev 200/18</button>
@@ -67,12 +96,37 @@ footer a{color:var(--blue)}
 <label>stiffness <span id="vStiff">100</span></label><input type="range" id="stiff" min="40" max="700" value="100">
 <label>damping <span id="vDamp">10</span></label><input type="range" id="damp" min="2" max="60" value="10">
 <label>mass <span id="vMass">1.0</span></label><input type="range" id="mass" min="5" max="30" value="10">
+</div>
+<div id="durasiCtl" hidden>
+<label>duration (detik) <span id="vDur">0.80</span></label><input type="range" id="dur" min="20" max="200" value="80">
+<label>bounce (-1..1) <span id="vBounce">0.25</span></label><input type="range" id="bounce" min="-100" max="100" value="25">
+</div>
 <canvas id="plot" width="640" height="260" aria-label="Kurva spring 0 ke 100"></canvas>
 <p class="readout" id="springRead">spring { stiffness:100, damping:10, mass:1 }</p>
+<p class="readout" id="springMetric">mengukur…</p>
 </aside></div>
 
+<h2 class="sec">Layout — FLIP terukur, bukan lompat</h2>
+<p class="sub">Di React, prop <code>layout</code>/<code>layoutId</code> Motion mengukur rect sebelum dan sesudah perubahan DOM lalu menganimasikan selisihnya (FLIP). Entry DOM vanilla tidak mengekspor komponen itu, jadi di sini teknik yang sama dijalankan eksplisit: ukur <b>First</b>, ubah DOM, ukur <b>Last</b>, <b>Invert</b> dengan transform, lalu <code>animate</code> spring aktif di atas memutarnya ke nol. Klik kartu untuk melebarkannya; acak urutan atau ganti grid/list di tengah animasi pun tetap mulai dari posisi visual terakhir.</p>
+<div class="tools">
+<button id="acak">Acak urutan</button>
+<button id="toggleList" aria-pressed="false">Tampilan: grid</button>
+<button id="resetLayout">Reset</button>
+</div>
+<div id="layoutBox"></div>
+<p class="readout" id="layoutRead">delta FLIP terakhir: —</p>
+
+<h2 class="sec">Gestur + scroll-linked</h2>
+<p class="sub">Pad kiri meniru <code>whileHover</code> (scale 1.03) dan <code>whileTap</code> (scale 0.97) dari contoh skill, spring 300/24. Jarum kanan diputar <code>scroll()</code> Motion mengikuti progres scroll halaman; bar biru di atas memakai callback yang sama.</p>
+<div class="gestureRow">
+<div id="pad" role="button" tabindex="0" aria-label="Pad hover dan tekan"><b>Arahkan, lalu tekan &amp; tahan</b><span id="padState">scale 1.00 · diam</span></div>
+<div class="dialBox"><div id="dial"><div id="needle"></div></div>
+<div><p>Scroll halaman ini: jarum berputar 0→360° sebanding progres <code>scroll()</code>.</p>
+<p class="readout" id="scrollRead">scroll progress: <b>0.0%</b> · rotate <b>0°</b></p></div></div>
+</div>
+
 <h2 class="sec">inView — masuk viewport, baru bergerak</h2>
-<p class="sub">Empat baris jadwal di bawah dianimasikan <code>inView()</code> Motion saat benar-benar terlihat, stagger lewat <code>delay</code> per elemen (entry DOM tidak mengekspor <code>stagger</code> [VERIFIED]). Bar biru di atas adalah <code>scroll()</code>.</p>
+<p class="sub">Empat baris jadwal di bawah dianimasikan <code>inView()</code> Motion saat benar-benar terlihat, stagger lewat <code>delay</code> per elemen (entry DOM tidak mengekspor <code>stagger</code> [VERIFIED]).</p>
 <div id="jadwal">
 <div class="baris"><b>17.00 — Gerbang dibuka</b><span>penukaran e-tiket di loket B</span></div>
 <div class="baris"><b>18.15 — Pembuka: Laras &amp; Band</b><span>45 menit</span></div>
@@ -84,49 +138,163 @@ footer a{color:var(--blue)}
 </div>
 <script type="module">
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KARTU=[
+ ["17.00","Gerbang dibuka","penukaran e-tiket di loket B","#0368ff"],
+ ["18.15","Laras & Band","set pembuka 45 menit","#8d30ff"],
+ ["19.30","Penampil utama","set 90 menit, jeda 10 menit","#ff2b6e"],
+ ["21.15","Penutup","kembang api, keluar gerbang B/C","#0368ff"],
+ ["16.30","Area kuliner","40 tenant, bayar non-tunai","#8d30ff"],
+ ["22.00","Shuttle pulang","tiap 15 menit ke stasiun","#ff2b6e"]];
+const box=$("#layoutBox");
+KARTU.forEach(([jam,nama,ket,warna],i)=>{
+ const d=document.createElement("div");d.className="kartu";d.dataset.i=i;d.tabIndex=0;
+ d.setAttribute("role","button");d.setAttribute("aria-label",nama+", klik untuk melebarkan");
+ d.innerHTML=`<span class="jam" style="color:${warna}">${jam}</span><b>${nama}</b><span>${ket}</span>`;
+ box.appendChild(d);});
 let M=null;
 try{ M=await import("./vendor/motion.js"); }
 catch(e){ $("#fallback").style.display="block"; $$(".baris").forEach(b=>b.style.opacity=1); }
 if(M){
  const {animate,inView,scroll}=M;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const cfg=()=>({type:"spring",stiffness:+$("#stiff").value,damping:+$("#damp").value,mass:+$("#mass").value/10});
- function readout(){$("#vStiff").textContent=$("#stiff").value;$("#vDamp").textContent=$("#damp").value;
+ let mode="fisik";
+ const cfg=()=>mode==="fisik"
+  ?{type:"spring",stiffness:+$("#stiff").value,damping:+$("#damp").value,mass:+$("#mass").value/10}
+  :{type:"spring",duration:+$("#dur").value/100,bounce:+$("#bounce").value/100};
+ function readout(){
+  $("#vStiff").textContent=$("#stiff").value;$("#vDamp").textContent=$("#damp").value;
   $("#vMass").textContent=(+$("#mass").value/10).toFixed(1);
-  const c=cfg();$("#springRead").textContent=`spring { stiffness:${c.stiffness}, damping:${c.damping}, mass:${c.mass} }`;}
- function plot(){const cv=$("#plot"),ctx=cv.getContext("2d");ctx.clearRect(0,0,640,260);
-  ctx.strokeStyle="#d8d4c6";ctx.beginPath();ctx.moveTo(0,40);ctx.lineTo(640,40);ctx.stroke();ctx.fillStyle="#646b7a";ctx.font="600 13px ui-monospace,monospace";ctx.fillText("target 100",10,30);ctx.fillText("0 → 2 dtk",548,252);
-  ctx.strokeStyle="#0368ff";ctx.lineWidth=3;ctx.beginPath();let started=false;const t0=performance.now();
-  const obj={v:0};
-  animate(obj,{v:100},{...cfg(),onUpdate:()=>{const t=(performance.now()-t0)/2000;
-   const x=Math.min(t,1)*620+10,y=230-(obj.v/100)*190;
-   if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);ctx.stroke();}});}
- ["stiff","damp","mass"].forEach(id=>$("#"+id).addEventListener("input",()=>{readout();}));
- ["stiff","damp","mass"].forEach(id=>$("#"+id).addEventListener("change",plot));
+  $("#vDur").textContent=(+$("#dur").value/100).toFixed(2);
+  $("#vBounce").textContent=(+$("#bounce").value/100).toFixed(2);
+  const c=cfg();
+  $("#springRead").textContent=mode==="fisik"
+   ?`spring { stiffness:${c.stiffness}, damping:${c.damping}, mass:${c.mass} }`
+   :`spring { duration:${c.duration.toFixed(2)}, bounce:${c.bounce.toFixed(2)} }`;}
+ let plotCtl=null;
+ function plot(){
+  if(plotCtl)plotCtl.stop();
+  const cv=$("#plot"),ctx=cv.getContext("2d");ctx.clearRect(0,0,640,260);
+  ctx.strokeStyle="#d8d4c6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,40);ctx.lineTo(640,40);ctx.stroke();
+  ctx.fillStyle="#646b7a";ctx.font="600 13px ui-monospace,monospace";
+  ctx.fillText("target 100",10,30);ctx.fillText("0 → 2 dtk",548,252);
+  ctx.strokeStyle="#0368ff";ctx.lineWidth=3;ctx.beginPath();
+  let started=false,peak=0,settle=0;const t0=performance.now(),obj={v:0};
+  $("#springMetric").textContent="mengukur…";
+  plotCtl=animate(obj,{v:100},{...cfg(),onUpdate:()=>{
+   const t=(performance.now()-t0)/1000;
+   peak=Math.max(peak,obj.v);
+   if(Math.abs(obj.v-100)>1)settle=t;
+   const x=Math.min(t/2,1)*620+10,y=230-(obj.v/100)*190;
+   if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);ctx.stroke();}});
+  plotCtl.then(()=>{
+   const over=Math.max(0,peak-100);
+   $("#springMetric").innerHTML=
+    `terukur: puncak <b>${peak.toFixed(1)}</b> · overshoot <b>${over.toFixed(1)}%</b> · `+
+    `masuk pita ±1 setelah <b>${settle.toFixed(2)} dtk</b>`;});}
+ ["stiff","damp","mass","dur","bounce"].forEach(id=>{
+  $("#"+id).addEventListener("input",readout);
+  $("#"+id).addEventListener("change",plot);});
  $$(".presets button").forEach(b=>b.addEventListener("click",()=>{
   $$(".presets button").forEach(x=>x.setAttribute("aria-pressed","false"));
   b.setAttribute("aria-pressed","true");
   const [s,d,m]=b.dataset.p.split(",").map(Number);
-  $("#stiff").value=s;$("#damp").value=d;$("#mass").value=m*10;readout();plot();springHome(0,0);}));
+  $("#stiff").value=s;$("#damp").value=d;$("#mass").value=m*10;
+  readout();plot();springHome(0,0);}));
+ const setMode=m=>{mode=m;
+  $("#modeFisik").setAttribute("aria-pressed",m==="fisik");
+  $("#modeDurasi").setAttribute("aria-pressed",m==="durasi");
+  $("#fisikCtl").hidden=m!=="fisik";$("#durasiCtl").hidden=m!=="durasi";
+  readout();plot();};
+ $("#modeFisik").addEventListener("click",()=>setMode("fisik"));
+ $("#modeDurasi").addEventListener("click",()=>setMode("durasi"));
+
+ /* tiket: drag + velocity per sumbu */
  const tiket=$("#tiket");let drag=null,ox=0,oy=0;
- function springHome(vx,vy){animate(tiket,{x:0},{...cfg(),velocity:vx});animate(tiket,{y:0},{...cfg(),velocity:vy});animate(tiket,{rotate:0},{...cfg(),velocity:vx*0.04});ox=0;oy=0;}
- tiket.addEventListener("pointerdown",e=>{drag={x:e.clientX-ox,y:e.clientY-oy,lx:e.clientX,ly:e.clientY,t:performance.now(),vx:0,vy:0};
-  tiket.setPointerCapture(e.pointerId);animate(tiket,{scale:1.04},{type:"spring",stiffness:500,damping:30});});
- tiket.addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now(),dt=Math.max(now-drag.t,1);
+ function springHome(vx,vy){
+  animate(tiket,{x:0},{...cfg(),velocity:vx});
+  animate(tiket,{y:0},{...cfg(),velocity:vy});
+  animate(tiket,{rotate:0},{...cfg(),velocity:vx*0.04});ox=0;oy=0;}
+ tiket.addEventListener("pointerdown",e=>{
+  drag={x:e.clientX-ox,y:e.clientY-oy,lx:e.clientX,ly:e.clientY,t:performance.now(),vx:0,vy:0};
+  tiket.setPointerCapture(e.pointerId);
+  animate(tiket,{scale:1.04},{type:"spring",stiffness:500,damping:30});});
+ tiket.addEventListener("pointermove",e=>{if(!drag)return;
+  const now=performance.now(),dt=Math.max(now-drag.t,1);
   drag.vx=(e.clientX-drag.lx)/dt*1000;drag.vy=(e.clientY-drag.ly)/dt*1000;
   drag.lx=e.clientX;drag.ly=e.clientY;drag.t=now;
   ox=e.clientX-drag.x;oy=e.clientY-drag.y;
+  $("#vel").textContent=`velocity tangan: vx ${Math.round(drag.vx)} · vy ${Math.round(drag.vy)} px/s`;
   animate(tiket,{x:ox,y:oy,rotate:ox*0.04},{duration:0});});
  const release=()=>{if(!drag)return;const {vx,vy}=drag;drag=null;
-  animate(tiket,{scale:1},{type:"spring",stiffness:500,damping:30});springHome(vx,vy);};
- tiket.addEventListener("pointerup",release);tiket.addEventListener("pointercancel",release);
+  $("#vel").textContent=`velocity lepas: vx ${Math.round(vx)} · vy ${Math.round(vy)} px/s → diteruskan ke spring`;
+  animate(tiket,{scale:1},{type:"spring",stiffness:500,damping:30});
+  springHome(vx,vy);};
+ tiket.addEventListener("pointerup",release);
+ tiket.addEventListener("pointercancel",release);
  tiket.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();
   animate(tiket,{x:[0,90,0],rotate:[0,6,0]},{...cfg()});}});
  if(!reduced)animate(tiket,{y:[26,0],rotate:[-3,0]},{type:"spring",stiffness:160,damping:16});
- scroll(p=>{$("#progress").style.transform=`scaleX(${p})`;});
+
+ /* layout FLIP */
+ const kartu=$$(".kartu"),ctl=new Map();
+ function flip(mutate,label){
+  const first=new Map(kartu.map(el=>[el,el.getBoundingClientRect()]));
+  mutate();
+  const deltas=[];
+  kartu.forEach(el=>{
+   const f=first.get(el);
+   if(ctl.has(el))ctl.get(el).stop();
+   el.style.transform="none";
+   const l=el.getBoundingClientRect();
+   const dx=f.left-l.left,dy=f.top-l.top;
+   const sx=l.width?f.width/l.width:1,sy=l.height?f.height/l.height:1;
+   deltas.push(`${el.querySelector("b").textContent.split(" ")[0]} Δ(${Math.round(dx)},${Math.round(dy)})`);
+   if(reduced||(Math.abs(dx)<0.5&&Math.abs(dy)<0.5&&Math.abs(sx-1)<0.01&&Math.abs(sy-1)<0.01))return;
+   animate(el,{x:dx,y:dy,scaleX:sx,scaleY:sy},{duration:0});
+   ctl.set(el,animate(el,{x:0,y:0,scaleX:1,scaleY:1},{...cfg()}));});
+  $("#layoutRead").textContent=`delta FLIP terakhir (${label}): `+deltas.join(" · ");}
+ $("#acak").addEventListener("click",()=>flip(()=>{
+  const urut=[...kartu].sort(()=>Math.random()-0.5);
+  urut.forEach(el=>box.appendChild(el));},"acak urutan"));
+ $("#toggleList").addEventListener("click",e=>{
+  const list=box.classList.contains("list");
+  flip(()=>box.classList.toggle("list"),list?"list→grid":"grid→list");
+  e.currentTarget.setAttribute("aria-pressed",String(!list));
+  e.currentTarget.textContent="Tampilan: "+(list?"grid":"list");});
+ $("#resetLayout").addEventListener("click",()=>flip(()=>{
+  kartu.sort((a,b)=>a.dataset.i-b.dataset.i).forEach(el=>{
+   el.classList.remove("lebar");box.appendChild(el);});
+  box.classList.remove("list");
+  $("#toggleList").setAttribute("aria-pressed","false");
+  $("#toggleList").textContent="Tampilan: grid";},"reset"));
+ kartu.forEach(el=>{
+  const toggle=()=>flip(()=>el.classList.toggle("lebar"),
+   (el.classList.contains("lebar")?"lebar→biasa ":"biasa→lebar ")+el.querySelector("b").textContent);
+  el.addEventListener("click",toggle);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});});
+
+ /* gestur hover/tap */
+ const pad=$("#pad"),padSpring={type:"spring",stiffness:300,damping:24};
+ const padTo=(s,teks)=>{animate(pad,{scale:s},padSpring);
+  $("#padState").textContent=`scale ${s.toFixed(2)} · ${teks}`;};
+ if(!reduced){
+  pad.addEventListener("pointerenter",()=>padTo(1.03,"whileHover"));
+  pad.addEventListener("pointerleave",()=>padTo(1,"diam"));
+  pad.addEventListener("pointerdown",()=>padTo(0.97,"whileTap"));
+  pad.addEventListener("pointerup",()=>padTo(1.03,"whileHover"));}
+
+ /* scroll-linked */
+ scroll(p=>{
+  $("#progress").style.transform=`scaleX(${p})`;
+  const deg=p*360;
+  $("#needle").style.transform=`translateX(-50%) rotate(${deg}deg)`;
+  $("#scrollRead").innerHTML=
+   `scroll progress: <b>${(p*100).toFixed(1)}%</b> · rotate <b>${Math.round(deg)}°</b>`;});
+
  if(reduced){$$(".baris").forEach(el=>el.style.opacity=1);}
- else $$(".baris").forEach((el,i)=>{inView(el,()=>{animate(el,{opacity:[0,1],y:[18,0]},
-   {duration:0.45,delay:i*0.08,ease:[0.22,1,0.36,1]});},{amount:0.6});});
+ else $$(".baris").forEach((el,i)=>{inView(el,()=>{
+  animate(el,{opacity:[0,1],y:[18,0]},{duration:0.45,delay:i*0.08,ease:[0.22,1,0.36,1]});
+ },{amount:0.6});});
  readout();plot();
 }
 </script></body></html>
