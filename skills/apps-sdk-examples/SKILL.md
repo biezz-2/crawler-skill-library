@@ -71,7 +71,10 @@ mengembalikan widget list "National Best Pizza List" (7 tempat, rating, kota).
   developers.openai.com/apps-sdk
 - Stack contoh: React 19.1.1, Vite 7, Tailwind 4.1.11, @openai/apps-sdk-ui 0.2.1,
   lucide-react, Embla (carousel), three.js (solar-system), Mapbox GL (peta)
-- Dibaca 2026-12-15 dari clone; tidak dijalankan di ChatGPT sungguhan di katalog ini
+- Token apps-sdk-ui mengubah arti kelas Tailwind: breakpoint `sm` = 576px,
+  `text-md` = 16px — jangan asumsikan bawaan Tailwind saat meniru widget-nya
+- Dibaca 2026-12-15 dari clone, diverifikasi ulang ke source asli 2026-12-16;
+  tidak dijalankan di ChatGPT sungguhan di katalog ini
 
 ## Checklist rilis
 

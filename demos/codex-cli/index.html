@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Codex CLI — terminal TUI (replay splash resmi)</title>
 <style>
-  /* Warna jendela/band/diff disampel piksel dari .github/codex-cli-splash.png repo openai/codex;
-     aksen #63a8f8 = ChatGPT Blue 200 dari codex-rs/tui/src/style.rs */
+  /* Geometri & warna disampel piksel dari .github/codex-cli-splash.png repo openai/codex
+     (1898x1190, dicek ulang 2026-12-16): latar gradien #6867af -> #595895, jendela
+     #10101c, band prompt #363640, band composer #2c2c37, diff hapus #4a221d /
+     tambah #223a2b, tab editor #45454f. Band inset 23px dari tepi jendela, kolom
+     kiri:kanan 940:636. Aksen #63a8f8 = ChatGPT Blue 200 (codex-rs/tui/src/style.rs). */
   :root{
-    --outside:#6867af; --win:#10101c; --ink:#e8e8ec; --dim:#8e8e99; --accent:#63a8f8;
-    --band:#363640; --composer:#2c2c37; --del:#4a221d; --add:#223a2b;
-    --green:#7ee2a0; --red:#ff9d8a; --yellow:#e8d28a; --purple:#c792ea; --cyan:#7fd4e8;
+    --win:#10101c; --ink:#e8e8ec; --dim:#8e8e99; --accent:#63a8f8;
+    --band:#363640; --composer:#2c2c37; --del:#4a221d; --add:#223a2b; --tab:#45454f;
+    --green:#7ee2a0; --red:#ff9d8a; --yellow:#e8d28a; --purple:#b48ce8;
+    --pink:#f28bab; --orange:#e8a87c; --cyan:#7fd4e8; --lime:#d8e26a;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--outside);color:var(--ink);
+  body{margin:0;color:var(--ink);
+    background:linear-gradient(180deg,#6867af 0%,#605fa2 55%,#595895 100%);
     font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
   .page{max-width:1180px;margin:auto;padding:28px 20px 40px}
   .head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
@@ -25,74 +30,91 @@
     border:1px solid #ffffff55;border-radius:8px;padding:9px 14px;cursor:pointer}
   .controls button:hover{border-color:#fff}
   .controls button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .win{background:var(--win);border:1px solid #00000088;border-radius:14px;overflow:hidden;
+  .win{background:var(--win);border:1px solid #ffffff38;border-radius:18px;overflow:hidden;
     box-shadow:0 24px 60px rgba(0,0,0,.45)}
-  .titlebar{display:flex;align-items:center;gap:8px;padding:12px 16px}
-  .titlebar i{width:13px;height:13px;border-radius:50%;display:inline-block}
+  .titlebar{display:flex;align-items:center;gap:9px;padding:14px 18px 10px}
+  .titlebar i{width:14px;height:14px;border-radius:50%;display:inline-block}
   .titlebar i:nth-child(1){background:#ff5f57}.titlebar i:nth-child(2){background:#febc2e}
   .titlebar i:nth-child(3){background:#28c840}
-  .titlebar span{margin-left:10px;color:#b9b9c4;font-size:14px;font-weight:700}
-  .split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .titlebar span{margin-left:12px;color:#d7d7e0;font-size:15px;font-weight:700;
+    font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+  /* splash: kolom kiri 940px, kanan 636px dari jendela 1576px */
+  .split{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
   .split>*{min-width:0}
-  .term{padding:10px 22px 18px;font-size:14.5px;line-height:1.55;min-height:560px;
+  .term{padding:8px 24px 18px;font-size:14.5px;line-height:1.55;min-height:560px;
     display:flex;flex-direction:column}
   .dim{color:var(--dim)} .accent{color:var(--accent)} .b{font-weight:700}
   .sess{margin:14px 0 22px;padding-left:2ch} /* dua spasi sebelum >_ persis TUI */
-  .sess .dir{margin-left:3ch} /* total lima spasi */
-  .band{background:var(--band);margin:0 -22px;padding:14px 22px;white-space:pre-wrap;word-break:break-word}
-  .band .chev{color:var(--dim);margin-right:1ch}
+  .sess .dir{margin-left:3ch} /* total lima spasi, sejajar "OpenAI" */
+  /* band inset seperti splash: tidak full-bleed ke tepi kolom */
+  .band{background:var(--band);padding:14px 16px 14px 8px;white-space:pre-wrap;word-break:break-word}
+  .band .chev{color:var(--dim);display:inline-block;width:2ch}
   .block{margin-top:20px}
-  .diff{margin:6px -22px 0;padding:4px 0;font-size:14px}
+  .block .bullet{color:var(--dim)}
+  .block .bullet.lime{color:var(--lime)}
+  .diff{margin:6px 0 0;padding:4px 0;font-size:14px}
   .diff .row{display:flex;white-space:pre;overflow:hidden}
   .diff .ln{width:6ch;text-align:right;padding-right:1ch;color:var(--dim);flex:none}
   .diff .sign{width:2ch;flex:none}
   .diff .del{background:var(--del)} .diff .add{background:var(--add)}
   .diff .del .sign{color:var(--red)} .diff .add .sign{color:var(--green)}
-  .kw{color:var(--purple)} .fn{color:var(--accent)} .num{color:var(--yellow)}
-  .str{color:var(--green)} .cm{color:var(--dim)}
+  /* warna sintaks mengikuti splash: keyword ungu, nama fungsi lokal pink,
+     builtin biru aksen, parameter oranye, argumen pink */
+  .kw{color:var(--purple)} .fn{color:var(--pink)} .builtin{color:var(--accent)}
+  .param{color:var(--orange)} .arg{color:var(--pink)} .num{color:var(--yellow)}
   .hide{color:var(--dim);margin-left:2ch}
   .out{margin-left:2ch;color:var(--dim)}
   .link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-  .worked{margin-top:22px;color:var(--dim)}
+  .worked{margin:22px 0 0 2ch;color:var(--dim)} /* splash: indent sejajar teks blok */
   .status{margin-top:20px;font-weight:700;min-height:1.55em}
   .status .meta{color:var(--dim);font-weight:400}
   .spacer{flex:1}
   .composer-wrap{position:relative;margin-top:26px}
-  .composer{background:var(--composer);margin:0 -22px;padding:16px 22px;display:flex;gap:1ch;align-items:baseline}
-  .composer .chev{color:var(--dim)}
+  .composer{background:var(--composer);padding:16px 16px 16px 8px;display:flex;gap:0;align-items:baseline}
+  .composer .chev{color:var(--dim);display:inline-block;width:2ch;flex:none}
   .composer input{flex:1;background:none;border:0;outline:0;color:var(--ink);
-    font:inherit;padding:0;caret-color:var(--ink)}
+    font:inherit;padding:0;caret-color:var(--ink);min-width:0}
   .composer input::placeholder{color:var(--dim)}
-  .popup{position:absolute;left:-6px;right:0;bottom:calc(100% + 8px);background:#1b1b28;
+  /* popup slash: maks 8 baris (MAX_POPUP_ROWS, popup_consts.rs), baris terpilih
+     berawalan "› " (command_popup.rs) */
+  .popup{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:#1b1b28;
     border:1px solid #ffffff2a;border-radius:10px;padding:6px;display:none;z-index:5;
     box-shadow:0 16px 40px rgba(0,0,0,.5)}
   .popup.open{display:block}
-  .popup div{padding:6px 10px;border-radius:6px;font-size:13.5px;display:flex;gap:2ch}
+  .popup div{padding:6px 10px 6px 4px;border-radius:6px;font-size:13.5px;display:flex;gap:2ch;white-space:nowrap;overflow:hidden}
   .popup div.sel{background:#63a8f833}
-  .popup .cmd{color:var(--accent);min-width:16ch}
-  .popup .desc{color:var(--dim)}
-  .footer{margin-top:10px;font-size:13.5px;line-height:1.6}
+  .popup .mark{width:2ch;flex:none;color:var(--accent)}
+  .popup .cmd{color:var(--accent);min-width:15ch}
+  .popup .desc{color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+  .footer{margin:10px 0 0 2ch;font-size:13.5px;line-height:1.6}
   .footer .model{color:var(--yellow)} .footer .path{color:var(--green)}
-  .editor{border-left:1px solid #ffffff22;padding:6px 22px 18px;font-size:14px;line-height:1.6;
-    opacity:0;transition:opacity .45s ease}
+  .editor{border-left:1px solid #ffffff22;padding:14px 22px 18px;font-size:14px;line-height:1.6;
+    opacity:0;transition:opacity .45s ease;display:flex;flex-direction:column}
   .editor.show{opacity:1}
-  .editor .tab{display:inline-block;background:#3a3a48;padding:3px 10px;font-weight:700}
-  .editor .tab .x{color:var(--dim);margin-left:1ch}
-  .editor h2{font-size:15px;color:#f28bab;margin:10px 0 12px;text-decoration:underline;text-underline-offset:4px}
-  .editor h3{font-size:14px;color:#e8a87c;margin:20px 0 8px}
+  .editor.noanim{transition:none}
+  .editor .tabrow{display:flex;align-items:center;justify-content:space-between;margin:-14px -22px 0 0}
+  .editor .tab{display:inline-block;background:var(--tab);padding:4px 12px;font-weight:700}
+  .editor .tab .x{color:var(--dim);margin-left:1ch;font-weight:400}
+  .editor .plus{color:var(--dim);padding-right:22px}
+  .editor h2{font-size:15px;color:var(--pink);margin:10px 0 12px;text-decoration:underline;text-underline-offset:4px}
+  .editor h3{font-size:14px;color:var(--orange);margin:20px 0 8px}
   .editor p{margin:0 0 10px}
-  .editor .hl{color:#f28bab}
-  .editor table{border-collapse:collapse;margin:8px 0 4px}
-  .editor th{color:var(--yellow);font-weight:700;padding:6px 18px 6px 0;text-align:right}
+  .editor .hl{color:var(--pink)}
+  /* splash: garis tabel tersegmentasi per kolom, bukan garis menerus */
+  .editor table{border-collapse:separate;border-spacing:22px 0;margin:8px 0 4px -22px}
+  .editor th{color:var(--yellow);font-weight:700;padding:6px 0;text-align:right;
+    border-bottom:1px solid #ffffff40}
   .editor th:first-child{text-align:left}
-  .editor td{padding:6px 18px 6px 0;text-align:right;border-top:1px solid #ffffff26}
+  .editor td{padding:6px 0;text-align:right;border-bottom:1px solid #ffffff26}
   .editor td:first-child{text-align:left}
-  .editor ul{margin:0;padding-left:2ch}
-  .editor .foot{margin-top:26px;color:var(--dim);font-size:13px}
+  .editor ul{margin:0;padding:0;list-style:none}
+  .editor li::before{content:"• ";color:var(--cyan)}
+  .editor .foot{margin-top:auto;padding-top:26px;color:var(--dim);font-size:13px}
   .editor .foot b{color:var(--ink)}
   .note{margin-top:16px;color:#e6e5f5;font-size:12.5px;line-height:1.7;max-width:96ch}
   .note code{background:#10101c66;padding:1px 6px;border-radius:5px}
-  @media(max-width:860px){.split{grid-template-columns:1fr}.editor{display:none}.term{min-height:520px}}
+  @media(max-width:860px){.split{grid-template-columns:1fr}.editor{display:none}.term{min-height:520px}
+    .diff{overflow-x:auto}.diff .row{min-width:max-content}}
   @media(prefers-reduced-motion:reduce){.editor{transition:none}}
 </style>
 </head>
@@ -103,10 +125,10 @@
       <h1>Muse — permukaan terminalnya</h1>
       <p>Replay teranimasi dari screenshot splash resmi repo
         <a href="https://github.com/openai/codex">openai/codex</a> (v0.172.0; rilis terbaru
-        saat dicek 2026-12-15: rust-v0.177.4). Teks, urutan blok, dan warna band/diff dari
-        splash itu; aksen <code>#63a8f8</code>, shimmer status 2,0 detik, dan spinner braille
-        100ms dari kode TUI-nya. Ini simulasi browser — tidak ada model atau perintah yang
-        benar-benar dijalankan.</p>
+        saat dicek 2026-12-15: rust-v0.177.4). Teks, urutan blok, geometri band, dan warna
+        dari splash itu; aksen <code>#63a8f8</code>, shimmer status 2,0 detik, spinner
+        braille 100ms, dan deskripsi popup slash verbatim dari kode TUI-nya. Ini simulasi
+        browser — tidak ada model atau perintah yang benar-benar dijalankan.</p>
     </div>
     <div class="controls">
       <button id="replay" type="button">Putar ulang</button>
@@ -139,7 +161,7 @@
         </div>
       </div>
       <aside class="editor" id="editor" aria-hidden="true">
-        <span class="tab">bench.md<span class="x">×</span></span>
+        <div class="tabrow"><span class="tab">bench.md<span class="x">×</span></span><span class="plus">+</span></div>
         <h2># Prefix search</h2>
         <p>Median lookup time in <span class="hl">microseconds</span> on a sorted index.</p>
         <table>
@@ -163,15 +185,17 @@
     </div>
   </div>
 
-  <p class="note">Yang terukur dari kode TUI (<code>codex-rs/tui/src/</code>): header
-    <code>&gt;_ OpenAI Codex (v…)</code> + direktori dim; status
+  <p class="note">Yang terukur dari kode TUI (<code>codex-rs/tui/src/</code>, dicek ulang
+    2026-12-16): header <code>&gt;_ OpenAI Codex (v…)</code> + direktori dim; status
     <code>Working (Ns • esc to interrupt)</code> dengan shimmer sapuan 2,0s (padding 10
-    karakter, pita ±5, cosinus); spinner <code>⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏</code> per 100ms; blok
+    karakter, pita ±5, cosinus, blend maks 0,9 dari warna fg terminal ke bg-nya);
+    spinner <code>⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏</code> per 100ms; blok
     <code>• Edited file (+5 -1)</code>, <code>• Ran perintah</code> + <code>└ keluaran</code>,
     <code>Worked for …</code>; placeholder composer dan footer
-    <code>← for agents · ? for shortcuts</code>. Coba: ketik <code>/</code> di composer untuk
-    popup perintah asli (<code>/model</code>, <code>/permissions</code>, <code>/diff</code>, …),
-    tekan Esc saat status Working untuk interupsi. Kecepatan ketik replay adalah pilihan demo.
+    <code>← for agents · ? for shortcuts</code>. Popup slash maks 8 baris, baris terpilih
+    berawalan <code>›</code>, deskripsi verbatim <code>slash_command.rs</code> (subset
+    perintah; urutan = urutan enum). Coba: ketik <code>/</code> di composer, tekan Esc saat
+    status Working untuk interupsi. Kecepatan ketik replay adalah pilihan demo.
     Muse © OpenAI, Apache-2.0; halaman ini reproduksi antarmuka berkredit, bukan afiliasi.
     Dossier: <code>research/codex-cli.md</code>.</p>
 </div>
@@ -181,38 +205,41 @@ const $=s=>document.querySelector(s);
 const transcript=$('#transcript'), input=$('#input'), popup=$('#popup'), editor=$('#editor');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PROMPT='Speed up prefix search and benchmark it.';
-/* Urutan persis enum slash_command.rs (dossier): model, permissions, review,
-   new, resume, fork, init, compact, plan, diff, status, theme, usage. */
+/* Subset perintah; urutan = urutan enum slash_command.rs (dicek 2026-12-16),
+   deskripsi verbatim description() di file yang sama. */
 const COMMANDS=[
-  ['/model','choose model and reasoning effort'],
-  ['/permissions','choose approval and sandbox mode'],
-  ['/review','review current changes'],
-  ['/new','start a new session'],
-  ['/resume','resume a previous session'],
-  ['/fork','fork the current session'],
-  ['/init','create AGENTS.md'],
-  ['/compact','compact conversation context'],
-  ['/plan','toggle plan mode'],
-  ['/diff','show git diff'],
-  ['/status','show session status'],
-  ['/theme','choose TUI theme'],
-  ['/usage','show usage limits'],
+  ['/model','choose what model and reasoning effort to use'],
+  ['/permissions','choose what Codex is allowed to do'],
+  ['/review','review my current changes and find issues'],
+  ['/new','start a new chat during a conversation'],
+  ['/resume','resume a saved chat'],
+  ['/fork','fork the current chat'],
+  ['/init','create an AGENTS.md file with instructions for Codex'],
+  ['/compact','summarize conversation to prevent hitting the context limit'],
+  ['/plan','switch to Plan mode'],
+  ['/diff','show git diff (including untracked files)'],
+  ['/status','show current session configuration and token usage'],
+  ['/usage','view account usage or use a usage limit reset'],
+  ['/theme','choose a syntax highlighting theme'],
 ];
+const MAX_POPUP_ROWS=8; /* popup_consts.rs */
 let timers=[], raf=0, running=false, interrupted=false;
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
 const sleep=ms=>new Promise(r=>later(r,ms));
 function clearAll(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);running=false}
 
 /* Shimmer persis shimmer.rs: sweep 2.0s, padding 10, band half-width 5,
-   t = 0.5*(1+cos(pi*dist/5)), blend maks 0.9 dari base ke highlight. */
+   t = 0.5*(1+cos(pi*dist/5)), warna = blend(bg_terminal, fg_terminal, t*0.9)
+   (color.rs: fg*alpha + bg*(1-alpha)), bold. fg/bg = ink/jendela splash. */
 function shimmerHTML(text,start){
   const chars=[...text], pad=10, period=chars.length+pad*2, sweep=2.0;
-  const pos=((performance.now()-start)/1000%sweep)/sweep*period;
+  const pos=Math.floor(((performance.now()-start)/1000%sweep)/sweep*period);
+  const fg=[232,232,236], bg=[16,16,28];
   return chars.map((ch,i)=>{
     const dist=Math.abs(i+pad-pos);
     const t=dist<=5?0.5*(1+Math.cos(Math.PI*dist/5)):0;
-    const base=[128,128,128], hi=[255,255,255], k=t*0.9;
-    const c=base.map((b,j)=>Math.round(b+(hi[j]-b)*k));
+    const a=t*0.9;
+    const c=bg.map((b,j)=>Math.round(b*a+fg[j]*(1-a)));
     return `<span style="color:rgb(${c.join(',')})">${ch===' '?'&nbsp;':ch}</span>`;
   }).join('');
 }
@@ -223,6 +250,7 @@ function el(html){const d=document.createElement('div');d.innerHTML=html;return 
 async function run(skip){
   clearAll(); interrupted=false; running=true;
   transcript.innerHTML=''; editor.classList.remove('show'); editor.setAttribute('aria-hidden','true'); input.value='';
+  popup.classList.remove('open');
   const t0=performance.now();
   if(!skip && !reduced){
     /* ketik prompt di composer (kecepatan demo ~34ms/karakter) */
@@ -250,15 +278,15 @@ async function run(skip){
   cancelAnimationFrame(raf); status.remove();
 
   const diff=el(`<div class="block">
-    <div><span class="dim">•</span> <span class="b">Edited</span> index.py <span class="dim">(</span><span style="color:var(--green)">+5</span> <span style="color:var(--red)">-1</span><span class="dim">)</span></div>
+    <div><span class="bullet">•</span> <span class="b">Edited</span> index.py <span class="dim">(</span><span style="color:var(--green)">+5</span> <span style="color:var(--red)">-1</span><span class="dim">)</span></div>
     <div class="diff">
-      <div class="row"><span class="ln">8</span><span class="sign"></span><span><span class="kw">def</span> <span class="fn">search</span>(keys, p):</span></div>
-      <div class="row del"><span class="ln">9</span><span class="sign">-</span><span>    <span class="kw">return</span> <span class="fn">scan</span>(keys, p)</span></div>
-      <div class="row add"><span class="ln">9</span><span class="sign">+</span><span>    start = <span class="fn">bisect_left</span>(keys, p)</span></div>
+      <div class="row"><span class="ln">8</span><span class="sign"></span><span><span class="kw">def</span> <span class="fn">search</span>(<span class="arg">keys</span>, <span class="param">p</span>):</span></div>
+      <div class="row del"><span class="ln">9</span><span class="sign">-</span><span>    <span class="kw">return</span> <span class="fn">scan</span>(<span class="arg">keys</span>, <span class="param">p</span>)</span></div>
+      <div class="row add"><span class="ln">9</span><span class="sign">+</span><span>    start = <span class="builtin">bisect_left</span>(<span class="arg">keys</span>, <span class="param">p</span>)</span></div>
       <div class="row add"><span class="ln">10</span><span class="sign">+</span><span>    i = start</span></div>
-      <div class="row add"><span class="ln">11</span><span class="sign">+</span><span>    <span class="kw">while</span> i &lt; <span class="fn">len</span>(keys) <span class="kw">and</span> keys[i].<span class="fn">startswith</span>(p):</span></div>
+      <div class="row add"><span class="ln">11</span><span class="sign">+</span><span>    <span class="kw">while</span> i &lt; <span class="fn">len</span>(<span class="arg">keys</span>) <span class="kw">and</span> <span class="arg">keys</span>[i].<span class="builtin">startswith</span>(<span class="param">p</span>):</span></div>
       <div class="row add"><span class="ln">12</span><span class="sign">+</span><span>        i += <span class="num">1</span></span></div>
-      <div class="row add"><span class="ln">13</span><span class="sign">+</span><span>    <span class="kw">return</span> keys[start:i]</span></div>
+      <div class="row add"><span class="ln">13</span><span class="sign">+</span><span>    <span class="kw">return</span> <span class="arg">keys</span>[start:i]</span></div>
       <div class="row"><span class="ln">14</span><span class="sign"></span><span></span></div>
     </div>
     <div class="hide">− Hide details</div>
@@ -266,13 +294,14 @@ async function run(skip){
   transcript.appendChild(diff);
   await sleep(skip?0:reduced?40:900); if(!running)return;
   transcript.appendChild(el(`<div class="block">
-    <div><span class="dim">•</span> <span class="b">Ran</span> <span class="accent">python3</span> index.py</div>
+    <div><span class="bullet lime">•</span> <span class="b">Ran</span> <span class="accent">python3</span> index.py</div>
     <div class="out">└ 15 checks passed · wrote bench.md</div>
   </div>`));
+  editor.classList.toggle('noanim',!!skip);
   editor.classList.add('show'); editor.setAttribute('aria-hidden','false');
   await sleep(skip?0:reduced?40:800); if(!running)return;
   transcript.appendChild(el(`<div class="block">
-    <div><span class="dim">•</span> <span class="link">bench.md</span> compares both methods on three index sizes.</div>
+    <div><span class="bullet">•</span> <span class="link">bench.md</span> compares both methods on three index sizes.</div>
   </div>
   <div class="worked">Worked for &lt;1s • 4:03 AM</div>`));
   running=false;
@@ -283,18 +312,24 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&running){interrupted=true;}
 });
 
-/* Popup slash: subset perintah asli dari slash_command.rs (urutan popup = urutan enum) */
+/* Popup slash: subset perintah asli, maks 8 baris terlihat, jendela mengikuti
+   pilihan; baris terpilih berawalan "› " persis command_popup.rs. */
 let sel=0;
 function renderPopup(){
   const q=input.value.trim();
   if(!q.startsWith('/')){popup.classList.remove('open');return;}
   const list=COMMANDS.filter(c=>c[0].startsWith(q));
   if(!list.length){popup.classList.remove('open');return;}
-  sel=Math.min(sel,list.length-1);
-  popup.innerHTML=list.map((c,i)=>`<div class="${i===sel?'sel':''}" role="option" aria-selected="${i===sel}"><span class="cmd">${c[0]}</span><span class="desc">${c[1]}</span></div>`).join('');
+  sel=Math.max(0,Math.min(sel,list.length-1));
+  const start=Math.max(0,Math.min(sel-MAX_POPUP_ROWS+1,list.length-MAX_POPUP_ROWS));
+  const view=list.slice(start,start+MAX_POPUP_ROWS);
+  popup.innerHTML=view.map((c,i)=>{
+    const idx=start+i;
+    return `<div class="${idx===sel?'sel':''}" role="option" aria-selected="${idx===sel}"><span class="mark">${idx===sel?'›':''}</span><span class="cmd">${c[0]}</span><span class="desc">${c[1]}</span></div>`;
+  }).join('');
   popup.classList.add('open');
   popup.querySelectorAll('div').forEach((d,i)=>d.addEventListener('mousedown',ev=>{
-    ev.preventDefault(); input.value=list[i][0]+' '; popup.classList.remove('open'); input.focus();
+    ev.preventDefault(); input.value=view[i][0]+' '; popup.classList.remove('open'); input.focus();
   }));
 }
 input.addEventListener('input',()=>{sel=0;renderPopup()});
@@ -306,7 +341,13 @@ input.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();input.value=list[sel][0]+' ';popup.classList.remove('open');}
   if(e.key==='Escape'){popup.classList.remove('open');}
 });
-run(true); /* keadaan awal = frame akhir splash; replay hanya via tombol */
+
+/* Keadaan awal = frame akhir splash; ?state=popup|working untuk QA screenshot. */
+const state=new URLSearchParams(location.search).get('state');
+run(true).then(()=>{
+  if(state==='popup'){ input.value='/'; sel=0; renderPopup(); }
+});
+if(state==='working'){ run(false); }
 </script>
 </body>
 </html>

@@ -103,3 +103,46 @@ setup ±2 menit. Angka trial 3 hari/5 kredit/5 format ekspor/ZIP di atas
 SUPERSEDED. Demo + skill diperbarui; katalog belum (di luar cakupan audit).
 Visual situs/editor tetap tidak terukur (screenshot sumber gagal: proxy
 Chromium ERR_TUNNEL_CONNECTION_FAILED); bukti teks crawl di docs/audit-1-1/outclass.md.
+
+## Gelombang 3 web-ui 2026-12-16 — bangun ulang demo
+
+Sumber dibuka ulang 2026-12-16 02:06 UTC (crawl teks browser): posisi MCP
+sama seperti audit 2026-12-15, tanpa perubahan angka. Struktur homepage
+terverifikasi urut: hero ("Your AI can't design in Figma. So we gave it
+superpowers." + desain pertama gratis/$9 + 5 gambar layar contoh + "See it
+work") → "You ask. It designs. Figma gets real layers." (contoh chat SOLARO
+landing page, kartu Outclass "SOLARO Studio · Landing page", Open in
+Outclass, Copy to Figma) → How it works 3 langkah (coba gratis, tempel
+https://outclass.design/mcp, minta desain; contoh habit tracker settings)
+→ Four things (aplikasi utuh, serah ke Figma, ubah satu layar, simpan
+proyek; desain asisten tanpa kredit, editor 100 kredit/bln) → One plan
+(checklist 5 + kartu Pro $9 "No trial needed", Razorpay, Yearly/Team) →
+FAQ 6 soal → penutup maskot + "Your AI already writes the screen. Now it
+can hand it to you in Figma."
+
+Screenshot sumber viewport sama GAGAL lagi tiga jalur: Chromium lokal
+`ERR_TUNNEL_CONNECTION_FAILED` (proxy menolak outclass.design, juga
+inspirationworld.ai/supabase), Craft `web_site_open` tier-2 butuh approval
+manusia OmniGate (tidak diambil), 9Router `web_fetch` HTML timeout HTTP 524.
+Warna/font/layout asli tetap TIDAK terukur; tidak diklaim 1:1 visual.
+
+Demo dibangun ulang mengikuti urutan seksi + alur + angka di atas, teks
+ditulis ulang bahasa Indonesia: hero + strip 5 layar contoh CSS, studio
+chat (tab Claude/ChatGPT/Cursor, 3 permintaan contoh resmi: SOLARO,
+habit settings, bioskop) → kartu Outclass → kanvas layar (frame web SOLARO
+/ 3 ponsel) → Copy to Figma + daftar layer bernama → refine satu layar
+(inspector judul/aksen/undo/edit chat) → setup 3 langkah + salin alamat
+MCP → empat kemampuan → harga checklist+kartu Pro → FAQ 6 → penutup.
+Bukti: docs/screenshots/web-ui-gelombang3/outclass-{demo-sebelum-1440x900,
+hasil-1440x900,hasil-studio-1440x900,hasil-bioskop-1440x900,hasil-full,
+hasil-mobile-390x844}.png (dilihat visual; overflow mobile 0). Tes
+interaksi Playwright 12/12 lolos (kirim, copy, layer, inspector, undo,
+edit satu layar, share link, salin MCP, Pro tanpa checkout, FAQ, console
+0 error) setelah perbaikan bug undo (change ganda saat blur).
+
+Deviasi jujur: visual/token/maskot/logo asli tidak ditiru (mark "O" dan
+logo teks gambar sendiri); generasi simulasi templat lokal tanpa AI/akun/
+kredit/tempel Figma nyata; checkout tidak dibuka; katalog tidak diedit
+(material katalog masih menyebut trial 3 hari — perlu pemilik katalog).
+Status tetap: **1:1 dengan deviasi tercatat** (struktur/alur/angka),
+bukan 1:1 visual.

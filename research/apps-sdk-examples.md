@@ -5,6 +5,25 @@ carousel) dibangun ulang dari source JSX-nya dengan data, gambar, dan ukuran per
 host ChatGPT dan server MCP tidak dijalankan, interaksinya disimulasikan lokal dan
 ditandai sebagai simulasi.
 
+## Koreksi gelombang 3 (2026-12-16, diverifikasi ulang ke source asli)
+
+Source asli dibuka lagi via raw GitHub (`pizzaz-list/index.jsx`,
+`pizzaz-carousel/{index,PlaceCard}.jsx`, `pizzaz/markers.json`, `src/index.css`)
+dan token `@openai/apps-sdk-ui`. Demo lama ternyata menyimpang; diperbaiki:
+
+- Carousel aslinya **tanpa border/radius kartu pembungkus** (`relative py-5 bg-white`);
+  panah **overlay** `absolute left/right-2 top-1/2`, secondary soft sm uniform
+  `shadow-lg`, ikon 18px stroke 1.5, hanya dirender saat `canPrev/canNext`.
+  Demo lama salah: kartu berborder + panah di bawah kanan.
+- Track carousel `max-sm:mx-5` hanya di ponsel; desktop kartu pertama rata tepi kiri
+  (demo lama padding 20px selalu). Kartu `min-w-[220px]` ditambahkan.
+- List: baris terakhir (ke-7) **tanpa border bawah**; kolom nama `sm:pl-1`.
+- Token apps-sdk-ui: breakpoint `sm` = **576px** (bukan 640 Tailwind bawaan),
+  `text-md` = 16px (nama tempat di ≥576px), primary-solid gray-900,
+  secondary-soft gray-100. Star PlaceCard stroke default lucide 2 (list 1.5).
+- `Learn more` kini mencatat simulasi `sendFollowUpMessage` ke panel
+  `window.openai` (aslinya tanpa handler — deviasi ditandai di demo).
+
 ## Sumber yang benar-benar dibuka (2026-12-15)
 
 - [VERIFIED] Repo GitHub `openai/openai-apps-sdk-examples` — clone dangkal
@@ -102,8 +121,9 @@ yang berlaku adalah MIT di `LICENSE`/README [VERIFIED, ketidakkonsistenan dicata
 
 ## Yang tidak terverifikasi
 
-- Tampilan persis tombol apps-sdk-ui (radius/warna pill hitam) tidak dibaca dari
-  paketnya; demo meniru konvensi ChatGPT (pill hitam, teks putih) [LIKELY].
+- Warna tombol dari token apps-sdk-ui (primary-solid gray-900, secondary-soft
+  gray-100) [VERIFIED via dokumentasi token]; tinggi persis tombol md/sm dan
+  radius pill tidak dibaca dari CSS paketnya, demo memakai 36/32px pill [LIKELY].
 - Widget tidak dijalankan di dalam ChatGPT sungguhan; `window.openai`, `callTool`,
   dan `setWidgetState` disimulasikan lokal di demo.
 - Widget lain (peta Mapbox butuh token, solar-system, pizzaz-shop 1.482 baris,

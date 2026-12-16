@@ -1,10 +1,12 @@
 # Deep Dive — Codex Plugins (openai/plugins)
 
 Status fidelitas: **1:1 dengan deviasi tercatat** — katalog demo adalah isi persis
-`.agents/plugins/marketplace.json` (65 plugin, kategori, kebijakan auth, urutan asli);
-detail manifest hanya untuk 3 plugin yang benar-benar dibaca, sisanya dinyatakan belum
-dibaca. Tampilan direktori plugin di dalam aplikasi Codex tidak direkreasi karena tidak
-terbuka dari sini.
+`.agents/plugins/marketplace.json` (65 plugin) dan `.agents/plugins/api_marketplace.json`
+(54 plugin), kategori, kebijakan auth, urutan asli; detail manifest hanya untuk 3 plugin
+yang benar-benar dibaca, sisanya dinyatakan belum dibaca. Permukaan demo gelombang 3
+merekreasi halaman repo GitHub `openai/plugins` (material Primer) sebagai konteks katalog.
+Tampilan direktori plugin di dalam aplikasi Codex tidak direkreasi karena tidak terbuka
+dari sini.
 
 ## Sumber yang benar-benar dibuka (2026-12-15)
 
@@ -105,8 +107,7 @@ logo/aset plugin tidak disalin ke demo.
 
 - Manifest 62 plugin lain (versi, lisensi, kapabilitas, permukaan) belum dibaca; demo
   menyatakannya eksplisit per kartu.
-- Isi `api_marketplace.json` (varian pengguna API key) tidak dibaca; [GUESS] isinya subset
-  atau varian kebijakan dari katalog yang sama.
+- ~~Isi `api_marketplace.json` tidak dibaca~~ — dibaca utuh 2026-12-16 (lihat gelombang 3).
 - Tampilan dan alur direktori plugin di aplikasi/CLI Codex (instalasi, persetujuan hook,
   cache `~/.codex/plugins/cache/…`) tidak dioperasikan; sebagian dari sumber sekunder
   [LIKELY].
@@ -127,3 +128,42 @@ logo/aset plugin tidak disalin ke demo.
 
 **1:1 dengan deviasi tercatat** — data katalog persis file resmi per 2026-12-15;
 penyajian orisinal, batas bacaan manifest dinyatakan.
+
+## Gelombang 3 web-ui (2026-12-16)
+
+- [VERIFIED] Repo dicek ulang: commit main `b81fd9eb0c96f5cfa06cab4479560bdec4c52592`
+  ("Add Daybreak local security skills to the Codex API-key catalog (#450)",
+  faizan-oai, 2026-12-14), 316 commit, 9.242 star, 56 watcher, 1.196 fork, 0 rilis/tag,
+  root `.agents/`, `.github/`, `plugins/`, `.gitignore`, `README.md` (halaman repo dibaca
+  via fetch teks 2026-12-16 02:07 UTC; file mentah via raw.githubusercontent).
+- [VERIFIED] `marketplace.json` tidak berubah isinya: tetap 65 plugin, urutan/kategori/
+  auth sama persis potret 2026-12-15 (Developer Tools 27; ON_INSTALL 58, ON_USE 7).
+- [VERIFIED] `api_marketplace.json` dibaca utuh pertama kali: nama
+  `openai-api-curated`, displayName "Codex official", **54 plugin**, ON_INSTALL 50,
+  ON_USE 4. Bukan subset murni: 15 plugin hanya di marketplace bawaan (google-calendar,
+  gmail, teams, sharepoint, outlook-email, outlook-calendar, google-drive, zoom,
+  airtable, shopify, data-analytics, creative-production, public-equity-investing,
+  adobe, lovable) dan 4 hanya di varian API (sofa, daybreak-red-team, aws-core,
+  defense-factory).
+- [VERIFIED] Tiga manifest diverifikasi ulang, tidak berubah: figma 2.0.20
+  (`LicenseRef-Figma-Developer-Terms`, `#1ABCFE`), build-web-apps 0.1.2 (MIT),
+  notion 0.1.7 (MIT).
+- Demo dibangun ulang: permukaan halaman repo GitHub (header global, judul
+  openai/plugins + badge Public, tombol Watch/Fork/Star dengan hitungan asli, tab
+  Code/Issues/Pull requests/Actions/Projects/Security/Insights, file browser root,
+  kotak README, sidebar About/Releases/Lisensi) memakai token Primer terang
+  (`#f6f8fa` subtle, border `#d1d9e0`, link `#0969da`, tombol hijau `#1f883d`,
+  underline tab `#fd8c73`, radius 6px), lalu katalog kedua marketplace dengan toggle,
+  pencarian, filter kategori/auth, panel detail (termasuk status bawaan/API-key saja).
+  Data tertanam diverifikasi programatik persis urutan+kategori+auth kedua file sumber.
+- Deviasi gelombang 3: (1) logo GitHub/OpenAI dan avatar tidak disalin — mark `</>`
+  dan inisial; ikon tab memakai glif teks, folder/file SVG gambar sendiri.
+  (2) README diterjemahkan ringkas ke Indonesia, struktur dan daftar contoh persis.
+  (3) Angka star/fork/watcher/commit adalah potret 2026-12-16, akan basi.
+  (4) Screenshot sumber live 1440x900 tidak bisa diambil dari subagent ini (Chrome
+  headless lokal gagal menembus proxy: `ERR_TUNNEL_CONNECTION_FAILED` /
+  `ERR_NO_SUPPORTED_PROXIES`); acuan sumber = fetch teks halaman repo + file mentah
+  resmi. Screenshot banding demo sebelum/sesudah viewport sama 1440x900 ada di
+  `docs/screenshots/web-ui-gelombang3/codex-plugins-*.png`.
+- Craft Anything/agy tidak dipakai: tidak ada kebutuhan tool deterministik yang tidak
+  terpenuhi lokal (data + render Chrome headless lokal); tanpa rebuild_*/ai_*/fal.

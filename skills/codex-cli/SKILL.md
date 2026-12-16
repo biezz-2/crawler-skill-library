@@ -6,7 +6,8 @@ description: Muse (openai/codex, Apache-2.0) — agen koding OpenAI yang berjala
 # Codex CLI
 
 Dossier: `research/codex-cli.md` (clone @ `d9658ce`; main dicek ulang
-2026-12-15 @ `c618b1008b55b01f44ffd6f6e836641906725ac6`, rilis terbaru saat
+2026-12-15 @ `c618b1008b55b01f44ffd6f6e836641906725ac6` dan 2026-12-16
+@ `356ba6f` untuk popup/shimmer/geometri splash, rilis terbaru saat
 dicek `rust-v0.177.4`; splash README v0.172.0).
 
 ## Kapan dipakai

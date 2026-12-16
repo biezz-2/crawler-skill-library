@@ -31,13 +31,15 @@ website, web app, website.
 
 ## Workflow (4 langkah resmi)
 
-1. **Describe** — satu kalimat menyebut alur. Contoh resmi: bioskop — yang
-   tayang malam ini, halaman film, memilih kursi → 3 layar.
+1. **Describe** — satu kalimat menyebut alur, di asistenmu (Claude/ChatGPT/
+   Cursor/Claude Code/VS Code via konektor MCP https://outclass.design/mcp)
+   atau editor. Contoh resmi homepage: landing page SOLARO, layar
+   pengaturan pelacak kebiasaan, aplikasi bioskop 3 layar.
 2. **Generate** — alur lengkap satu design system, konten realistis; cek
    konsistensi antar-layar.
 3. **Refine** — chat untuk besar, editor untuk detail; tambahkan state
    kosong/error/loading + aksesibilitas yang sering hilang.
-4. **Export** — Figma/HTML/PNG/ZIP/link; di Figma rapikan jadi komponen+token.
+4. **Export** — Copy to Figma tak terbatas/PNG/HTML/share link 7 hari; di Figma rapikan jadi komponen+token (layer bernama deskriptif, bukan "Frame 12").
 
 ## Output
 

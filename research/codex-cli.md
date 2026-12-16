@@ -87,6 +87,31 @@ bukan klaim afiliasi. Kuota/biaya model terpisah dari lisensi kode.
 - Perilaku approval overlay dan popup slash dibaca dari kode, tidak dijalankan live;
   demo menampilkan popup slash subset dan tidak meniru seluruh keymap.
 
+## Gelombang 3 web-ui (2026-12-16)
+
+Dicek ulang ke clone dangkal sparse `openai/codex` @ `356ba6f` (2026-12-16), hanya
+dibaca: `slash_command.rs`, `shimmer.rs`, `color.rs`, `style.rs`, `motion.rs`,
+`bottom_pane/command_popup.rs`, `bottom_pane/popup_consts.rs`, `bottom_pane/footer.rs`,
+dan splash `.github/codex-cli-splash.png` disampel ulang pikselnya. Perbaikan demo:
+
+- Deskripsi popup slash sebelumnya parafrase karangan — kini verbatim `description()`
+  `slash_command.rs`, urutan subset mengikuti enum (`/usage` sebelum `/theme`), maks
+  8 baris terlihat (`MAX_POPUP_ROWS`) dengan jendela mengikuti pilihan, baris terpilih
+  berawalan `› ` persis `command_popup.rs`. Enum kini jauh lebih banyak perintah;
+  demo tetap subset 13 dan menyatakannya.
+- Shimmer: arah blend dikoreksi — `blend(bg_terminal, fg_terminal, t*0,9)`
+  (`color.rs`: `fg*alpha + bg*(1-alpha)`), jadi pita meredupkan teks dari warna fg
+  ke bg, bukan mencerahkan dari abu-abu. Posisi pita di-floor ke indeks karakter
+  persis kode (`pos as usize`).
+- Geometri splash terukur: jendela 160–1736 × 104–1080 dari 1898×1190, band/diff/
+  composer inset x183–1078 (tidak full-bleed), kolom kiri:kanan 940:636, latar
+  gradien vertikal `#6867af` → `#595895`, tab editor `#45454f` + tombol `+`, garis
+  tabel editor tersegmentasi per kolom, bullet editor cyan, bullet `Ran` lime.
+  Demo lama full-bleed dan tanpa `+`; keduanya diperbaiki. Warna sintaks diff
+  mengikuti splash (keyword ungu, fungsi lokal pink, builtin biru aksen, parameter
+  oranye). Bukti: `docs/screenshots/web-ui-gelombang3/codex-cli-*.png` (desktop,
+  popup, working, mobile, banding sumber vs hasil).
+
 ## Deviasi dari 1:1 + alasan
 
 - Replay browser satu skenario splash (prompt, Working, Edited diff, Ran, ringkasan,

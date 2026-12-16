@@ -1,6 +1,6 @@
 ---
 name: codex-plugins
-description: Memilih, meninjau, dan memasang plugin Codex dari marketplace resmi openai-curated (repo openai/plugins, 65 plugin) — membaca manifest .codex-plugin/plugin.json, kebijakan instalasi/autentikasi, dan lisensi per plugin sebelum menyetujui akses apa pun.
+description: Memilih, meninjau, dan memasang plugin Codex dari marketplace resmi openai-curated (repo openai/plugins, 65 plugin; varian API key 54) — membaca manifest .codex-plugin/plugin.json, kebijakan instalasi/autentikasi, dan lisensi per plugin sebelum menyetujui akses apa pun.
 ---
 
 # Codex Plugins — katalog openai-curated dan cara meninjaunya
@@ -25,7 +25,10 @@ description: Memilih, meninjau, dan memasang plugin Codex dari marketplace resmi
 - Marketplace bawaan `.agents/plugins/marketplace.json`: nama `openai-curated`,
   displayName "Codex official", **65 plugin**, semua `installation: AVAILABLE`,
   `source.path: ./plugins/<nama>`. Pengguna API key memakai
-  `.agents/plugins/api_marketplace.json` terpisah.
+  `.agents/plugins/api_marketplace.json` terpisah: nama `openai-api-curated`,
+  **54 plugin** (ON_INSTALL 50, ON_USE 4), bukan subset murni — 15 plugin hanya di
+  bawaan, 4 hanya di varian API (sofa, daybreak-red-team, aws-core, defense-factory)
+  [VERIFIED 2026-12-16 @ b81fd9e].
 - Kategori: Developer Tools 27, Productivity 12, Creativity 9, Communication 5,
   Education & Research 4, Data & Analytics 3, Finance 2, Security 1,
   Business & Operations 1, Scientific Research 1.
@@ -82,15 +85,17 @@ description: Memilih, meninjau, dan memasang plugin Codex dari marketplace resmi
   berlaku per plugin dari manifestnya (MIT, ketentuan developer vendor, dll).
 - Nama plugin tidak menceritakan izinnya: `gmail`/`slack`/`stripe` meminta auth saat
   instalasi dan bisa berkapabilitas Write — baca manifestnya.
-- Katalog hidup: 65 plugin adalah potret 2026-12-15; selalu catat commit.
+- Katalog hidup: 65/54 plugin adalah potret 2026-12-16 @ `b81fd9e` (316 commit,
+  9.242 star); selalu catat commit.
 - Marketplace API-key berbeda file-nya; jangan campur kebijakan keduanya.
 
 ## Sumber + lisensi
 
-- Repo: https://github.com/openai/plugins (OpenAI) @ `89a096c`, dicek 2026-12-15.
-  Marketplace: `.agents/plugins/marketplace.json` (blob `ea8a0c4`).
+- Repo: https://github.com/openai/plugins (OpenAI) @ `b81fd9e`, dicek ulang
+  2026-12-16 (sebelumnya `89a096c`, 2026-12-15). Marketplace:
+  `.agents/plugins/marketplace.json` + `api_marketplace.json`, keduanya dibaca utuh.
 - Lisensi repo: tidak ada LICENSE akar / tidak terdeteksi GitHub — perlakukan per plugin.
-- Dossier deep dive: `research/codex-plugins.md`. Demo katalog 65 plugin:
+- Dossier deep dive: `research/codex-plugins.md`. Demo katalog 65+54 plugin:
   `demos/codex-plugins/index.html`.
 
 ## Checklist rilis

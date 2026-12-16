@@ -151,3 +151,26 @@ Harden 4 / System 5. Contoh `typeset` + tiga temuan + empat tells
 persis seperti dossier. Cacat visual lama: meta header terpotong
 di kanan pada 1200 px — diperbaiki; fader kini menerima
 `?fader=0..100` untuk QA/screenshot keadaan bersih.
+
+## Gelombang 3 web-ui 2026-12-16
+
+Hero sumber berubah total sejak dossier: nav Home/Designing/Gallery/Docs/Slop/Live/Pro/
+Pricing + pill GitHub 126k, specimen before/after "LAUNCH / 14" dengan seam emas yang
+bisa digeser dan switcher `/polish` `/distill` `/clarify` di kiri, judul Alumni Sans
+72px "The missing design vocabulary for agents." + tombol hitam Install di kanan.
+Screenshot banding viewport sama 1440x900:
+`docs/screenshots/web-ui-gelombang3/impeccable-source-1440x900.png` (mirror aset sumber
+di /tmp karena proxy Chromium VM tak mendukung auth; hanya untuk foto banding, asetnya
+tidak masuk repo), `impeccable-result-1440x900.png`, `impeccable-comparison.png`,
+`impeccable-result-mobile-390x844.png`. Demo dibangun ulang mengikuti komposisi itu:
+seam before/after bisa digeser (clip-path), switcher mengubah copy lapisan sesudah,
+judul terjemahan Indonesia, tombol Pasang menyalin `npx impeccable install`. Bagian
+bawah (fader typeset, 24 perintah, katalog slop, PRODUCT/DESIGN/hooks) dipertahankan.
+
+Deviasi gelombang 3: (1) copy Indonesia, bukan teks Inggris sumber; (2) logo lockup
+asli diganti mark slash buatan sendiri + wordmark teks; (3) logo alat di bawah CTA
+diganti daftar nama mono (logo pihak ketiga tidak disalin); (4) kartu testimoni sumber
+tidak ditiru (tidak mengarang testimoni) — diganti strip statistik 63/24/0/19;
+(5) switcher demo mengubah copy specimen, perilaku persis switcher sumber tidak
+dioperasikan di browser live [LIKELY mirip]; (6) tautan nav Designing/Gallery/Live/
+Pro/Pricing menunjuk docs/slop resmi terdekat, bukan halaman persisnya.

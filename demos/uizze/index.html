@@ -1,104 +1,241 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Uizze — Referensi UI Nyata untuk Agen AI (rekreasi demo)</title>
+<title>Uizze — UI taste for agents (rekreasi demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#fafafa;--fg:#0a0a0a;--muted:#737373;--border:#e4e4e4;--secondary:#f2f2f2;--blue:#3476d8;--blue-h:#2868c7;--yellow:#f8c808;--yellow-h:#f0c106;--red:#b91c1c;--green:#087868}
 *{box-sizing:border-box}html,body{overflow-x:hidden}
-body{margin:0;background:#f7f5f0;color:#191817;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-a{color:#1e5c3a}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid #c98a1b;outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.88);backdrop-filter:blur(12px);border-bottom:1px solid #e3ded2;padding:14px clamp(16px,4vw,48px);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.logo{font-weight:900;letter-spacing:-.04em;font-size:24px}
-.top nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:14.5px}
-.top nav a{color:#3d3a34;text-decoration:none}.top nav a:hover{color:#1e5c3a}
-.top .sp{flex:1}
-.btn{background:#191817;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:800}
-.btn.ghost{background:transparent;border:1.5px solid #191817;color:#191817}
-.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px) 60px}
-.hero{padding:64px 0 30px;max-width:900px}
-.hero .kick{font:700 12px ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#1e5c3a}
-.hero h1{font-size:clamp(42px,6.8vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:900;margin:16px 0}
-.hero h1 em{font-style:normal;color:#1e5c3a}
-.hero p{color:#55524a;font-size:18px;max-width:62ch;margin:0}
-.tabs{display:inline-flex;background:#ece8dd;border-radius:999px;padding:5px;gap:4px;margin:36px 0 20px}
-.tabs button{border:0;background:transparent;border-radius:999px;padding:10px 24px;font-weight:800;color:#55524a}
-.tabs button[aria-pressed="true"]{background:#191817;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:440px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid #e7e2d4;border-radius:22px;padding:16px;text-align:left;box-shadow:0 10px 30px rgba(25,24,23,.07);transition:transform .25s ease,box-shadow .25s ease;color:inherit;width:100%}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(25,24,23,.13)}
-.card h3{margin:14px 2px 2px;font-size:16px;letter-spacing:-.01em}
-.card small{color:#8a867a;margin:0 2px;display:block}
-.phone{border:2px solid #191817;border-radius:30px;padding:8px;background:#191817;max-width:210px;margin:auto}
-.scr{border-radius:23px;overflow:hidden;min-height:330px;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
-.browser{border:1.5px solid #d8d2c2;border-radius:16px;overflow:hidden;background:#fff}
-.browser .bar{display:flex;gap:6px;padding:9px 12px;background:#f1ede1;border-bottom:1px solid #e7e2d4}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:#cfc9b8}
-.browser .bar span{flex:1;background:#fff;border-radius:999px;font:11px ui-monospace,monospace;color:#8a867a;padding:2px 10px;margin-left:6px;white-space:nowrap;overflow:hidden}
-.page{min-height:230px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.blk{border-radius:12px}
-.line{height:9px;border-radius:99px;background:rgba(25,24,23,.16)}
-.line.w60{width:60%}.line.w40{width:40%}.line.w80{width:80%}
-.chiprow{display:flex;gap:6px;flex-wrap:wrap}
-.chiprow span{font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.75)}
-.cta{margin-top:auto;border-radius:999px;padding:11px;text-align:center;font-weight:800;color:#fff;font-size:13.5px}
-.sec{margin-top:56px;border-top:2px solid #191817;padding-top:26px}
-.sec h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;margin:0 0 8px}
-.sec .sub{color:#55524a;max-width:68ch}
-.panel{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
-@media(max-width:820px){.panel{grid-template-columns:1fr}}
-.box{background:#191817;color:#f2efe4;border-radius:22px;padding:24px}
-.box.light{background:#fff;color:#191817;border:1px solid #e7e2d4;box-shadow:0 10px 30px rgba(25,24,23,.07)}
-.box h3{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
-.box p{color:#b9b4a4;font-size:14.5px}.box.light p{color:#55524a}
-.code{display:flex;align-items:center;gap:10px;background:#26241f;border:1px solid #3a372e;border-radius:14px;padding:12px 14px;margin:10px 0}
-.code code{font:600 13.5px ui-monospace,monospace;color:#a7e8c0;flex:1;word-break:break-all}
-.code button{background:#f2efe4;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:12.5px;flex:none}
-.agents{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-.agents span{border:1px solid #3a372e;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px}
-.price{font-size:40px;font-weight:900;letter-spacing:-.04em}
-.price small{font-size:15px;color:#8a867a;font-weight:600;letter-spacing:0}
-.box ul{margin:12px 0;padding-left:20px;color:#55524a}
-.claim{color:#9a6a00;font-weight:700}
-#copyMsg{color:#1e5c3a;font-weight:700;min-height:1.4em}
-.drawer{position:fixed;inset:0;z-index:40;display:none}
-.drawer.open{display:block}
-.drawer .scrim{position:absolute;inset:0;background:rgba(25,24,23,.45);backdrop-filter:blur(4px)}
-.drawer .sheet{position:absolute;top:0;right:0;height:100%;width:min(420px,94vw);background:#fffdf8;box-shadow:-20px 0 50px rgba(25,24,23,.25);padding:26px;overflow:auto;animation:slide .3s ease}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Figtree,system-ui,sans-serif;line-height:1.5}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+a{color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.px{padding-left:16px;padding-right:16px}@media(min-width:640px){.px{padding-left:24px;padding-right:24px}}
+@media(min-width:1024px){.px{padding-left:48px;padding-right:48px}}@media(min-width:1280px){.px{padding-left:128px;padding-right:128px}}
+/* header */
+header{position:sticky;top:0;z-index:50;height:64px;background:var(--bg);display:flex;align-items:center;gap:24px}
+.logo{font-weight:900;font-size:29px;letter-spacing:.01em;display:flex;text-decoration:none}
+.logo span{display:inline-block}.logo span:nth-child(1){transform:rotate(-3deg)}.logo span:nth-child(2){transform:rotate(2deg) translateY(1px)}
+.logo span:nth-child(3){transform:rotate(-4deg)}.logo span:nth-child(4){transform:rotate(3deg) translateY(2px)}.logo span:nth-child(5){transform:rotate(-2deg)}
+.search{flex:1;max-width:520px;margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--secondary);border-radius:999px;height:44px;padding:0 18px;color:var(--muted);font-weight:600;font-size:14px;text-align:left}
+.search .k{margin-left:auto;opacity:.55;font-weight:500}
+.auth{margin-left:auto;display:flex;align-items:center;background:var(--secondary);border-radius:999px;padding:4px;gap:2px}
+.search+.auth{margin-left:0}
+.auth a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;color:#404040}
+.auth a.full{background:#fff;color:var(--fg);box-shadow:0 2px 10px rgba(0,0,0,.10)}
+@media(max-width:760px){.search{display:none}.auth a{padding:8px 10px}}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero .gridbg{position:absolute;inset:0;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='8' y='8' width='48' height='48' rx='12' fill='none' stroke='%23000' stroke-opacity='.055' stroke-width='1.5'/%3E%3C/svg%3E");
+ -webkit-mask-image:linear-gradient(to right,transparent,black 35%,black 65%,transparent);mask-image:linear-gradient(to right,transparent,black 35%,black 65%,transparent)}
+.appgrid{position:absolute;top:0;right:0;bottom:0;width:52%;display:grid;grid-template-columns:repeat(8,64px);grid-auto-rows:64px;align-content:center;justify-content:end;padding-right:56px;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to right,transparent,black 45%);mask-image:linear-gradient(to right,transparent,black 45%)}
+.appgrid i{width:48px;height:48px;margin:8px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:19px;box-shadow:0 4px 14px rgba(0,0,0,.14);animation:float 5s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+@media(max-width:900px){.appgrid{display:none}}
+.hero-in{position:relative;z-index:2;display:flex;align-items:center;min-height:400px;padding-top:64px;padding-bottom:48px}
+@media(max-width:767px){.hero-in{padding-top:32px;padding-bottom:24px;min-height:0}}
+h1{margin:0 0 16px;font-weight:900;line-height:1.02;letter-spacing:-.01em;font-size:clamp(45px,15.65vw,66px)}
+@media(min-width:640px){h1{font-size:64px}}@media(min-width:768px){h1{font-size:72px}}@media(min-width:1024px){h1{font-size:76px}}@media(min-width:1280px){h1{font-size:80px}}
+.taste{display:inline-block;transform:rotate(-2deg);color:var(--red)}
+.taste span{display:inline-block;animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+.taste span:nth-child(1){transform:rotate(-3deg)}.taste span:nth-child(2){animation-delay:.06s;transform:rotate(2deg)}
+.taste span:nth-child(3){animation-delay:.12s;transform:rotate(-2deg)}.taste span:nth-child(4){animation-delay:.18s;transform:rotate(3deg)}
+.taste span:nth-child(5){animation-delay:.24s;transform:rotate(-1deg)}
+@keyframes pop{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.sub{margin:0;font-size:28px;line-height:1.3;color:var(--muted)}@media(max-width:767px){.sub{font-size:21.6px}}
+.cta{display:flex;gap:12px;padding-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:999px;font-size:18px;text-decoration:none;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.connect{width:240px;background:var(--blue);color:#fff;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 3px rgba(52,118,216,.18)}
+.btn.connect:hover{background:var(--blue-h)}
+.btn.explore{width:144px;background:var(--yellow);color:#241900;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 3px rgba(248,200,8,.25)}
+.btn.explore:hover{background:var(--yellow-h)}
+@media(max-width:639px){.btn{height:54px;font-size:17px}.btn.connect{width:auto;flex:1.65}.btn.explore{width:auto;flex:1}.cta{max-width:312px}}
+/* works-with scarf */
+.scarf-wrap{margin:-16px 0 40px;position:relative;z-index:1;perspective:800px}
+.scarf{background:var(--red);color:#fff;border-radius:0 0 8px 8px;box-shadow:0 10px 24px rgba(185,28,28,.28);padding:20px 20px 6px;display:flex;align-items:center;gap:24px;transform-origin:top;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotateX(2.5deg)}to{transform:rotateX(-1deg)}}
+.scarf b{font-weight:600;opacity:.85;white-space:nowrap}
+.scarf .agents{display:flex;gap:26px;flex-wrap:wrap;font-weight:700;opacity:.92}
+.scarf .agents span{display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.scarf .agents i{font-style:normal;width:24px;height:24px;border:1.6px solid rgba(255,255,255,.75);border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:900}
+@media(max-width:639px){.scarf{height:56px;padding:0 16px;justify-content:center}.scarf b{display:none}.scarf .agents{gap:12px;font-size:0}.scarf .agents i{display:grid;font-size:11px;width:26px;height:26px}}
+/* tabs */
+.tabsrow{display:flex;gap:8px;align-items:flex-end;padding-top:4px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none}
+.tabgroup{display:flex;height:44px;align-items:center;background:var(--secondary);border-radius:1.45rem;padding:4px}
+.tabgroup button{height:100%;padding:0 20px;border-radius:1.1rem;font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tabgroup button[aria-pressed="true"]{background:#fff;color:var(--fg);box-shadow:0 1px 5px rgba(0,0,0,.10)}
+@media(max-width:639px){.tabgroup{height:56px;width:100%}.tabgroup button{flex:1;padding:0 8px}.tabgroup.sort{display:none}.tabgroup .long{display:none}}
+@media(min-width:640px){.tabgroup .short{display:none}}
+/* agent view: without / with */
+.agentview{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,4vw,64px);padding:44px 16px 30px}
+figure.phonefig{margin:0;width:min(324px,42vw);transition:transform .35s ease}
+figure.phonefig.wout{transform:rotate(-2.8deg) translateY(20px)}figure.phonefig.with{transform:rotate(2deg) translateY(-20px)}
+figure.phonefig:hover{transform:rotate(0) translateY(0)}
+.phone{aspect-ratio:625/1100;background:#111;border-radius:44px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.22)}
+.scr{height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column}
+figcaption{font-family:Caveat,cursive;font-size:29px;font-weight:600;color:var(--muted);text-align:center;margin-top:22px;transform:rotate(-2deg)}
+figcaption svg{display:block;margin:-4px auto 0;width:140px;height:14px;color:rgba(115,115,115,.45)}
+.arrow{align-self:center;width:110px;flex:none;color:var(--fg);transform:rotate(-3deg)}
+@media(max-width:700px){.arrow{display:none}figcaption{font-size:22px}.generic{padding:18px 14px}.generic h3{font-size:16px}.generic .pill{font-size:11px;padding:4px 9px}.rich .body{padding:14px}.rich h3{font-size:17px}.rich .kick{font-size:9px}.rich p{display:none}.rich .stats{gap:14px}}
+/* generic (without) */
+.generic{background:#f4f4f5;padding:26px 20px;gap:14px;font-size:14px}
+.generic .ava{width:38px;height:38px;border-radius:50%;background:#d4d4d8;display:grid;place-items:center;font-weight:800;color:#52525b}
+.generic h3{margin:4px 0 0;font-size:21px;line-height:1.25}
+.generic .row{display:flex;gap:8px}.generic .pill{background:#e4e4e7;border-radius:999px;padding:5px 12px;font-weight:600;color:#52525b;font-size:12.5px}
+.generic .card{background:#fff;border:1px solid #e4e4e7;border-radius:16px;padding:16px}
+.generic .card b{display:block}.generic .card small{color:var(--muted)}
+.generic .nav{margin-top:auto;display:flex;justify-content:space-around;color:#a1a1aa;font-size:11px;font-weight:700;border-top:1px solid #e4e4e7;padding-top:12px}
+/* rich (with) */
+.rich{background:#fffdf8}
+.rich .cover{flex:none}.rich .cover svg{display:block;width:100%;height:auto}
+.rich .body{padding:18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.rich .kick{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#b45309}
+.rich h3{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.rich .by{color:var(--muted);font-size:13px}
+.rich .genres{display:flex;gap:6px}.rich .genres span{background:#fef3c7;color:#92400e;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.rich .stats{display:flex;gap:22px}.rich .stats b{display:block;font-size:17px}.rich .stats small{color:var(--muted);font-size:11.5px}
+.rich p{margin:0;color:#52525b;font-size:13.5px;line-height:1.55}
+.rich .read{margin-top:auto;background:#14532d;color:#fff;border-radius:999px;padding:14px;text-align:center;font-weight:800}
+/* explore grid */
+.grid{display:none;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:28px;padding-bottom:10px}
+.grid.on{display:grid}
+@media(max-width:1023px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:16px;text-align:left;box-shadow:0 8px 26px rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s;width:100%}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(0,0,0,.12)}
+.card h3{margin:14px 2px 2px;font-size:16px}.card small{color:#a3a3a3;margin:0 2px;display:block}
+.mini{border:2px solid #111;border-radius:28px;padding:7px;background:#111;max-width:190px;margin:auto}
+.mini .scr{min-height:300px;padding:14px 12px;gap:9px}
+.browser{border:1.5px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.browser .bar{display:flex;gap:6px;padding:9px 12px;background:var(--secondary)}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#d4d4d8}
+.browser .bar span{flex:1;background:#fff;border-radius:999px;font-size:11px;color:#a3a3a3;padding:2px 10px;margin-left:6px;white-space:nowrap;overflow:hidden}
+.page{min-height:215px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.blk{border-radius:12px}.line{height:9px;border-radius:99px;background:rgba(0,0,0,.14)}
+.w80{width:80%}.w60{width:60%}.w40{width:40%}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap}.chiprow span{font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.8)}
+.mini .go{margin-top:auto;border-radius:999px;padding:10px;text-align:center;font-weight:800;color:#fff;font-size:13px}
+.note{color:#a3a3a3;font-size:13.5px;padding-bottom:8px}
+/* connect / pricing */
+.sec{margin-top:40px;border-top:1px solid var(--border);padding-top:40px;padding-bottom:56px}
+.sec h2{font-size:clamp(30px,4vw,44px);font-weight:900;letter-spacing:-.02em;margin:0 0 8px}
+.sec .lede{color:var(--muted);font-size:18px;max-width:68ch;margin:0}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}@media(max-width:820px){.panel{grid-template-columns:1fr}}
+.box{background:#0a0a0a;color:#fafafa;border-radius:24px;padding:26px}
+.box.light{background:#fff;color:var(--fg);border:1px solid var(--border);box-shadow:0 8px 26px rgba(0,0,0,.06)}
+.box h3{margin:0 0 6px;font-size:20px}.box p{color:#a3a3a3;font-size:14.5px}.box.light p{color:var(--muted)}
+.code{display:flex;align-items:center;gap:10px;background:#1c1c1c;border:1px solid #2e2e2e;border-radius:14px;padding:12px 14px;margin:10px 0}
+.code code{font:600 13.5px ui-monospace,monospace;color:#7dd3a8;flex:1;word-break:break-all}
+.code button{background:#fafafa;border-radius:999px;padding:7px 14px;font-weight:800;font-size:12.5px;flex:none}
+.price{font-size:42px;font-weight:900;letter-spacing:-.03em;color:var(--fg)!important}
+.price small{font-size:15px;color:#a3a3a3;font-weight:600}
+.claim{color:#b45309;font-weight:700}#copyMsg{color:var(--green);font-weight:700;min-height:1.4em}
+footer{border-top:1px solid var(--border);padding-top:28px;padding-bottom:40px;color:var(--muted);font-size:14px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:22px}
+footer .links a{text-decoration:none;font-weight:600}footer .links a:hover{color:var(--fg)}
+/* drawer + palette */
+.drawer,.palette{position:fixed;inset:0;z-index:60;display:none}.drawer.open,.palette.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(10,10,10,.45);backdrop-filter:blur(4px)}
+.sheet{position:absolute;top:0;right:0;height:100%;width:min(420px,94vw);background:#fff;box-shadow:-20px 0 50px rgba(0,0,0,.25);padding:26px;overflow:auto;animation:slide .3s ease}
 @keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
-.sheet h3{font-size:26px;letter-spacing:-.03em;margin:8px 0 4px}
-.sheet .plat{font:700 11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#1e5c3a}
-.sheet p{color:#55524a}
-.sheet code{background:#f1ede1;border-radius:8px;padding:2px 8px;font:600 13px ui-monospace,monospace}
-.sheet .close{float:right;background:#f1ede1;border:0;border-radius:999px;width:38px;height:38px;font-size:18px;font-weight:800}
-footer{color:#8a867a;font-size:13px;max-width:860px;margin:48px auto 0;text-align:center}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card:hover{transform:none}}
+.sheet h3{font-size:26px;margin:8px 0 4px}.sheet .plat{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.sheet p{color:var(--muted)}.sheet code{background:var(--secondary);border-radius:8px;padding:2px 8px;font:600 13px ui-monospace,monospace}
+.sheet .close{float:right;background:var(--secondary);border-radius:999px;width:38px;height:38px;font-size:18px;font-weight:800}
+.pal{position:absolute;top:12vh;left:50%;transform:translateX(-50%);width:min(560px,92vw);background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.3);overflow:hidden;animation:slide .2s ease}
+.pal input{width:100%;border:0;padding:18px 20px;font:600 17px Figtree,sans-serif;outline:none;border-bottom:1px solid var(--border)}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:46vh;overflow:auto}
+.pal li button{width:100%;text-align:left;padding:11px 12px;border-radius:12px;font-weight:600;display:flex;justify-content:space-between}
+.pal li button:hover{background:var(--secondary)}.pal li small{color:#a3a3a3}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}figure.phonefig{transform:none}}
 </style></head><body>
-<header class="top">
-  <span class="logo">uizze</span>
-  <nav aria-label="Navigasi situs asli"><a href="#explore">Explore</a><a href="#connect">Connect</a><a href="#connect">Agent SDK</a><a href="#pricing">Pricing</a><a href="#connect">Docs</a></nav>
-  <span class="sp"></span>
-  <a class="btn" href="#connect" style="text-decoration:none">Connect agen</a>
+<header class="px">
+  <a class="logo" href="#" aria-label="Uizze"><span>U</span><span>I</span><span>Z</span><span>Z</span><span>E</span></a>
+  <button class="search" id="openSearch" aria-label="Search UI references">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    Search UI references <span class="k">⌘ K</span>
+  </button>
+  <nav class="auth"><a href="#connect">Log in</a><a class="full" href="#pricing">Get Full Access</a></nav>
 </header>
-<main class="wrap">
-  <section class="hero">
-    <p class="kick">Pustaka referensi UI nyata · web + mobile</p>
-    <h1>UI taste <em>for agents.</em></h1>
-    <p>Show AI what good looks like. Uizze memberi agen koding referensi layar aplikasi nyata lewat MCP, CLI, dan plugin — supaya UI hasil agen tidak generik. Rekreasi demo dari temuan browser live 2026-12-15; kartu di bawah prosedural, bukan screenshot katalog asli.</p>
-  </section>
 
-  <section id="explore">
-    <div class="tabs" role="group" aria-label="Platform referensi">
-      <button id="tabMobile" aria-pressed="true">Explore Mobile</button>
-      <button id="tabWeb" aria-pressed="false">Explore Web</button>
+<section class="hero">
+  <div class="gridbg"></div><div class="appgrid" id="appGrid" aria-hidden="true"></div>
+  <div class="hero-in px"><div>
+    <h1>UI <span class="taste" aria-label="taste"><span>t</span><span>a</span><span>s</span><span>t</span><span>e</span></span><br>for agents</h1>
+    <p class="sub">Show AI what good looks like.</p>
+    <div class="cta">
+      <a class="btn connect" href="#connect"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5l3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></svg>CONNECT</a>
+      <button class="btn explore" id="ctaExplore"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" x2="2" y1="6" y2="6"/><line x1="22" x2="2" y1="18" y2="18"/><line x1="6" x2="6" y1="2" y2="22"/><line x1="18" x2="18" y1="2" y2="22"/></svg>Explore</button>
     </div>
-    <div class="grid" id="grid" aria-live="polite"></div>
-    <p style="color:#8a867a;font-size:13.5px">Klik kartu untuk membuka drawer detail pack, seperti di situs asli. Nama pack contoh demo; katalog asli berisi layar nyata.</p>
+  </div></div>
+</section>
+
+<div class="scarf-wrap px"><div class="scarf">
+  <b>Works with</b>
+  <div class="agents">
+    <span><i>C</i>Claude Code</span><span><i>G</i>ChatGPT</span><span><i>Cu</i>Cursor</span>
+    <span><i>Co</i>GitHub Copilot</span><span><i>D</i>DeepSeek</span><span><i>Ge</i>Gemini</span>
+  </div>
+</div></div>
+
+<div class="tabsrow px" role="group" aria-label="Jelajahi referensi">
+  <div class="tabgroup">
+    <button data-view="agent" aria-pressed="true"><span class="short">Agent</span><span class="long">Agent SDK</span></button>
+    <button data-view="mobile" aria-pressed="false"><span class="short">Mobile</span><span class="long">Explore Mobile</span></button>
+    <button data-view="web" aria-pressed="false"><span class="short">Web</span><span class="long">Explore Web</span></button>
+  </div>
+  <div class="tabgroup sort" id="sortGroup" hidden>
+    <button data-sort="latest" aria-pressed="true">Latest</button>
+    <button data-sort="recommended" aria-pressed="false">Recommended</button>
+  </div>
+</div>
+
+<main>
+  <section class="agentview" id="agentView" aria-label="Perbandingan tanpa dan dengan Uizze">
+    <figure class="phonefig wout">
+      <div class="phone"><div class="scr generic">
+        <div style="display:flex;gap:10px;align-items:center"><span class="ava">U</span><span><b>Uizze User</b><br><small style="color:#a1a1aa">UI/UX designer</small></span></div>
+        <h3>Hi Uizze,<br>nice to see you!</h3>
+        <div class="row"><span class="pill">All 6</span><span class="pill">Today’s tasks 3</span></div>
+        <div class="row"><span class="pill">Weekly tasks 3</span></div>
+        <div class="card"><small>02:00 AM · High</small><b>Wiring Dashboard</b><small>Analytics</small><p style="margin:8px 0 0;color:#a1a1aa">Drag to mark done</p></div>
+        <div class="nav"><span>Home</span><span>Calendar</span><span>Tasks</span><span>Settings</span></div>
+      </div></div>
+      <figcaption>Without Uizze<svg viewBox="0 0 140 18" fill="none"><path d="M5 9C35 5 73 13 133 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></figcaption>
+    </figure>
+    <svg class="arrow" viewBox="0 0 120 64" fill="none" aria-hidden="true"><path d="M8 39C38 12 76 8 104 26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M88 14l17 11-19 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <figure class="phonefig with">
+      <div class="phone"><div class="scr rich">
+        <div class="cover"><svg viewBox="0 0 320 240" role="img" aria-label="Ilustrasi prosedural: anak dan beruang gunung di hutan">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#fca5a5"/><stop offset="1" stop-color="#166534"/></linearGradient></defs>
+          <rect width="320" height="240" fill="url(#sky)"/><circle cx="248" cy="52" r="26" fill="#fff7ed" opacity=".9"/>
+          <path d="M0 150 L90 70 L160 140 L225 78 L320 155 L320 240 L0 240Z" fill="#14532d" opacity=".55"/>
+          <path d="M0 185 L110 115 L205 180 L320 120 L320 240 L0 240Z" fill="#052e16" opacity=".8"/>
+          <g fill="#052e16"><path d="M28 240 l14-58 14 58Z"/><path d="M52 240 l11-44 11 44Z"/><path d="M262 240 l13-54 13 54Z"/><path d="M288 240 l10-40 10 40Z"/></g>
+          <g fill="#1c1917"><ellipse cx="185" cy="205" rx="42" ry="30"/><circle cx="222" cy="182" r="19"/><circle cx="210" cy="166" r="7"/><circle cx="232" cy="166" r="7"/><rect x="152" y="222" width="13" height="18" rx="6"/><rect x="198" y="222" width="13" height="18" rx="6"/></g>
+          <g><circle cx="118" cy="178" r="11" fill="#fbbf24"/><path d="M118 189 v34 M118 200 l-16 12 M118 200 l15 9 M118 223 l-12 17 M118 223 l13 17" stroke="#1c1917" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+        </svg></div>
+        <div class="body">
+          <span class="kick">POPULAR • AUDIO AVAILABLE</span>
+          <h3>The Boy and The<br>Mountain Bear</h3>
+          <span class="by">by Paperpillar Studio</span>
+          <div class="genres"><span>Fantasy</span><span>Fiction</span><span>Mystery</span></div>
+          <div class="stats"><span><b>1.2M</b><small>Read</small></span><span><b>2K</b><small>Loved</small></span><span><b>22</b><small>Saved</small></span></div>
+          <p><b style="color:#0a0a0a">About this story</b><br>Read a joyous adventure between a boy and a mountain bear deep in a rural village!</p>
+          <div class="read">Start reading</div>
+        </div>
+      </div></div>
+      <figcaption>With Uizze<svg viewBox="0 0 140 18" fill="none"><path d="M5 9C35 5 73 13 133 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></figcaption>
+    </figure>
   </section>
 
-  <section class="sec" id="connect">
+  <section class="px"><div class="grid" id="grid" aria-live="polite"></div>
+  <p class="note" id="gridNote" hidden>Klik kartu untuk drawer detail pack. Kartu prosedural contoh demo — katalog asli berisi layar nyata di uizze.com.</p></section>
+
+  <section class="sec px" id="connect">
     <h2>Connect: MCP, CLI, plugin</h2>
-    <p class="sub">Tiga jalan masuk yang disebut situs: server MCP dengan OAuth, CLI satu perintah, dan plugin Codex. Tool kuncinya <code>get_design_context</code> — agen meminta konteks desain referensi sebelum menulis UI.</p>
+    <p class="lede">Tiga jalan masuk yang disebut situs: server MCP dengan OAuth, CLI satu perintah, dan plugin Codex. Tool kuncinya <code>get_design_context</code> — agen meminta konteks desain referensi sebelum menulis UI.</p>
     <div class="panel">
       <div class="box">
         <h3>MCP + CLI</h3>
@@ -106,15 +243,14 @@ footer{color:#8a867a;font-size:13px;max-width:860px;margin:48px auto 0;text-alig
         <div class="code"><code>https://uizze.com/mcp</code><button data-copy="https://uizze.com/mcp">Salin</button></div>
         <p>CLI:</p>
         <div class="code"><code>npx uizze</code><button data-copy="npx uizze">Salin</button></div>
-        <p>Plugin Codex tersedia dari panel Connect situs. Di dalam agen, panggil tool:</p>
+        <p>Plugin Codex dari panel Connect situs. Di dalam agen, panggil tool:</p>
         <div class="code"><code>get_design_context</code><button data-copy="get_design_context">Salin</button></div>
-        <div class="agents" aria-label="Agen kompatibel"><span>Claude Code</span><span>Cursor</span><span>Copilot</span><span>ChatGPT</span><span>Gemini</span><span>DeepSeek</span><span>Codex</span></div>
       </div>
       <div class="box light" id="pricing">
         <h3>Harga tampil</h3>
         <p class="price">Rp129.000<small>/bulan</small></p>
         <p>Harga tampil saat diamati live dengan lokalisasi IDR — <span class="claim">cek ulang di uizze.com</span>, harga bisa berbeda per wilayah/periode. Ada tingkat gratis terbatas untuk mulai menjelajah.</p>
-        <ul>
+        <ul style="color:var(--muted);padding-left:20px">
           <li>Gratis terbatas: jelajah referensi, kuota dibatasi.</li>
           <li>Berbayar: akses MCP/CLI penuh untuk agenmu.</li>
           <li>Token/OAuth hanya di konfigurasi lokal agen — jangan taruh di repo, URL, atau screenshot.</li>
@@ -123,34 +259,52 @@ footer{color:#8a867a;font-size:13px;max-width:860px;margin:48px auto 0;text-alig
       </div>
     </div>
   </section>
-  <footer>Demo rekreasi untuk crawler-skill-library. Bukan situs Uizze; tidak ada screenshot, pack, atau materi Uizze yang disalin. Referensi di situs asli adalah bukti belajar, bukan templat salin piksel.</footer>
 </main>
 
+<footer class="px">
+  <nav class="links">
+    <a href="#connect">UI Design Guides</a><a href="#connect">Design Systems</a><a href="#connect">UI Examples</a>
+    <a href="#connect">AI UI Slop</a><a href="#connect">UI Design MCP</a><a href="#connect">Docs</a>
+    <a href="#connect">iOS UI References</a><a href="#connect">Web UI References</a><a href="#pricing">Pricing</a><a href="#connect">Help</a>
+  </nav>
+  <p><b style="color:var(--fg)">UIZZE</b> is designed, built, and backed by objective.company. © 2026</p>
+  <p>Demo rekreasi crawler-skill-library — bukan situs Uizze. Ikon aplikasi, logo agen, dan screenshot katalog asli tidak disalin; tile &amp; kartu di sini prosedural. Referensi asli adalah bukti belajar, bukan templat salin piksel.</p>
+</footer>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search UI references">
+  <div class="scrim" data-close></div>
+  <div class="pal"><input id="palInput" type="search" placeholder="Search UI references..." aria-label="Search UI references"><ul id="palList"></ul></div>
+</div>
+
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-  <div class="scrim" id="scrim"></div>
+  <div class="scrim" data-close></div>
   <aside class="sheet">
-    <button class="close" id="dClose" aria-label="Tutup drawer">×</button>
-    <p class="plat" id="dPlat"></p>
-    <h3 id="dTitle"></h3>
-    <p id="dDesc"></p>
-    <p><b>Isi pack (menurut model situs):</b> layar referensi nyata, alur/journey, dan konteks desain yang bisa diminta agen lewat <code>get_design_context</code> sebelum membangun UI.</p>
-    <p><b>Cara pakai:</b> connect MCP <code>uizze.com/mcp</code> (OAuth) atau jalankan <code>npx uizze</code>, lalu minta agen mengambil konteks pack ini dan menyesuaikannya dengan produkmu — bukan menyalin pikselnya.</p>
-    <button class="btn" id="dCopy">Salin perintah CLI</button>
-    <p id="dMsg" role="status" style="color:#1e5c3a;font-weight:700"></p>
+    <button class="close" data-close aria-label="Tutup drawer">×</button>
+    <p class="plat" id="dPlat"></p><h3 id="dTitle"></h3><p id="dDesc"></p>
+    <p><b style="color:var(--fg)">Isi pack (model situs):</b> layar referensi nyata, alur/journey, dan konteks desain yang diminta agen lewat <code>get_design_context</code> sebelum membangun UI.</p>
+    <p><b style="color:var(--fg)">Cara pakai:</b> connect MCP <code>uizze.com/mcp</code> (OAuth) atau jalankan <code>npx uizze</code>, lalu minta agen mengambil konteks pack ini dan menyesuaikannya dengan produkmu — bukan menyalin pikselnya.</p>
+    <button class="btn connect" id="dCopy" style="width:auto;padding:0 26px">Salin perintah CLI</button>
+    <p id="dMsg" role="status" style="color:var(--green);font-weight:700"></p>
   </aside>
 </div>
 
 <script>
+/* tile ikon aplikasi prosedural (bukan ikon asli) */
+const GLYPH=["♪","✈","◐","⬢","✦","♥","⚑","◉","✉","⌂","⬣","♞","✿","☰","⬤","✚","◍","⚙","✈","♪","♥","✦","◐","⬢","⌂","✉","⚑","◉","✿","♞","☰","⬣","✚","◍","⚙","⬤"];
+const appGrid=document.getElementById("appGrid");
+GLYPH.forEach((g,i)=>{const el=document.createElement("i");const h=(i*47)%360;
+ el.style.background="linear-gradient(145deg,hsl("+h+" 72% 52%),hsl("+((h+40)%360)+" 75% 40%))";
+ el.style.animationDelay=(i%7)*0.35+"s";el.style.opacity=.38+((i*13)%42)/100;el.textContent=g;appGrid.appendChild(el);});
+
 const MOBILE=[
- ["Cerita Bergambar Anak","Mobile · Reading",150,"Sampul cerita mengalir ke halaman detail: ilustrasi penuh, judul serif, tombol lanjut bulat."],
+ ["Cerita Bergambar Anak","Mobile · Reading",150,"Sampul cerita mengalir ke halaman detail: ilustrasi penuh, judul besar, tombol lanjut bulat."],
  ["Dompet & Tabungan","Mobile · Finance",215,"Saldo besar, kartu tujuan menabung, riwayat transaksi ringkas."],
  ["Pesan Makanan","Mobile · Food",18,"Foto menu besar, chip kategori, keranjang melayang."],
  ["Kebugaran Harian","Mobile · Health",95,"Cincin aktivitas, grafik mingguan, target langkah."],
  ["Pesan Perjalanan","Mobile · Travel",195,"Kartu destinasi, pemilih tanggal, harga transparan."],
  ["Musik & Podcast","Mobile · Media",265,"Sampul album dominan, kontrol putar besar, antrean."],
  ["Belanja Fashion","Mobile · Commerce",330,"Grid produk editorial, filter ukuran, wishlist."],
- ["Chat Komunitas","Mobile · Social",240,"Daftar percakapan, status hadir, balasan cepat."]
-];
+ ["Chat Komunitas","Mobile · Social",240,"Daftar percakapan, status hadir, balasan cepat."]];
 const WEB=[
  ["Landing SaaS Analitik","Web · SaaS",215,"Hero dengan pratinjau dashboard, logo pelanggan, harga tiga tingkat."],
  ["Portofolio Studio","Web · Portfolio",35,"Tipografi editorial besar, grid karya asimetris."],
@@ -159,57 +313,65 @@ const WEB=[
  ["Halaman Harga","Web · Pricing",265,"Perbandingan paket, toggle bulanan/tahunan, FAQ."],
  ["Dashboard Operasi","Web · Dashboard",190,"KPI, tabel padat, filter tersimpan."],
  ["Majalah Digital","Web · Editorial",10,"Sampul edisi, daftar artikel, langganan."],
- ["Pemesanan Hotel","Web · Travel",200,"Galeri kamar, kalender, rincian biaya jelas."]
-];
-const grid=document.getElementById("grid");
-let platform="mobile";
-function mockMobile(hue){
- return '<div class="phone"><div class="scr" style="background:linear-gradient(170deg,hsl('+hue+' 65% 92%),#fff)">'
- +'<div class="blk" style="height:150px;background:linear-gradient(140deg,hsl('+hue+' 70% 55%),hsl('+((hue+45)%360)+' 75% 42%))"></div>'
- +'<div class="line w80"></div><div class="line w60"></div>'
- +'<div class="chiprow"><span>Baru</span><span>Populer</span><span>Untukmu</span></div>'
- +'<div class="line w40"></div>'
- +'<div class="cta" style="background:hsl('+hue+' 65% 38%)">Lanjut</div></div></div>';
-}
-function mockWeb(hue){
- return '<div class="browser"><div class="bar"><i></i><i></i><i></i><span>contoh-referensi.web</span></div>'
- +'<div class="page" style="background:linear-gradient(165deg,hsl('+hue+' 60% 94%),#fff)">'
+ ["Pemesanan Hotel","Web · Travel",200,"Galeri kamar, kalender, rincian biaya jelas."]];
+const grid=document.getElementById("grid"),agentView=document.getElementById("agentView"),
+ sortGroup=document.getElementById("sortGroup"),gridNote=document.getElementById("gridNote");
+let view="agent",sort="latest";
+function mockMobile(h){return '<div class="mini"><div class="scr" style="background:linear-gradient(170deg,hsl('+h+' 65% 92%),#fff)">'
+ +'<div class="blk" style="height:140px;background:linear-gradient(140deg,hsl('+h+' 70% 55%),hsl('+((h+45)%360)+' 75% 42%))"></div>'
+ +'<div class="line w80"></div><div class="line w60"></div><div class="chiprow"><span>Baru</span><span>Populer</span><span>Untukmu</span></div>'
+ +'<div class="line w40"></div><div class="go" style="background:hsl('+h+' 65% 38%)">Lanjut</div></div></div>';}
+function mockWeb(h){return '<div class="browser"><div class="bar"><i></i><i></i><i></i><span>contoh-referensi.web</span></div>'
+ +'<div class="page" style="background:linear-gradient(165deg,hsl('+h+' 60% 94%),#fff)">'
  +'<div class="line w60" style="height:16px"></div><div class="line w80"></div><div class="line w40"></div>'
- +'<div class="blk" style="height:86px;background:linear-gradient(135deg,hsl('+hue+' 70% 55%),hsl('+((hue+45)%360)+' 75% 42%))"></div>'
- +'<div class="chiprow"><span>Mulai</span><span>Lihat demo</span></div></div></div>';
-}
+ +'<div class="blk" style="height:82px;background:linear-gradient(135deg,hsl('+h+' 70% 55%),hsl('+((h+45)%360)+' 75% 42%))"></div>'
+ +'<div class="chiprow"><span>Mulai</span><span>Lihat demo</span></div></div></div>';}
 function render(){
- const data=platform==="mobile"?MOBILE:WEB;
+ document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
+ document.querySelectorAll("[data-sort]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sort===sort));
+ const isAgent=view==="agent";
+ agentView.style.display=isAgent?"flex":"none";
+ sortGroup.hidden=isAgent;grid.classList.toggle("on",!isAgent);gridNote.hidden=isAgent;
+ if(isAgent)return;
+ let data=(view==="mobile"?MOBILE:WEB).slice();
+ if(sort==="recommended")data.reverse();
  grid.innerHTML="";
- data.forEach(item=>{
-  const b=document.createElement("button");b.className="card";
-  b.innerHTML=(platform==="mobile"?mockMobile(item[2]):mockWeb(item[2]))
-   +"<h3>"+item[0]+"</h3><small>"+item[1]+" · pack contoh prosedural</small>";
-  b.onclick=()=>openDrawer(item);
-  grid.appendChild(b);
- });
- document.getElementById("tabMobile").setAttribute("aria-pressed",platform==="mobile");
- document.getElementById("tabWeb").setAttribute("aria-pressed",platform==="web");
+ data.forEach(item=>{const b=document.createElement("button");b.className="card";
+  b.innerHTML=(view==="mobile"?mockMobile(item[2]):mockWeb(item[2]))+"<h3>"+item[0]+"</h3><small>"+item[1]+" · pack contoh prosedural</small>";
+  b.onclick=()=>openDrawer(item);grid.appendChild(b);});
 }
-document.getElementById("tabMobile").onclick=()=>{platform="mobile";render();};
-document.getElementById("tabWeb").onclick=()=>{platform="web";render();};
-const drawer=document.getElementById("drawer");
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;render();});
+document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{sort=b.dataset.sort;render();});
+document.getElementById("ctaExplore").onclick=()=>{view="mobile";render();grid.scrollIntoView({behavior:"smooth",block:"start"});};
+
+const drawer=document.getElementById("drawer"),palette=document.getElementById("palette");
 function openDrawer(item){
  document.getElementById("dPlat").textContent=item[1];
  document.getElementById("dTitle").textContent=item[0];
  document.getElementById("dDesc").textContent=item[3]+" (Deskripsi pack contoh demo; isi pack asli dilihat di uizze.com.)";
- document.getElementById("dMsg").textContent="";
- drawer.classList.add("open");document.getElementById("dClose").focus();
+ document.getElementById("dMsg").textContent="";drawer.classList.add("open");
+ drawer.querySelector(".close").focus();
 }
-function closeDrawer(){drawer.classList.remove("open");}
-document.getElementById("dClose").onclick=closeDrawer;
-document.getElementById("scrim").onclick=closeDrawer;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
-async function copyText(t,msgEl){
- try{await navigator.clipboard.writeText(t);msgEl.textContent="Tersalin: "+t;}
- catch{msgEl.textContent=t;}
-}
+document.querySelectorAll("[data-close]").forEach(el=>el.onclick=()=>{drawer.classList.remove("open");palette.classList.remove("open");});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){drawer.classList.remove("open");palette.classList.remove("open");}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();}
+});
+async function copyText(t,el){try{await navigator.clipboard.writeText(t);el.textContent="Tersalin: "+t;}catch{el.textContent=t;}}
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(b.dataset.copy,document.getElementById("copyMsg")));
 document.getElementById("dCopy").onclick=()=>copyText("npx uizze",document.getElementById("dMsg"));
+
+const palInput=document.getElementById("palInput"),palList=document.getElementById("palList");
+function palRender(q){
+ const all=MOBILE.concat(WEB).filter(x=>x[0].toLowerCase().includes(q.toLowerCase()));
+ palList.innerHTML=all.length?"":'<li><button disabled>Tidak ada hasil contoh</button></li>';
+ all.forEach(item=>{const li=document.createElement("li"),b=document.createElement("button");
+  b.innerHTML="<span>"+item[0]+"</span><small>"+item[1]+"</small>";
+  b.onclick=()=>{palette.classList.remove("open");view=item[1].startsWith("Mobile")?"mobile":"web";render();openDrawer(item);};
+  li.appendChild(b);palList.appendChild(li);});
+}
+function openPalette(){palette.classList.add("open");palInput.value="";palRender("");palInput.focus();}
+document.getElementById("openSearch").onclick=openPalette;
+palInput.oninput=()=>palRender(palInput.value);
 render();
 </script></body></html>
