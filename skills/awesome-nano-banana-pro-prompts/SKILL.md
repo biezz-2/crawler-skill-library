@@ -7,8 +7,16 @@ description: Jelajahi koleksi prompt Nano Banana Pro YouMind-OpenLab (klaim 15.8
 
 Perpustakaan prompt gambar komunitas untuk model Nano Banana Pro (Google
 Gemini), dikurasi YouMind OpenLab. README GitHub menampilkan 9 unggulan +
-120 entri pertama; koleksi penuh (klaim penulis 15.866) ada di galeri
-youmind.com dengan pencarian dan filter kategori.
+120 entri pertama (56 dari 129 berbadge Raycast; 120 All hanya mencakup
+8 kasus guna — Poster/Flyer dan App/Web Design absen di README); koleksi
+penuh (klaim penulis 15.866) ada di galeri youmind.com: kotak generator
+(rasio Auto/1:1/16:9/9:16), kartu masonry badge Featured + BY @penulis +
+tanggal + cuplikan prompt + tombol Generate, "All Prompts TOTAL 15866"
+dengan chip kasus guna + Sort + Filter tiga sumbu. Demo lokal
+`demos/awesome-nano-banana-pro-prompts/` merekreasi permukaan itu dengan
+18 kartu sampel (9 unggulan + 9 All) berpenulis/tanggal asli, pratinjau
+prosedural, dan playground argumen Raycast; generate-nya sendiri tetap di
+galeri asli.
 
 ## Kapan dipakai
 

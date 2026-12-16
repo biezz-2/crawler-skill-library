@@ -52,4 +52,11 @@ bentuk prompt yang bekerja bisa dipelajari, bukan ditebak.
 ## Lisensi bahan
 
 LICENSE MIT © 2025 ZeroLu; badge CC BY 4.0 (selisih tercatat di dossier).
+## Beda dari YouMind
+
+Entri sebelah (YouMind-OpenLab) mengklaim 15.866 prompt dengan galeri web
+berpencarian dan 41 kategori; ZeroLu hanya 70 entri kurasi tangan dalam satu
+README linear 10 kategori. Pakai ZeroLu untuk mempelajari bentuk prompt
+berkredit, YouMind untuk skala/pencarian.
+
 Dossier: `research/awesome-nanobanana-pro.md`. Fidelitas: 1:1 dengan deviasi tercatat.

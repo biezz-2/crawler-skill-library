@@ -16,7 +16,7 @@ header{position:sticky;top:0;z-index:6;height:60px;background:color-mix(in srgb,
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:16px}
 .logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(160deg,var(--lav),var(--peri),var(--blue));display:grid;place-items:center;color:#fff;font-family:var(--mono);font-size:13px}
 .pills{display:flex;gap:8px}
-.pill{height:32px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:inherit;font-size:13px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
+.brandsub{color:var(--muted);font-weight:500}.pill{white-space:nowrap;height:32px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:inherit;font-size:13px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 .hero{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;padding:28px 0 22px}
 .intro{border:1px solid var(--line);border-radius:22px;padding:40px 38px;background:var(--card)}
 .intro h1{font-family:var(--display);font-weight:600;font-size:46px;line-height:1.04;letter-spacing:-.02em;margin:0 0 14px}
@@ -50,8 +50,8 @@ header{position:sticky;top:0;z-index:6;height:60px;background:color-mix(in srgb,
 .trow .spacer{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 select{height:34px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:inherit;font-size:13.5px;padding:0 12px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px 16px;padding-bottom:8px}
-.card{background:none;border:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.tile{position:relative;border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:16/9}
+.card{min-width:0;background:none;border:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.tile{display:block;position:relative;border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:16/9}
 .tile canvas{width:100%;height:100%;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .card:hover .tile canvas,.card:focus-visible .tile canvas{transform:scale(1.04)}
 .dur{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:11px;background:#0009;color:#fff;border-radius:6px;padding:2px 7px}
@@ -64,10 +64,10 @@ select{height:34px;border:1px solid var(--line);border-radius:999px;background:v
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:52px;border:1px dashed var(--line);border-radius:14px}
 .more{display:block;margin:22px auto 6px;height:42px;padding:0 26px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:inherit;font-weight:600;cursor:pointer}
 .more:hover{border-color:var(--ink)}
-dialog{border:none;padding:0;border-radius:20px;width:min(1180px,92vw);max-height:92vh;box-shadow:0 30px 80px #00000059}
+dialog{border:none;padding:0;border-radius:20px;width:min(1180px,92vw);height:92vh;max-height:92vh;box-shadow:0 30px 80px #00000059}
 dialog::backdrop{background:#0d0d0d99;backdrop-filter:blur(3px)}
-.modal{display:grid;grid-template-columns:1.6fr minmax(300px,1fr);max-height:92vh}
-.stage{background:#000;color:#fff;display:flex;flex-direction:column}
+.modal{display:grid;grid-template-columns:1.6fr minmax(300px,1fr);height:100%}
+.stage{background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center}
 .stage canvas{width:100%;aspect-ratio:16/9;display:block}
 .stage .src{padding:14px 18px;font-size:13px;color:#c9c9c9;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .stage .src a{color:#fff}
@@ -92,13 +92,13 @@ dialog::backdrop{background:#0d0d0d99;backdrop-filter:blur(3px)}
 .navrow button{height:34px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:inherit;cursor:pointer}
 .navrow button:hover{border-color:var(--ink)}
 footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--muted)}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.modal{grid-template-columns:1fr}.stage canvas{max-height:44vh}.side{overflow:visible}dialog{max-height:94vh;overflow-y:auto}}
-@media(max-width:600px){.intro{padding:28px 22px}.intro h1{font-size:34px}.mosaic{display:none}.grid{grid-template-columns:repeat(2,1fr)}.views{display:none}.pills .pill:first-child{display:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.modal{grid-template-columns:1fr;height:auto}.stage canvas{max-height:44vh}.side{overflow:visible}dialog{max-height:94vh;overflow-y:auto}}
+@media(max-width:600px){.brandsub{display:none}.brand{white-space:nowrap}.intro{padding:28px 22px}.intro h1{font-size:34px}.mosaic{display:none}.grid{grid-template-columns:repeat(2,1fr)}.views{display:none}.pills .pill:first-child{display:none}}
 @media(prefers-reduced-motion:reduce){.tile canvas{transition:none}}
 </style></head>
 <body>
 <header><div class="wrap hbar">
- <div class="brand"><span class="logo">&gt;_</span>Codex · Astra Gallery</div>
+ <div class="brand"><span class="logo">&gt;_</span>Astra Gallery <span class="brandsub">· demo referensi CSL</span></div>
  <div class="pills"><span class="pill">Diperbarui 13 Des 2026</span><a class="pill" href="https://gpt6-3-library.vercel.app/">Situs referensi ↗</a></div>
 </div></header>
 <div class="wrap">
@@ -116,11 +116,11 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font
     <input id="q" type="search" placeholder="Cari game, Blender, @handle, teks prompt" aria-label="Cari galeri">
     <kbd>/</kbd>
    </label>
-   <p style="font-size:12.5px;margin-top:14px">Demo ini memuat sampel 18 dari 528 item asli (metadata terverifikasi 2026-12-15); hitungan chip adalah total galeri penuh. Klaim model GPT-6.3 Astra tidak terverifikasi — galeri ini tidak resmi.</p>
+   <p style="font-size:12.5px;margin-top:14px">Demo ini memuat sampel 18 dari 528 item asli (metadata terverifikasi 2026-12-15); hitungan chip adalah total galeri penuh. Situs referensi kini mati (HTTP 402 DEPLOYMENT_DISABLED, dicek 2026-12-16) — rekreasi ini dari parameter terukur sebelum mati. Klaim model tidak terverifikasi; galeri aslinya tidak resmi.</p>
   </div>
   <div class="feature">
    <div class="flogo">&gt;_</div>
-   <h2>Dibangun di Codex dengan GPT-6.3 Astra</h2>
+   <h2>Dibangun dengan GPT-6.3 Astra</h2>
    <p>Buka kartu mana pun untuk menontonnya, membaca kata penulisnya, dan menyalin prompt-nya.</p>
    <div class="term"><span class="dim">&gt;_</span> codex --model gpt-6.3-astra<br><span class="dim">›</span> one prompt, one world</div>
    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
@@ -131,18 +131,17 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font
   <div class="trow" id="tagRow"></div>
   <div class="trow">
    <span class="countline" id="countLine"></span>
-   <span class="spacer">
     <button type="button" class="chip" id="pauseBtn" aria-pressed="false">Jeda pratinjau</button>
     <select id="sort" aria-label="Urutkan">
      <option value="views">Paling ditonton</option>
      <option value="newest">Terbaru</option>
      <option value="likes">Paling disukai</option>
     </select>
-   </span>
   </div>
  </div>
  <div class="grid" id="grid"></div>
  <button type="button" class="more" id="moreBtn">Tampilkan lagi</button>
+ <div id="sentinel" aria-hidden="true"></div>
  <footer>Galeri tidak resmi berisi postingan publik X. Video dan prompt milik penulisnya masing-masing; setiap kartu menautkan postingan aslinya. 528 postingan · diperbarui 13 Des 2026. Pratinjau di demo ini gambar gerak orisinal per kategori, bukan video penulis. Dossier: <code>research/astra-gallery.md</code>.</footer>
 </div>
 <dialog id="dlg" aria-label="Detail item"></dialog>
@@ -171,71 +170,248 @@ const ITEMS=[
 const CATS=[["all","Semua",528],["motion","Motion",269],["games","Games",165],["ads","Ads",47],["other","Other",42],["web","Web",5]];
 const TAGS=[["Blender",68],["Three.js",53],["Music",49],["Animation",44],["Film",38],["Simulation",27],["3D worlds",23],["Unreal",15],["Website",14],["Shaders",13],["Unity",6],["Video understanding",5]];
 const $=s=>document.querySelector(s);
-let cat="all",tag=null,withPrompt=false,query="",sort="views",shown=12,paused=false,current=[];
+const PAGE=48;let cat="all",tag=null,withPrompt=false,query="",sort="views",shown=PAGE,paused=false,current=[];
 const fmtV=v=>v>=1e6?(v/1e6).toFixed(1).replace(".",",")+" jt":Math.round(v/1000)+" rb";
 const fmtD=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* pratinjau gerak orisinal per kategori: bukan video penulis */
-const scenes={games:["#1c2b4a","#7a9dff","#ffd479"],motion:["#2a1c4a","#b1a7ff","#ff8fab"],ads:["#0d0d0d","#3941ff","#ffffff"],other:["#123332","#5fd0c5","#ffe9a8"],web:["#f4f4f4","#3941ff","#0d0d0d"]};
+/* Pratinjau gerak orisinal per item (bukan video penulis): tiap adegan khas isi item,
+   digambar kode; tidak ada aset/thumbnail/avatar sumber yang disalin. */
+const PAL={ // [latar, tengah, aksen] per id item sampel
+ "2131466959531442389":["#0d0d0d","#3941ff","#ffffff"], // peluncuran
+ "2131841074440118479":["#f4f1ea","#0d0d0d","#c8402a"], // ilusi optik anjing
+ "2131474253505573013":["#1a1d24","#8a93a6","#ffb03a"], // destruksi
+ "2131553197080576035":["#bfe3ff","#7ec850","#ffd94d"], // sepeda kastil melayang
+ "2131482130106773628":["#171717","#3941ff","#f3f3f3"], // thread showcase
+ "2131707015533871262":["#101820","#2dd4bf","#facc15"], // scene Three.js
+ "2131796912684855561":["#0e1a26","#3f6f8f","#ffd479"], // game realistis
+ "2131595702426071546":["#1c1030","#b1a7ff","#ff8fab"], // video musik
+ "2131468152685121921":["#dfeef5","#7a9dff","#ffffff"], // Crystal Palace
+ "2131472985521607127":["#0b2e3d","#2aa5c4","#ffe9a8"], // Slopwater
+ "2132029236089421863":["#141b33","#c8402a","#7a9dff"], // game Spider-Man (tanpa aset IP)
+ "2132033447434895560":["#f7e8c9","#c96f3b","#5b7a4a"], // desa pegunungan (tanpa aset IP)
+ "2131468244158726622":["#10131f","#3941ff","#ffd94d"], // balap granturismo-like
+ "2131539183445446770":["#12100e","#6b5b45","#d8c9a3"], // RPG gotik
+ "2131750398017012027":["#fbf7ee","#0d0d0d","#3941ff"], // tulisan tangan
+ "2131492760255369600":["#050505","#39ff88","#b1a7ff"], // demoscene 64KiB
+ "2131832153688113499":["#1c2b4a","#c8402a","#ffffff"], // balap formula
+ "2131707919917879528":["#bfe8b0","#4a9e4a","#e33f3f"]  // remake monster (tanpa aset IP)
+};
 function draw(cv,item,t){
- const x=cv.getContext("2d"),W=cv.width,H=cv.height,[bg,mid,fg]=scenes[item.c]||scenes.other;
+ const x=cv.getContext("2d"),W=cv.width,H=cv.height,[bg,mid,fg]=PAL[item.id]||["#171717","#3941ff","#fff"];
  let seed=[...item.id].reduce((a,c)=>a+c.charCodeAt(0),0);
  const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
- x.fillStyle=bg;x.fillRect(0,0,W,H);
- x.strokeStyle=mid;x.globalAlpha=.5;x.lineWidth=1;
- for(let i=0;i<7;i++){const y=H*(.18+i*.12);x.beginPath();x.moveTo(0,y);
-  for(let px=0;px<=W;px+=16)x.lineTo(px,y+Math.sin(px/46+t/700+i)*7);x.stroke()}
- x.globalAlpha=1;
- for(let i=0;i<14;i++){const px=rnd()*W,py=rnd()*H*.72,r=2+rnd()*5;
-  x.fillStyle=i%3?mid:fg;x.beginPath();x.arc(px,(py+t/38*(1+i%4))%(H*.8),r,0,7);x.fill()}
- const cx=W*(.5+Math.sin(t/1600)*.16),cy=H*.62+Math.sin(t/520)*8;
- x.fillStyle=fg;x.strokeStyle=fg;
- const m=item.s;
- if(m.includes('racing')||m.includes('game')&&item.tg.includes('Blender')){ // trek balap perspektif
-  x.globalAlpha=.9;x.beginPath();x.moveTo(W*.18,H);x.lineTo(W*.46,H*.55);x.lineTo(W*.54,H*.55);x.lineTo(W*.82,H);x.closePath();x.fillStyle=mid;x.fill();
-  x.strokeStyle=fg;x.setLineDash([10,12]);x.lineDashOffset=-t/24;x.beginPath();x.moveTo(W*.5,H);x.lineTo(W*.5,H*.56);x.stroke();x.setLineDash([]);
-  x.fillStyle=fg;x.fillRect(cx-20,H*.78,40,13);x.beginPath();x.arc(cx-12,H*.78+15,6,0,7);x.arc(cx+12,H*.78+15,6,0,7);x.fill();
- }else if(m.includes('explorable')||m.includes('3d_world')){ // bukit + kastil melayang
-  x.fillStyle=mid;x.beginPath();x.ellipse(W*.25,H*1.02,W*.42,H*.34,0,Math.PI,0);x.fill();
-  x.globalAlpha=.75;x.beginPath();x.ellipse(W*.8,H*1.05,W*.4,H*.3,0,Math.PI,0);x.fill();x.globalAlpha=1;
-  const fy=H*.34+Math.sin(t/900)*6;x.fillStyle=fg;
-  x.fillRect(W*.62,fy,54,40);x.fillRect(W*.62-8,fy-16,16,56);x.fillRect(W*.62+46,fy-16,16,56);
-  x.beginPath();x.moveTo(W*.62-11,fy-16);x.lineTo(W*.62,fy-34);x.lineTo(W*.62+11,fy-16);x.fill();
-  x.beginPath();x.moveTo(W*.62+43,fy-16);x.lineTo(W*.62+54,fy-34);x.lineTo(W*.62+65,fy-16);x.fill();
- }else if(m.includes('blender')||m.includes('showcase')){ // kolom istana kaca
-  for(let i=0;i<6;i++){const px=W*(.14+i*.145);x.globalAlpha=.55+.45*Math.abs(Math.sin(t/1100+i));
-   x.fillRect(px,H*.34,9,H*.5);x.beginPath();x.moveTo(px-5,H*.34);x.lineTo(px+4.5,H*.2);x.lineTo(px+14,H*.34);x.fill();}
-  x.globalAlpha=1;x.fillRect(W*.08,H*.84,W*.84,5);
- }else if(m.includes('demoscene')){ // plasma sine
-  for(let px=0;px<W;px+=8)for(let py=0;py<H*.84;py+=8){
-   const v=Math.sin(px/38+t/420)+Math.sin(py/30-t/520)+Math.sin((px+py)/52);
-   x.fillStyle=v>1.4?fg:v>.2?mid:bg;x.fillRect(px,py,7,7);}
- }else if(m.includes('video_understanding')){ // goresan pena
-  x.lineWidth=3.4;x.lineCap='round';x.beginPath();
-  for(let px=0;px<=W*.72;px+=6){const py=H*.6+Math.sin(px/17)*16-Math.abs(Math.sin(px/53))*22;
-   px===0?x.moveTo(W*.14,py):x.lineTo(W*.14+px,py);}x.stroke();
-  const hx=W*.14+((t/14)%(W*.72));x.fillStyle=fg;x.beginPath();x.arc(hx,H*.6+Math.sin((hx-W*.14)/17)*16-14,5,0,7);x.fill();
- }else if(m.includes('music')){ // equalizer beat
-  for(let i=0;i<16;i++){const bh=H*(.14+.5*Math.abs(Math.sin(t/300+i*1.3)));
-   x.fillStyle=i%3?mid:fg;x.fillRect(W*.07+i*W*.054,H*.86-bh,W*.034,bh);}
- }else if(m.includes('launch')||item.c==='ads'){ // orbit logo
-  x.strokeStyle=mid;x.lineWidth=2;x.beginPath();x.ellipse(W/2,H*.55,W*.3,H*.26,-.4,0,7);x.stroke();
-  x.fillStyle=fg;x.beginPath();x.arc(W/2,H*.55,24+Math.sin(t/700)*3,0,7);x.fill();
-  x.fillStyle=bg;x.font='700 20px monospace';x.textAlign='center';x.fillText('>_',W/2,H*.55+7);
-  const a=t/900;x.fillStyle=fg;x.beginPath();x.arc(W/2+Math.cos(a)*W*.3,H*.55+Math.sin(a)*H*.26,6,0,7);x.fill();
- }else{ // bola melayang generik kategori
-  x.beginPath();x.arc(cx,cy,17,0,7);x.fill();
-  x.fillStyle=bg;x.beginPath();x.arc(cx+6,cy-5,6,0,7);x.fill();
+ x.fillStyle=bg;x.fillRect(0,0,W,H);x.lineCap="round";
+ const id=item.id;
+ if(id==="2131466959531442389"){ // orbit logo peluncuran
+  x.strokeStyle=mid;x.lineWidth=2;
+  for(let k=0;k<3;k++){x.globalAlpha=.85-k*.25;x.beginPath();
+   x.ellipse(W/2,H*.52,W*(.2+k*.09),H*(.17+k*.07),-.4+k*.25,0,7);x.stroke()}
+  x.globalAlpha=1;x.fillStyle=fg;x.beginPath();x.arc(W/2,H*.52,25+Math.sin(t/700)*3,0,7);x.fill();
+  x.fillStyle=bg;x.font="700 21px monospace";x.textAlign="center";x.fillText(">_",W/2,H*.52+7);
+  const a=t/800;x.fillStyle=fg;x.beginPath();
+  x.arc(W/2+Math.cos(a)*W*.29,H*.52+Math.sin(a)*H*.24,6,0,7);x.fill();
+ }else if(id==="2131841074440118479"){ // cincin ilusi + siluet anjing memudar saat "dijeda"
+  const fade=.35+.65*Math.abs(Math.sin(t/1400));
+  x.strokeStyle=mid;x.lineWidth=5;
+  for(let r=18;r<W*.62;r+=17){x.globalAlpha=.16;x.beginPath();x.arc(W/2,H*.52,r,0,7);x.stroke()}
+  x.globalAlpha=fade;x.fillStyle=mid;const cx=W/2,cy=H*.56;
+  x.beginPath();x.ellipse(cx,cy,58,24,0,0,7);x.fill();               // badan
+  x.beginPath();x.arc(cx+62,cy-26,19,0,7);x.fill();                  // kepala
+  x.beginPath();x.moveTo(cx+52,cy-42);x.lineTo(cx+66,cy-58);x.lineTo(cx+74,cy-38);x.fill(); // telinga
+  x.fillRect(cx+72,cy-32,22,11);                                      // moncong
+  [[-42,16],[-18,18],[30,18],[48,14]].forEach(([dx,dy])=>x.fillRect(cx+dx,cy+dy,9,30)); // kaki
+  x.strokeStyle=mid;x.lineWidth=7;x.beginPath();x.moveTo(cx-56,cy-8);
+  x.quadraticCurveTo(cx-82,cy-30+Math.sin(t/300)*5,cx-76,cy-46);x.stroke(); // ekor
+  x.globalAlpha=1;x.fillStyle=fg;x.beginPath();x.arc(cx+68,cy-30,3.4,0,7);x.fill();
+ }else if(id==="2131474253505573013"){ // balok runtuh destruksi
+  for(let i=0;i<26;i++){const bx=rnd()*W,by0=rnd()*H*.5,sz=12+rnd()*26;
+   const fall=((t/9)*(0.6+rnd())+by0)%(H*.92);
+   x.save();x.translate(bx,fall);x.rotate(t/900+i);
+   x.fillStyle=i%4?mid:fg;x.globalAlpha=.55+.45*rnd();x.fillRect(-sz/2,-sz/2,sz,sz*.7);x.restore()}
+  x.globalAlpha=1;x.fillStyle=fg;x.fillRect(0,H-14,W,14);
+  x.fillStyle=bg;for(let i=0;i<9;i++)x.fillRect(rnd()*W,H-14-rnd()*10,16+rnd()*30,12);
+ }else if(id==="2131553197080576035"){ // bukit, bunga matahari, kastil melayang
+  x.fillStyle="#8fd0ff";x.fillRect(0,0,W,H*.55);
+  x.fillStyle=fg;x.beginPath();x.arc(W*.86,H*.16,20,0,7);x.fill();
+  x.fillStyle=mid;x.beginPath();x.ellipse(W*.2,H*1.05,W*.5,H*.42,0,Math.PI,0);x.fill();
+  x.globalAlpha=.8;x.beginPath();x.ellipse(W*.85,H*1.08,W*.45,H*.36,0,Math.PI,0);x.fill();x.globalAlpha=1;
+  x.strokeStyle="#e8dcc0";x.lineWidth=13;x.beginPath();x.moveTo(W*.42,H);
+  x.quadraticCurveTo(W*.52,H*.72,W*.47,H*.56);x.stroke();            // jalan tanah
+  for(let i=0;i<16;i++){const fx=rnd()*W,fy=H*(.66+rnd()*.3);       // bunga matahari
+   x.strokeStyle="#3d7a2e";x.lineWidth=2;x.beginPath();x.moveTo(fx,fy+12);x.lineTo(fx,fy);x.stroke();
+   x.fillStyle=fg;x.beginPath();x.arc(fx,fy-3,5,0,7);x.fill();
+   x.fillStyle="#6b4a1f";x.beginPath();x.arc(fx,fy-3,2.2,0,7);x.fill()}
+  const u=W/480,fy=H*.3+Math.sin(t/900)*6;x.fillStyle="#fff7e6";      // kastil melayang
+  x.strokeStyle="#d8c9a3";x.lineWidth=1.5*u;
+  x.fillRect(W*.6,fy,56*u,42*u);x.strokeRect(W*.6,fy,56*u,42*u);
+  x.fillRect(W*.6-9*u,fy-18*u,17*u,60*u);x.fillRect(W*.6+48*u,fy-18*u,17*u,60*u);
+  x.fillStyle="#3941ff";
+  [[W*.6-12*u,fy-18*u],[W*.6+45*u,fy-18*u]].forEach(([px,py])=>{x.beginPath();
+   x.moveTo(px,py);x.lineTo(px+11*u,py-20*u);x.lineTo(px+22*u,py);x.fill()});
+  x.fillStyle="#8a93a6";x.beginPath();x.moveTo(W*.6-4*u,fy+42*u);x.lineTo(W*.6+28*u,fy+72*u);x.lineTo(W*.6+60*u,fy+42*u);x.fill();
+ }else if(id==="2131482130106773628"){ // tumpukan kartu thread 7 bagian
+  for(let i=0;i<7;i++){const off=((t/26)+i*46)%(46*7),py=H*.86-off,sc=1-off/(46*7)*.25;
+   x.globalAlpha=.25+.75*sc;x.fillStyle=i%2?mid:"#262626";
+   const cw=W*.56*sc,cx=W/2-cw/2+Math.sin(i*2.1)*14;
+   x.beginPath();x.roundRect(cx,py-30,cw,38,9);x.fill();
+   x.fillStyle=fg;x.beginPath();x.arc(cx+17,py-11,7,0,7);x.fill();
+   x.globalAlpha*=.8;x.fillRect(cx+32,py-17,cw*.55,5);x.fillRect(cx+32,py-8,cw*.38,5)}
+  x.globalAlpha=1;
+ }else if(id==="2131707015533871262"){ // terrain wireframe Three.js
+  x.strokeStyle=mid;x.lineWidth=1.2;
+  for(let r=0;r<9;r++){x.globalAlpha=.35+r*.07;x.beginPath();
+   for(let px=0;px<=W;px+=14){const py=H*.3+r*H*.075+Math.sin(px/52+r*1.4+t/1100)*10*(r/8+0.3);
+    px===0?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}
+  for(let c=0;c<=12;c++){x.globalAlpha=.3;x.beginPath();x.moveTo(W*c/12,H*.98);
+   x.lineTo(W/2+(W*c/12-W/2)*.24,H*.3);x.stroke()}
+  x.globalAlpha=1;x.fillStyle=fg;x.beginPath();x.arc(W*.78,H*.2,13,0,7);x.fill();
+ }else if(id==="2131796912684855561"){ // pegunungan senja game realistis
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#274b63");g.addColorStop(.6,"#c97b4a");g.addColorStop(1,bg);
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=fg;x.beginPath();x.arc(W*.68,H*.42,24,0,7);x.fill();
+  [[.52,"#2c4a5e",.5],[.68,"#1b2f3d",.75],[.86,"#0e1a26",1]].forEach(([base,col,amp])=>{
+   x.fillStyle=col;x.beginPath();x.moveTo(0,H);
+   for(let px=0;px<=W;px+=18)x.lineTo(px,H*base-Math.abs(Math.sin(px/71*amp+base*9))*H*.24*amp);
+   x.lineTo(W,H);x.fill()});
+  x.strokeStyle="#ffffff88";x.lineWidth=2;x.setLineDash([9,11]);x.lineDashOffset=-t/30;
+  x.beginPath();x.moveTo(W*.3,H);x.quadraticCurveTo(W*.55,H*.8,W*.5,H*.66);x.stroke();x.setLineDash([]);
+ }else if(id==="2131595702426071546"){ // equalizer + garis lirik sinkron beat
+  for(let i=0;i<18;i++){const bh=H*(.12+.52*Math.abs(Math.sin(t/290+i*1.25)));
+   x.fillStyle=i%3?mid:fg;x.beginPath();
+   x.roundRect(W*.06+i*W*.049,H*.84-bh,W*.032,bh,4);x.fill()}
+  x.fillStyle=fg;const lx=W*.06+((t/12)%(W*.88));x.fillRect(lx,H*.16,3,H*.72);
+  x.fillStyle="#f3f3f3";x.font="600 15px Inter,sans-serif";x.textAlign="center";
+  x.globalAlpha=.55+.45*Math.sin(t/290);x.fillText("♪ lirik sinkron beat ♪",W/2,H*.14);x.globalAlpha=1;
+ }else if(id==="2131468152685121921"){ // istana kaca: kolom + kubah
+  x.fillStyle="#eef7fb";x.fillRect(0,0,W,H);
+  x.strokeStyle=mid;x.lineWidth=2.4;
+  x.beginPath();x.arc(W/2,H*.62,W*.3,Math.PI,0);x.stroke();
+  x.beginPath();x.arc(W/2,H*.62,W*.19,Math.PI,0);x.stroke();
+  for(let i=0;i<7;i++){const px=W*(.13+i*.123);
+   x.globalAlpha=.45+.5*Math.abs(Math.sin(t/1200+i*.8));
+   x.strokeRect(px,H*.42,13,H*.44);
+   x.beginPath();x.moveTo(px-3,H*.42);x.lineTo(px+6.5,H*.3);x.lineTo(px+16,H*.42);x.stroke()}
+  x.globalAlpha=1;x.fillStyle=mid;x.fillRect(W*.06,H*.86,W*.88,5);
+  x.fillStyle=fg;x.beginPath();x.arc(W*.85,H*.16,15,0,7);x.fill();
+ }else if(id==="2131472985521607127"){ // Slopwater: ombak + perahu
+  for(let r=0;r<5;r++){x.fillStyle=r%2?mid:"#155e75";x.globalAlpha=.5+r*.12;
+   x.beginPath();x.moveTo(0,H);
+   for(let px=0;px<=W;px+=12)x.lineTo(px,H*(.44+r*.12)+Math.sin(px/38+t/480+r*1.7)*8);
+   x.lineTo(W,H);x.fill()}
+  x.globalAlpha=1;const bx=W/2+Math.sin(t/1300)*36,by=H*.46+Math.sin(t/480)*7;
+  x.fillStyle=fg;x.beginPath();x.moveTo(bx-34,by);x.lineTo(bx+34,by);x.lineTo(bx+20,by+15);x.lineTo(bx-20,by+15);x.fill();
+  x.strokeStyle=fg;x.lineWidth=3;x.beginPath();x.moveTo(bx,by);x.lineTo(bx,by-40);x.stroke();
+  x.fillStyle="#fff";x.beginPath();x.moveTo(bx+3,by-40);x.lineTo(bx+3,by-4);x.lineTo(bx+27,by-4);x.fill();
+ }else if(id==="2132029236089421863"){ // skyline + jaring ayun (generik, tanpa IP)
+  for(let i=0;i<11;i++){const bw=W/11,bh=H*(.34+rnd()*.42);
+   x.fillStyle=i%2?"#1e2747":"#252f55";x.fillRect(i*bw+2,H-bh,bw-4,bh);
+   x.fillStyle=fg;for(let wy=0;wy<6;wy++)for(let wx=0;wx<3;wx++)
+    if(rnd()>.45){x.globalAlpha=.5+rnd()*.5;x.fillRect(i*bw+7+wx*(bw/3.4),H-bh+9+wy*(bh/7),4,5)}}
+  x.globalAlpha=1;const ang=Math.sin(t/950)*.55,ax=W*.5,ay=-10,L=H*.62;
+  const px=ax+Math.sin(ang)*L,py=ay+Math.cos(ang)*L;
+  x.strokeStyle="#ffffff";x.lineWidth=1.6;x.beginPath();x.moveTo(ax,ay);x.lineTo(px,py);x.stroke();
+  x.fillStyle=mid;x.beginPath();x.arc(px,py,10,0,7);x.fill();
+  x.strokeStyle=mid;x.lineWidth=5;x.beginPath();x.moveTo(px,py+6);x.lineTo(px-13,py+26);
+  x.moveTo(px,py+6);x.lineTo(px+15,py+22);x.stroke();
+ }else if(id==="2132033447434895560"){ // desa di kaki gunung berukir wajah (generik)
+  x.fillStyle="#f9ecd2";x.fillRect(0,0,W,H);
+  x.fillStyle="#b98a5e";x.beginPath();x.moveTo(0,H*.78);x.lineTo(W*.3,H*.14);
+  x.lineTo(W*.58,H*.5);x.lineTo(W*.78,H*.22);x.lineTo(W,H*.78);x.fill();
+  x.strokeStyle="#8a6544";x.lineWidth=2.4;
+  [[.3,.3],[.5,.44],[.74,.38]].forEach(([fx,fy])=>{x.beginPath();x.arc(W*fx,H*fy,13,0,7);x.stroke();
+   x.beginPath();x.arc(W*fx-5,H*fy-3,1.8,0,7);x.arc(W*fx+5,H*fy-3,1.8,0,7);x.stroke();
+   x.beginPath();x.arc(W*fx,H*fy+3,5,.2,Math.PI-.2);x.stroke()});
+  for(let i=0;i<7;i++){const hx=W*(.06+i*.135),hy=H*(.8+((i*37)%3)*.045);
+   x.fillStyle="#fff7e6";x.fillRect(hx,hy,34,24);
+   x.fillStyle=mid;x.beginPath();x.moveTo(hx-5,hy);x.lineTo(hx+17,hy-15);x.lineTo(hx+39,hy);x.fill();
+   x.fillStyle=fg;x.fillRect(hx+13,hy+9,8,15)}
+  x.fillStyle=fg;x.beginPath();x.arc(W*.9,H*.14,16,0,7);x.fill();
+ }else if(id==="2131468244158726622"||id==="2131832153688113499"){ // trek balap perspektif
+  const formula=id.endsWith("439");
+  x.fillStyle=formula?"#27407a":"#161a2e";x.fillRect(0,0,W,H*.56);
+  x.fillStyle=formula?"#3d7a2e":"#232946";x.fillRect(0,H*.56,W,H*.44);
+  x.fillStyle="#2b2f36";x.beginPath();x.moveTo(W*.14,H);x.lineTo(W*.455,H*.56);
+  x.lineTo(W*.545,H*.56);x.lineTo(W*.86,H);x.closePath();x.fill();
+  x.strokeStyle=fg;x.lineWidth=4;x.setLineDash([14,16]);x.lineDashOffset=-t/16;
+  x.beginPath();x.moveTo(W*.5,H);x.lineTo(W*.5,H*.57);x.stroke();x.setLineDash([]);
+  for(let i=0;i<6;i++){const p=((t/700)+i/6)%1,y=H*.56+p*p*H*.44,w=6+p*W*.34;
+   x.fillStyle=i%2?mid:fg;x.fillRect(W*.5-w-8,y,7+p*10,3+p*5);x.fillRect(W*.5+w,y,7+p*10,3+p*5)}
+  const cx=W*(.5+Math.sin(t/1500)*.07),cy=H*.82;
+  x.fillStyle=mid;x.beginPath();x.roundRect(cx-30,cy,60,17,6);x.fill();
+  x.fillStyle=fg;x.beginPath();x.roundRect(cx-16,cy-11,32,12,5);x.fill();
+  x.fillStyle="#0d0d0d";[[-20,17],[20,17]].forEach(([dx,dy])=>{x.beginPath();x.arc(cx+dx,cy+dy,8,0,7);x.fill()});
+  if(formula){x.fillStyle=mid;x.fillRect(cx-34,cy-16,68,5)}
+ }else if(id==="2131539183445446770"){ // katedral gotik + ksatria kecil
+  x.fillStyle="#1a1712";x.fillRect(0,0,W,H);
+  x.fillStyle=fg;x.globalAlpha=.9;x.beginPath();x.arc(W*.82,H*.18,17,0,7);x.fill();x.globalAlpha=1;
+  x.fillStyle="#2e2820";
+  x.fillRect(W*.36,H*.3,W*.28,H*.62);x.fillRect(W*.26,H*.44,W*.1,H*.48);x.fillRect(W*.64,H*.44,W*.1,H*.48);
+  x.beginPath();x.moveTo(W*.34,H*.3);x.lineTo(W*.5,H*.1);x.lineTo(W*.66,H*.3);x.fill();
+  [[.26,.44],[.64,.44]].forEach(([fx,fy])=>{x.beginPath();x.moveTo(W*fx-3,H*fy);
+   x.lineTo(W*fx+W*.05,H*(fy-.17));x.lineTo(W*fx+W*.1+3,H*fy);x.fill()});
+  x.fillStyle="#e8b84b";const flick=.7+.3*Math.sin(t/240);
+  x.globalAlpha=flick;x.beginPath();x.arc(W*.5,H*.44,13,0,7);x.fill();
+  [[.31,.56],[.69,.56],[.44,.62],[.56,.62]].forEach(([fx,fy])=>{
+   x.beginPath();x.roundRect(W*fx-4,H*fy,8,20,4);x.fill()});x.globalAlpha=1;
+  x.fillStyle="#0d0b09";x.fillRect(0,H*.92,W,H*.08);
+  const kx=W*(.5+Math.sin(t/2100)*.1);x.fillStyle=fg;
+  x.fillRect(kx-3,H*.82,6,16);x.beginPath();x.arc(kx,H*.8,4.5,0,7);x.fill();
+  x.strokeStyle=mid;x.lineWidth=3;x.beginPath();x.moveTo(kx-3,H*.83);
+  x.quadraticCurveTo(kx-16,H*.88+Math.sin(t/400)*3,kx-13,H*.94);x.stroke(); // jubah
+ }else if(id==="2131750398017012027"){ // goresan pena + gelombang suara
+  x.strokeStyle="#e5dcc8";x.lineWidth=1.4;
+  for(let i=1;i<5;i++){x.beginPath();x.moveTo(W*.08,H*i/5);x.lineTo(W*.92,H*i/5);x.stroke()}
+  x.strokeStyle=mid;x.lineWidth=3.4;
+  const prog=(t/3600)%1.25;
+  x.beginPath();let started=false;
+  for(let px=0;px<=W*.74;px+=5){if(px/(W*.74)>prog)break;
+   const py=H*.58+Math.sin(px/16)*15-Math.abs(Math.sin(px/49))*24;
+   started?x.lineTo(W*.13+px,py):x.moveTo(W*.13+px,py);started=true}
+  x.stroke();
+  const hx=W*.13+Math.min(prog,1)*W*.74,hy=H*.58+Math.sin((hx-W*.13)/16)*15-20;
+  x.strokeStyle=fg;x.lineWidth=4;x.beginPath();x.moveTo(hx+16,hy-30);x.lineTo(hx,hy+6);x.stroke();
+  x.fillStyle=fg;x.beginPath();x.arc(hx,hy+7,3.4,0,7);x.fill();
+  x.strokeStyle=fg;x.lineWidth=2;x.beginPath();              // gelombang suara di atas
+  for(let px=0;px<=W*.74;px+=5){const py=H*.2+Math.sin(px/9+t/180)*7;
+   px===0?x.moveTo(W*.13,py):x.lineTo(W*.13+px,py)}x.stroke();
+ }else if(id==="2131492760255369600"){ // plasma demoscene
+  for(let px=0;px<W;px+=9)for(let py=0;py<H;py+=9){
+   const v=Math.sin(px/41+t/430)+Math.sin(py/33-t/540)+Math.sin((px+py)/57+t/700);
+   x.fillStyle=v>1.5?fg:v>.35?mid:v>-.6?"#123524":bg;x.fillRect(px,py,8,8)}
+  x.fillStyle="#050505cc";x.fillRect(W*.06,H*.8,W*.44,24);
+  x.fillStyle=mid;x.font="600 14px monospace";x.textAlign="left";
+  x.fillText("64 KiB · ARM asm",W*.09,H*.8+16);
+ }else if(id==="2131707919917879528"){ // padang rumput + bola tangkap generik
+  x.fillStyle="#cdeeb8";x.fillRect(0,0,W,H*.5);x.fillStyle=mid;x.fillRect(0,H*.5,W,H*.5);
+  x.fillStyle=fg;x.beginPath();x.arc(W*.85,H*.16,17,0,7);x.fill();
+  x.strokeStyle="#2f6e2f";x.lineWidth=2;
+  for(let i=0;i<60;i++){const gx=rnd()*W,gy=H*(.54+rnd()*.42),sw=Math.sin(t/600+gx/30)*3;
+   x.beginPath();x.moveTo(gx,gy);x.quadraticCurveTo(gx+sw,gy-9,gx+sw*1.6,gy-15);x.stroke()}
+  x.fillStyle="#3d7a2e";[[.12,.42],[.3,.38],[.68,.4]].forEach(([fx,fy])=>{
+   x.beginPath();x.arc(W*fx,H*fy,20,0,7);x.arc(W*fx+18,H*fy+6,15,0,7);x.fill();
+   x.fillStyle="#6b4a1f";x.fillRect(W*fx-3,H*fy+12,6,20);x.fillStyle="#3d7a2e"});
+  const bx=W*(.5+Math.sin(t/1100)*.14),by=H*.68-Math.abs(Math.sin(t/550))*26;
+  x.fillStyle="#fff";x.beginPath();x.arc(bx,by,15,0,7);x.fill();
+  x.fillStyle="#e33f3f";x.beginPath();x.arc(bx,by,15,Math.PI,0);x.fill();
+  x.fillStyle="#0d0d0d";x.fillRect(bx-15,by-2,30,4);
+  x.fillStyle="#fff";x.beginPath();x.arc(bx,by,5,0,7);x.fill();
+  x.strokeStyle="#0d0d0d";x.lineWidth=2;x.beginPath();x.arc(bx,by,5,0,7);x.stroke();
+ }else{ // cadangan kategori (tidak dipakai sampel saat ini)
+  x.fillStyle=mid;x.beginPath();x.arc(W/2,H/2,26,0,7);x.fill();
  }
- x.fillStyle=mid;x.fillRect(0,H-16,W,16);
 }
-let raf=null;
+let raf=null;const visible=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?visible.add(e.target):visible.delete(e.target)}),{rootMargin:"200px"});
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function animate(t){
  document.querySelectorAll("canvas[data-item]").forEach(cv=>{
+  if(!visible.has(cv)&&!cv.closest("dialog"))return;
   const item=ITEMS.find(i=>i.id===cv.dataset.item);if(item)draw(cv,item,t)});
- if(!paused)raf=requestAnimationFrame(animate);
+ if(!paused&&!reduced)raf=requestAnimationFrame(animate);
 }
-function startAnim(){cancelAnimationFrame(raf);if(!paused)raf=requestAnimationFrame(animate)}
+function startAnim(){cancelAnimationFrame(raf);
+ document.querySelectorAll("canvas[data-item]").forEach(cv=>io.observe(cv));
+ raf=requestAnimationFrame(animate)}
 function filtered(){
  let list=ITEMS.filter(i=>(cat==="all"||i.c===cat)&&(!tag||i.tg.includes(tag))&&(!withPrompt||i.pr)&&
   (!query||(i.ti+" "+i.de+" "+i.pr+" "+i.h+" "+i.n+" "+i.s+" "+i.tools+" "+i.tg.join(" ")).toLowerCase().includes(query)));
@@ -249,29 +425,29 @@ function renderChips(){
   `<button type="button" class="chip prompt-on" id="wpChip" aria-pressed="${withPrompt}">Dengan prompt<small>35</small></button>`+
   CATS.map(([v,l,n])=>`<button type="button" class="chip" data-cat="${v}" aria-pressed="${cat===v}">${l}<small>${n}</small></button>`).join("");
  $("#tagRow").innerHTML=TAGS.map(([t,n])=>`<button type="button" class="chip" data-tag="${t}" aria-pressed="${tag===t}">${t}<small>${n}</small></button>`).join("");
- $("#wpChip").addEventListener("click",()=>{withPrompt=!withPrompt;shown=12;render()});
- document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.cat;shown=12;render()}));
- document.querySelectorAll("[data-tag]").forEach(b=>b.addEventListener("click",()=>{tag=tag===b.dataset.tag?null:b.dataset.tag;shown=12;render()}));
+ $("#wpChip").addEventListener("click",()=>{withPrompt=!withPrompt;shown=PAGE;render()});
+ document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.cat;shown=PAGE;render()}));
+ document.querySelectorAll("[data-tag]").forEach(b=>b.addEventListener("click",()=>{tag=tag===b.dataset.tag?null:b.dataset.tag;shown=PAGE;render()}));
 }
 function render(){
  renderChips();current=filtered();
  const page=current.slice(0,shown);
- $("#countLine").textContent=current.length+" video dalam sampel 18 · galeri penuh 528";
+ $("#countLine").textContent=current.length+" video (sampel 18 dari 528)";
  $("#grid").innerHTML=page.length?page.map(i=>`
   <button type="button" class="card" data-id="${i.id}" aria-label="${esc(i.ti)} oleh @${esc(i.h)}">
    <span class="tile"><canvas width="480" height="270" data-item="${i.id}"></canvas><span class="dur">${fmtD(i.du)}</span></span>
    <span class="meta"><span class="avatar">${esc(i.h[0].toUpperCase())}</span><span class="handle">@${esc(i.h)}</span>
    ${i.pr?'<span class="badge-prompt">Prompt</span>':""}<span class="views">${fmtV(i.v)}</span></span>
-   <span class="title">${esc(i.ti)}</span>
   </button>`).join("")
   :`<div class="empty">Tidak ada yang cocok. Hapus filter atau coba kata lain.</div>`;
  $("#moreBtn").style.display=current.length>shown?"block":"none";
  document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>openItem(c.dataset.id)));
  startAnim();
 }
-$("#moreBtn").addEventListener("click",()=>{shown+=12;render()});
+$("#moreBtn").addEventListener("click",()=>{shown+=PAGE;render()});
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&current.length>shown){shown+=PAGE;render()}},{rootMargin:"600px"}).observe($("#sentinel"));
 let deb=null;
-$("#q").addEventListener("input",e=>{clearTimeout(deb);deb=setTimeout(()=>{query=e.target.value.trim().toLowerCase();shown=12;render()},150)});
+$("#q").addEventListener("input",e=>{clearTimeout(deb);deb=setTimeout(()=>{query=e.target.value.trim().toLowerCase();shown=PAGE;render()},150)});
 $("#sort").addEventListener("change",e=>{sort=e.target.value;render()});
 $("#pauseBtn").addEventListener("click",e=>{
  paused=!paused;e.currentTarget.setAttribute("aria-pressed",paused);
@@ -335,8 +511,8 @@ function openItem(id){
 function step(d){const n=openIdx+d;if(n>=0&&n<current.length)openItem(current[n].id)}
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close()});
 $("#dlg").addEventListener("close",()=>history.replaceState(null,""," "));
-/* mosaik hero: 9 tile pertama sampel, miring -4deg seperti aslinya */
-$("#mosaic").innerHTML=ITEMS.slice(0,9).map(i=>`<canvas width="320" height="180" data-item="${i.id}"></canvas>`).join("");
+/* mosaik hero: 15 tile seperti aslinya (15 item pertama; sampel 18 diulang melingkar), miring -4deg */
+$("#mosaic").innerHTML=Array.from({length:15},(_,k)=>ITEMS[k%ITEMS.length]).map(i=>`<canvas width="320" height="180" data-item="${i.id}"></canvas>`).join("");
 render();
 if(location.hash.startsWith("#v")){const id=location.hash.slice(2);if(ITEMS.some(i=>i.id===id))openItem(id)}
 </script>

@@ -28,3 +28,10 @@
 
 ## Fidelitas
 **1:1 dengan deviasi tercatat** — format pasangan prompt–hasil, penomoran, kategori, dan kredit sumber sesuai README yang dibuka; isi dipersempit jadi sampel ringkas.
+
+## Revisi 2026-12-16 (gelombang referensi 1)
+
+- Repo dibaca ulang dari clone dangkal baru: HEAD `b421b7c` (2026-12-15), README tetap 100.511 byte / 1.780 baris, 70 entri, distribusi 17/30/3/4/3/3/1/2/2/5 terkonfirmasi hitung heading. Tambahan terukur: 70 blok prompt (9 JSON: 1.2, 1.9, 1.10, 1.11, 2.22, 2.25, 2.27, 2.28, 2.29; 61 teks), panjang prompt 9–4.697 karakter median ±685, 89 tag gambar lebar 100–400, tiap entri punya gambar (11 entri bergambar >1), sponsor kini APIMart + Cyberbara (Seedance), Resources 3 tautan, Contributing mewajibkan Source.
+- **Vonis demo lama: slop permukaan.** Galeri gelap carousel prompt-kiri/hasil-kanan mengarang permukaan; sumbernya README GitHub terang linear, urutan entri gambar→prompt→source. Isi lama spesifik, tapi hanya 8/10 kategori terwakili.
+- Demo dibangun ulang mengikuti permukaan README: dokumen terang, badge, blockquote pembuka, TOC 12 butir beranchor + hitungan, diagram distribusi kategori, indeks lengkap 70 judul (judul saja), 10 sampel satu per kategori (1.2/2.13/3.3/4.3/5.2/6.2/7.1/8.1/9.1/10.1) format entri persis sumber, kutipan prompt verbatim pendek berkredit + ringkasan struktur, SVG prosedural lebar 400. Sponsor + star history tidak direproduksi (disebut di kotak peringatan). Tabel beda vs YouMind ditambahkan di demo.
+- Screenshot + banding: `docs/screenshots/referensi-gelombang1/awesome-nanobanana-pro/` (desktop, entri 1.2, mobile, mobile entri, BANDING.md). Fidelitas tetap **1:1 dengan deviasi tercatat**.

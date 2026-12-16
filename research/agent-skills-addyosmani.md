@@ -2,7 +2,7 @@
 
 Penulis sumber: Addy Osmani (kolaborator Federico Bartoli, Joan León). Sumber:
 https://github.com/addyosmani/agent-skills
-Tanggal riset: 2026-12-15. Status fidelitas: **1:1 dengan deviasi tercatat** (bukan terverifikasi
+Tanggal riset: 2026-12-15; diverifikasi ulang + demo dibangun ulang 2026-12-16 (gelombang referensi 1). Status fidelitas: **1:1 dengan deviasi tercatat** (bukan terverifikasi
 penuh — tidak ada perbandingan screenshot sumber-vs-demo).
 
 ## Sumber yang dibuka
@@ -40,17 +40,41 @@ penuh — tidak ada perbandingan screenshot sumber-vs-demo).
   Rationalizations (alasan + sanggahan), Red Flags, Verification. Pilihan desain: proses bukan
   prosa, anti-rasionalisasi, verifikasi wajib berbukti, progressive disclosure.
 - 5 persona agen (code-reviewer, test-engineer, security-auditor, web-performance-auditor,
-  accessibility-auditor), 7 checklist references/, evals 26 berkas kasus.
+  accessibility-auditor), references/ berisi **8 berkas** (tabel README mendaftar 7;
+  agent-first-clis.md belum masuk tabel pada commit ini), evals 26 berkas kasus, docs/ 17 berkas,
+  total 26 SKILL.md = 7.595 baris (134–404 baris per skill).
 - Akar praktik disebut penulis: Software Engineering at Google dan engineering practices guide
   Google (Hyrum's Law, Beyonce Rule, piramida tes, Chesterton's Fence, trunk-based, shift left).
 
-## Parameter terukur (untuk demo)
+## Vonis demo lama (2026-12-16)
 
-- Demo = papan alur 6 tahap persis diagram README (urutan, label tahap, perintah), klik tahap →
-  panel prinsip kunci (terjemahan tabel README), ringkasan, chip nama skill asli per tahap, dan
-  gerbang lolos yang bisa dicentang dengan meter 0–6. Empat perintah lintas tahap ditampilkan
-  terpisah. Palet demo sendiri (kertas #ece7da, tinta #191713, aksen merah #b3402a/kuning
-  #f2c94c); repo tidak punya UI web yang ditiru pikselnya. Offline satu file, tanpa CDN.
+Demo lama (11.350 byte, screenshot `lama-desktop.png`) **bukan slop data**: nama skill, tahap,
+perintah, dan prinsipnya nyata dari repo. Tetapi **slop permukaan**: poster "papan alur" palet
+kertas/merah/kuning karangan yang tidak menyerupai permukaan sumber mana pun (repo GitHub/README),
+hanya ringkasan per tahap tanpa detail per skill, tanpa pohon berkas/anatomi/jalur instalasi per
+host, plus meter gerbang centang karangan, dan teks "7 checklist" yang sudah tidak persis.
+Dibangun ulang, bukan dipoles.
+
+## Parameter terukur (untuk demo baru)
+
+- Demo mengikuti permukaan halaman repo GitHub (Primer terang: border #d0d7de, link #0969da,
+  subtle #f6f8fa, radius 6px, font sistem) dengan branding netral: banner "Demo ringkasan CSL",
+  tanpa logo GitHub, dinyatakan bukan halaman resmi.
+- Isi nyata dari clone commit yang sama (`57d90c8`, 2026-12-02): kepala repo + pill
+  Public/MIT/v0.6.19, daftar berkas akar (skills/agents/commands/references/docs/evals/scripts/
+  plugin.json/README/LICENSE) tertaut ke GitHub, sidebar About/Releases/isi paket.
+- Penjelajah `skills/`: 26 skill dengan path, jumlah baris SKILL.md asli, ringkasan ID kata
+  sendiri, "pakai saat", filter 7 tahap (Meta 1, Define 4, Plan 1, Build 7, Verify 2, Review 5,
+  Ship 6) + pencarian; klik membuka detail inline berisi metadata berkas dan heading `##` asli
+  pilihan (anatomi nyata per skill, termasuk pengecualian using-agent-skills tanpa tabel
+  rasionalisasi).
+- Panel README diringkas ID mengikuti struktur asli: diagram siklus ASCII README (MIT), tabel
+  10 perintah + prinsip, Quick Start tab per host dengan perintah persis README + tombol salin,
+  tabel 5 persona, tabel 8 references (dengan catatan selisih README), diagram anatomi,
+  tabel Project Structure, lisensi/tim.
+- Satu berkas offline 44 KB, tanpa CDN; tautan keluar hanya ke repo asli. Screenshot banding di
+  `docs/screenshots/referensi-gelombang1/agent-skills-addyosmani/` (lama-desktop, baru-desktop,
+  baru-mobile 390px, baru-detail-skill, baru-readme).
 
 ## Lisensi
 
@@ -66,13 +90,17 @@ isi SKILL.md repo tidak disalin.
 
 ## Deviasi
 
-- Ringkasan isi skill per tahap diringkas dari tabel README, bukan membaca 26 SKILL.md penuh
-  (satu dibaca awalnya: spec-driven-development, gerbang SPECIFY→PLAN→TASKS→IMPLEMENT).
-- Gerbang centang + meter adalah alat bantu demo, bukan fitur repo.
-- Visual papan alur interpretasi demo atas diagram ASCII README.
+- Ringkasan per skill diringkas dari tabel README + frontmatter/heading tiap SKILL.md yang
+  diinventaris mesin (nama, baris, heading ##); isi penuh 26 SKILL.md tidak dibaca kata per kata.
+- Permukaan GitHub ditiru tata letaknya (Primer) tetapi bukan salinan piksel halaman live:
+  tanpa logo/avatar asli, bintang/fork/watcher tidak ditampilkan karena tidak diverifikasi,
+  topik chip memakai tag katalog CSL, bukan topik GitHub repo.
+- Penjelajah skill + filter/pencarian adalah alat bantu demo; repo aslinya menavigasi lewat
+  folder dan tabel README.
 
 ## Status fidelitas
 
-**1:1 dengan deviasi tercatat** — tahap, perintah, prinsip, dan nama 26 skill persis repo yang
-dibuka; belum terverifikasi penuh karena tidak ada perbandingan screenshot dan paket tidak
-dipasang/diuji pada agen sungguhan.
+"**1:1 dengan deviasi tercatat**" — tahap, perintah, prinsip, nama+baris+heading 26 skill, pohon
+berkas, persona, references, dan perintah instalasi persis repo commit `57d90c8` yang dibuka;
+screenshot demo lama-vs-baru ada, tetapi belum terverifikasi penuh karena tidak ada perbandingan
+piksel terhadap halaman GitHub live dan paket tidak dipasang/diuji pada agen sungguhan.

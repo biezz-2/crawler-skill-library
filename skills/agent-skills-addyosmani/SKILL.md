@@ -52,8 +52,8 @@ Pasang semua sekaligus: `npx skills add addyosmani/agent-skills` (atau `--list` 
    observability-and-instrumentation, shipping-and-launch (checklist + rollback).
 
 Lintas tahap: `/constraints`, `/webperf`, `/a11y`, `/code-simplify`. Meta-skill
-`using-agent-skills` memetakan pekerjaan masuk ke skill yang tepat; 5 persona agen dan 7
-checklist referensi mendukung review khusus.
+`using-agent-skills` memetakan pekerjaan masuk ke skill yang tepat; 5 persona agen dan 8 berkas
+checklist referensi (tabel README mendaftar 7) mendukung review khusus.
 
 ## Anatomi tiap skill
 

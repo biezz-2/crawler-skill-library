@@ -1,9 +1,14 @@
 # Deep Dive — Astra Gallery (GPT-6.3 Astra Library, referensi)
 
 Status fidelitas: **1:1 dengan deviasi tercatat** — struktur, token, dan interaksi galeri
-direkreasi dari parameter terukur analisis 2026-12-15 (`work/ASTRA-ANALYSIS.md`) dan
-diverifikasi ulang ke situs + `data.json` yang sama; isi demo sampel 18 dari 528 item
-(metadata asli, pratinjau gambar gerak orisinal, bukan video penulis). Catatan ketegangan:
+direkreasi dari parameter terukur analisis 2026-12-15 (`work/ASTRA-ANALYSIS.md`);
+isi demo sampel 18 dari 528 item (metadata asli, pratinjau adegan kode orisinal per
+item, bukan video penulis). **Situs referensi mati sejak dicek ulang 2026-12-16**
+(HTTP 402 `DEPLOYMENT_DISABLED`, tanpa arsip Wayback) — banding visual hari ini
+mustahil, fidelitas bertumpu parameter terukur saat situs hidup. Demo dibangun ulang
+gelombang referensi 1 (adegan khas 18/18 item, mosaik 15, batch 48 + sentinel,
+judul kartu dihapus, brand netral); banding lengkap di
+`docs/screenshots/referensi-gelombang1/astra-gallery/BANDING.md`. Catatan ketegangan:
 entri katalog lama melarang menyalin identitas visualnya untuk platform Maringai — larangan
 itu tetap berlaku untuk platform; demo deep-dive ini adalah rekreasi referensi berlabel
 jelas untuk mempelajari polanya, bukan identitas crawler-skill-library.
@@ -15,6 +20,9 @@ jelas untuk mempelajari polanya, bukan identitas crawler-skill-library.
   `data.json` 346.357 byte, `av.json` 954.345 byte (avatar base64). Footer situs:
   "Unofficial gallery of public X posts. Videos and prompts belong to their authors;
   each card links to the original post."
+- [VERIFIED] 2026-12-16 (gelombang referensi 1): situs **mati** — `curl` HTTP 402,
+  `X-Vercel-Error: DEPLOYMENT_DISABLED`, body 78 byte; `data.json` juga 402;
+  Wayback tanpa snapshot. Bukti: `docs/screenshots/referensi-gelombang1/astra-gallery/`.
 - [VERIFIED] 2026-12-15 (deep dive ini): halaman yang sama dibuka ulang — judul "Astra
   Gallery", teks hero dan terminal `codex --model gpt-6.3-astra` sama; `data.json` dibuka
   ulang — `meta.updated = 2026-12-13`, `count = 528`, item teratas sama urutannya
@@ -148,12 +156,13 @@ Naruto, game Spider-Man — IP pihak ketiga + tanpa prompt/bahan), dan entri mod
 ## Deviasi dari 1:1 + alasan
 
 1. Sampel 18/528 item (yang metadata-nya benar-benar terbaca sesi ini + analisis awal);
-   hitungan chip tetap total galeri penuh dan dinyatakan begitu di hero. Batch demo 12
-   (asli 48) menyesuaikan sampel.
+   hitungan chip tetap total galeri penuh dan dinyatakan begitu di hero. Batch 48 +
+   sentinel seperti asli (sampel tampil semua).
 2. Pratinjau canvas orisinal per kategori menggantikan poster sprite + segmen video
    penulis. Alasan lisensi: video/thumbnail milik penulis.
-3. Judul ditampilkan di kartu (aslinya tidak) — perbaikan yang direkomendasikan analisis
-   awal untuk katalog skill, dicatat sebagai deviasi sadar.
+3. Judul kartu kini **tidak** ditampilkan, sama seperti aslinya (demo lama menampilkannya;
+   dihapus di pembangunan ulang 2026-12-16 demi 1:1; rekomendasi judul untuk platform
+   Maringai tetap berlaku di skill, bukan di demo referensi).
 4. Teks UI Bahasa Indonesia; terminal dan prompt kutipan tetap bahasa asli. Popup follow
    tidak direkreasi (gangguan, bukan pola). Logo Codex diganti tile `>_`.
 5. Modal stage menampilkan pratinjau orisinal + tautan postingan asli, bukan memutar

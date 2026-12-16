@@ -36,10 +36,14 @@ iterasi sambil membakar kuota. Jangan tanpa sandbox untuk repo yang tidak boleh 
 4. **Jalankan aman:** `gemini -s -y` (sandbox + YOLO agar tidak berhenti di prompt izin).
 5. **Mulai loop sekali:**
    `/ralph:loop "Build a REST API for todos. When all CRUD endpoints are working and all tests pass with >80% coverage, you're complete." --max-iterations 10 --completion-promise "TASK_COMPLETE"`
-6. **Biarkan hook bekerja.** Tiap akhir turn, hook `AfterAgent` mengevaluasi state di
-   `.gemini/ralph/state.json`; bila belum selesai, turn baru dimulai dengan prompt asli persis
-   dan konteks percakapan sebelumnya dibersihkan. Pekerjaan bertahan di file + riwayat git,
-   jadi agen menilai keadaan nyata, bukan ingatan chat yang ter-compact.
+6. **Biarkan hook bekerja.** Tiap akhir turn, hook `AfterAgent` (`hooks/stop-hook.sh`)
+   mengevaluasi state di `.gemini/ralph/state.json` (field: `active`, `current_iteration`
+   mulai 1, `max_iterations`, `completion_promise` string kosong bila tak diisi,
+   `original_prompt`, `started_at`); bila belum selesai, hook menjawab `decision: deny`
+   dengan `reason` = prompt asli dan `clearContext: true`. Pekerjaan bertahan di file +
+   riwayat git, jadi agen menilai keadaan nyata, bukan ingatan chat yang ter-compact.
+   Urutan cek hook: ghost mismatch → promise → batas iterasi, jadi promise yang keluar di
+   iterasi terakhir tetap menang atas batas.
 7. **Berhenti** saat agen mengeluarkan `<promise>TASK_COMPLETE</promise>`, iterasi mencapai
    `--max-iterations` (bawaan 5), atau Anda menjalankan `/ralph:cancel` (stop + bersihkan
    state). `/ralph:help` menampilkan bantuan.
@@ -63,8 +67,12 @@ iterasi sambil membakar kuota. Jangan tanpa sandbox untuk repo yang tidak boleh 
 - Tanpa completion promise dan batas iterasi, loop tidak punya alasan berhenti.
 - Promise dikeluarkan agen padahal belum benar-benar selesai — kriteria di prompt harus bisa
   dicek mesin (tes), bukan perasaan.
-- Ghost protection membersihkan loop lama saat prompt baru tidak cocok; jangan mengandalkan loop
-  lama lanjut setelah interupsi dan tugas berganti.
+- Ghost protection membersihkan loop lama saat prompt baru tidak cocok (kode tetap mengirim
+  systemMessage peringatan mismatch, tidak sepenuhnya diam-diam seperti klaim README); jangan
+  mengandalkan loop lama lanjut setelah interupsi dan tugas berganti.
+- Flag asing diteruskan verbatim oleh loop.toml, tetapi setup.sh memasukkannya ke
+  `original_prompt` — `--max-time 60` bukan batas waktu, melainkan bagian prompt.
+  `--max-iterations 0` diterima setup lalu loop berhenti sesudah turn pertama.
 - Setelah `gemini extensions uninstall ralph`, entri `includeDirectories` wajib dihapus manual
   dari settings.json, kalau tidak Gemini CLI error saat start.
 - YOLO + tanpa sandbox + tool tak dibatasi = agen bisa push/merusak; ikuti pola keamanan README.

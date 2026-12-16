@@ -20,7 +20,10 @@ description: Mempelajari galeri prompt/skill referensi (contoh Astra Gallery, 52
 
 ## Fakta referensi Astra Gallery [VERIFIED 2026-12-15]
 
-- https://gpt6-3-library.vercel.app/ — galeri **tidak resmi** postingan publik X; footer
+- https://gpt6-3-library.vercel.app/ — galeri **tidak resmi** postingan publik X
+  (**mati sejak dicek 2026-12-16**: HTTP 402 `DEPLOYMENT_DISABLED`, tanpa arsip
+  Wayback; parameter terukur 2026-12-15 di `work/ASTRA-ANALYSIS.md` adalah acuan
+  yang tersisa — jangan klaim banding visual baru); footer
   situs: video dan prompt milik penulisnya masing-masing, tiap kartu menautkan postingan
   asli. HTML statis satu file (CSS/JS inline) + `data.json` runtime.
 - Isi per `meta.updated 2026-12-13`: **528 item, 366 penulis**; Motion 269, Games 165,
@@ -71,6 +74,6 @@ description: Mempelajari galeri prompt/skill referensi (contoh Astra Gallery, 52
 
 ## Sumber
 
-- Referensi: https://gpt6-3-library.vercel.app/ (HTTP 200, data 528 item per 2026-12-13, dicek ulang 2026-12-15).
+- Referensi: https://gpt6-3-library.vercel.app/ (HTTP 200 saat dianalisis 2026-12-15, data 528 item per 2026-12-13; **402 DEPLOYMENT_DISABLED saat dicek ulang 2026-12-16**).
 - Analisis lengkap: `work/ASTRA-ANALYSIS.md`; dossier deep dive + kandidat gelombang kedua: `research/astra-gallery.md`; demo: `demos/astra-gallery/index.html`.
 - Footer referensi menyatakan galeri tidak resmi dan konten milik penulis X masing-masing.

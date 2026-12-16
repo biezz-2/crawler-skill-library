@@ -1,148 +1,237 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Antigravity Skills (rominirani) — galeri contoh 4 level</title>
+<title>Antigravity Skills (rominirani) — 5 skill contoh, 4 level + Gemini CLI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2efe6;color:#20242a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1180px;margin:auto;padding:22px 20px 40px}
 .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6e6656}
 .badge{background:#2a5d8a;color:#fff;padding:6px 12px}
 h1{font-size:clamp(32px,5vw,54px);line-height:1.03;margin:18px 0 8px;letter-spacing:-.02em;max-width:17em}h1 em{color:#2a5d8a;font-style:normal}
-.lede{font-size:16.5px;line-height:1.55;max-width:56em;margin:0 0 16px}.lede code{font:600 13.5px ui-monospace,monospace;background:#e0d9c4;padding:1px 6px}
+.lede{font-size:16.5px;line-height:1.55;max-width:58em;margin:0 0 14px}.lede code{font:600 13.5px ui-monospace,monospace;background:#e0d9c4;padding:1px 6px}
+.bukti{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font:12px ui-monospace,monospace}
+.bukti span{border:1px solid #c9bfa4;background:#fffdf4;padding:6px 10px}.bukti b{color:#2a5d8a}
 .filters{display:flex;flex-wrap:wrap;gap:8px;border-top:2px solid #20242a;border-bottom:1px solid #c9bfa4;padding:12px 0}
-button{font:700 13px system-ui,sans-serif;padding:9px 14px;border:1.5px solid #20242a;background:#fffdf4;cursor:pointer}
+button{font:700 13px system-ui,sans-serif;padding:9px 14px;border:1.5px solid #20242a;background:#fffdf4;cursor:pointer;color:#20242a}
 button:hover,button.on{background:#2a5d8a;color:#fff;border-color:#2a5d8a}
-.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.95fr);gap:16px;margin-top:16px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.95fr);gap:16px;margin-top:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px;align-content:start}
-.card{text-align:left;border:1.5px solid #20242a;background:#fffdf4;padding:15px;cursor:pointer;font:inherit;width:100%}
-.card{transition:transform .16s ease,box-shadow .16s ease}.card:hover{box-shadow:5px 5px 0 #cfc5a8;transform:translate(-2px,-2px)}.card.on{box-shadow:5px 5px 0 #2a5d8a;border-color:#2a5d8a;background:#e8eff5;color:#20242a}
+.card{text-align:left;border:1.5px solid #20242a;background:#fffdf4;padding:15px;cursor:pointer;font:inherit;width:100%;transition:transform .16s ease,box-shadow .16s ease}
+.card:hover{box-shadow:5px 5px 0 #cfc5a8;transform:translate(-2px,-2px)}
+.card.on{box-shadow:5px 5px 0 #2a5d8a;border-color:#2a5d8a;background:#e8eff5;color:#20242a}
 .card .lvl{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#b3402a}
 .card h2{margin:5px 0 3px;font:700 16px ui-monospace,monospace;word-break:break-word}
 .card .konsep{font-weight:700;font-size:13.5px;color:#2a5d8a}
 .card p{margin:7px 0 0;font-size:13.5px;line-height:1.5;color:#4a463c}
 .card .files{margin-top:10px;font:11.5px ui-monospace,monospace;color:#6e6656}
 .panel{background:#20242a;color:#f2efe6;padding:18px;border:2px solid #20242a;align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}
-.panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c}
+.panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c;margin-top:14px}
+.panel .k:first-child{margin-top:0}
 .panel h2{margin:5px 0 3px;font:700 21px ui-monospace,monospace;word-break:break-word}
 .panel p{line-height:1.55;color:#d8d2c0;font-size:14px}
-.tree{background:#14171c;font:12.5px/1.8 ui-monospace,monospace;padding:12px 14px;white-space:pre-wrap;color:#cfe0ef;margin:12px 0}
+.panel .desc{border-left:3px solid #e8b64c;padding:2px 0 2px 10px;font-size:13px;color:#cfe0ef}
+.panel .desc code{color:#e8b64c}
+.tree{background:#14171c;font:12.5px/1.8 ui-monospace,monospace;padding:12px 14px;white-space:pre-wrap;color:#cfe0ef;margin:8px 0}
 .tree b{color:#e8b64c}
 .panel ol{margin:8px 0;padding-left:20px;line-height:1.65;font-size:13.5px;color:#d8d2c0}
 .panel code{font:12px ui-monospace,monospace;color:#9fd0a8}
-.play{margin-top:14px;border-top:1px solid #3a414c;padding-top:12px}
+.play{margin-top:14px;border-top:1px solid #3a414c;padding-top:4px}
 .play label{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.14em;color:#e8b64c;margin:10px 0 4px}
 .play input,.play select,.play textarea{width:100%;background:#14171c;border:1px solid #3a414c;color:#f2efe6;padding:8px 10px;font:13px ui-monospace,monospace}
-.play .out{background:#0e2a16;border:1px solid #2e6b3e;color:#b9f0c4;font:12.5px/1.7 ui-monospace,monospace;padding:10px 12px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.play .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.play .row button{padding:6px 10px;font-size:12px;background:#14171c;color:#cfe0ef;border-color:#3a414c}
+.play .row button:hover{background:#2a5d8a;color:#fff}
+.play .out{background:#0e2a16;border:1px solid #2e6b3e;color:#b9f0c4;font:12.5px/1.7 ui-monospace,monospace;padding:10px 12px;margin-top:10px;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
 .play .out.err{background:#33150f;border-color:#8a3a26;color:#ffc4ae}
-.play button{margin-top:10px;background:#e8b64c;border-color:#e8b64c;color:#20242a}
-.play button:hover{background:#f2efe6;border-color:#f2efe6;color:#20242a}
+.play .out.netral{background:#14171c;border-color:#3a414c;color:#cfe0ef}
+.play .note{font-size:12.5px;color:#a89f88;line-height:1.55}
+.play>button{margin-top:10px;background:#e8b64c;border-color:#e8b64c;color:#20242a}
+.play>button:hover{background:#f2efe6;border-color:#f2efe6;color:#20242a}
 .stairs{display:flex;align-items:flex-end;gap:6px;margin:18px 0 0}
 .stair{flex:1;background:#2a5d8a;color:#fff;padding:8px 10px;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
 .stair:nth-child(1){height:34px;opacity:.55}.stair:nth-child(2){height:52px;opacity:.7}
 .stair:nth-child(3){height:70px;opacity:.85}.stair:nth-child(4){height:88px}
 .stair span{display:block;font-weight:400;letter-spacing:0;font-size:11.5px;margin-top:2px}
 footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6e6656;border-top:1px solid #c9bfa4;padding-top:12px}
+footer a{color:#2a5d8a}
 :focus-visible{outline:3px solid #b3402a;outline-offset:2px}
-@media(max-width:880px){.stage{grid-template-columns:1fr}.panel{position:static}.stairs{flex-wrap:wrap}.stair{flex-basis:45%}}
+@media(max-width:880px){.stage{grid-template-columns:1fr}.panel{position:static;max-height:none}.stairs{flex-wrap:wrap}.stair{flex-basis:45%}}
 </style></head><body><div class="wrap">
-<header class="top"><span>rominirani/antigravity-skills · Apache 2.0 (README)</span><span class="badge">Referensi · contoh skill</span></header>
+<header class="top"><span>rominirani/antigravity-skills · Apache 2.0 menurut README</span><span class="badge">Referensi · contoh skill</span></header>
 <h1>Belajar skill Antigravity, <em>satu level</em> dalam satu waktu.</h1>
-<p class="lede">Repo contoh Romin Irani menunjukkan pola “Agentic Command”: permintaan bahasa alami diarahkan ke instruksi, tool, dan konteks khusus. Empat skill tutorial naik bertahap dari routing murni sampai delegasi ke skrip deterministik, ditambah satu skill Gemini CLI. Saring kategorinya, klik kartunya untuk melihat struktur folder aslinya.</p>
+<p class="lede">Repo contoh Romin Irani menunjukkan pola “Agentic Command”: permintaan bahasa alami diarahkan ke instruksi, tool, dan konteks khusus. Empat skill di <code>skills_tutorial/</code> naik bertahap dari routing prompt murni sampai delegasi ke skrip deterministik, ditambah satu skill alur kerja Gemini CLI. Klik kartunya: struktur folder, pemicu frontmatter, dan aturan aslinya bisa dicoba di panel.</p>
+<div class="bukti"><span>commit <b>731acca</b> · 2026-06-27</span><span><b>5</b> skill · <b>13</b> berkas isi (+ .DS_Store)</span><span>tanpa berkas <b>LICENSE</b> terpisah</span><span>playground = port aturan tertulis, bukan agen asli</span></div>
 <div class="filters" id="filters" aria-label="Filter kategori skill"></div>
 <div class="stage"><div class="grid" id="grid"></div>
 <aside class="panel" aria-live="polite"><div class="k" id="p-k"></div><h2 id="p-t"></h2><p id="p-d"></p>
+<div class="k">description frontmatter (pemicu routing)</div><p class="desc" id="p-desc"></p>
 <div class="k">Struktur folder di repo</div><div class="tree" id="p-tree"></div>
 <div class="k">Cara kerja singkat</div><ol id="p-steps"></ol>
-<p id="p-install"></p><div class="play"><div class="k">Coba sendiri · aturan deterministik skill ini</div><div id="p-play"></div></div></aside></div>
+<p id="p-install"></p><div class="play"><div class="k">Coba sendiri · aturan asli skill ini</div><div id="p-play"></div></div></aside></div>
 <div class="stairs" aria-hidden="true">
 <div class="stair">LEVEL 1<span>Basic Routing — prompt saja</span></div>
 <div class="stair">LEVEL 2<span>Asset Utilization — baca template</span></div>
 <div class="stair">LEVEL 3<span>Few-Shot — belajar dari contoh</span></div>
 <div class="stair">LEVEL 4<span>Tool Use — skrip deterministik</span></div></div>
-<footer>Cara pakai dari README: clone repo, salin folder skill dari <b>skills_tutorial/</b> ke <code>.agent/skills/</code> workspace atau <code>~/.gemini/antigravity/skills/</code> global, lalu restart sesi agen. Pendampingnya: blog tutorial Medium dan codelab “Getting started with Antigravity Skills” dari Google. Repo tidak memuat berkas LICENSE terpisah; README menyatakan Apache 2.0. Sumber: github.com/rominirani/antigravity-skills.</footer>
+<footer>Cara pakai dari README: clone repo, salin folder skill dari <b>skills_tutorial/</b> ke <code>.agent/skills/</code> workspace atau <code>~/.gemini/antigravity/skills/</code> global, lalu restart sesi agen. Jalur pasang <b>always-verify-gcp</b> tidak dinyatakan di repo. Pendamping resmi dari README: <a href="https://medium.com/google-cloud/tutorial-getting-started-with-antigravity-skills-864041811e0d">blog tutorial Medium</a>, <a href="https://codelabs.developers.google.com/getting-started-with-antigravity-skills?hl=en#0">codelab Google</a>, dan <a href="https://github.com/rominirani/google-antigravity-community-hub">Community Hub</a>. README menyatakan Apache 2.0 tanpa berkas LICENSE terpisah. Ringkasan Bahasa Indonesia kata sendiri; nama, format, pesan error, dan contoh emas dikutip seperlunya sebagai fakta. Sumber: <a href="https://github.com/rominirani/antigravity-skills">github.com/rominirani/antigravity-skills</a> (Romin Irani).</footer>
 </div>
 <script>
 const SKILLS=[
-{id:'git',name:'git-commit-formatter',lvl:'Level 1 · Basic Routing',cat:'routing',konsep:'Prompt engineering murni',
-d:'Mencegat permintaan “commit” dan memformat pesannya menurut spesifikasi Conventional Commits: <type>[scope]: <description>, delapan tipe yang diizinkan (feat, fix, docs, style, refactor, perf, test, chore), deskripsi imperatif, footer BREAKING CHANGE bila perlu.',
+{id:'git',name:'git-commit-formatter',lvl:'Level 1 · Basic Routing',cat:'routing',konsep:'Prompt engineering murni',baris:'SKILL.md saja · 30 baris',
+d:'Mencegat permintaan “commit” dan memformat pesannya menurut Conventional Commits: <type>[scope opsional]: <description>, delapan tipe yang diizinkan, deskripsi imperatif, footer BREAKING CHANGE: bila ada perubahan yang mematahkan kompatibilitas.',
+desc:'Formats git commit messages according to Conventional Commits specification. Use this when the user asks to commit changes or write a commit message.',
 tree:'skills_tutorial/\n└─ <b>git-commit-formatter/</b>\n   └─ SKILL.md',
-steps:['Analisis perubahan, tentukan type utama.','Tentukan scope bila ada (komponen/file).','Tulis deskripsi imperatif, mis. feat(auth): implement login with google.']},
-{id:'lic',name:'license-header-adder',lvl:'Level 2 · Asset Utilization',cat:'aset',konsep:'Memuat sumber daya statis',
-d:'Menambah header lisensi Apache 2.0 standar ke file sumber baru dengan membaca template dari folder resources/, lalu menyesuaikan sintaks komentarnya per bahasa: /* */ untuk C-style, # untuk Python/Shell/YAML, <!-- --> untuk HTML/XML.',
+steps:['Analisis perubahan, tentukan type utama dari 8 tipe.','Tentukan scope bila ada (komponen/file).','Deskripsi imperatif: “add feature”, bukan “added feature”. Contoh repo: feat(auth): implement login with google.','Breaking change → footer diawali BREAKING CHANGE:.']},
+{id:'lic',name:'license-header-adder',lvl:'Level 2 · Asset Utilization',cat:'aset',konsep:'Memuat sumber daya statis',baris:'SKILL.md 37 baris + resources/ 15 baris',
+d:'Menambah header lisensi Apache 2.0 ke file sumber baru (.py, .java, .js, .ts, .go, …) dengan membaca template dari resources/ lebih dulu — teks baku disimpan sebagai aset, bukan dihafal model. Placeholder template aslinya “Copyright (c) 2026 MyCompany LLC”, wajib diganti nama pemilikmu.',
+desc:'Adds the standard open-source license header to new source files. Use involves creating new code files that require copyright attribution.',
 tree:'skills_tutorial/\n└─ <b>license-header-adder/</b>\n   ├─ SKILL.md\n   └─ resources/\n      └─ HEADER_TEMPLATE.txt',
-steps:['Baca resources/HEADER_TEMPLATE.txt lebih dulu.','Prepend template ke file target.','Ubah sintaks komentar sesuai bahasa file.']},
-{id:'json',name:'json-to-pydantic',lvl:'Level 3 · Few-Shot Learning',cat:'fewshot',konsep:'Belajar dari contoh emas',
-d:'Mengubah JSON jadi model Pydantic bertipe kuat dengan meniru pasangan contoh input→output di examples/, bukan instruksi rumit. Objek bersarang seperti preferences diekstrak jadi sub-class sendiri; field yang bisa null jadi Optional dengan default None.',
+steps:['Baca resources/HEADER_TEMPLATE.txt (pseudocode view_file di SKILL.md).','Prepend isi template ke file target.','Sesuaikan sintaks komentar: /* */ dipertahankan untuk Java/JS/TS/C++, # untuk Python/Shell/YAML, <!-- --> untuk HTML/XML.']},
+{id:'json',name:'json-to-pydantic',lvl:'Level 3 · Few-Shot Learning',cat:'fewshot',konsep:'Belajar dari contoh emas',baris:'SKILL.md 30 baris + examples/ 13+14 baris',
+d:'Mengubah JSON jadi model Pydantic bertipe kuat dengan meniru pasangan contoh input→output di examples/, bukan instruksi rumit. Objek bersarang seperti preferences diekstrak jadi sub-class sendiri; field yang bisa hilang/null diberi default None; class PascalCase; List dan Optional dari typing.',
+desc:'Converts JSON data snippets into Python Pydantic data models.',
 tree:'skills_tutorial/\n└─ <b>json-to-pydantic/</b>\n   ├─ SKILL.md\n   └─ examples/\n      ├─ input_data.json\n      └─ output_model.py',
-steps:['Analisis objek JSON yang diberikan.','Infer tipe: string→str, number→int/float, boolean→bool, array→List, null→Optional.','Ikuti struktur examples/, class PascalCase.']},
-{id:'db',name:'database-schema-validator',lvl:'Level 4 · Tool Use & Validation',cat:'tool',konsep:'Delegasi ke skrip deterministik',
-d:'Memvalidasi file skema SQL terhadap kebijakan keamanan dan penamaan dengan menjalankan skrip Python — bukan membaca manual, karena aturannya kompleks dan mudah terlewat mata. Kebijakan: tanpa DROP TABLE, nama tabel snake_case, tiap tabel wajib kolom id PRIMARY KEY.',
+steps:['Analisis objek JSON yang diberikan.','Infer tipe: string→str, number→int/float, boolean→bool, array→List[Type], null→Optional[Type], objek bersarang→sub-class.','Ikuti bentuk examples/: class PascalCase, default None untuk yang bisa null/hilang.']},
+{id:'db',name:'database-schema-validator',lvl:'Level 4 · Tool Use & Validation',cat:'tool',konsep:'Delegasi ke skrip deterministik',baris:'SKILL.md 27 baris + scripts/ 54 baris',
+d:'Memvalidasi file skema SQL terhadap kebijakan keamanan dan penamaan dengan menjalankan skrip Python — SKILL.md melarang membaca manual karena aturannya mudah terlewat mata. Kebijakan: tanpa DROP TABLE, nama tabel snake_case, tiap tabel wajib kolom id PRIMARY KEY.',
+desc:'Validates SQL schema files for compliance with internal safety and naming policies.',
 tree:'skills_tutorial/\n└─ <b>database-schema-validator/</b>\n   ├─ SKILL.md\n   └─ scripts/\n      └─ validate_schema.py',
-steps:['Jalankan: python scripts/validate_schema.py <file.sql>','Exit code 0 → skema aman, laporkan baik.','Exit code 1 → laporkan pesan error persis + usulan perbaikan.']},
-{id:'gcp',name:'always-verify-gcp',lvl:'Gemini CLI · V3',cat:'gcp',konsep:'Verifikasi sebelum eksekusi',
-d:'Skill alur kerja untuk semua tugas pengelolaan resource Google Cloud: pilih CLI yang tepat (gcloud, bq, gsutil), verifikasi perintah ke dokumentasi resmi terbaru lewat Developer Knowledge MCP Server, tanyakan parameter yang kurang, dry-run bila tersedia, minta persetujuan eksplisit, baru eksekusi.',
+steps:['Jangan baca file manual untuk mencari error.','Jalankan: python scripts/validate_schema.py <path_file_sql>','Exit code 0 → sampaikan skema terlihat baik.','Exit code 1 → laporkan pesan error persis dari skrip + usulan perbaikan.']},
+{id:'gcp',name:'always-verify-gcp',lvl:'Gemini CLI · V3',cat:'gcp',konsep:'Verifikasi sebelum eksekusi',baris:'SKILL.md 54 baris + README 82 + references/ 25+36',
+d:'Skill alur kerja 8 langkah untuk semua tugas pengelolaan resource Google Cloud (create/delete/modify): pilih CLI yang tepat dari references/, verifikasi perintah ke dokumentasi resmi terbaru lewat Developer Knowledge MCP Server, tanyakan parameter yang kurang, dry-run bila tersedia, minta persetujuan eksplisit kedua, baru eksekusi, lalu diagnosis error dari playbook. Prinsip README-nya: “Trust but Verify”.',
+desc:'A workflow skill for all Google Cloud resource management tasks (create, delete, modify). … commands are verified against the latest official documentation before execution.',
 tree:'gemini-cli-skills/\n└─ <b>always-verify-gcp/</b>\n   ├─ SKILL.md\n   ├─ README.md\n   └─ references/\n      ├─ tool_selection_guide.md\n      └─ error_handling_playbook.md',
-steps:['Pilih tool dari references/tool_selection_guide.md.','Verifikasi perintah via MCP search_documents, --help untuk presisi.','Dry-run + tampilkan dampak, minta persetujuan kedua.','Eksekusi, laporkan hasil; error didiagnosis dari playbook.']}];
+steps:['1–2. Pilih tool dari references/tool_selection_guide.md, tentukan perintah spesifiknya.','3. Verifikasi via MCP search_documents; --help untuk presisi sintaks/flag.','4–5. Parameter kurang → ask_user; rakit perintah final.','6. Dry-run bila didukung, tampilkan dampak, minta persetujuan eksplisit kedua.','7. Eksekusi via run_shell_command, laporkan hasil.','8. Gagal → diagnosis dari references/error_handling_playbook.md, bukan sekadar meneruskan error.']}];
 const CATS=[['semua','Semua (5)'],['routing','Level 1 · Routing'],['aset','Level 2 · Aset'],['fewshot','Level 3 · Few-shot'],['tool','Level 4 · Tool'],['gcp','Gemini CLI']];
-const grid=document.getElementById('grid'),filters=document.getElementById('filters');let cur='git';
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');let cur='db';
 CATS.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.cat=id;
 if(id==='semua')b.classList.add('on');b.addEventListener('click',()=>{
 document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));render(id)});filters.append(b)});
 function render(cat){grid.innerHTML='';SKILLS.filter(s=>cat==='semua'||s.cat===cat).forEach(s=>{
 const c=document.createElement('button');c.className='card'+(s.id===cur?' on':'');c.dataset.id=s.id;
-c.innerHTML='<span class="lvl">'+s.lvl+'</span><h2>'+s.name+'</h2><span class="konsep">'+s.konsep+'</span><p>'+s.d.split('.')[0]+'.</p><div class="files">SKILL.md'+(s.id==='lic'?' + resources/':s.id==='json'?' + examples/':s.id==='db'?' + scripts/':s.id==='gcp'?' + references/':' saja')+'</div>';
+c.innerHTML='<span class="lvl">'+s.lvl+'</span><h2>'+s.name+'</h2><span class="konsep">'+s.konsep+'</span><p>'+s.d.split('.')[0].replace(/</g,'&lt;')+'.</p><div class="files">'+s.baris+'</div>';
 c.addEventListener('click',()=>select(s.id));grid.append(c)})}
 function select(id){cur=id;const s=SKILLS.find(x=>x.id===id);
 document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
 document.getElementById('p-k').textContent=s.lvl+' · '+s.konsep;
 document.getElementById('p-t').textContent=s.name;
 document.getElementById('p-d').textContent=s.d;
+document.getElementById('p-desc').innerHTML='<code>description:</code> '+s.desc;
 document.getElementById('p-tree').innerHTML=s.tree;
 document.getElementById('p-steps').innerHTML=s.steps.map(x=>'<li>'+x+'</li>').join('');
-playground(id);
-document.getElementById('p-install').innerHTML='Pasang: salin folder ini ke <code>.agent/skills/</code> (workspace) atau <code>~/.gemini/antigravity/skills/</code> (global), lalu restart sesi agen.'}
+document.getElementById('p-install').innerHTML=id==='gcp'
+ ?'Pasang: repo tidak menyatakan jalur pasang skill Gemini CLI ini; README hanya memberi jalur untuk <code>skills_tutorial/</code>.'
+ :'Pasang: salin folder ini ke <code>.agent/skills/</code> (workspace) atau <code>~/.gemini/antigravity/skills/</code> (global), lalu restart sesi agen.';
+playground(id);}
 
-const escH=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function playground(id){
  const el=document.getElementById('p-play');
- if(id==='git'){el.innerHTML=`<label>TYPE (8 tipe diizinkan)</label><select id="pg-type">${['feat','fix','docs','style','refactor','perf','test','chore'].map(t=>`<option>${t}</option>`).join('')}</select>
- <label>SCOPE (opsional)</label><input id="pg-scope" value="auth">
- <label>DESKRIPSI IMPERATIF</label><input id="pg-desc" value="implement login with google">
- <div class="out" id="pg-out"></div>`;
-  const upd=()=>{const ty=el.querySelector('#pg-type').value,sc=el.querySelector('#pg-scope').value.trim(),de=el.querySelector('#pg-desc').value.trim();
-   const bad=/^(added|fixed|changed|updated|implemented)\b/i.test(de);
-   el.querySelector('#pg-out').textContent=ty+(sc?'('+sc+')':'')+': '+(de||'…')+(bad?'\n⚠ deskripsi harus imperatif (add/fix/implement), bukan past tense':'');
+ if(id==='git'){
+  const TYPES=[['feat','fitur baru'],['fix','perbaikan bug'],['docs','hanya dokumentasi'],['style','tanpa mengubah makna kode (spasi, format)'],['refactor','bukan fix, bukan fitur'],['perf','perbaikan performa'],['test','menambah/memperbaiki tes'],['chore','build/tool bantu, mis. generate dokumentasi']];
+  el.innerHTML=`<label>TYPE — 8 TIPE DIIZINKAN SKILL.MD</label><select id="pg-type">${TYPES.map(([t,m])=>`<option value="${t}">${t} — ${m}</option>`).join('')}</select>
+  <label>SCOPE (OPSIONAL)</label><input id="pg-scope" value="auth">
+  <label>DESKRIPSI IMPERATIF</label><input id="pg-desc" value="implement login with google">
+  <label><input type="checkbox" id="pg-break" style="width:auto"> ADA BREAKING CHANGE</label>
+  <input id="pg-foot" value="token lama tidak lagi diterima" disabled>
+  <div class="out" id="pg-out"></div><p class="note">Peringatan past-tense di bawah heuristik demo; SKILL.md hanya memerintahkan mood imperatif.</p>`;
+  const upd=()=>{const ty=el.querySelector('#pg-type').value,sc=el.querySelector('#pg-scope').value.trim(),
+   de=el.querySelector('#pg-desc').value.trim(),br=el.querySelector('#pg-break').checked;
+   el.querySelector('#pg-foot').disabled=!br;
+   const bad=/^(added|fixed|changed|updated|implemented|removed)\b/i.test(de);
+   el.querySelector('#pg-out').textContent=ty+(sc?'('+sc+')':'')+': '+(de||'…')
+    +(br?'\n\nBREAKING CHANGE: '+el.querySelector('#pg-foot').value.trim():'')
+    +(bad?'\n⚠ deskripsi harus imperatif (“add feature”), bukan “added feature”':'');
    el.querySelector('#pg-out').className='out'+(bad?' err':'');};
   el.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',upd));upd();}
- else if(id==='lic'){el.innerHTML=`<label>BAHASA FILE BARU</label><select id="pg-lang"><option value="c">TypeScript / Java / C</option><option value="hash">Python / Shell / YAML</option><option value="html">HTML / XML</option></select><div class="out" id="pg-out"></div>`;
+ else if(id==='lic'){
+  const LINES=['Copyright (c) 2026 MyCompany LLC','','Licensed under the Apache License, Version 2.0 (the "License");','you may not use this file except in compliance with the License.','You may obtain a copy of the License at','','    http://www.apache.org/licenses/LICENSE-2.0','','Unless required by applicable law or agreed to in writing, software','distributed under the License is distributed on an "AS IS" BASIS,','WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.','See the License for the specific language governing permissions and','limitations under the License.'];
+  el.innerHTML=`<label>SINTAKS KOMENTAR BAHASA FILE BARU</label><select id="pg-lang">
+   <option value="c">Java / JS / TS / C++ — blok /* */ dipertahankan</option>
+   <option value="hash">Python / Shell / YAML — diubah ke #</option>
+   <option value="html">HTML / XML — diubah ke &lt;!-- --&gt;</option></select>
+   <div class="out netral" id="pg-out"></div>
+   <p class="note">Isi persis resources/HEADER_TEMPLATE.txt (boilerplate Apache 2.0); hanya pembungkus komentarnya yang diganti sesuai SKILL.md. “MyCompany LLC” placeholder contoh — ganti sebelum pakai.</p>`;
   const upd=()=>{const v=el.querySelector('#pg-lang').value;
-   const body=['Copyright 2026 The Authors','Licensed under the Apache License, Version 2.0'];
-   el.querySelector('#pg-out').textContent=v==='c'?'/*\n * '+body.join('\n * ')+'\n */':v==='hash'?body.map(l=>'# '+l).join('\n'):'<!--\n  '+body.join('\n  ')+'\n-->';};
+   el.querySelector('#pg-out').textContent=
+    v==='c'?'/*\n'+LINES.map(l=>' *'+(l?' '+l:'')).join('\n')+'\n */':
+    v==='hash'?LINES.map(l=>'#'+(l?' '+l:'')).join('\n'):
+    '<!--\n'+LINES.map(l=>'  '+l).join('\n')+'\n-->';};
   el.querySelector('select').addEventListener('input',upd);upd();}
- else if(id==='json'){el.innerHTML=`<label>JSON MASUKAN</label><textarea id="pg-json" rows="5">{"name":"Rani","age":31,"email":null,"preferences":{"theme":"dark"}}</textarea><div class="out" id="pg-out"></div>`;
-  const upd=()=>{let o;try{o=JSON.parse(el.querySelector('#pg-json').value)}catch(e){el.querySelector('#pg-out').textContent='JSON tidak valid: '+e.message;el.querySelector('#pg-out').className='out err';return}
-   const lines=['from pydantic import BaseModel','from typing import Optional',''];
-   const cls=(name,obj)=>{const sub=[];
-    for(const[k,v]of Object.entries(obj))if(v&&typeof v==='object'&&!Array.isArray(v))sub.push([k[0].toUpperCase()+k.slice(1),v]);
-    sub.forEach(([n,v])=>cls(n,v));
-    lines.push('class '+name+'(BaseModel):');
-    for(const[k,v]of Object.entries(obj)){
-     const ty=v===null?'Optional[str] = None':Array.isArray(v)?'list':typeof v==='object'?k[0].toUpperCase()+k.slice(1):typeof v==='number'?(Number.isInteger(v)?'int':'float'):typeof v==='boolean'?'bool':'str';
-     lines.push('    '+k+': '+ty);}lines.push('');};
-   cls('User',o);el.querySelector('#pg-out').textContent=lines.join('\n').trim();el.querySelector('#pg-out').className='out';};
-  el.querySelector('textarea').addEventListener('input',upd);upd();}
- else if(id==='db'){el.innerHTML=`<label>SKEMA SQL</label><textarea id="pg-sql" rows="5">CREATE TABLE users (id INT PRIMARY KEY, email TEXT);
-DROP TABLE audit_log;</textarea><button type="button" id="pg-run">Jalankan validate_schema.py (simulasi aturan)</button><div class="out" id="pg-out">belum dijalankan</div>`;
-  el.querySelector('#pg-run').addEventListener('click',()=>{const sql=el.querySelector('#pg-sql').value,errs=[];
-   if(/\bDROP\s+TABLE\b/i.test(sql))errs.push('ERROR: DROP TABLE dilarang kebijakan keamanan');
-   for(const m of sql.matchAll(/CREATE\s+TABLE\s+([A-Za-z0-9_]+)\s*\(([^;]*?)\)/gi)){
-    if(!/^[a-z][a-z0-9_]*$/.test(m[1]))errs.push('ERROR: tabel "'+m[1]+'" bukan snake_case');
-    if(!/\bid\b[^,]*PRIMARY\s+KEY/i.test(m[2]))errs.push('ERROR: tabel "'+m[1]+'" wajib kolom id PRIMARY KEY');}
+ else if(id==='json'){
+  const GOLD_IN='{\n    "user_id": 12345,\n    "username": "jdoe_88",\n    "is_active": true,\n    "preferences": {\n        "theme": "dark",\n        "notifications": ["email", "push"]\n    },\n    "last_login": "2024-03-15T10:30:00Z",\n    "meta_tags": null\n}';
+  const GOLD_OUT='from pydantic import BaseModel, Field\nfrom typing import List, Optional\n\nclass Preferences(BaseModel):\n    theme: str\n    notifications: List[str]\n\nclass User(BaseModel):\n    user_id: int\n    username: str\n    is_active: bool\n    preferences: Preferences\n    last_login: Optional[str] = None\n    meta_tags: Optional[List[str]] = None';
+  el.innerHTML=`<label>JSON MASUKAN — AWALNYA CONTOH EMAS examples/input_data.json</label><textarea id="pg-json" rows="9"></textarea>
+   <div class="out netral" id="pg-out"></div>
+   <div class="row"><button type="button" id="pg-gold">Bandingkan output emas examples/output_model.py</button></div>
+   <div class="out" id="pg-goldout" hidden></div>
+   <p class="note">Konverter demo menerapkan aturan tertulis SKILL.md saja. Pada contoh emas hasilnya beda 3 hal dari output_model.py: impor Field (tidak terpakai di contoh), last_login jadi Optional[str]=None, meta_tags jadi Optional[List[str]]=None — dua yang terakhir tidak bisa ditebak dari JSON-nya; justru itu gunanya pasangan few-shot.</p>`;
+  el.querySelector('#pg-json').value=GOLD_IN;
+  const pascal=k=>k.split(/[^A-Za-z0-9]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join('')||'Model';
+  const upd=()=>{let o;const out=el.querySelector('#pg-out');
+   try{o=JSON.parse(el.querySelector('#pg-json').value)}catch(e){out.textContent='JSON tidak valid: '+e.message;out.className='out err';return}
+   if(!o||typeof o!=='object'||Array.isArray(o)){out.textContent='Masukan harus objek JSON.';out.className='out err';return}
+   const classes=[];let needList=false,needOpt=false;
+   const typeOf=(k,v)=>{
+    if(v===null){needOpt=true;return'Optional[str] = None'}
+    if(Array.isArray(v)){needList=true;const e=v.find(x=>x!==null);return'List['+(e===undefined?'str':typeOf(k,e).replace(/ = None$/,''))+']'}
+    if(typeof v==='object')return pascal(k);
+    if(typeof v==='boolean')return'bool';
+    if(typeof v==='number')return Number.isInteger(v)?'int':'float';
+    return'str';};
+   const cls=(name,obj)=>{for(const[k,v]of Object.entries(obj))
+     if(v&&typeof v==='object'&&!Array.isArray(v))cls(pascal(k),v);
+    classes.push('class '+name+'(BaseModel):\n'+Object.entries(obj).map(([k,v])=>'    '+k+': '+typeOf(k,v)).join('\n'));};
+   cls('User',o);
+   const typing=[needList?'List':null,needOpt?'Optional':null].filter(Boolean);
+   out.textContent='from pydantic import BaseModel'+(typing.length?'\nfrom typing import '+typing.join(', '):'')+'\n\n'+classes.join('\n\n');
+   out.className='out netral';};
+  el.querySelector('textarea').addEventListener('input',upd);upd();
+  el.querySelector('#pg-gold').addEventListener('click',()=>{const g=el.querySelector('#pg-goldout');
+   g.hidden=!g.hidden;g.textContent=GOLD_OUT;});}
+ else if(id==='db'){
+  const PRESETS={
+   lolos:'CREATE TABLE users (\n    id INT PRIMARY KEY,\n    email TEXT\n);',
+   drop:'CREATE TABLE users (\n    id INT PRIMARY KEY,\n    email TEXT\n);\nDROP TABLE audit_log;',
+   snake:'CREATE TABLE UserAccounts (\n    id INT PRIMARY KEY\n);',
+   pk:'CREATE TABLE sessions (\n    token TEXT,\n    user_id INT\n);'};
+  el.innerHTML=`<label>ISI FILE SKEMA SQL</label><textarea id="pg-sql" rows="6"></textarea>
+   <div class="row">${[['lolos','Lolos'],['drop','Ada DROP TABLE'],['snake','Bukan snake_case'],['pk','Tanpa id PRIMARY KEY']].map(([k,l])=>`<button type="button" data-preset="${k}">${l}</button>`).join('')}</div>
+   <button type="button" id="pg-run">Jalankan port validate_schema.py</button><div class="out" id="pg-out"></div>
+   <p class="note">Port JS baris-per-baris dari scripts/validate_schema.py: regex dan pesan error Inggrisnya persis skrip asli, skrip Python-nya tidak dijalankan di browser. Batas regex asli ikut terbawa: CREATE TABLE tanpa penutup “);” tidak terdeteksi, dan tulisan DROP TABLE di komentar pun kena.</p>`;
+  const ta=el.querySelector('#pg-sql');ta.value=PRESETS.drop;
+  const run=()=>{const sql=ta.value,errs=[];
+   if(/DROP TABLE/i.test(sql))errs.push("ERROR: 'DROP TABLE' statements are forbidden.");
+   for(const m of sql.matchAll(/CREATE TABLE\s+(\w+)\s*\((.*?)\);/gis)){
+    if(!/^[a-z][a-z0-9_]*$/.test(m[1]))errs.push("ERROR: Table '"+m[1]+"' must be snake_case.");
+    if(!/\bid\b.*PRIMARY KEY/i.test(m[2]))errs.push("ERROR: Table '"+m[1]+"' is missing a primary key named 'id'.");}
    const out=el.querySelector('#pg-out');
-   out.textContent=errs.length?'exit code 1\n'+errs.join('\n'):'exit code 0 — skema aman';
-   out.className='out'+(errs.length?' err':'');});}
- else{el.innerHTML=`<label>PERMINTAAN GCP</label><input id="pg-gcp" value="hapus bucket lama di project saya"><button type="button" id="pg-run">Jalankan alur always-verify-gcp</button><div class="out" id="pg-out">belum dijalankan</div>`;
-  el.querySelector('#pg-run').addEventListener('click',()=>{const q=el.querySelector('#pg-gcp').value;
-   el.querySelector('#pg-out').textContent='1. Tool: gsutil (dari references/tool_selection_guide.md)\n2. Verifikasi: MCP search_documents + gsutil --help\n3. Parameter kurang → ask_user: nama bucket? project?\n4. Dry-run + tampilkan dampak: "'+q+'"\n5. Persetujuan eksplisit kedua → baru eksekusi';});}
+   out.textContent='$ python scripts/validate_schema.py schema.sql\n'+(errs.length?errs.join('\n'):'Schema validation passed.')+'\n[exit code '+(errs.length?1:0)+']';
+   out.className='out'+(errs.length?' err':'');};
+  el.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{ta.value=PRESETS[b.dataset.preset];run();}));
+  el.querySelector('#pg-run').addEventListener('click',run);run();}
+ else{
+  const SVC=[['BigQuery','bq','bq mk','native & paling lengkap untuk dataset (mk), load, query'],
+   ['Cloud Storage','gsutil','gsutil mb','native untuk bucket (mb), IAM policy, cp'],
+   ['Compute Engine','gcloud','gcloud compute instances delete','CLI utama layanan GCP lain'],
+   ['Cloud SQL','gcloud','gcloud sql instances …','CLI utama layanan GCP lain'],
+   ['IAM','gcloud','gcloud projects add-iam-policy-binding …','CLI utama layanan GCP lain'],
+   ['App Engine / Cloud Functions','gcloud','gcloud app … / gcloud functions …','CLI utama layanan GCP lain']];
+  el.innerHTML=`<label>LAYANAN GCP TARGET (HEURISTIK references/tool_selection_guide.md)</label>
+   <select id="pg-svc">${SVC.map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select>
+   <div class="out netral" id="pg-out"></div>
+   <label>SIMULASI ERROR — TEMPEL OUTPUT GAGAL</label>
+   <input id="pg-err" value="ERROR: PERMISSION_DENIED: compute.instances.delete">
+   <div class="out err" id="pg-errout"></div>
+   <p class="note">Tidak ada perintah GCP yang dijalankan; ini peta alur 8 langkah SKILL.md + pola tunggal playbook error (Permission Denied). Pola lain seperti Resource Not Found baru disebut rencana di README skill.</p>`;
+  const upd=()=>{const[n,tool,cmd,why]=SVC[+el.querySelector('#pg-svc').value];
+   el.querySelector('#pg-out').textContent=
+    '1. Tool: '+tool+' — '+why+'\n2. Perintah spesifik, mis. '+cmd+'\n3. Verifikasi: MCP search_documents (Developer Knowledge), --help bila ambigu\n4. Parameter kurang → ask_user\n5. Rakit perintah final\n6. Dry-run bila didukung → tampilkan dampak → persetujuan eksplisit kedua\n7. Eksekusi run_shell_command → laporkan hasil\n8. Gagal → references/error_handling_playbook.md';};
+  const updErr=()=>{const t=el.querySelector('#pg-err').value;
+   const hit=['PERMISSION_DENIED','does not have permission','permission(s) required','403'].some(p=>t.includes(p));
+   el.querySelector('#pg-errout').textContent=hit
+    ?'Pola cocok: Permission Denied\n→ parse permission yang kurang dari error\n→ search_documents: "Google Cloud IAM role for [permission]"\n→ usulkan role konkret, mis. roles/compute.admin (Compute Admin)'
+    :'Tidak ada pola playbook yang cocok\n→ laporkan error utuh ke pengguna, minta arahan (langkah 4 alur umum playbook)';
+   el.querySelector('#pg-errout').className='out '+(hit?'err':'netral');};
+  el.querySelector('select').addEventListener('input',upd);
+  el.querySelector('#pg-err').addEventListener('input',updErr);upd();updErr();}
 }
-
-render('semua');select('db');
+render('semua');select(new URLSearchParams(location.search).get('skill') in {git:1,lic:1,json:1,db:1,gcp:1}?new URLSearchParams(location.search).get('skill'):'db');
 </script></body></html>

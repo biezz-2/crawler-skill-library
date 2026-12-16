@@ -1,111 +1,400 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Skills (Addy Osmani) — papan alur spec sampai ship</title>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>addyosmani/agent-skills — ringkasan repo (demo CSL)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#ece7da;color:#191713;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:22px 20px 40px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:700 11px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#6e6656}
-.badge{background:#191713;color:#f2c94c;padding:6px 12px}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.03;margin:18px 0 8px;letter-spacing:-.02em;max-width:16em}h1 em{color:#b3402a;font-style:normal}
-.lede{font-size:16.5px;line-height:1.55;max-width:54em;margin:0 0 8px}.lede code{font:600 13.5px ui-monospace,monospace;background:#ddd3ba;padding:1px 6px}
-.board{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:20px 0 0;border:2px solid #191713;background:#f7f3e8}
-.stage{padding:14px 12px 16px;border-right:1.5px solid #191713;cursor:pointer;text-align:left;background:none;font:inherit;position:relative}
-.stage:last-child{border-right:0}.stage:hover{background:#fffdf4}.stage.on{background:#191713;color:#f7f3e8}
-.stage .no{font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:#b3402a}.stage.on .no{color:#f2c94c}
-.stage h2{margin:4px 0 2px;font-size:19px;letter-spacing:.04em}
-.stage .cmd{font:700 13px ui-monospace,monospace;color:#14655a}.stage.on .cmd{color:#8fd0c2}
-.stage p{margin:7px 0 0;font-size:12.5px;line-height:1.45;color:#5c5546}.stage.on p{color:#d8d2c0}
-.stage .arrow{position:absolute;right:-11px;top:34px;z-index:2;background:#ece7da;border:1.5px solid #191713;width:20px;height:20px;border-radius:50%;text-align:center;font-size:12px;line-height:18px;color:#191713}
-.stage:last-child .arrow{display:none}
-.stage .done{position:absolute;top:10px;right:10px;font:700 10px ui-monospace,monospace;color:#14655a;display:none}
-.stage.passed .done{display:block}.stage.on.passed .done{color:#8fd0c2}
-.detail{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:16px;margin-top:16px}
-.panel{background:#f7f3e8;border:2px solid #191713;padding:18px;box-shadow:6px 6px 0 #cfc5a8}
-.panel .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#b3402a}
-.panel h2{margin:5px 0 4px;font-size:26px}.panel .prinsip{font-size:16px;font-weight:700}
-.panel p{line-height:1.55;color:#44403a;font-size:14.5px}
-.skills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.chip{font:600 12px ui-monospace,monospace;border:1.5px solid #191713;padding:5px 9px;background:#fffdf4}
-.chip b{color:#b3402a}
-.gate{display:flex;gap:9px;align-items:flex-start;border-top:1px dashed #b8ad90;padding-top:12px;font-size:14px;line-height:1.5}
-.gate input{width:18px;height:18px;margin-top:2px;accent-color:#14655a}
-.side{background:#191713;color:#f7f3e8;padding:18px;border:2px solid #191713}
-.side .k{font:700 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#f2c94c}
-.side h3{margin:6px 0;font-size:20px}.side p{line-height:1.55;color:#d8d2c0;font-size:14px}
-.meter{height:12px;border:1.5px solid #f7f3e8;margin:12px 0 6px}.meter i{display:block;height:100%;width:0;background:#f2c94c;transition:width .35s}
-.side code{font:12.5px ui-monospace,monospace;color:#8fd0c2}
-.extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
-.extra span{font:700 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#6e6656}
-.extra .chip{background:#e2dbc8}
-footer{margin-top:22px;font-size:13px;line-height:1.6;color:#6e6656;border-top:1px solid #c9bfa4;padding-top:12px}
-:focus-visible{outline:3px solid #b3402a;outline-offset:2px}
-@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}.stage{border-bottom:1.5px solid #191713}.detail{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div class="wrap">
-<header class="top"><span>addyosmani/agent-skills · v0.6.19 · MIT</span><span class="badge">Referensi · 26 skill</span></header>
-<h1>Skill rekayasa kelas produksi, dari <em>spec</em> sampai <em>ship</em>.</h1>
-<p class="lede">Paket Addy Osmani mengemas alur kerja, gerbang kualitas, dan praktik senior engineer jadi 26 skill Markdown yang diikuti agen secara konsisten di tiap fase. Klik tahapnya — skill di bawah ini nama asli dari repo, bukan karangan. Pasang semua: <code>npx skills add addyosmani/agent-skills</code></p>
-<div class="board" id="board" role="tablist" aria-label="Enam tahap siklus pengembangan"></div>
-<div class="detail">
-<section class="panel" aria-live="polite"><div class="k" id="d-k"></div><h2 id="d-t"></h2>
-<div class="prinsip" id="d-prinsip"></div><p id="d-d"></p>
-<div class="k">Skill di tahap ini (dari repo)</div><div class="skills" id="d-skills"></div>
-<label class="gate"><input type="checkbox" id="gate"><span id="d-gate"></span></label></section>
-<aside class="side"><div class="k">Anatomi tiap skill</div><h3>Proses, bukan prosa.</h3>
-<p>Setiap <code>SKILL.md</code>: frontmatter name+description, Overview, When to Use, Process, tabel anti-rasionalisasi (alasan agen melewati langkah + sanggahannya), Red Flags, dan Verification. “Kelihatannya benar” tidak pernah cukup — harus ada bukti.</p>
-<div class="k">Gerbang lolos</div><div class="meter"><i id="meter"></i></div>
-<p id="meter-t">0 dari 6 tahap ditandai lolos. Centang gerbang di panel kiri setelah buktinya ada.</p>
-<p>Di luar enam tahap: meta-skill <code>using-agent-skills</code> memetakan pekerjaan masuk ke skill yang tepat, 5 persona agen (code-reviewer, test-engineer, security-auditor, web-performance-auditor, accessibility-auditor), dan 7 checklist referensi.</p></aside>
+:root{--bg:#fff;--subtle:#f6f8fa;--border:#d0d7de;--border2:#d8dee4;--text:#1f2328;--muted:#59636e;--link:#0969da;--code:#eff1f3;--green:#1a7f37;--greenbg:#dafbe1;--accent:#fd8c73;--focus:#0969da}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+code,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:85%}
+code{background:var(--code);padding:.2em .4em;border-radius:6px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.topbar{background:#010409;color:#e6edf3;padding:10px 16px;display:flex;gap:14px;align-items:center;font-size:13px}
+.topbar .mark{width:32px;height:32px;border:1.5px solid #e6edf3;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.topbar .crumb{font-size:14px}.topbar .crumb b{font-weight:600}
+.topbar .note{margin-left:auto;color:#9198a1;text-align:right}
+.repohead{padding:16px 24px 0;max-width:1280px;margin:auto}
+.repotitle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:20px}
+.repotitle .book{color:var(--muted)}
+.repotitle .owner{font-weight:400}.repotitle .slash{color:var(--muted)}
+.repotitle .name{font-weight:600}
+.pill{border:1px solid var(--border);border-radius:999px;padding:0 7px;font-size:12px;font-weight:500;color:var(--muted);line-height:18px}
+.tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tabs a{color:var(--text);padding:8px 12px;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.tabs a:hover{text-decoration:none;border-bottom-color:var(--border)}
+.tabs a.on{font-weight:600;border-bottom-color:var(--accent)}
+.tabs .cnt{background:var(--code);border-radius:999px;padding:0 6px;font-size:12px;font-weight:500}
+.layout{max-width:1280px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:24px;align-items:start}
+.branchrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.btn{border:1px solid var(--border);background:var(--subtle);border-radius:6px;padding:5px 12px;font:500 14px inherit;color:var(--text);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{background:#eff1f3}.btn.green{background:#1f883d;border-color:#1f883d;color:#fff}.btn.green:hover{background:#1a7f37}
+.muted{color:var(--muted)}.small{font-size:12px}
+.box{border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:24px}
+.boxhead{background:var(--subtle);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.avatar{width:20px;height:20px;border-radius:50%;background:#8250df;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.filelist{width:100%;border-collapse:collapse}
+.filelist td{padding:8px 16px;border-top:1px solid var(--border2);vertical-align:top}
+.filelist tr:first-child td{border-top:0}.filelist tr:hover{background:var(--subtle)}
+.filelist .fn{white-space:nowrap;width:34%}
+.filelist .ic{color:#54aeff;margin-right:8px}.filelist .ic.f{color:var(--muted)}
+.readme{padding:24px 32px 32px}
+.readme h1{font-size:32px;font-weight:600;padding-bottom:.3em;border-bottom:1px solid var(--border2);margin:0 0 16px}
+.readme h2{font-size:24px;font-weight:600;padding-bottom:.3em;border-bottom:1px solid var(--border2);margin:28px 0 16px}
+.readme h3{font-size:20px;font-weight:600;margin:24px 0 12px}
+.readme p{margin:0 0 16px}
+pre{background:var(--subtle);border-radius:6px;padding:16px;overflow-x:auto;margin:0 0 16px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{background:none;padding:0;font-size:inherit}
+table.md{border-collapse:collapse;margin:0 0 16px;display:block;overflow-x:auto;max-width:100%}
+table.md th,table.md td{border:1px solid var(--border);padding:6px 13px;text-align:left;vertical-align:top}
+table.md th{background:var(--subtle);font-weight:600}
+table.md tr:nth-child(even) td{background:var(--subtle)}
+blockquote{border-left:4px solid var(--border);color:var(--muted);margin:0 0 16px;padding:0 16px}
+hr.sep{border:0;border-top:1px solid var(--border2);margin:24px 0}
+.side h2{font-size:16px;font-weight:600;margin:0 0 12px}
+.side section{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--border2)}
+.side section:last-child{border:0}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.topic{background:#ddf4ff;color:#0969da;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500}
+.side .row{display:flex;gap:8px;margin:8px 0;align-items:baseline}
+.side .row .ic{color:var(--muted)}
+.explorer{border:1px solid var(--border);border-radius:6px;margin-bottom:24px;overflow:hidden}
+.explorer .boxhead{justify-content:space-between}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border2)}
+.chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:3px 12px;font:500 13px inherit;cursor:pointer;color:var(--text)}
+.chip:hover{background:var(--subtle)}.chip.on{background:#1f2328;color:#fff;border-color:#1f2328}
+.search{flex:1;min-width:180px;border:1px solid var(--border);border-radius:6px;padding:5px 12px;font:14px inherit}
+.skillrow{display:grid;grid-template-columns:minmax(235px,.95fr) 2fr auto;gap:14px;padding:12px 16px;border-top:1px solid var(--border2);cursor:pointer;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;font:inherit;color:inherit;align-items:start}
+.skillrow:first-of-type{border-top:0}.skillrow:hover{background:var(--subtle)}
+.skillrow .nm{font-weight:600;color:var(--link);word-break:break-word}
+.skillrow .path{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.skillrow .ring{color:var(--text)}
+.skillrow .kapan{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.stagepill{border:1px solid var(--border);border-radius:999px;padding:0 8px;font-size:12px;color:var(--muted);white-space:nowrap}
+.detail{border-top:2px solid var(--accent);background:#fff;padding:20px 24px}
+.detail h3{margin:0 0 4px;font-size:20px}
+.detail .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+.detail h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.heads{margin:0;padding-left:18px}.heads li{margin:2px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.installtabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:0}
+.installtabs button{border:1px solid var(--border);border-bottom:0;background:var(--subtle);border-radius:6px 6px 0 0;padding:6px 12px;font:500 13px inherit;cursor:pointer;color:var(--muted)}
+.installtabs button.on{background:var(--subtle);color:var(--text);font-weight:600;box-shadow:inset 0 2px 0 var(--accent)}
+.installpane{background:var(--subtle);border:1px solid var(--border);border-radius:0 6px 6px 6px;padding:16px;margin-bottom:16px;position:relative}
+.installpane pre{padding:0;margin:0;background:none}
+.copy{position:absolute;top:10px;right:10px}
+footer{border-top:1px solid var(--border2);color:var(--muted);font-size:12.5px;padding:24px;max-width:1280px;margin:auto;line-height:1.7}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding:16px}.layout>*{min-width:0}.box,.explorer{min-width:0}.filelist .fn{width:auto}.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.branchrow .muted{flex-basis:100%}.repohead{padding:16px 16px 0}.readme{padding:16px}.detail .grid{grid-template-columns:1fr}.skillrow{grid-template-columns:1fr}.topbar .note{display:none}.filelist .fd{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="topbar"><span class="mark" aria-hidden="true">⌘</span>
+<span class="crumb"><b>Demo ringkasan</b> · Crawler Skill Library</span>
+<span class="note">Tampilan mengikuti permukaan halaman repo GitHub;<br>bukan halaman GitHub resmi, tanpa logo GitHub.</span></header>
+
+<div class="repohead">
+ <div class="repotitle"><span class="book" aria-hidden="true">▤</span>
+  <a class="owner" href="https://github.com/addyosmani">addyosmani</a><span class="slash">/</span>
+  <a class="name" href="https://github.com/addyosmani/agent-skills">agent-skills</a>
+  <span class="pill">Public</span><span class="pill">MIT</span><span class="pill">v0.6.19</span></div>
+ <nav class="tabs" aria-label="Bagian demo">
+  <a class="on" href="#kode">▤ Code</a>
+  <a href="#explorer">Skills <span class="cnt">26</span></a>
+  <a href="#perintah">Commands <span class="cnt">10</span></a>
+  <a href="#pasang">Quick Start</a>
+  <a href="#persona">Agents <span class="cnt">5</span></a>
+  <a href="#referensi">References <span class="cnt">8</span></a>
+ </nav>
 </div>
-<div class="extra"><span>4 perintah lintas tahap:</span>
-<span class="chip">/constraints — tetapkan standar sekali, tegakkan di mana-mana</span>
-<span class="chip">/webperf — ukur sebelum optimasi</span>
-<span class="chip">/a11y — otomasi itu smoke test; verifikasi manual melengkapi audit</span>
-<span class="chip">/code-simplify — kejelasan di atas kepintaran</span></div>
-<footer>Sepuluh slash command memetakan siklusnya; skill juga aktif otomatis dari konteks (desain API memicu <b>api-and-interface-design</b>, UI memicu <b>frontend-ui-engineering</b>). <b>/build auto</b> menjalankan rencana yang sudah disetujui sekali jalan — tetap TDD dan commit per tugas, berhenti saat gagal atau langkah berisiko. Sumber: github.com/addyosmani/agent-skills (MIT, © 2025 Addy Osmani).</footer>
-</div>
+
+<div class="layout"><main id="kode">
+ <div class="branchrow">
+  <span class="btn">⑂ main ▾</span>
+  <span class="muted small">1 branch terklon dangkal untuk riset · commit <code>57d90c8</code> · 2 Des 2026</span>
+  <span style="margin-left:auto"></span>
+  <a class="btn green" href="https://github.com/addyosmani/agent-skills">Buka repo asli ↗</a>
+ </div>
+
+ <div class="box"><div class="boxhead">
+   <span class="avatar" aria-hidden="true">A</span><b>addyosmani</b>
+   <span class="muted">chore(release): bump plugin manifests to 0.6.19</span>
+   <span style="margin-left:auto" class="muted small"><code>57d90c8</code> · 2 Des 2026</span></div>
+  <table class="filelist" aria-label="Isi akar repo"><tbody id="files"></tbody></table>
+ </div>
+
+ <section class="explorer" id="explorer" aria-label="Penjelajah 26 skill">
+  <div class="boxhead"><b>skills/</b><span class="muted">26 berkas SKILL.md · 7.595 baris total · klik skill untuk anatominya</span></div>
+  <div class="filters" id="filters"></div>
+  <div id="skilllist"></div>
+  <div id="detail"></div>
+ </section>
+
+ <article class="box readme" aria-label="Ringkasan README">
+  <p class="muted small" style="margin-bottom:8px">README.md — diringkas kata sendiri dalam Bahasa Indonesia, struktur mengikuti aslinya</p>
+  <h1>Agent Skills</h1>
+  <p><strong>Skill rekayasa kelas produksi untuk agen coding AI.</strong></p>
+  <p>Alur kerja, gerbang kualitas, dan praktik senior engineer dikemas sebagai skill Markdown
+  agar diikuti agen secara konsisten di tiap fase pengembangan — dari definisi sampai rilis.
+  Premis penulisnya: agen AI cenderung memilih jalan terpendek dan melewati spec, tes, atau
+  review keamanan; paket ini memaksa disiplinnya lewat proses dan bukti.</p>
+<pre><code>  DEFINE          PLAN           BUILD          VERIFY         REVIEW          SHIP
+ ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐      ┌──────┐
+ │ Idea │ ───▶ │ Spec │ ───▶ │ Code │ ───▶ │ Test │ ───▶ │  QA  │ ───▶ │  Go  │
+ │Refine│      │  PRD │      │ Impl │      │Debug │      │ Gate │      │ Live │
+ └──────┘      └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
+  /spec          /plan          /build        /test         /review       /ship</code></pre>
+  <p class="muted small">Diagram siklus dari README asli (MIT) — enam tahap, enam perintah utama.</p>
+
+  <h2 id="perintah">Commands</h2>
+  <p>10 slash command memetakan siklus pengembangan; tiap perintah mengaktifkan skill yang tepat
+  secara otomatis. Skill juga aktif sendiri dari konteks pekerjaan (merancang API memicu
+  <code>api-and-interface-design</code>, membangun UI memicu <code>frontend-ui-engineering</code>).</p>
+  <table class="md"><thead><tr><th>Sedang apa</th><th>Command</th><th>Prinsip kunci</th></tr></thead>
+  <tbody id="cmds"></tbody></table>
+  <p>Bila nama perintah bentrok dengan bawaan host (mis. <code>/review</code>), pakai bentuk
+  namespace <code>/agent-skills:review</code>. Varian <code>/build auto</code>: rencana
+  disetujui sekali, lalu semua tugas jalan otonom — tetap TDD dan commit per tugas, berhenti
+  saat gagal atau berisiko. Yang dihilangkan langkah manual <em>antar</em> tugas, bukan verifikasinya.</p>
+
+  <h2 id="pasang">Quick Start</h2>
+  <p>Jalur tercepat satu perintah untuk semua agen lewat skills CLI (klaim penulis: 70+ agen),
+  atau adapter native per host. Perintah di bawah persis dari README; belum dipasang/diuji di demo ini.</p>
+  <div class="installtabs" id="installtabs" role="tablist"></div>
+  <div class="installpane"><button class="btn copy" id="copybtn" type="button">Salin</button>
+  <pre><code id="installcode"></code></pre><p class="muted small" id="installnote" style="margin:10px 0 0"></p></div>
+
+  <h2>All 26 Skills</h2>
+  <p>25 skill siklus hidup + meta-skill <code>using-agent-skills</code>. Tiap skill adalah alur
+  terstruktur dengan langkah, gerbang verifikasi, dan tabel anti-rasionalisasi. Daftar lengkap
+  per tahap ada di penjelajah <a href="#explorer">skills/</a> di atas — klik untuk melihat
+  anatomi dan jumlah baris berkas aslinya.</p>
+
+  <h2 id="persona">Agent Personas</h2>
+  <p>Lima persona spesialis siap pakai untuk review terarah (folder <code>agents/</code>):</p>
+  <table class="md"><thead><tr><th>Agent</th><th>Peran</th><th>Sudut pandang</th></tr></thead>
+  <tbody id="personas"></tbody></table>
+
+  <h2 id="referensi">Reference Checklists</h2>
+  <p>Materi rujukan cepat yang ditarik skill saat dibutuhkan (<code>references/</code>).
+  Tabel README mendaftar 7; folder aslinya berisi 8 berkas — <code>agent-first-clis.md</code>
+  belum masuk tabel README pada commit ini.</p>
+  <table class="md"><thead><tr><th>Reference</th><th>Mencakup</th></tr></thead>
+  <tbody id="refs"></tbody></table>
+
+  <h2>How Skills Work</h2>
+  <p>Semua skill ber-anatomi seragam:</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│  SKILL.md                                       │
+│  ┌─ Frontmatter ─────────────────────────────┐  │
+│  │ name: lowercase-hyphen-name               │  │
+│  │ description: Guides agents through [task].│  │
+│  │              Use when…                    │  │
+│  └───────────────────────────────────────────┘  │
+│  Overview         → What this skill does        │
+│  When to Use      → Triggering conditions       │
+│  Process          → Step-by-step workflow       │
+│  Rationalizations → Excuses + rebuttals         │
+│  Red Flags        → Signs something's wrong     │
+│  Verification     → Evidence requirements       │
+└─────────────────────────────────────────────────┘</code></pre>
+  <ul>
+   <li><strong>Proses, bukan prosa.</strong> Alur yang diikuti agen, bukan dokumen referensi yang dibaca; ada langkah, checkpoint, kriteria keluar.</li>
+   <li><strong>Anti-rasionalisasi.</strong> Tiap skill memuat tabel alasan agen melewati langkah (mis. “tes menyusul saja”) beserta sanggahannya.</li>
+   <li><strong>Verifikasi tidak bisa ditawar.</strong> Berakhir dengan syarat bukti: tes hijau, keluaran build, data runtime. “Kelihatannya benar” tidak cukup.</li>
+   <li><strong>Progressive disclosure.</strong> SKILL.md pintu masuknya; referensi pendukung dimuat hanya saat perlu.</li>
+  </ul>
+  <p class="muted">Pengecualian nyata dari pola: meta-skill <code>using-agent-skills</code> memakai
+  Skill Discovery / Core Operating Behaviors / Lifecycle Sequence, tanpa tabel rasionalisasi.
+  Lihat detailnya di penjelajah di atas.</p>
+
+  <h2>Project Structure</h2>
+  <p>Inti portabel tinggal di folder bersama; jalur khusus host adalah konvensi penemuan native
+  tiap alat — mengganti nama atau menggabungkannya akan memutus alat yang memindai lokasi persis itu.</p>
+  <table class="md"><thead><tr><th>Lapisan</th><th>Path repo</th><th>Fungsi</th></tr></thead>
+  <tbody id="structure"></tbody></table>
+
+  <h2>License</h2>
+  <p>MIT — bebas dipakai di proyek, tim, dan alatmu. © 2025 Addy Osmani.
+  Tim: Addy Osmani (creator), Federico Bartoli dan Joan León (collaborator).</p>
+ </article>
+</main>
+
+<aside class="side">
+ <section><h2>About</h2>
+  <p>Skill rekayasa kelas produksi untuk agen coding AI — siklus penuh dari spec sampai ship,
+  dikemas sebagai 26 skill Markdown + 10 slash command.</p>
+  <div class="topics"><span class="topic">agent-skills</span><span class="topic">spec</span>
+  <span class="topic">tdd</span><span class="topic">code-review</span><span class="topic">ship</span></div>
+  <div class="row"><span class="ic">⚖</span><span>Lisensi <b>MIT</b> © 2025 Addy Osmani</span></div>
+  <div class="row"><span class="ic">⌂</span><a href="https://github.com/addyosmani/agent-skills">github.com/addyosmani/agent-skills</a></div>
+ </section>
+ <section><h2>Releases</h2>
+  <div class="row"><span class="ic">🏷</span><span><b>v0.6.19</b> <span class="pill" style="color:var(--green);border-color:var(--green)">Latest</span><br>
+  <span class="muted small">plugin.json · commit 57d90c8 · 2 Des 2026</span></span></div>
+ </section>
+ <section><h2>Isi paket</h2>
+  <div class="row"><span class="ic">▤</span><span><b>26</b> skill · 7.595 baris SKILL.md</span></div>
+  <div class="row"><span class="ic">⌘</span><span><b>10</b> slash command</span></div>
+  <div class="row"><span class="ic">◎</span><span><b>5</b> persona agen</span></div>
+  <div class="row"><span class="ic">☰</span><span><b>8</b> checklist references <span class="muted">(README: 7)</span></span></div>
+  <div class="row"><span class="ic">✓</span><span><b>26</b> berkas kasus evals</span></div>
+  <div class="row"><span class="ic">▦</span><span><b>17</b> dokumen di docs/ (setup per host, anatomy, comparison)</span></div>
+ </section>
+ <section><h2>Catatan demo</h2>
+  <p class="muted">Data dari clone dangkal repo pada commit di atas. Ringkasan kata sendiri;
+  isi SKILL.md tidak disalin. Klaim kualitas dan “70+ agen” adalah klaim penulis, belum diuji
+  dengan menjalankan agen di sini.</p>
+ </section>
+</aside></div>
+
+<footer>Demo ringkasan Crawler Skill Library untuk
+<a href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills</a> (MIT, © 2025 Addy Osmani).
+Bukan halaman GitHub resmi dan tidak berafiliasi dengan GitHub; tata letak mengikuti permukaan
+halaman repo agar struktur sumbernya terbaca apa adanya. Nama skill, perintah, path, dan jumlah
+baris diambil dari repo asli commit <code>57d90c8</code>.</footer>
+
 <script>
-const S=[
-{no:'01 · DEFINE',t:'Define',cmd:'/spec',sub:'Idea Refine',prinsip:'Spec sebelum kode.',
-d:'Klarifikasi apa yang dibangun sebelum satu baris kode ditulis. Spec adalah sumber kebenaran bersama: tujuan, perintah, struktur, gaya kode, pengujian, dan batasan.',
-skills:['interview-me','idea-refine','spec-driven-development','constraint-driven-development'],
-gate:'Gerbang: spec tertulis dan disetujui manusia sebelum lanjut ke Plan.'},
-{no:'02 · PLAN',t:'Plan',cmd:'/plan',sub:'Spec PRD',prinsip:'Tugas kecil dan atomik.',
-d:'Pecah spec jadi tugas kecil yang bisa diverifikasi, lengkap dengan kriteria penerimaan dan urutan dependensi. Satu tugas = satu satuan kerja yang bisa dibuktikan selesai.',
-skills:['planning-and-task-breakdown'],
-gate:'Gerbang: tiap tugas punya kriteria penerimaan dan urutan dependensi yang jelas.'},
-{no:'03 · BUILD',t:'Build',cmd:'/build',sub:'Code Impl',prinsip:'Satu irisan dalam satu waktu.',
-d:'Bangun bertahap: irisan vertikal tipis, implementasi–uji–verifikasi–commit. test-driven-development di tahap ini: red-green-refactor dan piramida tes 80/15/5. Keputusan framework ditambatkan ke dokumentasi resmi, dan keputusan berisiko ditantang dengan tinjauan adversarial konteks segar.',
-skills:['incremental-implementation','test-driven-development','context-engineering','source-driven-development','doubt-driven-development','frontend-ui-engineering','api-and-interface-design'],
-gate:'Gerbang: tiap irisan teruji dan ter-commit sebelum irisan berikutnya.'},
-{no:'04 · VERIFY',t:'Verify',cmd:'/test',sub:'Test Debug',prinsip:'Tes adalah bukti.',
-d:'Buktikan ia bekerja: data runtime nyata dari Chrome DevTools (bukan menebak dari kode), dan triase lima langkah saat gagal — reproduksi, lokalisasi, perkecil, perbaiki, jaga.',
-skills:['browser-testing-with-devtools','debugging-and-error-recovery'],
-gate:'Gerbang: tes hijau dengan bukti keluaran, bukan klaim “seharusnya jalan”.'},
-{no:'05 · REVIEW',t:'Review',cmd:'/review',sub:'QA Gate',prinsip:'Tingkatkan kesehatan kode.',
-d:'Gerbang kualitas sebelum merge: review lima sumbu dengan label keparahan Nit/Optional/FYI, penyederhanaan tanpa mengubah perilaku, keamanan OWASP, performa terukur, dan aksesibilitas WCAG 2.2 AA.',
-skills:['code-review-and-quality','code-simplification','security-and-hardening','performance-optimization','accessibility-engineering'],
-gate:'Gerbang: review lima sumbu selesai; temuan wajib sudah ditangani atau dicatat.'},
-{no:'06 · SHIP',t:'Ship',cmd:'/ship',sub:'Go Live',prinsip:'Lebih cepat lebih aman.',
-d:'Rilis dengan percaya diri: trunk-based development dan commit atomik, pipeline CI/CD shift-left, migrasi/depresiasi terencana, ADR yang mencatat mengapa, observabilitas sejak dibangun, dan checklist pra-rilis dengan jalur rollback.',
-skills:['git-workflow-and-versioning','ci-cd-and-automation','deprecation-and-migration','documentation-and-adrs','observability-and-instrumentation','shipping-and-launch'],
-gate:'Gerbang: checklist pra-rilis lolos dan rollback siap sebelum go live.'}];
-const board=document.getElementById('board');let cur=0;const passed=new Set();
-S.forEach((s,i)=>{const b=document.createElement('button');b.className='stage';b.setAttribute('role','tab');
-b.innerHTML='<span class="no">'+s.no+'</span><span class="done">✓ LOLOS</span><h2>'+s.t+'</h2><span class="cmd">'+s.cmd+'</span><p>'+s.sub+'</p><span class="arrow">›</span>';
-b.addEventListener('click',()=>show(i));board.append(b)});
-function show(i){cur=i;const s=S[i];
-document.querySelectorAll('.stage').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('passed',passed.has(j))});
-document.getElementById('d-k').textContent=s.no+' · perintah '+s.cmd;
-document.getElementById('d-t').textContent=s.t+' — '+s.sub;
-document.getElementById('d-prinsip').textContent='Prinsip kunci: '+s.prinsip;
-document.getElementById('d-d').textContent=s.d;
-document.getElementById('d-skills').innerHTML=s.skills.map(x=>'<span class="chip"><b>skills/</b>'+x+'</span>').join('');
-document.getElementById('d-gate').textContent=s.gate;
-document.getElementById('gate').checked=passed.has(i)}
-document.getElementById('gate').addEventListener('change',e=>{
-if(e.target.checked)passed.add(cur);else passed.delete(cur);
-document.querySelectorAll('.stage').forEach((b,j)=>b.classList.toggle('passed',passed.has(j)));
-document.getElementById('meter').style.width=(passed.size/6*100)+'%';
-document.getElementById('meter-t').textContent=passed.size+' dari 6 tahap ditandai lolos.'+(passed.size===6?' Semua gerbang lolos — siap ship.':' Centang gerbang di panel kiri setelah buktinya ada.')});
-show(0);
+const DATA={"stages": [{"id": "meta", "label": "Meta", "sub": "Temukan skill yang tepat", "cmd": "—", "prinsip": "Peta pekerjaan masuk ke alur yang benar"}, {"id": "define", "label": "Define", "sub": "Perjelas apa yang dibangun", "cmd": "/spec", "prinsip": "Spec sebelum kode"}, {"id": "plan", "label": "Plan", "sub": "Pecah jadi tugas", "cmd": "/plan", "prinsip": "Tugas kecil dan atomik"}, {"id": "build", "label": "Build", "sub": "Tulis kodenya", "cmd": "/build", "prinsip": "Satu irisan sekali jalan"}, {"id": "verify", "label": "Verify", "sub": "Buktikan bekerja", "cmd": "/test", "prinsip": "Tes adalah bukti"}, {"id": "review", "label": "Review", "sub": "Gerbang kualitas sebelum merge", "cmd": "/review", "prinsip": "Tingkatkan kesehatan kode"}, {"id": "ship", "label": "Ship", "sub": "Rilis dengan percaya diri", "cmd": "/ship", "prinsip": "Lebih cepat lebih aman"}], "skills": [{"name": "using-agent-skills", "stage": "meta", "ring": "Memetakan pekerjaan masuk ke alur skill yang tepat dan menetapkan aturan operasi bersama.", "kapan": "Awal sesi, atau saat ragu skill mana yang berlaku", "lines": 195, "heads": ["Overview", "Skill Discovery", "Core Operating Behaviors", "Failure Modes to Avoid", "Skill Rules", "Lifecycle Sequence", "Quick Reference"], "nheads": 7}, {"name": "interview-me", "stage": "define", "ring": "Wawancara satu pertanyaan sekali jalan untuk menggali kebutuhan sebenarnya, sampai keyakinan ±95%.", "kapan": "Permintaan masih kabur, atau pengguna minta diwawancarai/di-grill", "lines": 236, "heads": ["Overview", "When to Use", "Loading Constraints", "The Process", "Output", "Example", "Interaction with Other Skills", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 10}, {"name": "idea-refine", "stage": "define", "ring": "Berpikir divergen lalu konvergen secara terstruktur: konsep kasar jadi proposal konkret.", "kapan": "Punya konsep mentah yang perlu dieksplorasi", "lines": 196, "heads": ["Overview", "When to Use", "How It Works", "Usage", "Output", "Detailed Instructions", "Problem Statement", "Recommended Direction", "Key Assumptions to Validate", "MVP Scope", "Not Doing (and Why)", "Open Questions", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 15}, {"name": "spec-driven-development", "stage": "define", "ring": "Menulis PRD sebelum kode: tujuan, perintah, struktur, gaya, pengujian, batasan.", "kapan": "Proyek, fitur, atau perubahan besar baru", "lines": 308, "heads": ["Overview", "When to Use", "The Gated Workflow", "Objective", "Tech Stack", "Commands", "Project Structure", "Code Style", "Testing Strategy", "Boundaries", "Success Criteria", "Out of Scope (Deferred)", "Open Questions", "Keeping the Spec Alive", "Spec Evolution: V1 Scoping and Follow-Up Changes", "Objective", "Current Behavior", "New Behavior", "Success Criteria", "Boundaries", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 23}, {"name": "constraint-driven-development", "stage": "define", "ring": "Menetapkan standar kualitas sebagai kontrak tertulis (CONSTRAINTS.md) dan menangkap agen yang diam-diam menurunkannya.", "kapan": "Belum ada standar tertulis, atau keluaran agen melebihi yang sempat dibaca", "lines": 320, "heads": ["Overview", "When to Use", "Loading Constraints", "The Process", "Floor (always enforced, no setup required)", "Enforced with numbers", "Measured, not yet enforced", "Exceptions", "Sane Defaults", "Escalation Path", "Common Rationalizations", "Red Flags", "Verification", "See Also"], "nheads": 14}, {"name": "planning-and-task-breakdown", "stage": "plan", "ring": "Mengurai spec menjadi tugas kecil terverifikasi dengan kriteria penerimaan dan urutan dependensi.", "kapan": "Spec sudah ada dan butuh unit kerja yang bisa dikerjakan", "lines": 260, "heads": ["Overview", "When to Use", "The Planning Process", "Task [N]: [Short descriptive title]", "Checkpoint: After Tasks 1-3", "Task Sizing Guidelines", "Output Files", "Plan Document Template", "Overview", "Architecture Decisions", "Task List", "Risks and Mitigations", "Open Questions", "Parallelization Opportunities", "Common Rationalizations", "Red Flags", "Verification", "See Also"], "nheads": 18}, {"name": "incremental-implementation", "stage": "build", "ring": "Irisan vertikal tipis: implementasi, tes, verifikasi, commit. Aman di balik feature flag.", "kapan": "Perubahan menyentuh lebih dari satu berkas", "lines": 250, "heads": ["Overview", "When to Use", "The Increment Cycle", "Slicing Strategies", "Implementation Rules", "Working with Agents", "Increment Checklist", "Common Rationalizations", "Red Flags", "Verification", "See Also"], "nheads": 11}, {"name": "test-driven-development", "stage": "build", "ring": "Siklus red-green-refactor, piramida tes 80/15/5, dan aturan bahwa perbaikan bug harus terbukti tes.", "kapan": "Mengimplementasi logika, memperbaiki bug, mengubah perilaku", "lines": 401, "heads": ["Overview", "When to Use", "Discover the Stack First", "The TDD Cycle", "The Prove-It Pattern (Bug Fixes)", "The Test Pyramid", "Writing Good Tests", "Test Anti-Patterns to Avoid", "Browser Testing with DevTools", "When to Use Subagents for Testing", "See Also", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 14}, {"name": "context-engineering", "stage": "build", "ring": "Memberi agen informasi yang tepat pada waktu yang tepat: rules file, pengemasan konteks, integrasi MCP.", "kapan": "Awal sesi, ganti tugas, atau kualitas keluaran menurun", "lines": 356, "heads": ["Overview", "When to Use", "The Context Hierarchy", "Tech Stack", "Commands", "Code Conventions", "Boundaries", "Patterns", "Context Packing Strategies", "Authentication (src/auth/)", "Tasks (src/tasks/)", "Shared (src/lib/)", "Context Budget Management", "MCP Integrations", "Confusion Management", "Anti-Patterns", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 19}, {"name": "source-driven-development", "stage": "build", "ring": "Menambatkan keputusan framework ke dokumentasi resmi: verifikasi, kutip sumber, tandai yang belum terverifikasi.", "kapan": "Butuh kode framework/library yang bisa dipertanggungjawabkan sumbernya", "lines": 219, "heads": ["Overview", "When to Use", "The Process", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 6}, {"name": "doubt-driven-development", "stage": "build", "ring": "Review adversarial konteks-segar untuk tiap keputusan non-sepele sebelum keputusan itu berdiri.", "kapan": "Taruhan tinggi (produksi, keamanan, tak bisa dibatalkan) atau kode tak dikenal", "lines": 246, "heads": ["Overview", "When to Use", "Loading Constraints", "The Process", "Common Rationalizations", "Red Flags", "Interaction with Other Skills", "Verification"], "nheads": 8}, {"name": "frontend-ui-engineering", "stage": "build", "ring": "Arsitektur komponen, design system, state, responsif, aksesibilitas WCAG 2.1 AA.", "kapan": "Membangun atau mengubah antarmuka pengguna", "lines": 347, "heads": ["Overview", "When to Use", "Verify With What the Project Has", "Component Architecture", "State Management", "Design System Adherence", "Accessibility (WCAG 2.1 AA)", "Responsive Design", "Loading and Transitions", "See Also", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 13}, {"name": "api-and-interface-design", "stage": "build", "ring": "Desain contract-first, hukum Hyrum, aturan satu versi, semantik error, validasi di batas.", "kapan": "Merancang API, batas modul, atau antarmuka publik", "lines": 370, "heads": ["Overview", "When to Use", "Core Principles", "REST API Patterns", "TypeScript Interface Patterns", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 8}, {"name": "browser-testing-with-devtools", "stage": "verify", "ring": "Chrome DevTools MCP untuk data runtime nyata: DOM, console, jaringan, profil performa.", "kapan": "Membangun atau men-debug apa pun yang jalan di browser", "lines": 320, "heads": ["Overview", "When to Use", "Setting Up Chrome DevTools MCP", "Security Boundaries", "The DevTools Debugging Workflow", "Writing Test Plans for Complex UI Bugs", "Test Plan: Task completion animation bug", "Screenshot-Based Verification", "Console Analysis Patterns", "Accessibility Verification with DevTools", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 13}, {"name": "debugging-and-error-recovery", "stage": "verify", "ring": "Triase lima langkah: reproduksi, lokalisasi, perkecil, perbaiki, jaga. Plus aturan stop-the-line.", "kapan": "Tes gagal, build rusak, perilaku tak terduga", "lines": 303, "heads": ["Overview", "When to Use", "The Stop-the-Line Rule", "The Triage Checklist", "Error-Specific Patterns", "Safe Fallback Patterns", "Instrumentation Guidelines", "Common Rationalizations", "Treating Error Output as Untrusted Data", "Red Flags", "Verification"], "nheads": 11}, {"name": "code-review-and-quality", "stage": "review", "ring": "Review lima sumbu, ukuran perubahan ±100 baris, label keparahan Nit/Optional/FYI.", "kapan": "Sebelum merge perubahan apa pun", "lines": 404, "heads": ["Overview", "When to Use", "The Five-Axis Review", "Structural Remedies", "Change Sizing", "Change Descriptions", "Review Process", "Multi-Model Review Pattern", "Dead Code Hygiene", "Review Speed", "Handling Disagreements", "Honesty in Review", "Dependency Discipline", "The Review Checklist", "Review: [PR/Change title]", "See Also", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 19}, {"name": "code-simplification", "stage": "review", "ring": "Pagar Chesterton dan Rule of 500: kurangi kompleksitas tanpa mengubah perilaku.", "kapan": "Kode bekerja tapi lebih sulit dibaca dari seharusnya", "lines": 332, "heads": ["Overview", "When to Use", "The Five Principles", "The Simplification Process", "Language-Specific Guidance", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 8}, {"name": "security-and-hardening", "stage": "review", "ring": "Pencegahan OWASP Top 10, pola auth, pengelolaan secret, audit dependensi, batas tiga tingkat.", "kapan": "Menangani input pengguna, auth, penyimpanan data, integrasi eksternal", "lines": 217, "heads": ["Overview", "When to Use", "Process: Threat Model First", "The Three-Tier Boundary System", "Hardening Controls", "Review Checklist", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 9}, {"name": "performance-optimization", "stage": "review", "ring": "Ukur dulu baru optimalkan: target Core Web Vitals, alur profiling, analisis bundle.", "kapan": "Ada syarat performa atau dicurigai regresi", "lines": 268, "heads": ["Overview", "When to Use", "Core Web Vitals Targets", "The Optimization Workflow", "See Also", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 8}, {"name": "accessibility-engineering", "stage": "review", "ring": "Audit antarmuka terhadap WCAG 2.2 AA lalu perbaiki temuannya: axe-core/pa11y, keyboard, screen reader.", "kapan": "Audit aksesibilitas halaman/komponen sebelum rilis", "lines": 134, "heads": ["Overview", "When to Use", "Workflow", "Common Rationalizations", "Red Flags", "See Also", "Verification"], "nheads": 7}, {"name": "git-workflow-and-versioning", "stage": "ship", "ring": "Trunk-based development, commit atomik ±100 baris, commit sebagai save point.", "kapan": "Setiap perubahan kode (selalu)", "lines": 361, "heads": ["Overview", "When to Use", "Core Principles", "Branching Strategy", "Working with Worktrees", "The Save Point Pattern", "Change Summaries", "Pre-Commit Hygiene", "Handling Generated Files", "Using Git for Debugging", "Release & Versioning", "[1.4.0] - 2025-06-12", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 15}, {"name": "ci-cd-and-automation", "stage": "ship", "ring": "Shift-left, feature flag, pipeline gerbang kualitas, umpan balik kegagalan ke agen.", "kapan": "Menyiapkan atau mengubah pipeline build dan deploy", "lines": 396, "heads": ["Overview", "When to Use", "The Quality Gate Pipeline", "GitHub Actions Configuration", "Feeding CI Failures Back to Agents", "Deployment Strategies", "Environment Management", "Automation Beyond CI", "CI Optimization", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 12}, {"name": "deprecation-and-migration", "stage": "ship", "ring": "Kode sebagai liabilitas: deprekasi wajib vs anjuran, pola migrasi, hapus kode zombie.", "kapan": "Menghapus sistem, API, atau fitur lama", "lines": 253, "heads": ["Overview", "When to Use", "Core Principles", "The Deprecation Decision", "Compulsory vs Advisory Deprecation", "The Migration Process", "Deprecation Notice: OldService", "Migration Patterns", "Zombie Code", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 12}, {"name": "documentation-and-adrs", "stage": "ship", "ring": "Catatan keputusan arsitektur (ADR), dokumentasi API, standar dokumentasi inline: tulis alasannya.", "kapan": "Keputusan arsitektur, perubahan API, rilis fitur", "lines": 325, "heads": ["Overview", "When to Use", "Architecture Decision Records (ADRs)", "Status", "Date", "Context", "Decision", "Alternatives Considered", "Consequences", "Inline Documentation", "API Documentation", "README Structure", "Quick Start", "Commands", "Architecture", "Contributing", "Changelog Maintenance", "[1.2.0] - 2025-01-20", "Documentation for Agents", "Prose Review", "Documentation Drift", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 24}, {"name": "observability-and-instrumentation", "stage": "ship", "ring": "Logging terstruktur, metrik RED, tracing OpenTelemetry, alert berbasis gejala.", "kapan": "Menambah telemetri atau merilis apa pun ke produksi", "lines": 239, "heads": ["Overview", "When to Use", "Process", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 6}, {"name": "shipping-and-launch", "stage": "ship", "ring": "Checklist pra-rilis, siklus feature flag, rollout bertahap, prosedur rollback.", "kapan": "Bersiap deploy ke produksi", "lines": 339, "heads": ["Overview", "When to Use", "The Pre-Launch Checklist", "Feature Flag Strategy", "Staged Rollout", "Monitoring and Observability", "Error Budget Release Gate", "Rollback Strategy", "Rollback Plan for [Feature/Release]", "See Also", "Common Rationalizations", "Red Flags", "Verification"], "nheads": 13}]};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GH='https://github.com/addyosmani/agent-skills/blob/main/';
+
+const FILES=[
+ ['skills/','26 skill siklus hidup + meta — inti portabel paket','dir'],
+ ['agents/','5 persona reviewer spesialis','dir'],
+ ['commands/','10 wrapper perintah TOML (adapter Antigravity)','dir'],
+ ['references/','8 checklist rujukan (tabel README: 7)','dir'],
+ ['docs/','17 dokumen: setup per host, skill anatomy, comparison','dir'],
+ ['evals/','26 berkas kasus evaluasi routing skill','dir'],
+ ['scripts/','Validator skill/perintah/versi + runner evals','dir'],
+ ['plugin.json','Manifest plugin v0.6.19, lisensi MIT','file'],
+ ['README.md','Commands, Quick Start, daftar 26 skill, anatomi','file'],
+ ['LICENSE','MIT © 2025 Addy Osmani','file'],
+];
+$('#files').innerHTML=FILES.map(([n,d,t])=>
+ `<tr><td class="fn"><span class="ic ${t==='file'?'f':''}" aria-hidden="true">${t==='dir'?'▸▤':'▤'}</span><a href="${GH}${n.replace(/\/$/,'')}">${n}</a></td><td class="fd muted">${d}</td></tr>`).join('');
+
+const CMDS=[
+ ['Menentukan apa yang dibangun','/spec','Spec sebelum kode'],
+ ['Merencanakan cara membangun','/plan','Tugas kecil dan atomik'],
+ ['Membangun bertahap','/build','Satu irisan sekali jalan'],
+ ['Membuktikan bekerja','/test','Tes adalah bukti'],
+ ['Menetapkan standar kualitas','/constraints','Putuskan sekali, tegakkan di mana-mana'],
+ ['Review sebelum merge','/review','Tingkatkan kesehatan kode'],
+ ['Audit performa web','/webperf','Ukur sebelum mengoptimalkan'],
+ ['Audit aksesibilitas','/a11y','Otomasi hanya smoke test; verifikasi manual melengkapinya'],
+ ['Menyederhanakan kode','/code-simplify','Kejelasan di atas kepintaran'],
+ ['Rilis ke produksi','/ship','Lebih cepat lebih aman'],
+];
+$('#cmds').innerHTML=CMDS.map(([a,b,c])=>`<tr><td>${a}</td><td><code>${b}</code></td><td>${c}</td></tr>`).join('');
+
+const PERSONAS=[
+ ['code-reviewer','Senior Staff Engineer','Review lima sumbu dengan standar “apakah staff engineer menyetujui ini?”'],
+ ['test-engineer','QA Specialist','Strategi tes, analisis cakupan, pola Prove-It'],
+ ['security-auditor','Security Engineer','Deteksi kerentanan, threat modeling, penilaian OWASP'],
+ ['web-performance-auditor','Web Performance Engineer','Audit Core Web Vitals mode Quick/Deep; dijalankan via /webperf'],
+ ['accessibility-auditor','Accessibility Engineer','Audit WCAG 2.2 AA dengan scorecard; dijalankan via /a11y'],
+];
+$('#personas').innerHTML=PERSONAS.map(([a,b,c])=>`<tr><td><a href="${GH}agents/${a}.md"><code>${a}</code></a></td><td>${b}</td><td>${c}</td></tr>`).join('');
+
+const REFS=[
+ ['definition-of-done.md','Standar tetap proyek yang harus dilewati tiap perubahan, dibedakan dari kriteria penerimaan per tugas'],
+ ['testing-patterns.md','Struktur tes, penamaan, mocking, contoh React/API/E2E, anti-pola (JS/TS)'],
+ ['security-checklist.md','Cek pra-commit, auth, validasi input, header, CORS, OWASP Top 10'],
+ ['performance-checklist.md','Target Core Web Vitals, checklist frontend/backend, perintah pengukuran'],
+ ['accessibility-checklist.md','Navigasi keyboard, screen reader, desain visual, ARIA, alat pengujian'],
+ ['observability-checklist.md','Pertanyaan on-call, logging terstruktur, metrik RED/USE, tracing, gerbang pra-rilis'],
+ ['orchestration-patterns.md','Pola orkestrasi multi-persona yang didukung, anti-pola, aturan “persona tidak memanggil persona”'],
+ ['agent-first-clis.md','Ada di folder references/ tetapi belum terdaftar di tabel README commit ini'],
+];
+$('#refs').innerHTML=REFS.map(([a,b])=>`<tr><td><a href="${GH}references/${a}"><code>${a}</code></a></td><td>${b}</td></tr>`).join('');
+
+const STRUCT=[
+ ['Inti alur bersama','skills/ (26 skill)','Alur SKILL.md portabel untuk semua integrasi'],
+ ['Materi review bersama','agents/ (5 persona), references/ (8 berkas)','Reviewer spesialis + checklist paket'],
+ ['Adapter Claude Code','.claude/commands/ (10), .claude-plugin/, hooks/','Wrapper slash command, metadata marketplace, hook siklus hidup'],
+ ['Adapter Gemini CLI','.gemini/commands/ (10)','Wrapper perintah TOML native Gemini'],
+ ['Adapter Antigravity CLI','commands/ (10), plugin.json','Wrapper TOML + manifest plugin akar'],
+ ['Adapter Codex','.codex-plugin/, .agents/plugins/','Metadata plugin; Codex membaca skills/ langsung'],
+ ['Adapter Copilot CLI','plugin.json','Copilot menemukan skills/ dari konvensi, tanpa wrapper siklus'],
+ ['Perkakas kontributor','scripts/, evals/ (26 kasus), .github/workflows/','Validasi, eval routing, CI'],
+ ['Dokumentasi','docs/ (17 berkas)','Panduan umum + setup per alat'],
+];
+$('#structure').innerHTML=STRUCT.map(([a,b,c])=>`<tr><td>${a}</td><td><code>${b}</code></td><td>${c}</td></tr>`).join('');
+
+const INSTALL=[
+ ['skills CLI (semua agen)','npx skills add addyosmani/agent-skills            # pasang semua 26 skill\nnpx skills add addyosmani/agent-skills --list     # telusuri dulu\nnpx skills add addyosmani/agent-skills --skill code-review-and-quality','Jalur tercepat menurut README; klaim penulis menjangkau 70+ agen.'],
+ ['Claude Code','/plugin install agent-skills@addy-agent-skills','Perintah terpasang sebagai plugin command; bentrok nama memakai namespace /agent-skills:review.'],
+ ['Antigravity CLI','agy plugin install https://github.com/addyosmani/agent-skills.git','Adapter memakai commands/ TOML + plugin.json akar; ada batas wrapper yang didokumentasikan di docs/antigravity-setup.md.'],
+ ['Gemini CLI','gemini skills install https://github.com/addyosmani/agent-skills.git --path skills','Terpasang sebagai skill native untuk penemuan otomatis.'],
+ ['Codex','codex plugin marketplace add addyosmani/agent-skills\ncodex plugin add agent-skills@agent-skills','Codex membaca folder skills/ langsung; panggil skill dengan @nama-skill.'],
+ ['Cursor / Windsurf / OpenCode / Copilot / Kiro','# Cursor: salin ke .cursor/skills/, kebijakan singkat ke .cursor/rules/*.mdc\n# Windsurf: tambahkan isi skill ke konfigurasi rules\n# OpenCode: salin ke .opencode/skills/ + AGENTS.md proyek\n# Copilot: persona dari agents/, isi skill ke .github/copilot-instructions.md\n# Kiro: skill di .kiro/skills/','Tanpa folder adapter khusus di repo: inti skills/ disalin ke lokasi native tiap alat. Jangan tempel skill utuh ke rules Cursor.'],
+];
+let inst=0;
+function renderInstall(){
+ $('#installtabs').innerHTML=INSTALL.map(([n],i)=>`<button role="tab" aria-selected="${i===inst}" class="${i===inst?'on':''}" data-i="${i}">${n}</button>`).join('');
+ $('#installcode').textContent=INSTALL[inst][1];
+ $('#installnote').textContent=INSTALL[inst][2];
+ document.querySelectorAll('#installtabs button').forEach(b=>b.onclick=()=>{inst=+b.dataset.i;renderInstall()});
+}
+renderInstall();
+$('#copybtn').onclick=async e=>{try{await navigator.clipboard.writeText(INSTALL[inst][1]);e.target.textContent='Tersalin ✓'}catch(_){e.target.textContent='Gagal menyalin'}setTimeout(()=>e.target.textContent='Salin',1600)};
+
+const stageOf=id=>DATA.stages.find(s=>s.id===id);
+let filter='semua',query='',open=null;
+function renderFilters(){
+ const chips=[['semua','Semua 26'],...DATA.stages.map(s=>[s.id,`${s.label} ${DATA.skills.filter(k=>k.stage===s.id).length}`])];
+ $('#filters').innerHTML=chips.map(([id,l])=>`<button class="chip ${filter===id?'on':''}" data-f="${id}" aria-pressed="${filter===id}">${l}</button>`).join('')
+  +`<input class="search" id="q" type="search" placeholder="Cari skill… (mis. tdd, security, spec)" value="${esc(query)}" aria-label="Cari skill">`;
+ document.querySelectorAll('#filters .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderFilters();renderList()});
+ $('#q').oninput=e=>{query=e.target.value;renderList()};
+}
+function renderList(){
+ const q=query.trim().toLowerCase();
+ const rows=DATA.skills.filter(k=>(filter==='semua'||k.stage===filter)&&(!q||(k.name+' '+k.ring+' '+k.kapan).toLowerCase().includes(q)));
+ $('#skilllist').innerHTML=rows.length?rows.map(k=>{const st=stageOf(k.stage);return `
+  <button class="skillrow" data-name="${k.name}" aria-expanded="${open===k.name}">
+   <span><span class="nm">${k.name}</span><span class="path mono">skills/${k.name}/SKILL.md · ${k.lines} baris</span></span>
+   <span><span class="ring">${k.ring}</span><span class="kapan">Pakai saat: ${k.kapan}</span></span>
+   <span class="stagepill">${st.label}${st.cmd!=='—'?' · '+st.cmd:''}</span></button>`}).join('')
+  :'<div class="empty">Tidak ada skill yang cocok. Coba kata lain atau reset filter tahap.</div>';
+ document.querySelectorAll('.skillrow').forEach(b=>b.onclick=()=>select(b.dataset.name,true));
+ renderDetail();
+ const det=$('#detail'),row=document.querySelector(`.skillrow[data-name="${open}"]`);
+ if(row&&det)row.after(det); else if(det)$('#skilllist').after(det);
+}
+function renderDetail(){
+ const el=$('#detail');const k=DATA.skills.find(s=>s.name===open);
+ if(!k){el.innerHTML='';return}
+ const st=stageOf(k.stage);
+ const canon=['Overview','When to Use','Common Rationalizations','Red Flags','Verification'];
+ const heads=k.heads.filter(h=>canon.includes(h)||/process|workflow|cycle|principles|discovery|behaviors|sequence|reference|rules/i.test(h)).slice(0,9);
+ el.innerHTML=`<div class="detail" id="detailbox">
+  <p class="muted small mono" style="margin:0">skills/${k.name}/SKILL.md</p>
+  <h3>${k.name}</h3><p style="margin:0">${k.ring}</p>
+  <div class="grid"><div><h4>Metadata berkas asli</h4><dl class="kv">
+   <dt>Tahap</dt><dd>${st.label} — ${st.sub}${st.cmd!=='—'?` (<code>${st.cmd}</code>)`:''}</dd>
+   <dt>Prinsip tahap</dt><dd>${st.prinsip}</dd>
+   <dt>Ukuran</dt><dd>${k.lines} baris Markdown</dd>
+   <dt>Bagian ##</dt><dd>${k.nheads} heading tingkat dua</dd>
+   <dt>Pakai saat</dt><dd>${k.kapan}</dd></dl>
+   <p style="margin-top:14px"><a class="btn" href="${GH}skills/${k.name}/SKILL.md">Baca SKILL.md asli ↗</a>
+   <button class="btn" id="closedetail" type="button">Tutup</button></p></div>
+  <div><h4>Anatomi (heading ## asli, pilihan)</h4>
+   <ul class="heads">${heads.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+   <p class="muted small">Pola umumnya: Overview → When to Use → Process → Common
+   Rationalizations → Red Flags → Verification. Daftar di atas heading nyata berkas ini,
+   bukan templat karangan.</p></div></div></div>`;
+ $('#closedetail').onclick=()=>select(null,true);
+}
+function select(name,scroll){
+ open=(open===name)?null:name;
+ history.replaceState(null,'',open?('#skill='+open):'#explorer');
+ renderList();
+ if(open&&scroll)$('#detailbox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+renderFilters();renderList();
+const m=location.hash.match(/skill=([\w-]+)/);
+if(m&&DATA.skills.some(s=>s.name===m[1])){open=m[1];renderList()}
 </script></body></html>

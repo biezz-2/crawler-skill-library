@@ -34,23 +34,31 @@ workspace atau `~/.gemini/antigravity/skills/` global, lalu restart sesi agen. N
    tipe (feat/fix/docs/style/refactor/perf/test/chore), deskripsi imperatif, footer
    `BREAKING CHANGE:` bila perlu. Pelajaran: description frontmatter adalah pemicu routing.
 2. **Level 2 — Asset Utilization: `license-header-adder`.** Skill membaca
-   `resources/HEADER_TEMPLATE.txt` lalu menempel header Apache 2.0 ke file baru, menyesuaikan
-   sintaks komentar per bahasa (`/* */`, `#`, `<!-- -->`). Pelajaran: teks baku disimpan sebagai
-   aset, bukan dihafal model.
+   `resources/HEADER_TEMPLATE.txt` (boilerplate Apache 2.0, placeholder
+   `Copyright (c) 2026 MyCompany LLC` yang wajib diganti) lalu menempelnya ke file baru,
+   menyesuaikan sintaks komentar per bahasa (`/* */` Java/JS/TS/C++, `#` Python/Shell/YAML,
+   `<!-- -->` HTML/XML). Pelajaran: teks baku disimpan sebagai aset, bukan dihafal model.
 3. **Level 3 — Few-Shot Learning: `json-to-pydantic`.** Pasangan emas
    `examples/input_data.json` → `examples/output_model.py` mengajari bentuk keluaran: infer
-   tipe (string→str, number→int/float, boolean→bool, array→List, null→Optional), objek
-   bersarang jadi sub-class, class PascalCase. Pelajaran: satu contoh bagus mengalahkan
-   instruksi panjang.
+   tipe (string→str, number→int/float, boolean→bool, array→List[Type], null→Optional[Type]),
+   objek bersarang jadi sub-class, class PascalCase, default None untuk yang bisa hilang/null.
+   Output emasnya juga membawa konvensi tak tertulis (`last_login` dan `meta_tags` jadi
+   Optional dengan tipe yang tidak bisa ditebak dari JSON, impor `Field` tak terpakai).
+   Pelajaran: satu contoh bagus mengalahkan instruksi panjang — dan ikut mewariskan kebiasaannya.
 4. **Level 4 — Tool Use & Validation: `database-schema-validator`.** Skill melarang membaca
    manual dan mewajibkan `python scripts/validate_schema.py <file.sql>`; kebijakan tanpa
-   `DROP TABLE`, tabel snake_case, wajib `id` PRIMARY KEY; exit 0 aman, exit 1 laporkan error
-   persis + usulan perbaikan. Pelajaran: aturan yang mudah terlewat mata didelegasikan ke
+   `DROP TABLE`, tabel snake_case, wajib `id` PRIMARY KEY; exit 0 "Schema validation passed.",
+   exit 1 laporkan error persis + usulan perbaikan. Regex skrip contoh ini sederhana
+   (CREATE TABLE wajib ditutup `);`, frasa DROP TABLE di komentar ikut kena) — perkuat
+   sebelum dipakai serius. Pelajaran: aturan yang mudah terlewat mata didelegasikan ke
    skrip deterministik.
-5. **Gemini CLI: `always-verify-gcp`.** Alur verifikasi perintah Google Cloud: pilih CLI tepat
-   (gcloud/bq/gsutil) dari `references/tool_selection_guide.md`, cek dokumentasi resmi via
-   Developer Knowledge MCP Server + `--help`, tanya parameter kurang, dry-run dan persetujuan
-   eksplisit sebelum eksekusi, diagnosis error dari playbook referensi.
+5. **Gemini CLI: `always-verify-gcp`.** Alur 8 langkah "Trust but Verify": pilih CLI dari
+   `references/tool_selection_guide.md` (BigQuery→`bq`, Cloud Storage→`gsutil`, layanan
+   lain→`gcloud`), tentukan perintah, cek dokumentasi resmi via Developer Knowledge MCP
+   Server (`search_documents`) + `--help`, parameter kurang→`ask_user`, rakit perintah,
+   dry-run + tampilkan dampak + persetujuan eksplisit kedua, eksekusi, diagnosis error dari
+   `references/error_handling_playbook.md` (baru satu pola: Permission Denied → cari role IAM).
+   Jalur pasang skill ini tidak dinyatakan di repo; README hanya memberi jalur `skills_tutorial/`.
 
 ## Anatomi yang ditiru
 
