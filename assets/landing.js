@@ -230,7 +230,6 @@
       '<section class="lp-hero">' +
         '<div class="lp-hero-3d" aria-hidden="true"></div>' +
         '<div class="lp-hero-glow" aria-hidden="true"></div>' +
-        '<p class="lp-hero-eyebrow">Arsip kerja Maringai · <a href="https://github.com/biezz-2" target="_blank" rel="noopener noreferrer">biezz-2 ↗</a> · hasil crawler · siap dipakai ulang</p>' +
         '<h1 class="lp-stretch">Satu sumber.<br><em>Jadi skill siap pakai.</em></h1>' +
         '<p class="lp-hero-sub">Setiap tautan yang ditelusuri dibedah bahannya dan dibangun ulang demonya, ' +
         'lalu ditulis jadi <code>SKILL.md</code> yang bisa langsung disalin ke agen berikutnya.</p>' +

@@ -196,16 +196,36 @@
     el.dataset.triangles = String(totalTris);
     el.dataset.webgl = "ok";
 
+    var baseY = 1.05;
     function layout() {
       var w = el.clientWidth || 1, h = el.clientHeight || 1;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       var wide = w > 980;
-      /* Knot digeser ke tepi kanan dan diperkecil agar tidak menimpa teks hero. */
+      /* Desktop: knot di tepi kanan. Mobile/tablet: knot kecil di pita
+         kosong antara statistik dan carousel (margin khusus di CSS),
+         dihitung dari posisi DOM nyata agar tidak menimpa teks apa pun. */
       group.position.x = wide ? 3.95 : 0;
-      group.position.y = wide ? 1.05 : 2.75;
-      var s = wide ? 0.66 : 0.30;
+      if (wide) {
+        baseY = 1.05;
+      } else {
+        var hero = el.parentElement;
+        var stats = hero && hero.querySelector(".lp-hero-stats");
+        var wrap = hero && hero.querySelector(".lp-carousel-wrap");
+        var visibleH = 2 * Math.tan((36 * Math.PI / 180) / 2) * 8.4;
+        if (stats && wrap) {
+          var er = el.getBoundingClientRect();
+          var sr = stats.getBoundingClientRect();
+          var wr = wrap.getBoundingClientRect();
+          var centerPx = ((sr.bottom - er.top) + (wr.top - er.top)) / 2;
+          baseY = (0.5 - centerPx / h) * visibleH;
+        } else {
+          baseY = -1.7;
+        }
+      }
+      group.position.y = baseY;
+      var s = wide ? 0.66 : 0.21;
       group.scale.setScalar(s);
       points.position.x = group.position.x;
       points.position.y = group.position.y;
@@ -230,8 +250,9 @@
       core.rotation.y = -t * 0.3;
       core.rotation.x = t * 0.18;
       ring.rotation.z = t * 0.12;
-      group.position.y = (window.innerWidth > 980 ? 1.05 : 2.75) +
-        Math.sin(t * 0.8) * 0.09 - Math.min(scrollY, 700) * 0.0009;
+      group.position.y = baseY +
+        Math.sin(t * 0.8) * 0.05 - Math.min(scrollY, 700) * 0.0009;
+      points.position.y = group.position.y;
       auroraUniforms.uTime.value = reduced ? 14 : t;
       dust.rotation.z = Math.sin(t * 0.05) * 0.02;
       dust.position.x = Math.sin(t * 0.07) * 0.35 + pointer.x * -0.25;
