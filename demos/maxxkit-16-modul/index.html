@@ -1,104 +1,456 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAXXMALIST Free Files — gerbang 16 modul (rekreasi)</title>
+<title>MaxxKit 16 Modul — berkas bukti, gerbang terhalang</title>
+<meta name="description" content="Demo jujur MaxxKit: gerbang tautan pos @maxxmalist menolak pos terpin, isi 16 modul belum terverifikasi dan tidak dikarang.">
 <style>
 *{box-sizing:border-box}
-:root{--bg:#0b0b0d;--panel:#141418;--line:#2b2b33;--ink:#f2efe6;--mut:#9b978a;--acc:#d8ff3e;--red:#ff5a3c}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;
-background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px}
-.wrap{max-width:1120px;margin:auto;padding:24px 22px 44px;min-height:100svh;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:700 11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:16px}
-.top .free{color:#0b0b0d;background:var(--acc);padding:5px 12px;font-weight:800}
-main{flex:1;padding:36px 0 28px}
-.eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
-h1{font-family:'Arial Narrow',Arial,sans-serif;font-size:clamp(50px,8vw,96px);line-height:.94;margin:0 0 16px;text-transform:uppercase}
-h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.lede{font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:38em;margin:0 0 8px;color:#d9d5c8}
-.lede b{color:var(--acc)}
-.note{font-size:14px;color:var(--mut);line-height:1.55;max-width:38em;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:0 0 30px}
-.cell{border:1px solid var(--line);background:var(--panel);aspect-ratio:1/1.15;padding:10px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,transform .2s}
-.cell:hover{border-color:var(--acc);transform:translateY(-3px)}
-.cell b{font:800 20px ui-monospace,monospace;color:var(--ink)}
-.cell span{font:700 9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.cell .lk{color:var(--red);font-size:13px}
-.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
-.gate{background:var(--panel);border:1px solid var(--line);padding:24px}
-.gate h2{font:800 13px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px;color:var(--acc)}
-.gate p{font-size:14.5px;line-height:1.55;color:#d9d5c8;margin:0 0 16px}
-.gate label{font:700 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--mut)}
+:root{
+  --paper:#f3eddd;--paper2:#ece2c9;--card:#faf6ea;--ink:#1d1a13;--mut:#6d6450;
+  --line:#c9bb97;--red:#b3271a;--redbg:#f7e3dc;--blue:#274b8f;--green:#2e6b34;
+  --amber:#96660a;--amberbg:#f6ead0;--greenbg:#e2ecd9;--greybg:#e8e2d2;
+  --serif:Georgia,'Times New Roman',serif;--sans:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden;
+  background-image:radial-gradient(#00000010 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px 56px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* bar atas seperti label arsip */
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+  font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);
+  border-bottom:2px solid var(--ink);padding:16px 0 12px}
+.topbar .slug{color:var(--ink)}
+.pill{border:1.5px solid var(--ink);padding:4px 10px;background:var(--card)}
+.pill.red{color:var(--red);border-color:var(--red)}
+
+/* hero berkas */
+.hero{position:relative;padding:44px 0 8px}
+.kicker{font:700 12px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(42px,7.2vw,84px);line-height:.98;margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--red)}
+.lede{font-size:clamp(16px,2vw,19px);line-height:1.6;max-width:42em;margin:0 0 10px}
+.lede b{background:linear-gradient(transparent 62%,#f2d06b99 62%)}
+.sub{color:var(--mut);line-height:1.6;max-width:42em;margin:0 0 26px;font-size:15px}
+.stamp{position:absolute;right:6px;top:34px;transform:rotate(7deg);border:3px double var(--red);color:var(--red);
+  font:800 15px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;text-align:center;
+  background:#f3edddcc;border-radius:4px}
+.stamp small{display:block;font-size:10px;letter-spacing:.2em;margin-top:3px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:var(--card);margin:0 0 8px}
+.fact{padding:16px 18px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact .k{font:700 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.fact .val{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.15;margin:0}
+.fact .n{font-size:12.5px;color:var(--mut);line-height:1.45;margin:6px 0 0}
+.tag{display:inline-block;font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  padding:2px 7px;border:1px solid currentColor;border-radius:99px;vertical-align:2px}
+.tag.v{color:var(--green);background:var(--greenbg)}
+.tag.l{color:var(--amber);background:var(--amberbg)}
+.tag.u{color:var(--red);background:var(--redbg)}
+
+/* seksi dengan tab folder */
+section{margin-top:44px}
+.tab{display:inline-block;background:var(--ink);color:var(--paper);font:700 11px var(--mono);
+  letter-spacing:.2em;text-transform:uppercase;padding:8px 16px 7px;border-radius:8px 8px 0 0}
+.panel{border:2px solid var(--ink);background:var(--card);padding:26px}
+.panel h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);margin:0 0 10px;line-height:1.1}
+.panel p{line-height:1.62}
+.panel .intro{color:#3d382b;max-width:46em;margin:0 0 20px}
+
+/* 16 slot tersensor */
+.slots{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.slot{appearance:none;text-align:left;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);
+  padding:10px 10px 12px;font-family:inherit;color:inherit;transition:border-color .15s,transform .15s,background .15s}
+.slot:hover{border-color:var(--ink);transform:translateY(-2px)}
+.slot[aria-pressed="true"]{border-color:var(--red);background:var(--redbg);box-shadow:3px 3px 0 var(--red)}
+.slot .no{font:800 17px var(--mono);display:flex;justify-content:space-between;align-items:center}
+.slot .no svg{width:13px;height:13px;stroke:var(--red);fill:none;stroke-width:2.2}
+.bar{display:block;height:8px;background:var(--ink);margin-top:9px;border-radius:1px;opacity:.88}
+.bar.b2{opacity:.55}.bar.b3{opacity:.3}
+.slot .cap{font:700 8.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:9px;display:block}
+.slot-detail{margin-top:16px;border:1.5px dashed var(--red);background:var(--redbg);padding:16px 18px;line-height:1.6;font-size:15px}
+.slot-detail b{color:var(--red)}
+
+/* gerbang */
+.cols{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:start}
+.gatebox{border:1.5px solid var(--ink);background:var(--paper);padding:20px}
+.gatebox label{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:8px}
 .row{display:flex;gap:10px}
-input{flex:1;min-width:0;font:14px ui-monospace,monospace;padding:13px 15px;border:1px solid var(--line);background:#0b0b0d;color:var(--ink)}
-button{font:800 14px Arial,sans-serif;text-transform:uppercase;padding:13px 20px;border:0;background:var(--acc);color:#0b0b0d;cursor:pointer;transition:transform .15s}
-button:hover{transform:translateY(-2px)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.msg{font-size:14.5px;line-height:1.55;margin:14px 0 0;min-height:1.5em;color:#d9d5c8}
-.msg.err{color:var(--red)}
-.reject{display:none;margin-top:16px;border:1px solid #ff5a3c88;background:#ff5a3c14;padding:15px 16px;font-size:14.5px;line-height:1.55}
-.reject.show{display:block;animation:rise .35s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.reject b{color:var(--red);text-transform:uppercase;font-size:12px;letter-spacing:.08em}
-.stack{border:1px solid var(--line);padding:24px;background:#0e0e11}
-.stack h2{font:800 13px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
-.stack ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.5}
-.stack li{padding:10px 0;border-top:1px dashed var(--line)}
-.stack li b{color:var(--acc)}
-.stack .tag{font:700 9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-footer{border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;line-height:1.6;color:var(--mut)}
-footer a{color:var(--acc)}
-@media(max-width:860px){.cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(4,1fr)}.row{flex-direction:column}button{width:100%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div class="wrap">
-<header class="top"><span>maxxkit.maxxkit.workers.dev · rekreasi gerbang</span><span class="free">File gratis</span></header>
-<main>
-<p class="eyebrow">Playbook AI UGC · MAX @maxxmalist</p>
-<h1>MAXXMALIST<br><span class="outline">Free Files</span></h1>
-<p class="lede">Seluruh pengetahuan AI UGC penulis, dikemas dalam file gratis. Pos asal menyebut <b>16 modul</b> — metode, prompt, dan alasan kenapa metode itu bekerja.</p>
-<p class="note">Halaman gerbang aslinya <b>tidak mencantumkan daftar 16 modul</b> (cek live 2026-12-15). Judul tiap modul ada di balik gerbang, jadi kotak di bawah sengaja tanpa judul — mengarangnya = fakta palsu.</p>
-<div class="grid" id="grid" aria-label="16 modul terkunci, judul di balik gerbang"></div>
-<div class="cols">
-<section class="gate" aria-label="Gerbang tautan postingan">
-<h2>Gerbang: tautan postingan asal</h2>
-<p>Situs asli meminta tautan postingan @maxxmalist <b>yang membawamu ke situs ini</b> (Share → Copy link). Tanpa form kontak, tanpa bayar.</p>
-<label for="link">Tautan postingan X</label>
-<div class="row"><input id="link" type="url" inputmode="url" placeholder="https://x.com/maxxmalist/status/…" autocomplete="off">
-<button id="go" type="button">Periksa</button></div>
-<p class="msg" id="msg">Hasil cek live 2026-12-15: postingan terpin @maxxmalist <b>ditolak</b> gerbang ini.</p>
-<div class="reject" id="reject"><b>Status: belum terbuka</b><br>
-<span id="rejectText"></span><br><br>
-Yang dibutuhkan: <b>tautan postingan spesifik dari Maringai</b> — postingan yang dulu membawanya ke situs ini. Pencarian X tidak menemukan postingan penaut domain/16 modul itu. Modul tetap terkunci sampai tautan yang benar ditempel di situs asli.</div>
+input[type=url]{flex:1;min-width:0;font:14px var(--mono);padding:13px 14px;border:1.5px solid var(--ink);background:#fffdf4;color:var(--ink)}
+button.act{font:800 14px var(--sans);text-transform:uppercase;letter-spacing:.06em;padding:13px 20px;border:2px solid var(--ink);
+  background:var(--ink);color:var(--paper);cursor:pointer;box-shadow:3px 3px 0 var(--red);transition:transform .12s,box-shadow .12s}
+button.act:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--red)}
+button.act:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--red)}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.examples span{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);align-self:center}
+.chip{font:600 12.5px var(--sans);border:1.5px solid var(--line);background:var(--card);padding:7px 12px;cursor:pointer;border-radius:99px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.verdict{margin-top:16px;border:1.5px solid var(--line);background:var(--card);padding:16px 18px;line-height:1.6;font-size:15px;min-height:76px}
+.verdict .head{font:800 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
+.verdict.ok{border-color:var(--amber);background:var(--amberbg)}
+.verdict.ok .head{color:var(--amber)}
+.verdict.bad{border-color:var(--red);background:var(--redbg)}
+.verdict.bad .head{color:var(--red)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 46px;line-height:1.6;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border:2px solid var(--ink);
+  border-radius:50%;display:grid;place-items:center;font:800 14px var(--mono);background:var(--card)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;border-left:2px dashed var(--line)}
+.steps b{display:block}
+.steps .fail{color:var(--red);font-weight:700}
+
+/* bukti */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ev{border:1.5px solid var(--line);background:var(--paper);padding:18px}
+.ev h3{font-family:var(--serif);font-size:19px;margin:8px 0 8px;line-height:1.2}
+.ev p{margin:0;font-size:14.5px;color:#3d382b}
+.ev .src{font:600 11px var(--mono);color:var(--mut);margin-top:12px;word-break:break-all}
+.ev[hidden]{display:none}
+
+/* pipeline + kalkulator */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);background:var(--paper)}
+.stage{padding:18px;border-right:1px dashed var(--line);position:relative}
+.stage:last-child{border-right:0}
+.stage .no{font:800 11px var(--mono);color:var(--red);letter-spacing:.2em}
+.stage h3{font-family:var(--serif);font-size:19px;margin:6px 0 8px}
+.stage p{font-size:13.5px;line-height:1.55;color:#3d382b;margin:0}
+.stage .arrow{position:absolute;right:-11px;top:26px;z-index:1;background:var(--card);border:1.5px solid var(--ink);
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.calc{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:18px;align-items:end;margin-top:22px;
+  border:1.5px solid var(--line);background:var(--paper);padding:20px}
+.calc label{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--mut)}
+.calc output{font:800 15px var(--mono);color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:var(--red)}
+.calc input[type=number]{width:100%;font:700 16px var(--mono);padding:10px;border:1.5px solid var(--ink);background:#fffdf4}
+.total{border:2px solid var(--ink);background:var(--card);padding:14px 20px;text-align:right;min-width:170px}
+.total .k{font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.total .v{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.05}
+.total .n{font-size:12px;color:var(--mut)}
+
+/* peringatan panduan lain + linimasa */
+.warn{border:2px solid var(--amber);background:var(--amberbg);padding:20px 22px}
+.warn h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+.warn p{margin:0 0 8px;font-size:15px}
+.flowline{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.flowline span{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);
+  background:var(--card);padding:6px 10px}
+.flowline i{align-self:center;font-style:normal;font-weight:800}
+.timeline{margin:22px 0 0;padding:0;list-style:none}
+.timeline li{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:13px 0;border-top:1px dashed var(--line);line-height:1.55;font-size:15px}
+.timeline .d{font:800 12px var(--mono);letter-spacing:.06em;color:var(--red);padding-top:2px}
+footer{margin-top:48px;border-top:2px solid var(--ink);padding-top:18px;font-size:13.5px;line-height:1.7;color:var(--mut)}
+footer b{color:var(--ink)}
+@media(max-width:900px){
+  .facts{grid-template-columns:1fr 1fr}.fact{border-bottom:1px solid var(--line)}
+  .slots{grid-template-columns:repeat(4,1fr)}
+  .cols,.evgrid{grid-template-columns:1fr}
+  .pipe{grid-template-columns:1fr 1fr}.stage{border-bottom:1px dashed var(--line)}
+  .stage .arrow{display:none}
+  .calc{grid-template-columns:1fr 1fr}.total{grid-column:1/-1;text-align:left}
+  .stamp{position:static;display:inline-block;margin:0 0 20px}
+  .row{flex-direction:column}button.act{width:100%}
+  .timeline li{grid-template-columns:92px 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <span><span class="slug">maxxkit-16-modul</span> · demo berkas bukti</span>
+  <span class="pill red">Status: partial terhalang</span>
+</header>
+
+<div class="hero">
+  <div class="stamp">Terhalang<small>gerbang belum terbuka</small></div>
+  <p class="kicker">Playbook AI UGC · MAX @maxxmalist</p>
+  <h1>16 modul yang<br>belum bisa <em>dibuka.</em></h1>
+  <p class="lede">Situsnya menawarkan <b>seluruh pengetahuan AI UGC penulis dalam file gratis</b> —
+  tapi file itu hanya dibuka dengan tautan postingan asal. Pos terpin sudah dicoba dan <b>ditolak</b>.
+  Demo ini menunjukkan persis sejauh bukti yang ada, tanpa mengarang satu judul modul pun.</p>
+  <p class="sub">Halaman gerbang tidak mencantumkan daftar modul. Yang dibutuhkan satu hal:
+  tautan postingan spesifik @maxxmalist yang dulu membawa Maringai ke situs ini.</p>
+
+  <div class="facts">
+    <div class="fact"><p class="k">Harga <span class="tag v">Verified</span></p>
+      <p class="val">Gratis</p><p class="n">Tanpa form kontak, tanpa pembayaran di halaman gerbang.</p></div>
+    <div class="fact"><p class="k">Kunci gerbang <span class="tag v">Verified</span></p>
+      <p class="val">Tautan pos asal</p><p class="n">Buka posnya → Share → Copy link → tempel di situs.</p></div>
+    <div class="fact"><p class="k">Pos terpin <span class="tag v">Verified</span></p>
+      <p class="val">Ditolak</p><p class="n">Cek live 2026-12-15. Pencarian X tak menemukan pos penautnya.</p></div>
+    <div class="fact"><p class="k">Isi 16 modul <span class="tag u">Belum</span></p>
+      <p class="val">Tidak diketahui</p><p class="n">Judul, format file, lisensi — semua di balik gerbang.</p></div>
+  </div>
+</div>
+
+<section aria-labelledby="h-slot">
+  <span class="tab">Berkas 01 · 16 slot tersensor</span>
+  <div class="panel">
+    <h2 id="h-slot">Nomornya ada. Judulnya tidak.</h2>
+    <p class="intro">Pos asal menyebut 16 modul berisi metode, prompt, dan alasan kenapa metode itu bekerja
+    <span class="tag l">Likely — cuplikan agregator</span>. Tidak ada satu pun judul yang terverifikasi,
+    jadi tiap slot di bawah sengaja disensor. Klik slot mana pun — jawabannya sama, dan memang itu faktanya.</p>
+    <div class="slots" id="slots" role="group" aria-label="16 slot modul, judul belum terverifikasi"></div>
+    <div class="slot-detail" id="slotDetail" aria-live="polite">
+      <b>Belum ada slot dipilih.</b> Ke-16 slot berstatus sama: judul dan isi belum terverifikasi.
+    </div>
+  </div>
 </section>
-<aside class="stack">
-<h2>Stack publik penulis <span class="tag">[LIKELY]</span></h2>
-<ul>
-<li><b>Nano Banana 3</b> — wajah + still karakter, maks 4 referensi karakter.</li>
-<li><b>Anchor pack</b> — referensi pengunci wajah antar-klip.</li>
-<li><b>HappyWan di Higgsfield</b> — gerak + suara, 2–45 dtk, audio natif.</li>
-<li><b>Grok Bot</b> — operator: riset format, batch prompt, catat biaya.</li>
-</ul>
-<p style="font-size:13px;color:var(--mut);line-height:1.55;margin:14px 0 0">Dari artikel publik penulis 9 Des 2026 (cermin pihak ketiga). Belum terverifikasi stack ini sama dengan isi 16 modul.</p>
-</aside>
+
+<section aria-labelledby="h-gate">
+  <span class="tab">Berkas 02 · Gerbang tautan pos</span>
+  <div class="panel">
+    <h2 id="h-gate">Coba gerbangnya — secara lokal.</h2>
+    <p class="intro">Simulator ini hanya memeriksa <b>format</b> tautan di browser kamu; tidak ada yang dikirim ke mana pun.
+    Di situs asli, format benar saja tidak cukup: yang diterima hanya pos spesifik yang menaut ke situs itu.</p>
+    <div class="cols">
+      <div class="gatebox">
+        <label for="link">Tautan postingan X</label>
+        <div class="row">
+          <input id="link" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://x.com/maxxmalist/status/…">
+          <button class="act" id="go" type="button">Periksa</button>
+        </div>
+        <div class="examples">
+          <span>Contoh format:</span>
+          <button class="chip" type="button" data-ex="teks">Teks bebas</button>
+          <button class="chip" type="button" data-ex="lain">Akun lain</button>
+          <button class="chip" type="button" data-ex="maxx">Format @maxxmalist</button>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite">
+          <p class="head">Menunggu tautan</p>
+          Hasil cek live 2026-12-15: postingan terpin @maxxmalist <b>ditolak</b> gerbang asli.
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>Temukan pos asalnya</b>Pos @maxxmalist yang membawa pengunjung ke maxxkit.maxxkit.workers.dev. Ini yang belum ketemu.</li>
+        <li><b>Salin tautannya</b>Di pos itu: Share → Copy link, persis instruksi halaman gerbang.</li>
+        <li><b>Tempel di situs asli</b>Demo ini tidak mengirim apa pun; penempelan hanya di situs penulis.</li>
+        <li><b>Catat yang benar-benar terbuka</b><span class="fail">Langkah follow sesudahnya belum diketahui</span> — belum pernah sampai sana.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-ev">
+  <span class="tab">Berkas 03 · Diketahui vs belum</span>
+  <div class="panel">
+    <h2 id="h-ev">Papan bukti</h2>
+    <p class="intro">Saring menurut kekuatan buktinya. Tidak ada kartu “isi modul” di sini karena memang belum ada buktinya.</p>
+    <div class="filters" role="group" aria-label="Saring bukti">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Semua</button>
+      <button class="chip" type="button" data-f="v" aria-pressed="false">Terverifikasi</button>
+      <button class="chip" type="button" data-f="l" aria-pressed="false">Kemungkinan</button>
+      <button class="chip" type="button" data-f="u" aria-pressed="false">Belum diketahui</button>
+    </div>
+    <div class="evgrid" id="evgrid">
+      <article class="ev" data-tag="v"><span class="tag v">Verified</span>
+        <h3>Halaman gerbang: gratis, satu instruksi</h3>
+        <p>Judul “MAXXMALIST Free Files”; tawarannya file gratis berisi pengetahuan AI UGC penulis;
+        instruksinya tempel tautan pos asal (Share → Copy link). Teks sama saat dicek ulang 2026-12-16.</p>
+        <p class="src">maxxkit.maxxkit.workers.dev · fetch 2026-12-15 &amp; 2026-12-16</p></article>
+      <article class="ev" data-tag="v"><span class="tag v">Verified</span>
+        <h3>Pos terpin ditolak, daftar modul tidak tampil</h3>
+        <p>Cek live 2026-12-15: tanpa form kontak/bayar, halaman tidak mencantumkan 16 modul,
+        tautan pos terpin ditolak, pencarian X tidak menemukan pos penaut domain itu.</p>
+        <p class="src">Cek live browser Maringai · 2026-12-15 02:32–02:38 WIB</p></article>
+      <article class="ev" data-tag="l"><span class="tag l">Likely</span>
+        <h3>“16 modul — metode, prompt, kenapa bekerja”, $0</h3>
+        <p>Cuplikan pos @maxxmalist 11 Des 2026 lewat agregator LunarCrush. Saat halaman agregator
+        dicek ulang 2026-12-16 pos itu sudah tidak tampil di daftar teratasnya; cuplikan pencarian masih memuatnya.
+        Bukan pos asli, jadi tetap Likely.</p>
+        <p class="src">lunarcrush.com/en/creator/x:maxxmalist · cuplikan pos 2026-12-11</p></article>
+      <article class="ev" data-tag="l"><span class="tag l">Likely</span>
+        <h3>Artikel publik penulis: pabrik AI UGC, 6 bagian</h3>
+        <p>Artikel X 9 Des 2026 (cermin pihak ketiga) membedah stack NB3 → anchor pack → HappyWan → Grok Bot
+        dengan prompt copy-paste. Artefak terpisah — belum tentu sama dengan isi 16 modul.</p>
+        <p class="src">xtracticle.com/maxxmalist/status/2130456123563991148 · 2026-12-09</p></article>
+      <article class="ev" data-tag="u"><span class="tag u">Belum</span>
+        <h3>Judul &amp; isi tiap modul, format file</h3>
+        <p>Tidak tercantum di halaman publik mana pun yang terjangkau. Mengarang 16 judul = fakta palsu,
+        jadi demo ini tidak melakukannya.</p>
+        <p class="src">Pembuka: tautan pos spesifik dari Maringai</p></article>
+      <article class="ev" data-tag="u"><span class="tag u">Belum</span>
+        <h3>Langkah follow, lisensi, harga kredit terkini</h3>
+        <p>Belum diketahui apakah ada langkah follow setelah tautan benar diterima. Lisensi file tidak
+        tampil di teks publik; jangan redistribusi. Klaim biaya model belum dicek ke penyedianya.</p>
+        <p class="src">Tidak dilakukan: follow, login, unduh file gerbang</p></article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-stack">
+  <span class="tab">Berkas 04 · Stack publik penulis</span>
+  <div class="panel">
+    <h2 id="h-stack">Yang penulis pakai di publik <span class="tag l">Likely</span></h2>
+    <p class="intro">Dari artikel 6 bagian 9 Des 2026 — <b>bukan</b> daftar isi 16 modul.
+    Satu alat membangun orangnya, satu menggerakkannya, satu menjalankan tokonya.</p>
+    <div class="pipe">
+      <div class="stage"><span class="no">TAHAP 1</span><h3>Nano Banana 3</h3>
+        <p>Wajah + still karakter 9:16, maks 4 referensi karakter, edit multi-turn menjaga adegan.</p><span class="arrow">→</span></div>
+      <div class="stage"><span class="no">TAHAP 2</span><h3>Anchor pack</h3>
+        <p>3–4 still master paling tajam sebagai referensi tetap, supaya wajah tidak bergeser antar-klip.</p><span class="arrow">→</span></div>
+      <div class="stage"><span class="no">TAHAP 3</span><h3>HappyWan · Higgsfield</h3>
+        <p>Gerak + suara natif, text/image/reference-to-video, 2–45 detik sekali jalan.</p><span class="arrow">→</span></div>
+      <div class="stage"><span class="no">TAHAP 4</span><h3>Grok Bot</h3>
+        <p>Operator loop harian: riset format, batch prompt, panggil API, catat biaya, terjadwal.</p></div>
+    </div>
+
+    <div class="calc" aria-label="Kalkulator biaya menurut klaim artikel">
+      <div>
+        <label for="dur">Detik per klip · <output id="durOut">10 dtk</output></label>
+        <input type="range" id="dur" min="2" max="45" step="1" value="10">
+      </div>
+      <div>
+        <label for="drafts">Draft 480p · klaim $0,05/dtk</label>
+        <input type="number" id="drafts" min="0" max="999" value="10">
+      </div>
+      <div>
+        <label for="finals">Final 1080p · klaim $0,20/dtk</label>
+        <input type="number" id="finals" min="0" max="999" value="2">
+      </div>
+      <div class="total">
+        <div class="k">Total menurut klaim artikel</div>
+        <div class="v" id="totalVal">$9,00</div>
+        <div class="n" id="totalNote">di luar still NB3 · belum dicek ke Higgsfield</div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--mut);margin:14px 0 0">Contoh bawaan = hitungan artikelnya sendiri:
+    10 draft 10 detik + 2 final 1080p. “$0” di pos asal adalah klaim pemasaran playbook-nya, bukan biaya produksi videonya.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-lain">
+  <span class="tab">Berkas 05 · Jangan dicampur</span>
+  <div class="panel">
+    <h2 id="h-lain">Panduan lain di domain yang sama</h2>
+    <div class="warn">
+      <h3>The Animated Ads Guide — 16 bagian, topik berbeda <span class="tag v">Verified publik</span></h3>
+      <p>Fetch 2026-12-16 menemukan panduan publik tanpa gerbang di domain yang sama: iklan explainer animasi,
+      16 bagian bernomor 01–16, stack-nya VidLab/Seedance, GetHookd, dan Blender paper-cut.
+      Jumlahnya kebetulan sama-sama 16, tapi topiknya bukan AI UGC ultra-realistis.</p>
+      <p><b>Hubungannya dengan 16 modul MaxxKit belum terverifikasi.</b> Menyamakannya hanya karena angkanya
+      sama persis jenis karangan yang demo ini hindari.</p>
+      <div class="flowline" aria-label="Enam langkah panduan animated ads">
+        <span>Riset</span><i>→</i><span>Angle</span><i>→</i><span>Naskah</span><i>→</i>
+        <span>Shot list</span><i>→</i><span>Look</span><i>→</i><span>Finish</span>
+      </div>
+    </div>
+
+    <ul class="timeline">
+      <li><span class="d">2026-12-09</span><span>Artikel publik “AI UGC factory” 6 bagian terbit di X penulis <span class="tag l">Likely — cermin</span></span></li>
+      <li><span class="d">2026-12-11</span><span>Pos playbook “16 modul, $0” menurut cuplikan agregator <span class="tag l">Likely</span></span></li>
+      <li><span class="d">2026-12-15</span><span>Cek live gerbang: gratis, tanpa daftar modul, <b>pos terpin ditolak</b> <span class="tag v">Verified</span></span></li>
+      <li><span class="d">2026-12-16</span><span>Cek ulang fetch: teks gerbang sama; panduan animated-ads publik ditemukan di domain sama <span class="tag v">Verified</span></span></li>
+      <li><span class="d">Menunggu</span><span><b>Tautan pos spesifik dari Maringai</b> — satu-satunya pembuka yang diketahui.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <b>Status jujur: partial terhalang.</b> Demo ini rekonstruksi berbasis bukti, bukan salinan visual situs asli
+  (palet/tipografi sumber tidak terukur — akses hanya teks publik + cek live tercatat).
+  Tanpa aset pihak ketiga, tanpa login/follow/unduh. Sumber:
+  <a href="https://maxxkit.maxxkit.workers.dev/" rel="noopener">maxxkit.maxxkit.workers.dev</a> ·
+  atribusi MAX (@maxxmalist) · dossier <span style="font-family:var(--mono)">research/maxxkit-16-modul.md</span>
+</footer>
 </div>
-</main>
-<footer>Status: <b>partial</b> — gerbang menolak postingan terpin; menunggu tautan postingan spesifik Maringai. Demo validasi lokal saja, tidak mengirim tautan. Sumber: <a href="https://maxxkit.maxxkit.workers.dev/" rel="noopener">maxxkit.maxxkit.workers.dev</a> · atribusi MAX @maxxmalist. Dossier: research/maxxkit-16-modul.md</footer>
-</div>
+
 <script>
-const grid=document.getElementById('grid');
-for(let i=1;i<=16;i++){const d=document.createElement('div');d.className='cell';
-d.innerHTML='<b>'+String(i).padStart(2,'0')+'</b><span>Judul di balik<br>gerbang</span><span class="lk">🔒 terkunci</span>';grid.appendChild(d);}
-const $=id=>document.getElementById(id),msg=$('msg');
+const $=id=>document.getElementById(id);
+const lock='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+/* 16 slot tersensor: lebar bar deterministik, bukan petunjuk judul asli */
+const slots=$('slots'),detail=$('slotDetail');
+for(let i=1;i<=16;i++){
+  const b=document.createElement('button');
+  b.type='button';b.className='slot';b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label','Modul '+i+', judul belum terverifikasi');
+  const w1=52+((i*37)%44),w2=34+((i*53)%52),w3=24+((i*29)%40);
+  b.innerHTML='<span class="no">'+String(i).padStart(2,'0')+lock+'</span>'+
+    '<span class="bar" style="width:'+w1+'%"></span>'+
+    '<span class="bar b2" style="width:'+w2+'%"></span>'+
+    '<span class="bar b3" style="width:'+w3+'%"></span>'+
+    '<span class="cap">Judul di balik gerbang</span>';
+  b.onclick=()=>{
+    slots.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    detail.innerHTML='<b>Modul '+String(i).padStart(2,'0')+': judul tidak terverifikasi.</b> '+
+      'Halaman gerbang tidak mencantumkannya dan file-nya belum terbuka. Bar tersensor di slot ini '+
+      'hanya penanda visual — bukan panjang judul aslinya. Isi modul ini baru bisa dicatat setelah '+
+      'tautan pos spesifik membuka gerbang di situs penulis.';
+  };
+  slots.appendChild(b);
+}
+
+/* simulator gerbang: validasi format lokal saja */
+const verdict=$('verdict');
+function show(cls,head,body){
+  verdict.className='verdict '+cls;
+  verdict.innerHTML='<p class="head">'+head+'</p>'+body;
+}
 function check(){
- const v=$('link').value.trim();
- const m=v.match(/^https?:\/\/(www\.)?(x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{5,})/);
- $('reject').classList.remove('show');
- if(!v){msg.className='msg err';msg.textContent='Kolom kosong — tempel tautan postingan dulu.';return;}
- if(!m){msg.className='msg err';msg.textContent='Format tidak cocok. Yang diminta tautan postingan X, bentuknya x.com/<akun>/status/<angka>.';return;}
- msg.className='msg';
- msg.textContent='Format tautan valid (@'+m[3]+'), tapi demo lokal tidak bisa membuktikan gerbang asli menerimanya.';
- $('rejectText').textContent='Di situs asli, yang diterima hanya postingan @maxxmalist yang memang menaut ke situs ini — postingan terpin sudah dicoba dan ditolak (2026-12-15).';
- $('reject').classList.add('show');
- $('reject').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+  const v=$('link').value.trim();
+  if(!v){show('bad','Kolom kosong','Tempel tautan postingan dulu — atau pakai tombol contoh format di atas.');return;}
+  const m=v.match(/^https?:\/\/(www\.)?(x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{5,})/);
+  if(!m){show('bad','Format tidak cocok','Yang diminta tautan postingan X, bentuknya <b>x.com/&lt;akun&gt;/status/&lt;angka&gt;</b>. Teks ini tidak akan lolos gerbang mana pun.');return;}
+  if(m[3].toLowerCase()!=='maxxmalist'){
+    show('bad','Akunnya bukan @maxxmalist','Formatnya valid, tapi gerbang meminta pos <b>@maxxmalist</b> yang menaut ke situs itu — bukan pos akun @'+m[3]+'.');
+    return;
+  }
+  show('ok','Format cocok — tetap belum terbuka',
+    'Format tautan @maxxmalist valid, tapi demo lokal ini <b>tidak mengirim apa pun</b> dan tidak bisa membuktikan '+
+    'gerbang asli menerimanya. Di situs asli hanya pos spesifik yang menaut ke sana yang diterima; '+
+    'pos terpin sudah dicoba dan <b>ditolak</b> (2026-12-15). Status: <b>partial terhalang</b>, menunggu tautan pos spesifik Maringai.');
 }
 $('go').onclick=check;
 $('link').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
-</script></body></html>
+const examples={
+  teks:'halo, ini bukan tautan',
+  lain:'https://x.com/contohakun/status/1234567890',
+  maxx:'https://x.com/maxxmalist/status/1234567890'
+};
+document.querySelectorAll('[data-ex]').forEach(btn=>{
+  btn.onclick=()=>{$('link').value=examples[btn.dataset.ex];check();};
+});
+
+/* saring papan bukti */
+document.querySelectorAll('[data-f]').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    const f=btn.dataset.f;
+    document.querySelectorAll('#evgrid .ev').forEach(card=>{
+      card.hidden=!(f==='all'||card.dataset.tag===f);
+    });
+  };
+});
+
+/* kalkulator klaim biaya artikel [LIKELY] */
+const fmt=n=>'$'+n.toFixed(2).replace('.',',');
+function calc(){
+  const dur=+$('dur').value,d=Math.max(0,+$('drafts').value||0),f=Math.max(0,+$('finals').value||0);
+  $('durOut').textContent=dur+' dtk';
+  const draftCost=dur*d*0.05,finalCost=dur*f*0.20;
+  $('totalVal').textContent=fmt(draftCost+finalCost);
+  $('totalNote').textContent='draft '+fmt(draftCost)+' + final '+fmt(finalCost)+' · di luar still NB3';
+}
+['dur','drafts','finals'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+
+/* keadaan awal untuk screenshot/tautan langsung: ?contoh=maxx|lain|teks & ?modul=1..16 */
+const q=new URLSearchParams(location.search);
+if(examples[q.get('contoh')]){$('link').value=examples[q.get('contoh')];check();}
+const mod=+q.get('modul');
+if(mod>=1&&mod<=16)slots.children[mod-1].click();
+</script>
+</body>
+</html>

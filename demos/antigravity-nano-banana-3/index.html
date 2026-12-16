@@ -1,167 +1,323 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Antigravity + Nano Banana 3 — 16 Repo (Lunar)</title>
+<title>Antigravity + Nano Banana 3 — 16 Repo (Lunar @LunarResearcher)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e8e2d6;color:#1c1710;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #c22e12;outline-offset:2px}
-.wrap{max-width:1080px;margin:auto;padding:26px 20px 40px}
-.lab{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:#c22e12}
-h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:6px 0 8px;letter-spacing:-.02em}
-.sub{max-width:78ch;margin:0 0 20px;color:#4c4234}.sub b{color:#1c1710}
-.layout{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:26px;align-items:start}
-@media(max-width:820px){.layout{grid-template-columns:1fr}}
-/* Deck vertikal ~4:5 seperti video sumber (23 dtk, ±1,4 dtk/kartu) */
-.deck{aspect-ratio:4/5;background:#faf6ec;border:2px solid #1c1710;border-radius:18px;box-shadow:10px 12px 0 #1c1710;display:flex;flex-direction:column;overflow:hidden}
-.decktop{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;font:700 12px ui-monospace,monospace;letter-spacing:.14em}
+*{box-sizing:border-box}html{scrollbar-color:#333 #000}
+body{margin:0;background:#000;color:#e7e9ea;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:#1d9bf0;text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #1d9bf0;outline-offset:2px}
+/* Kolom thread X: satu pos + balasan, garis pemisah #2f3336 */
+.thread{max-width:640px;margin:auto;border-left:1px solid #2f3336;border-right:1px solid #2f3336;min-height:100vh}
+@media(max-width:660px){.thread{border:0}}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #2f3336}
+.topbar .back{font-size:19px;color:#e7e9ea}.topbar b{font-size:18px}
+.topbar .tag{margin-left:auto;font:700 10.5px ui-monospace,monospace;letter-spacing:.1em;color:#ffb03a;border:1px solid #5c4212;border-radius:999px;padding:3px 9px}
+.post{display:flex;gap:12px;padding:14px 16px 10px}
+.ava{flex:none;width:42px;height:42px;border-radius:50%;background:#c22e12;color:#fff7ea;display:grid;place-items:center;font-weight:800;font-size:19px}
+.ava.small{width:34px;height:34px;font-size:12px;background:#1c1710;color:#ffb03a;border:1px solid #2f3336}
+.postmain{flex:1;min-width:0}
+.phead{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.phead b{font-size:15.5px}.phead .handle,.phead .dot,.phead time{color:#71767b}
+.ptext{margin:3px 0 12px;font-size:15.5px;line-height:1.5}
+.ptext b{color:#fff}.klaim{color:#ffb03a}
+/* Frame video 4:5 seperti sumber: kartu off-white aksen merah/oranye */
+.video{max-width:500px;margin:auto;border:1px solid #2f3336;border-radius:16px;overflow:hidden;background:#faf6ec;color:#1c1710}
+.deck{aspect-ratio:4/5;display:flex;flex-direction:column}
+.decktop{display:flex;justify-content:space-between;align-items:center;padding:13px 16px 0;font:700 11.5px ui-monospace,monospace;letter-spacing:.14em}
 .decktop .brand{color:#c22e12}
-.tabs{display:flex;flex-wrap:nowrap;gap:5px;padding:12px 18px 0}
-.tabnote{padding:5px 18px 0;text-align:right;font:600 10px ui-monospace,monospace;letter-spacing:.08em;color:#8a7a5f}
-.tabs button{border:1.5px solid #1c1710;background:transparent;border-radius:999px;padding:4px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:11px 16px 0}
+.tabs button{border:1.5px solid #1c1710;background:transparent;color:#1c1710;border-radius:999px;padding:4px 6px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs button[aria-pressed="true"]{background:#c22e12;border-color:#c22e12;color:#fff7ea}
-.card{flex:1;padding:16px 20px 14px;display:flex;flex-direction:column;cursor:pointer}
-.card.cut{animation:cut .18s ease-out}
-@keyframes cut{from{opacity:.25;transform:translateX(10px)}to{opacity:1;transform:none}}
+.tabnote{padding:5px 16px 0;text-align:right;font:600 9.5px ui-monospace,monospace;letter-spacing:.07em;color:#8a7a5f}
+.card{flex:1;padding:12px 18px 12px;display:flex;flex-direction:column;cursor:pointer;min-height:0}
+.card.cut{animation:cut .16s ease-out}
+@keyframes cut{from{opacity:.3;transform:translateX(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.card.cut{animation:none}}
-.num{font:800 clamp(58px,12vw,86px)/.95 ui-monospace,monospace;color:#e4572e;letter-spacing:-.04em}
-.num small{font-size:.42em;color:#8a7a5f}
-.badge{align-self:flex-start;margin-top:10px;background:#1c1710;color:#ffb03a;font:700 11px ui-monospace,monospace;letter-spacing:.14em;padding:4px 9px;border-radius:4px}
+.numrow{display:flex;align-items:flex-start;gap:12px}
+.num{font:800 clamp(52px,13vw,76px)/.95 ui-monospace,monospace;color:#e4572e;letter-spacing:-.04em}
+.num small{font-size:.4em;color:#8a7a5f}
+.badge{margin-top:8px;background:#1c1710;color:#ffb03a;font:700 10.5px ui-monospace,monospace;letter-spacing:.12em;padding:5px 9px;border-radius:4px;line-height:1.5}
 .badge[hidden]{display:none}
-.repo{font-size:clamp(23px,5vw,31px);font-weight:800;letter-spacing:-.015em;margin:14px 0 4px;word-break:break-word;line-height:1.12}
-.repo .owner{color:#8a7a5f;font-weight:600}
-.fn{margin:4px 0 0;color:#4c4234;font-size:17px;line-height:1.45;max-width:34ch}
-.nextrepo{margin-top:auto;padding-top:16px;color:#8a7a5f;font:600 12px ui-monospace,monospace}
-.cat{margin-top:8px;padding-top:14px;font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:#c22e12;text-transform:uppercase}
-.term{background:#171310;color:#d8cfc0;font:11.5px/1.55 ui-monospace,SFMono-Regular,monospace;padding:11px 18px;overflow-wrap:anywhere}
-.term .recon{display:block;color:#8a7a5f;font-size:10.5px;letter-spacing:.04em;margin-top:2px}
-.catdesc{margin:16px 0 0;color:#6b5d47;font-size:13.5px;max-width:38ch;border-left:3px solid #e4572e;padding-left:10px}
-.term .p{color:#ffb03a}.term .ok{color:#8fce6e}
-.segs{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;padding:12px 18px 16px}
-.segs button{height:6px;border:0;border-radius:3px;background:#ddd2bd;padding:0}
-.segs button.done{background:#e4572e}.segs button.now{background:#c22e12}
-.controls{display:flex;gap:8px;align-items:center;margin-top:18px;flex-wrap:wrap}
-.controls button{border:2px solid #1c1710;background:#faf6ec;border-radius:10px;padding:8px 16px;font-weight:700;box-shadow:3px 3px 0 #1c1710}
-.controls button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1c1710}
-.state{font:12px ui-monospace,monospace;color:#6b5d47}
-h2{font-size:19px;margin:2px 0 10px}
-ol.repos{margin:0;padding:0;list-style:none;counter-reset:r}
-ol.repos li{counter-increment:r;display:flex;gap:12px;padding:9px 10px;border-bottom:1px solid #d5c9ae;cursor:pointer;border-radius:8px}
-ol.repos li:hover{background:#f3ecdc}ol.repos li.now{background:#faf6ec;box-shadow:inset 3px 0 0 #c22e12}
-ol.repos li::before{content:counter(r,decimal-leading-zero);font:700 13px ui-monospace,monospace;color:#c22e12;padding-top:2px}
-ol.repos b{display:block;font-size:14.5px}ol.repos span{color:#5c5040;font-size:13.5px}
-ol.repos .star{margin-left:auto;flex:none;background:#1c1710;color:#ffb03a;font:700 10px ui-monospace,monospace;letter-spacing:.1em;padding:3px 7px;border-radius:4px;height:fit-content}
-.note{margin-top:18px;background:#faf6ec;border:1.5px solid #1c1710;border-radius:12px;padding:14px 16px;font-size:14px}
-.note b{color:#c22e12}
-@media(prefers-reduced-motion:reduce){.controls button:active{transform:none}}
+.owner{margin:12px 0 0;color:#8a7a5f;font:600 13px ui-monospace,monospace;overflow-wrap:anywhere}
+.repo{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.02em;margin:1px 0 6px;overflow-wrap:anywhere;line-height:1.1}
+.fn{margin:0;color:#4c4234;font-size:16.5px;line-height:1.45}
+.io{margin-top:16px;display:grid;gap:0;font-size:14px}
+.io .node{border:1.5px solid #1c1710;border-radius:10px;padding:9px 12px;background:#fffdf6;display:flex;gap:10px;align-items:baseline}
+.io .node.mid{background:#1c1710;color:#ffb03a;font:700 13px ui-monospace,monospace;overflow-wrap:anywhere}
+.io .k{flex:none;font:700 10px ui-monospace,monospace;letter-spacing:.12em;color:#c22e12;width:52px}
+.io .node.mid .k{color:#e4572e}
+.io .arrow{color:#c22e12;font-weight:800;padding:1px 0 1px 26px;line-height:1.25}
+.io .peran{margin-top:10px;color:#4c4234;font-size:13.5px}.io .peran b{color:#c22e12;font:700 10px ui-monospace,monospace;letter-spacing:.12em;margin-right:8px}
+@media(max-width:560px){
+.deck{aspect-ratio:auto;min-height:600px}
+.tabs{padding:10px 12px 0}.tabnote{display:none}.decktop{padding:11px 14px 0}
+.card{padding:10px 16px}.num{font-size:52px}.repo{font-size:28px}.fn{font-size:16px}
+.vrow .time{white-space:nowrap}.vrow .state{display:none}
+.topbar .tag{font-size:9.5px;text-align:center}
+}
+.catline{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;gap:10px;font:700 10.5px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.catline .cat{color:#c22e12}.catline .next{color:#8a7a5f;text-transform:none;letter-spacing:.02em;text-align:right;overflow-wrap:anywhere}
+.term{background:#171310;color:#d8cfc0;font:11.5px/1.55 ui-monospace,SFMono-Regular,monospace;padding:10px 16px;overflow-wrap:anywhere}
+.term a{color:#8fce6e}.term .p{color:#ffb03a}
+.term .recon{display:block;color:#8a7a5f;font-size:10px;margin-top:2px}
+.vchrome{background:#171310;padding:8px 16px 12px}
+.segs{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.segs button{height:14px;border:0;background:transparent;padding:4px 0}
+.segs button i{display:block;height:5px;border-radius:3px;background:#3a332a}
+.segs button.done i{background:#e4572e}.segs button.now i{background:#ffb03a}
+.vrow{display:flex;align-items:center;gap:12px;margin-top:2px}
+.vrow button{background:#e7e9ea;color:#000;border:0;border-radius:999px;padding:5px 16px;font-weight:800;font-size:13.5px}
+.vrow .time{font:12px ui-monospace,monospace;color:#d8cfc0}
+.vrow .state{margin-left:auto;font:11px ui-monospace,monospace;color:#8a7a5f;text-align:right}
+.actions{display:flex;justify-content:space-between;max-width:460px;padding:10px 4px 2px;color:#71767b;font-size:13px}
+.actions span{display:inline-flex;gap:6px;align-items:center}
+.actions svg{width:18px;height:18px;fill:none;stroke:#71767b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Balasan thread */
+.reply{display:flex;gap:12px;padding:14px 16px;border-top:1px solid #2f3336}
+.rail{flex:none;display:flex;flex-direction:column;align-items:center}
+.rail .line{flex:1;width:2px;background:#2f3336;margin-top:6px;border-radius:2px}
+.reply h2{font-size:17px;margin:2px 0 4px}
+.reply .lead{margin:0 0 12px;color:#b8bcc0;font-size:14.5px}
+.starters{display:grid;gap:10px}
+.starter{border:1px solid #2f3336;border-radius:14px;padding:12px 14px;background:#0a0a0a;text-align:left;color:#e7e9ea;width:100%}
+.starter:hover{border-color:#c22e12}
+.starter .n{font:800 12px ui-monospace,monospace;color:#e4572e;letter-spacing:.1em}
+.starter b{display:block;font-size:16px;margin:2px 0 3px;overflow-wrap:anywhere}
+.starter p{margin:0;color:#b8bcc0;font-size:14px}
+.starter .uji{margin-top:8px;color:#8fce6e;font:12.5px ui-monospace,monospace;overflow-wrap:anywhere}
+ol.alur{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:0}
+ol.alur li{counter-increment:a;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #1d1f23}
+ol.alur li:last-child{border-bottom:0}
+ol.alur li::before{content:counter(a);flex:none;width:26px;height:26px;border-radius:50%;background:#c22e12;color:#fff7ea;font-weight:800;display:grid;place-items:center;font-size:13.5px}
+ol.alur b{display:block}ol.alur span{color:#b8bcc0;font-size:14px}
+.catgroup{margin:16px 0 6px;font:700 11px ui-monospace,monospace;letter-spacing:.15em;color:#e4572e;text-transform:uppercase}
+.catgroup:first-of-type{margin-top:4px}
+ol.repos{margin:0;padding:0;list-style:none}
+ol.repos li{display:flex;gap:11px;padding:10px 10px;border:1px solid transparent;border-radius:12px;cursor:pointer;align-items:flex-start}
+ol.repos li:hover{background:#0d0d0d}ol.repos li.now{border-color:#c22e12;background:#120b08}
+ol.repos .no{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #2f3336;display:grid;place-items:center;font:700 12px ui-monospace,monospace;color:#e4572e}
+ol.repos li.now .no{background:#c22e12;color:#fff7ea;border-color:#c22e12}
+ol.repos .body{flex:1;min-width:0}
+ol.repos b{display:block;font-size:14.5px;overflow-wrap:anywhere}
+ol.repos b a{color:#e7e9ea}
+ol.repos .fn2{display:block;color:#b8bcc0;font-size:13.5px;margin-top:1px}
+ol.repos .peran{display:block;color:#71767b;font:11.5px ui-monospace,monospace;margin-top:4px;overflow-wrap:anywhere}
+ol.repos .star{flex:none;background:#1c1710;color:#ffb03a;font:700 10px ui-monospace,monospace;letter-spacing:.1em;padding:3px 7px;border-radius:4px}
+.note{border:1px solid #2f3336;border-radius:14px;padding:12px 14px;font-size:14px;color:#b8bcc0;background:#0a0a0a}
+.note b{color:#ffb03a}.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.foot{padding:16px;color:#71767b;font-size:13px;border-top:1px solid #2f3336}
+/* Mode bare: hanya deck, untuk frame MP4 */
+body.bare{background:#faf6ec}.bare .thread{max-width:none;border:0;min-height:0}
+.bare .topbar,.bare .phead,.bare .ptext,.bare .actions,.bare .reply,.bare .foot,.bare .post>.ava{display:none}
+.bare .post{padding:0}.bare .video{border:0;border-radius:0;max-width:none}
+.bare .deck{height:calc(100vh - 114px);aspect-ratio:auto}
+.bare .num{font-size:92px}.bare .repo{font-size:42px}.bare .fn{font-size:20px}
+.bare .io{font-size:16.5px;margin-top:22px}.bare .io .node{padding:14px 16px}
+.bare .io .arrow{padding:4px 0 4px 30px}.bare .owner{font-size:15px;margin-top:16px}
 </style></head><body>
-<div class="wrap">
-<p class="lab">DEMO · POS X LUNAR @LunarResearcher · 14 DES 2026</p>
-<h1>16 repo untuk Antigravity + Nano Banana 3</h1>
-<p class="sub">Rekreasi deck video sumber: kartu <b>off-white aksen merah/oranye</b>, bernomor <b>01/16–16/16</b>,
-tab kategori, strip terminal gelap, potongan <b>±1,4 detik/kartu</b> (video 23 detik, vertikal ~4:5).
-Nama model “Gemini 4 Neon” dan fungsi repo adalah <b>klaim penulis</b>, belum terverifikasi independen.
-Saran penulis: mulai dari 3, bukan 16 — <b>graphify, ralph, nb3-pixel-character-craft</b>.</p>
+<div class="thread">
+<div class="topbar"><span class="back" aria-hidden="true">←</span><b>Postingan</b><span class="tag">REKONSTRUKSI CSL · BUKAN TANGKAPAN X</span></div>
 
-<div class="layout">
-<div>
-<div class="deck" aria-label="Deck 16 kartu repo">
+<article class="post">
+<div class="ava" title="Inisial, bukan foto profil asli">L</div>
+<div class="postmain">
+<div class="phead"><b>Lunar</b><span class="handle">@LunarResearcher</span><span class="dot">·</span><time>14 Des 2026</time></div>
+<p class="ptext">Satu pos, <b>16 repo untuk Antigravity + Nano Banana 3</b> di atas
+<span class="klaim">“Gemini 4 Neon” (klaim penulis, belum terverifikasi)</span>.
+Saran penulis: <b>mulai dari 3, bukan 16 — graphify, ralph, nb3-pixel-character-craft.</b>
+Video sumber 23 detik, vertikal ~4:5, kartu bernomor 01/16–16/16, potongan ±1,4 detik/kartu.
+Ringkasan Bahasa Indonesia di bawah ini parafrase kami, bukan kutipan pos.</p>
+
+<div class="video" aria-label="Rekreasi video deck 16 kartu repo">
+<div class="deck">
 <div class="decktop"><span class="brand">ANTIGRAVITY × NB3</span><span id="counter">01 / 16</span></div>
 <div class="tabs" id="tabs" role="group" aria-label="Kategori (pengelompokan kami)"></div>
-<div class="tabnote">TAB + DESKRIPSI KATEGORI = PENGELOMPOKAN KAMI</div>
+<div class="tabnote">TAB KATEGORI = PENGELOMPOKAN KAMI ATAS URUTAN POS</div>
 <div class="card" id="card" title="Klik untuk kartu berikutnya">
-<div class="num"><span id="num">01</span><small>/16</small></div>
-<div class="badge" id="badge" hidden>★ MULAI DARI SINI — SARAN PENULIS</div>
-<p class="repo"><span class="owner" id="owner"></span><span id="name"></span></p>
+<div class="numrow"><div class="num"><span id="num">01</span><small>/16</small></div>
+<div class="badge" id="badge" hidden>★ MULAI DARI SINI<br>SARAN PENULIS</div></div>
+<p class="owner" id="owner"></p>
+<p class="repo" id="name"></p>
 <p class="fn" id="fn"></p>
-<p class="catdesc" id="catdesc"></p>
-<p class="nextrepo" id="nextrepo"></p>
-<p class="cat" id="cat"></p>
+<div class="io"><div class="node"><span class="k">MASUK</span><span id="ioIn"></span></div>
+<div class="arrow">↓</div><div class="node mid"><span class="k">REPO</span><span id="ioRepo"></span></div>
+<div class="arrow">↓</div><div class="node"><span class="k">KELUAR</span><span id="ioOut"></span></div>
+<p class="peran"><b>PERAN</b><span id="ioRole"></span></p></div>
+<div class="catline"><span class="cat" id="cat"></span><span class="next" id="nextrepo"></span></div>
 </div>
 <div class="term" id="term"></div>
-<div class="segs" id="segs" aria-label="Lompat ke kartu"></div>
 </div>
-<div class="controls">
-<button id="prev" type="button">← Prev</button>
-<button id="toggle" type="button">Jeda</button>
-<button id="next" type="button">Next →</button>
-<span class="state" id="state"></span>
+<div class="vchrome">
+<div class="segs" id="segs" aria-label="Lompat ke kartu"></div>
+<div class="vrow"><button id="toggle" type="button">Jeda</button>
+<span class="time" id="time">0:00 / 0:23</span>
+<button id="prev" type="button" aria-label="Kartu sebelumnya">←</button>
+<button id="next" type="button" aria-label="Kartu berikutnya">→</button>
+<span class="state" id="state"></span></div>
 </div>
 </div>
 
-<div>
-<h2>Daftar persis dari pos (klik untuk lompat)</h2>
-<ol class="repos" id="list"></ol>
-<div class="note"><b>Koreksi jujur:</b> versi lama halaman ini memuat daftar 16 repo lain
-(dari snippet indeks pencarian) yang ternyata <b>salah</b> dibanding pos aslinya yang dibuka
-langsung 2026-12-15. Daftar di atas adalah 16 repo persis dari pos. Bahan lain yang disebut
-penulis: Antigravity, Gemini CLI, Blender, Veo, Nano Banana 3. Lisensi tiap repo belum
-diverifikasi satu per satu — cek sebelum memasang.</div>
+<div class="actions" aria-hidden="true">
+<span><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Balas</span>
+<span><svg viewBox="0 0 24 24"><path d="M4 9h11l-3-3M20 15H9l3 3"/></svg>Repost</span>
+<span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>Suka</span>
+<span><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 15v6h14v-6"/></svg>Bagikan</span>
 </div>
 </div>
+</article>
+
+<section class="reply">
+<div class="rail"><div class="ava small">1/4</div><div class="line"></div></div>
+<div class="postmain">
+<h2>Tiga awal saran penulis</h2>
+<p class="lead">Bukan peringkat kami: tiga ini yang disebut penulis untuk memulai.
+Klik untuk melihat kartunya di video di atas. Detail perintah di bawah dicek dari
+hasil pencarian web 2026-12-16, bukan dari pos.</p>
+<div class="starters" id="starters"></div>
+</div>
+</section>
+
+<section class="reply">
+<div class="rail"><div class="ava small">2/4</div><div class="line"></div></div>
+<div class="postmain">
+<h2>Alur pakai</h2>
+<p class="lead">Urutan kerja kami dari isi pos + skill entri ini; posnya sendiri hanya daftar + saran tiga awal.</p>
+<ol class="alur">
+<li><div><b>Pilih kategori dari kebutuhan, bukan dari daftar</b><span>Mulai &amp; agen (01–04), karakter &amp; 3D (05–08), deck &amp; landing (09–11), storyboard &amp; prompt (12–16). Jangan pasang 16 sekaligus.</span></div></li>
+<li><div><b>Uji tiga awal pada aset kecil</b><span>Satu repo kecil → graphify; satu tugas loop terbatas → ralph; satu karakter → sprite 8 arah + walk cycle.</span></div></li>
+<li><div><b>Verifikasi sebelum memasang repo mana pun</b><span>Owner persis seperti daftar (waspada typosquatting), baca lisensinya, cek aktivitas dan biaya API/model. Lisensi 16 repo belum diverifikasi satu per satu dalam riset ini.</span></div></li>
+<li><div><b>Catat yang benar-benar dipakai</b><span>Repo + lisensi + biaya per hasil di file proyek. Output Nano Banana 3 ber-SynthID/C2PA; deck/carousel berarti banyak gambar berbayar.</span></div></li>
+</ol>
+</div>
+</section>
+
+<section class="reply">
+<div class="rail"><div class="ava small">3/4</div><div class="line"></div></div>
+<div class="postmain">
+<h2>Daftar 16 repo persis dari pos</h2>
+<p class="lead">Urutan dan owner/repo persis temuan pembacaan pos 2026-12-15.
+Klik baris untuk lompat ke kartu video; nama repo menaut ke GitHub-nya.</p>
+<div id="list"></div>
+</div>
+</section>
+
+<section class="reply">
+<div class="rail"><div class="ava small">4/4</div></div>
+<div class="postmain">
+<h2>Catatan jujur</h2>
+<div class="note">
+<p><b>Koreksi:</b> versi lama entri ini memuat daftar 16 repo lain dari snippet indeks
+pencarian yang ternyata <b>salah</b> dibanding pos aslinya yang dibuka langsung
+2026-12-15. Daftar di atas adalah 16 repo persis dari pos.</p>
+<p><b>Klaim penulis, belum terverifikasi:</b> “Gemini 4 Neon”, render Blender 8K tanpa
+VRAM lokal (08), 10.000+ prompt (13). Bahan lain yang disebut penulis: Antigravity,
+Gemini CLI, Blender, Veo, Nano Banana 3.</p>
+<p><b>Rekonstruksi:</b> bingkai thread X, avatar inisial, tab kategori, kotak
+masuk/keluar/peran, dan isi strip terminal adalah susunan kami mengikuti parameter
+terukur video sumber (23 dtk, ~4:5, off-white merah/oranye, 01/16–16/16, tab kategori,
+strip terminal gelap, ±1,4 dtk/kartu). Warna/tipografi mendekati deskripsi temuan,
+bukan sampling piksel screenshot sumber; tidak ada screenshot X yang disalin.</p>
+</div>
+</div>
+</section>
+
+<footer class="foot">Sumber: Lunar (@LunarResearcher),
+<a href="https://x.com/LunarResearcher/status/2132467008906141969" target="_blank" rel="noopener">pos X 14 Des 2026</a>
+(dibuka hanya-baca 2026-12-15). Demo CSL gelombang 3 video, Bahasa Indonesia,
+ringkasan berkredit — bukan afiliasi X, Google, atau penulis. Dossier:
+<code>research/antigravity-nano-banana-3.md</code>.</footer>
 </div>
 <script>
 "use strict";
 const CATS=["Mulai & agen","Karakter & 3D","Deck & landing","Storyboard & prompt"];
-const CATDESC=["Fondasi kerja agen: graph, skills rekayasa, loop, contoh.",
-"Karakter dan ruang: sprite pixel, terrain, rig Live2D, render.",
-"Permukaan publik: deck, carousel, hero landing page.",
-"Film dan prompt: storyboard ke Veo, perpustakaan prompt, sintaks sutradara."];
+/* owner, nama, fungsi (ringkasan temuan pos), kategori, starter, masuk, keluar, peran */
 const REPOS=[
-["Graphify-Labs","graphify","Codebase, dokumen, dan SQL menjadi knowledge graph.",0,1],
-["addyosmani","agent-skills","Skills rekayasa: spec, plan, build, test, review, ship.",0,0],
-["gemini-cli-extensions","ralph","Agen looping untuk Gemini CLI.",0,1],
-["rominirani","antigravity-skills","Contoh-contoh skills Antigravity.",0,0],
-["cayden970207","nb3-pixel-character-craft","Sprite pixel 8 arah + walk cycle, sebagai Agent Skill.",1,1],
-["xikhar","terrabanana","Sketsa layout menjadi terrain 3D di browser.",1,0],
-["fanhhh1103","nano-banana-3-live2d-rig","Gambar dipecah 25 bagian RGBA lalu di-rig Live2D.",1,0],
-["Kovname","nano-banana-render","Render Blender sampai 8K tanpa VRAM lokal (klaim penulis).",1,0],
-["op7418","NanoBanana-PPT-Skills","Deck presentasi + video transisi antarslide.",2,0],
-["HisMax","RedInk","Satu kalimat menjadi carousel.",2,0],
-["nroadley","Creating-Oneshot-Hero-Landing-Pages","Hero parallax video dari satu prompt.",2,0],
-["0xsline","StoryGen-Atelier","Storyboard Gemini menjadi film transisi Veo.",3,0],
-["YouMind-OpenLab","awesome-nano-banana-pro-prompts","Kumpulan 10.000+ prompt (klaim penulis).",3,0],
-["ZeroLu","awesome-nanobanana-pro","Prompt beserta hasil gambarnya.",3,0],
-["YouMind-OpenLab","nano-banana-pro-prompts-recommend-skill","Agen pencari prompt yang cocok.",3,0],
-["smixs","visual-skills","Skill sutradara film AI, termasuk sintaks prompt Veo.",3,0]
+["Graphify-Labs","graphify","Codebase, dokumen, dan SQL menjadi knowledge graph.",0,1,"Codebase / dokumen / SQL","Knowledge graph yang bisa ditanya","Fondasi konteks agen"],
+["addyosmani","agent-skills","Skills rekayasa: spec, plan, build, test, review, ship.",0,0,"Tugas rekayasa perangkat lunak","Alur spec→ship yang terstruktur","Proses kerja agen"],
+["gemini-cli-extensions","ralph","Agen looping untuk Gemini CLI.",0,1,"Satu tugas + batas iterasi","Loop otonom multi-turn","Eksekusi berulang terkendali"],
+["rominirani","antigravity-skills","Contoh-contoh skills Antigravity.",0,0,"Kebutuhan skill baru","Pola contoh untuk ditiru","Referensi format skill"],
+["cayden970207","nb3-pixel-character-craft","Sprite pixel 8 arah + walk cycle, sebagai Agent Skill.",1,1,"Desain satu karakter","Sprite sheet 8 arah + walk cycle","Karakter game 2D"],
+["xikhar","terrabanana","Sketsa layout menjadi terrain 3D di browser.",1,0,"Sketsa layout","Terrain 3D di browser","Ruang / level 3D"],
+["fanhhh1103","nano-banana-3-live2d-rig","Gambar dipecah 25 bagian RGBA lalu di-rig Live2D.",1,0,"Satu gambar karakter","25 bagian RGBA + rig Live2D","Animasi karakter 2D"],
+["Kovname","nano-banana-render","Render Blender sampai 8K tanpa VRAM lokal (klaim penulis).",1,0,"Scene Blender","Render sampai 8K (klaim penulis)","Render tanpa GPU lokal"],
+["op7418","NanoBanana-PPT-Skills","Deck presentasi + video transisi antarslide.",2,0,"Materi presentasi","Deck + video transisi","Presentasi visual"],
+["HisMax","RedInk","Satu kalimat menjadi carousel.",2,0,"Satu kalimat","Carousel media sosial","Konten carousel"],
+["nroadley","Creating-Oneshot-Hero-Landing-Pages","Hero parallax video dari satu prompt.",2,0,"Satu prompt","Hero landing parallax video","Permukaan landing page"],
+["0xsline","StoryGen-Atelier","Storyboard Gemini menjadi film transisi Veo.",3,0,"Storyboard Gemini","Film transisi Veo","Film pendek AI"],
+["YouMind-OpenLab","awesome-nano-banana-pro-prompts","Kumpulan 10.000+ prompt (klaim penulis).",3,0,"Kebutuhan gambar","Prompt siap pakai (klaim 10.000+)","Perpustakaan prompt"],
+["ZeroLu","awesome-nanobanana-pro","Prompt beserta hasil gambarnya.",3,0,"Gaya gambar yang dicari","Prompt + contoh hasil","Referensi prompt-hasil"],
+["YouMind-OpenLab","nano-banana-pro-prompts-recommend-skill","Agen pencari prompt yang cocok.",3,0,"Deskripsi kebutuhan","Rekomendasi prompt","Pencarian prompt oleh agen"],
+["smixs","visual-skills","Skill sutradara film AI, termasuk sintaks prompt Veo.",3,0,"Ide adegan film","Prompt Veo ala sutradara","Penyutradaraan film AI"]
+];
+const STARTERS=[
+[0,"01 · Graphify-Labs/graphify","Pahami proyek dulu sebelum agen mengutak-atik: codebase/dokumen/SQL jadi knowledge graph yang ditanya, bukan di-grep berulang.","uji kecil: /graphify . pada satu repo kecil → graph.html + GRAPH_REPORT.md + graph.json"],
+[2,"03 · gemini-cli-extensions/ralph","Eksekusi tugas berulang di Gemini CLI dengan konteks percakapan direset tiap putaran; keadaan file yang jadi ingatan.","uji kecil: /ralph:loop dengan --max-iterations kecil + --completion-promise jelas"],
+[4,"05 · cayden970207/nb3-pixel-character-craft","Jalur gambar Nano Banana 3 yang paling konkret: satu karakter jadi sprite pixel 8 arah + walk cycle siap game.","uji kecil: satu karakter → sprite 8 arah; starter/mannequin CC0 menurut README repo"]
 ];
 const $=id=>document.getElementById(id);
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let i=0, playing=!reduced, timer=null;
 const pad=n=>String(n+1).padStart(2,"0");
+const gh=r=>"https://github.com/"+r[0]+"/"+r[1];
 CATS.forEach((c,ci)=>{
   const b=document.createElement("button");b.type="button";b.textContent=c;b.dataset.cat=ci;
-  b.onclick=()=>{const first=REPOS.findIndex(r=>r[3]===ci);show(first);hold();};
+  b.onclick=()=>{show(REPOS.findIndex(r=>r[3]===ci));hold();};
   $("tabs").appendChild(b);
+});
+STARTERS.forEach(([n,title,desc,uji])=>{
+  const b=document.createElement("button");b.type="button";b.className="starter";
+  b.innerHTML='<span class="n">★ SARAN PENULIS</span><b></b><p></p><p class="uji"></p>';
+  b.querySelector("b").textContent=title;
+  b.querySelectorAll("p")[0].textContent=desc;
+  b.querySelector(".uji").textContent=uji;
+  b.onclick=()=>{show(n);hold();scrollTo({top:0,behavior:reduced?"auto":"smooth"});};
+  $("starters").appendChild(b);
 });
 REPOS.forEach((r,n)=>{
   const s=document.createElement("button");s.type="button";s.title=pad(n)+" "+r[1];
   s.setAttribute("aria-label","Kartu "+pad(n)+" "+r[1]);
-  s.onclick=()=>{show(n);hold();};$("segs").appendChild(s);
-  const li=document.createElement("li");
-  li.innerHTML="<div><b></b><span></span></div>"+(r[4]?'<span class="star">★ MULAI</span>':"");
-  li.querySelector("b").textContent=r[0]+"/"+r[1];
-  li.querySelector("span").textContent=r[2];
-  li.onclick=()=>{show(n);hold();};
-  $("list").appendChild(li);
+  s.innerHTML="<i></i>";s.onclick=()=>{show(n);hold();};$("segs").appendChild(s);
 });
+let lastCat=-1, curOl=null;
+REPOS.forEach((r,n)=>{
+  if(r[3]!==lastCat){
+    lastCat=r[3];
+    const h=document.createElement("p");h.className="catgroup";
+    h.textContent=CATS[r[3]];$("list").appendChild(h);
+    curOl=document.createElement("ol");curOl.className="repos";$("list").appendChild(curOl);
+  }
+  const li=document.createElement("li");li.dataset.n=n;
+  li.innerHTML='<span class="no">'+pad(n)+'</span><span class="body"><b><a target="_blank" rel="noopener"></a></b><span class="fn2"></span><span class="peran"></span></span>'+(r[4]?'<span class="star">★ MULAI</span>':"");
+  const a=li.querySelector("a");a.href=gh(r);a.textContent=r[0]+"/"+r[1];
+  a.onclick=e=>e.stopPropagation();
+  li.querySelector(".fn2").textContent=r[2];
+  li.querySelector(".peran").textContent=r[5]+" → "+r[6]+" · "+r[7];
+  li.onclick=()=>{show(n);hold();};
+  curOl.appendChild(li);
+});
+function fmt(sec){return Math.floor(sec/60)+":"+String(Math.floor(sec%60)).padStart(2,"0");}
 function show(n){
   i=(n+REPOS.length)%REPOS.length;const r=REPOS[i];
   $("counter").textContent=pad(i)+" / 16";$("num").textContent=pad(i);
-  $("owner").textContent=r[0]+"/";$("name").textContent=r[1];
-  $("fn").textContent=r[2];const nx=REPOS[(i+1)%REPOS.length];$("nextrepo").textContent="BERIKUTNYA "+pad((i+1)%REPOS.length)+" · "+nx[0]+"/"+nx[1];$("cat").textContent=CATS[r[3]];$("catdesc").textContent=CATDESC[r[3]];
+  $("owner").textContent=r[0]+" /";$("name").textContent=r[1];
+  $("fn").textContent=r[2];
+  $("ioIn").textContent=r[5];$("ioRepo").textContent=r[0]+"/"+r[1];$("ioOut").textContent=r[6];$("ioRole").textContent=r[7];
+  const nx=REPOS[(i+1)%REPOS.length];
+  $("nextrepo").textContent="berikutnya "+pad((i+1)%REPOS.length)+" · "+nx[1];
+  $("cat").textContent=CATS[r[3]];
   $("badge").hidden=!r[4];
-  $("term").innerHTML='<span class="p">$</span> antigravity add '+r[0]+"/"+r[1]+' <span class="ok">✓ siap dinilai</span><span class="recon">strip terminal: rekonstruksi tampilan, bukan perintah resmi</span>';
+  $("time").textContent=fmt(i*1.4)+" / 0:23";
+  $("term").innerHTML='<span class="p">$</span> <a href="'+gh(r)+'" target="_blank" rel="noopener">github.com/'+r[0]+"/"+r[1]+'</a> ↗<span class="recon">strip terminal gelap ada di video sumber; isinya tak tercatat — tautan repo ini susunan kami, bukan perintah resmi</span>';
   const card=$("card");card.classList.remove("cut");void card.offsetWidth;card.classList.add("cut");
   [...$("tabs").children].forEach((b,ci)=>b.setAttribute("aria-pressed",ci===r[3]?"true":"false"));
   [...$("segs").children].forEach((s,n)=>s.className=n<i?"done":n===i?"now":"");
-  [...$("list").children].forEach((li,n)=>li.className=n===i?"now":"");
+  document.querySelectorAll("ol.repos li").forEach(li=>li.className=+li.dataset.n===i?"now":"");
 }
 function tick(){clearTimeout(timer);if(playing)timer=setTimeout(()=>{show(i+1);tick();},1400);}
-function hold(){ /* interaksi manual: jeda auto-advance 6 dtk, lalu lanjut bila playing */
-  clearTimeout(timer);if(playing)timer=setTimeout(()=>{show(i+1);tick();},6000);
-}
+function hold(){clearTimeout(timer);if(playing)timer=setTimeout(()=>{show(i+1);tick();},6000);}
 function setPlaying(p){
   playing=p;$("toggle").textContent=p?"Jeda":"Putar";
-  $("state").textContent=p?"auto-advance 1,4 dtk/kartu"+(reduced?" (dinyalakan manual; reduced-motion aktif)":""):reduced?"reduced-motion: auto-advance mati":"dijeda manual";
+  $("state").textContent=p?"±1,4 dtk/kartu":reduced?"reduced-motion: auto mati":"dijeda";
   tick();
 }
 $("prev").onclick=()=>{show(i-1);hold();};
@@ -173,6 +329,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft"){show(i-1);hold();}
 });
 const q=new URLSearchParams(location.search);
+if(q.has("bare"))document.body.classList.add("bare");
 show(Math.min(15,Math.max(0,(parseInt(q.get("card")||"1",10)||1)-1)));
 setPlaying(q.has("paused")?false:playing);
 </script></body></html>

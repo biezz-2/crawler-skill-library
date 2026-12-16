@@ -106,3 +106,44 @@ dibuka; medium visual dan transisi prosedural, belum terverifikasi penuh.
 - Demo diperbaiki: ESC layar penuh, Spasi jeda/lanjut sungguhan, End/thumbnail
   lompat langsung, statis slide terakhir, donut 92%, plan JSON berisi konten
   penuh. Detail: `docs/audit-1-1/nanobanana-ppt-skills.md`.
+
+## Gelombang 3 video 2026-12-16 (bangun ulang demo + MP4 lokal)
+
+- Repo dibuka ulang live via fetch: commit
+  `0c18b9abde04ad42f4f62c7e9ead346b7bb39260` (tidak berubah sejak audit
+  2026-12-15), 3.443 stars, 356 forks, README utuh; parameter lama
+  terkonfirmasi semua. Kode repo tidak dijalankan, kunci berbayar tidak
+  dipakai, `PPT-Skills-Demo.mp4` repo tidak disalin/diputar.
+- Vonis demo lama: setengah AI slop — struktur/logika pemutar benar,
+  tetapi orb+kapsul dan pita vektor sama di semua slide, transisi
+  1,6 detik tanpa prompt pasangan, rencana/prompt tidak bisa diedit,
+  tanpa MP4.
+- Demo dibangun ulang (`demos/nanobanana-ppt-skills/index.html`):
+  strip pipeline 6 tahap; panel studio 3 tab (gaya+parameter nyata
+  2K/4K/mode/durasi, `slides_plan.json` bisa diedit+diterapkan+diunduh,
+  4 prompt transisi bisa diedit+diunduh); slide prosedural beda
+  komposisi per tipe halaman di kedua gaya (sampul klaster orb/cincin
+  atau adegan vektor, bento asimetris, garis waktu, data batang+donut
+  92%, tiga pilar; motif panorama vektor beda per slide); transisi
+  default 5 detik persis Kling dengan caption prompt pasangan
+  (1,6 detik opsi pratinjau berlabel deviasi); logika keyboard repo
+  dipertahankan; generate ulang simulasi berlabel jujur.
+- MP4 lokal nyata `demos/nanobanana-ppt-skills/example.mp4` (+
+  `poster.jpg`), dirender FFmpeg dari ekspor slide 1920×1080 demo ini:
+  pratinjau 5 dtk + (transisi 5 + statis 2)×4 = 33 dtk. ffprobe
+  [VERIFIED 2026-12-16]: h264, 1920×1080, 24 fps, 792 frame,
+  5.402.660 byte, SHA256
+  `2f06c3852be902ce3adfd989c5009982aabd3faa075838aa6747d8f4bd3a3e65`.
+  Bukan hasil Nano Banana/Kling; dilabeli di halaman demo.
+- Bukti: `docs/screenshots/video-gelombang3/nanobanana-ppt-skills/`
+  (sebelum/sesudah desktop+mobile, vektor, data, rencana, prompt,
+  contact sheet 5 slide dua gaya, frame MP4 9 titik, PERBANDINGAN.md).
+  Uji interaksi headless 390px lolos (navigasi, caption, toggle gaya,
+  edit rencana mengubah slide+angka, tanpa overflow X). Cacat visual
+  ditemukan sendiri saat QA (pita vektor melar, bento menimpa footer,
+  deskripsi terpotong) dan diperbaiki sebelum render MP4.
+- Deviasi tersisa sama kelasnya: medium prosedural bukan Nano
+  Banana/Kling, generate simulasi, klaim kecepatan README belum
+  teruji, isi SKILL.md/ARCHITECTURE/template repo belum dibaca.
+  Fidelitas tetap **1:1 dengan deviasi tercatat**.
+  `data/catalog.json` tidak diedit; tidak commit/push/deploy.

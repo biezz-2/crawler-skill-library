@@ -74,6 +74,10 @@ diedit per teks, ini bukan alatnya — keluaran gambar + HTML + MP4.
 - `outputs/<timestamp>/images/` + `index.html` (pemutar gambar) +
   `prompts.json`; versi video: `videos/`, `video_index.html`,
   `full_ppt_video.mp4`. PDF bisa lewat cetak browser pemutar gambar.
+- Contoh lokal library: `demos/nanobanana-ppt-skills/example.mp4`
+  (33 dtk, 1920×1080, 24 fps; pratinjau 5 dtk + (transisi 5 + statis
+  2)×4) dirender prosedural dari demo — struktur sama, bukan hasil
+  Nano Banana/Kling.
 
 ## QA / verifikasi
 

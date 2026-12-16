@@ -12,9 +12,13 @@ subjek bergerak dari shot A ke shot B; Veo yang menggerakkannya.
 
 ## Kapan dipakai
 
-Film pendek naratif dari naskah/ide: animasi gaya tertentu (contoh repo:
-Anime, Cyberpunk, Ghibli, Realism, Chinese Ink), iklan konsep, visualisasi
-cerita. Bila butuh kontrol frame persis atau dialog sinkron bibir, rantai
+Film pendek naratif dari naskah/ide: 16 preset gaya di aplikasi
+(cyberpunk default, filmic, watercolor, anime, noir, ghibli, oilpainting,
+pixar, inkwash, scifi, fantasy, retro, comic, minimalist, steampunk,
+kustom; contoh hasil README: Anime/Cyberpunk/Ghibli/Realism/Chinese Ink),
+iklan konsep, visualisasi cerita. Jumlah shot 2–12 (slider + input
+presisi, default 6); UI asli berbahasa Mandarin, latar #1a1a2e, Playfair
+Display, form/kartu transparan, tombol teks. Bila butuh kontrol frame persis atau dialog sinkron bibir, rantai
 interpolasi ini bukan alatnya.
 
 ## Input yang dibutuhkan
@@ -33,22 +37,32 @@ interpolasi ini bukan alatnya.
    men-generate frame tiap shot dengan gaya dan jumlah shot pilihan.
    Periksa kontinuitas karakter, kostum, latar, dan arah pandang antar-frame
    — Veo menginterpolasi apa yang ada, termasuk kesalahan kontinuitas.
-   Simpan ke galeri agar bisa dimuat lagi.
+   Tiap shot JSON: prompt Inggris, duration, description, shotStory,
+   heroSubject (ditempel ke prompt berikutnya demi konsistensi). Frame
+   gagal tampil sebagai placeholder placehold.co; klik untuk generate
+   ulang satu shot (referensi frame shot 1 + heroSubject). Simpan ke
+   galeri agar bisa dimuat lagi.
 2. **Analisis transisi (sliding window).** Untuk tiap pasangan berurutan
-   A→B, Gemini menganalisis isi visual kedua frame dan mengeluarkan prompt
-   transisi spesifik + durasi saran (mis. dolly zoom pelan sambil pan
-   kanan). Baca prompt ini sebelum generate: gerak yang mustahil (subjek
-   teleport, kamera menembus dinding) diperbaiki di teks, bukan di klip.
+   A→B, Gemini menganalisis shotStory + frame kedua shot dan mengeluarkan
+   prompt transisi spesifik + durasi yang wajib 4, 6, atau 8 detik (di
+   luar itu dinormalisasi 6; gagal analisis memakai prompt cadangan
+   generik 6 detik). Baca prompt ini di detail log: gerak yang mustahil
+   (subjek teleport, kamera menembus dinding) diperbaiki di teks, bukan
+   di klip.
 3. **Klip Veo paralel.** `veo-3.1-generate-preview` menerima prompt +
-   frame A (awal) + frame B (akhir) per pasangan, di-generate paralel.
-   Shot terakhir N mendapat closing shot tersendiri: tahan frame akhir
-   dengan penutup sinematik lembut, bukan berhenti mendadak.
+   frame A (awal) + frame B (akhir) per pasangan, di-generate paralel,
+   16:9 1080p dengan enhance_prompt + generate_audio aktif. Shot terakhir
+   N mendapat closing shot tersendiri (prompt shot N + "Hold on the final
+   frame with a gentle cinematic finish."), bukan berhenti mendadak.
 4. **Sambung FFmpeg.** Klip transisi + closing diurutkan kronologis,
    disambung protokol concat stream copy `-c copy` tanpa re-encode jadi
    `full_story_xxx.mp4`. Lossless dan cepat, dengan syarat parameter klip
    seragam.
-5. **Log + galeri.** Log video/storyboard persisten SQLite (lihat, ekspor,
-   hapus); galeri menyimpan storyboard + video untuk dipakai ulang.
+5. **Log + galeri.** Log video/storyboard persisten SQLite: tab terpisah,
+   status started/generating/stitching/completed/error, detail berisi
+   rencana transisi + tabel klip, ekspor JSON per log/semua, hapus/
+   kosongkan. Galeri menyimpan storyboard + video (Lihat/Muat/Hapus);
+   video selesai otomatis tersimpan ke galeri.
    Frontend React/Mantine port 5180, backend Express port 3005;
    `start_servers.sh` memasang dependensi dan menunggu kedua port.
 
@@ -57,9 +71,10 @@ interpolasi ini bukan alatnya.
 - Env `backend/.env`: `GEMINI_TEXT_MODEL=gemini-3-pro-preview`,
   `GEMINI_IMAGE_MODEL=gemini-3-pro-image-preview`,
   `VERTEX_VEO_MODEL=veo-3.1-generate-preview`, `VERTEX_LOCATION=us-central1`.
-- MiniMax opsional: teks MiniMax-M3, gambar image-01, video MiniMax-H3 2K
-  via `LLM_PROVIDER`/`IMAGE_PROVIDER`/`VIDEO_PROVIDER` (kosong = Gemini +
-  Vertex; perhatikan perilaku auto-pindah bila kunci MiniMax terisi).
+- MiniMax opsional: teks MiniMax-M3 (wajib `LLM_PROVIDER=minimax`
+  eksplisit), gambar image-01, video MiniMax-H3 2K (durasi dijepit
+  4–15 detik); gambar/video otomatis pindah bila `MINIMAX_API_KEY`
+  terisi.
 - Panduan prompt bawaan: `guide/VideoGenerationPromptGuide.md` di repo.
 
 ## Output

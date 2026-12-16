@@ -1,114 +1,304 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SimoneCanc — prompt &amp; workflow per postingan (rekreasi)</title>
+<title>SimoneCanc — gerbang workflow per video (papan bukti, partial)</title>
+<meta name="description" content="Demo jujur simonecanc.com: gerbang tempel tautan (cek live 15 Des 2026, resource belum ada untuk 2 postingan) vs permukaan baru 'Click a video' (fetch teks 16 Des 2026). Isi workflow/kit tidak dikarang.">
 <style>
 *{box-sizing:border-box}
-:root{--bg:#f6f1e7;--ink:#1c1a17;--mut:#7c7263;--line:#ddd3c2;--acc:#8a4b2a;--card:#fffdf8}
+:root{--bg:#ece5d8;--paper:#f7f2e7;--ink:#211c16;--mut:#6f6353;--line:#cbbfa8;--acc:#9a4a22;--red:#a02c17;--ok:#3d6b35;--taupe:#b8a894;--taupe2:#a08c72;--card:#fffaf0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-.wrap{max-width:1120px;margin:auto;padding:0 22px 44px;min-height:100svh;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
-.top .brand{font-size:22px;font-weight:700}
-.top .brand em{color:var(--acc)}
-.top .meta{font:700 10px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-main{flex:1;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding:44px 0 32px}
-.eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin:0 0 16px}
-h1{font-size:clamp(44px,6.8vw,82px);line-height:1.04;font-weight:400;margin:0 0 20px;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:auto;padding:0 22px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0 14px;border-bottom:2px solid var(--ink)}
+.brand{font-size:23px;font-weight:700}.brand em{color:var(--acc)}
+.status{font:800 10.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--red);color:var(--red);border-radius:99px;padding:6px 13px;transform:rotate(-1.4deg);background:var(--paper)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding:40px 0 30px;align-items:start}
+.eyebrow{font:800 11px ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1.03;font-weight:400;margin:0 0 18px;letter-spacing:-.01em}
 h1 em{color:var(--acc)}
-.lede{font-size:clamp(16px,2vw,19px);line-height:1.6;max-width:32em;margin:0 0 28px;color:#3d382f}
-.gate label{font:700 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--mut)}
-.row{display:flex;gap:0;border-bottom:2px solid var(--ink)}
-input{flex:1;min-width:0;font:15px ui-monospace,monospace;padding:14px 4px;border:0;background:transparent;color:var(--ink)}
-input:focus{outline:none}
-.row:focus-within{border-color:var(--acc)}
-button{font:italic 700 17px Georgia,serif;padding:12px 6px 12px 18px;border:0;background:none;color:var(--acc);cursor:pointer;white-space:nowrap}
-button:hover{text-decoration:underline}
+.lede{font-size:clamp(16px,2vw,18.5px);line-height:1.62;max-width:34em;margin:0 0 16px;color:#3a332a}
+.lede b{color:var(--ink)}
+.orig{font:italic 15px Georgia,serif;color:var(--mut);border-left:3px solid var(--acc);padding:2px 0 2px 14px;margin:0;max-width:32em;line-height:1.55}
+.timeline{border:1.5px solid var(--ink);background:var(--card);box-shadow:10px 10px 0 #d8cbb2;padding:18px 20px}
+.timeline h2{font:800 10.5px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{padding:11px 0 11px 18px;border-top:1px dashed var(--line);position:relative;font-size:14.5px;line-height:1.55;color:#3a332a}
+.tl li:first-child{border-top:0;padding-top:2px}
+.tl li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tl li:first-child::before{top:8px}
+.tl time{font:800 11px ui-monospace,monospace;letter-spacing:.08em;color:var(--acc);display:block;margin-bottom:2px}
+.tag{display:inline-block;font:800 9.5px ui-monospace,monospace;letter-spacing:.12em;padding:2px 7px;border:1px solid currentColor;border-radius:3px;vertical-align:2px;margin-left:4px}
+.tag.v{color:var(--ok)}.tag.l{color:var(--acc)}.tag.b{color:var(--red)}
+section.block{border-top:2px solid var(--ink);padding:30px 0 6px;margin-top:14px}
+.block h2{font-size:clamp(27px,4vw,38px);font-weight:400;margin:0 0 8px}
+.block h2 em{color:var(--acc)}
+.block .sub{font-size:15.5px;line-height:1.6;color:#3a332a;max-width:52em;margin:0 0 20px}
+.tabs{display:flex;gap:0;flex-wrap:wrap;margin-bottom:0}
+.tab{font:800 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border:1.5px solid var(--ink);background:transparent;color:var(--mut);cursor:pointer;margin-right:-1.5px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.panelbox{border:1.5px solid var(--ink);background:var(--card);padding:24px}
+.gategrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.gategrid h3{font-size:23px;font-weight:400;margin:0 0 10px}
+.gategrid h3 em{color:var(--acc)}
+.gategrid p{font-size:15px;line-height:1.62;color:#3a332a;margin:0 0 14px}
+label.flab{font:800 10.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--mut)}
+.row{display:flex;border-bottom:2px solid var(--ink)}
+input{flex:1;min-width:0;font:14.5px ui-monospace,monospace;padding:13px 4px;border:0;background:transparent;color:var(--ink)}
+input:focus{outline:none}.row:focus-within{border-color:var(--acc)}
+.go{font:italic 700 16.5px Georgia,serif;padding:10px 4px 10px 16px;border:0;background:none;color:var(--acc);cursor:pointer;white-space:nowrap}
+.go:hover{text-decoration:underline}
+.preset{font:700 11px ui-monospace,monospace;letter-spacing:.06em;background:none;border:1px dashed var(--mut);color:var(--mut);padding:7px 11px;cursor:pointer;margin-top:12px}
+.preset:hover{border-color:var(--acc);color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.msg{font-size:14.5px;line-height:1.55;margin:12px 0 0;min-height:1.5em;color:#3d382f}
-.msg.err{color:#a02c17}
-.empty{display:none;margin-top:20px;border:1px solid var(--line);background:var(--card);padding:20px 22px}
-.empty.show{display:block;animation:rise .35s ease both}
+.msg{font-size:14.5px;line-height:1.55;margin:14px 0 0;min-height:1.5em;color:#3a332a}
+.msg.err{color:var(--red)}
+.result{display:none;border:1.5px solid var(--red);background:#fdf3ec;padding:18px 20px}
+.result.show{display:block;animation:rise .35s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.empty .stamp{display:inline-block;font:800 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#a02c17;border:1.5px solid #a02c17;border-radius:99px;padding:5px 12px;transform:rotate(-2deg);margin-bottom:12px}
-.empty h2{font-size:24px;font-weight:400;margin:0 0 8px}
-.empty h2 em{color:var(--acc)}
-.empty p{font-size:14.5px;line-height:1.6;margin:0;color:#3d382f}
-.how{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
-.how h2{font-size:26px;font-weight:400;margin:0 0 14px}
-.how h2 em{color:var(--acc)}
-.how ol{margin:0;padding:0;list-style:none;counter-reset:s}
-.how li{counter-increment:s;padding:10px 0 10px 44px;position:relative;font-size:15.5px;line-height:1.55;border-top:1px dashed var(--line)}
-.how li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:12px;font:700 12px ui-monospace,monospace;color:var(--acc)}
-.frame{position:relative}
-.sheet{background:var(--card);border:1px solid var(--line);box-shadow:14px 14px 0 #e7ddcb;padding:18px;transform:rotate(1.2deg)}
-.sheet h3{font:700 10px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:0 0 14px;display:flex;justify-content:space-between}
-.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.panel{aspect-ratio:3/4.2;background:linear-gradient(180deg,#efe6d4,#e2d5ba);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px;overflow:hidden}
-.panel svg{width:82%;height:auto}
-.panel span{font:700 9px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:8px}
-.sheet .quote{font-style:italic;font-size:15px;line-height:1.55;margin:16px 2px 2px;color:#3d382f}
-.sheet .quote b{color:var(--acc)}
-.frame figcaption{font:700 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:16px;text-align:center}
-footer{border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;line-height:1.6;color:var(--mut)}
+.stamp{display:inline-block;font:800 10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);border-radius:99px;padding:5px 12px;transform:rotate(-2deg);margin-bottom:12px;background:var(--paper)}
+.result h4{font-size:22px;font-weight:400;margin:0 0 8px}
+.result p{font-size:14.5px;line-height:1.6;margin:0 0 10px;color:#3a332a}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.slot{aspect-ratio:9/13;border:1.5px solid var(--ink);background:linear-gradient(180deg,#c9bba3,#a08c72);cursor:pointer;position:relative;padding:0;font:inherit;text-align:left;overflow:hidden}
+.slot svg{position:absolute;inset:0;width:100%;height:100%}
+.slot .cap{position:absolute;left:0;right:0;bottom:0;background:#211c16e0;color:var(--paper);font:700 10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;line-height:1.5}
+.slot .play{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:#211c16cc;color:var(--paper);display:grid;place-items:center;font-size:13px}
+.slot[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:-3px}
+.slotnote{font:700 10.5px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 0 0;line-height:1.7}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink)}
+.know>div{padding:22px 24px;background:var(--card)}
+.know>div+div{border-left:1.5px solid var(--ink);background:#f3e9da}
+.know h3{font:800 11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px}
+.know h3.yes{color:var(--ok)}.know h3.no{color:var(--red)}
+.know ul{list-style:none;margin:0;padding:0}
+.know li{font-size:15px;line-height:1.58;color:#3a332a;padding:9px 0;border-top:1px dashed var(--line)}
+.know li:first-child{border-top:0;padding-top:0}
+.sheetwrap{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:start}
+.sheet{background:var(--card);border:1.5px solid var(--ink);box-shadow:12px 12px 0 #d8cbb2;padding:18px}
+.sheet h3{font:800 10.5px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:0 0 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pan{border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,#c3b198,#a89478);aspect-ratio:4/4.6;position:relative;overflow:hidden;font:inherit}
+.pan svg{position:absolute;inset:0;width:100%;height:100%}
+.pan span{position:absolute;left:0;right:0;bottom:0;background:#211c16d9;color:var(--paper);font:700 9.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;text-align:center}
+.pan[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:-3px}
+.anno{border-left:3px solid var(--acc);padding:2px 0 2px 18px}
+.anno h3{font-size:23px;font-weight:400;margin:0 0 8px}
+.anno p{font-size:15px;line-height:1.62;color:#3a332a;margin:0 0 12px}
+.swap{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:26px}
+.step{border:1.5px solid var(--ink);background:var(--card);padding:16px 18px}
+.step .no{font:800 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--acc)}
+.step h3{font-size:19px;font-weight:400;margin:6px 0 8px}
+.step p{font-size:14px;line-height:1.58;color:#3a332a;margin:0}
+.arrow{align-self:center;font-size:24px;color:var(--acc)}
+.quote{font-style:italic;font-size:15.5px;line-height:1.6;color:#3a332a;border-left:3px solid var(--acc);padding-left:14px;margin:20px 0 0;max-width:52em}
+.quote b{color:var(--acc)}
+.openbox{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.openbox h3{font-size:22px;font-weight:400;margin:0 0 10px}
+.openbox ol,.openbox ul{margin:0;padding-left:20px;font-size:15px;line-height:1.65;color:#3a332a}
+.openbox li{margin-bottom:7px}
+footer{border-top:2px solid var(--ink);margin-top:34px;padding-top:16px;font-size:13.5px;line-height:1.65;color:var(--mut)}
 footer a{color:var(--acc)}
-@media(max-width:860px){main{grid-template-columns:1fr}.frame{max-width:460px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sheet{transform:none}}
+@media(max-width:900px){.hero,.gategrid,.sheetwrap,.openbox{grid-template-columns:1fr}.know{grid-template-columns:1fr}.know>div+div{border-left:0;border-top:1.5px solid var(--ink)}.swap{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+@media(max-width:520px){.slots{grid-template-columns:repeat(3,1fr);gap:8px}.slot .cap{font-size:8.5px;padding:6px}.panelbox{padding:18px 16px}.tab{padding:11px 12px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.status,.stamp{transform:none}}
 </style></head><body><div class="wrap">
-<header class="top"><span class="brand">Simone<em>Canc</em></span><span class="meta">simonecanc.com · rekreasi gerbang</span></header>
-<main>
+<header class="top"><span class="brand">Simone<em>Canc</em></span>
+<span class="status">Partial terhalang · isi kit belum diaudit</span></header>
+
+<div class="hero">
 <section>
 <p class="eyebrow">Prompt &amp; workflow AI · @simonecanciello</p>
-<h1>Kamu sudah baca postingannya. Sekarang <em>ambil workflow-nya.</em></h1>
-<p class="lede">Gratis, per postingan: tempel tautan postingan Simone, dapatkan prompt + workflow di balik video itu. Satu resource untuk satu postingan — bukan satu paket untuk semua.</p>
-<section class="gate" aria-label="Gerbang tautan postingan">
-<label for="link">Tautan postingan X Simone</label>
+<h1>Kamu sudah lihat videonya. Sekarang <em>ambil workflow-nya.</em></h1>
+<p class="lede">Situsnya gratis dan per video — tapi <b>resource-nya belum pernah berhasil kami buka</b>. Halaman ini papan buktinya: gerbang apa yang terbukti, apa yang berubah semalam, dan apa yang masih belum diketahui. Isi workflow tidak dikarang.</p>
+<p class="orig">Teks asli permukaan 16 Des 2026: “You saw the video. Now <i>get the workflow.</i>” — “Click a video. Get the prompts and workflow behind it.” <span class="tag v">VERIFIED · fetch teks</span></p>
+</section>
+<aside class="timeline" aria-label="Linimasa bukti">
+<h2>Linimasa bukti</h2>
+<ul class="tl">
+<li><time>15 DES 2026 · CEK LIVE BROWSER</time>Gerbang tempel tautan postingan. Gratis, tanpa form kontak, tanpa bayar. <b>Dua tautan postingan relevan dicoba — keduanya dijawab resource belum ditambahkan.</b> Follow tidak dilakukan. <span class="tag v">VERIFIED</span></li>
+<li><time>16 DES 2026 · FETCH TEKS PUBLIK</time>Hero berubah: bukan lagi “tempel tautan”, melainkan <b>“Click a video”</b>. Galeri video dan perilaku kliknya tidak terbaca dari fetch teks. <span class="tag v">TEKS</span><span class="tag b">KLIK BELUM</span></li>
+<li><time>POSTINGAN PUBLIK PENULIS</time>“Get the free workflow… copy prompts or use the claude skill”; model disebut wan 3.0 prime + seedream 5.5 untuk format gym. Dibaca via cermin publik, bukan X langsung. <span class="tag l">LIKELY</span></li>
+</ul>
+</aside>
+</div>
+
+<section class="block" id="gerbang">
+<h2>Gerbangnya, <em>dua tanggal.</em></h2>
+<p class="sub">Simulator lokal di bawah meniru persis hasil yang tercatat — bukan cek live ke simonecanc.com, tanpa login, tanpa follow, tanpa unduh. Yang belum terbukti ditandai belum, bukan diisi tebakan.</p>
+<div class="tabs" role="tablist" aria-label="Versi gerbang">
+<button class="tab" role="tab" id="tab-lama" aria-selected="true" aria-controls="pane-lama">15 Des · tempel tautan</button>
+<button class="tab" role="tab" id="tab-baru" aria-selected="false" aria-controls="pane-baru">16 Des · click a video</button>
+</div>
+
+<div class="panelbox" id="pane-lama" role="tabpanel" aria-labelledby="tab-lama">
+<div class="gategrid">
+<div>
+<h3>Tempel tautan, <em>resource dicocokkan per postingan.</em></h3>
+<p>Instruksi lama situs: salin tautan pos (Share → Copy link), tempel, dapatkan prompt + workflow di balik video itu. Satu resource untuk satu postingan — bukan satu paket untuk semua.</p>
+<label class="flab" for="link">Tautan postingan X Simone</label>
 <div class="row"><input id="link" type="url" inputmode="url" placeholder="https://x.com/simonecanciello/status/…" autocomplete="off">
-<button id="go" type="button">Ambil workflow →</button></div>
-<p class="msg" id="msg">Tanpa form kontak, tanpa bayar. Di situs asli: Share → Copy link pada postingan yang ingin dibedah.</p>
-<div class="empty" id="empty">
+<button class="go" id="go" type="button">Ambil workflow →</button></div>
+<button class="preset" id="preset" type="button">Isi contoh format (bukan postingan nyata)</button>
+<p class="msg" id="msg">Validasi format lokal saja. Demo ini tidak menghubungi simonecanc.com.</p>
+</div>
+<div class="result" id="result" aria-live="polite">
 <span class="stamp">Resource belum ada</span>
-<h2>Belum ditambahkan untuk <em>postingan ini.</em></h2>
-<p id="emptyText"></p>
-<p style="margin-top:10px">Yang dibutuhkan: <b>tautan postingan spesifik dari Maringai</b> yang resource-nya memang sudah ditambahkan penulis. Sampai itu ada, tidak ada prompt/workflow yang bisa diaudit — dan tidak ada yang dikarang di sini.</p>
+<h4>Belum ditambahkan untuk <em>postingan ini.</em></h4>
+<p id="resultText"></p>
+<p>Itulah hasil live 15 Des 2026 untuk dua postingan relevan @simonecanciello. Sampai ada postingan yang resource-nya memang ditambahkan penulis, tidak ada prompt/workflow yang bisa diaudit — dan tidak ada yang dikarang di sini.</p>
+</div>
+</div>
+</div>
+
+<div class="panelbox" id="pane-baru" role="tabpanel" aria-labelledby="tab-baru" hidden>
+<div class="gategrid">
+<div>
+<h3>Klik videonya, <em>ambil prompt-nya?</em></h3>
+<p>Permukaan 16 Des hanya membuktikan kalimatnya: “Click a video. Get the prompts and workflow behind it.” Apakah klik membuka resource langsung, meminta follow/login, atau mengunduh file .md — <b>belum terverifikasi</b>; fetch teks tidak membaca galeri dan perilaku kliknya.</p>
+<p>Klik slot diagram di samping untuk melihat batas buktinya. Slot ini <b>bukan thumbnail video penulis</b> — tidak ada aset penulis yang disalin ke demo ini.</p>
+<div class="result" id="clickResult" aria-live="polite">
+<span class="stamp">Belum terverifikasi</span>
+<h4>Perilaku klik <em>belum diketahui.</em></h4>
+<p>Yang dibutuhkan untuk menutup celah ini: cek live browser (klik satu video, catat gerbang berikutnya) atau tautan postingan spesifik yang resource-nya ada. Tanpa itu, status entri tetap <b>partial terhalang</b>.</p>
+</div>
+</div>
+<div>
+<div class="slots" role="group" aria-label="Slot video diagram">
+<button class="slot" type="button" aria-pressed="false"><svg viewBox="0 0 90 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="45" cy="38" r="17" fill="#3a332a"/><path d="M45 55 q-24 5 -26 38 l-2 37 h56 l-2 -37 q-2 -33 -26 -38z" fill="#2c2822"/><path d="M8 108 q20 -10 37 0 t37 0" stroke="#f7f2e7" stroke-width="3" fill="none" opacity=".55"/></svg><span class="play">▶</span><span class="cap">Slot video 01 · diagram</span></button>
+<button class="slot" type="button" aria-pressed="false"><svg viewBox="0 0 90 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="45" cy="34" r="15" fill="#3a332a"/><path d="M45 49 q-20 8 -30 30 M45 49 q22 6 30 26 M45 52 l-4 44 M45 52 l14 40" stroke="#2c2822" stroke-width="11" fill="none" stroke-linecap="round"/></svg><span class="play">▶</span><span class="cap">Slot video 02 · diagram</span></button>
+<button class="slot" type="button" aria-pressed="false"><svg viewBox="0 0 90 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="14" y="22" width="62" height="86" fill="none" stroke="#f7f2e7" stroke-width="3" opacity=".6"/><circle cx="45" cy="52" r="14" fill="#3a332a"/><path d="M45 66 q-20 4 -22 30 h44 q-2 -26 -22 -30z" fill="#2c2822"/></svg><span class="play">▶</span><span class="cap">Slot video 03 · diagram</span></button>
+</div>
+<p class="slotnote">Figur prosedural abstrak · bukan karakter, bukan video penulis</p>
+</div>
+</div>
 </div>
 </section>
-<section class="how">
-<h2>Cara <em>kerjanya.</em></h2>
-<ol>
-<li>Salin tautan postingan (Share → Copy link).</li>
-<li>Tempel di situs ini; resource dicocokkan per postingan.</li>
-<li>Unduh prompt + workflow video itu — bila resource-nya sudah ditambahkan.</li>
-</ol>
+
+<section class="block" id="bukti">
+<h2>Diketahui vs <em>belum diketahui.</em></h2>
+<p class="sub">Pemisahan ini inti entrinya. Kolom kanan bukan kekurangan demo — itu batas bukti yang jujur sampai gerbangnya benar-benar terbuka.</p>
+<div class="know">
+<div><h3 class="yes">Diketahui</h3><ul>
+<li>Gratis; 15 Des tanpa form kontak dan tanpa pembayaran. <span class="tag v">VERIFIED live</span></li>
+<li>Resource per postingan/video, bukan satu paket sistem. <span class="tag v">VERIFIED teks</span></li>
+<li>Dua postingan dicoba → resource belum ditambahkan, keduanya. <span class="tag v">VERIFIED live</span></li>
+<li>Permukaan berubah 16 Des: “Click a video.” <span class="tag v">VERIFIED fetch</span></li>
+<li>Format disebut prompt yang bisa disalin atau Claude skill. <span class="tag l">LIKELY · pos publik</span></li>
+<li>Teknik publik: character sheet 6 panel lalu swap ke video referensi. <span class="tag l">LIKELY · pos publik</span></li>
+</ul></div>
+<div><h3 class="no">Belum diketahui</h3><ul>
+<li>Isi prompt/workflow/skill per video — belum pernah terbuka. <span class="tag b">BELUM</span></li>
+<li>Klik video membuka apa: langsung, follow, login, atau unduh? <span class="tag b">BELUM</span></li>
+<li>Apakah resource untuk postingan tertentu kini sudah ada. <span class="tag b">BELUM</span></li>
+<li>Lisensi resource — boleh redistribusi atau tidak. <span class="tag b">BELUM</span></li>
+<li>Klaim biaya penulis (±$0,55–0,70/video) — klaim pos, belum diverifikasi independen. <span class="tag b">KLAIM</span></li>
+</ul></div>
+</div>
 </section>
-</section>
-<figure class="frame" aria-hidden="true">
+
+<section class="block" id="teknik">
+<h2>Teknik publiknya, <em>diringkas — bukan isi kit.</em></h2>
+<p class="sub">Yang di bawah ini dari postingan publik penulis (dibaca via cermin publik), diringkas dalam Bahasa Indonesia. Prompt panjangnya tidak disalin; satu kalimat inti dikutip pendek dengan atribusi. Ini bukan rekonstruksi file .md gerbang.</p>
+<div class="sheetwrap">
 <div class="sheet">
-<h3><span>Character sheet</span><span>[LIKELY]</span></h3>
-<div class="panels">
-<div class="panel"><svg viewBox="0 0 100 130"><circle cx="50" cy="34" r="20" fill="#8a4b2a"/><path d="M50 54 q-30 6 -32 44 l-2 32 h68 l-2 -32 q-2 -38 -32 -44z" fill="#3d382f"/><circle cx="43" cy="32" r="2.6" fill="#f6f1e7"/><circle cx="57" cy="32" r="2.6" fill="#f6f1e7"/></svg><span>Depan</span></div>
-<div class="panel"><svg viewBox="0 0 100 130"><circle cx="50" cy="34" r="20" fill="#6d3a20"/><path d="M50 54 q-30 6 -32 44 l-2 32 h68 l-2 -32 q-2 -38 -32 -44z" fill="#2c2822"/><path d="M32 26 q18 -16 36 0 l-2 30 q-16 8 -32 0z" fill="#241a12"/></svg><span>Belakang</span></div>
-<div class="panel"><svg viewBox="0 0 100 130"><circle cx="50" cy="52" r="34" fill="#8a4b2a"/><circle cx="38" cy="48" r="4" fill="#f6f1e7"/><circle cx="62" cy="48" r="4" fill="#f6f1e7"/><path d="M38 70 q12 9 24 0" stroke="#f6f1e7" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span>Close-up</span></div>
+<h3><span>Character sheet · 2 baris × 3 kolom · kanvas 4:3</span><span>[LIKELY]</span></h3>
+<div class="panels" id="panels">
+<button class="pan" type="button" data-p="depan" aria-pressed="true"><svg viewBox="0 0 100 115" aria-hidden="true"><circle cx="50" cy="26" r="14" fill="#4a3b2c"/><path d="M50 40 q-20 4 -22 30 l-2 45 h48 l-2 -45 q-2 -26 -22 -30z" fill="#2c2822"/></svg><span>Full body · depan</span></button>
+<button class="pan" type="button" data-p="profil" aria-pressed="false"><svg viewBox="0 0 100 115" aria-hidden="true"><circle cx="56" cy="26" r="14" fill="#4a3b2c"/><path d="M52 40 q-16 6 -15 32 l0 43 h30 l-3 -44 q-2 -25 -12 -31z" fill="#2c2822"/></svg><span>Full body · profil</span></button>
+<button class="pan" type="button" data-p="belakang" aria-pressed="false"><svg viewBox="0 0 100 115" aria-hidden="true"><circle cx="50" cy="26" r="14" fill="#33281d"/><path d="M36 18 q14 -12 28 0 l-2 26 q-12 6 -24 0z" fill="#241a12"/><path d="M50 44 q-20 4 -22 28 l-2 43 h48 l-2 -43 q-2 -24 -22 -28z" fill="#211c16"/></svg><span>Full body · belakang</span></button>
+<button class="pan" type="button" data-p="close-depan" aria-pressed="false"><svg viewBox="0 0 100 115" aria-hidden="true"><circle cx="50" cy="44" r="27" fill="#4a3b2c"/><path d="M50 71 q-30 5 -34 44 h68 q-4 -39 -34 -44z" fill="#2c2822"/></svg><span>Dada ke atas · depan</span></button>
+<button class="pan" type="button" data-p="close-profil" aria-pressed="false"><svg viewBox="0 0 100 115" aria-hidden="true"><circle cx="57" cy="44" r="27" fill="#4a3b2c"/><path d="M54 71 q-26 6 -28 44 h58 q-6 -38 -30 -44z" fill="#2c2822"/></svg><span>Dada ke atas · profil</span></button>
+<button class="pan" type="button" data-p="close-belakang" aria-pressed="false"><svg viewBox="0 0 100 115" aria-hidden="true"><circle cx="50" cy="44" r="27" fill="#33281d"/><path d="M26 34 q24 -22 48 0 l-3 34 q-21 10 -42 0z" fill="#241a12"/><path d="M50 74 q-30 5 -34 41 h68 q-4 -36 -34 -41z" fill="#211c16"/></svg><span>Dada ke atas · belakang</span></button>
 </div>
-<p class="quote">Teknik publik penulis: character sheet dulu, lalu swap ke video referensi — <b>“keep the same motion, color grading and camera quality.”</b></p>
 </div>
-<figcaption>Figur prosedural abstrak — bukan karakter penulis</figcaption>
-</figure>
-</main>
-<footer>Status: <b>partial</b> — dua tautan postingan relevan dicoba live 2026-12-15, keduanya dijawab resource belum ditambahkan. Demo validasi lokal saja. Sumber: <a href="https://simonecanc.com/" rel="noopener">simonecanc.com</a> · atribusi Simone Canciello @simonecanciello. Dossier: research/simone-canc-ai-influencer-workflow.md</footer>
+<div class="anno" aria-live="polite">
+<h3 id="annoTitle">Full body · depan</h3>
+<p id="annoText"></p>
+<p>Struktur sheet menurut pos publik: enam sudut orang yang sama, pakaian sama, skala konsisten, latar studio taupe-abu hangat, cahaya difus lembut, tanpa teks/label. Figur di sini manekin prosedural — bukan karakter penulis.</p>
+</div>
+</div>
+
+<div class="swap">
+<div class="step"><span class="no">LANGKAH 01</span><h3>Character sheet</h3><p>Satu gambar referensi karakter fiktif enam panel, supaya model tahu rupa karakter dari semua sudut sebelum bergerak.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><span class="no">LANGKAH 02</span><h3>Video referensi</h3><p>Klip dengan gerak, framing, dan hook yang ingin dipertahankan — film sendiri atau yang berhak dipakai.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><span class="no">LANGKAH 03</span><h3>Swap karakter</h3><p>Model video (pos gym menyebut wan 3.0 prime + seedream 5.5) menukar orang di video dengan karakter sheet, gerak dipertahankan.</p></div>
+</div>
+<p class="quote">Inti prompt swap publik penulis (dikutip pendek, atribusi Simone Canciello): <b>“Replace the girl in {video} with the girl in {image}. Keep the same movements, camera quality, audio, text.”</b> Varian lama yang dikutip sumber sekunder menekankan motion, color grading, dan camera quality yang sama.</p>
+</section>
+
+<section class="block" id="pembuka">
+<h2>Yang membuka <em>entri ini.</em></h2>
+<div class="openbox">
+<div>
+<h3>Pembuka (salah satu)</h3>
+<ol>
+<li>Tautan postingan spesifik @simonecanciello yang resource-nya memang sudah ditambahkan penulis.</li>
+<li>Cek live browser permukaan baru: klik satu video di simonecanc.com, catat gerbang berikutnya apa adanya.</li>
+</ol>
+</div>
+<div>
+<h3>Begitu terbuka, yang diaudit</h3>
+<ul>
+<li>Isi prompt/workflow/skill persisnya — diringkas, tidak disalin utuh.</li>
+<li>Apakah ada langkah follow/login sebelum unduh.</li>
+<li>Format file dan lisensinya; model persis per video.</li>
+<li>Karakter harus fiktif sendiri / berizin — meniru wajah influencer nyata = risiko hak publisitas.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer>Status: <b>partial terhalang</b> — gerbang terbukti, isi resource belum. Demo validasi lokal + diagram prosedural; tanpa login/follow/unduh, tanpa aset penulis. Sumber: <a href="https://simonecanc.com/" rel="noopener">simonecanc.com</a> (cek live 15 Des 2026; fetch teks 16 Des 2026) · postingan publik @simonecanciello via cermin publik · atribusi Simone Canciello. Dossier: research/simone-canc-ai-influencer-workflow.md</footer>
 </div>
 <script>
-const $=id=>document.getElementById(id),msg=$('msg');
+const $=id=>document.getElementById(id);
+const tabs=[['tab-lama','pane-lama'],['tab-baru','pane-baru']];
+function pilihTab(id){
+ tabs.forEach(([t,p])=>{const on=t===id;$(t).setAttribute('aria-selected',on);$(p).hidden=!on;});
+}
+tabs.forEach(([t])=>$(t).onclick=()=>pilihTab(t));
+
+const msg=$('msg');
 function check(){
  const v=$('link').value.trim();
  const m=v.match(/^https?:\/\/(www\.)?(x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{5,})/);
- $('empty').classList.remove('show');
+ $('result').classList.remove('show');
  if(!v){msg.className='msg err';msg.textContent='Kolom kosong — tempel tautan postingan dulu.';return;}
  if(!m){msg.className='msg err';msg.textContent='Format tidak cocok. Yang diminta tautan postingan X, bentuknya x.com/<akun>/status/<angka>.';return;}
  msg.className='msg';
  msg.textContent='Format tautan valid (@'+m[3]+'). Demo lokal tidak bisa memeriksa katalog resource situs asli.';
- $('emptyText').textContent='Persis seperti hasil cek live 2026-12-15: dua tautan postingan relevan @simonecanciello dicoba di simonecanc.com dan situs menjawab resource belum ditambahkan untuk postingan itu.';
- $('empty').classList.add('show');
- $('empty').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+ $('resultText').textContent='Persis seperti hasil cek live 15 Des 2026: dua tautan postingan relevan @simonecanciello dicoba di simonecanc.com dan situs menjawab resource belum ditambahkan untuk postingan itu.';
+ $('result').classList.add('show');
 }
 $('go').onclick=check;
 $('link').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+$('preset').onclick=()=>{$('link').value='https://x.com/simonecanciello/status/1234567890';check();};
+
+document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{
+ document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===s));
+ $('clickResult').classList.add('show');
+});
+
+const ANNO={
+ 'depan':['Full body · depan','Panel jangkar identitas: wajah, rambut, pakaian, dan proporsi tubuh utuh dari kepala sampai kaki, skala sama dengan panel lain.'],
+ 'profil':['Full body · profil','Sudut samping mengunci siluet: bentuk hidung, garis rambut, dan jatuhnya pakaian saat karakter menoleh atau berjalan menyamping.'],
+ 'belakang':['Full body · belakang','Panel yang paling sering dilupakan: rupa belakang kepala dan pakaian saat karakter berbalik — tanpa ini model menebak.'],
+ 'close-depan':['Dada ke atas · depan','Potret besar untuk detail wajah dan tekstur kulit; referensi utama saat framing video mendekat.'],
+ 'close-profil':['Dada ke atas · profil','Detail samping wajah dalam skala besar, pasangan close-up depan untuk putaran kepala.'],
+ 'close-belakang':['Dada ke atas · belakang','Belakang kepala dan bahu dalam skala besar — konsistensi rambut saat kamera di belakang karakter.']
+};
+function pilihPanel(k){
+ document.querySelectorAll('.pan').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===k));
+ $('annoTitle').textContent=ANNO[k][0];
+ $('annoText').textContent=ANNO[k][1];
+}
+document.querySelectorAll('.pan').forEach(p=>p.onclick=()=>pilihPanel(p.dataset.p));
+pilihPanel('depan');
+
+const q=new URLSearchParams(location.search);
+if(q.get('tab')==='klik'){pilihTab('tab-baru');document.querySelector('.slot').click();}
+if(q.get('state')==='valid'){$('preset').click();}
+if(q.get('panel')&&ANNO[q.get('panel')])pilihPanel(q.get('panel'));
+if(q.get('scroll')){const el=$(q.get('scroll'));if(el){document.documentElement.style.scrollBehavior='auto';setTimeout(()=>window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-10),60);}}
 </script></body></html>

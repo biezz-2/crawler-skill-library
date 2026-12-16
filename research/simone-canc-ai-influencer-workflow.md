@@ -53,3 +53,59 @@ Lisensi resource belum terverifikasi. Teknik swap orang hanya sah untuk karakter
 ## Yang tidak terverifikasi
 
 Isi skill/.md per pos (dua pos yang dicoba belum punya resource), apakah ada langkah follow, lisensi, model persis tiap video terbaru. Pembuka: tautan postingan spesifik yang resource-nya ada.
+
+## Gelombang 3 video — cek ulang + demo dibangun ulang (2026-12-16)
+
+### Temuan baru: permukaan situs berubah [VERIFIED fetch teks 2026-12-16]
+
+Fetch teks https://simonecanc.com/ (crawl <1 menit saat diambil) kini hanya
+memuat: judul "SimoneCanc - AI Prompts & Workflows"; hero "You saw the video.
+Now *get the workflow.*"; "Click a video. Get the prompts and workflow behind
+it."; byline "By simonecanc" tertaut x.com. **Instruksi tempel tautan dan
+bagian "How it works" 15 Des tidak lagi tampil di teks publik.** Galeri video
+dan perilaku klik tidak terbaca dari fetch teks (tanpa login/follow/unduh,
+sesuai batas tugas) — apakah klik membuka resource langsung, meminta
+follow/login, atau mengunduh .md **belum terverifikasi**. Status tetap
+**partial terhalang**; pembuka kini salah satu dari: (a) tautan postingan
+spesifik yang resource-nya ada, atau (b) cek live browser klik satu video.
+
+### Postingan publik penulis via cermin publik [LIKELY]
+
+Dibaca 2026-12-16 via cermin publik xcopy.uk/simonecanciello (bukan X
+langsung, tanpa follow): "get the free workflow at simonecanc.com … copy
+prompts or use the claude skill"; format gym disebut wan 3.0 prime +
+seedream 5.5; character sheet 4:3 dua baris × tiga kolom (full-body
+depan/profil/belakang + dada-ke-atas depan/profil/belakang), latar studio
+taupe-abu hangat, cahaya difus; prompt swap varian baru dikutip pendek di
+demo dengan atribusi, prompt panjang tidak disalin. Klaim biaya penulis
+±$0,55–0,70/video adalah klaim pos, belum diverifikasi independen.
+
+### Vonis demo lama
+
+Bukan slop isi (jujur soal gerbang, status partial jelas), tapi tipis
+(9.109 byte) dan figur character sheet-nya smiley prosedural 3 panel —
+terasa generik dan tidak cocok struktur sheet publik 6 panel; hero-nya juga
+sudah usang terhadap permukaan 16 Des.
+
+### Demo baru
+
+`demos/simone-canc-ai-influencer-workflow/index.html` (25.729 byte) dibangun
+ulang sebagai papan bukti Bahasa Indonesia: linimasa bukti dua tanggal,
+simulator gerbang lokal dua tab (15 Des tempel tautan → hasil tercatat
+resource belum ada; 16 Des slot video diagram → perilaku klik belum
+terverifikasi), kolom diketahui vs belum diketahui bertag
+[VERIFIED]/[LIKELY]/[BELUM], character sheet 6 panel manekin prosedural
+yang bisa diklik (bukan karakter/thumbnail penulis, tanpa aset tak
+berlisensi), ringkasan teknik publik + satu kutipan swap pendek beratribusi,
+dan daftar pembuka/audit. Palet taupe-abu dari deskripsi sheet publik +
+aksen italic serif terverifikasi situs; warna/font persis situs tetap tidak
+diklaim. Isi workflow/kit tidak dikarang.
+
+Bukti: `docs/screenshots/video-gelombang3/simone-canc-ai-influencer-workflow/`
+(sebelum desktop/mobile/screenshot lama, sesudah desktop/mobile, gerbang
+tautan valid, gerbang click-video, diketahui-belum, character-sheet,
+fullpage, banding sebelum-sesudah + README). Overflow horizontal nol di
+320/360/390/430/768/1440; JS lolos `node --check`; `scripts/validate.py`
+0 error (16 peringatan lama). `demos/.../screenshot.png` diperbarui 1200×800.
+Katalog tidak diedit (deskripsi katalog masih menyebut gerbang tempel
+tautan 15 Des — perlu disegarkan parent saat commit), tidak commit/push/deploy.

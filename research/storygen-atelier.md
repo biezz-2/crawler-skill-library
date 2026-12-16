@@ -90,3 +90,117 @@ Entri ini ringkasan kata sendiri; frame/video contoh repo tidak disalin.
 **1:1 dengan deviasi tercatat** — interpolation chain 3 fase, model/port/env,
 dan fitur log/galeri mengikuti README repo yang dibuka; medium visual dan
 transisi prosedural, belum terverifikasi penuh.
+
+## Gelombang 3 video (2026-12-16): demo dibangun ulang dari kode UI asli
+
+Sumber dibuka ulang hari ini: halaman repo publik (commit
+`033e0c6ea2e54be23209cbaf29875b401e8a2010`, 32 commit, 1.055 bintang,
+165 fork, Apache-2.0 — sama seperti audit 2026-12-15) dan teks kode repo
+dibaca langsung: `frontend/src/App.jsx` (658 baris), `App.css` (467),
+`index.css`, `VideoLogs.jsx` (491), `api.js`, `backend/.env.example`,
+kepala `guide/VideoGenerationPromptGuide.md`, dan layanan backend
+(`videoService.js`, `llmService.js`, `imageGenService.js` via grep/sed).
+Aplikasi tidak dijalankan, tidak ada panggilan Gemini/Veo/MiniMax, file
+repo tidak disalin ke demo. Ketidakpastian lama "UI Mantine asli tidak
+dibuka" dan "isi guide tidak dibuka" kini tertutup sebagian: UI dibaca
+dari kode, guide dibaca kepalanya (peran prompt engineer + batas keamanan).
+
+### Vonis demo lama: AI slop generik [VERIFIED banding kode]
+
+Demo gelombang 1–2 tidak mirip aplikasi asli sama sekali: Inter + amber/
+teal di atas gradien biru gelap, hero pemasaran "Panel diam, dirangkai
+jadi film", strip ikon garis (rumah/lentera/TV), cerita karangan
+"Lentera di Stasiun Terakhir", 5 gaya contoh README sebagai filter CSS,
+dan panel penjelasan — padahal UI asli adalah aplikasi Mantine berbahasa
+Mandarin: latar datar `#1a1a2e`, Playfair Display di hampir semua teks +
+Space Grotesk, judul "StoryGen Atelier" + tombol Log, form transparan
+tanpa border (label Deskripsi cerita / Gaya / Jumlah storyboard), slider
+2–12 (marka 3/6/9/12, default 6) + input presisi, grid storyboard
+3 kolom kartu transparan gambar 220px radius 14px, galeri di bawah, dan
+modal log layar penuh. Demo lama juga salah konteks: 5 gaya README
+(Anime/Cyberpunk/Ghibli/Realism/Chinese Ink) adalah contoh hasil, bukan
+daftar gaya aplikasi — preset asli ada 16 (15 + kustom, default
+cyberpunk). Satu-satunya yang benar dari demo lama: arsitektur
+Interpolation Chain, model, dan port dari README.
+
+### Fakta baru dari kode (bukan README)
+
+- Override CSS asli `.mantine-Button-root{background:transparent!important;
+  border:none!important}` menimpa varian gradient/outline Mantine, jadi
+  semua tombol tampil sebagai teks Playfair tanpa latar. Demo meniru ini.
+- Placeholder asli textarea: satu kalimat contoh "di kota neon yang
+  hujan, seekor kucing mencari ingatan yang hilang" — cerita demo baru
+  memakai placeholder itu. Klik judul = `resetHome()` (kosong, cyberpunk,
+  6 shot). Storyboard dimuat dari galeri saat aplikasi dibuka.
+- 16 preset gaya dengan teks prompt Inggris persis di `App.jsx`
+  (cyberpunk, filmic, watercolor, anime, noir, ghibli, oilpainting,
+  pixar, inkwash, scifi, fantasy, retro, comic, minimalist, steampunk,
+  custom); teks preset tampil di samping select, kustom membuka input.
+- Frame gagal = URL `placehold.co` (backend mengembalikan placeholder
+  bila kunci Gemini/MiniMax tidak ada/gagal); klik frame gagal =
+  generate ulang satu shot dengan frame shot 1 sebagai referensi +
+  `heroSubject` + prompt shot sebelumnya. Klik frame berhasil = modal
+  pratinjau + unduh. Kartu video masuk grid yang sama, hover = putar,
+  klik ▶ = modal layar lebar. Selesai generate video otomatis tersimpan
+  ke galeri. Galeri: Lihat (modal grid 2 kolom) · Muat · Hapus.
+- Log: tab video/storyboard, status `started/generating/stitching/
+  completed/error` (badge biru/kuning/oranye/hijau/merah), detail modal
+  berisi storyboard masukan, rencana transisi (prompt + durasi), tabel
+  klip (indeks/durasi/path), ekspor JSON per log / semua, hapus, kosongkan
+  dengan konfirmasi. API frontend: `localhost:3005/api` (`/storyboard/
+  generate`, `/storyboard/generate-video`, `/storyboard/regenerate-shot`,
+  `/gallery`, `/video-logs`, `/storyboard-logs`).
+- Durasi transisi wajib 4/6/8 detik (di luar itu → 6; gagal analisis →
+  prompt cadangan "Cinematic transition, smooth camera movement." 6
+  detik). Closing shot memakai prompt shot terakhir + kalimat penutup
+  persis, durasi dari shot terakhir bila termasuk 4/6/8 selain itu 6.
+  Klip Vertex: 16:9, 1080p, `enhance_prompt` + `generate_audio` aktif,
+  nama file `clip_vertex_<ts>.mp4` / `clip_minimax_<ts>.mp4`, concat list
+  `concat_list_<ts>.txt`, hasil `full_story_<ts>.mp4` di
+  `localhost:3005/videos/`. Storyboard JSON per shot: `prompt` Inggris,
+  `duration`, `description`, `shotStory` (Mandarin, wajib kata penghubung
+  sebab/urutan), `heroSubject` untuk konsistensi. `llmService.js` memuat
+  storyboard cadangan 4 shot biji→pohon ek bila model gagal — dipakai
+  demo sebagai entri galeri kedua (diterjemahkan).
+- MiniMax: teks wajib `LLM_PROVIDER=minimax` eksplisit; gambar/video
+  auto-deteksi dari kunci. Video MiniMax durasi dijepit 4–15 detik
+  (H3-Max 5–15), resolusi default 2K (H3-Max 768P).
+
+### Demo gelombang 3
+
+`demos/storygen-atelier/index.html` ditulis ulang meniru `App.jsx` +
+`App.css` + `VideoLogs.jsx`: token warna/font/layout persis, label
+diterjemahkan Bahasa Indonesia, 16 preset + teks prompt asli, slider
+2–12 + input presisi, skeleton saat generate, grid 3 kolom, kartu video
+hover-putar + modal, galeri Lihat/Muat/Hapus + modal lihat, pratinjau
+frame + unduh SVG, frame placeholder gagal klik-generate-ulang (shot
+>6), modal log layar penuh 2 tab + detail rencana transisi/tabel klip +
+ekspor JSON sungguhan, reset klik judul, dan seksi atribusi/deviasi di
+bawah aplikasi. Keadaan awal = sesudah generate (menyimpang dari asli
+yang kosong) agar bisa dinilai; reset mengembalikan keadaan asli.
+
+Frame: SVG prosedural orisinal 6 adegan kucing neon (gang, genangan,
+jejak kaki, atap, pintu ingatan, fajar) dengan palet per preset gaya —
+bukan frame Gemini dan bukan contoh repo. Video lokal
+`demos/storygen-atelier/full_story_demo.mp4` dirender ffmpeg dari frame
+yang sama mengikuti durasi rencana transisi 4/6/4/6/4 + closing 6 detik
+(crossfade 1 detik + zoom/pan pelan, audio hujan + pad prosedural);
+bukti ffprobe + frame ekstrak di
+`docs/screenshots/video-gelombang3/storygen-atelier/`.
+
+### Deviasi tersisa gelombang 3
+
+- Medium visual prosedural; tidak ada Gemini/Veo/MiniMax, backend,
+  SQLite — galeri/log di memori halaman, ekspor/hapus bekerja lokal.
+- Video demo 1280×720 crossfade, bukan klip Veo 1080p per pasangan dan
+  bukan hasil concat `-c copy` (rantai aslinya dijelaskan + ditampilkan
+  di detail log). Audio prosedural, bukan audio Veo.
+- Keadaan awal terisi; shot >6 sengaja placeholder gagal; palet gaya
+  prosedural menggantikan frame model; `shotStory` Bahasa Indonesia
+  menggantikan Mandarin asli.
+- Kualitas interpolasi Veo, harga per klip, dan keberhasilan `-c copy`
+  tetap tidak teruji (butuh GCP + kunci berbayar).
+
+Status fidelitas tetap **1:1 dengan deviasi tercatat** — kini UI, preset,
+interaksi, log, dan parameter backend mengikuti kode repo commit
+`033e0c6`, bukan hanya README; medium visual tetap prosedural.

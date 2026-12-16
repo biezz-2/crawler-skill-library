@@ -62,3 +62,41 @@ Cek ulang 16:03 WIB: `curl -i https://demonugckit.netlify.app/` → **HTTP
 Situs masih mati (kuota habis). Demo diperbarui dengan kartu terminal
 respons persis + titik bukti ketiga. Laporan: `docs/audit-1-1/demon-ugc-kit.md`.
 Vonis tetap **partial terhalang**.
+
+## Gelombang 3 video — cek ulang + bangun ulang demo 2026-12-16
+
+Cek ulang 2026-12-16 12:34 WIB [VERIFIED]: fetch teks
+https://demonugckit.netlify.app/ gagal HTTP 503; `curl -sS -i` menjawab
+**HTTP/1.1 503 Service Unavailable**, `Server: Netlify`,
+`Content-Type: application/json`, body
+`{"error":"usage_exceeded","message":"Usage exceeded",...}` — persis sama
+dengan audit 2026-12-15 16:03 WIB. Situs masih mati, isi kit tetap tidak
+terakses dan tidak dikarang. Bukti mentah:
+`docs/screenshots/video-gelombang3/demon-ugc-kit/bukti-curl-2026-12-16.txt`
++ `sumber-503.png` (render lokal respons asli, berlabel bukan tangkapan live).
+
+Penilaian demo lama: isinya jujur (halaman mati + garis waktu + panel
+historis), bukan AI slop secara klaim; tetapi desainnya templat generik
+(hero tengah, gradien teal, emoji gembok, tombol pil generik) dan berhenti
+di bukti 2026-12-15.
+
+Demo dibangun ulang sebagai "berkas bukti" editorial (kertas arsip, serif +
+mono, tanpa aset pihak ketiga/font eksternal): hero asimetris dengan kartu
+Bukti A berisi respons 503 terakhir, garis waktu 4 titik bukti + pembuka,
+buku besar diketahui [VERIFIED]/[LIKELY] vs belum diketahui dengan filter
+interaktif, storyboard hantu 3 bingkai 9:16 kosong berlabel pola koroborasi
+[LIKELY] (bukan isi kit), gerbang historis 3 langkah. Tombol cek-lagi tetap
+simulasi lokal berlabel; demo tidak menghubungi Netlify, tidak follow,
+tidak mengirim tautan. Bahasa Indonesia.
+
+Screenshot: `docs/screenshots/video-gelombang3/demon-ugc-kit/`
+(hasil-desktop.png 1280×900, hasil-mobile.png 390×844, hasil-penuh.png,
+sumber-503.png, bukti-curl-2026-12-16.txt); `demos/demon-ugc-kit/screenshot.png`
+diperbarui dari hasil-desktop. QA visual desktop+mobile+penuh dilakukan;
+stempel 503 yang menimpa teks ditemukan saat QA dan dibuang.
+
+Deviasi tetap sama: bukan rekreasi kit, bukan 1:1 terhadap halaman yang
+tidak ada; warna/font/spacing asli tidak terukur dan tidak diklaim.
+Vonis tidak berubah: **partial terhalang — situs mati**. Pembuka: situs
+hidup lagi/arsip resmi penulis; gerbang follow hanya dengan izin eksplisit
+Maringai. Katalog tidak diubah pada gelombang ini.

@@ -86,3 +86,53 @@ transparan, SVG editable via API/Flow, konsistensi subjek multi-turn, native 1K/
 **1:1 dengan deviasi tercatat** — isi, urutan, nomor, dan parameter gerak deck mengikuti
 temuan live browser; belum terverifikasi penuh karena tidak ada perbandingan screenshot
 sumber-vs-demo.
+
+## Gelombang 3 video (2026-12-16): demo dibangun ulang
+
+Penilaian demo lama (screenshot `sebelum-screenshot-lama.png`): bukan slop isi —
+16 repo dan parameter deck sudah spesifik — tetapi **templat generik CSL**:
+layout beige dua kolom bukan thread X, tab kategori keempat terpotong di tepi deck,
+separuh kartu kosong, owner abu-abu mendominasi nama repo, perintah terminal
+`antigravity add owner/repo` karangan tampilan, tanpa alur pakai, tanpa tautan
+GitHub, tanpa peran masuk→keluar, dan tiga saran awal hanya badge tanpa alasan/uji.
+
+Demo baru `demos/antigravity-nano-banana-3/index.html` mengikuti ciri sumber:
+kolom thread X gelap (pos Lunar @LunarResearcher 14 Des 2026, avatar inisial
+dilabeli bukan foto asli, parafrase Indonesia bukan kutipan, baris aksi tanpa
+angka karangan) dengan frame video 4:5 di dalamnya — kartu off-white aksen
+merah/oranye, 01/16–16/16, tab kategori, strip terminal gelap, auto-advance
+1,4 dtk/kartu, segmen 16, jam 0:00/0:23, reduced-motion mematikan auto-advance.
+Balasan thread: (1) tiga awal saran penulis dengan alasan + uji kecil,
+(2) alur pakai 4 langkah, (3) daftar 16 repo persis tergrup 4 kategori kami
+dengan fungsi + masuk→keluar/peran + tautan GitHub, klik lompat ke kartu,
+(4) catatan jujur koreksi + klaim belum terverifikasi + rekonstruksi.
+Isi strip terminal diganti tautan `github.com/owner/repo` dan dilabeli susunan
+kami, bukan perintah resmi (isi strip sumber tidak tercatat).
+
+Verifikasi tambahan tiga awal via pencarian web 2026-12-16 (bukan dari pos):
+graphify ada di GitHub Graphify-Labs/graphify, `/graphify .` menghasilkan
+graph.html/GRAPH_REPORT.md/graph.json; ralph ada di
+gemini-cli-extensions/ralph, `/ralph:loop` dengan `--max-iterations` dan
+`--completion-promise`, konteks direset tiap putaran; nb3-pixel-character-craft
+ada di cayden970207/nb3-pixel-character-craft, Agent Skill sprite pixel dengan
+starter/mannequin CC0 menurut README hasil pencarian. 13 repo lain dan lisensi
+ke-16 repo tetap belum diverifikasi satu per satu.
+
+`example.mp4` lokal: 16 frame deck yang sama (mode `?bare`, headless Chromium
+720×900) dirangkai ffmpeg H.264 30 fps, tiap kartu 1,4 dtk, total 22,4 dtk,
+672 frame, 421.203 byte, tanpa suara — terverifikasi ffprobe 2026-12-16.
+Bukti di `docs/screenshots/video-gelombang3/antigravity-nano-banana-3/`:
+screenshot lama, sesudah desktop 1440×900, sesudah mobile 390×844,
+banding parameter sumber vs kartu hasil, contact sheet 16 kartu,
+frame MP4 4 kartu, kartu 05. QA visual menemukan dan memperbaiki luapan
+kartu mobile (deck memanjang min-height 600px di ≤560px) dan tab terpotong.
+
+Deviasi yang tetap dicatat: tidak ada screenshot X sumber (tanpa login, tidak
+disalin) sehingga banding memakai parameter terukur temuan, bukan piksel sumber;
+bingkai thread X/avatar/tab kategori/kotak masuk-keluar-peran/alur pakai adalah
+rekonstruksi kami; warna/tipografi mendekati deskripsi temuan; rasio deck 4:5
+hanya dipertahankan di >560px; fungsi 13 repo non-awal tetap ringkasan temuan
+pos, bukan kutipan README. Fidelitas tetap **1:1 dengan deviasi tercatat** —
+isi, urutan, nomor, tiga awal, dan parameter gerak mengikuti sumber; yang
+berbeda bingkai rekonstruksi dan bahasa. `data/catalog.json` tidak diubah di
+gelombang ini (example_video masih kosong di katalog, menunggu induk).
