@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Melihatmu Kembali — Foto Kita Blur (BloodMotion v4 Continuous Motion)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #faefee;
+    width: 960px;
+    height: 720px;
+    overflow: hidden;
+  }
+  #root {
+    position: relative;
+    width: 960px;
+    height: 720px;
+    overflow: hidden;
+    background: #faefee;
+    font-family: 'Inter', sans-serif;
+  }
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 960px;
+    height: 720px;
+    overflow: hidden;
+  }
+  img {
+    display: block;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  /* =========================================================
+     SHARED: TITLE SCENE (S1 & S6)
+  ========================================================= */
+  .title-scene {
+    background: #faefee;
+  }
+  .title-scene-inner {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+  }
+  .title-ghost {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(2.8);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 112px;
+    color: rgba(30, 26, 26, 0.14);
+    white-space: nowrap;
+    letter-spacing: 12px;
+    filter: blur(8px);
+    pointer-events: none;
+  }
+  .title-box-wrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 8px 18px;
+    z-index: 10;
+  }
+  .figma-box {
+    position: relative;
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid rgba(120, 120, 130, 0);
+  }
+  .figma-handle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #ffffff;
+    border: 1px solid #8a8a96;
+    opacity: 0;
+  }
+  .fh-tl { left: -4px; top: -4px; }
+  .fh-tr { right: -4px; top: -4px; }
+  .fh-bl { left: -4px; bottom: -4px; }
+  .fh-br { right: -4px; bottom: -4px; }
+
+  .title-line {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 74px;
+    line-height: 1.02;
+    color: #1c191a;
+    white-space: nowrap;
+  }
+  .title-line-2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 68px;
+    line-height: 1.04;
+    color: #1c191a;
+    white-space: nowrap;
+  }
+  .float-card {
+    position: absolute;
+    box-shadow: 0 10px 26px rgba(35, 22, 22, 0.16);
+    border-radius: 3px;
+    overflow: hidden;
+    background: #fff;
+    z-index: 4;
+  }
+  .float-folder {
+    position: absolute;
+    filter: drop-shadow(0 12px 18px rgba(180, 140, 20, 0.24));
+    z-index: 5;
+  }
+
+  /* =========================================================
+     SHARED: MAP SCENE WITH IOS 26 LIQUID GLASS UI (S2 & S7)
+  ========================================================= */
+  .map-scene {
+    background: #f8f5e7;
+  }
+  .map-world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2400px;
+    height: 2100px;
+    background: #f8f5e7;
+    transform-origin: 480px 360px;
+  }
+  .map-photo-pin {
+    position: absolute;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(25, 30, 42, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  .map-photo-pin img {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+  }
+  .pin-badge {
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #2176f5 0%, #1158d1 100%);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(17, 88, 209, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    border: 2px solid #ffffff;
+  }
+
+  /* iOS 26 / macOS Tahoe Liquid Glass Sidebar & Topbar */
+  .lg-sidebar {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 214px;
+    height: 688px;
+    border-radius: 22px;
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.54) 0%,
+      rgba(255, 255, 255, 0.25) 48%,
+      rgba(248, 252, 255, 0.44) 100%
+    );
+    backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+    border: 1.25px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+      0 22px 48px rgba(18, 26, 40, 0.15),
+      0 4px 14px rgba(18, 26, 40, 0.07),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+      inset 0 -1.5px 2px rgba(170, 215, 255, 0.38),
+      inset 1.5px 0 2px rgba(255, 195, 225, 0.30),
+      inset -1.5px 0 2px rgba(175, 235, 255, 0.34);
+    padding: 18px 12px;
+    z-index: 20;
+    overflow: hidden;
+  }
+  .lg-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    background: linear-gradient(125deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,0.16) 100%);
+    pointer-events: none;
+  }
+  .sb-section {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(62, 66, 74, 0.86);
+    letter-spacing: 0.2px;
+    padding: 10px 10px 4px 10px;
+  }
+  .sb-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(24, 28, 34, 0.90);
+    line-height: 1.2;
+  }
+  .sb-item.active {
+    background: rgba(24, 108, 240, 0.16);
+    color: #0e52c4;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(24, 108, 240, 0.22);
+  }
+  .sb-item.muted {
+    color: rgba(68, 72, 80, 0.84);
+    font-weight: 400;
+  }
+  .sb-ico { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.80; }
+  .sb-item.active .sb-ico { opacity: 1; }
+
+  .lg-topbar {
+    position: absolute;
+    left: 50%;
+    top: 16px;
+    transform: translateX(-34%);
+    height: 36px;
+    padding: 3px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.66) 0%,
+      rgba(255, 255, 255, 0.32) 55%,
+      rgba(244, 250, 255, 0.50) 100%
+    );
+    backdrop-filter: blur(18px) saturate(190%) brightness(1.08);
+    border: 1.25px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+      0 10px 26px rgba(18, 26, 40, 0.13),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+      inset 0 -1px 2px rgba(170, 215, 255, 0.38),
+      inset 1.5px 0 2px rgba(255, 195, 225, 0.30);
+    z-index: 25;
+  }
+  .tb-pill {
+    padding: 5px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(34, 38, 46, 0.86);
+  }
+  .tb-pill.active {
+    background: rgba(255, 255, 255, 0.88);
+    color: #0e52c4;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(20, 40, 80, 0.10);
+  }
+
+  /* =========================================================
+     SHARED: COLLAGE + CONTINUOUS SCROLLING THEMES (S3 & S8)
+  ========================================================= */
+  .collage-scene {
+    background: #faefee;
+  }
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .bg-blush { background: #faefee; opacity: 1; }
+  .bg-starry { background: radial-gradient(ellipse at 50% 42%, #243954 0%, #162436 62%, #0e1622 100%); }
+  .bg-gingham {
+    inset: -120px;
+    background-color: #f6efe9;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(116, 62, 46, 0.64) 0px,
+        rgba(116, 62, 46, 0.64) 48px,
+        transparent 48px,
+        transparent 96px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(116, 62, 46, 0.64) 0px,
+        rgba(116, 62, 46, 0.64) 48px,
+        transparent 48px,
+        transparent 96px
+      );
+  }
+  .bg-tartan {
+    inset: -120px;
+    background-color: #546c90;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(242, 246, 252, 0.86) 0px,
+        rgba(242, 246, 252, 0.86) 5px,
+        transparent 5px,
+        transparent 16px,
+        rgba(242, 246, 252, 0.5) 16px,
+        rgba(242, 246, 252, 0.5) 19px,
+        transparent 19px,
+        transparent 68px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(242, 246, 252, 0.86) 0px,
+        rgba(242, 246, 252, 0.86) 5px,
+        transparent 5px,
+        transparent 16px,
+        rgba(242, 246, 252, 0.5) 16px,
+        rgba(242, 246, 252, 0.5) 19px,
+        transparent 19px,
+        transparent 68px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(38, 52, 76, 0.35) 0px,
+        rgba(38, 52, 76, 0.35) 34px,
+        transparent 34px,
+        transparent 68px
+      );
+  }
+
+  .collage-stage {
+    position: absolute;
+    inset: 0;
+    transform-origin: 455px 350px;
+  }
+  .col-photo {
+    position: absolute;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    background: #fff;
+  }
+  .col-text-right {
+    position: absolute;
+    left: 522px;
+    top: 292px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.18;
+    color: #2b2525;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: rgba(250, 239, 238, 0);
+    z-index: 6;
+  }
+  .col-text-bottom {
+    position: absolute;
+    left: 274px;
+    top: 454px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 45px;
+    line-height: 1.12;
+    color: #2b2525;
+    text-align: right;
+    padding: 6px 14px;
+    border-radius: 12px;
+    background: rgba(250, 239, 238, 0);
+    z-index: 6;
+  }
+
+  .diagonal-wipe {
+    position: absolute;
+    left: -160px;
+    top: -1240px;
+    width: 1280px;
+    height: 1050px;
+    background: linear-gradient(
+      174deg,
+      rgba(8, 8, 12, 0) 0%,
+      rgba(8, 8, 12, 0.96) 14%,
+      rgba(8, 8, 12, 1) 84%,
+      rgba(8, 8, 12, 0) 100%
+    );
+    transform: rotate(-5deg);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* =========================================================
+     SHARED: 3-RING BINDER + "BLUR" 3-STYLE FLASH (S4 & S9)
+  ========================================================= */
+  .binder-scene { background: #dcdbe0; }
+  .binder-desk {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 54% 48%, #ecebf0 0%, #d3d2d8 64%, #9c9aa2 100%);
+  }
+  .binder-scroll-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 1540px;
+  }
+  .binder-book {
+    position: absolute;
+    left: 112px;
+    top: 112px;
+    width: 790px;
+    height: 496px;
+    background: #fafafa;
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.24), 0 4px 12px rgba(0, 0, 0, 0.10);
+    display: flex;
+  }
+  .binder-page { position: relative; width: 50%; height: 100%; padding: 36px; }
+  .binder-page-left { background: linear-gradient(90deg, #fcfcfc 0%, #f7f7f9 90%, #e5e5ea 100%); border-right: 1px solid #d4d4dc; }
+  .binder-page-right { background: linear-gradient(90deg, #e7e7ec 0%, #f9f9fb 10%, #ffffff 100%); }
+  .binder-spine {
+    position: absolute; left: 50%; top: -10px; transform: translateX(-50%);
+    width: 14px; height: 516px;
+    background: linear-gradient(90deg, #a7a9b2 0%, #eef0f5 45%, #8d9099 100%);
+    border-radius: 7px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22); z-index: 5;
+  }
+  .binder-ring {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 94px; height: 11px; border-radius: 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #cfd2da 45%, #8f939d 100%);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.24); z-index: 6;
+  }
+  .binder-hole-l, .binder-hole-r {
+    position: absolute; top: 1px; width: 9px; height: 9px; border-radius: 50%;
+    background: #c8c9d0; box-shadow: inset 0 1px 2px rgba(0,0,0,0.45);
+  }
+  .binder-hole-l { left: -3px; }
+  .binder-hole-r { right: -3px; }
+  .binder-tiny-txt { position: absolute; top: 238px; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #5c5a62; }
+  .binder-caption { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #58575f; margin-top: 6px; text-align: center; }
+
+  .blur-panel {
+    position: absolute;
+    left: 0;
+    top: 720px;
+    width: 960px;
+    height: 740px;
+    overflow: hidden;
+  }
+  .blur-style {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 330px;
+    opacity: 0;
+  }
+  .blur-s1 { background: radial-gradient(ellipse at 50% 45%, #24364a 0%, #15212f 65%, #0e1620 100%); }
+  .blur-s1-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 158px;
+    font-style: italic;
+    letter-spacing: -2px;
+    color: #a8d0ee;
+    transform: rotate(-3deg);
+    text-shadow:
+      -6px -6px 0 #142230, 6px -6px 0 #142230,
+      -6px  6px 0 #142230, 6px  6px 0 #142230,
+       0px 12px 0 #0d1722, 0px 20px 30px rgba(0, 0, 0, 0.55);
+  }
+  .blur-s2 { background: #697f8a; }
+  .ransom-wrap { display: flex; align-items: center; gap: 0px; position: relative; z-index: 3; }
+  .ransom-tile {
+    width: 132px; height: 186px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 136px; color: #ffffff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    text-shadow: -3.5px -3.5px 0 #181a1e, 3.5px -3.5px 0 #181a1e, -3.5px 3.5px 0 #181a1e, 3.5px 3.5px 0 #181a1e;
+  }
+  .rt-b { background: #c52828; transform: rotate(5deg) translateY(4px); }
+  .rt-l { background: #f2c438; transform: rotate(-4deg) translateY(-4px); }
+  .rt-u { background: #f2c438; transform: rotate(3deg) translateY(2px); }
+  .rt-r { background: #191b1f; transform: rotate(-5deg) translateY(-2px); }
+
+  .blur-s3 { background: radial-gradient(ellipse at 50% 45%, #232a35 0%, #161b23 65%, #0e1218 100%); }
+  .blur-s3-text {
+    font-family: 'EB Garamond', 'Playfair Display', serif;
+    font-weight: 400; font-size: 152px; letter-spacing: 14px; color: #f4f7fb;
+    text-shadow: 0 4px 28px rgba(255, 255, 255, 0.16);
+  }
+
+  /* =========================================================
+     SHARED: KINETIC TYPOGRAPHY ZOOM SCENE (S5 & S10)
+  ========================================================= */
+  .kinetic-scene { background: #faefee; }
+  .kinetic-cam {
+    position: absolute;
+    z-index: 2;
+    left: 50%; top: 50%;
+    width: 620px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+  }
+  .kin-row {
+    display: flex; align-items: baseline;
+    font-family: 'Inter', sans-serif; font-weight: 300; font-size: 108px;
+    line-height: 1.08; color: #1b1919; white-space: nowrap;
+  }
+  .kin-row-mid { justify-content: space-between; width: 600px; }
+  .kin-muted { color: #6c6666; }
+  .kin-word { display: inline-block; opacity: 0; }
+
+  /* =========================================================
+     SCENE 11: MINIMALIST OUTRO (CONTINUOUS BREATHING MOTION)
+  ========================================================= */
+  
+  .ambient-glow {
+    position: absolute;
+    inset: -180px;
+    background: radial-gradient(circle at 38% 42%, rgba(255, 224, 218, 0.72) 0%, rgba(250, 239, 238, 0) 56%),
+                radial-gradient(circle at 68% 62%, rgba(242, 212, 218, 0.55) 0%, rgba(250, 239, 238, 0) 52%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .outro-scene {
+    background: #faefee;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .outro-block {
+    position: absolute;
+    z-index: 2; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    pointer-events: none;
+  }
+  .outro-mask {
+    overflow: hidden;
+    padding: 8px 18px;
+    display: flex; align-items: baseline; justify-content: center; gap: 14px;
+  }
+  .outro-word {
+    display: inline-block;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 46px;
+    letter-spacing: 1.6px; white-space: nowrap;
+    will-change: transform, opacity, filter;
+  }
+  #outro-credit .outro-word { color: #2b2323; }
+  #outro-gemini .outro-word { color: #1b1616; font-size: 52px; }
+  .outro-rule {
+    width: 140px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(43,35,35,0) 0%, rgba(43,35,35,0.45) 50%, rgba(43,35,35,0) 100%);
+    transform-origin: 50% 50%;
+    transform: scaleX(0);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="960" data-height="720" data-duration="36.1">
+
+  <audio src="audio.mp3" data-start="0" data-duration="36.1" data-track-index="5" data-volume="1.0"></audio>
+
+  <!-- SCENE 1 (0.00s – 2.52s, Track 0) -->
+  <div class="clip title-scene" id="s1" data-start="0" data-duration="2.52" data-track-index="0">
+    <div class="title-scene-inner" id="s1-cam">
+      <div class="title-ghost" id="s1-ghost">Melihatmu</div>
+      <div class="float-card" id="s1-p1" style="left:110px; top:70px; width:218px; height:146px; transform:rotate(4deg);"><img src="assets/p1.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s1-p2" style="left:700px; top:382px; width:192px; height:132px; transform:rotate(15deg);"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s1-p3" style="left:295px; top:458px; width:104px; height:124px; transform:rotate(32deg);"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s1-p4" style="left:516px; top:536px; width:188px; height:144px; transform:rotate(-7deg);"><img src="assets/p6.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s1-p5" style="left:595px; top:36px; width:146px; height:114px; transform:rotate(12deg);"><img src="assets/p4.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-folder" id="s1-f1" style="left:664px; top:190px; width:112px; height:90px; transform:rotate(16deg);">
+        <svg viewBox="0 0 120 96" width="100%" height="100%">
+          <defs><linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe759"/><stop offset="100%" stop-color="#f2c428"/></linearGradient></defs>
+          <path d="M8,18 C8,11 13,6 20,6 L46,6 C51,6 54,9 58,14 L108,14 C114,14 118,18 118,24 L118,84 C118,90 113,94 107,94 L14,94 C8,94 4,90 4,84 Z" fill="#e6b622"/>
+          <rect x="4" y="22" width="114" height="72" rx="10" fill="url(#fg1)"/>
+          <rect x="6" y="24" width="110" height="4" rx="2" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+      </div>
+      <div class="float-folder" id="s1-f2" style="left:415px; top:525px; width:212px; height:168px; transform:rotate(-7deg); filter:blur(2px) drop-shadow(0 14px 22px rgba(180,140,20,0.22));">
+        <svg viewBox="0 0 120 96" width="100%" height="100%">
+          <path d="M8,18 C8,11 13,6 20,6 L46,6 C51,6 54,9 58,14 L108,14 C114,14 118,18 118,24 L118,84 C118,90 113,94 107,94 L14,94 C8,94 4,90 4,84 Z" fill="#e6b622"/>
+          <rect x="4" y="22" width="114" height="72" rx="10" fill="#fde34d"/>
+        </svg>
+      </div>
+      <div class="float-folder" id="s1-f3" style="left:-28px; top:565px; width:176px; height:140px; transform:rotate(-10deg); filter:blur(5px);">
+        <svg viewBox="0 0 120 96" width="100%" height="100%">
+          <path d="M8,18 C8,11 13,6 20,6 L46,6 C51,6 54,9 58,14 L108,14 C114,14 118,18 118,24 L118,84 C118,90 113,94 107,94 L14,94 C8,94 4,90 4,84 Z" fill="#e6b622"/>
+          <rect x="4" y="22" width="114" height="72" rx="10" fill="#fde34d"/>
+        </svg>
+      </div>
+      <div class="title-box-wrap" id="s1-title-wrap">
+        <div class="figma-box" id="s1-fbox">
+          <div class="figma-handle fh-tl"></div><div class="figma-handle fh-tr"></div><div class="figma-handle fh-bl"></div><div class="figma-handle fh-br"></div>
+          <div class="title-line" id="s1-l1">Melihatmu</div>
+          <div class="title-line-2" id="s1-l2">Kembali</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 (2.20s – 5.20s, Track 1) -->
+  <div class="clip map-scene" id="s2" data-start="2.20" data-duration="3.00" data-track-index="1">
+    <div class="map-world" id="s2-world" data-layout-allow-overflow>
+      <svg viewBox="0 0 2400 2100" width="2400" height="2100" style="position:absolute; inset:0;">
+        <rect width="2400" height="2100" fill="#f8f5e7"/>
+        <rect x="120" y="180" width="320" height="240" rx="22" fill="#e9f2dd"/>
+        <rect x="1150" y="210" width="280" height="260" rx="26" fill="#e9f2dd"/>
+        <rect x="640" y="1020" width="380" height="290" rx="28" fill="#e9f2dd"/>
+        <rect x="1680" y="960" width="340" height="320" rx="24" fill="#e9f2dd"/>
+        <path d="M 1520,0 L 2400,0 L 2400,720 C 2180,740 1980,690 1840,560 C 1700,430 1620,200 1520,0 Z" fill="#e1f0fb"/>
+        <path d="M 0,1420 C 340,1360 660,1480 940,1640 L 940,2100 L 0,2100 Z" fill="#e1f0fb"/>
+        <g stroke="#ffffff" stroke-linecap="round" fill="none">
+          <path d="M 0,340 L 2400,310" stroke-width="26"/>
+          <path d="M 0,760 L 2400,720" stroke-width="32"/>
+          <path d="M 0,1210 L 2400,1180" stroke-width="24"/>
+          <path d="M 460,0 L 510,2100" stroke-width="28"/>
+          <path d="M 1020,0 L 1060,2100" stroke-width="30"/>
+          <path d="M 1560,0 L 1520,2100" stroke-width="26"/>
+          <path d="M 1960,0 L 2010,2100" stroke-width="22"/>
+          <path d="M 180,0 L 1780,2100" stroke-width="20" stroke="#fff7d6"/>
+          <path d="M 0,160 L 2400,160 M 0,540 L 2400,540 M 0,980 L 2400,980 M 0,1480 L 2400,1480" stroke-width="11"/>
+          <path d="M 230,0 L 230,2100 M 750,0 L 750,2100 M 1290,0 L 1290,2100 M 1760,0 L 1760,2100" stroke-width="11"/>
+        </g>
+        <g stroke="#ebe6d2" stroke-width="2" fill="none">
+          <path d="M 0,353 L 2400,323 M 0,776 L 2400,736 M 474,0 L 524,2100 M 1035,0 L 1075,2100"/>
+        </g>
+      </svg>
+      <div class="map-photo-pin" id="s2-pin1" style="left:450px; top:180px; width:336px; height:432px;"><img src="assets/p2.jpg"><div class="pin-badge">1</div></div>
+      <div class="map-photo-pin" id="s2-pin2" style="left:900px; top:590px; width:435px; height:326px;"><img src="assets/p6.jpg"><div class="pin-badge">2</div></div>
+      <div class="map-photo-pin" id="s2-pin3" style="left:1410px; top:155px; width:346px; height:412px;"><img src="assets/p3.jpg"><div class="pin-badge">3</div></div>
+    </div>
+
+    <div class="lg-sidebar" id="s2-sb" data-layout-allow-occlusion>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="6" cy="6" r="1.3"/><path d="M2.5 12l3-3 2.5 2 3-3.5 2.5 2.5"/></svg>Library</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="5" height="5" rx="1"/><rect x="9" y="3" width="5" height="5" rx="1"/><rect x="2" y="10" width="5" height="4" rx="1"/><rect x="9" y="10" width="5" height="4" rx="1"/></svg>Collections</div>
+      <div class="sb-section">Pinned</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13.5S2.5 9.8 2.5 6A3 3 0 018 4.4 3 3 0 0113.5 6c0 3.8-5.5 7.5-5.5 7.5z"/></svg>Favorites</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.3"/></svg>Recently Saved</div>
+      <div class="sb-item active"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="#0e52c4" stroke-width="1.5"><path d="M2 3.5l4-1.5 4 1.5 4-1.5v10.5l-4 1.5-4-1.5-4 1.5z"/><path d="M6 2v10.5M10 3.5V14"/></svg>Map</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="8.5" height="8" rx="1.5"/><path d="M10.5 7l3.5-2v6l-3.5-2z"/></svg>Videos</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M5.5 6h5M5.5 9h3"/></svg>Screenshots</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6.2" cy="5.5" r="2.2"/><path d="M2.2 13c.4-2.3 2-3.5 4-3.5s3.6 1.2 4 3.5"/><circle cx="11.2" cy="6.2" r="1.7"/></svg>People &amp; Pets</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg>Recently Deleted</div>
+      <div class="sb-section">Albums</div>
+      <div class="sb-item muted">Sharing</div>
+      <div class="sb-item muted">Utilities</div>
+      <div class="sb-item muted">Projects</div>
+    </div>
+
+    <div class="lg-topbar" id="s2-tb" data-layout-allow-occlusion>
+      <div class="tb-pill active">Map</div><div class="tb-pill">Satellite</div><div class="tb-pill">Grid</div>
+    </div>
+  </div>
+
+  <!-- SCENE 3 (5.00s – 8.42s, Track 0) -->
+  <div class="clip collage-scene" id="s3" data-start="5.00" data-duration="3.42" data-track-index="0">
+    <div class="bg-layer bg-blush" id="s3-bg-blush"><div class="ambient-glow" id="s3-glow"></div></div>
+    <div class="bg-layer bg-starry" id="s3-bg-starry">
+      <svg viewBox="0 0 960 720" width="960" height="720" style="position:absolute; inset:0;" id="s3-stars-svg"></svg>
+    </div>
+    <div class="bg-layer bg-gingham" id="s3-bg-gingham"></div>
+    <div class="bg-layer bg-tartan" id="s3-bg-tartan"></div>
+
+    <div class="collage-stage" id="s3-stage" data-layout-allow-overflow>
+      <div class="col-photo" id="s3-p-x1" style="left:48px; top:44px; width:168px; height:114px; transform:rotate(-2.5deg);"><img src="assets/p4.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-x6" style="left:364px; top:56px; width:126px; height:94px; transform:rotate(-1.5deg);"><img src="assets/p3.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-x2" style="left:38px; top:252px; width:172px; height:116px; transform:rotate(2deg);"><img src="assets/p1.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-x3" style="left:52px; top:548px; width:118px; height:126px; transform:rotate(-2deg);"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-x4" style="left:804px; top:146px; width:124px; height:158px; transform:rotate(2.5deg);"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-x5" style="left:718px; top:506px; width:196px; height:132px; transform:rotate(-2deg);"><img src="assets/p6.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-tl" style="left:244px; top:158px; width:92px; height:72px;"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-tr" style="left:518px; top:38px; width:264px; height:154px;"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-ml" style="left:294px; top:370px; width:40px; height:28px;"><img src="assets/p6.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-mr" style="left:678px; top:342px; width:118px; height:76px;"><img src="assets/p1.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-bl" style="left:192px; top:468px; width:62px; height:94px;"><img src="assets/p7.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-bc" style="left:456px; top:476px; width:212px; height:128px;"><img src="assets/p3.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s3-p-center" style="left:358px; top:304px; width:154px; height:96px;"><img src="assets/p4.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-text-right" id="s3-txt-r">Tak<br>banyak<br>yang..</div>
+      <div class="col-text-bottom" id="s3-txt-b">ku<br>lihat</div>
+    </div>
+    <div class="diagonal-wipe" id="s3-wipe"></div>
+  </div>
+
+  <!-- SCENE 4 (8.30s – 11.82s, Track 1) -->
+  <div class="clip binder-scene" id="s4" data-start="8.28" data-duration="3.62" data-track-index="1">
+    <div class="binder-desk"></div>
+    <div class="binder-scroll-wrap" id="s4-scroll" data-layout-allow-overflow>
+      <div class="binder-book" id="s4-book">
+        <div class="binder-page binder-page-left">
+          <div style="width:205px; height:228px; margin-left:70px; margin-top:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.12);"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+          <div style="position:absolute; left:112px; top:340px; width:92px;">
+            <svg viewBox="0 0 120 96" width="92" height="74">
+              <path d="M8,18 C8,11 13,6 20,6 L46,6 C51,6 54,9 58,14 L108,14 C114,14 118,18 118,24 L118,84 C118,90 113,94 107,94 L14,94 C8,94 4,90 4,84 Z" fill="#e6b622"/>
+              <rect x="4" y="22" width="114" height="72" rx="10" fill="#fde34d"/>
+            </svg>
+            <div class="binder-caption">b28 film...</div>
+          </div>
+          <div class="binder-tiny-txt" style="right:42px;">foto</div>
+        </div>
+        <div class="binder-page binder-page-right">
+          <div class="binder-tiny-txt" style="left:36px;">kita</div>
+          <div style="width:238px; height:142px; margin-left:92px; margin-top:4px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.12);"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+          <div style="width:274px; height:206px; margin-left:66px; margin-top:46px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.14);"><img src="assets/p3.jpg" style="width:100%; height:100%;"></div>
+        </div>
+        <div class="binder-spine"></div>
+        <div class="binder-ring" style="top:54px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+        <div class="binder-ring" style="top:114px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+        <div class="binder-ring" style="top:376px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+        <div class="binder-ring" style="top:436px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+      </div>
+
+      <div class="blur-panel">
+        <div class="blur-style blur-s1" id="s4-blur1">
+          <svg viewBox="0 0 960 740" width="960" height="740" style="position:absolute; inset:0;" id="s4-stars1"></svg>
+          <div class="blur-s1-text">BLUR</div>
+        </div>
+        <div class="blur-style blur-s2" id="s4-blur2">
+          <svg viewBox="0 0 960 740" width="960" height="740" style="position:absolute; inset:0;" id="s4-clouds"></svg>
+          <div class="ransom-wrap">
+            <div class="ransom-tile rt-b">B</div><div class="ransom-tile rt-l">L</div><div class="ransom-tile rt-u">U</div><div class="ransom-tile rt-r">R</div>
+          </div>
+        </div>
+        <div class="blur-style blur-s3" id="s4-blur3">
+          <svg viewBox="0 0 960 740" width="960" height="740" style="position:absolute; inset:0;" id="s4-stars3"></svg>
+          <div class="blur-s3-text">BLUR</div>
+        </div>
+      </div>
+    </div>
+    <div class="diagonal-wipe" id="s4-wipe-in"></div>
+  </div>
+
+  <!-- SCENE 5 (11.72s – 15.32s, Track 0) -->
+  <div class="clip kinetic-scene" id="s5" data-start="11.66" data-duration="3.68" data-track-index="0">
+    <div class="ambient-glow" id="s5-glow"></div>
+    <div class="kinetic-cam" id="s5-cam" data-layout-allow-overflow>
+      <div class="kin-row">
+        <span class="kin-word" id="s5-w1">tapi&nbsp;</span>
+        <span class="kin-word" id="s5-w2">banyak</span>
+      </div>
+      <div class="kin-row kin-row-mid">
+        <span class="kin-word" id="s5-w3">yang</span>
+        <span class="kin-word" id="s5-w4">aku</span>
+      </div>
+      <div class="kin-row kin-muted">
+        <span class="kin-word" id="s5-w5">ingat. ///</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6 (15.05s – 16.40s, Track 1) -->
+  <div class="clip title-scene" id="s6" data-start="15.05" data-duration="1.35" data-track-index="1">
+    <div class="title-scene-inner" id="s6-cam">
+      <div class="float-card" id="s6-p1" style="left:110px; top:70px; width:218px; height:146px; transform:rotate(4deg);"><img src="assets/p1.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s6-p2" style="left:700px; top:382px; width:192px; height:132px; transform:rotate(15deg);"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s6-p3" style="left:295px; top:458px; width:104px; height:124px; transform:rotate(32deg);"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s6-p4" style="left:516px; top:536px; width:188px; height:144px; transform:rotate(-7deg);"><img src="assets/p6.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-card" id="s6-p5" style="left:595px; top:36px; width:146px; height:114px; transform:rotate(12deg);"><img src="assets/p4.jpg" style="width:100%; height:100%;"></div>
+      <div class="float-folder" id="s6-f1" style="left:664px; top:190px; width:112px; height:90px; transform:rotate(16deg);">
+        <svg viewBox="0 0 120 96" width="100%" height="100%">
+          <path d="M8,18 C8,11 13,6 20,6 L46,6 C51,6 54,9 58,14 L108,14 C114,14 118,18 118,24 L118,84 C118,90 113,94 107,94 L14,94 C8,94 4,90 4,84 Z" fill="#e6b622"/>
+          <rect x="4" y="22" width="114" height="72" rx="10" fill="#fde34d"/>
+        </svg>
+      </div>
+      <div class="float-folder" id="s6-f2" style="left:104px; top:458px; width:214px; height:170px; transform:rotate(-8deg); filter:blur(2.5px) drop-shadow(0 14px 22px rgba(180,140,20,0.22));">
+        <svg viewBox="0 0 120 96" width="100%" height="100%">
+          <path d="M8,18 C8,11 13,6 20,6 L46,6 C51,6 54,9 58,14 L108,14 C114,14 118,18 118,24 L118,84 C118,90 113,94 107,94 L14,94 C8,94 4,90 4,84 Z" fill="#e6b622"/>
+          <rect x="4" y="22" width="114" height="72" rx="10" fill="#fde34d"/>
+        </svg>
+      </div>
+      <div class="title-box-wrap" id="s6-title-wrap">
+        <div class="figma-box" style="border-color:rgba(130,130,142,0.55); transform:rotate(2deg);">
+          <div class="figma-handle fh-tl" style="opacity:1;"></div><div class="figma-handle fh-tr" style="opacity:1;"></div><div class="figma-handle fh-bl" style="opacity:1;"></div><div class="figma-handle fh-br" style="opacity:1;"></div>
+          <div class="title-line">foto kita</div>
+          <div class="title-line-2">blur</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7 (16.10s – 18.75s, Track 0) -->
+  <div class="clip map-scene" id="s7" data-start="16.10" data-duration="2.65" data-track-index="0">
+    <div class="map-world" id="s7-world" data-layout-allow-overflow>
+      <svg viewBox="0 0 2400 2100" width="2400" height="2100" style="position:absolute; inset:0;">
+        <rect width="2400" height="2100" fill="#f8f5e7"/>
+        <rect x="120" y="180" width="320" height="240" rx="22" fill="#e9f2dd"/>
+        <rect x="1150" y="210" width="280" height="260" rx="26" fill="#e9f2dd"/>
+        <rect x="640" y="1020" width="380" height="290" rx="28" fill="#e9f2dd"/>
+        <rect x="1680" y="960" width="340" height="320" rx="24" fill="#e9f2dd"/>
+        <path d="M 1520,0 L 2400,0 L 2400,720 C 2180,740 1980,690 1840,560 C 1700,430 1620,200 1520,0 Z" fill="#e1f0fb"/>
+        <path d="M 0,1420 C 340,1360 660,1480 940,1640 L 940,2100 L 0,2100 Z" fill="#e1f0fb"/>
+        <g stroke="#ffffff" stroke-linecap="round" fill="none">
+          <path d="M 0,340 L 2400,310" stroke-width="26"/>
+          <path d="M 0,760 L 2400,720" stroke-width="32"/>
+          <path d="M 0,1210 L 2400,1180" stroke-width="24"/>
+          <path d="M 460,0 L 510,2100" stroke-width="28"/>
+          <path d="M 1020,0 L 1060,2100" stroke-width="30"/>
+          <path d="M 1560,0 L 1520,2100" stroke-width="26"/>
+          <path d="M 1960,0 L 2010,2100" stroke-width="22"/>
+          <path d="M 180,0 L 1780,2100" stroke-width="20" stroke="#fff7d6"/>
+          <path d="M 0,160 L 2400,160 M 0,540 L 2400,540 M 0,980 L 2400,980 M 0,1480 L 2400,1480" stroke-width="11"/>
+          <path d="M 230,0 L 230,2100 M 750,0 L 750,2100 M 1290,0 L 1290,2100 M 1760,0 L 1760,2100" stroke-width="11"/>
+        </g>
+      </svg>
+      <div class="map-photo-pin" id="s7-pin1" style="left:450px; top:180px; width:336px; height:432px;"><img src="assets/p2.jpg"><div class="pin-badge">1</div></div>
+      <div class="map-photo-pin" id="s7-pin2" style="left:900px; top:590px; width:435px; height:326px;"><img src="assets/p6.jpg"><div class="pin-badge">2</div></div>
+      <div class="map-photo-pin" id="s7-pin3" style="left:1410px; top:155px; width:346px; height:412px;"><img src="assets/p3.jpg"><div class="pin-badge">3</div></div>
+    </div>
+
+    <div class="lg-sidebar" id="s7-sb" data-layout-allow-occlusion>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="6" cy="6" r="1.3"/><path d="M2.5 12l3-3 2.5 2 3-3.5 2.5 2.5"/></svg>Library</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="5" height="5" rx="1"/><rect x="9" y="3" width="5" height="5" rx="1"/><rect x="2" y="10" width="5" height="4" rx="1"/><rect x="9" y="10" width="5" height="4" rx="1"/></svg>Collections</div>
+      <div class="sb-section">Pinned</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13.5S2.5 9.8 2.5 6A3 3 0 018 4.4 3 3 0 0113.5 6c0 3.8-5.5 7.5-5.5 7.5z"/></svg>Favorites</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.3"/></svg>Recently Saved</div>
+      <div class="sb-item active"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="#0e52c4" stroke-width="1.5"><path d="M2 3.5l4-1.5 4 1.5 4-1.5v10.5l-4 1.5-4-1.5-4 1.5z"/><path d="M6 2v10.5M10 3.5V14"/></svg>Map</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="8.5" height="8" rx="1.5"/><path d="M10.5 7l3.5-2v6l-3.5-2z"/></svg>Videos</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M5.5 6h5M5.5 9h3"/></svg>Screenshots</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6.2" cy="5.5" r="2.2"/><path d="M2.2 13c.4-2.3 2-3.5 4-3.5s3.6 1.2 4 3.5"/><circle cx="11.2" cy="6.2" r="1.7"/></svg>People &amp; Pets</div>
+      <div class="sb-item"><svg class="sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg>Recently Deleted</div>
+      <div class="sb-section">Albums</div>
+      <div class="sb-item muted">Sharing</div>
+      <div class="sb-item muted">Utilities</div>
+      <div class="sb-item muted">Projects</div>
+    </div>
+
+    <div class="lg-topbar" id="s7-tb" data-layout-allow-occlusion>
+      <div class="tb-pill active">Map</div><div class="tb-pill">Satellite</div><div class="tb-pill">Grid</div>
+    </div>
+  </div>
+
+  <!-- SCENE 8 (18.52s – 21.95s, Track 1) -->
+  <div class="clip collage-scene" id="s8" data-start="18.52" data-duration="3.43" data-track-index="1">
+    <div class="bg-layer bg-blush" id="s8-bg-blush"><div class="ambient-glow" id="s8-glow"></div></div>
+    <div class="bg-layer bg-starry" id="s8-bg-starry">
+      <svg viewBox="0 0 960 720" width="960" height="720" style="position:absolute; inset:0;" id="s8-stars-svg"></svg>
+    </div>
+    <div class="bg-layer bg-gingham" id="s8-bg-gingham"></div>
+    <div class="bg-layer bg-tartan" id="s8-bg-tartan"></div>
+
+    <div class="collage-stage" id="s8-stage" data-layout-allow-overflow>
+      <div class="col-photo" id="s8-p-x1" style="left:48px; top:44px; width:168px; height:114px; transform:rotate(-2.5deg);"><img src="assets/p4.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-x6" style="left:364px; top:56px; width:126px; height:94px; transform:rotate(-1.5deg);"><img src="assets/p3.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-x2" style="left:38px; top:252px; width:172px; height:116px; transform:rotate(2deg);"><img src="assets/p1.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-x3" style="left:52px; top:548px; width:118px; height:126px; transform:rotate(-2deg);"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-x4" style="left:804px; top:146px; width:124px; height:158px; transform:rotate(2.5deg);"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-x5" style="left:718px; top:506px; width:196px; height:132px; transform:rotate(-2deg);"><img src="assets/p6.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-tl" style="left:244px; top:158px; width:92px; height:72px;"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-tr" style="left:518px; top:38px; width:264px; height:154px;"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-ml" style="left:294px; top:370px; width:40px; height:28px;"><img src="assets/p6.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-mr" style="left:678px; top:342px; width:118px; height:76px;"><img src="assets/p1.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-bl" style="left:192px; top:468px; width:62px; height:94px;"><img src="assets/p7.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-bc" style="left:456px; top:476px; width:212px; height:128px;"><img src="assets/p3.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-photo" id="s8-p-center" style="left:358px; top:304px; width:154px; height:96px;"><img src="assets/p4.jpg" style="width:100%; height:100%;"></div>
+      <div class="col-text-right" id="s8-txt-r">Kita<br>perna</div>
+      <div class="col-text-bottom" id="s8-txt-b" style="left:268px; font-size:40px;">-begitu<br>dekat</div>
+    </div>
+    <div class="diagonal-wipe" id="s8-wipe"></div>
+  </div>
+
+  <!-- SCENE 9 (21.82s – 25.35s, Track 0) -->
+  <div class="clip binder-scene" id="s9" data-start="21.80" data-duration="3.62" data-track-index="0">
+    <div class="binder-desk"></div>
+    <div class="binder-scroll-wrap" id="s9-scroll" data-layout-allow-overflow>
+      <div class="binder-book" id="s9-book">
+        <div class="binder-page binder-page-left">
+          <div style="width:205px; height:228px; margin-left:70px; margin-top:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.12);"><img src="assets/p2.jpg" style="width:100%; height:100%;"></div>
+          <div style="position:absolute; left:112px; top:340px; width:92px;">
+            <svg viewBox="0 0 120 96" width="92" height="74">
+              <path d="M8,18 C8,11 13,6 20,6 L46,6 C51,6 54,9 58,14 L108,14 C114,14 118,18 118,24 L118,84 C118,90 113,94 107,94 L14,94 C8,94 4,90 4,84 Z" fill="#e6b622"/>
+              <rect x="4" y="22" width="114" height="72" rx="10" fill="#fde34d"/>
+            </svg>
+            <div class="binder-caption">b28 film...</div>
+          </div>
+          <div class="binder-tiny-txt" style="right:42px;">foto</div>
+        </div>
+        <div class="binder-page binder-page-right">
+          <div class="binder-tiny-txt" style="left:36px;">kita</div>
+          <div style="width:238px; height:142px; margin-left:92px; margin-top:4px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.12);"><img src="assets/p5.jpg" style="width:100%; height:100%;"></div>
+          <div style="width:274px; height:206px; margin-left:66px; margin-top:46px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.14);"><img src="assets/p3.jpg" style="width:100%; height:100%;"></div>
+        </div>
+        <div class="binder-spine"></div>
+        <div class="binder-ring" style="top:54px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+        <div class="binder-ring" style="top:114px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+        <div class="binder-ring" style="top:376px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+        <div class="binder-ring" style="top:436px;"><div class="binder-hole-l"></div><div class="binder-hole-r"></div></div>
+      </div>
+
+      <div class="blur-panel">
+        <div class="blur-style blur-s1" id="s9-blur1">
+          <svg viewBox="0 0 960 740" width="960" height="740" style="position:absolute; inset:0;" id="s9-stars1"></svg>
+          <div class="blur-s1-text">BLUR</div>
+        </div>
+        <div class="blur-style blur-s2" id="s9-blur2">
+          <svg viewBox="0 0 960 740" width="960" height="740" style="position:absolute; inset:0;" id="s9-clouds"></svg>
+          <div class="ransom-wrap">
+            <div class="ransom-tile rt-b">B</div><div class="ransom-tile rt-l">L</div><div class="ransom-tile rt-u">U</div><div class="ransom-tile rt-r">R</div>
+          </div>
+        </div>
+        <div class="blur-style blur-s3" id="s9-blur3">
+          <svg viewBox="0 0 960 740" width="960" height="740" style="position:absolute; inset:0;" id="s9-stars3"></svg>
+          <div class="blur-s3-text">BLUR</div>
+        </div>
+      </div>
+    </div>
+    <div class="diagonal-wipe" id="s9-wipe-in"></div>
+  </div>
+
+  <!-- SCENE 10 (25.25s – 29.45s, Track 1) -->
+  <div class="clip kinetic-scene" id="s10" data-start="25.18" data-duration="4.28" data-track-index="1">
+    <div class="ambient-glow" id="s10-glow"></div>
+    <div class="kinetic-cam" id="s10-cam" style="width:660px;" data-layout-allow-overflow>
+      <div class="kin-row">
+        <span class="kin-word" id="s10-w1">kini&nbsp;</span>
+        <span class="kin-word" id="s10-w2">memori</span>
+      </div>
+      <div class="kin-row kin-row-mid" style="width:640px;">
+        <span class="kin-word" id="s10-w3">nya</span>
+        <span class="kin-word" id="s10-w4">ku</span>
+      </div>
+      <div class="kin-row kin-muted">
+        <span class="kin-word" id="s10-w5">dekap. ///</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 11 (29.20s – 36.10s, Track 0) -->
+  <div class="clip outro-scene" id="s11" data-start="29.20" data-duration="6.90" data-track-index="0">
+    <div class="ambient-glow" id="s11-glow"></div>
+    <div class="outro-block" id="outro-credit">
+      <div class="outro-mask">
+        <span class="outro-word" id="oc-w1">laufey</span>
+        <span class="outro-word" id="oc-w2">&amp;</span>
+        <span class="outro-word" id="oc-w3">junia</span>
+      </div>
+      <div class="outro-rule" id="oc-rule"></div>
+    </div>
+    <div class="outro-block" id="outro-gemini">
+      <div class="outro-mask">
+        <span class="outro-word" id="og-w1">made</span>
+        <span class="outro-word" id="og-w2">by</span>
+        <span class="outro-word" id="og-w3">gemini</span>
+      </div>
+      <div class="outro-rule" id="og-rule"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function populateStars(svgId, count, w, h, seed) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const rng = mulberry32(seed);
+  const ns = "http://www.w3.org/2000/svg";
+  for (let i = 0; i < count; i++) {
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", (rng() * w).toFixed(1));
+    c.setAttribute("cy", (rng() * h).toFixed(1));
+    c.setAttribute("r", (0.8 + rng() * 2.5).toFixed(2));
+    c.setAttribute("fill", "#ffffff");
+    c.setAttribute("fill-opacity", (0.35 + rng() * 0.65).toFixed(2));
+    svg.appendChild(c);
+  }
+}
+
+function populateClouds(svgId, seed) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const rng = mulberry32(seed);
+  const ns = "http://www.w3.org/2000/svg";
+  const pts = [
+    [60,65,1.0],[200,45,0.75],[360,62,0.9],[540,42,0.75],[730,68,0.85],[890,95,1.0],
+    [85,200,0.85],[170,320,1.0],[310,360,0.7],[640,350,0.85],[825,310,0.95],[900,220,0.8],
+    [45,355,0.75],[470,365,0.7],[790,140,0.65],[125,135,0.6],[140,460,0.85],[380,490,0.8],[650,470,0.9],[840,510,0.8],[260,590,0.85],[540,610,0.8],[780,630,0.85]
+  ];
+  pts.forEach(([x, y, s]) => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("transform", `translate(${x},${y}) scale(${s})`);
+    g.setAttribute("fill", "#d8e6ea");
+    g.setAttribute("fill-opacity", "0.82");
+    [[0,0,18],[16,-6,14],[-16,-4,13],[8,10,12],[-10,9,11]].forEach(([cx,cy,r]) => {
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", r);
+      g.appendChild(c);
+    });
+    svg.appendChild(g);
+  });
+  for (let i = 0; i < 45; i++) {
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", (rng() * 960).toFixed(1));
+    c.setAttribute("cy", (rng() * 740).toFixed(1));
+    c.setAttribute("r", (1.2 + rng() * 2.5).toFixed(1));
+    c.setAttribute("fill", "#e8f2f5");
+    c.setAttribute("fill-opacity", "0.68");
+    svg.appendChild(c);
+  }
+}
+
+populateStars("s3-stars-svg", 170, 960, 720, 101);
+populateStars("s8-stars-svg", 170, 960, 720, 101);
+populateStars("s4-stars1", 190, 960, 740, 202);
+populateStars("s9-stars1", 190, 960, 740, 202);
+populateStars("s4-stars3", 170, 960, 740, 303);
+populateStars("s9-stars3", 170, 960, 740, 303);
+populateClouds("s4-clouds", 404);
+populateClouds("s9-clouds", 404);
+
+const tl = gsap.timeline({ paused: true });
+
+// =========================================================================
+// C1-CONTINUOUS CUBIC HERMITE / CATMULL-ROM SPLINE ENGINE (ZERO KINKS / "PATAH")
+// Guarantees smooth, unbroken velocity across every waypoint!
+// =========================================================================
+function evalSpline(keys, t) {
+  const n = keys.length;
+  if (t <= keys[0].t) return keys[0];
+  if (t >= keys[n - 1].t) return keys[n - 1];
+  let i = 0;
+  while (i < n - 2 && t > keys[i + 1].t) i++;
+  const k0 = keys[Math.max(0, i - 1)];
+  const k1 = keys[i];
+  const k2 = keys[i + 1];
+  const k3 = keys[Math.min(n - 1, i + 2)];
+  const dt = Math.max(1e-6, k2.t - k1.t);
+  const u = (t - k1.t) / dt;
+  const u2 = u * u, u3 = u2 * u;
+  const h00 = 2*u3 - 3*u2 + 1;
+  const h10 = u3 - 2*u2 + u;
+  const h01 = -2*u3 + 3*u2;
+  const h11 = u3 - u2;
+  const out = {};
+  for (const prop in k1) {
+    if (prop === "t") continue;
+    const v0 = k0[prop], v1 = k1[prop], v2 = k2[prop], v3 = k3[prop];
+    // Fritsch-Carlson / Catmull-Rom tangent scaled by segment duration (no overshoot kinks)
+    const m1 = (i === 0)
+      ? (v2 - v1) / dt
+      : ((v2 - v0) / Math.max(1e-6, k2.t - k0.t));
+    const m2 = (i + 1 === n - 1)
+      ? (v2 - v1) / dt
+      : ((v3 - v1) / Math.max(1e-6, k3.t - k1.t));
+    out[prop] = h00*v1 + h10*dt*m1 + h01*v2 + h11*dt*m2;
+  }
+  return out;
+}
+
+function addSplineMotion(targetSel, tStart, tEnd, keys, applyFn) {
+  const el = document.querySelector(targetSel);
+  if (!el) return;
+  const proxy = { t: tStart };
+  tl.fromTo(proxy, { t: tStart }, {
+    t: tEnd,
+    duration: tEnd - tStart,
+    ease: "none",
+    onUpdate: () => {
+      const v = evalSpline(keys, proxy.t);
+      applyFn(el, v);
+    }
+  }, tStart);
+}
+
+// =========================================================================
+// SCENE 1 (0.00s – 2.52s): C-INFINITY SMOOTH TITLE PUSH + ZOOM-THROUGH
+// =========================================================================
+tl.set(["#s1-p1","#s1-p2","#s1-p3","#s1-p4","#s1-p5","#s1-f1","#s1-f2","#s1-f3"], { scale: 0.25, opacity: 0 }, 0);
+tl.set("#s1-l2", { opacity: 0, y: 18 }, 0);
+tl.set("#s1-l1", { letterSpacing: "34px", scale: 1.82, opacity: 0.80 }, 0);
+tl.set("#s1-ghost", { scale: 3.1, opacity: 0.55 }, 0);
+
+// Single C-infinity smooth camera push accelerating seamlessly into S2 (zero kink at 2.18s!)
+{
+  const el = document.querySelector("#s1-cam");
+  const proxy = { u: 0 };
+  tl.fromTo(proxy, { u: 0 }, {
+    u: 1, duration: 2.50, ease: "none",
+    onUpdate: () => {
+      const u = proxy.u;
+      const sc = 0.98 + 0.08 * u + 0.22 * Math.pow(u, 6);
+      const rot = -0.5 + 1.4 * u;
+      const blur = u > 0.84 ? Math.pow((u - 0.84) / 0.16, 2) * 8 : 0;
+      el.style.transform = `scale(${sc.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
+      el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
+    }
+  }, 0);
+}
+
+tl.to("#s1-ghost", { scale: 1.15, opacity: 0, duration: 0.88, ease: "power2.out" }, 0);
+tl.to("#s1-l1", { letterSpacing: "0px", scale: 1.0, opacity: 1, duration: 1.02, ease: "power2.inOut" }, 0);
+tl.to("#s1-l2", { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 1.02);
+
+tl.to("#s1-fbox", { borderColor: "rgba(130,130,142,0.55)", rotation: 2.5, duration: 0.42, ease: "power2.out" }, 1.12);
+tl.to("#s1-fbox .figma-handle", { opacity: 1, duration: 0.22 }, 1.16);
+
+const s1Floats = [
+  ["#s1-f1", 0.92, 16, -20, 4.5],
+  ["#s1-p1", 1.06, -18, -12, -3.5],
+  ["#s1-p2", 1.14, 20, 12, 3.5],
+  ["#s1-p3", 1.20, -14, 16, -4.0],
+  ["#s1-f2", 1.24, 14, 18, 3.5],
+  ["#s1-f3", 1.28, -18, 14, -3.5],
+  ["#s1-p4", 1.34, 16, 16, 3.0],
+  ["#s1-p5", 1.40, 18, -14, 3.5]
+];
+s1Floats.forEach(([sel, tIn, dx, dy, dr]) => {
+  tl.to(sel, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.4)" }, tIn);
+  tl.to(sel, { x: dx, y: dy, rotation: `+=${dr}`, duration: 2.52 - tIn, ease: "none" }, tIn);
+});
+tl.to("#s1", { opacity: 0, duration: 0.24, ease: "power2.in" }, 2.22);
+
+// =========================================================================
+// SCENE 2 & 7: SILKY C1-SPLINE MAP CAMERA (ZERO KINKS, ZERO EDGE-BREAKS!)
+// =========================================================================
+function buildMapScene(prefix, tStart, tPin1, tPin2, tPin3, tWhip, dWhip) {
+  const worldSel = `#${prefix}-world`;
+  const pin1 = `#${prefix}-pin1`;
+  const pin2 = `#${prefix}-pin2`;
+  const pin3 = `#${prefix}-pin3`;
+  const sb = `#${prefix}-sb`;
+  const tb = `#${prefix}-tb`;
+  const tEnd = tWhip + dWhip;
+
+  tl.set(pin1, { scale: 0.86, opacity: 0.55 }, tStart);
+  tl.fromTo(`#${prefix}`, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, tStart);
+  tl.fromTo([sb, tb], { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, tStart + 0.03);
+  tl.to(pin1, { scale: 1.0, opacity: 1, duration: 0.34, ease: "power2.out" }, tStart + 0.04);
+
+  // Subtle living float on Liquid Glass UI (stays parallel & clean at edges!)
+  tl.to(sb, { y: -8, duration: tWhip - tStart, ease: "sine.inOut" }, tStart + 0.30);
+  tl.to(tb, { y: 5, duration: tWhip - tStart, ease: "sine.inOut" }, tStart + 0.30);
+
+  // SINGLE UNBROKEN C1-CONTINUOUS CUBIC SPLINE FOR THE ENTIRE MAP CAMERA!
+  // Zero off-center rotation (keeps map crisp & aligned with Liquid Glass sidebar),
+  // zero 2-frame velocity spikes, silky arc from Pin 1 -> Pin 2 -> Pin 3 -> Upward Whip!
+  const mapKeys = [
+    { t: tStart,          x: 45,   y: 12,   s: 0.88, b: 4.5 },
+    { t: tStart + 0.36,   x: -18,  y: -28,  s: 0.99, b: 0.0 },
+    { t: tPin1,           x: -95,  y: -85,  s: 1.01, b: 0.0 },
+    { t: tPin2,           x: -510, y: -325, s: 1.03, b: 0.0 },
+    { t: tPin3,           x: -910, y: -18,  s: 1.02, b: 0.0 },
+    { t: tWhip,           x: -955, y: -85,  s: 1.04, b: 0.0 },
+    { t: tWhip + dWhip*0.5, x: -965, y: -340, s: 1.07, b: 4.5 },
+    { t: tEnd,            x: -970, y: -860, s: 1.12, b: 10.0 }
+  ];
+  addSplineMotion(worldSel, tStart, tEnd, mapKeys, (el, v) => {
+    el.style.transform = `translate3d(${v.x.toFixed(2)}px, ${v.y.toFixed(2)}px, 0) scale(${v.s.toFixed(4)})`;
+    el.style.filter = v.b > 0.05 ? `blur(${v.b.toFixed(2)}px)` : "none";
+  });
+
+  // Gentle organic card float on pins (never colliding with topbar/edges)
+  tl.to(pin1, { rotation: -1.8, y: -8, duration: 1.2, ease: "sine.inOut" }, tStart + 0.25);
+  tl.to(pin2, { rotation: 1.6, y: -10, duration: 1.3, ease: "sine.inOut" }, tPin1);
+  tl.to(pin3, { rotation: -1.4, y: 12, duration: 1.2, ease: "sine.inOut" }, tPin2);
+
+  // Clean exit of Liquid Glass UI synchronized with the upward whip
+  tl.to([sb, tb], { y: -90, opacity: 0, duration: dWhip * 0.72, ease: "power2.in" }, tWhip);
+  tl.to(`#${prefix}`, { opacity: 0, duration: 0.14, ease: "power2.in" }, tEnd - 0.12);
+}
+
+buildMapScene("s2", 2.20, 3.00, 3.85, 4.62, 4.84, 0.34);
+
+// =========================================================================
+// SCENE 3 & 8: ZERO-PAUSE COLLAGE + SCROLLING THEMES + VELOCITY-MATCHED WIPE
+// =========================================================================
+function buildCollageScene(prefix, tStart, tStarry, tGingham, tTartan, tClean, tWipeStart, tWipeMid) {
+  const stage = `#${prefix}-stage`;
+  const periph = [`#${prefix}-p-x1`,`#${prefix}-p-x2`,`#${prefix}-p-x3`,`#${prefix}-p-x4`,`#${prefix}-p-x5`,`#${prefix}-p-x6`,`#${prefix}-p-tl`,`#${prefix}-p-tr`,`#${prefix}-p-ml`,`#${prefix}-p-mr`,`#${prefix}-p-bl`,`#${prefix}-p-bc`];
+  const txtR = `#${prefix}-txt-r`;
+  const txtB = `#${prefix}-txt-b`;
+  const wipe = `#${prefix}-wipe`;
+  const glow = `#${prefix}-glow`;
+
+  tl.set(stage, { scale: 2.95, x: -78, y: 440, rotation: 1.4 }, tStart);
+  tl.set(periph, { opacity: 0, filter: "blur(6px)" }, tStart);
+  tl.set(txtB, { opacity: 0 }, tStart);
+  tl.set(txtR, {
+    opacity: 1, color: "#2b2525",
+    backgroundColor: "rgba(250, 239, 238, 0)",
+    textShadow: "0px 0px 0px rgba(0,0,0,0)"
+  }, tStart);
+  tl.set(txtB, {
+    color: "#2b2525",
+    backgroundColor: "rgba(250, 239, 238, 0)",
+    textShadow: "0px 0px 0px rgba(0,0,0,0)"
+  }, tStart);
+  tl.set(wipe, { y: 0, opacity: 0 }, tStart);
+
+  tl.fromTo(glow, { x: -80, y: -50, scale: 1.0 }, { x: 110, y: 70, scale: 1.15, duration: tWipeMid - tStart + 0.15, ease: "none" }, tStart);
+  tl.fromTo(`#${prefix}`, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, tStart);
+  tl.to(stage, { y: 24, scale: 2.38, rotation: -0.6, duration: tStarry - tStart, ease: "power2.out" }, tStart);
+
+  // THEME 2: Starry Night Sky
+  tl.to(`#${prefix}-bg-blush`, { opacity: 0, duration: 0.08 }, tStarry);
+  tl.to(`#${prefix}-bg-starry`, { opacity: 1, duration: 0.08 }, tStarry);
+  tl.to(`#${prefix}-stars-svg`, { scale: 1.12, x: -28, y: -18, duration: tGingham - tStarry + 0.15, ease: "none" }, tStarry);
+  tl.to(txtR, { opacity: 0, duration: 0.08 }, tStarry);
+  tl.to(stage, { scale: 1.72, x: 16, y: 8, rotation: 0.4, duration: tGingham - tStarry, ease: "power1.out" }, tStarry);
+  tl.to(periph, { opacity: 0.92, filter: "blur(5px)", duration: 0.18 }, tStarry);
+
+  // THEME 3: Brown Gingham -> Continuous diagonal background scroll + High-Contrast White Text
+  tl.to(`#${prefix}-bg-starry`, { opacity: 0, duration: 0.08 }, tGingham);
+  tl.to(`#${prefix}-bg-gingham`, { opacity: 1, duration: 0.08 }, tGingham);
+  tl.fromTo(`#${prefix}-bg-gingham`, { x: 0, y: 0 }, { x: 64, y: 42, duration: tTartan - tGingham + 0.12, ease: "none" }, tGingham);
+  tl.to(stage, { scale: 1.03, x: 0, y: 0, rotation: 0.0, duration: tTartan - tGingham, ease: "power2.out" }, tGingham);
+  tl.to(periph, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, tGingham);
+  tl.to([txtR, txtB], {
+    opacity: 1,
+    color: "#ffffff",
+    backgroundColor: "rgba(56, 26, 16, 0.56)",
+    textShadow: "0px 2px 10px rgba(32, 12, 6, 0.85)",
+    duration: 0.12,
+    ease: "power2.out"
+  }, tGingham);
+
+  const pDrifts = [
+    [`#${prefix}-p-x1`, -18, -14, -3.5],
+    [`#${prefix}-p-x2`, -22, 8, 3.0],
+    [`#${prefix}-p-x3`, -16, 18, -3.0],
+    [`#${prefix}-p-x4`, 20, -14, 3.5],
+    [`#${prefix}-p-x5`, 22, 16, -3.0],
+    [`#${prefix}-p-x6`, -8, -16, -2.5],
+    [`#${prefix}-p-tl`, -20, -14, -2.5],
+    [`#${prefix}-p-tr`, 22, -16, 2.0],
+    [`#${prefix}-p-ml`, -14, 10, -1.8],
+    [`#${prefix}-p-mr`, 24, 10, 2.4],
+    [`#${prefix}-p-bl`, -18, 16, -2.2],
+    [`#${prefix}-p-bc`, 16, 18, 1.8],
+    [`#${prefix}-p-center`, -6, -8, 1.0]
+  ];
+  pDrifts.forEach(([sel, dx, dy, dr]) => {
+    tl.to(sel, { x: dx, y: dy, rotation: dr, duration: tWipeMid - tGingham + 0.18, ease: "none" }, tGingham);
+  });
+
+  // THEME 4: Blue Tartan -> Opposite diagonal scroll + High-Contrast White Text
+  tl.to(`#${prefix}-bg-gingham`, { opacity: 0, duration: 0.08 }, tTartan);
+  tl.to(`#${prefix}-bg-tartan`, { opacity: 1, duration: 0.08 }, tTartan);
+  tl.fromTo(`#${prefix}-bg-tartan`, { x: 0, y: 0 }, { x: -56, y: 36, duration: tClean - tTartan + 0.12, ease: "none" }, tTartan);
+  tl.to([txtR, txtB], {
+    color: "#ffffff",
+    backgroundColor: "rgba(22, 36, 62, 0.60)",
+    textShadow: "0px 2px 10px rgba(10, 18, 34, 0.88)",
+    duration: 0.10,
+    ease: "power2.out"
+  }, tTartan);
+
+  // Single smooth continuous pull-back across Tartan -> Clean Blush -> Wipe (zero rotation snap!)
+  tl.to(stage, { scale: 0.87, rotation: 1.4, y: -32, x: 12, duration: (tWipeMid - tTartan) + 0.12, ease: "none" }, tTartan);
+
+  // THEME 5: Clean Blush
+  tl.to(`#${prefix}-bg-tartan`, { opacity: 0, duration: 0.10 }, tClean);
+  tl.to(`#${prefix}-bg-blush`, { opacity: 1, duration: 0.10 }, tClean);
+  tl.to([txtR, txtB], {
+    color: "#2b2525",
+    backgroundColor: "rgba(250, 239, 238, 0)",
+    textShadow: "0px 0px 0px rgba(0,0,0,0)",
+    duration: 0.14,
+    ease: "power2.out"
+  }, tClean);
+
+  // Velocity-matched Diagonal Shadow Curtain Wipe (accelerates right into tWipeMid)
+  tl.set(wipe, { opacity: 1 }, tWipeStart - 0.01);
+  tl.to(wipe, { y: 1200, duration: tWipeMid - tWipeStart, ease: "power2.in" }, tWipeStart);
+}
+
+buildCollageScene("s3", 5.04, 5.97, 6.32, 6.80, 7.10, 8.08, 8.28);
+
+// =========================================================================
+// SCENE 4 & 9: C1-SPLINE BINDER FLOW + LIVING "BLUR" + VELOCITY-MATCHED EXIT
+// =========================================================================
+function buildBinderScene(prefix, tStart, tScrollStart, tBlur1, tBlur2, tBlur3, tExit, tEnd) {
+  const wipeIn = `#${prefix}-wipe-in`;
+  const scrollSel = `#${prefix}-scroll`;
+  const book = `#${prefix}-book`;
+
+  tl.set(wipeIn, { y: 1200, opacity: 1 }, tStart);
+  tl.set(book, { scale: 0.95, x: 125, y: 20, rotation: 2.2, opacity: 1 }, tStart);
+  tl.set(`#${prefix}-blur1`, { opacity: 1 }, tStart);
+  tl.set(`#${prefix}-blur2`, { opacity: 0 }, tStart);
+  tl.set(`#${prefix}-blur3`, { opacity: 0 }, tStart);
+
+  tl.to(wipeIn, { y: 2360, duration: 0.24, ease: "power2.out" }, tStart);
+  tl.set(wipeIn, { opacity: 0 }, tStart + 0.26);
+
+  // Smooth book glide into position
+  tl.to(book, { scale: 1.01, x: -8, y: -16, rotation: -0.7, duration: tScrollStart - tStart + 0.20, ease: "power1.out" }, tStart);
+
+  // SINGLE C1-SPLINE FOR BINDER VERTICAL SCROLL & EXIT (zero brake-and-restart kinks!)
+  const scrollKeys = [
+    { t: tStart,               y: 0,    s: 1.00, b: 0.0 },
+    { t: tScrollStart,         y: -18,  s: 1.00, b: 0.0 },
+    { t: tScrollStart + 0.58,  y: -392, s: 1.00, b: 0.0 },
+    { t: tBlur3,               y: -406, s: 1.01, b: 0.0 },
+    { t: tExit,                y: -426, s: 1.02, b: 0.0 },
+    { t: tEnd,                 y: -520, s: 1.12, b: 8.5 }
+  ];
+  addSplineMotion(scrollSel, tStart, tEnd, scrollKeys, (el, v) => {
+    el.style.transform = `translate3d(0, ${v.y.toFixed(2)}px, 0) scale(${v.s.toFixed(4)})`;
+    el.style.filter = v.b > 0.05 ? `blur(${v.b.toFixed(2)}px)` : "none";
+  });
+
+  // Style 1: Retro Blue BLUR
+  tl.fromTo(`#${prefix}-blur1 .blur-s1-text`, { scale: 0.85, rotation: -5.5, x: -12 }, { scale: 1.11, rotation: -0.8, x: 12, duration: tBlur2 - tBlur1, ease: "none" }, tBlur1);
+  tl.to(`#${prefix}-stars1`, { x: -40, y: -22, scale: 1.14, duration: tBlur2 - tBlur1 + 0.1, ease: "none" }, tBlur1);
+
+  // Style 2: Ransom Tiles BLUR
+  tl.to(`#${prefix}-blur1`, { opacity: 0, duration: 0.05 }, tBlur2);
+  tl.to(`#${prefix}-blur2`, { opacity: 1, duration: 0.05 }, tBlur2);
+  tl.fromTo(`#${prefix}-blur2 .ransom-wrap`, { scale: 0.88, rotation: -1.2 }, { scale: 1.09, rotation: 1.2, duration: tBlur3 - tBlur2, ease: "none" }, tBlur2);
+  tl.fromTo(`#${prefix}-blur2 .ransom-tile`, { y: 20 }, { y: -5, stagger: 0.03, duration: 0.18, ease: "back.out(1.8)" }, tBlur2);
+  tl.to(`#${prefix}-clouds`, { x: 42, y: -14, scale: 1.08, duration: tBlur3 - tBlur2 + 0.1, ease: "none" }, tBlur2);
+
+  // Style 3: Elegant Serif BLUR
+  tl.to(`#${prefix}-blur2`, { opacity: 0, duration: 0.05 }, tBlur3);
+  tl.to(`#${prefix}-blur3`, { opacity: 1, duration: 0.05 }, tBlur3);
+  tl.fromTo(`#${prefix}-blur3 .blur-s3-text`, { scale: 0.91, letterSpacing: "8px", y: 8 }, { scale: 1.14, letterSpacing: "25px", y: -10, duration: tEnd - tBlur3, ease: "none" }, tBlur3);
+  tl.to(`#${prefix}-stars3`, { x: 36, y: -22, scale: 1.16, duration: tEnd - tBlur3, ease: "none" }, tBlur3);
+
+  tl.to(`#${prefix}`, { opacity: 0, duration: 0.16, ease: "power2.in" }, tEnd - 0.16);
+}
+
+buildBinderScene("s4", 8.28, 9.26, 9.64, 10.27, 10.57, 11.62, 11.88);
+
+// =========================================================================
+// SCENE 5 & 10: C1-SPLINE KINETIC CAMERA (100% FLUID, ZERO VELOCITY KINKS!)
+// =========================================================================
+function buildKineticScene(prefix, tStart, tW2, tW3, tZoomIn, tW4, tZoomOut, tW5, tBlurOut, tEnd) {
+  const camSel = `#${prefix}-cam`;
+  const glow = `#${prefix}-glow`;
+
+  tl.fromTo(glow, { x: -90, y: 60, scale: 1.0 }, { x: 100, y: -70, scale: 1.18, duration: tEnd - tStart, ease: "none" }, tStart);
+  tl.fromTo(`#${prefix}`, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out" }, tStart);
+  tl.set(`#${prefix}-w1`, { opacity: 0, x: -65 }, tStart);
+  tl.set([`#${prefix}-w2`,`#${prefix}-w3`,`#${prefix}-w4`,`#${prefix}-w5`], { opacity: 0, y: 16 }, tStart);
+
+  // SINGLE C1-CONTINUOUS SPLINE FOR KINETIC CAMERA (entry -> w1/w2/w3 -> zoom-in -> pull-back -> focus-pull exit!)
+  const camKeys = [
+    { t: tStart,          x: 38,   y: 165, s: 0.94, r:  1.6, b: 6.0, o: 1.0 },
+    { t: tStart + 0.26,   x: 10,   y: 112, s: 1.05, r:  0.4, b: 0.0, o: 1.0 },
+    { t: tW3,             x: -18,  y: 88,  s: 1.15, r: -0.6, b: 0.0, o: 1.0 },
+    { t: tZoomIn,         x: -36,  y: 52,  s: 1.32, r: -1.5, b: 0.0, o: 1.0 },
+    { t: tZoomIn + 0.52,  x: -92,  y: 36,  s: 1.98, r: -3.6, b: 0.0, o: 1.0 },
+    { t: tZoomOut,        x: -112, y: 26,  s: 2.08, r: -4.4, b: 0.0, o: 1.0 },
+    { t: tZoomOut + 0.54, x: 0,    y: 4,   s: 0.68, r:  0.6, b: 0.0, o: 1.0 },
+    { t: tBlurOut,        x: 0,    y: -16, s: 0.59, r: -1.0, b: 0.0, o: 1.0 },
+    { t: tEnd,            x: 0,    y: -38, s: 0.48, r: -2.0, b: 12.0, o: 0.0 }
+  ];
+  addSplineMotion(camSel, tStart, tEnd, camKeys, (el, v) => {
+    el.style.transform = `translate(-50%, -50%) translate3d(${v.x.toFixed(2)}px, ${v.y.toFixed(2)}px, 0) scale(${v.s.toFixed(4)}) rotate(${v.r.toFixed(3)}deg)`;
+    el.style.filter = v.b > 0.05 ? `blur(${v.b.toFixed(2)}px)` : "none";
+    el.style.opacity = Math.max(0, Math.min(1, v.o)).toFixed(3);
+  });
+
+  tl.to(`#${prefix}-w1`, { opacity: 1, x: 0, duration: 0.24, ease: "power2.out" }, tStart + 0.04);
+  tl.to(`#${prefix}-w2`, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, tW2);
+  tl.to(`#${prefix}-w3`, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, tW3);
+  tl.to(`#${prefix}-w4`, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, tW4);
+  tl.to(`#${prefix}-w5`, { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, tW5);
+}
+
+buildKineticScene("s5", 11.66, 12.00, 12.45, 12.90, 13.12, 13.82, 14.12, 14.84, 15.28);
+
+// =========================================================================
+// SCENE 6 (15.05s – 16.40s): CYCLE 2 TITLE — C-INFINITY SMOOTH ZOOM-THROUGH
+// =========================================================================
+tl.fromTo("#s6", { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power2.out" }, 15.06);
+{
+  const el = document.querySelector("#s6-cam");
+  const proxy = { u: 0 };
+  tl.fromTo(proxy, { u: 0 }, {
+    u: 1, duration: 1.32, ease: "none",
+    onUpdate: () => {
+      const u = proxy.u;
+      // Smooth entry deceleration + gentle push + accelerating zoom-out into S7
+      const sc = 1.0 + 0.12 * Math.pow(1 - Math.min(1, u / 0.22), 2) + 0.07 * u + 0.22 * Math.pow(u, 5);
+      const rot = -0.6 + 1.5 * u;
+      const bIn = u < 0.22 ? Math.pow(1 - u / 0.22, 2) * 9 : 0;
+      const bOut = u > 0.78 ? Math.pow((u - 0.78) / 0.22, 2) * 8 : 0;
+      const blur = bIn + bOut;
+      el.style.transform = `scale(${sc.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
+      el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
+    }
+  }, 15.06);
+}
+
+[
+  ["#s6-p1", -16, -12, -3.0], ["#s6-p2", 18, 12, 3.0], ["#s6-p3", -14, 14, -3.5],
+  ["#s6-p4", 16, 14, 2.5], ["#s6-p5", 16, -12, 3.0], ["#s6-f1", 14, -16, 3.5], ["#s6-f2", -16, 14, -3.5]
+].forEach(([sel, dx, dy, dr]) => {
+  tl.to(sel, { x: dx, y: dy, rotation: `+=${dr}`, duration: 1.30, ease: "none" }, 15.06);
+});
+tl.to("#s6", { opacity: 0, duration: 0.22, ease: "power2.in" }, 16.12);
+
+// =========================================================================
+// CYCLE 2: SCENES 7, 8, 9, 10
+// =========================================================================
+buildMapScene("s7", 16.10, 16.65, 17.38, 18.14, 18.38, 0.34);
+buildCollageScene("s8", 18.56, 19.47, 19.85, 20.37, 20.67, 21.60, 21.80);
+buildBinderScene("s9", 21.80, 22.80, 23.16, 23.80, 24.10, 25.14, 25.40);
+buildKineticScene("s10", 25.18, 25.72, 26.22, 26.60, 26.82, 27.60, 27.90, 29.02, 29.42);
+
+// =========================================================================
+// SCENE 11 (29.20s – 36.10s): EDITORIAL CENTERED MASK-REVEAL OUTRO (STAYS CENTERED!)
+// =========================================================================
+tl.fromTo("#s11", { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power1.out" }, 29.20);
+tl.fromTo("#s11-glow", { x: -130, y: 85, scale: 0.95, rotation: -6 }, { x: 150, y: -95, scale: 1.24, rotation: 8, duration: 6.90, ease: "none" }, 29.20);
+
+// Initial parked state inside bottom of mask (dead-center horizontally & vertically)
+tl.set(["#oc-w1","#oc-w2","#oc-w3","#og-w1","#og-w2","#og-w3"], { yPercent: 115, opacity: 0, filter: "blur(6px)" }, 29.20);
+tl.set(["#oc-rule","#og-rule"], { scaleX: 0, opacity: 0 }, 29.20);
+
+// 1) "laufey & junia": staggered editorial rise from center baseline mask
+tl.to(["#oc-w1","#oc-w2","#oc-w3"], {
+  yPercent: 0, opacity: 1, filter: "blur(0px)",
+  duration: 0.72, stagger: 0.11, ease: "power3.out"
+}, 29.36);
+tl.to("#oc-rule", { scaleX: 1, opacity: 1, duration: 0.85, ease: "power2.out" }, 29.58);
+
+// Gentle centered hold: subtle hairline expansion while text stays dead-center & steady
+tl.to("#oc-rule", { scaleX: 1.35, duration: 2.15, ease: "none" }, 30.43);
+
+// Clean editorial tuck-down exit into the mask right before "made by gemini"
+tl.to(["#oc-w1","#oc-w2","#oc-w3"], {
+  yPercent: -115, opacity: 0, filter: "blur(5px)",
+  duration: 0.54, stagger: 0.06, ease: "power2.in"
+}, 32.45);
+tl.to("#oc-rule", { scaleX: 0, opacity: 0, duration: 0.45, ease: "power2.in" }, 32.50);
+
+// 2) "made by gemini": rises cleanly into the exact same center spot
+tl.to(["#og-w1","#og-w2","#og-w3"], {
+  yPercent: 0, opacity: 1, filter: "blur(0px)",
+  duration: 0.72, stagger: 0.10, ease: "power3.out"
+}, 32.92);
+tl.to("#og-rule", { scaleX: 1, opacity: 1, duration: 0.80, ease: "power2.out" }, 33.12);
+
+// Gentle centered breath on hairline
+tl.to("#og-rule", { scaleX: 1.35, duration: 1.45, ease: "none" }, 33.92);
+
+// Soft focus-pull dissolve to end the film cleanly at center
+tl.to(["#og-w1","#og-w2","#og-w3"], {
+  opacity: 0, filter: "blur(8px)",
+  duration: 0.72, stagger: 0.05, ease: "power2.inOut"
+}, 35.25);
+tl.to("#og-rule", { scaleX: 0, opacity: 0, duration: 0.60, ease: "power2.inOut" }, 35.25);
+
+window.__timelines = { main: tl };
+</script>
+</body>
+</html>
